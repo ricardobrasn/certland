@@ -1,0 +1,888 @@
+[
+  {
+    "dominio": 2,
+    "enunciado": "Evidências digitais de um caso serão usadas em processo judicial. A equipe precisa armazená-las no Amazon S3 de modo que ninguém, nem o usuário raiz, possa apagá-las por três anos, e poder demonstrar que não mudaram. Quais medidas atendem? (Escolha duas.)",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Object Lock em modo de conformidade com retenção de três anos",
+        "No modo compliance, nem o usuário raiz da conta consegue excluir a versão antes do prazo."
+      ],
+      [
+        "Hash criptográfico calculado na coleta e registrado junto à cadeia de custódia",
+        "Comparar o hash depois demonstra que o arquivo é idêntico ao coletado."
+      ],
+      [
+        "Object Lock em modo de governança com retenção de três anos",
+        "Principais com permissão de ignorar a governança ainda conseguem excluir os objetos."
+      ],
+      [
+        "Versionamento do bucket com regra de ciclo de vida para o S3 Glacier",
+        "Versões antigas podem ser excluídas por quem tem permissão; não há retenção garantida."
+      ],
+      [
+        "Tags de objeto com o número do caso e a data em que ocorreu a coleta",
+        "Tags ajudam a organizar, mas podem ser alteradas e não provam integridade."
+      ]
+    ],
+    "resolver": "São dois requisitos: ninguém apaga (compliance) e prova de integridade (hash na coleta). Governança admite exceções.",
+    "executar": [
+      "Crie o bucket com Object Lock: `aws s3api create-bucket --bucket NOME --object-lock-enabled-for-bucket`",
+      "Calcule o hash: `sha256sum ARQUIVO`",
+      "Envie com retenção: `aws s3api put-object --bucket NOME --key CASO/ARQUIVO --body ARQUIVO --checksum-algorithm SHA256 --object-lock-mode COMPLIANCE --object-lock-retain-until-date DATA`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Há suspeita de que um invasor alterou arquivos de log do CloudTrail no bucket para esconder o que fez. A validação de integridade já estava ativa na trilha. Como a equipe confirma se houve alteração ou exclusão?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Executando `aws cloudtrail validate-logs` para o período suspeito",
+        "O comando confere os arquivos digest assinados e aponta logs alterados, removidos ou ausentes."
+      ],
+      [
+        "Comparando o tamanho dos arquivos de log com a média diária do mês anterior",
+        "Variação de tamanho é normal e não prova nem descarta adulteração."
+      ],
+      [
+        "Consultando o Event history do console, que guarda todos os eventos desde a criação",
+        "O histórico cobre só 90 dias de eventos de gerenciamento e não valida os arquivos do bucket."
+      ],
+      [
+        "Conferindo no bucket se a criptografia SSE-KMS continua ativa em cada arquivo",
+        "A cifra protege a leitura; quem tem acesso à chave poderia gravar outro arquivo cifrado."
+      ]
+    ],
+    "resolver": "Integridade de log do CloudTrail se comprova com os arquivos digest encadeados e assinados.",
+    "executar": [
+      "Rode: `aws cloudtrail validate-logs --trail-arn ARN --start-time INICIO --end-time FIM --verbose`",
+      "Anote os arquivos marcados como inválidos ou ausentes.",
+      "Se houver lacuna, recupere versões do bucket e use o Event history para o período recente."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um pod do Amazon EKS está fazendo conexões suspeitas. O Deployment tem dez réplicas, e a equipe quer conter apenas o pod afetado e preservá-lo para análise, mantendo a aplicação no ar. Qual ação é a mais adequada?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Trocar o rótulo do pod e aplicar a ele uma NetworkPolicy que negue todo o tráfego",
+        "Sem o rótulo, o pod sai do Service e do ReplicaSet, que cria outro; a política corta a rede e o pod segue vivo."
+      ],
+      [
+        "Excluir o pod com `kubectl delete pod` para que o ReplicaSet crie uma réplica nova",
+        "A aplicação continua, mas o estado do contêiner comprometido se perde."
+      ],
+      [
+        "Reduzir o Deployment para zero réplicas até que a análise forense termine",
+        "Derruba a aplicação e também elimina o pod suspeito."
+      ],
+      [
+        "Encerrar o nó em que o pod roda e deixar o grupo de nós criar outro servidor",
+        "Destrói evidências do pod e afeta outras cargas do mesmo nó."
+      ]
+    ],
+    "resolver": "Conter sem destruir: isole por rótulo e política de rede. Depois impeça novos agendamentos no nó para preservá-lo.",
+    "executar": [
+      "Mude o rótulo: `kubectl label pod POD app=quarentena --overwrite -n NAMESPACE`",
+      "Aplique uma NetworkPolicy que selecione `app=quarentena` sem regras de entrada nem de saída.",
+      "Impeça novos pods no nó: `kubectl cordon NO`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma função Lambda teve o código alterado por um invasor e agora envia dados a um endereço externo. A equipe precisa interromper as execuções de imediato e guardar o código malicioso para análise. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Definir concorrência reservada igual a zero e baixar o pacote com `get-function`",
+        "A concorrência zero bloqueia novas invocações, e o código permanece disponível para cópia."
+      ],
+      [
+        "Excluir a função e recriá-la com o código original guardado no repositório",
+        "A exclusão elimina o código malicioso, a configuração e parte das evidências."
+      ],
+      [
+        "Reduzir o tempo limite da função para um segundo e acompanhar os logs",
+        "O código ainda executaria por um segundo e poderia enviar dados."
+      ],
+      [
+        "Publicar por cima a versão correta do código antes de analisar o ocorrido",
+        "Sem cópia prévia, a versão maliciosa em `$LATEST` é sobrescrita."
+      ]
+    ],
+    "resolver": "Concorrência reservada zero é o freio imediato e reversível da Lambda; depois se coleta o pacote e a configuração.",
+    "executar": [
+      "Pare: `aws lambda put-function-concurrency --function-name NOME --reserved-concurrent-executions 0`",
+      "Obtenha a URL do pacote e a configuração: `aws lambda get-function --function-name NOME`",
+      "Procure no CloudTrail os eventos `UpdateFunctionCode` e `UpdateFunctionConfiguration`."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Em um incidente no Amazon EKS, a equipe descobriu que não havia registro de quem criou um ClusterRoleBinding suspeito dentro do cluster. O que deve ser habilitado para que isso possa ser respondido em casos futuros?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Logs de auditoria do control plane do EKS no CloudWatch Logs",
+        "O log de auditoria registra as chamadas à API do Kubernetes, com usuário, verbo e objeto."
+      ],
+      [
+        "Eventos de dados do CloudTrail para as APIs do serviço EKS",
+        "O CloudTrail registra chamadas à API da AWS, não as operações internas do Kubernetes."
+      ],
+      [
+        "VPC Flow Logs nas sub-redes em que estão os nós do cluster",
+        "Mostram fluxos de rede, sem identificar operações na API do Kubernetes."
+      ],
+      [
+        "Container Insights com métricas detalhadas por pod e por nó",
+        "Coleta desempenho e uso de recursos, não ações administrativas."
+      ]
+    ],
+    "resolver": "Objeto do Kubernetes criado pela API do cluster aparece no audit log do control plane, que não vem ligado por padrão.",
+    "executar": [
+      "Ative: `aws eks update-cluster-config --name CLUSTER --logging '{\"clusterLogging\":[{\"types\":[\"audit\",\"authenticator\"],\"enabled\":true}]}'`",
+      "No Logs Insights, filtre `objectRef.resource` igual a `clusterrolebindings` e `verb` igual a `create`.",
+      "Defina retenção compatível com o plano de resposta."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma trilha da organização grava anos de eventos do CloudTrail no Amazon S3. A equipe precisa listar tudo o que uma chave de acesso fez em 200 contas nas últimas duas semanas, e a consulta no Athena lê o bucket inteiro e demora muito. O que melhora mais a busca?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Tabela com projeção de partições por conta, região e data, filtradas na consulta",
+        "As partições fazem o Athena ler só o intervalo necessário, reduzindo tempo e custo."
+      ],
+      [
+        "Cota maior de consultas simultâneas do Athena na conta central de segurança",
+        "Permite mais consultas ao mesmo tempo, mas cada uma continua lendo o bucket inteiro."
+      ],
+      [
+        "Cláusula `LIMIT` ao fim da consulta para retornar apenas os mil primeiros eventos",
+        "Limita as linhas devolvidas e pode ocultar eventos; não garante menos leitura."
+      ],
+      [
+        "Mudança dos arquivos para a classe S3 Glacier Flexible Retrieval antes da consulta",
+        "O Athena não lê objetos arquivados sem restauração, e a investigação atrasaria."
+      ]
+    ],
+    "resolver": "A dor é a varredura completa. Particionar por data, conta e região, e usar essas colunas no `WHERE`, resolve.",
+    "executar": [
+      "Crie a tabela do CloudTrail no Athena com `projection.enabled` igual a `true`.",
+      "Filtre as partições e `useridentity.accesskeyid = 'CHAVE'`, ordenando por `eventtime`.",
+      "Agrupe por `eventname` e `awsregion` para ver o alcance antes do detalhe."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma aplicação grava logs em grupos do CloudWatch Logs separados para API, autenticação e pagamentos, todos com o campo `requestId` em JSON. A equipe quer reconstruir, durante um incidente, o caminho de uma requisição suspeita sem mover dados. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "CloudWatch Logs Insights com vários grupos na consulta e filtro por `requestId`",
+        "O Logs Insights consulta diversos grupos de uma vez e descobre campos de JSON automaticamente."
+      ],
+      [
+        "Filtros de métrica criados em cada grupo para contar as ocorrências do `requestId`",
+        "Contam ocorrências futuras; não mostram os eventos nem a ordem entre serviços."
+      ],
+      [
+        "Exportação dos três grupos para o S3 e leitura dos arquivos em um editor",
+        "Move dados e consome tempo, justamente o que o cenário quer evitar."
+      ],
+      [
+        "Painel do CloudWatch com o número de erros de cada um dos três serviços",
+        "Mostra tendência agregada, sem seguir uma requisição específica."
+      ]
+    ],
+    "resolver": "Correlação por campo comum entre grupos, no próprio lugar em que os logs estão: Logs Insights.",
+    "executar": [
+      "Selecione os três grupos em CloudWatch > Logs Insights.",
+      "Use `fields @timestamp, @log, @message | filter requestId = 'ID' | sort @timestamp asc`.",
+      "Salve a consulta para o runbook com `aws logs put-query-definition`."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um relatório de inteligência informa um domínio de comando e controle. A empresa quer descobrir quais instâncias de suas VPCs tentaram resolver esse nome no último mês. As instâncias usam o resolvedor padrão da VPC, e os logs já são coletados. Qual fonte responde diretamente?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Logs de consultas do Route 53 VPC Resolver",
+        "Registram o nome consultado, a resposta, a VPC e a instância de origem."
+      ],
+      [
+        "VPC Flow Logs das interfaces das instâncias",
+        "Trazem endereços e portas; não o nome consultado, e não registram o tráfego ao DNS da Amazon."
+      ],
+      [
+        "Logs de consultas da zona hospedada pública",
+        "Registram as consultas recebidas pelas zonas da empresa, não as feitas pelas instâncias a outros domínios."
+      ],
+      [
+        "Eventos de gerenciamento do CloudTrail na VPC",
+        "Registram chamadas de API da AWS, e resolução de nomes não é uma delas."
+      ]
+    ],
+    "resolver": "Pergunta sobre nome consultado por instância: query logging do Resolver. Flow logs nem capturam o tráfego ao DNS da Amazon.",
+    "executar": [
+      "Crie o log: `aws route53resolver create-resolver-query-log-config --name NOME --destination-arn ARN --creator-request-id ID`",
+      "Associe cada VPC: `aws route53resolver associate-resolver-query-log-config --resolver-query-log-config-id ID --resource-id VPC`",
+      "Filtre `query_name` e agrupe por `srcids.instance`."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um engenheiro assume uma role em uma conta central e, dela, outras roles em várias contas. Em uma investigação, a equipe só vê nomes de sessão genéricos e não sabe qual pessoa agiu. Qual mudança permite rastrear a pessoa em toda a cadeia de roles?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Exigir `sts:SourceIdentity` ao assumir as roles",
+        "A identidade de origem persiste no encadeamento de roles e aparece nos eventos do CloudTrail."
+      ],
+      [
+        "Exigir um `sts:ExternalId` diferente para cada conta",
+        "O ExternalId protege o acesso de terceiros contra o deputado confuso e não identifica a pessoa."
+      ],
+      [
+        "Reduzir para 15 minutos a duração das sessões das roles",
+        "Diminui a janela de abuso, mas não diz quem abriu a sessão."
+      ],
+      [
+        "Criar uma trilha do CloudTrail separada para cada conta",
+        "Muda onde os eventos são gravados, sem acrescentar a identidade da pessoa."
+      ]
+    ],
+    "resolver": "Quem é a pessoa ao longo do encadeamento: a source identity não pode ser alterada depois de definida e segue nas sessões seguintes.",
+    "executar": [
+      "Na política de confiança, permita `sts:SetSourceIdentity` e exija a condição `sts:SourceIdentity`.",
+      "Teste: `aws sts assume-role --role-arn ARN --role-session-name NOME --source-identity USUARIO`",
+      "No CloudTrail, busque `userIdentity.sessionContext.sourceIdentity`."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma credencial vazada tinha leitura em um bucket com milhões de objetos. A diretoria quer saber exatamente quais objetos foram baixados, por qual identidade e quando. O que precisava estar ativo antes do incidente para dar a resposta mais completa?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Eventos de dados do CloudTrail para o bucket",
+        "Registram cada `GetObject` com identidade, chave de acesso, objeto, IP e horário."
+      ],
+      [
+        "Eventos de gerenciamento do CloudTrail da conta",
+        "Cobrem operações de controle, como criar o bucket, e não a leitura de objetos."
+      ],
+      [
+        "Métricas de requisição do S3 para o bucket",
+        "Contam as requisições sem dizer quem leu qual objeto."
+      ],
+      [
+        "S3 Inventory do bucket com geração diária",
+        "Lista os objetos existentes e metadados, não os acessos feitos a eles."
+      ]
+    ],
+    "resolver": "Leitura de objeto é evento de plano de dados. Sem os data events ligados antes, não há como recriar esse registro depois.",
+    "executar": [
+      "Ative com seletores avançados: `aws cloudtrail put-event-selectors --trail-name TRILHA --advanced-event-selectors file://SELETORES.json`",
+      "Restrinja aos buckets sensíveis para conter custo.",
+      "No Athena, filtre `eventname = 'GetObject'` e a chave de acesso suspeita."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um invasor pode ter enviado dados de uma instância em sub-rede privada para fora, passando por um NAT gateway. Os VPC Flow Logs são coletados somente na interface do NAT gateway. O que é necessário para ligar cada fluxo da instância ao destino real e ao volume enviado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Formato personalizado com `pkt-srcaddr`, `pkt-dstaddr` e `bytes`",
+        "Os campos de pacote mostram origem e destino originais, mesmo quando há um intermediário como o NAT gateway."
+      ],
+      [
+        "Formato padrão, com os campos `srcaddr`, `dstaddr` e `bytes`",
+        "Na interface do NAT gateway, esses campos trazem o IP do próprio NAT em uma das pontas, e o vínculo entre instância e destino se perde."
+      ],
+      [
+        "Traffic Mirroring ligado agora para recuperar os pacotes já enviados",
+        "O espelhamento só copia tráfego a partir do momento em que é ligado."
+      ],
+      [
+        "Métrica `BytesOutToDestination` do NAT gateway no CloudWatch",
+        "Soma o volume de todas as instâncias, sem separar origem nem destino."
+      ]
+    ],
+    "resolver": "Com NAT no caminho, os endereços da interface não bastam: os campos `pkt-` preservam as pontas reais do fluxo.",
+    "executar": [
+      "Crie: `aws ec2 create-flow-logs --resource-type VPC --resource-ids VPC --traffic-type ALL --log-destination-type s3 --log-destination ARN --log-format FORMATO`",
+      "No Athena, some `bytes` por `pkt_dstaddr` para o IP da instância.",
+      "Compare o volume com semanas normais."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "O GuardDuty gerou `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS` para uma instância. A VPC envia toda a saída para a internet pelo proxy do datacenter da empresa. O que a equipe deve verificar primeiro para validar o finding?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Se o IP remoto do finding pertence à saída do próprio datacenter",
+        "Quando o tráfego sai pelo datacenter, chamadas legítimas parecem vir de fora da AWS e causam falso positivo."
+      ],
+      [
+        "Se a instância está com todas as atualizações de sistema aplicadas",
+        "Pode ajudar na análise posterior, mas não diz se o uso externo da credencial é legítimo."
+      ],
+      [
+        "Se a role da instância tem política gerenciada ou política embutida",
+        "O tipo de política não explica de onde a credencial foi usada."
+      ],
+      [
+        "Se o GuardDuty tem o Malware Protection ativo para volumes EBS",
+        "É outro recurso de detecção e não valida a origem das chamadas."
+      ]
+    ],
+    "resolver": "O finding diz que a credencial foi usada de um IP externo à AWS. Com saída pelo datacenter, esse IP pode ser da própria empresa.",
+    "executar": [
+      "Leia o IP em `service.action.awsApiCallAction.remoteIpDetails` do finding.",
+      "Compare com as faixas de saída da empresa.",
+      "Se for legítimo, crie uma regra de supressão restrita a esse IP e à instância."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma chave de acesso com permissão administrativa foi usada por um invasor durante seis horas. A chave já foi desativada. Para avaliar o alcance, o que a equipe deve procurar no CloudTrail? (Escolha duas.)",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Criação de usuários, chaves, roles e alterações em políticas de confiança",
+        "São formas comuns de persistência que continuam valendo depois de a chave original ser desativada."
+      ],
+      [
+        "Atividade da chave em todas as regiões, inclusive nas que a empresa não usa",
+        "Invasores usam regiões esquecidas para mineração e para fugir da atenção."
+      ],
+      [
+        "Somente eventos com `errorCode` preenchido na região principal da empresa",
+        "Falhas indicam tentativas; as ações bem-sucedidas são as que definem o impacto."
+      ],
+      [
+        "Apenas os eventos de login no console ligados ao usuário dono da chave",
+        "O invasor usou chave de acesso, que não gera login no console."
+      ],
+      [
+        "Métricas de utilização de CPU das instâncias criadas antes do incidente",
+        "Não estão no CloudTrail e pouco dizem sobre o que a chave fez."
+      ]
+    ],
+    "resolver": "Escopo é o que mudou e onde: persistência no IAM e atividade em qualquer região.",
+    "executar": [
+      "Busque: `aws cloudtrail lookup-events --lookup-attributes AttributeKey=AccessKeyId,AttributeValue=CHAVE --region REGIAO`",
+      "Para a visão completa, consulte no Athena a trilha multirregião.",
+      "Liste `CreateUser`, `CreateAccessKey`, `UpdateAssumeRolePolicy`, `CreateFunction` e `RunInstances`."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "O GuardDuty mostra um finding do tipo `AttackSequence:IAM/CompromisedCredentials`, com severidade crítica. Um analista quer tratá-lo como outro alerta isolado qualquer. O que esse tipo de finding indica?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Vários sinais correlacionados no tempo que, juntos, sugerem um ataque em etapas",
+        "A detecção estendida de ameaças une sinais de fontes e momentos diferentes em uma sequência de ataque."
+      ],
+      [
+        "Uma única chamada de API negada que se repetiu acima de um limite configurado pelo cliente",
+        "Sequências não dependem de um limite do cliente nem de um só evento."
+      ],
+      [
+        "Uma vulnerabilidade conhecida em um pacote instalado na instância apontada",
+        "Vulnerabilidades de pacotes são findings do Amazon Inspector."
+      ],
+      [
+        "Um desvio de configuração em relação a um padrão de conformidade habilitado",
+        "Desvios de padrão aparecem no Security Hub CSPM, não no GuardDuty."
+      ]
+    ],
+    "resolver": "Findings de sequência já trazem correlação e justificam prioridade: os sinais listados dão a linha do tempo e o alcance inicial.",
+    "executar": [
+      "Abra o finding e leia a lista de sinais, os principais e os recursos envolvidos.",
+      "Mapeie as táticas do MITRE ATT&CK indicadas no detalhe.",
+      "Contenha a identidade e siga para o Detective para ampliar o período analisado."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um bucket ficou público por três dias. Para dimensionar o impacto e decidir sobre a comunicação aos titulares, a empresa precisa saber se há dados pessoais nele, entre 40 TB de arquivos variados. Qual ação ajuda mais?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Executar um job de descoberta de dados sensíveis do Amazon Macie no bucket",
+        "O Macie inspeciona o conteúdo e aponta tipos e localização de dados pessoais, com amostragem se preciso."
+      ],
+      [
+        "Consultar no IAM Access Analyzer quais principais externos tinham acesso",
+        "Mostra quem podia acessar, não o que há dentro dos objetos."
+      ],
+      [
+        "Verificar no S3 Storage Lens a distribuição de objetos por classe e tamanho",
+        "Traz métricas de armazenamento, sem examinar o conteúdo."
+      ],
+      [
+        "Ler no AWS Config quando a política do bucket mudou e quem a alterou",
+        "Data a exposição, mas não informa que dados estavam expostos."
+      ]
+    ],
+    "resolver": "A pergunta é sobre o conteúdo do bucket. Entre as opções, só o Macie classifica os dados.",
+    "executar": [
+      "Crie o job: `aws macie2 create-classification-job --job-type ONE_TIME --name CASO --s3-job-definition file://DEFINICAO.json`",
+      "Comece por amostragem ou por prefixos críticos.",
+      "Cruze os objetos sensíveis com os registros de acesso do período."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "O GuardDuty apontou comunicação de uma instância com um IP malicioso. A equipe quer verificar se há malware nos discos sem instalar agentes e sem desligar a máquina. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Iniciar uma verificação de malware sob demanda do GuardDuty",
+        "O GuardDuty cria snapshots dos volumes EBS e os examina sem agente e sem parar a instância."
+      ],
+      [
+        "Iniciar uma avaliação sem agente do Amazon Inspector",
+        "O Inspector usa snapshots para achar pacotes vulneráveis, não malware."
+      ],
+      [
+        "Executar o `AWS-RunPatchBaseline` em modo Scan na instância",
+        "Informa patches ausentes e depende do SSM Agent; não procura malware."
+      ],
+      [
+        "Criar uma AMI e iniciar outra instância na mesma sub-rede",
+        "Duplica o sistema comprometido na rede sem analisar nada."
+      ]
+    ],
+    "resolver": "Sem agente e sem parada: a verificação sob demanda do Malware Protection trabalha sobre snapshots dos volumes.",
+    "executar": [
+      "Inicie: `aws guardduty start-malware-scan --resource-arn ARN_INSTANCIA`",
+      "Acompanhe: `aws guardduty describe-malware-scans --detector-id ID`",
+      "Ligue a retenção de snapshots nas configurações para guardar os casos positivos."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "As credenciais temporárias da role de uma instância EC2 foram copiadas por um invasor. A instância já foi isolada, mas o invasor continua chamando APIs de fora. Outras instâncias usam a mesma role; aceita-se que elas percam o acesso até receberem credenciais novas, sem trocar de role. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Revogar as sessões ativas da role com negação por `aws:TokenIssueTime`",
+        "Todas as sessões emitidas antes do corte são negadas, inclusive as das demais instâncias, que voltam a ter acesso ao receber credenciais novas."
+      ],
+      [
+        "Excluir a role e criar outra com o mesmo nome e as mesmas políticas",
+        "Derruba todas as instâncias que dependem do perfil associado à role."
+      ],
+      [
+        "Desativar as chaves de acesso do usuário que criou a role da instância",
+        "As credenciais em uso são da sessão da role, não do usuário que a criou."
+      ],
+      [
+        "Encerrar a instância isolada para invalidar as credenciais dela",
+        "Credenciais temporárias seguem válidas até expirar, mesmo sem a instância."
+      ]
+    ],
+    "resolver": "Sessão do STS não se apaga: nega-se por horário de emissão. As instâncias legítimas podem ter acesso negado por um período e se recuperam ao renovar credenciais.",
+    "executar": [
+      "No console do IAM, abra a role e use Revoke sessions > Revoke active sessions.",
+      "Confirme a política embutida `AWSRevokeOlderSessions` na role.",
+      "Verifique no CloudTrail se as chamadas do invasor passaram a ser negadas e corrija a origem do vazamento."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma chave de acesso de usuário do IAM vazou em um repositório público. O invasor usou-a para chamar `GetFederationToken`. A equipe desativou a chave, mas ainda há atividade do invasor. Qual é a explicação e a ação correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "As sessões temporárias seguem válidas; anexar ao usuário uma política que negue tudo",
+        "A sessão federada depende também das permissões do usuário, então a negação explícita a interrompe."
+      ],
+      [
+        "A desativação leva até 24 horas para valer; aguardar e repetir a verificação no dia seguinte",
+        "A desativação vale em pouco tempo, e esperar deixa o invasor agindo."
+      ],
+      [
+        "A chave foi reativada pelo usuário raiz; trocar a senha e o MFA da conta raiz",
+        "Nada no cenário indica uso do usuário raiz nem reativação da chave."
+      ],
+      [
+        "O repositório ainda contém a chave; apagar o arquivo e o histórico de commits",
+        "Limpar o repositório é necessário, mas não afeta sessões já emitidas."
+      ]
+    ],
+    "resolver": "Desativar a chave não encerra sessões criadas com ela. Como a sessão federada usa as permissões do usuário, negar no usuário a derruba.",
+    "executar": [
+      "Negue: `aws iam put-user-policy --user-name USUARIO --policy-name Conter --policy-document file://DENY_ALL.json`",
+      "Mantenha a chave inativa para análise: `aws iam update-access-key --user-name USUARIO --access-key-id CHAVE --status Inactive`",
+      "Procure `GetFederationToken` e `GetSessionToken` no CloudTrail."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um analista trocou o grupo de segurança de uma instância comprometida por outro sem nenhuma regra, mas a sessão SSH do invasor continuou aberta. O que explica isso e como cortar a conexão de imediato?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Conexões rastreadas continuam; bloquear o tráfego com uma network ACL na sub-rede",
+        "A troca de regras não interrompe conexões já rastreadas; a network ACL é stateless e corta o fluxo."
+      ],
+      [
+        "Grupos de segurança demoram 15 minutos para propagar; aguardar esse intervalo",
+        "A mudança se aplica logo a conexões novas; as rastreadas persistem por outro motivo."
+      ],
+      [
+        "Grupo sem regras permite tudo; adicionar uma regra explícita de negação de SSH",
+        "Sem regras, nada é permitido, e grupos de segurança não têm regra de negação."
+      ],
+      [
+        "O SSH ignora grupos de segurança; revogar o par de chaves no console do EC2",
+        "O SSH obedece aos grupos, e apagar o par no console não altera a instância."
+      ]
+    ],
+    "resolver": "Grupo de segurança é stateful: conexão rastreada sobrevive à mudança. NACL avalia todo pacote, mas afeta a sub-rede inteira, o que pede cuidado.",
+    "executar": [
+      "Negue o IP: `aws ec2 create-network-acl-entry --network-acl-id ACL --rule-number 1 --protocol -1 --rule-action deny --ingress --cidr-block IP/32`",
+      "Repita com `--egress` para a saída.",
+      "Prefira o runbook `AWSSupport-ContainEC2Instance`, que passa por um grupo aberto antes do restritivo."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma instância suspeita pertence a um grupo do Auto Scaling atrás de um load balancer. Ao isolá-la com um grupo de segurança restritivo, ela falhou no health check e foi encerrada, com perda das evidências. O que faltou no runbook?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Desanexar a instância do grupo, ou colocá-la em standby, antes de isolar a rede",
+        "Fora de serviço no grupo, a instância não é substituída por falha de health check e fica preservada."
+      ],
+      [
+        "Aumentar a capacidade máxima do grupo para que haja uma instância extra de reserva",
+        "Permite mais instâncias, mas a isolada ainda falharia no health check e seria encerrada."
+      ],
+      [
+        "Ativar o monitoramento detalhado do CloudWatch na instância suspeita",
+        "Gera métricas por minuto e não influencia o encerramento."
+      ],
+      [
+        "Trocar o health check do grupo de EC2 para o tipo do load balancer",
+        "Usar o health check do load balancer é o que torna o encerramento mais provável."
+      ]
+    ],
+    "resolver": "O Auto Scaling troca o que parece doente. Retire a instância do controle dele antes de cortar a rede.",
+    "executar": [
+      "Proteja contra encerramento: `aws ec2 modify-instance-attribute --instance-id ID --disable-api-termination`",
+      "Desanexe: `aws autoscaling detach-instances --instance-ids ID --auto-scaling-group-name GRUPO --no-should-decrement-desired-capacity`",
+      "Só então aplique o grupo de quarentena e colete as evidências."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um servidor web foi comprometido por uma falha na aplicação, e o invasor obteve acesso de administrador no sistema operacional. As evidências já foram coletadas. Qual é a forma mais confiável de erradicar e recuperar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Substituir o servidor por um novo, de imagem confiável e já com a falha corrigida",
+        "Reconstruir elimina artefatos ocultos, e corrigir a falha evita que o invasor volte."
+      ],
+      [
+        "Remover os arquivos maliciosos achados pelo antivírus e religar o servidor atual",
+        "Com acesso administrativo, o invasor pode ter deixado portas ocultas não detectadas."
+      ],
+      [
+        "Restaurar o último snapshot do servidor e recolocá-lo no load balancer",
+        "O snapshot pode já conter a invasão e ainda traz a mesma falha explorada."
+      ],
+      [
+        "Trocar as senhas locais e o par de chaves SSH e manter o servidor em uso",
+        "Não remove malware nem corrige a falha que deu acesso."
+      ]
+    ],
+    "resolver": "Depois de acesso administrativo, o sistema não é mais confiável: reconstrua de fonte limpa e corrija a causa.",
+    "executar": [
+      "Gere uma AMI nova pelo pipeline com a correção aplicada.",
+      "Atualize o launch template e rode `aws autoscaling start-instance-refresh --auto-scaling-group-name GRUPO`.",
+      "Rotacione os segredos que o servidor acessava e acompanhe os alertas."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um script malicioso executou `DeleteObject` sem informar versão em milhares de objetos de um bucket com versionamento. O acesso já foi contido. Como recuperar os objetos com rapidez e menor custo?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Remover os marcadores de exclusão criados no período do ataque",
+        "Com versionamento, a exclusão simples só cria um marcador; ao removê-lo, a versão anterior volta a ser a atual."
+      ],
+      [
+        "Pedir ao AWS Support a restauração dos objetos apagados do bucket",
+        "A AWS não oferece recuperação de objetos excluídos pelo cliente como processo de suporte."
+      ],
+      [
+        "Reverter o bucket para um snapshot do EBS tirado antes do ataque",
+        "Buckets do S3 não têm snapshots do EBS."
+      ],
+      [
+        "Suspender o versionamento para que as versões antigas reapareçam",
+        "Suspender muda apenas o comportamento de gravações futuras."
+      ]
+    ],
+    "resolver": "Exclusão sem versão em bucket versionado é reversível: basta apagar os delete markers do intervalo.",
+    "executar": [
+      "Liste: `aws s3api list-object-versions --bucket BUCKET --query \"DeleteMarkers[?IsLatest]\"`",
+      "Remova: `aws s3api delete-object --bucket BUCKET --key CHAVE --version-id ID_DO_MARCADOR`",
+      "Para grandes volumes, faça isso em lote com `delete-objects` e um arquivo de entrada."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Após um ataque de ransomware, a empresa tem 60 dias de backups de volumes EBS no AWS Backup, mas não sabe em que dia o malware entrou. Ela precisa escolher um ponto limpo antes de restaurar em produção. O que ajuda diretamente?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Verificar os pontos de recuperação com o GuardDuty Malware Protection for AWS Backup",
+        "O recurso examina backups de EBS, AMIs e S3, inclusive sob demanda, antes da restauração."
+      ],
+      [
+        "Verificar os pontos de recuperação com o Amazon Macie, do mais novo ao mais antigo",
+        "O Macie procura dados sensíveis em objetos do S3, não malware em backups de volumes."
+      ],
+      [
+        "Restaurar sempre o ponto mais antigo disponível no cofre, por ser o mais seguro",
+        "Perde até 60 dias de dados e ainda não prova que o ponto está limpo."
+      ],
+      [
+        "Restaurar o ponto mais recente e executar o Patch Manager assim que iniciar",
+        "Aplicar patches não remove o malware que veio no backup."
+      ]
+    ],
+    "resolver": "A decisão depende de saber qual ponto está limpo: escaneie os pontos de recuperação antes de restaurar.",
+    "executar": [
+      "No AWS Backup, abra o ponto de recuperação e inicie a verificação de malware sob demanda.",
+      "Faça uma busca binária entre as datas até achar o último ponto limpo.",
+      "Restaure primeiro em uma VPC isolada e valide antes de liberar."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um invasor agendou a exclusão de uma chave do KMS gerenciada pelo cliente que cifra bancos de produção. O prazo configurado foi de sete dias e a equipe percebeu no segundo. O que deve ser feito para recuperar o uso da chave?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Cancelar a exclusão e, em seguida, habilitar a chave",
+        "O cancelamento é possível durante a espera, e a chave volta no estado desabilitado."
+      ],
+      [
+        "Criar outra chave com o mesmo alias e a mesma política",
+        "A chave nova tem outro material e não decifra os dados existentes."
+      ],
+      [
+        "Pedir ao AWS Support a recuperação após o sétimo dia",
+        "Terminada a espera, a chave é apagada em definitivo e não há recuperação."
+      ],
+      [
+        "Restaurar a chave de um backup feito pelo AWS Backup",
+        "Chaves do KMS não são exportáveis nem recursos protegidos pelo AWS Backup."
+      ]
+    ],
+    "resolver": "A espera de 7 a 30 dias existe para isso: cancele e reabilite. Depois, limite quem pode agendar exclusão.",
+    "executar": [
+      "Cancele: `aws kms cancel-key-deletion --key-id ID`",
+      "Reabilite: `aws kms enable-key --key-id ID`",
+      "Crie alarme para `ScheduleKeyDeletion` e `DisableKey` e restrinja essas ações por SCP."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "A conta de um funcionário no IAM Identity Center foi comprometida, e ele tem sessões abertas em várias contas da AWS. Desabilitar o usuário no diretório não derrubou as sessões de role já iniciadas. O que interrompe de imediato o acesso delas?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma SCP que negue tudo quando o ID do usuário no Identity Store for o dele",
+        "A negação por `identitystore:userId` alcança as sessões de role ativas em todas as contas cobertas."
+      ],
+      [
+        "A redução da duração da sessão nos conjuntos de permissões que ele utiliza",
+        "Vale para sessões novas; as já emitidas mantêm a validade original."
+      ],
+      [
+        "A exclusão da sessão dele no portal de acesso do IAM Identity Center",
+        "Encerra o acesso ao portal, mas as sessões de role já criadas seguem até expirar."
+      ],
+      [
+        "A troca da senha dele no provedor de identidade com registro de novo MFA",
+        "Impede novos logins e não invalida credenciais temporárias em uso."
+      ]
+    ],
+    "resolver": "Portal, diretório e sessão de role são coisas distintas. Para credencial já emitida, só uma negação avaliada a cada chamada resolve.",
+    "executar": [
+      "Obtenha o ID: `aws identitystore get-user-id --identity-store-id LOJA --alternate-identifier file://IDENTIFICADOR.json`",
+      "Inclua o ID na SCP de negação preparada para isso e mantenha-a por ao menos 12 horas.",
+      "Remova as atribuições, apague a sessão do portal e só então desabilite o usuário."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Há sinais de que o usuário raiz de uma conta foi usado por terceiros. A equipe recuperou o acesso ao e-mail da conta. Quais ações devem vir primeiro para retomar o controle? (Escolha duas.)",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Trocar a senha do usuário raiz e remover dispositivos de MFA desconhecidos",
+        "Impede novos logins do invasor e elimina o fator que ele possa ter cadastrado."
+      ],
+      [
+        "Excluir as chaves de acesso do usuário raiz que existirem na conta",
+        "Chaves do raiz dão acesso total e não caem com a troca da senha."
+      ],
+      [
+        "Anexar ao usuário raiz uma política do IAM que negue as ações de cobrança",
+        "Não é possível anexar políticas do IAM ao usuário raiz."
+      ],
+      [
+        "Criar uma permissions boundary para limitar o que o usuário raiz pode fazer",
+        "Boundaries se aplicam a usuários e roles do IAM, não ao raiz."
+      ],
+      [
+        "Mover os recursos para outra região enquanto a investigação prossegue",
+        "As credenciais do raiz valem em todas as regiões; mover não contém nada."
+      ]
+    ],
+    "resolver": "Retome as credenciais: senha, MFA e chaves do raiz. Políticas do IAM não limitam o raiz.",
+    "executar": [
+      "Entre como raiz e troque a senha em Security credentials.",
+      "Na mesma página, exclua chaves e MFA desconhecidos e cadastre MFA próprio.",
+      "Revise contatos, usuários, roles e regiões, e abra um caso no AWS Support."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um analista tem um finding de severidade alta no GuardDuty e quer entender a causa raiz: quais outros findings, identidades, IPs e recursos fazem parte do mesmo evento, sem escrever consultas. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Os grupos de findings do Amazon Detective, com a visualização das entidades",
+        "O Detective relaciona findings e entidades do mesmo evento em um grafo visual, pronto para análise de causa."
+      ],
+      [
+        "Os insights gerenciados do Security Hub CSPM, com agrupamento por recurso",
+        "Agrupam findings por atributo, sem reconstruir a sequência nem as relações do evento."
+      ],
+      [
+        "As consultas do CloudWatch Logs Insights sobre os logs de fluxo da VPC",
+        "Exigem escrever consultas e montar à mão a relação entre os elementos."
+      ],
+      [
+        "As avaliações do AWS Trusted Advisor sobre segurança da conta afetada",
+        "Verificam boas práticas de configuração e não investigam eventos."
+      ]
+    ],
+    "resolver": "Causa raiz, relações entre entidades e sem consulta manual: finding groups do Detective.",
+    "executar": [
+      "No GuardDuty, abra o finding e use Investigate with Detective.",
+      "No Detective, abra Finding groups e siga a linha do tempo e as entidades.",
+      "Anote o primeiro evento do grupo e a identidade envolvida como hipótese de causa."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "A equipe suspeita de uma role específica do IAM e quer uma análise automática que aponte indicadores de comprometimento, como viagem impossível e IPs sinalizados, em um período escolhido. Os logs já alimentam o Amazon Detective. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Executar uma Detective Investigation para a role no período",
+        "A investigação analisa usuários e roles do IAM em busca de indicadores e gera um relatório."
+      ],
+      [
+        "Executar o simulador de políticas do IAM para a mesma role",
+        "Mostra se uma ação seria permitida, sem olhar o que aconteceu."
+      ],
+      [
+        "Gerar o relatório de credenciais do IAM da conta afetada",
+        "Lista usuários e o estado das credenciais; não cobre comportamento de roles."
+      ],
+      [
+        "Consultar as informações de último acesso da role no IAM",
+        "Informa serviços usados e quando, sem avaliar indícios de ataque."
+      ]
+    ],
+    "resolver": "Indicadores de comprometimento de usuário ou role, com relatório pronto, são a função do Detective Investigations.",
+    "executar": [
+      "Liste o grafo: `aws detective list-graphs`",
+      "Inicie: `aws detective start-investigation --graph-arn GRAFO --entity-arn ARN_ROLE --scope-start-time INICIO --scope-end-time FIM`",
+      "Leia: `aws detective get-investigation --graph-arn GRAFO --investigation-id ID`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Credenciais de uma instância foram roubadas por uma falha de SSRF na aplicação. Na análise de causa raiz, a equipe quer confirmar no CloudTrail se elas foram obtidas pela versão antiga do serviço de metadados. O que procurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O campo `ec2RoleDelivery` com valor `1.0` nos eventos da role",
+        "O campo indica a versão do serviço de metadados que entregou as credenciais; `1.0` aponta o IMDSv1."
+      ],
+      [
+        "O campo `mfaAuthenticated` com valor `false` nos eventos da role",
+        "Sessões de instância não usam MFA, então o valor não distingue o IMDSv1."
+      ],
+      [
+        "O evento `GetInstanceMetadata` emitido pela instância afetada",
+        "O acesso ao serviço de metadados não é uma API registrada no CloudTrail."
+      ],
+      [
+        "O campo `userAgent` com o nome do navegador usado na aplicação",
+        "O agente pode ser forjado e não revela como a credencial foi obtida."
+      ]
+    ],
+    "resolver": "O CloudTrail registra a versão do serviço de metadados na sessão. Achado `1.0`, a correção estrutural é exigir o IMDSv2.",
+    "executar": [
+      "No Athena, filtre os eventos da role e leia `userIdentity.sessionContext.ec2RoleDelivery`.",
+      "Veja a métrica `MetadataNoToken` da instância no CloudWatch.",
+      "Exija o IMDSv2: `aws ec2 modify-instance-metadata-options --instance-id ID --http-tokens required`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Terminada a recuperação de um incidente, a liderança quer que o aprendizado evite repetição. A última reunião virou busca de culpados e nada mudou. Quais práticas tornam a análise pós-incidente eficaz? (Escolha duas.)",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Construir a linha do tempo e perguntar por que até chegar às causas sistêmicas",
+        "Foca em processos e controles que falharam, e não na pessoa que cometeu o erro."
+      ],
+      [
+        "Registrar ações corretivas com dono e prazo e atualizar runbooks e detecções",
+        "Transforma o aprendizado em mudança verificável no próximo exercício."
+      ],
+      [
+        "Encerrar a análise assim que se descobrir qual operador executou o comando",
+        "Para no erro humano e deixa intactas as condições que o permitiram."
+      ],
+      [
+        "Restringir o relatório à diretoria para evitar que outras equipes o comentem",
+        "Impede que as equipes que operam os sistemas aprendam com o caso."
+      ],
+      [
+        "Aguardar seis meses para reunir vários incidentes em uma única análise",
+        "A demora perde detalhes e mantém a falha aberta nesse intervalo."
+      ]
+    ],
+    "resolver": "Análise sem culpados, causa sistêmica e ações acompanhadas até o fim são o que produz melhoria.",
+    "executar": [
+      "Marque a reunião em até uma semana, com quem atuou no caso.",
+      "Monte a linha do tempo com CloudTrail, chat e tickets, e calcule os tempos de detecção e contenção.",
+      "Abra as ações no sistema de tarefas e valide-as no próximo exercício."
+    ]
+  }
+]

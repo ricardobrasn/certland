@@ -1,0 +1,722 @@
+{
+"1": {
+"r": "D",
+"problema": ""
+},
+"2": {
+"r": "B",
+"problema": ""
+},
+"3": {
+"r": "B",
+"problema": ""
+},
+"4": {
+"r": "C",
+"problema": ""
+},
+"5": {
+"r": "A",
+"problema": ""
+},
+"6": {
+"r": "A",
+"problema": ""
+},
+"7": {
+"r": "C",
+"problema": ""
+},
+"8": {
+"r": "AE",
+"problema": ""
+},
+"9": {
+"r": "B",
+"problema": ""
+},
+"10": {
+"r": "B",
+"problema": ""
+},
+"11": {
+"r": "D",
+"problema": ""
+},
+"12": {
+"r": "A",
+"problema": ""
+},
+"13": {
+"r": "C",
+"problema": ""
+},
+"14": {
+"r": "AE",
+"problema": ""
+},
+"15": {
+"r": "A",
+"problema": ""
+},
+"16": {
+"r": "B",
+"problema": ""
+},
+"17": {
+"r": "AC",
+"problema": ""
+},
+"18": {
+"r": "B",
+"problema": ""
+},
+"19": {
+"r": "B",
+"problema": ""
+},
+"20": {
+"r": "B",
+"problema": ""
+},
+"21": {
+"r": "B",
+"problema": ""
+},
+"22": {
+"r": "B",
+"problema": ""
+},
+"23": {
+"r": "B",
+"problema": ""
+},
+"24": {
+"r": "B",
+"problema": ""
+},
+"25": {
+"r": "B",
+"problema": ""
+},
+"26": {
+"r": "A",
+"problema": ""
+},
+"27": {
+"r": "B",
+"problema": ""
+},
+"28": {
+"r": "A",
+"problema": ""
+},
+"29": {
+"r": "A",
+"problema": ""
+},
+"30": {
+"r": "B",
+"problema": ""
+},
+"31": {
+"r": "D",
+"problema": ""
+},
+"32": {
+"r": "C",
+"problema": ""
+},
+"33": {
+"r": "D",
+"problema": ""
+},
+"34": {
+"r": "B",
+"problema": ""
+},
+"35": {
+"r": "A",
+"problema": ""
+},
+"36": {
+"r": "C",
+"problema": ""
+},
+"37": {
+"r": "A",
+"problema": ""
+},
+"38": {
+"r": "C",
+"problema": ""
+},
+"39": {
+"r": "A",
+"problema": ""
+},
+"40": {
+"r": "CD",
+"problema": ""
+},
+"41": {
+"r": "BD",
+"problema": ""
+},
+"42": {
+"r": "A",
+"problema": ""
+},
+"43": {
+"r": "A",
+"problema": ""
+},
+"44": {
+"r": "D",
+"problema": ""
+},
+"45": {
+"r": "A",
+"problema": ""
+},
+"46": {
+"r": "B",
+"problema": ""
+},
+"47": {
+"r": "B",
+"problema": ""
+},
+"48": {
+"r": "A",
+"problema": ""
+},
+"49": {
+"r": "C",
+"problema": ""
+},
+"50": {
+"r": "D",
+"problema": ""
+},
+"51": {
+"r": "C",
+"problema": ""
+},
+"52": {
+"r": "A",
+"problema": ""
+},
+"53": {
+"r": "AC",
+"problema": ""
+},
+"54": {
+"r": "A",
+"problema": ""
+},
+"55": {
+"r": "C",
+"problema": ""
+},
+"56": {
+"r": "B",
+"problema": ""
+},
+"57": {
+"r": "AB",
+"problema": ""
+},
+"58": {
+"r": "A",
+"problema": ""
+},
+"59": {
+"r": "A",
+"problema": ""
+},
+"60": {
+"r": "B",
+"problema": ""
+},
+"61": {
+"r": "A",
+"problema": ""
+},
+"62": {
+"r": "A",
+"problema": ""
+},
+"63": {
+"r": "B",
+"problema": ""
+},
+"64": {
+"r": "AC",
+"problema": ""
+},
+"65": {
+"r": "C",
+"problema": ""
+},
+"66": {
+"r": "D",
+"problema": ""
+},
+"67": {
+"r": "C",
+"problema": ""
+},
+"68": {
+"r": "C",
+"problema": ""
+},
+"69": {
+"r": "B",
+"problema": ""
+},
+"70": {
+"r": "BC",
+"problema": ""
+},
+"71": {
+"r": "A",
+"problema": ""
+},
+"72": {
+"r": "C",
+"problema": ""
+},
+"73": {
+"r": "A",
+"problema": ""
+},
+"74": {
+"r": "D",
+"problema": ""
+},
+"75": {
+"r": "B",
+"problema": ""
+},
+"76": {
+"r": "A",
+"problema": ""
+},
+"77": {
+"r": "B",
+"problema": ""
+},
+"78": {
+"r": "B",
+"problema": ""
+},
+"79": {
+"r": "A",
+"problema": ""
+},
+"80": {
+"r": "B",
+"problema": ""
+},
+"81": {
+"r": "C",
+"problema": ""
+},
+"82": {
+"r": "DE",
+"problema": ""
+},
+"83": {
+"r": "B",
+"problema": ""
+},
+"84": {
+"r": "A",
+"problema": ""
+},
+"85": {
+"r": "B",
+"problema": ""
+},
+"86": {
+"r": "AC",
+"problema": ""
+},
+"87": {
+"r": "AC",
+"problema": ""
+},
+"88": {
+"r": "A",
+"problema": ""
+},
+"89": {
+"r": "CD",
+"problema": ""
+},
+"90": {
+"r": "B",
+"problema": ""
+},
+"91": {
+"r": "D",
+"problema": ""
+},
+"92": {
+"r": "C",
+"problema": ""
+},
+"93": {
+"r": "B",
+"problema": ""
+},
+"94": {
+"r": "B",
+"problema": ""
+},
+"95": {
+"r": "C",
+"problema": ""
+},
+"96": {
+"r": "C",
+"problema": ""
+},
+"97": {
+"r": "D",
+"problema": ""
+},
+"98": {
+"r": "C",
+"problema": ""
+},
+"99": {
+"r": "B",
+"problema": ""
+},
+"100": {
+"r": "D",
+"problema": "Quase repetida com a 52: nas duas, áreas externas pedem trabalho direto ao time e a resposta é criar uma entrada única. Sugestão: manter uma e trocar a outra por ponto diferente do tópico (ex.: expectativas conflitantes sobre a data de lançamento já cobertas na 97; usar critérios de priorização acordados com as áreas)."
+},
+"101": {
+"r": "B",
+"problema": ""
+},
+"102": {
+"r": "B",
+"problema": ""
+},
+"103": {
+"r": "A",
+"problema": ""
+},
+"104": {
+"r": "BD",
+"problema": ""
+},
+"105": {
+"r": "A",
+"problema": ""
+},
+"106": {
+"r": "A",
+"problema": ""
+},
+"107": {
+"r": "A",
+"problema": ""
+},
+"108": {
+"r": "C",
+"problema": ""
+},
+"109": {
+"r": "A",
+"problema": ""
+},
+"110": {
+"r": "B",
+"problema": ""
+},
+"111": {
+"r": "B",
+"problema": ""
+},
+"112": {
+"r": "AD",
+"problema": ""
+},
+"113": {
+"r": "A",
+"problema": ""
+},
+"114": {
+"r": "B",
+"problema": ""
+},
+"115": {
+"r": "D",
+"problema": ""
+},
+"116": {
+"r": "B",
+"problema": ""
+},
+"117": {
+"r": "C",
+"problema": ""
+},
+"118": {
+"r": "B",
+"problema": ""
+},
+"119": {
+"r": "B",
+"problema": ""
+},
+"120": {
+"r": "C",
+"problema": ""
+},
+"121": {
+"r": "B",
+"problema": ""
+},
+"122": {
+"r": "C",
+"problema": ""
+},
+"123": {
+"r": "B",
+"problema": ""
+},
+"124": {
+"r": "D",
+"problema": ""
+},
+"125": {
+"r": "C",
+"problema": ""
+},
+"126": {
+"r": "A",
+"problema": ""
+},
+"127": {
+"r": "C",
+"problema": ""
+},
+"128": {
+"r": "B",
+"problema": ""
+},
+"129": {
+"r": "C",
+"problema": ""
+},
+"130": {
+"r": "B",
+"problema": ""
+},
+"131": {
+"r": "BE",
+"problema": ""
+},
+"132": {
+"r": "B",
+"problema": ""
+},
+"133": {
+"r": "D",
+"problema": ""
+},
+"134": {
+"r": "B",
+"problema": ""
+},
+"135": {
+"r": "AB",
+"problema": ""
+},
+"136": {
+"r": "A",
+"problema": ""
+},
+"137": {
+"r": "C",
+"problema": "Quase repetida com a 64: nas duas, o time esconde erros por medo da reação e a resposta é segurança psicológica/tratar o erro como aprendizado. Sugestão: manter a 64 e trocar o foco da 137 para outro ponto de transferência de conhecimento (ex.: como transformar lições registradas em ações aplicadas em projetos seguintes)."
+},
+"138": {
+"r": "A",
+"problema": ""
+},
+"139": {
+"r": "D",
+"problema": ""
+},
+"140": {
+"r": "C",
+"problema": ""
+},
+"141": {
+"r": "D",
+"problema": ""
+},
+"142": {
+"r": "AE",
+"problema": ""
+},
+"143": {
+"r": "B",
+"problema": ""
+},
+"144": {
+"r": "A",
+"problema": ""
+},
+"145": {
+"r": "B",
+"problema": ""
+},
+"146": {
+"r": "C",
+"problema": ""
+},
+"147": {
+"r": "B",
+"problema": ""
+},
+"148": {
+"r": "AB",
+"problema": ""
+},
+"149": {
+"r": "C",
+"problema": ""
+},
+"150": {
+"r": "AC",
+"problema": ""
+},
+"151": {
+"r": "D",
+"problema": ""
+},
+"152": {
+"r": "C",
+"problema": ""
+},
+"153": {
+"r": "D",
+"problema": ""
+},
+"154": {
+"r": "B",
+"problema": ""
+},
+"155": {
+"r": "C",
+"problema": ""
+},
+"156": {
+"r": "BD",
+"problema": ""
+},
+"157": {
+"r": "B",
+"problema": ""
+},
+"158": {
+"r": "B",
+"problema": ""
+},
+"159": {
+"r": "A",
+"problema": ""
+},
+"160": {
+"r": "B",
+"problema": ""
+},
+"161": {
+"r": "DE",
+"problema": ""
+},
+"162": {
+"r": "C",
+"problema": ""
+},
+"163": {
+"r": "B",
+"problema": ""
+},
+"164": {
+"r": "D",
+"problema": ""
+},
+"165": {
+"r": "B",
+"problema": ""
+},
+"166": {
+"r": "AD",
+"problema": ""
+},
+"167": {
+"r": "D",
+"problema": ""
+},
+"168": {
+"r": "A",
+"problema": ""
+},
+"169": {
+"r": "B",
+"problema": ""
+},
+"170": {
+"r": "BD",
+"problema": ""
+},
+"171": {
+"r": "A",
+"problema": ""
+},
+"172": {
+"r": "AC",
+"problema": ""
+},
+"173": {
+"r": "C",
+"problema": ""
+},
+"174": {
+"r": "A",
+"problema": ""
+},
+"175": {
+"r": "C",
+"problema": ""
+},
+"176": {
+"r": "C",
+"problema": ""
+},
+"177": {
+"r": "D",
+"problema": ""
+},
+"178": {
+"r": "D",
+"problema": ""
+},
+"179": {
+"r": "A",
+"problema": ""
+},
+"180": {
+"r": "D",
+"problema": ""
+}
+}

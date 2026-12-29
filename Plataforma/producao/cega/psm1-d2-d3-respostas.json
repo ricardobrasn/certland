@@ -1,0 +1,642 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": ""
+ },
+ "7": {
+  "r": "C",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "BD",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "A",
+  "problema": ""
+ },
+ "15": {
+  "r": "A",
+  "problema": ""
+ },
+ "16": {
+  "r": "B",
+  "problema": ""
+ },
+ "17": {
+  "r": "B",
+  "problema": ""
+ },
+ "18": {
+  "r": "A",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "C",
+  "problema": ""
+ },
+ "21": {
+  "r": "CD",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "C",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": "Quase duplicata da 16 (e da primeira metade da 76): as três cobram que os Developers decidem como organizar o próprio trabalho, contra alguém que exige autorização. Resposta correta; sugestão: manter a 16 e trocar o ponto cobrado aqui. Fonte: https://scrumguides.org/scrum-guide.html"
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "A",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "D",
+  "problema": ""
+ },
+ "31": {
+  "r": "B",
+  "problema": ""
+ },
+ "32": {
+  "r": "C",
+  "problema": ""
+ },
+ "33": {
+  "r": "D",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": "Defeito de redação: a alternativa C fala em \"os sete membros\", número que o enunciado não informa. Correção: \"até que todos os membros considerem...\" ou informar no enunciado que o time tem sete pessoas. Gabarito não é afetado."
+ },
+ "36": {
+  "r": "BE",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "A",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": ""
+ },
+ "41": {
+  "r": "D",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "C",
+  "problema": ""
+ },
+ "44": {
+  "r": "AB",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "D",
+  "problema": ""
+ },
+ "48": {
+  "r": "B",
+  "problema": ""
+ },
+ "49": {
+  "r": "B",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "B",
+  "problema": ""
+ },
+ "54": {
+  "r": "A",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "CE",
+  "problema": "Defeito de redação: a alternativa A diz \"enquanto ela fala\", sem referente (\"a pessoa\" só aparece nas alternativas seguintes). Correção: \"enquanto a pessoa fala\". Gabarito não é afetado."
+ },
+ "57": {
+  "r": "B",
+  "problema": ""
+ },
+ "58": {
+  "r": "C",
+  "problema": ""
+ },
+ "59": {
+  "r": "B",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "A",
+  "problema": ""
+ },
+ "63": {
+  "r": "A",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "C",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "D",
+  "problema": "Quase duplicata da 54: nas duas o Scrum Master resolve/responde tudo e a solução é devolver a capacidade ao time. Resposta correta; sugestão: manter só uma ou mudar o ponto cobrado."
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "C",
+  "problema": ""
+ },
+ "70": {
+  "r": "C",
+  "problema": ""
+ },
+ "71": {
+  "r": "D",
+  "problema": ""
+ },
+ "72": {
+  "r": "A",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "AD",
+  "problema": ""
+ },
+ "75": {
+  "r": "CD",
+  "problema": ""
+ },
+ "76": {
+  "r": "AD",
+  "problema": ""
+ },
+ "77": {
+  "r": "BE",
+  "problema": ""
+ },
+ "78": {
+  "r": "C",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "CE",
+  "problema": ""
+ },
+ "81": {
+  "r": "D",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "C",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "CE",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "A",
+  "problema": ""
+ },
+ "89": {
+  "r": "B",
+  "problema": ""
+ },
+ "90": {
+  "r": "B",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "C",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "D",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "DE",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "B",
+  "problema": ""
+ },
+ "100": {
+  "r": "B",
+  "problema": ""
+ },
+ "101": {
+  "r": "B",
+  "problema": ""
+ },
+ "102": {
+  "r": "D",
+  "problema": ""
+ },
+ "103": {
+  "r": "A",
+  "problema": ""
+ },
+ "104": {
+  "r": "D",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "C",
+  "problema": ""
+ },
+ "107": {
+  "r": "CE",
+  "problema": ""
+ },
+ "108": {
+  "r": "A",
+  "problema": ""
+ },
+ "109": {
+  "r": "B",
+  "problema": ""
+ },
+ "110": {
+  "r": "B",
+  "problema": ""
+ },
+ "111": {
+  "r": "A",
+  "problema": ""
+ },
+ "112": {
+  "r": "C",
+  "problema": ""
+ },
+ "113": {
+  "r": "C",
+  "problema": ""
+ },
+ "114": {
+  "r": "B",
+  "problema": ""
+ },
+ "115": {
+  "r": "D",
+  "problema": ""
+ },
+ "116": {
+  "r": "A",
+  "problema": ""
+ },
+ "117": {
+  "r": "A",
+  "problema": ""
+ },
+ "118": {
+  "r": "BE",
+  "problema": ""
+ },
+ "119": {
+  "r": "B",
+  "problema": ""
+ },
+ "120": {
+  "r": "B",
+  "problema": ""
+ },
+ "121": {
+  "r": "C",
+  "problema": ""
+ },
+ "122": {
+  "r": "C",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "D",
+  "problema": ""
+ },
+ "125": {
+  "r": "B",
+  "problema": ""
+ },
+ "126": {
+  "r": "A",
+  "problema": ""
+ },
+ "127": {
+  "r": "A",
+  "problema": ""
+ },
+ "128": {
+  "r": "D",
+  "problema": ""
+ },
+ "129": {
+  "r": "A",
+  "problema": ""
+ },
+ "130": {
+  "r": "BC",
+  "problema": ""
+ },
+ "131": {
+  "r": "B",
+  "problema": ""
+ },
+ "132": {
+  "r": "D",
+  "problema": ""
+ },
+ "133": {
+  "r": "B",
+  "problema": ""
+ },
+ "134": {
+  "r": "A",
+  "problema": ""
+ },
+ "135": {
+  "r": "B",
+  "problema": ""
+ },
+ "136": {
+  "r": "A",
+  "problema": ""
+ },
+ "137": {
+  "r": "D",
+  "problema": ""
+ },
+ "138": {
+  "r": "BC",
+  "problema": ""
+ },
+ "139": {
+  "r": "B",
+  "problema": ""
+ },
+ "140": {
+  "r": "C",
+  "problema": ""
+ },
+ "141": {
+  "r": "A",
+  "problema": ""
+ },
+ "142": {
+  "r": "D",
+  "problema": ""
+ },
+ "143": {
+  "r": "C",
+  "problema": ""
+ },
+ "144": {
+  "r": "A",
+  "problema": ""
+ },
+ "145": {
+  "r": "B",
+  "problema": ""
+ },
+ "146": {
+  "r": "AB",
+  "problema": ""
+ },
+ "147": {
+  "r": "A",
+  "problema": ""
+ },
+ "148": {
+  "r": "D",
+  "problema": ""
+ },
+ "149": {
+  "r": "A",
+  "problema": ""
+ },
+ "150": {
+  "r": "A",
+  "problema": ""
+ },
+ "151": {
+  "r": "C",
+  "problema": ""
+ },
+ "152": {
+  "r": "B",
+  "problema": ""
+ },
+ "153": {
+  "r": "C",
+  "problema": ""
+ },
+ "154": {
+  "r": "A",
+  "problema": ""
+ },
+ "155": {
+  "r": "B",
+  "problema": ""
+ },
+ "156": {
+  "r": "BD",
+  "problema": ""
+ },
+ "157": {
+  "r": "B",
+  "problema": ""
+ },
+ "158": {
+  "r": "C",
+  "problema": ""
+ },
+ "159": {
+  "r": "B",
+  "problema": "Quase duplicata da 132: as duas cobram que entregar volume/pedidos não equivale a gerar valor. Resposta correta; sugestão: manter só uma ou mudar o ponto cobrado."
+ },
+ "160": {
+  "r": "AC",
+  "problema": ""
+ }
+}

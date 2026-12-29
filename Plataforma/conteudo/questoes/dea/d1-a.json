@@ -1,0 +1,855 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Um stream provisionado do Kinesis Data Streams tem quatro consumidores que usam `GetRecords`. Depois da entrada do quarto, todos recebem `ReadProvisionedThroughputExceeded`, embora a escrita ocupe só metade da capacidade. Cada consumidor precisa ler com latência baixa e sem afetar os outros. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Registrar os consumidores com enhanced fan-out e ler por `SubscribeToShard`",
+    "Cada consumidor registrado recebe até 2 MB/s por shard só para ele, com entrega por push."
+   ],
+   [
+    "Aumentar a retenção do stream para sete dias e reiniciar os consumidores",
+    "Retenção define por quanto tempo os dados ficam guardados, não a vazão de leitura."
+   ],
+   [
+    "Aumentar o intervalo entre as chamadas `GetRecords` de cada consumidor",
+    "Reduz as chamadas, mas aumenta a latência e mantém os 2 MB/s divididos entre todos."
+   ],
+   [
+    "Trocar a chave de partição por um valor aleatório em todos os produtores",
+    "A escrita não está desequilibrada; o gargalo é a leitura compartilhada do shard."
+   ]
+  ],
+  "resolver": "A escrita está folgada e o erro é de leitura. No modo compartilhado, os consumidores disputam os mesmos 2 MB/s por shard; vazão dedicada exige enhanced fan-out.",
+  "executar": [
+   "Registre cada consumidor: `aws kinesis register-stream-consumer --stream-arn ARN_DO_STREAM --consumer-name NOME`.",
+   "Atualize a aplicação para a KCL com enhanced fan-out.",
+   "Acompanhe `SubscribeToShardEvent.MillisBehindLatest` no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Sensores enviarão 6.000 registros por segundo de 0,5 KB cada a um stream provisionado do Kinesis Data Streams, com chaves bem distribuídas. Haverá um único consumidor. Qual é o menor número de shards que suporta a gravação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "6 shards",
+    "O limite de 1.000 registros por segundo por shard é atingido antes do limite de 1 MB/s."
+   ],
+   [
+    "3 shards",
+    "Atende aos cerca de 3 MB/s, mas ultrapassa 1.000 registros por segundo em cada shard."
+   ],
+   [
+    "2 shards",
+    "Considera 2 MB/s por shard, que é o limite de leitura, e não o de gravação."
+   ],
+   [
+    "12 shards",
+    "Suporta a carga, mas é o dobro do necessário e custa mais."
+   ]
+  ],
+  "resolver": "Calcule os dois limites de escrita e use o maior. Por volume, 3 MB/s pedem 3 shards; por quantidade, 6.000 registros pedem 6.",
+  "executar": [
+   "Calcule `max(MB_por_segundo / 1, registros_por_segundo / 1000)` e arredonde para cima.",
+   "Crie o stream: `aws kinesis create-stream --stream-name sensores --shard-count 6`.",
+   "Observe `WriteProvisionedThroughputExceeded` durante o teste de carga."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um stream com 20 shards rejeita gravações por excesso de vazão, mas o uso total está em 25%. Os produtores usam o código do país como chave de partição, e 80% dos eventos são do Brasil. A ordem só importa dentro de cada pedido. Qual é a correção mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o identificador do pedido como chave de partição",
+    "A chave de alta cardinalidade espalha a carga e mantém a ordem dentro de cada pedido."
+   ],
+   [
+    "Dobrar a quantidade de shards e manter o país como chave",
+    "Registros com a mesma chave continuam indo para um único shard, que segue saturado."
+   ],
+   [
+    "Usar uma chave fixa para que a ordem global seja mantida",
+    "Todos os registros iriam para um só shard, o que agrava o problema."
+   ],
+   [
+    "Ativar o enhanced fan-out para todos os consumidores do stream",
+    "Esse recurso amplia a leitura; o erro acontece na gravação."
+   ]
+  ],
+  "resolver": "Uso total baixo com rejeição indica shard quente. A causa é a chave com poucos valores, e a ordem exigida mostra qual chave usar.",
+  "executar": [
+   "Ative métricas por shard: `aws kinesis enable-enhanced-monitoring --stream-name NOME --shard-level-metrics IncomingBytes IncomingRecords`.",
+   "Altere o `PartitionKey` do produtor para o identificador do pedido.",
+   "Compare a distribuição entre shards depois da mudança."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um produtor chama `PutRecords` com lotes de 500 registros no Kinesis Data Streams. A chamada retorna HTTP 200, mas parte dos registros não aparece no stream. O que o código deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Verificar `FailedRecordCount` e reenviar só os registros que falharam",
+    "`PutRecords` pode ter sucesso parcial; cada item da resposta informa o próprio erro."
+   ],
+   [
+    "Reenviar o lote inteiro sempre que `FailedRecordCount` for maior que zero",
+    "Recupera os que falharam, mas duplica os que já foram gravados."
+   ],
+   [
+    "Tratar somente respostas diferentes de 200, pois elas indicam falha",
+    "A falha parcial vem justamente em uma resposta com código 200."
+   ],
+   [
+    "Reduzir os lotes para 250 registros, o que torna a gravação atômica",
+    "A operação não é atômica com nenhum tamanho de lote."
+   ]
+  ],
+  "resolver": "HTTP 200 com registros faltando aponta para falha parcial. A resposta traz um resultado por registro, na mesma ordem do envio.",
+  "executar": [
+   "Percorra `response['Records']` e separe os itens que têm `ErrorCode`.",
+   "Reenvie esse subconjunto com espera exponencial e variação aleatória.",
+   "Registre uma métrica com a quantidade de reenvios."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um produtor em Java grava milhões de registros de 100 bytes por minuto no Kinesis Data Streams e esgota o limite de registros por shard, com pouco uso em bytes. A aplicação tolera algumas centenas de milissegundos de atraso no envio. Como aproveitar melhor os shards existentes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar a Kinesis Producer Library com agregação de registros",
+    "A KPL junta vários registros de usuário em um registro do Kinesis e aproveita melhor o limite em bytes."
+   ],
+   [
+    "Trocar `PutRecords` por chamadas `PutRecord` em paralelo",
+    "Aumenta as chamadas de rede e não reduz a contagem de registros por shard."
+   ],
+   [
+    "Reduzir a retenção do stream ao mínimo de 24 horas",
+    "A retenção não altera o limite de gravação por shard."
+   ],
+   [
+    "Comprimir cada registro com GZIP antes do envio ao stream",
+    "O volume já é baixo; o limite atingido é o de quantidade de registros."
+   ]
+  ],
+  "resolver": "O gargalo é a contagem, não o volume. Agregar registros pequenos troca um pouco de latência por melhor uso de cada shard.",
+  "executar": [
+   "Inclua a KPL no projeto e mantenha `AggregationEnabled=true`.",
+   "Ajuste `RecordMaxBufferedTime` ao atraso tolerado.",
+   "Confirme que os consumidores desagregam os registros; a KCL faz isso sozinha."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação com a Kinesis Client Library atrasa a leitura do stream. Os trabalhadores têm CPU livre e o stream não registra excesso de leitura, mas os logs mostram `ProvisionedThroughputExceededException` nas gravações de checkpoint. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A capacidade da tabela do DynamoDB usada pela KCL",
+    "A KCL guarda leases e checkpoints nessa tabela; sem capacidade, os checkpoints falham."
+   ],
+   [
+    "A quantidade de shards do stream de origem",
+    "O stream não está limitado; mais shards criariam ainda mais leases para gravar."
+   ],
+   [
+    "O tipo de instância usado pelos trabalhadores",
+    "Há CPU livre, portanto instâncias maiores não resolvem."
+   ],
+   [
+    "O período de retenção configurado no stream",
+    "Retenção não interfere na gravação de checkpoints."
+   ]
+  ],
+  "resolver": "A pista é o erro ocorrer no checkpoint. A KCL controla o progresso em uma tabela do DynamoDB, que tem limites próprios.",
+  "executar": [
+   "Localize a tabela com o nome da aplicação KCL no console do DynamoDB.",
+   "Mude para sob demanda: `aws dynamodb update-table --table-name NOME_DA_APLICACAO --billing-mode PAY_PER_REQUEST`.",
+   "Evite gravar um checkpoint a cada registro; grave por lote."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um erro de cálculo em um consumidor do Kinesis Data Streams foi descoberto três dias depois. A equipe quer corrigir o código e reprocessar os eventos a partir do instante da falha, sem pedir nada aos produtores. Quais condições tornam isso possível? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Retenção do stream configurada para mais de três dias antes do incidente",
+    "O padrão é de 24 horas; os dados só estão disponíveis se a retenção já cobria o período."
+   ],
+   [
+    "Leitura iniciada com um iterador do tipo `AT_TIMESTAMP`",
+    "Esse tipo de iterador começa a leitura no instante informado."
+   ],
+   [
+    "Leitura iniciada com um iterador do tipo `LATEST`",
+    "`LATEST` lê apenas o que chegar depois da criação do iterador."
+   ],
+   [
+    "Aumento da retenção logo depois da descoberta do erro",
+    "Aumentar a retenção não recupera registros que já expiraram."
+   ],
+   [
+    "Divisão dos shards para recriar os registros já lidos",
+    "O resharding muda a capacidade e não recria dados."
+   ]
+  ],
+  "resolver": "Para repetir a leitura, os dados precisam existir e o consumidor precisa voltar no tempo. São a retenção e a posição inicial.",
+  "executar": [
+   "Aumente a retenção: `aws kinesis increase-stream-retention-period --stream-name NOME --retention-period-hours 168`.",
+   "Obtenha o iterador: `aws kinesis get-shard-iterator --stream-name NOME --shard-id SHARD --shard-iterator-type AT_TIMESTAMP --timestamp DATA_HORA`.",
+   "Garanta que a gravação no destino seja idempotente antes de reprocessar."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação gera eventos JSON que devem chegar ao S3 com até alguns minutos de atraso. Não há outros consumidores nem necessidade de reler os eventos no stream. A equipe não quer escrever consumidores nem gerenciar capacidade. Qual opção atende com menor esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar os eventos direto ao Amazon Data Firehose, com o S3 como destino",
+    "O Firehose agrupa e entrega no S3 sem consumidor nem shards para administrar."
+   ],
+   [
+    "Enviar os eventos ao Kinesis Data Streams e gravar no S3 com uma aplicação KCL",
+    "Funciona, mas exige escrever e operar o consumidor."
+   ],
+   [
+    "Enviar os eventos ao Amazon MSK e configurar um conector de S3 no MSK Connect",
+    "Atende, mas acrescenta cluster e conector que o cenário não pede."
+   ],
+   [
+    "Gravar cada evento como um objeto no S3 com `PutObject` a partir da aplicação",
+    "Cria uma enorme quantidade de objetos pequenos e um custo alto de requisições."
+   ]
+  ],
+  "resolver": "Destino único, tolerância de minutos e nada de código de consumo descrevem o Firehose com gravação direta.",
+  "executar": [
+   "No console do Amazon Data Firehose, crie um stream com origem Direct PUT e destino Amazon S3.",
+   "Envie um teste: `aws firehose put-record --delivery-stream-name NOME --record file://registro.json`.",
+   "Confira os objetos no prefixo configurado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um fluxo do Amazon Data Firehose recebe linhas em CSV e deve gravar arquivos Parquet no S3. A conversão de formato foi ativada, mas os registros vão para o prefixo de erro. O que falta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma função do Lambda que transforme cada linha CSV em JSON",
+    "A conversão nativa lê JSON; outros formatos precisam ser transformados antes pelo Lambda."
+   ],
+   [
+    "Um crawler do Glue que catalogue os arquivos Parquet gravados",
+    "O crawler atua depois da gravação e não corrige a entrada."
+   ],
+   [
+    "Um buffer maior para o Firehose montar grupos de linhas do Parquet",
+    "O tamanho do buffer não faz o serviço interpretar CSV."
+   ],
+   [
+    "Um classificador CSV do Glue associado à tabela de esquema",
+    "O Firehose usa um desserializador JSON e não usa classificadores do Glue."
+   ]
+  ],
+  "resolver": "A conversão nativa do Firehose parte de JSON para Parquet ou ORC. Como a entrada é CSV, falta a etapa intermediária.",
+  "executar": [
+   "Crie a função com o modelo de transformação do Firehose e devolva JSON em base64.",
+   "Ative Transform source records e Convert record format no fluxo.",
+   "Selecione a tabela do Glue que define o esquema.",
+   "Analise os objetos do prefixo de erro para confirmar a causa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Eventos JSON de vários clientes chegam a um único fluxo do Amazon Data Firehose. No S3, eles devem ficar em prefixos separados por `customer_id`, campo presente no próprio evento. Qual recurso faz isso sem um job posterior?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Particionamento dinâmico com extração da chave por expressão JQ",
+    "O Firehose extrai o campo do registro e usa o valor no prefixo de destino."
+   ],
+   [
+    "Prefixo personalizado com o espaço de nomes `timestamp`",
+    "Esse espaço de nomes só usa a data de chegada, não campos do evento."
+   ],
+   [
+    "Notificação de eventos do S3 que mova cada objeto entregue",
+    "O objeto entregue mistura clientes; seria preciso separar o conteúdo com código."
+   ],
+   [
+    "Um crawler do Glue configurado para criar partições",
+    "O crawler registra partições que já existem e não reorganiza os arquivos."
+   ]
+  ],
+  "resolver": "A separação depende de um valor dentro do registro e deve ocorrer na entrega. Esse é o papel do particionamento dinâmico.",
+  "executar": [
+   "Ative Dynamic partitioning ao criar o fluxo e informe a expressão `.customer_id`.",
+   "Defina o prefixo `clientes/!{partitionKeyFromQuery:customer_id}/`.",
+   "Configure o prefixo de erros e acompanhe a métrica `PartitionCount`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um fluxo do Amazon Data Firehose entrega ao S3 milhares de arquivos de poucos KB por dia, e as consultas do Athena ficaram lentas. O painel que usa esses dados é atualizado a cada hora. Qual ajuste é o mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar o tamanho e o intervalo do buffer de entrega",
+    "Com mais tempo e volume acumulados, cada entrega gera menos arquivos e maiores."
+   ],
+   [
+    "Diminuir o intervalo do buffer para entregar com mais frequência",
+    "Entregas mais frequentes criam ainda mais arquivos pequenos."
+   ],
+   [
+    "Ativar a compactação GZIP e manter os mesmos valores de buffer",
+    "Os arquivos ficam menores e a quantidade continua a mesma."
+   ],
+   [
+    "Ativar o particionamento dinâmico por minuto da ocorrência",
+    "Dividir por minuto fragmenta ainda mais os dados."
+   ]
+  ],
+  "resolver": "Atualização horária dá folga para acumular mais dados. O Firehose entrega quando o tamanho ou o tempo do buffer é atingido.",
+  "executar": [
+   "Edite o fluxo em Destination settings > Buffer hints.",
+   "Suba o intervalo até o limite aceito pelo painel, por exemplo 900 segundos.",
+   "Compare o tamanho médio dos objetos: `aws s3 ls s3://BUCKET/PREFIXO/ --recursive --summarize`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função do Lambda transforma registros em um fluxo do Amazon Data Firehose. Eventos de teste devem ser descartados sem ir para o destino nem para o prefixo de erro. O que a função deve devolver para eles?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O mesmo `recordId` com `result` igual a `Dropped`",
+    "`Dropped` indica descarte intencional, e o Firehose considera o registro tratado."
+   ],
+   [
+    "O mesmo `recordId` com `result` igual a `ProcessingFailed`",
+    "Marca falha de transformação, e o registro é enviado ao prefixo de erro."
+   ],
+   [
+    "Uma lista de resposta sem os registros de teste",
+    "A ausência do `recordId` na resposta é tratada como falha de transformação."
+   ],
+   [
+    "Uma exceção, para que o Firehose ignore o registro",
+    "A exceção faz o lote inteiro falhar e ser repetido."
+   ]
+  ],
+  "resolver": "Todo registro recebido tem de voltar com seu `recordId` e um resultado. Entre `Ok`, `Dropped` e `ProcessingFailed`, só um representa descarte proposital.",
+  "executar": [
+   "Crie a função a partir do modelo de processamento do Firehose.",
+   "Devolva `{\"recordId\": id, \"result\": \"Dropped\", \"data\": dado}` para os testes.",
+   "Teste com o evento de exemplo do Firehose no console do Lambda."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa usa Apache Kafka em servidores próprios, com produtores e consumidores escritos para a API do Kafka. Ela quer migrar para a AWS sem reescrever essas aplicações e sem dimensionar brokers, pois a carga varia muito. Qual serviço escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon MSK Serverless",
+    "Mantém a API do Kafka e ajusta a capacidade sem administração de brokers."
+   ],
+   [
+    "Kinesis Data Streams sob demanda",
+    "Escala sozinho, mas usa outra API e exige mudar as aplicações."
+   ],
+   [
+    "Amazon MSK com brokers provisionados",
+    "Mantém a API, mas a equipe ainda define tipo e número de brokers."
+   ],
+   [
+    "Amazon MQ com um broker gerenciado",
+    "Oferece ActiveMQ e RabbitMQ, que não são compatíveis com clientes Kafka."
+   ]
+  ],
+  "resolver": "São duas restrições: compatibilidade com Kafka e ausência de dimensionamento. Só uma opção atende às duas.",
+  "executar": [
+   "Crie o cluster em Amazon MSK > Clusters > Create cluster > Serverless.",
+   "Obtenha os endereços: `aws kafka get-bootstrap-brokers --cluster-arn ARN_DO_CLUSTER`.",
+   "Configure os clientes para autenticação do IAM."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe precisa copiar continuamente tópicos do Amazon MSK para o OpenSearch com um conector do Kafka Connect que já usa em outro ambiente. Ela não quer manter instâncias para executar o conector. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "MSK Connect, com o conector enviado como plugin personalizado",
+    "Executa conectores do Kafka Connect em trabalhadores gerenciados que podem escalar."
+   ],
+   [
+    "MSK Replicator, com o domínio do OpenSearch como destino",
+    "O Replicator copia dados entre clusters do MSK, não para o OpenSearch."
+   ],
+   [
+    "Amazon AppFlow, com o tópico do Kafka cadastrado como origem",
+    "O AppFlow integra aplicações SaaS e não executa conectores do Kafka."
+   ],
+   [
+    "Amazon EC2 com Auto Scaling, executando o conector em modo distribuído",
+    "Funciona, mas obriga a equipe a manter instâncias."
+   ]
+  ],
+  "resolver": "A equipe já tem um conector do Kafka Connect e quer só o ambiente gerenciado para rodá-lo.",
+  "executar": [
+   "Envie o pacote do conector ao S3.",
+   "Em Amazon MSK > MSK Connect, crie o plugin e depois o conector.",
+   "Defina o escalonamento automático e envie os logs ao CloudWatch."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um tópico do Kafka no Amazon MSK tem 6 partições e um grupo de 6 consumidores que não acompanha a produção. A equipe subiu mais 6 consumidores no mesmo grupo, mas o atraso não caiu. Por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cada partição é lida por só um consumidor do grupo; os 6 novos ficaram ociosos",
+    "O paralelismo do grupo é limitado pela quantidade de partições."
+   ],
+   [
+    "Consumidores novos precisam de um grupo próprio para dividir a mesma leitura",
+    "Um segundo grupo leria todas as mensagens de novo, sem dividir o trabalho."
+   ],
+   [
+    "O MSK limita cada grupo a 6 consumidores por broker do cluster",
+    "Esse limite não existe; o que restringe é o número de partições."
+   ],
+   [
+    "Os consumidores novos só leem mensagens gravadas antes de sua entrada",
+    "No rebalanceamento, eles poderiam assumir partições a partir do último offset."
+   ]
+  ],
+  "resolver": "Seis partições e doze consumidores no mesmo grupo: a metade não recebe partição. É preciso ter mais partições ou consumir mais rápido.",
+  "executar": [
+   "Veja a atribuição: `kafka-consumer-groups.sh --bootstrap-server BROKERS --describe --group GRUPO`.",
+   "Aumente as partições: `kafka-topics.sh --bootstrap-server BROKERS --alter --topic TOPICO --partitions 12`.",
+   "Lembre que a mudança altera o mapeamento entre chaves e partições."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um pipeline precisa reagir a alterações em uma tabela do DynamoDB e comparar o preço antigo com o novo de cada produto. Quem processa é uma função do Lambda. Como configurar o DynamoDB Streams?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Com o tipo de exibição `NEW_AND_OLD_IMAGES`",
+    "O registro traz o item antes e depois da alteração, o que permite comparar."
+   ],
+   [
+    "Com o tipo de exibição `NEW_IMAGE`",
+    "Traz só o item depois da alteração, sem o preço antigo."
+   ],
+   [
+    "Com o tipo de exibição `KEYS_ONLY`, consultando a tabela",
+    "A consulta devolve o valor atual; o antigo já foi substituído."
+   ],
+   [
+    "Com o tipo de exibição `OLD_IMAGE`, consultando a tabela",
+    "A leitura posterior pode trazer uma alteração ainda mais recente e errar a comparação."
+   ]
+  ],
+  "resolver": "A comparação precisa dos dois estados da mesma alteração. Só um tipo de exibição leva ambos no registro.",
+  "executar": [
+   "Ative: `aws dynamodb update-table --table-name produtos --stream-specification StreamEnabled=true,StreamViewType=NEW_AND_OLD_IMAGES`.",
+   "Crie o mapeamento: `aws lambda create-event-source-mapping --function-name NOME --event-source-arn ARN_DO_STREAM --starting-position LATEST`.",
+   "Compare `dynamodb.OldImage` e `dynamodb.NewImage` no código."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "As alterações de uma tabela do DynamoDB devem alimentar cinco aplicações e ficar disponíveis para reprocessamento por sete dias. O DynamoDB Streams já está em uso, mas não atende. Qual mudança resolve com pouco código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o envio da tabela para o Kinesis Data Streams com retenção de sete dias",
+    "A integração é nativa, e o Kinesis aceita retenção maior e mais consumidores."
+   ],
+   [
+    "Aumentar a retenção do DynamoDB Streams da tabela para sete dias",
+    "A retenção do DynamoDB Streams é fixa em 24 horas."
+   ],
+   [
+    "Ativar o TTL na tabela para guardar as alterações por sete dias",
+    "O TTL apaga itens vencidos e não guarda histórico de alterações."
+   ],
+   [
+    "Agendar exportações completas diárias da tabela para o S3",
+    "Cada exportação é uma foto da tabela, sem todas as alterações entre elas."
+   ]
+  ],
+  "resolver": "Sete dias ultrapassam as 24 horas do DynamoDB Streams, e cinco leitores pedem fan-out. A integração com o Kinesis cobre os dois pontos.",
+  "executar": [
+   "Ative: `aws dynamodb enable-kinesis-streaming-destination --table-name NOME --stream-arn ARN_DO_STREAM`.",
+   "Ajuste a retenção do stream para 168 horas.",
+   "Trate duplicatas e ordenação com `ApproximateCreationDateTime`, pois a integração pode repetir registros."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Toda noite, o conteúdo de uma tabela do DynamoDB com 3 TB precisa ir para o data lake no S3. Um `Scan` está consumindo a capacidade de leitura e afetando a aplicação. Como fazer a carga sem esse impacto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar a exportação para o S3, com a recuperação pontual ativada",
+    "A exportação lê do backup contínuo e não consome capacidade de leitura da tabela."
+   ],
+   [
+    "Usar o `Scan` paralelo com vários segmentos durante a noite",
+    "Termina antes, mas consome capacidade com mais intensidade."
+   ],
+   [
+    "Criar um índice secundário global e executar o `Scan` nele",
+    "Duplica dados e custo, e a leitura completa continua sendo cobrada."
+   ],
+   [
+    "Ativar o DynamoDB Accelerator e executar o `Scan` pelo cluster",
+    "O cache não elimina a leitura inicial dos 3 TB na tabela."
+   ]
+  ],
+  "resolver": "O problema é a leitura consumir a capacidade da tabela. A exportação nativa trabalha a partir dos dados da recuperação pontual.",
+  "executar": [
+   "Ative: `aws dynamodb update-continuous-backups --table-name NOME --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true`.",
+   "Exporte: `aws dynamodb export-table-to-point-in-time --table-arn ARN --s3-bucket BUCKET --export-format DYNAMODB_JSON`.",
+   "Avalie a exportação incremental para as noites seguintes."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um banco Oracle local de 800 GB deve ser copiado para o data lake no S3 e, depois, manter as alterações chegando com poucos minutos de atraso. O banco precisa continuar em uso. Que tipo de tarefa do AWS DMS configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Carga completa com replicação contínua (CDC)",
+    "Copia os dados existentes e segue aplicando as alterações lidas dos logs."
+   ],
+   [
+    "Somente carga completa, repetida a cada hora",
+    "Recopia 800 GB a cada ciclo e não atinge poucos minutos de atraso."
+   ],
+   [
+    "Somente CDC, iniciada na data de hoje",
+    "Traz as próximas alterações, mas deixa de fora os dados já existentes."
+   ],
+   [
+    "Somente carga completa, com validação de dados",
+    "A validação compara os dados e não replica alterações posteriores."
+   ]
+  ],
+  "resolver": "São duas necessidades: base inicial e alterações contínuas, com o banco em uso. O DMS tem um tipo de tarefa que reúne as duas.",
+  "executar": [
+   "Crie os endpoints de origem Oracle e de destino S3 no console do DMS.",
+   "Escolha Migrate existing data and replicate ongoing changes na tarefa.",
+   "Use `dataFormat=parquet` nas configurações do endpoint do S3.",
+   "Acompanhe `CDCLatencySource` e `CDCLatencyTarget`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tarefa do AWS DMS com CDC a partir de um Amazon RDS para MySQL conclui a carga completa, mas falha ao iniciar a replicação contínua. O que verificar na origem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Se `binlog_format` está definido como `ROW`",
+    "O CDC do DMS para MySQL precisa do log binário no formato de linhas."
+   ],
+   [
+    "Se os backups automáticos estão ativados na instância",
+    "No RDS para MySQL, o log binário só é gerado com backups automáticos ativos."
+   ],
+   [
+    "Se a instância está configurada em Multi-AZ",
+    "Multi-AZ trata de disponibilidade e não é requisito do CDC."
+   ],
+   [
+    "Se há uma réplica de leitura para uso exclusivo do DMS",
+    "O DMS pode ler da instância principal; a réplica não é obrigatória."
+   ],
+   [
+    "Se o Performance Insights está ativado na instância",
+    "Ele mede desempenho e não tem relação com a captura de alterações."
+   ]
+  ],
+  "resolver": "A carga completa usa consultas comuns; o CDC depende do log binário. Verifique se ele existe e se está no formato certo.",
+  "executar": [
+   "No grupo de parâmetros do RDS, defina `binlog_format` como `ROW`.",
+   "Confirme que o período de retenção de backup é maior que zero.",
+   "Aumente a retenção: `CALL mysql.rds_set_configuration('binlog retention hours', 24);`.",
+   "Reinicie a tarefa do DMS."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tarefa do AWS DMS migra uma tabela com uma coluna de documentos. O maior tem 40 KB, mas a tarefa está em modo LOB completo e avança muito devagar. Como acelerar sem perder conteúdo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o modo LOB limitado, com tamanho máximo acima de 40 KB",
+    "O modo limitado carrega os LOBs em bloco, e o limite cobre o maior documento."
+   ],
+   [
+    "Usar o modo LOB limitado, com tamanho máximo de 16 KB",
+    "Fica rápido, mas trunca os documentos maiores que 16 KB."
+   ],
+   [
+    "Manter o modo LOB completo e reduzir o tamanho dos blocos",
+    "Mais idas ao banco para cada documento deixam a carga ainda mais lenta."
+   ],
+   [
+    "Remover a coluna com uma regra de transformação",
+    "Acelera porque deixa de migrar os documentos, que são necessários."
+   ]
+  ],
+  "resolver": "O tamanho máximo é conhecido e pequeno. O modo limitado é mais rápido, desde que o limite seja maior que o maior LOB.",
+  "executar": [
+   "Meça o maior valor na origem com `SELECT MAX(LENGTH(coluna)) FROM tabela`.",
+   "Em Task settings, escolha Limited LOB mode e informe, por exemplo, 64 KB.",
+   "Ative a validação de dados e confira o resultado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "As alterações de um banco PostgreSQL devem chegar em segundos a três aplicações de streaming distintas, que podem precisar reler as últimas horas. Qual arquitetura com o AWS DMS atende melhor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma tarefa de CDC com o Kinesis Data Streams como destino",
+    "O stream guarda as alterações e permite que várias aplicações leiam e releiam."
+   ],
+   [
+    "Três tarefas de CDC, uma gravando no banco de cada aplicação",
+    "Multiplica a leitura do log na origem e não oferece releitura."
+   ],
+   [
+    "Uma tarefa de CDC com o S3 como destino e um crawler por hora",
+    "O crawler por hora não atende ao requisito de segundos."
+   ],
+   [
+    "Uma tarefa de carga completa com o Kinesis Data Streams como destino",
+    "A carga completa envia os dados existentes, mas não as alterações seguintes."
+   ]
+  ],
+  "resolver": "Várias aplicações, segundos de atraso e releitura pedem um stream entre o DMS e os consumidores.",
+  "executar": [
+   "Crie o endpoint de destino do tipo Kinesis com o ARN do stream e uma função do IAM.",
+   "Escolha a chave de partição, por exemplo `primary-key`, no mapeamento de objetos.",
+   "Defina a retenção do stream conforme a janela de releitura."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um banco SQL Server tem 400 tabelas, mas o data lake só precisa das tabelas do esquema `vendas` e apenas dos pedidos com data a partir de 2025. Como limitar o que o AWS DMS transfere?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Regras de seleção no mapeamento de tabelas, com filtro na coluna de data",
+    "As regras escolhem esquema e tabelas, e o filtro restringe as linhas na origem."
+   ],
+   [
+    "Regras de transformação que renomeiem as tabelas indesejadas",
+    "Renomear não impede que as tabelas sejam transferidas."
+   ],
+   [
+    "Uma política de ciclo de vida que apague do S3 o que não é necessário",
+    "Os dados seriam transferidos e gravados antes de serem apagados."
+   ],
+   [
+    "Uma instância de replicação menor, com menos memória e armazenamento",
+    "O tamanho da instância muda o desempenho, não o conteúdo transferido."
+   ]
+  ],
+  "resolver": "É uma restrição do que sai da origem, por esquema e por linha. No DMS, isso fica no mapeamento de tabelas.",
+  "executar": [
+   "Na tarefa, abra Table mappings e crie uma regra de seleção para o esquema `vendas`.",
+   "Adicione um filtro de origem na coluna de data com o operador `gte`.",
+   "Confira em Table statistics quais tabelas foram carregadas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O time comercial quer que os registros novos ou alterados do Salesforce cheguem ao S3 a cada hora, já em Parquet e sem código. Qual serviço configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon AppFlow, com fluxo agendado e transferência incremental",
+    "Tem conector do Salesforce, agendamento e saída em Parquet no S3."
+   ],
+   [
+    "AWS DataSync, com uma tarefa agendada a cada hora",
+    "O DataSync copia arquivos e objetos, não registros de aplicações SaaS."
+   ],
+   [
+    "AWS DMS, com o Salesforce como endpoint de origem",
+    "O DMS trabalha com bancos de dados e não tem o Salesforce como origem."
+   ],
+   [
+    "AWS Lambda agendado, chamando a API do Salesforce",
+    "Funciona, mas exige escrever e manter o código da integração."
+   ]
+  ],
+  "resolver": "Origem SaaS, incremental, agendado e sem código: é o caso de uso do AppFlow.",
+  "executar": [
+   "No console do Amazon AppFlow, crie uma conexão com o Salesforce.",
+   "Crie o fluxo, escolha Run flow on schedule e Incremental transfer.",
+   "Selecione o S3 como destino e Parquet como formato."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Analistas consultam no Amazon Redshift os pedidos gravados no Aurora MySQL. Hoje há um pipeline de ETL próprio que falha com frequência. A equipe quer os dados quase em tempo real, sem manter pipeline e sem carregar o Aurora com consultas analíticas. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma integração zero-ETL do Aurora com o Amazon Redshift",
+    "Replica as transações para o Redshift em quase tempo real, sem pipeline próprio."
+   ],
+   [
+    "Uma consulta federada do Redshift ao endpoint do Aurora",
+    "Não há pipeline, mas as consultas são executadas contra o próprio Aurora."
+   ],
+   [
+    "Um job do AWS Glue que leia as tabelas por JDBC a cada hora",
+    "Continua sendo um pipeline para manter e tem atraso de uma hora."
+   ],
+   [
+    "Uma exportação de snapshot do Aurora para o S3 todos os dias",
+    "O atraso seria de um dia, e ainda faltaria carregar o Redshift."
+   ]
+  ],
+  "resolver": "Os três requisitos eliminam os jobs e a consulta federada. Sobra a replicação gerenciada entre os dois serviços.",
+  "executar": [
+   "Ajuste os parâmetros do cluster do Aurora exigidos pela integração.",
+   "No console do RDS, abra Zero-ETL integrations e crie a integração com o Redshift como destino.",
+   "No Redshift, crie o banco a partir da integração: `CREATE DATABASE vendas FROM INTEGRATION 'ID_DA_INTEGRACAO';`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Parceiros gravam arquivos em um prefixo do S3 em horários imprevisíveis. Cada arquivo novo deve ser carregado uma única vez em uma tabela do Amazon Redshift, sem Lambda nem orquestrador. Qual recurso atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma integração de eventos do S3 com um `COPY JOB` automático",
+    "O Redshift detecta arquivos novos, executa o `COPY` e controla o que já foi carregado."
+   ],
+   [
+    "Uma consulta agendada que execute `COPY` do prefixo a cada 5 minutos",
+    "Cada execução recarregaria todos os arquivos do prefixo e geraria duplicatas."
+   ],
+   [
+    "Uma tabela externa do Redshift Spectrum sobre o prefixo do S3",
+    "Permite consultar os arquivos, mas não os carrega na tabela."
+   ],
+   [
+    "Uma view materializada de ingestão em streaming sobre o bucket",
+    "A ingestão em streaming lê do Kinesis ou do Kafka, não de um bucket."
+   ]
+  ],
+  "resolver": "Carregar uma vez, na chegada e sem infraestrutura extra corresponde à cópia automática a partir do S3.",
+  "executar": [
+   "Crie a integração em Amazon Redshift > S3 event integrations.",
+   "Crie o job: `COPY tabela FROM 's3://BUCKET/PREFIXO/' IAM_ROLE 'ARN' FORMAT CSV JOB CREATE nome_job AUTO ON;`.",
+   "Consulte `SYS_COPY_JOB` para acompanhar."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma view materializada do Amazon Redshift faz ingestão em streaming de JSON do Kinesis. Ela extrai 30 campos com `JSON_EXTRACT_PATH_TEXT`, e a atualização está cada vez mais lenta. O que melhora o desempenho da ingestão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar o registro como `SUPER` com `JSON_PARSE` e extrair os campos depois",
+    "O JSON é interpretado uma só vez, em vez de uma vez para cada coluna extraída."
+   ],
+   [
+    "Criar 30 views materializadas, cada uma com um campo extraído",
+    "Cada view leria o stream inteiro, multiplicando o trabalho."
+   ],
+   [
+    "Trocar o Kinesis por arquivos JSON no S3 com `COPY` a cada minuto",
+    "Acrescenta uma etapa e atraso sem tratar a extração repetida."
+   ],
+   [
+    "Converter os campos para `VARCHAR(65535)` na definição da view",
+    "Colunas mais largas não evitam que o JSON seja lido 30 vezes."
+   ]
+  ],
+  "resolver": "A função de extração analisa o texto inteiro a cada chamada. Com 30 campos, são 30 leituras do mesmo registro.",
+  "executar": [
+   "Recrie a view com `JSON_PARSE(kinesis_data) AS dados`.",
+   "Acrescente `CAN_JSON_PARSE(kinesis_data)` no `WHERE` para evitar erros de registros inválidos.",
+   "Extraia os campos com PartiQL em uma segunda view."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um `COPY` de arquivos JSON para o Amazon Redshift termina sem erro, mas quase todas as colunas ficam nulas. Os campos do JSON são aninhados e têm nomes diferentes das colunas da tabela. Os arquivos não podem ser alterados. O que usar na carga?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um arquivo JSONPaths no S3 que associe cada caminho do JSON a uma coluna",
+    "O `COPY` segue a ordem dos caminhos do arquivo e preenche as colunas correspondentes."
+   ],
+   [
+    "A opção `FORMAT JSON 'auto ignorecase'`, que associa campos e colunas",
+    "Ignora apenas maiúsculas e minúsculas; nomes diferentes e campos aninhados não são associados."
+   ],
+   [
+    "A opção `ACCEPTINVCHARS`, que corrige os campos não reconhecidos",
+    "Trata caracteres UTF-8 inválidos, não a associação entre campos e colunas."
+   ],
+   [
+    "A opção `MAXERROR`, com um valor alto para tolerar os campos divergentes",
+    "A carga já termina sem erros; tolerar mais erros não preenche as colunas."
+   ]
+  ],
+  "resolver": "Colunas nulas sem erro indicam que os nomes não casaram. É preciso informar o caminho de cada campo.",
+  "executar": [
+   "Crie `caminhos.json` com `{\"jsonpaths\": [\"$.pedido.id\", \"$.cliente.nome\"]}`, na ordem das colunas.",
+   "Execute `COPY pedidos FROM 's3://BUCKET/PREFIXO/' IAM_ROLE 'ARN' FORMAT JSON 's3://BUCKET/caminhos.json';`.",
+   "Confira algumas linhas com `SELECT * FROM pedidos LIMIT 10;`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um servidor NFS local acumula 200 GB de arquivos novos ou alterados por dia, em um total de 30 TB. Todas as noites, só as diferenças devem ir para o S3, com verificação de integridade e limite de banda, sem scripts próprios. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS DataSync, com um agente local e uma tarefa agendada",
+    "Copia só o que mudou, verifica os dados e aceita limite de banda e agendamento."
+   ],
+   [
+    "AWS DMS, com uma instância de replicação e uma tarefa de CDC",
+    "O DMS replica bancos de dados, não arquivos de um servidor NFS."
+   ],
+   [
+    "Um script com `aws s3 sync` agendado no `cron` do servidor",
+    "Copia as diferenças, mas é um script próprio para manter e monitorar."
+   ],
+   [
+    "Amazon Data Firehose, com o agente do Kinesis instalado no servidor",
+    "O agente envia linhas de logs como registros e não copia arquivos inteiros."
+   ]
+  ],
+  "resolver": "Cópia incremental de arquivos, com agenda, verificação e controle de banda, é o que uma tarefa do DataSync oferece pronta.",
+  "executar": [
+   "Instale o agente do DataSync no ambiente local e ative-o no console.",
+   "Crie os locais NFS e S3 e a tarefa com transferência apenas dos dados alterados.",
+   "Defina a agenda e o limite de banda em Task options.",
+   "Consulte o relatório da tarefa após a primeira execução."
+  ]
+ }
+]

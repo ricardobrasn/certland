@@ -1,0 +1,302 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "BC",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "D",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "BC",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": ""
+ },
+ "12": {
+  "r": "C",
+  "problema": ""
+ },
+ "13": {
+  "r": "A",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "D",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "D",
+  "problema": ""
+ },
+ "18": {
+  "r": "A",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "C",
+  "problema": ""
+ },
+ "21": {
+  "r": "D",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "D",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "CE",
+  "problema": ""
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "C",
+  "problema": ""
+ },
+ "28": {
+  "r": "B",
+  "problema": ""
+ },
+ "29": {
+  "r": "AB",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "C",
+  "problema": ""
+ },
+ "35": {
+  "r": "C",
+  "problema": ""
+ },
+ "36": {
+  "r": "AB",
+  "problema": ""
+ },
+ "37": {
+  "r": "D",
+  "problema": ""
+ },
+ "38": {
+  "r": "C",
+  "problema": ""
+ },
+ "39": {
+  "r": "C",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "AD",
+  "problema": "Mais de uma combinação defensável: A+C também atende. Os descontos de instâncias reservadas regionais, assim como os dos Savings Plans, se aplicam a reservas de capacidade sob demanda (só as RIs zonais não se aplicam). Com 60 instâncias m7i.4xlarge fixas o ano inteiro, a RI regional é tão válida quanto o Savings Plan. Correção sugerida: trocar C por uma opção claramente incorreta. Fonte: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html"
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "D",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "D",
+  "problema": ""
+ },
+ "48": {
+  "r": "D",
+  "problema": ""
+ },
+ "49": {
+  "r": "BC",
+  "problema": ""
+ },
+ "50": {
+  "r": "BD",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": ""
+ },
+ "55": {
+  "r": "AE",
+  "problema": ""
+ },
+ "56": {
+  "r": "B",
+  "problema": ""
+ },
+ "57": {
+  "r": "A",
+  "problema": ""
+ },
+ "58": {
+  "r": "C",
+  "problema": ""
+ },
+ "59": {
+  "r": "C",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "BD",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "D",
+  "problema": ""
+ },
+ "65": {
+  "r": "C",
+  "problema": ""
+ },
+ "66": {
+  "r": "C",
+  "problema": ""
+ },
+ "67": {
+  "r": "C",
+  "problema": ""
+ },
+ "68": {
+  "r": "B",
+  "problema": ""
+ },
+ "69": {
+  "r": "B",
+  "problema": ""
+ },
+ "70": {
+  "r": "B",
+  "problema": ""
+ },
+ "71": {
+  "r": "D",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "AD",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": ""
+ },
+ "75": {
+  "r": "C",
+  "problema": ""
+ }
+}

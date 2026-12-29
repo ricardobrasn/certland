@@ -1,0 +1,586 @@
+[
+ {
+  "dominio": 5,
+  "enunciado": "Uma equipe declarou `locals { prefixo = \"loja\" }` na raiz e quer usar o prefixo nos nomes criados por um módulo filho. Qual é o caminho correto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma variável no módulo e passar `local.prefixo` na chamada",
+    "O valor local pertence à raiz; ele entra no filho como argumento do bloco `module`."
+   ],
+   [
+    "Usar `local.prefixo` nos recursos do módulo filho, sem mais nada",
+    "`local` se refere sempre aos valores do próprio módulo em que aparece."
+   ],
+   [
+    "Usar `parent.local.prefixo` nos recursos que ficam no módulo filho",
+    "Não existe referência ao módulo pai na linguagem do Terraform."
+   ],
+   [
+    "Marcar o valor da raiz com `export = true` para que ele seja herdado",
+    "Blocos `locals` só têm pares de nome e valor, sem opções de exportação."
+   ]
+  ],
+  "resolver": "Valores locais são privados do módulo. Para levar qualquer valor da raiz ao filho, existe uma única porta: a variável de entrada.",
+  "executar": [
+   "No filho, declare `variable \"prefixo\"`.",
+   "Na raiz, passe `prefixo = local.prefixo`.",
+   "Rode `terraform plan` e confira os nomes."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "O módulo `plataforma` chama internamente o módulo `rede`, que tem o output `vpc_id`. A raiz chama só `plataforma` e precisa desse ID. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Repassar o valor em um output de `plataforma` e lê-lo na raiz",
+    "Cada nível precisa reexportar o valor, pois a raiz só vê outputs dos filhos diretos."
+   ],
+   [
+    "Ler `module.plataforma.module.rede.vpc_id` nos arquivos da raiz",
+    "Esse formato aparece em endereços de estado, mas não é uma referência válida na linguagem."
+   ],
+   [
+    "Ler `module.rede.vpc_id` na raiz, já que os nomes são globais",
+    "Nomes de módulos valem apenas no módulo em que foram declarados."
+   ],
+   [
+    "Marcar o output de `rede` com `global = true` para expô-lo",
+    "O bloco `output` não tem esse argumento."
+   ]
+  ],
+  "resolver": "Outputs sobem um nível por vez. O módulo do meio precisa ter um output que aponte para o do neto.",
+  "executar": [
+   "Em `plataforma`, declare `output \"vpc_id\" { value = module.rede.vpc_id }`.",
+   "Na raiz, use `module.plataforma.vpc_id`.",
+   "Rode `terraform validate`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um módulo no GitHub público está em `github.com/acme/terraform-aws-fila`. Qual valor de `source` o Terraform reconhece como atalho para esse repositório, por HTTPS?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`github.com/acme/terraform-aws-fila`",
+    "Endereços iniciados por `github.com` são tratados como repositórios Git, sem prefixo."
+   ],
+   [
+    "`acme/terraform-aws-fila`",
+    "Sem host nem três partes, o valor não é atalho do GitHub nem endereço de registro válido."
+   ],
+   [
+    "`github::acme/terraform-aws-fila`",
+    "O Terraform não tem o prefixo `github::`; o genérico é `git::`."
+   ],
+   [
+    "`acme/fila/aws`",
+    "Esse endereço busca o módulo no Terraform Registry, e só funciona se ele foi publicado lá."
+   ]
+  ],
+  "resolver": "O atalho usa o próprio domínio `github.com`. Para qualquer outro servidor Git, escreva `git::` seguido da URL.",
+  "executar": [
+   "Declare `source = \"github.com/ORGANIZACAO/REPOSITORIO\"`.",
+   "Acrescente `?ref=TAG` para fixar a revisão.",
+   "Rode `terraform init`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um módulo está em um repositório Git privado, acessado por SSH. Como o Terraform se autentica ao rodar `terraform init` na máquina do desenvolvedor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usa as chaves SSH já configuradas para o Git naquela máquina",
+    "O Terraform executa `git clone`, que respeita a configuração e as credenciais locais."
+   ],
+   [
+    "Usa o token gravado pelo `terraform login` para o registro público",
+    "Esse token serve a registros e ao HCP Terraform, não a um servidor Git por SSH."
+   ],
+   [
+    "Usa os argumentos `username` e `password` do bloco `module`",
+    "O bloco `module` não tem argumentos de credencial."
+   ],
+   [
+    "Usa as credenciais do provedor de nuvem declarado na raiz",
+    "As credenciais do provedor servem à API da nuvem e não ao Git."
+   ]
+  ],
+  "resolver": "Para fontes Git, o Terraform delega o download ao Git instalado. Se `git clone` funciona, o init também funciona.",
+  "executar": [
+   "Teste o acesso com `git ls-remote ssh://git@SERVIDOR/REPOSITORIO.git`.",
+   "Use `source = \"git::ssh://git@SERVIDOR/REPOSITORIO.git?ref=TAG\"`.",
+   "Em pipelines, forneça uma chave SSH só de leitura."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um módulo compactado em `vpc.zip` fica em um bucket S3 privado. Qual endereço permite usá-lo como `source`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`s3::https://s3-sa-east-1.amazonaws.com/meu-bucket/vpc.zip`",
+    "O prefixo `s3::` faz o Terraform usar credenciais da AWS para baixar o objeto."
+   ],
+   [
+    "`aws::meu-bucket/vpc.zip?region=sa-east-1`",
+    "Não existe o prefixo `aws::`; para o S3, o prefixo é `s3::`."
+   ],
+   [
+    "`arn:aws:s3:::meu-bucket/vpc.zip`",
+    "O argumento `source` não aceita ARNs como endereço de módulo."
+   ],
+   [
+    "`app.terraform.io/meu-bucket/vpc/aws`",
+    "Esse é o formato de um registro privado, e não de um objeto no S3."
+   ]
+  ],
+  "resolver": "Arquivos compactados no S3 usam `s3::` seguido da URL do objeto. A autenticação vem das credenciais padrão da AWS.",
+  "executar": [
+   "Envie o pacote: `aws s3 cp vpc.zip s3://BUCKET/vpc.zip`.",
+   "Declare o módulo com o endereço `s3::https://...`.",
+   "Rode `terraform init` com um perfil que possa ler o objeto."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Uma equipe quer criar o mesmo módulo em três regiões da AWS usando `for_each`, com um provedor diferente em cada instância. No Terraform 1.12, qual é a alternativa correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Escrever três blocos `module`, cada um com o próprio `providers`",
+    "As instâncias de um mesmo bloco compartilham os provedores, então são necessários blocos separados."
+   ],
+   [
+    "Passar `providers = { aws = aws[each.key] }` no bloco com `for_each`",
+    "As configurações passadas em `providers` são estáticas e não variam por instância do módulo."
+   ],
+   [
+    "Declarar três blocos `provider` com alias dentro do módulo filho",
+    "Um módulo com blocos `provider` próprios nem pode ser usado com `for_each`."
+   ],
+   [
+    "Trocar `for_each` por `count` e escolher o provedor pelo índice",
+    "O `count` tem a mesma limitação: os provedores são os mesmos em todas as instâncias."
+   ]
+  ],
+  "resolver": "A associação entre módulo e provedor é estática. Provedores distintos pedem blocos `module` distintos.",
+  "executar": [
+   "Declare um `provider \"aws\"` com `alias` por região.",
+   "Repita o bloco `module` mudando o nome e `providers`.",
+   "Rode `terraform plan` e confira a região de cada recurso."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um arquivo `terraform.tfvars` foi colocado na pasta de um módulo filho, com `tamanho = \"grande\"`. A raiz chama o módulo sem informar `tamanho`, que tem o padrão `\"pequeno\"`. Que valor é usado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`\"pequeno\"`, pois o arquivo `.tfvars` do filho é ignorado",
+    "Arquivos `.tfvars` só são carregados para as variáveis do módulo raiz."
+   ],
+   [
+    "`\"grande\"`, pois o arquivo tem precedência sobre o padrão",
+    "Essa precedência existe, mas só para arquivos na pasta raiz."
+   ],
+   [
+    "Nenhum: o Terraform acusa conflito entre os dois valores",
+    "Não há conflito, porque o arquivo da pasta do filho não é lido."
+   ],
+   [
+    "Nenhum: o Terraform pede o valor no terminal ao planejar",
+    "A variável tem um padrão, então ela não é obrigatória."
+   ]
+  ],
+  "resolver": "O arquivo está na pasta errada. Um filho só recebe valores pelo bloco `module`; sem isso, vale o `default`.",
+  "executar": [
+   "Apague o `terraform.tfvars` da pasta do módulo.",
+   "Passe `tamanho = \"grande\"` na chamada.",
+   "Confirme no `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Alguém removeu da configuração raiz o bloco `module \"fila\"`, que já tinha sido aplicado, e não fez mais nada. O que o próximo `terraform apply` vai propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Destruir todos os recursos que o módulo havia criado",
+    "Os recursos continuam no estado, mas não existem mais na configuração."
+   ],
+   [
+    "Manter os recursos e só retirá-los do arquivo de estado",
+    "Isso exige um bloco `removed` com `destroy = false`."
+   ],
+   [
+    "Nada, porque recursos de módulos não são acompanhados",
+    "Eles ficam no estado como quaisquer outros, com o prefixo `module.fila`."
+   ],
+   [
+    "Mover os recursos do módulo para o estado da raiz",
+    "Já estão no estado da raiz, e o Terraform não muda endereços sem um bloco `moved`."
+   ]
+  ],
+  "resolver": "Para o Terraform, tirar a chamada do módulo é tirar todos os seus recursos da configuração. O plano passa a ser de destruição.",
+  "executar": [
+   "Remova o bloco `module` em um ambiente de teste.",
+   "Rode `terraform plan` e leia o resumo de destruições.",
+   "Para manter os objetos, use `removed` com `lifecycle { destroy = false }`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um auditor pede a lista de todos os módulos declarados em uma configuração, com origem e versão, em formato legível por máquina. Qual comando atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform modules -json`",
+    "Ele mostra a chave, a origem e a versão de cada módulo declarado na pasta de trabalho."
+   ],
+   [
+    "`terraform providers`",
+    "Ele mostra os provedores exigidos por módulo, sem a versão dos módulos."
+   ],
+   [
+    "`terraform get -json`",
+    "O `terraform get` baixa módulos e não gera esse inventário."
+   ],
+   [
+    "`terraform state list module`",
+    "O comando lista recursos do estado, sem informar origem nem versão de módulos."
+   ]
+  ],
+  "resolver": "Pediram inventário de módulos com origem e versão. O comando `terraform modules`, presente desde a versão 1.10, faz exatamente isso.",
+  "executar": [
+   "Rode `terraform init` na pasta.",
+   "Rode `terraform modules` para ver a árvore.",
+   "Rode `terraform modules -json` e trate a saída em um script."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um repositório de módulo tem a pasta `modules/interno`, sem arquivo README. Segundo a estrutura padrão, como quem usa o módulo deve interpretar isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "É um módulo aninhado de uso interno, embora nada impeça chamá-lo",
+    "A falta de README é só um aviso; o Terraform não bloqueia o uso."
+   ],
+   [
+    "É um módulo aninhado inválido, que o `terraform init` recusa",
+    "O README é convenção de documentação e não afeta a inicialização."
+   ],
+   [
+    "É um módulo aninhado privado, acessível só com um token do registro",
+    "O controle de acesso é do registro ou do repositório, não de um arquivo na pasta."
+   ],
+   [
+    "É um exemplo de uso, que o registro mostra na aba de exemplos",
+    "Exemplos ficam na pasta `examples`, e não em `modules`."
+   ]
+  ],
+  "resolver": "Na convenção, um módulo aninhado com README é público e sem README é interno. É uma orientação, não uma trava.",
+  "executar": [
+   "Abra um módulo conhecido no registro e veja a lista de submódulos.",
+   "Compare com a pasta `modules` do repositório.",
+   "No seu módulo, escreva README apenas nos aninhados que os outros podem usar."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Na pasta `examples` de um módulo que será publicado no registro, qual `source` os exemplos devem usar para chamar o módulo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O endereço que um usuário externo usaria, como o do registro",
+    "Exemplos costumam ser copiados, e um caminho relativo quebraria fora do repositório."
+   ],
+   [
+    "O caminho relativo `../../`, para testar o código da pasta atual",
+    "Funciona no repositório, mas falha quando alguém copia o exemplo."
+   ],
+   [
+    "O caminho absoluto da pasta do módulo na máquina do autor",
+    "Caminhos absolutos prendem o código ao disco de uma única máquina."
+   ],
+   [
+    "Nenhum, porque os exemplos herdam o módulo da pasta superior",
+    "Não há herança entre pastas; todo módulo precisa ser chamado com `source`."
+   ]
+  ],
+  "resolver": "O exemplo existe para ser copiado. Por isso a convenção pede o endereço externo, e não um caminho do repositório.",
+  "executar": [
+   "Crie `examples/basico/main.tf`.",
+   "Use `source = \"NAMESPACE/NOME/PROVEDOR\"` com `version`.",
+   "Copie o exemplo para uma pasta vazia e rode `terraform init`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um módulo proposto contém só um `aws_s3_bucket` e repassa cada argumento por uma variável de mesmo nome. O que a documentação da HashiCorp sugere?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o recurso diretamente, pois o módulo não cria abstração",
+    "Um invólucro fino de um único recurso só acrescenta complexidade."
+   ],
+   [
+    "Publicar o módulo, pois todo recurso deve ficar dentro de um",
+    "Recursos podem ficar na raiz; o excesso de módulos dificulta a leitura."
+   ],
+   [
+    "Acrescentar ao módulo um bloco `provider` para justificá-lo",
+    "Módulos reutilizáveis não devem trazer bloco `provider`."
+   ],
+   [
+    "Dividir o módulo em dois, um para o bucket e outro para tags",
+    "Isso aumentaria o número de invólucros sem ganho nenhum."
+   ]
+  ],
+  "resolver": "Um bom módulo representa um conceito da arquitetura. Se o melhor nome para ele é o do próprio recurso, provavelmente não precisa existir.",
+  "executar": [
+   "Liste os módulos da equipe que têm um único recurso.",
+   "Avalie se eles impõem algum padrão, como criptografia obrigatória.",
+   "Substitua os que só repassam argumentos pelo recurso direto."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um módulo compartilhado funciona com o provedor AWS a partir da versão 5.40. Como declarar a versão em `required_providers` sem atrapalhar quem chama o módulo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`version = \">= 5.40.0\"`, só com o mínimo necessário",
+    "A raiz continua livre para escolher uma versão mais nova que atenda a todos os módulos."
+   ],
+   [
+    "`version = \"5.40.0\"`, para que todos usem a mesma versão",
+    "Uma versão exata no módulo entra em conflito com outros módulos que exijam outra."
+   ],
+   [
+    "Sem `version`, porque ela é herdada da configuração raiz",
+    "A configuração do provedor é herdada, mas os requisitos são de cada módulo."
+   ],
+   [
+    "`version = \"< 5.40.0\"`, para evitar mudanças futuras",
+    "Essa restrição exclui justamente as versões que funcionam."
+   ]
+  ],
+  "resolver": "Todos os módulos compartilham uma única versão de cada provedor, que precisa atender a todas as restrições. Por isso o módulo reutilizável só declara o piso.",
+  "executar": [
+   "Declare `source` e `version = \">= 5.40.0\"` em `required_providers` do módulo.",
+   "Na raiz, use uma restrição mais apertada, como `~> 5.40`.",
+   "Rode `terraform providers` para ver as exigências por módulo."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um módulo tem `variable \"retencao\" { default = 30 }`, sem outros argumentos. A raiz passa `retencao = null`. O módulo deveria usar 30 nesse caso, mas recebe `null`. Que ajuste resolve?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acrescentar `nullable = false` à variável do módulo",
+    "Com esse argumento, um `null` recebido é trocado pelo valor de `default`."
+   ],
+   [
+    "Acrescentar `sensitive = true` à variável do módulo",
+    "Isso só oculta o valor na saída e não muda o tratamento de `null`."
+   ],
+   [
+    "Trocar `null` por `\"\"` na chamada feita pela raiz",
+    "Um texto vazio é um valor diferente, que também substitui o padrão."
+   ],
+   [
+    "Acrescentar `ephemeral = true` à variável do módulo",
+    "Isso impede a gravação do valor no estado e no plano, sem aplicar o padrão."
+   ]
+  ],
+  "resolver": "Por padrão, `nullable` é `true`, e passar `null` de propósito vence o `default`. Com `false`, o padrão volta a valer.",
+  "executar": [
+   "Declare a variável com `type = number`, `default = 30` e `nullable = false`.",
+   "Chame o módulo com `retencao = null`.",
+   "Confira no `terraform plan` que o valor usado é 30."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Várias configurações precisam localizar a mesma rede já existente, por regras de busca que mudam de tempos em tempos. Qual solução com módulos evita repetir essas regras?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um módulo só com data sources, que devolve os IDs em outputs",
+    "O módulo apenas consulta a rede e esconde de quem usa a forma de busca."
+   ],
+   [
+    "Um módulo com `import`, que põe a rede no estado de cada equipe",
+    "Vários estados gerenciando o mesmo objeto é justamente o que se deve evitar."
+   ],
+   [
+    "Um módulo com o recurso da rede, chamado por cada configuração",
+    "Cada chamada criaria uma rede nova em vez de localizar a existente."
+   ],
+   [
+    "Um módulo só com variáveis, preenchidas à mão com os IDs",
+    "As regras de busca continuariam sendo aplicadas por pessoas, em cada equipe."
+   ]
+  ],
+  "resolver": "A rede já existe, então basta ler. Um módulo só de dados concentra a consulta e pode mudar por dentro sem afetar ninguém.",
+  "executar": [
+   "Crie um módulo com `data \"aws_vpc\"` e `data \"aws_subnets\"`.",
+   "Exponha `vpc_id` e `subnet_ids`.",
+   "Chame o módulo nas configurações consumidoras e rode `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um módulo do registro público deve aceitar qualquer versão 5.x a partir da 5.2, mas nunca a 6. Quais restrições em `version` atendem ao pedido? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "`~> 5.2`",
+    "Com dois números, o operador permite que o segundo cresça e bloqueia a troca do primeiro."
+   ],
+   [
+    "`>= 5.2, < 6.0`",
+    "As condições separadas por vírgula precisam ser atendidas ao mesmo tempo."
+   ],
+   [
+    "`~> 5.2.0`",
+    "Essa forma aceita apenas correções da 5.2 e exclui a 5.3 e as seguintes."
+   ],
+   [
+    "`>= 5.2, != 6.0.0`",
+    "Isso exclui só a 6.0.0 exata; a 6.0.1 e as seguintes seriam aceitas."
+   ],
+   [
+    "`!= 6.0.0, <= 5.2`",
+    "O limite `<= 5.2` impede versões mais novas do que a 5.2."
+   ]
+  ],
+  "resolver": "O alvo é a faixa de 5.2 até antes de 6.0. A escolha entre dois e três números depois de `~>` muda completamente o limite.",
+  "executar": [
+   "Escreva a restrição no bloco `module`.",
+   "Rode `terraform init -upgrade`.",
+   "Veja a versão escolhida com `terraform modules`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "No Terraform Registry, alguns módulos aparecem com o selo de parceiro (Partner). O que esse selo indica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que o módulo foi revisado pela HashiCorp quanto à compatibilidade",
+    "A revisão busca garantir estabilidade e compatibilidade com o Terraform."
+   ],
+   [
+    "Que o módulo é pago e exige uma assinatura do HCP Terraform",
+    "Módulos do registro público podem ser usados sem assinatura."
+   ],
+   [
+    "Que o módulo é escrito e mantido pela equipe da própria HashiCorp",
+    "A manutenção é da empresa parceira que o publicou."
+   ],
+   [
+    "Que o módulo dispensa a definição de `version` na chamada",
+    "A recomendação de fixar versões vale para qualquer módulo de registro."
+   ]
+  ],
+  "resolver": "O selo fala da origem e da revisão do módulo. Mesmo assim, leia o código e fixe a versão antes de usar.",
+  "executar": [
+   "Abra `registry.terraform.io/browse/modules`.",
+   "Aplique o filtro Partner.",
+   "Abra um módulo e confira o repositório de origem e as versões."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Uma empresa usa o módulo `rede` duas vezes na mesma raiz, uma para `loja` e outra para `estoque`, com valores diferentes. Os dois blocos têm o mesmo `source`. O que é obrigatório?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que cada bloco `module` tenha um nome diferente na raiz",
+    "O rótulo identifica a chamada, e a mesma origem pode ser usada quantas vezes for preciso."
+   ],
+   [
+    "Que cada bloco `module` aponte para uma cópia própria da pasta",
+    "A mesma pasta ou pacote serve a várias chamadas."
+   ],
+   [
+    "Que cada bloco `module` use uma versão diferente do módulo",
+    "As duas chamadas podem usar a mesma versão sem conflito."
+   ],
+   [
+    "Que cada bloco `module` fique em um workspace separado",
+    "Várias chamadas convivem na mesma configuração e no mesmo estado."
+   ]
+  ],
+  "resolver": "O nome do bloco vira parte do endereço, como `module.loja` e `module.estoque`. É ele que não pode se repetir.",
+  "executar": [
+   "Declare `module \"loja\"` e `module \"estoque\"` com o mesmo `source`.",
+   "Rode `terraform init` e `terraform plan`.",
+   "Veja os dois prefixos nos endereços do plano."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "Um módulo expõe um grupo de segurança, e quem o usa precisa do ID, do ARN e do nome. O autor quer evitar um output para cada atributo. O que ele pode fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Expor o recurso inteiro com `value = aws_security_group.app`",
+    "O output pode devolver um objeto, e quem chama lê `module.app.grupo.id`."
+   ],
+   [
+    "Expor o recurso com `export = all` no bloco do próprio recurso",
+    "Recursos não têm esse argumento; a exposição é feita por outputs."
+   ],
+   [
+    "Expor o recurso com `for_each` aplicado ao bloco `output`",
+    "Blocos `output` não aceitam `for_each`."
+   ],
+   [
+    "Expor o recurso com um `data` declarado na raiz para cada atributo",
+    "Isso faria novas consultas à nuvem e exigiria conhecer o ID antes."
+   ]
+  ],
+  "resolver": "Outputs aceitam qualquer tipo, inclusive objetos. Devolver o recurso inteiro expõe todos os atributos por uma única saída.",
+  "executar": [
+   "No módulo, declare `output \"grupo\" { value = aws_security_group.app }`.",
+   "Na raiz, use `module.app.grupo.arn`.",
+   "Avalie se expor tudo é aceitável para o contrato do módulo."
+  ]
+ },
+ {
+  "dominio": 5,
+  "enunciado": "O autor de um módulo quer recusar já no plano, com uma mensagem clara, um `ambiente` diferente de `dev` ou `prod`. Onde essa regra deve ficar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em um bloco `validation` na variável `ambiente` do módulo",
+    "A regra acompanha o módulo e vale para todos que o chamarem."
+   ],
+   [
+    "Em um bloco `validation` dentro da chamada `module` na raiz",
+    "O bloco `module` não aceita `validation`, e a regra não acompanharia o módulo."
+   ],
+   [
+    "Em um comentário no README, listando os valores permitidos",
+    "A documentação ajuda, mas não impede um valor errado."
+   ],
+   [
+    "Em um `output` do módulo que devolva o valor recebido",
+    "Expor o valor não faz o Terraform recusar entradas inválidas."
+   ]
+  ],
+  "resolver": "A entrada pertence ao módulo, então a validação também. O bloco traz a condição e a mensagem de erro mostrada a quem chamou.",
+  "executar": [
+   "Na variável, escreva `validation` com `condition = contains([\"dev\", \"prod\"], var.ambiente)`.",
+   "Defina `error_message`.",
+   "Chame o módulo com `ambiente = \"teste\"` e rode `terraform plan`."
+  ]
+ }
+]

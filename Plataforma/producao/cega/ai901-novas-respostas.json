@@ -1,0 +1,30 @@
+{
+ "1": {
+  "r": "C",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": ""
+ },
+ "4": {
+  "r": "B",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": "Menor: resposta correta, mas repete a ideia da ai901-d1 nº 64 (foto + pergunta respondida por modelo de chat com visão) e se aproxima da ai901-d2 nº 133. Se quiser evitar repetição, mudar o foco."
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ }
+}

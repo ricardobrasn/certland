@@ -1,0 +1,669 @@
+[
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Uma auditoria exige que todos os buckets S3 da organização recusem conexões sem criptografia ou com versão de TLS inferior a 1.3. São 180 contas, e as equipes administram as próprias políticas de bucket. Como garantir o requisito de forma central?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma RCP que negue o acesso conforme `aws:SecureTransport` e `s3:TlsVersion`",
+    "Vale para os buckets de todas as contas-membro, sem depender da política de cada equipe."
+   ],
+   [
+    "Uma regra do AWS Config que marque como não conforme o bucket sem a política exigida pela auditoria",
+    "Detecta a falta, mas não recusa a conexão."
+   ],
+   [
+    "A criptografia padrão dos buckets com SSE-KMS, exigida por uma SCP na raiz da organização",
+    "Protege os dados em repouso, não a conexão."
+   ],
+   [
+    "Endpoints de VPC do S3 com política que só aceite requisições feitas pela porta 443",
+    "Alcança apenas o tráfego que passa pelos endpoints e não confere a versão do TLS."
+   ]
+  ],
+  "resolver": "O requisito é sobre dados em trânsito e precisa valer mesmo com políticas locais diferentes. A RCP avalia as chaves de condição em todo acesso ao recurso.",
+  "executar": [
+   "Verifique no CloudTrail o campo `tlsDetails.tlsVersion` dos acessos atuais.",
+   "Escreva uma negação com `Bool` em `aws:SecureTransport` igual a falso.",
+   "Adicione outra negação com `NumericLessThan` em `s3:TlsVersion` igual a 1.3.",
+   "Anexe a RCP a uma OU de teste e depois às demais."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Uma tabela do DynamoDB guarda números de documentos. A política da empresa proíbe que administradores da conta, mesmo com permissão de leitura na tabela, vejam esses números. Só o serviço de cadastro pode lê-los, e a tabela já usa criptografia em repouso com chave gerenciada pelo cliente. O que adicionar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A criptografia do atributo no cliente, com o AWS Database Encryption SDK e uma chave restrita ao serviço",
+    "O dado chega cifrado à tabela, e ler o item sem acesso à chave não revela o valor."
+   ],
+   [
+    "A troca da chave da tabela por uma chave do CloudHSM, administrada pela equipe de segurança",
+    "A criptografia em repouso continua transparente para quem pode ler a tabela."
+   ],
+   [
+    "Uma política baseada em recurso na tabela que negue a leitura do atributo aos administradores",
+    "Quem administra a conta poderia alterar a política e voltar a ler o dado em claro."
+   ],
+   [
+    "O uso exclusivo do endpoint de VPC do DynamoDB, com TLS em todas as conexões da aplicação",
+    "Protege o caminho de rede, não o conteúdo gravado na tabela."
+   ]
+  ],
+  "resolver": "Criptografia em repouso não protege contra quem tem permissão de leitura. É preciso cifrar antes de gravar e separar o acesso à chave do acesso à tabela.",
+  "executar": [
+   "Crie uma chave do KMS cuja política só permita uso ao papel do serviço.",
+   "Adicione o AWS Database Encryption SDK ao serviço de cadastro.",
+   "Marque o atributo como cifrado e assinado na configuração da tabela.",
+   "Leia o item no console com outro papel e confirme que só aparece o texto cifrado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Um serviço no EC2 decifra números de cartão por alguns milissegundos para validá-los. O requisito é que nem o administrador da instância, nem um processo com acesso root, consiga ver os dados decifrados, e que a chave do KMS só funcione para a versão aprovada do código. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Nitro Enclaves, com a política da chave condicionada à medição da imagem",
+    "O enclave é isolado até do root, e o KMS só responde ao documento de atestação esperado."
+   ],
+   [
+    "Uma instância dedicada com volumes EBS criptografados e acesso somente pelo Session Manager",
+    "Isola o hardware e o acesso remoto, mas o usuário root ainda lê a memória do processo."
+   ],
+   [
+    "Uma função Lambda dentro da VPC, com variáveis de ambiente criptografadas por uma chave própria",
+    "Não vincula o uso da chave a uma medida criptográfica do código aprovado."
+   ],
+   [
+    "O NitroTPM com inicialização segura, para impedir que a instância carregue um sistema alterado",
+    "Protege a inicialização, mas não esconde a memória de quem é root no sistema."
+   ]
+  ],
+  "resolver": "As pistas são isolamento do próprio administrador e chave presa à versão do código. A atestação do Nitro Enclaves integrada ao KMS entrega as duas.",
+  "executar": [
+   "Empacote o validador com `nitro-cli build-enclave` e guarde os valores PCR.",
+   "Na política da chave, exija `kms:RecipientAttestation:ImageSha384` com o valor aprovado.",
+   "Inicie o enclave com `nitro-cli run-enclave`.",
+   "Troque dados com a instância somente pelo canal vsock."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Um hospital precisa comprovar que todo o tráfego dentro de uma VPC existente em produção é criptografado em trânsito e impedir a criação de recursos que não criptografem. Há instâncias antigas, sem criptografia nativa do Nitro, e um NAT gateway que precisa continuar. Quais ações fazem parte da solução? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar os controles de criptografia da VPC em modo de monitoramento e identificar o que impede a aplicação",
+    "VPCs existentes começam obrigatoriamente nesse modo, que revela os recursos sem conformidade."
+   ],
+   [
+    "Trocar as instâncias antigas, criar a exclusão do NAT gateway e passar ao modo de aplicação",
+    "As instâncias não têm exclusão possível, enquanto o NAT gateway está entre os recursos que aceitam uma."
+   ],
+   [
+    "Ativar diretamente o modo de aplicação na VPC atual e corrigir depois os recursos recusados",
+    "Não é possível ativar esse modo diretamente em uma VPC que já existe."
+   ],
+   [
+    "Criar uma exclusão para cada instância antiga, mantendo o tipo atual até o fim do contrato",
+    "Instâncias sem criptografia nativa não estão entre os recursos que podem ser excluídos."
+   ],
+   [
+    "Bloquear a porta 80 em todos os security groups e nas listas de controle de acesso da VPC",
+    "Fechar uma porta não comprova a criptografia dos demais fluxos."
+   ]
+  ],
+  "resolver": "A sequência para uma VPC existente é monitorar, corrigir, excluir o que é permitido e só então aplicar. O registro de fluxo com `encryption-status` serve de evidência.",
+  "executar": [
+   "Execute `aws ec2 create-vpc-encryption-control --vpc-id <id>`.",
+   "Crie VPC Flow Logs com o campo `encryption-status`.",
+   "Liste os bloqueios com `aws ec2 get-vpc-resources-blocking-encryption-enforcement`.",
+   "Migre as instâncias, defina a exclusão do NAT gateway e altere o modo para `enforce`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Uma conta tem 300 volumes EBS sem criptografia em uso por instâncias. A nova política exige que todo volume, atual e futuro, seja criptografado com uma chave gerenciada pelo cliente. Quais ações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar a criptografia do EBS por padrão em cada Região usada e definir a chave do cliente",
+    "Garante os volumes futuros; a configuração é regional e não altera os existentes."
+   ],
+   [
+    "Criar snapshots dos volumes atuais, gerar deles volumes criptografados e fazer a substituição",
+    "Um volume existente não muda de estado, então precisa ser recriado a partir de um snapshot."
+   ],
+   [
+    "Ativar a criptografia nos volumes em uso com `modify-volume`, sem parar as instâncias",
+    "Essa operação muda tipo, tamanho e desempenho, mas não a criptografia."
+   ],
+   [
+    "Ativar a rotação automática da chave do cliente para que ela recriptografe os volumes atuais",
+    "A rotação troca o material da chave e não toca em dados existentes, muito menos sem criptografia."
+   ],
+   [
+    "Anexar uma SCP que negue `ec2:AttachVolume` para os 300 volumes sem criptografia",
+    "Impediria novas anexações, sem criptografar nenhum volume."
+   ]
+  ],
+  "resolver": "Separe o futuro do passado: a configuração padrão cuida dos volumes novos, e os antigos precisam passar por snapshot.",
+  "executar": [
+   "Execute `aws ec2 enable-ebs-encryption-by-default` em cada Região.",
+   "Defina a chave com `aws ec2 modify-ebs-default-kms-key-id`.",
+   "Para cada volume antigo, crie o snapshot e um volume novo criptografado.",
+   "Troque os volumes na janela de manutenção e monitore com a regra `encrypted-volumes` do Config."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Um banco precisa que as chaves usadas pelo S3 e pelo EBS fiquem em HSMs dedicados dentro da sua conta, com capacidade de auditar e remover o material por conta própria. As equipes devem continuar usando as integrações nativas do AWS KMS, sem mudar aplicações. O que propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um repositório de chaves do KMS apoiado em um cluster do CloudHSM",
+    "O material fica nos HSMs do cliente, e os serviços continuam chamando o KMS normalmente."
+   ],
+   [
+    "A criptografia no cliente com a biblioteca PKCS#11 do CloudHSM antes de gravar no S3 e no EBS",
+    "Exige alterar aplicações e não usa as integrações nativas dos serviços."
+   ],
+   [
+    "Chaves do KMS gerenciadas pelo cliente com política que restrinja o uso à equipe de segurança",
+    "O material ficaria nos HSMs compartilhados do KMS, não em HSMs dedicados."
+   ],
+   [
+    "Chaves multi-Região do KMS com material importado de um cluster do CloudHSM da empresa",
+    "Depois da importação, o material reside no KMS, fora dos HSMs dedicados."
+   ]
+  ],
+  "resolver": "HSM dedicado mais integração nativa aponta para o repositório personalizado apoiado no CloudHSM. Lembre que ele não oferece rotação automática nem chaves multi-Região.",
+  "executar": [
+   "Crie um cluster do CloudHSM com ao menos dois HSMs em zonas distintas.",
+   "Crie no cluster o usuário criptográfico `kmsuser`.",
+   "No KMS, abra Custom key stores e crie o repositório ligado ao cluster.",
+   "Conecte-o e crie nele as chaves usadas pelo S3 e pelo EBS."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Um portal público atrás de um Application Load Balancer trafega dados que precisam continuar sigilosos por 20 anos. A empresa quer proteger as conexões contra captura hoje e quebra futura por computador quântico, sem interromper clientes antigos que ainda usam TLS 1.2. O que mudar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Escolher no ouvinte HTTPS uma política de segurança pós-quântica que aceite TLS 1.3 e 1.2",
+    "Clientes compatíveis negociam a troca híbrida com ML-KEM, e os antigos seguem na troca clássica."
+   ],
+   [
+    "Escolher no ouvinte HTTPS uma política restrita a TLS 1.3 com sigilo de encaminhamento clássico",
+    "Derruba clientes TLS 1.2 e mantém uma troca de chaves vulnerável a computadores quânticos."
+   ],
+   [
+    "Trocar o certificado do ouvinte por um com chave RSA de 4.096 bits e validade mais curta",
+    "O certificado autentica o servidor; o sigilo capturado depende da troca de chaves."
+   ],
+   [
+    "Ativar no grupo de destino a criptografia entre o balanceador e as instâncias da aplicação",
+    "Protege o trecho interno, não a conexão pública sujeita à captura."
+   ]
+  ],
+  "resolver": "O risco de capturar agora e decifrar depois está na troca de chaves. A proteção híbrida só ocorre em TLS 1.3, com retorno à troca clássica para quem não a suporta.",
+  "executar": [
+   "Ative os logs de conexão do ALB e veja as versões de TLS em uso.",
+   "Edite o ouvinte 443 e escolha `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`.",
+   "Confira o campo `tls_keyexchange` nos logs de conexão.",
+   "Planeje a remoção do TLS 1.2 conforme os clientes migrarem."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma empresa usa o AWS Control Tower, e todas as equipes implantam com CloudFormation. Hoje, buckets e bancos fora do padrão são detectados e corrigidos depois de criados. A empresa quer que a implantação falhe antes de o recurso ser provisionado, avaliando as propriedades declaradas no template. O que ativar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Controles proativos do Control Tower nas OUs",
+    "Usam hooks do CloudFormation para verificar as propriedades e barrar o recurso antes da criação."
+   ],
+   [
+    "Controles detectivos do Control Tower nas OUs, com notificação imediata pelo Amazon SNS",
+    "Avaliam o recurso depois que ele já existe, que é a situação atual."
+   ],
+   [
+    "Conjuntos de regras do AWS Config com remediação automática logo após cada criação",
+    "Reduz o tempo de exposição, mas o recurso ainda chega a ser provisionado."
+   ],
+   [
+    "O Amazon Inspector com verificação contínua ativada em todas as contas da organização",
+    "Procura vulnerabilidades em cargas de trabalho, não propriedades de templates."
+   ]
+  ],
+  "resolver": "Relacione momento e tipo de controle: preventivo bloqueia ações, detectivo avalia depois, proativo avalia o recurso antes de o CloudFormation criá-lo.",
+  "executar": [
+   "No Control Tower, abra Controls e filtre por Proactive.",
+   "Escolha os controles de S3 e RDS adequados ao padrão.",
+   "Ative-os primeiro em uma OU de teste.",
+   "Implante um template fora do padrão e veja o motivo da falha nos eventos da stack."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma conta foi movida para uma nova OU. Desde então, até administradores com `AdministratorAccess` recebem acesso negado em todos os serviços. A OU tem uma única SCP, que permite apenas `cloudwatch:*`, e a política `FullAWSAccess` havia sido removida dela. O objetivo da equipe era somente negar a desativação do CloudTrail. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reanexar `FullAWSAccess` à OU e criar uma SCP que negue as ações de desativar o CloudTrail",
+    "Cada nível precisa permitir a ação; com a permissão ampla de volta, a negação explícita faz o controle."
+   ],
+   [
+    "Anexar `FullAWSAccess` diretamente à conta, mantendo a OU como está, para dar prioridade à regra mais próxima",
+    "Não há prioridade por proximidade: a ação precisa ser permitida em todos os níveis até a conta."
+   ],
+   [
+    "Adicionar aos administradores uma política do IAM com permissão explícita para todos os serviços",
+    "A permissão do IAM não ultrapassa o limite definido pelas SCPs."
+   ],
+   [
+    "Trocar a SCP da OU por uma RCP com as mesmas permissões, que não se aplica aos administradores",
+    "RCPs limitam o acesso a recursos e não servem para proteger a configuração do CloudTrail dessa forma."
+   ]
+  ],
+  "resolver": "SCP não concede acesso, só define o máximo. Se um nível da hierarquia não permite a ação, ela é negada para todos os principais da conta.",
+  "executar": [
+   "Em AWS Organizations, abra a OU e anexe `FullAWSAccess`.",
+   "Crie uma SCP com `Deny` para `cloudtrail:StopLogging`, `DeleteTrail` e `UpdateTrail`.",
+   "Remova a SCP que só permite o CloudWatch.",
+   "Teste com um papel administrador da conta-membro."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "A equipe de conformidade quer aplicar o mesmo conjunto de 35 regras do AWS Config a todas as contas da organização, inclusive às futuras, e ver em uma só tela a situação de todas as contas e Regiões. O AWS Config já está ativo em toda parte. Quais recursos atendem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um pacote de conformidade da organização, implantado pela conta de administrador delegado",
+    "Distribui o mesmo grupo de regras a todas as contas, inclusive às que entrarem depois."
+   ],
+   [
+    "Um agregador do AWS Config com a organização como origem",
+    "Reúne em uma conta os dados de configuração e conformidade de contas e Regiões."
+   ],
+   [
+    "Um painel do CloudWatch com observabilidade entre contas para os logs de cada gravador",
+    "Mostra métricas e logs, não o estado de conformidade dos recursos."
+   ],
+   [
+    "Uma stack do CloudFormation com as regras, criada manualmente em cada conta nova",
+    "Depende de ação manual e não garante a cobertura das contas futuras."
+   ],
+   [
+    "Uma trilha de organização do CloudTrail com eventos de dados de todas as contas",
+    "Registra chamadas de API, sem avaliar recursos contra regras."
+   ]
+  ],
+  "resolver": "São duas necessidades diferentes: distribuir regras e consolidar resultados. O agregador só lê; quem implanta é o pacote de conformidade da organização.",
+  "executar": [
+   "Delegue a administração do Config à conta de segurança.",
+   "Implante com `aws configservice put-organization-conformance-pack`, uma vez por Região.",
+   "Crie o agregador em Config, Aggregators, escolhendo a organização.",
+   "Filtre a visão agregada por conta e por regra não conforme."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Security groups com a porta 22 aberta para a internet surgem toda semana em contas de desenvolvimento. A empresa quer que a regra seja removida automaticamente em minutos, com registro da correção e sem manter código próprio. Qual solução é a mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra gerenciada do AWS Config com remediação automática por um runbook do Systems Manager",
+    "A mudança dispara a avaliação, e um documento pronto do Automation remove a regra e registra a execução."
+   ],
+   [
+    "Uma função Lambda agendada a cada hora que percorre as contas, assume um papel e apaga as regras",
+    "Funciona, mas é código próprio e pode deixar a porta aberta por até uma hora."
+   ],
+   [
+    "Um relatório semanal do Trusted Advisor enviado aos responsáveis por cada conta, com prazo de correção",
+    "Depende de ação manual e não corrige em minutos."
+   ],
+   [
+    "O Amazon GuardDuty com envio dos achados de força bruta por SSH à equipe de segurança",
+    "Avisa sobre ataques em andamento, sem remover a regra."
+   ]
+  ],
+  "resolver": "Detectar mudança de configuração é papel do Config; corrigir sem código próprio é papel dos runbooks gerenciados do Systems Manager Automation.",
+  "executar": [
+   "Ative a regra gerenciada `restricted-ssh`.",
+   "Em Actions, escolha Manage remediation e Automatic remediation.",
+   "Selecione um runbook gerenciado, como `AWS-DisablePublicAccessForSecurityGroup`, e teste-o antes em um grupo de exemplo, com regras IPv4 e IPv6.",
+   "Informe o papel de automação e o identificador do recurso como parâmetro."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma organização com 90 contas quer descobrir continuamente vulnerabilidades conhecidas em instâncias EC2, imagens no Amazon ECR e funções Lambda, com nova avaliação quando surgir uma CVE, sem agendar varreduras. Contas novas devem entrar sozinhas. O que implantar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Amazon Inspector com administrador delegado e ativação automática para novas contas",
+    "Cobre os três tipos de recurso e reavalia sozinho a cada nova CVE ou mudança."
+   ],
+   [
+    "O Amazon GuardDuty com proteção de execução para EC2, contêineres e Lambda em toda a organização",
+    "Detecta comportamento suspeito em execução, não pacotes vulneráveis."
+   ],
+   [
+    "A varredura básica do Amazon ECR em cada envio de imagem e o Patch Manager para as instâncias",
+    "Não cobre funções Lambda, e a varredura no envio não reavalia a imagem quando surge outra CVE."
+   ],
+   [
+    "O AWS Security Hub CSPM com o padrão de boas práticas ativo em todas as contas e Regiões",
+    "Avalia configurações; ele recebe achados de vulnerabilidade, mas não os gera."
+   ]
+  ],
+  "resolver": "Vulnerabilidade de software é com o Inspector; ameaça em andamento é com o GuardDuty; configuração é com o Security Hub CSPM.",
+  "executar": [
+   "Na conta de gerenciamento, delegue o Inspector à conta de segurança.",
+   "Ative a varredura de EC2, ECR e Lambda para as contas-membro.",
+   "Marque a ativação automática para contas novas.",
+   "Priorize pela pontuação do Inspector e envie os achados críticos ao EventBridge."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma empresa precisa aplicar correções de sistema operacional em 4.000 instâncias EC2 de 70 contas e quatro Regiões, com a mesma linha de base, janelas por ambiente e relatório único de conformidade. Hoje cada conta mantém as próprias janelas de manutenção. Qual é a forma mais simples de padronizar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política de patches do Systems Manager Quick Setup, direcionada às OUs e às Regiões",
+    "Uma única configuração define linhas de base, horários e alvos em várias contas e Regiões."
+   ],
+   [
+    "Um script de atualização nos dados de usuário das instâncias, distribuído por um modelo de execução comum",
+    "Só roda na inicialização, por padrão, e não gera relatório de conformidade."
+   ],
+   [
+    "Uma janela de manutenção central que registre como alvos as instâncias de todas as outras contas",
+    "Janelas de manutenção pertencem a uma conta e Região e não alcançam instâncias de outras contas."
+   ],
+   [
+    "O Amazon Inspector com ativação automática, corrigindo os pacotes a cada nova vulnerabilidade encontrada",
+    "O Inspector aponta vulnerabilidades e não instala correções."
+   ]
+  ],
+  "resolver": "A pista é uma configuração única para muitas contas e Regiões. As políticas de patches do Quick Setup se apoiam no Organizations para isso.",
+  "executar": [
+   "Abra Systems Manager, Quick Setup, e escolha Patch Policy.",
+   "Defina o horário de verificação e o de instalação.",
+   "Escolha as linhas de base e as OUs e Regiões de destino.",
+   "Acompanhe o resultado em Patch Manager, Compliance reporting."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Um portal recebe arquivos de clientes em um bucket S3, e outros sistemas os leem logo em seguida. A segurança exige que nenhum arquivo seja lido antes de passar por verificação de malware e não quer manter antivírus próprio. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O GuardDuty Malware Protection for S3 com marcação de objetos e uma política que só libere os limpos",
+    "O serviço verifica cada envio e aplica a tag; a política nega a leitura sem o resultado aprovado."
+   ],
+   [
+    "O Amazon Macie com um job diário no bucket e uma regra do EventBridge que mova os arquivos suspeitos",
+    "O Macie procura dados sensíveis, não malware, e o job diário chega tarde."
+   ],
+   [
+    "O AWS WAF no portal, com o grupo de regras gerenciadas contra entradas maliciosas conhecidas",
+    "O WAF examina parte da requisição HTTP e não verifica arquivos no bucket."
+   ],
+   [
+    "O S3 Object Lock no bucket, com retenção de um dia para dar tempo à análise da equipe",
+    "Impede apagar ou sobrescrever, mas não impede a leitura."
+   ]
+  ],
+  "resolver": "São duas partes: verificar no envio e impedir a leitura antecipada. A segunda é o controle de acesso baseado na tag do resultado.",
+  "executar": [
+   "No GuardDuty, abra Malware Protection for S3 e proteja o bucket com a marcação ativada.",
+   "Na política do bucket, negue `s3:GetObject` se `s3:ExistingObjectTag/GuardDutyMalwareScanStatus` não for `NO_THREATS_FOUND`.",
+   "Impeça que outros papéis alterem essa tag.",
+   "Use o evento do EventBridge para avisar os sistemas quando o arquivo for aprovado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Equipes de 60 contas gravam logs de aplicação no Amazon CloudWatch Logs em três Regiões. A operação quer uma cópia de todos em uma só conta e Região, para consultar com o Logs Insights e aplicar retenção única, inclusive das contas futuras, sem filtros de assinatura nem streams para manter. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Regras de centralização do CloudWatch Logs na organização",
+    "Copiam os grupos de logs escolhidos de contas e Regiões de origem para a conta de destino, sem infraestrutura."
+   ],
+   [
+    "A observabilidade entre contas do CloudWatch, com uma conta de monitoramento",
+    "Permite consultar os logs de outras contas na mesma Região, mas não cria uma cópia central."
+   ],
+   [
+    "Filtros de assinatura em cada grupo de logs, com o Amazon Data Firehose para um bucket central",
+    "Exige manter filtros e fluxos, o que o enunciado descarta, e a consulta sai do Logs Insights."
+   ],
+   [
+    "Uma trilha de organização do CloudTrail com entrega ao CloudWatch Logs",
+    "Reúne eventos de API, não os logs das aplicações."
+   ]
+  ],
+  "resolver": "Há diferença entre consultar onde o log está e copiá-lo para um lugar só. Cópia com retenção única e várias Regiões pede as regras de centralização.",
+  "executar": [
+   "Ative o acesso confiável do CloudWatch no AWS Organizations.",
+   "Delegue a administração à conta de operação.",
+   "Crie a regra escolhendo organização, Regiões de origem, conta e Região de destino.",
+   "Se usar uma chave do KMS no destino, autorize o CloudWatch Logs na política dela."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma conta de rede mantém um Transit Gateway. As equipes criam VPCs nas próprias contas, e hoje cada conexão exige aceitar um convite de compartilhamento e depois aprovar o anexo à mão. A empresa quer que contas da organização se conectem sem aprovações, mantendo o controle central das rotas. Quais ações atendem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Habilitar o compartilhamento com a organização no AWS RAM e compartilhar o Transit Gateway com as OUs",
+    "Com o acesso confiável ativo, contas da organização recebem o recurso sem aceitar convite."
+   ],
+   [
+    "Ativar no Transit Gateway a aceitação automática de anexos compartilhados",
+    "Os anexos criados pelas outras contas deixam de aguardar aprovação manual."
+   ],
+   [
+    "Criar um Transit Gateway em cada conta e interligá-los por peering com o da conta de rede",
+    "Multiplica custo e tabelas de rotas, além de o peering também exigir aceitação."
+   ],
+   [
+    "Dar às equipes permissão de administrador na conta de rede, para que elas mesmas aprovem os anexos",
+    "Entrega o controle das rotas a todos e mantém o passo manual."
+   ],
+   [
+    "Trocar os anexos por VPC peering entre cada VPC nova e uma VPC central da conta de rede",
+    "O peering não é transitivo e também precisa ser aceito em cada conexão."
+   ]
+  ],
+  "resolver": "São duas aprovações diferentes: a do convite do RAM e a do anexo. Cada uma tem sua própria configuração, e as tabelas de rotas seguem na conta de rede.",
+  "executar": [
+   "Na conta de gerenciamento, execute `aws ram enable-sharing-with-aws-organization`.",
+   "Compartilhe o Transit Gateway com as OUs em AWS RAM.",
+   "Ative `AutoAcceptSharedAttachments` com `aws ec2 modify-transit-gateway`.",
+   "Mantenha tabelas de rotas separadas por ambiente na conta de rede."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Várias equipes usam serviços de IA da AWS como Amazon Transcribe e Amazon Rekognition. O jurídico determinou que o conteúdo da empresa não pode ser guardado nem usado pela AWS para melhorar esses serviços, em nenhuma conta atual ou futura. Qual é a forma mais eficiente de atender?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política de recusa de serviços de IA anexada à raiz da organização",
+    "Registra a recusa para todas as contas e faz os serviços apagarem o conteúdo guardado para esse fim."
+   ],
+   [
+    "Uma SCP na raiz que negue as ações desses serviços fora das Regiões aprovadas pelo jurídico",
+    "Restringe onde usar, mas não registra a recusa do uso de conteúdo."
+   ],
+   [
+    "Um chamado ao AWS Support por conta, solicitando a exclusão mensal do conteúdo armazenado",
+    "É manual, repetitivo e não cobre contas futuras."
+   ],
+   [
+    "A criptografia de todas as entradas e saídas com chaves do KMS gerenciadas pelo cliente",
+    "Protege dados em repouso, mas não expressa a preferência sobre uso para melhoria."
+   ]
+  ],
+  "resolver": "O Organizations tem um tipo de política específico para esse caso. Anexada à raiz, ela é herdada por contas atuais e futuras.",
+  "executar": [
+   "Em AWS Organizations, Policies, ative o tipo AI services opt-out policies.",
+   "Crie uma política com `default` e `opt_out_policy` igual a `optOut`.",
+   "Use o operador `@@operators_allowed_for_child_policies` com `@@none` para impedir mudanças.",
+   "Anexe à raiz e confira com `aws organizations describe-effective-policy --policy-type AISERVICES_OPT_OUT_POLICY`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma SCP na OU de produção deve impedir que qualquer pessoa altere os papéis criados pela plataforma, cujo nome começa com `plataforma-`. O pipeline central, porém, assume o papel `pipeline-iac` em cada conta e precisa continuar mantendo esses papéis. Como escrever a política?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Negar as ações sobre esses papéis, exceto quando `aws:PrincipalArn` corresponder ao papel do pipeline",
+    "A condição com `ArnNotLike` aplica a negação a todos, menos ao papel autorizado."
+   ],
+   [
+    "Negar as ações sobre esses papéis e anexar ao papel do pipeline uma permissão explícita nas mesmas ações",
+    "Uma negação explícita na SCP vence qualquer permissão do IAM."
+   ],
+   [
+    "Criar uma segunda SCP que permita as ações ao papel do pipeline e anexá-la diretamente a cada conta",
+    "Uma permissão em outra SCP não anula a negação herdada."
+   ],
+   [
+    "Informar o papel do pipeline no elemento `NotPrincipal` da SCP, para que ele fique fora da negação",
+    "SCPs não aceitam os elementos `Principal` e `NotPrincipal`."
+   ]
+  ],
+  "resolver": "Como a negação sempre vence, a exceção precisa estar dentro da própria instrução. Em SCPs, isso se faz com condição sobre o ARN do principal.",
+  "executar": [
+   "Escreva a instrução `Deny` para `iam:UpdateAssumeRolePolicy`, `iam:PutRolePolicy`, `iam:DeleteRole` e afins.",
+   "Limite `Resource` a `arn:aws:iam::*:role/plataforma-*`.",
+   "Adicione `ArnNotLike` com `aws:PrincipalArn` igual a `arn:aws:iam::*:role/pipeline-iac`.",
+   "Proteja também o próprio papel `pipeline-iac` contra alterações."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "A segurança precisa que todo Application Load Balancer de 120 contas tenha o mesmo conjunto de regras do AWS WAF, inclusive os que forem criados amanhã, e que balanceadores sem proteção sejam corrigidos sozinhos. As equipes ainda podem acrescentar regras próprias. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política do AWS WAF no AWS Firewall Manager, com remediação automática",
+    "Aplica o conjunto comum a recursos atuais e novos e deixa espaço para regras locais."
+   ],
+   [
+    "Um grupo de regras do AWS WAF compartilhado com as contas, que cada equipe associa aos seus balanceadores",
+    "Depende de cada equipe lembrar da associação e não corrige quem esqueceu."
+   ],
+   [
+    "Uma regra do AWS Config que liste os balanceadores sem WAF e envie um aviso semanal às equipes",
+    "Detecta e avisa, sem aplicar a proteção."
+   ],
+   [
+    "O AWS Shield Advanced com assinatura única e equipe de resposta para a organização",
+    "Trata de ataques de negação de serviço, não da padronização de regras do WAF."
+   ]
+  ],
+  "resolver": "Regra comum, recursos futuros e correção automática em muitas contas descrevem o Firewall Manager. O WAF sozinho é configurado recurso a recurso.",
+  "executar": [
+   "Defina o administrador do Firewall Manager na organização.",
+   "Confirme que o AWS Config está ativo nas contas.",
+   "Crie uma política do tipo AWS WAF para Application Load Balancer com as regras iniciais.",
+   "Ative Auto remediate e acompanhe a conformidade por conta."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma equipe de segurança recebe milhares de achados do Amazon Inspector, do Security Hub CSPM e do Amazon Macie. Ela quer ver primeiro os casos em que um mesmo recurso combina, por exemplo, exposição à internet, vulnerabilidade explorável e acesso a dados sensíveis, com o caminho de ataque desenhado. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O AWS Security Hub com os achados de exposição do plano Essentials",
+    "Correlaciona sinais dos serviços por recurso, prioriza a exposição e mostra o gráfico do caminho de ataque."
+   ],
+   [
+    "O Amazon Security Lake com consultas do Athena escritas pela equipe sobre os achados",
+    "Centraliza os dados, mas a correlação e o gráfico teriam de ser construídos."
+   ],
+   [
+    "O Amazon Detective com o gráfico de comportamento ativado em todas as contas",
+    "Ajuda a investigar atividades suspeitas, sem priorizar exposições por combinação de riscos."
+   ],
+   [
+    "O AWS Trusted Advisor com a visão da organização e as verificações de segurança",
+    "Lista verificações isoladas, sem combinar vulnerabilidade, rede e dados sensíveis."
+   ]
+  ],
+  "resolver": "A palavra-chave é combinação. Achados de exposição unem postura, vulnerabilidade e dados sensíveis no mesmo recurso, em vez de listar cada sinal.",
+  "executar": [
+   "Ative o Security Hub na conta delegada e escolha o plano Essentials.",
+   "Mantenha ativos o Security Hub CSPM, o Inspector e o Macie.",
+   "Abra Exposure e ordene pela gravidade.",
+   "Use o gráfico de caminho de ataque para escolher a correção que desfaz a combinação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Cientistas de dados precisam criar ambientes com cluster e bucket já aprovados pela segurança, sem abrir chamado. Eles não podem ter permissão para criar esses recursos diretamente nem mudar a configuração além do tamanho do cluster. Qual solução atende com menos administração?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Produtos do AWS Service Catalog com restrição de lançamento por um papel dedicado",
+    "O papel de lançamento cria os recursos, e o usuário só escolhe os parâmetros permitidos."
+   ],
+   [
+    "Um repositório com templates do CloudFormation aprovados, que os cientistas implantam com o próprio usuário",
+    "Eles precisariam das permissões de criação e poderiam alterar o template."
+   ],
+   [
+    "Uma conta por cientista, com SCPs que limitem os serviços disponíveis e um orçamento mensal",
+    "Isola o gasto, mas não padroniza o ambiente nem limita a configuração."
+   ],
+   [
+    "Um papel do IAM com permissão total que os cientistas assumem por uma hora, com aprovação do gestor",
+    "Volta a depender de aprovação e concede poder direto sobre os recursos."
+   ]
+  ],
+  "resolver": "O usuário deve lançar algo sem ter permissão sobre os recursos. Essa separação é o que a restrição de lançamento do Service Catalog oferece.",
+  "executar": [
+   "Crie o template com o tamanho do cluster como único parâmetro e uma lista `AllowedValues`.",
+   "Cadastre-o como produto em um portfólio do Service Catalog.",
+   "Adicione uma Launch constraint com o papel de criação.",
+   "Conceda o portfólio ao grupo de cientistas de dados."
+  ]
+ }
+]

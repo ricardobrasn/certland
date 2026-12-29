@@ -1,0 +1,154 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "AD",
+  "problema": ""
+ },
+ "7": {
+  "r": "C",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "AB",
+  "problema": ""
+ },
+ "15": {
+  "r": "AC",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "D",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "D",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "D",
+  "problema": "Defeito menor (a resposta continua sendo D): com RPO de quatro horas, uma cópia a cada quatro horas não garante a meta, pois o recovery point só chega à outra Região depois de concluídos o backup e a cópia; a perda pode passar de quatro horas. Correção sugerida: trocar para \"cópia a cada duas horas\" (ou de hora em hora) ou elevar o RPO do enunciado para oito horas. Suporte a EBS e cópia entre Regiões confirmado. Fonte: https://docs.aws.amazon.com/aws-backup/latest/devguide/eks-backups.html"
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "A",
+  "problema": ""
+ },
+ "26": {
+  "r": "D",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "B",
+  "problema": ""
+ },
+ "31": {
+  "r": "B",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "D",
+  "problema": ""
+ },
+ "36": {
+  "r": "BC",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": ""
+ },
+ "38": {
+  "r": "AD",
+  "problema": ""
+ }
+}

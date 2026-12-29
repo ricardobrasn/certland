@@ -1,0 +1,884 @@
+[
+ {
+  "dominio": 8,
+  "enunciado": "Um workspace do HCP Terraform está em modo de execução remoto. Uma engenheira roda `terraform apply` no notebook dela. Onde a operação é de fato executada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em máquinas virtuais descartáveis mantidas pelo HCP Terraform",
+    "No modo remoto, plan e apply rodam na infraestrutura do HCP Terraform e o log é transmitido ao terminal."
+   ],
+   [
+    "No notebook dela, com o estado enviado ao HCP Terraform no fim",
+    "Esse é o comportamento do modo Local, em que o workspace só guarda o estado."
+   ],
+   [
+    "Em um runner do repositório Git que está ligado ao workspace",
+    "O HCP Terraform não usa runners do provedor de Git para executar o Terraform."
+   ],
+   [
+    "Em um agente que precisa ser instalado antes na rede da empresa",
+    "Agentes só são usados no modo Agent, não no modo Remote."
+   ]
+  ],
+  "resolver": "A pista é o modo de execução remoto. O terminal apenas dispara a operação e mostra a saída.",
+  "executar": [
+   "No workspace, abra Settings > General e veja Execution Mode.",
+   "Rode `terraform plan` e observe a mensagem com o link da execução remota.",
+   "Abra o link e compare o log com o do terminal."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma empresa quer guardar o estado no HCP Terraform, com histórico e bloqueio, mas precisa que plan e apply continuem rodando nos servidores de CI dela. Qual modo de execução o workspace deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Local",
+    "No modo Local, o workspace serve só como armazenamento de estado, e a execução fica na máquina de quem chama."
+   ],
+   [
+    "Remote",
+    "No modo Remote, a execução passa para a infraestrutura do HCP Terraform."
+   ],
+   [
+    "Agent",
+    "No modo Agent, quem executa é um agente do HCP Terraform, não o servidor de CI."
+   ],
+   [
+    "Speculative",
+    "Especulativo é um tipo de plano, e não um modo de execução de workspace."
+   ]
+  ],
+  "resolver": "A empresa quer só o estado remoto. O modo Local separa o armazenamento do estado da execução.",
+  "executar": [
+   "Abra Settings > General do workspace.",
+   "Em Execution Mode, escolha Local e salve.",
+   "No CI, rode `terraform init` e `terraform apply` e confira a nova versão em States."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "O HCP Terraform precisa gerenciar um vSphere que fica em rede privada. A política da empresa proíbe abrir qualquer porta de entrada. O que atende à exigência?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Instalar agentes do HCP Terraform na rede privada",
+    "O agente faz conexões de saída para buscar trabalho e executa as operações de dentro da rede."
+   ],
+   [
+    "Liberar no firewall os endereços IP do HCP Terraform",
+    "Isso abre entrada na rede, o que a política proíbe."
+   ],
+   [
+    "Trocar o workspace para o modo de execução remoto",
+    "As máquinas do modo remoto ficam fora da rede privada e não alcançam o vSphere."
+   ],
+   [
+    "Criar um run trigger a partir de um workspace público",
+    "O run trigger encadeia execuções, mas não dá acesso de rede ao ambiente privado."
+   ]
+  ],
+  "resolver": "A restrição é não ter conexão de entrada. O agente consulta o HCP Terraform de dentro para fora.",
+  "executar": [
+   "Em Settings > Agents da organização, crie um agent pool e gere um token.",
+   "Na rede privada, inicie o agente com a variável `TFC_AGENT_TOKEN` definida.",
+   "No workspace, escolha o modo Agent e selecione o pool."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um workspace está ligado a um repositório Git com as opções padrão. Alguém abre um pull request para o branch monitorado. O que o HCP Terraform faz?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Roda um plano especulativo e publica o resultado no pull request",
+    "O plano especulativo mostra o efeito da mudança e nunca pode ser aplicado."
+   ],
+   [
+    "Roda plan e apply e desfaz a mudança se o pull request for recusado",
+    "Nada é aplicado a partir de um pull request aberto."
+   ],
+   [
+    "Espera o merge, porque só commits no branch geram algum plano",
+    "Os planos especulativos em pull request vêm habilitados por padrão."
+   ],
+   [
+    "Cria um workspace temporário com o nome do branch do pull request",
+    "O HCP Terraform não cria workspaces por pull request no fluxo padrão."
+   ]
+  ],
+  "resolver": "Pull request é proposta de mudança. O HCP Terraform mostra o plano para revisão, sem chance de apply.",
+  "executar": [
+   "Abra Settings > Version Control no workspace.",
+   "Confira se Automatic speculative plans está habilitado.",
+   "Abra um pull request e clique no link da verificação que aparece nele."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um workspace está ligado a um repositório Git. Um desenvolvedor roda `terraform apply` no terminal, conectado a esse workspace, e recebe um erro. Qual é o motivo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Workspaces ligados a VCS não aceitam apply remoto feito pela CLI",
+    "Neles, a fonte da verdade é o repositório, e o apply vem do merge no branch monitorado."
+   ],
+   [
+    "Workspaces ligados a VCS não aceitam nenhum comando vindo da CLI",
+    "O `terraform plan` funciona e gera um plano especulativo."
+   ],
+   [
+    "O apply pela CLI só é aceito depois de rodar `terraform refresh`",
+    "Atualizar o estado não muda a regra do fluxo de VCS."
+   ],
+   [
+    "O apply pela CLI exige que o modo de execução seja Agent",
+    "O modo de execução não libera apply pela CLI em workspace ligado a VCS."
+   ]
+  ],
+  "resolver": "Com VCS ligado, a CLI serve para planos especulativos. A aplicação segue o repositório.",
+  "executar": [
+   "Rode `terraform plan` para ver o plano especulativo.",
+   "Faça commit e abra um pull request com a mudança.",
+   "Depois do merge, confirme a execução na interface do workspace."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Três commits chegam quase juntos ao branch monitorado por um workspace que está sem trava manual. Como o HCP Terraform trata as execuções geradas, que não são especulativas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Processa uma por vez, na ordem, e deixa as demais na fila",
+    "Cada workspace executa em sequência, para que duas execuções não alterem o mesmo estado."
+   ],
+   [
+    "Roda as três ao mesmo tempo e junta os três estados no fim",
+    "O HCP Terraform não mescla estados e não roda applies paralelos no mesmo workspace."
+   ],
+   [
+    "Roda somente a última e descarta as outras sem registro",
+    "As execuções ficam registradas e aguardam a vez."
+   ],
+   [
+    "Recusa as três até alguém destravar o workspace manualmente",
+    "A trava é obtida e liberada pela própria execução."
+   ]
+  ],
+  "resolver": "A execução trava o workspace enquanto está ativa. As próximas ficam como pendentes.",
+  "executar": [
+   "Faça dois commits seguidos no branch monitorado.",
+   "Abra a aba Runs e veja o status Pending na segunda execução.",
+   "Confirme ou descarte a primeira e observe a segunda começar."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um workspace novo mantém as configurações padrão. Uma execução comum terminou o plano com mudanças a fazer. O que acontece em seguida?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A execução para e espera a confirmação de quem tem permissão",
+    "O padrão é apply manual; o auto-apply precisa ser habilitado."
+   ],
+   [
+    "A execução aplica as mudanças logo depois do fim do plano",
+    "Isso só ocorre quando o auto-apply está habilitado no workspace."
+   ],
+   [
+    "A execução é descartada se ninguém confirmar em uma hora",
+    "Não há esse prazo padrão; a execução continua aguardando confirmação."
+   ],
+   [
+    "A execução pede uma chave de acesso ao provedor de nuvem",
+    "As credenciais já devem estar no workspace e não são pedidas nessa etapa."
+   ]
+  ],
+  "resolver": "Sem auto-apply, há uma parada entre plan e apply para a revisão humana.",
+  "executar": [
+   "Abra a execução com status Needs Confirmation.",
+   "Revise o plano e clique em Confirm & Apply ou em Discard Run.",
+   "Para mudar o padrão, veja Settings > General > Auto-apply."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um administrador vai fazer manutenção e quer impedir que novas execuções comecem em um workspace durante duas horas. As solicitações feitas nesse período devem ficar na fila. O que ele deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Travar o workspace manualmente e destravar no fim",
+    "Com a trava, as execuções podem ser criadas, mas só começam depois de liberada."
+   ],
+   [
+    "Desligar o repositório Git e ligar de novo no fim",
+    "Isso interrompe o fluxo de VCS, e os commits do período não entram na fila."
+   ],
+   [
+    "Mudar o modo de execução para Local e voltar no fim",
+    "A mudança não enfileira execuções; ela só passa a operação para fora do HCP Terraform."
+   ],
+   [
+    "Excluir o workspace e recriar com o mesmo nome no fim",
+    "A exclusão apaga estado, variáveis e histórico."
+   ]
+  ],
+  "resolver": "As pistas são impedir o início e manter a fila. É o efeito da trava manual do workspace.",
+  "executar": [
+   "Na página do workspace, clique em Lock.",
+   "Durante a manutenção, veja as execuções como Pending.",
+   "Clique em Unlock ao terminar."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "O que um workspace do HCP Terraform reúne, em comparação com um diretório de trabalho local? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Os valores das variáveis, que localmente ficariam em arquivos `.tfvars` ou no shell",
+    "O workspace guarda variáveis do Terraform e de ambiente, inclusive as sensíveis."
+   ],
+   [
+    "O estado atual e as versões anteriores, que localmente ficariam em disco",
+    "O workspace mantém o estado e o histórico de versões dele."
+   ],
+   [
+    "Os binários compilados de todos os providers públicos do registro",
+    "Os providers são baixados em cada execução, conforme a configuração."
+   ],
+   [
+    "Uma cópia dos recursos reais, usada para restaurar a infraestrutura perdida",
+    "O estado descreve os recursos, mas não é backup do conteúdo deles."
+   ],
+   [
+    "As máquinas em que os recursos criados pela configuração são hospedados",
+    "Os recursos ficam no provedor de nuvem, não no workspace."
+   ]
+  ],
+  "resolver": "O workspace cumpre o papel do diretório de trabalho. Ele junta configuração, variáveis, estado e histórico.",
+  "executar": [
+   "Abra um workspace e visite as abas Runs, States e Variables.",
+   "Compare com um diretório local que tenha `terraform.tfstate` e `terraform.tfvars`.",
+   "Veja o histórico de cada versão em States."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um colega diz que os workspaces do HCP Terraform são iguais aos criados com `terraform workspace new` em um backend local. Qual correção está certa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os do HCP Terraform funcionam como diretórios separados, com variáveis e permissões próprias",
+    "Já os da CLI são só estados alternativos dentro de um mesmo diretório de trabalho."
+   ],
+   [
+    "Os do HCP Terraform são opcionais, enquanto os da CLI são exigidos em qualquer projeto",
+    "É o inverso: no HCP Terraform eles são obrigatórios, e na CLI são opcionais."
+   ],
+   [
+    "Os do HCP Terraform guardam somente variáveis, e o estado fica sempre no disco local",
+    "O workspace do HCP Terraform também guarda o estado."
+   ],
+   [
+    "Os da CLI permitem dar acesso por equipe, o que não existe nos do HCP Terraform",
+    "O controle por equipe existe no HCP Terraform, e não nos workspaces da CLI local."
+   ]
+  ],
+  "resolver": "O nome é o mesmo, mas o conceito muda. No HCP Terraform, o workspace é a unidade de organização e de acesso.",
+  "executar": [
+   "Em um diretório local, rode `terraform workspace new teste` e `terraform workspace list`.",
+   "No HCP Terraform, crie um workspace e abra Variables e Settings > Team Access.",
+   "Compare o que cada um permite configurar."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma configuração única cuida da rede, de três aplicações e do monitoramento de produção, cada parte com uma equipe responsável. As equipes travam umas às outras. Qual organização o HCP Terraform recomenda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dividir em configurações menores, cada uma com o próprio workspace",
+    "Workspaces separados permitem trabalho em paralelo e acesso por equipe."
+   ],
+   [
+    "Manter uma configuração só e dar o papel de owner a todas as equipes",
+    "Isso amplia o acesso e não acaba com a disputa pelo mesmo estado."
+   ],
+   [
+    "Manter uma configuração só e usar `-target` em toda execução",
+    "O `-target` é para casos excepcionais, e o estado continuaria compartilhado."
+   ],
+   [
+    "Criar uma organização do HCP Terraform para cada recurso criado",
+    "Organizações demais dificultam a governança e o compartilhamento."
+   ]
+  ],
+  "resolver": "O gargalo é um estado único para donos diferentes. A recomendação é um workspace por componente e ambiente.",
+  "executar": [
+   "Liste os componentes e quem cuida de cada um.",
+   "Crie workspaces como `networking-prod` e `app1-prod`.",
+   "Dê a cada equipe acesso somente ao workspace dela."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma organização tem 200 workspaces de várias áreas de negócio. O administrador quer agrupar os de cada área e conceder acesso à equipe uma única vez, valendo para o grupo inteiro. O que ele deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Projetos, com o acesso da equipe definido em cada projeto",
+    "O projeto agrupa workspaces, e a permissão dada nele vale para todos os que contém."
+   ],
+   [
+    "Tags, com o acesso da equipe definido em cada tag",
+    "Tags ajudam a filtrar workspaces, mas não recebem permissões de equipe."
+   ],
+   [
+    "Run triggers, com um workspace de origem para cada área",
+    "Run triggers encadeiam execuções e não tratam de acesso."
+   ],
+   [
+    "Conjuntos de variáveis, com um conjunto para cada área",
+    "Conjuntos de variáveis distribuem valores e não concedem acesso a pessoas."
+   ]
+  ],
+  "resolver": "As pistas são agrupar e conceder acesso uma vez só. Essa é a função dos projetos.",
+  "executar": [
+   "Em Projects, clique em New project.",
+   "Mova os workspaces da área para o projeto.",
+   "Em Settings > Team Access do projeto, adicione a equipe com o papel adequado."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um workspace é criado sem que ninguém informe um projeto. Em que situação ele fica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Vai para o Default Project da organização",
+    "Todo workspace pertence a exatamente um projeto, e esse é o padrão."
+   ],
+   [
+    "Fica sem projeto até alguém atribuir um",
+    "Não existe workspace sem projeto no HCP Terraform."
+   ],
+   [
+    "Entra em todos os projetos da organização",
+    "Um workspace pertence a um só projeto por vez."
+   ],
+   [
+    "Cria um projeto novo com o próprio nome",
+    "O HCP Terraform não cria projetos automaticamente por workspace."
+   ]
+  ],
+  "resolver": "Cada workspace tem um projeto, e só um. Sem escolha, vale o Default Project, que pode ser renomeado, mas não excluído.",
+  "executar": [
+   "Crie um workspace sem mudar o campo Project.",
+   "Abra Projects > Default Project e localize o workspace.",
+   "Mude o projeto em Settings > General, se necessário."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma administradora tenta excluir um projeto do HCP Terraform que ainda tem dois workspaces, e a opção não é aceita. O que ela precisa fazer antes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mover ou excluir os workspaces que estão no projeto",
+    "Só é possível excluir projetos que não contenham workspaces nem Stacks."
+   ],
+   [
+    "Travar os workspaces que ainda estão no projeto",
+    "A trava só impede execuções; os workspaces continuam no projeto."
+   ],
+   [
+    "Remover o acesso das equipes ao projeto",
+    "As permissões de equipe não impedem a exclusão; o conteúdo do projeto impede."
+   ],
+   [
+    "Transformar o projeto no Default Project",
+    "O projeto padrão não pode ser excluído, então isso pioraria o caso."
+   ]
+  ],
+  "resolver": "O projeto precisa estar vazio. Mover os workspaces preserva a infraestrutura e o histórico deles.",
+  "executar": [
+   "Abra cada workspace e mude o projeto em Settings > General.",
+   "Volte ao projeto e confira que ele está vazio.",
+   "Em Settings do projeto, clique em Delete e confirme."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "O workspace `app` depende da rede criada pelo workspace `rede`. A equipe quer que uma execução em `app` entre na fila sempre que um apply em `rede` terminar com sucesso. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um run trigger em `app`, com `rede` como workspace de origem",
+    "O gatilho é criado no workspace dependente e aponta para a origem."
+   ],
+   [
+    "Um run trigger em `rede`, com `app` como workspace de origem",
+    "O sentido está invertido: isso dispararia `rede` depois de `app`."
+   ],
+   [
+    "Um `depends_on` em `app`, com o endereço do workspace `rede`",
+    "O `depends_on` só relaciona objetos dentro da mesma configuração."
+   ],
+   [
+    "Uma run task em `rede`, com o nome do workspace `app`",
+    "Run tasks chamam serviços externos durante a execução; não encadeiam workspaces."
+   ]
+  ],
+  "resolver": "A ligação é entre workspaces. O run trigger fica em quem reage, e a origem é quem provoca.",
+  "executar": [
+   "Em `app`, abra Settings > Run Triggers.",
+   "Adicione `rede` em Source Workspaces.",
+   "Faça um apply em `rede` e veja a nova execução em `app`."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um workspace tem auto-apply habilitado para execuções comuns. Um run trigger disparou uma execução nele, e ela parou esperando confirmação. Qual é a explicação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O auto-apply de run triggers é uma opção separada, e está desligada",
+    "Execuções vindas de run trigger só são aplicadas sozinhas com essa opção própria."
+   ],
+   [
+    "O auto-apply é ignorado em workspaces que têm mais de uma origem",
+    "A quantidade de origens não influencia o auto-apply."
+   ],
+   [
+    "O run trigger só cria planos especulativos, que nunca são aplicados",
+    "Ele cria execuções comuns, que podem ser confirmadas e aplicadas."
+   ],
+   [
+    "O auto-apply só funciona em execuções criadas pela interface web",
+    "Ele também vale para execuções criadas por VCS, por exemplo."
+   ]
+  ],
+  "resolver": "Há duas configurações de auto-apply. A que o enunciado cita não cobre execuções disparadas por outro workspace.",
+  "executar": [
+   "Abra Settings > General ou Run Triggers do workspace.",
+   "Localize Auto-apply run triggers.",
+   "Habilite somente se a mudança encadeada puder ir sem revisão."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "As mesmas cinco variáveis de ambiente são usadas por 40 workspaces e hoje são copiadas à mão em cada um. Qual recurso elimina essa repetição?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Variable set aplicado aos workspaces ou ao projeto",
+    "O conjunto é definido uma vez e reaproveitado em todos os escopos escolhidos."
+   ],
+   [
+    "Bloco `locals` repetido na raiz de cada configuração",
+    "Os valores continuariam copiados, e `locals` não define variáveis de ambiente."
+   ],
+   [
+    "Saída `output` declarada no primeiro dos workspaces",
+    "Uma saída não vira variável de ambiente nos outros workspaces."
+   ],
+   [
+    "Arquivo `terraform.tfvars` mantido em cada repositório",
+    "A cópia continuaria em cada lugar, e o arquivo não define variáveis de ambiente."
+   ]
+  ],
+  "resolver": "O problema é repetir valores entre workspaces. O conjunto de variáveis centraliza a manutenção.",
+  "executar": [
+   "Em Settings > Variable sets da organização, clique em Create variable set.",
+   "Escolha o escopo: global, projetos ou workspaces.",
+   "Adicione as variáveis e confira em Variables de um dos workspaces."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um variable set global, sem prioridade, define `region = \"us-east-1\"`. O workspace `vendas` tem uma variável própria `region = \"sa-east-1\"`. Que valor a execução em `vendas` usa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`sa-east-1`, porque a variável do workspace é mais específica",
+    "Variáveis do workspace vencem conjuntos sem prioridade."
+   ],
+   [
+    "`us-east-1`, porque o conjunto global vale para a organização toda",
+    "O escopo global sem prioridade é o de menor precedência entre os conjuntos."
+   ],
+   [
+    "Nenhum dos dois, porque a execução falha por valor duplicado",
+    "Conflito de chave não gera erro; a ordem de precedência resolve."
+   ],
+   [
+    "O que foi editado por último, seja qual for o escopo dele",
+    "A data de edição não entra na regra de precedência."
+   ]
+  ],
+  "resolver": "O conjunto não está marcado como prioritário. Então vale o escopo mais específico, que é o do workspace.",
+  "executar": [
+   "Abra Variables no workspace e veja os conjuntos aplicados.",
+   "Observe a indicação de valor sobrescrito no conjunto.",
+   "Rode um plano e confira a região usada."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "O time de plataforma mantém um variable set com `log_level`. Ele quer que esse valor prevaleça mesmo quando um workspace define outra variável com a mesma chave. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Marcar o variable set como prioritário",
+    "Os valores de um conjunto prioritário sobrescrevem os de escopos mais específicos."
+   ],
+   [
+    "Marcar a variável do conjunto como sensível",
+    "Isso oculta o valor, mas não muda a precedência."
+   ],
+   [
+    "Mudar a variável do conjunto para o tipo HCL",
+    "O tipo HCL permite listas e mapas, sem efeito na precedência."
+   ],
+   [
+    "Trocar o escopo do variable set para global",
+    "Um conjunto global sem prioridade perde para a variável do workspace."
+   ]
+  ],
+  "resolver": "Por padrão, o mais específico vence. A opção de prioridade inverte isso para o conjunto escolhido.",
+  "executar": [
+   "Abra o conjunto em Settings > Variable sets.",
+   "Marque a opção Prioritize the variable values in this variable set.",
+   "Rode um plano em um workspace que define a mesma chave e compare."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma senha foi cadastrada como variável sensível em um workspace. Quais afirmações estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O valor não pode mais ser lido na interface nem pela API",
+    "Variáveis sensíveis são somente de escrita depois de salvas."
+   ],
+   [
+    "O valor ainda pode ir parar no estado, se um recurso o usar",
+    "A marcação protege a exibição da variável, e não o que a configuração faz com ela."
+   ],
+   [
+    "O valor volta a aparecer para quem é da equipe owners",
+    "Nem os owners conseguem ver o valor de uma variável sensível."
+   ],
+   [
+    "O valor deixa de ser enviado às execuções do workspace",
+    "A execução recebe o valor normalmente; só a leitura por pessoas é bloqueada."
+   ],
+   [
+    "O valor não pode ser trocado, a não ser recriando o workspace",
+    "Quem tem permissão de escrita pode gravar um novo valor."
+   ]
+  ],
+  "resolver": "Sensível significa somente escrita na interface e na API. Isso não limpa o estado nem todos os logs.",
+  "executar": [
+   "Em Variables, adicione uma variável e marque Sensitive.",
+   "Reabra a variável e veja que o valor não é exibido.",
+   "Restrinja quem pode ler o estado do workspace."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma variável do Terraform no workspace deve receber `[\"a\", \"b\"]` como lista. Ao rodar o plano, o Terraform reclama que recebeu uma string. O que faltou ao cadastrar a variável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Marcar a opção HCL",
+    "Sem ela, o valor é tratado como texto; com ela, é interpretado como expressão HCL."
+   ],
+   [
+    "Marcar a opção Sensitive",
+    "A opção só oculta o valor e não muda a interpretação dele."
+   ],
+   [
+    "Escolher a categoria de ambiente",
+    "A opção HCL existe para variáveis do Terraform, e o ambiente só guarda texto."
+   ],
+   [
+    "Colocar o prefixo `TF_VAR_` na chave",
+    "Em uma variável do Terraform no workspace, a chave é o próprio nome, sem prefixo."
+   ]
+  ],
+  "resolver": "Os valores são strings por padrão. Listas e mapas precisam da interpretação como HCL.",
+  "executar": [
+   "Abra Variables no workspace e edite a variável.",
+   "Marque HCL e salve o valor `[\"a\", \"b\"]`.",
+   "Rode o plano outra vez."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma equipe precisa disparar planos e ver os resultados em um workspace, mas a aprovação do apply deve ficar com outra equipe. Qual conjunto de permissões de workspace é o menor que atende à primeira equipe?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Plan",
+    "Permite enfileirar planos e ler o workspace, sem poder aplicar."
+   ],
+   [
+    "Read",
+    "Permite só consultar execuções, variáveis e estado, sem criar planos."
+   ],
+   [
+    "Write",
+    "Também permite aprovar o apply e editar variáveis, o que excede o pedido."
+   ],
+   [
+    "Admin",
+    "Inclui configurações e permissões do workspace, muito além do pedido."
+   ]
+  ],
+  "resolver": "É preciso criar planos, mas não aplicar. O nível Plan fica exatamente entre Read e Write.",
+  "executar": [
+   "Abra Settings > Team Access no workspace.",
+   "Adicione a equipe e escolha o papel Plan.",
+   "Peça a alguém da equipe que rode um plano e confirme que o botão de apply não está disponível."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "A segurança quer que o HCP Terraform barre automaticamente qualquer execução que crie bucket público, antes do apply e em todos os workspaces. O que atende ao pedido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um policy set global com uma política obrigatória",
+    "A política é avaliada após o plano e interrompe a execução que a viola."
+   ],
+   [
+    "Um variable set global com `public = false`",
+    "A variável só tem efeito se a configuração a usar, e nada impede um valor fixo."
+   ],
+   [
+    "Uma avaliação de saúde habilitada na organização",
+    "Ela encontra desvios depois da criação, sem impedir o apply."
+   ],
+   [
+    "Um change request aberto para cada workspace",
+    "Ele registra uma tarefa para a equipe, mas não bloqueia execuções."
+   ]
+  ],
+  "resolver": "Barrar antes do apply é papel da política como código. O escopo global alcança todos os workspaces.",
+  "executar": [
+   "Escreva a política em Sentinel, OPA ou na linguagem de políticas do Terraform.",
+   "Em Settings > Policy Sets, crie o conjunto com escopo global.",
+   "Rode um plano que viole a regra e veja a execução parar."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Quais linguagens ou frameworks de política são aceitos nos policy sets do HCP Terraform? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Sentinel",
+    "É o framework de política como código da HashiCorp, integrado ao HCP Terraform."
+   ],
+   [
+    "Open Policy Agent, com Rego",
+    "O HCP Terraform aceita políticas OPA escritas em Rego."
+   ],
+   [
+    "Ansible, com playbooks em YAML",
+    "Ansible é uma ferramenta de configuração, não um framework aceito em policy sets."
+   ],
+   [
+    "AWS Config, com regras gerenciadas",
+    "É um serviço da AWS que avalia recursos já criados na conta."
+   ],
+   [
+    "Kubernetes, com Network Policies",
+    "Elas controlam tráfego entre pods e não avaliam planos do Terraform."
+   ]
+  ],
+  "resolver": "Os dois avaliam o plano durante a execução. As demais opções atuam fora do HCP Terraform.",
+  "executar": [
+   "Em Settings > Policy Sets, clique em Connect a new policy set.",
+   "Veja as opções de framework oferecidas.",
+   "Consulte a biblioteca de políticas prontas no Terraform Registry."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Em um policy set executado como policy check, uma política Sentinel deve parar a execução quando falhar, mas pessoas autorizadas precisam poder liberar exceções. Qual nível de aplicação usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`soft-mandatory`",
+    "A falha interrompe a execução, e quem tem permissão pode fazer a liberação."
+   ],
+   [
+    "`advisory`",
+    "A falha só gera aviso, e a execução continua."
+   ],
+   [
+    "`hard-mandatory`",
+    "A falha interrompe a execução e, por padrão, não aceita liberação."
+   ],
+   [
+    "`post-apply`",
+    "Esse é um estágio de run task, não um nível de aplicação do Sentinel."
+   ]
+  ],
+  "resolver": "São duas exigências: parar e permitir exceção. Só o nível obrigatório flexível combina as duas.",
+  "executar": [
+   "No arquivo `sentinel.hcl`, defina `enforcement_level = \"soft-mandatory\"` e conecte o policy set no modo de policy checks.",
+   "Provoque uma falha em um workspace de teste.",
+   "Com um usuário autorizado, use a opção de override na execução."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Alguém mudou um grupo de segurança direto no console da nuvem. A equipe quer que o HCP Terraform descubra esse tipo de mudança sozinho, sem esperar o próximo plano. O que habilitar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As avaliações de saúde, com detecção de drift",
+    "Elas comparam periodicamente a infraestrutura real com a configuração."
+   ],
+   [
+    "A estimativa de custo, com alerta de variação",
+    "Ela calcula o custo do plano e não procura mudanças externas."
+   ],
+   [
+    "Os planos especulativos em pull request",
+    "Eles só rodam quando há uma proposta de mudança no código."
+   ],
+   [
+    "O auto-apply, com a confirmação desligada",
+    "Ele aplica planos criados por outros gatilhos e não agenda verificações."
+   ]
+  ],
+  "resolver": "A mudança foi feita fora do Terraform. A detecção de drift roda sozinha em intervalos regulares.",
+  "executar": [
+   "Abra Settings > Health no workspace.",
+   "Habilite as avaliações de saúde.",
+   "Altere um recurso de teste no console da nuvem e veja o resultado em Health > Drift."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um certificado criado pelo Terraform expira meses depois do apply. A equipe tem um bloco `check` que testa a validade dele. Que recurso do HCP Terraform reavalia essa verificação periodicamente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Validação contínua, nas avaliações de saúde",
+    "Ela reexecuta `check`, precondições e pós-condições depois do apply."
+   ],
+   [
+    "Política Sentinel, no policy set da organização",
+    "A política só é avaliada durante uma execução, contra o plano."
+   ],
+   [
+    "Run trigger, ligado ao próprio workspace",
+    "O gatilho reage a applies de outro workspace, não à passagem do tempo."
+   ],
+   [
+    "Histórico de versões, na aba States",
+    "Ele guarda estados anteriores e não avalia condições."
+   ]
+  ],
+  "resolver": "A condição pode falhar sem nenhuma execução nova. A validação contínua confere as condições ao longo do tempo.",
+  "executar": [
+   "Escreva um bloco `check` com um `assert` sobre a validade do certificado.",
+   "Habilite Settings > Health no workspace.",
+   "Veja o resultado em Health > Continuous validation."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "As avaliações de saúde estão habilitadas, mas um workspace nunca é avaliado. Qual característica dele explica isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele usa o modo de execução Local",
+    "As avaliações exigem modo Remote ou Agent, em que o HCP Terraform executa o Terraform."
+   ],
+   [
+    "Ele usa o fluxo de trabalho por VCS",
+    "O fluxo por VCS é compatível com as avaliações."
+   ],
+   [
+    "Ele tem o apply manual como padrão",
+    "O tipo de confirmação do apply não interfere nas avaliações."
+   ],
+   [
+    "Ele está fora do Default Project",
+    "As avaliações funcionam em qualquer projeto."
+   ]
+  ],
+  "resolver": "Para avaliar, o HCP Terraform precisa rodar o Terraform. No modo Local, ele só guarda o estado.",
+  "executar": [
+   "Confira o modo em Settings > General.",
+   "Mude para Remote e faça um apply com sucesso.",
+   "Em Health, clique em Start health assessment."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma gestora quer saber quais versões do Terraform e de cada módulo estão em uso em todos os workspaces da organização, sem abrir um por um. Onde ela encontra isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "No Explorer",
+    "Ele consulta dados de workspaces, módulos, providers e versões do Terraform em toda a organização."
+   ],
+   [
+    "No Private Registry",
+    "Ele cataloga módulos e providers publicados, sem mostrar as versões do Terraform por workspace."
+   ],
+   [
+    "Na aba States",
+    "Ela mostra versões do estado de um só workspace."
+   ],
+   [
+    "Na aba Policy Sets",
+    "Ela lista conjuntos de políticas, não o inventário de versões."
+   ]
+  ],
+  "resolver": "A pergunta é sobre a organização inteira. O Explorer reúne essa visão e permite filtrar e salvar consultas.",
+  "executar": [
+   "Na organização, abra Explorer.",
+   "Clique no cartão de versões do Terraform ou de módulos.",
+   "Adicione um filtro e salve a visão."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma versão de módulo com falha foi descontinuada. O administrador quer registrar, em cada workspace que a usa, uma pendência para a equipe responsável atualizar. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Change requests, criados a partir de uma consulta no Explorer",
+    "Eles deixam no workspace uma tarefa que a equipe arquiva quando conclui."
+   ],
+   [
+    "Run triggers, criados a partir do workspace do módulo",
+    "Eles iniciam execuções, mas não registram pendências."
+   ],
+   [
+    "Planos salvos, criados pela CLI em cada workspace",
+    "Eles guardam um plano para aplicar depois, sem avisar a equipe."
+   ],
+   [
+    "Tags novas, criadas no repositório Git do módulo",
+    "Elas publicam versões do módulo, sem registrar tarefa em quem o usa."
+   ]
+  ],
+  "resolver": "O pedido é uma tarefa rastreável por workspace. O change request faz isso e pode notificar a equipe.",
+  "executar": [
+   "No Explorer, filtre os workspaces que usam a versão do módulo.",
+   "Selecione os workspaces e crie um change request com a orientação.",
+   "Depois da atualização, arquive o pedido no workspace."
+  ]
+ }
+]

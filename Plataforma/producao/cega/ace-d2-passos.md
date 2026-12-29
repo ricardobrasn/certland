@@ -1,0 +1,5 @@
+- d2-a#20: `gcloud batch jobs submit simulacao --location=REGIAO --config=job.json` ; `gcloud batch jobs describe simulacao --location=REGIAO`
+- d2-b#21: `gcloud managed-kafka topics create`
+- d2-c#15: `gcloud bigtable clusters create c2 --instance=INSTANCIA --zone=ZONA_DE_OUTRA_REGIAO --num-nodes=3` ; `gcloud bigtable app-profiles create ha --instance=INSTANCIA --route-any --description=HA`
+- d2-c#16: `gcloud alloydb clusters switchover SECUNDARIO --region=REGIAO_SECUNDARIA`
+- d2-d#20: `gcloud infra-manager deployments apply NOME --location=REGIAO --service-account=CONTA --git-source-repo=REPOSITORIO` ; `gcloud infra-manager revisions list --deployment=NOME --location=REGIAO`

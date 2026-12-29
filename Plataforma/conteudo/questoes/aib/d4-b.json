@@ -1,0 +1,623 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Uma companhia aérea quer um assistente que dê a visão completa de cada passageiro. Os dados de reservas, bagagem e fidelidade ficam em sistemas de áreas distintas, com identificadores diferentes. Qual é o efeito mais provável desses silos sobre a iniciativa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Respostas parciais ou contraditórias, pois a IA não reúne a história do cliente",
+    "Sem acesso integrado e identificador comum, cada resposta usa só um pedaço da informação."
+   ],
+   [
+    "Respostas completas, porém mais lentas, pois a IA reconcilia os sistemas sozinha",
+    "A IA não cria por conta própria um vínculo confiável entre identificadores diferentes."
+   ],
+   [
+    "Nenhum efeito relevante, pois modelos de fundação já conhecem os passageiros",
+    "Modelos de fundação não têm os dados internos e atuais dos clientes da empresa."
+   ],
+   [
+    "Apenas um aumento no custo de licenças dos sistemas de origem das três áreas",
+    "O custo pode até subir, mas o efeito central é a visão incompleta do passageiro."
+   ]
+  ],
+  "resolver": "O valor do assistente depende de juntar as três fontes. Silos com identificadores distintos impedem essa visão única.",
+  "executar": [
+   "Mapeie onde estão os dados de cliente e quem responde por eles.",
+   "Defina um identificador comum entre os sistemas.",
+   "Integre primeiro apenas os campos exigidos pelo assistente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Antes de aprovar um projeto de IA, uma gerente quer avaliar a prontidão dos dados. Qual conjunto de perguntas cobre melhor essa avaliação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os dados existem, têm qualidade, podem ser acessados e têm uso autorizado?",
+    "Existência, qualidade, acesso e autorização são os pontos que tornam o dado utilizável no caso de uso."
+   ],
+   [
+    "Os dados ocupam muito espaço, crescem rápido e estão no fornecedor mais barato?",
+    "Volume e custo de armazenamento importam na operação, mas não dizem se os dados servem ao caso."
+   ],
+   [
+    "Os dados foram usados em relatórios e aparecem em algum painel da diretoria?",
+    "Uso em painel não garante detalhe, acesso nem permissão para o uso em IA."
+   ],
+   [
+    "Os dados podem ser copiados para as planilhas de cada equipe participante?",
+    "Espalhar cópias cria versões divergentes e perda de controle, em vez de prontidão."
+   ]
+  ],
+  "resolver": "Prontidão de dados não é só ter dados: é ter dados bons, acessíveis e autorizados para aquele uso.",
+  "executar": [
+   "Liste os dados que o caso de uso exige.",
+   "Para cada um, anote origem, qualidade, forma de acesso e restrições.",
+   "Marque como bloqueio o que não puder ser resolvido antes do piloto."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Os dados que um projeto de IA precisa são completos e corretos, mas cada pedido de acesso leva sete semanas e passa por cinco e-mails. Qual aspecto da prontidão de dados está fraco?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acessibilidade, pois os dados existem, mas não chegam a quem precisa em tempo útil",
+    "O bloqueio está no processo de liberação, que impede o uso de dados que já são bons."
+   ],
+   [
+    "Exatidão, pois um dado que demora a ser liberado deve ser considerado incorreto",
+    "O enunciado diz que os dados estão corretos; demora de acesso não altera o conteúdo."
+   ],
+   [
+    "Volume, pois a empresa deveria coletar mais registros enquanto espera a liberação",
+    "Não há indício de falta de registros; coletar mais só aumentaria a fila de acesso."
+   ],
+   [
+    "Representatividade, pois os cinco e-mails mostram que faltam grupos na amostra",
+    "E-mails de aprovação nada dizem sobre quais grupos estão presentes nos dados."
+   ]
+  ],
+  "resolver": "Dados completos e corretos, porém demorados de obter: o problema é acesso, não qualidade.",
+  "executar": [
+   "Meça o tempo médio entre pedido e liberação.",
+   "Crie um fluxo único, com dono do dado e prazo de resposta.",
+   "Defina perfis de acesso pré-aprovados para usos comuns."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma auditoria de dados para um projeto de IA encontrou problemas em 30 bases. A equipe quer corrigir todas antes de começar, o que levaria dois anos. O que o estrategista deve recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Corrigir primeiro as bases usadas pelo caso de uso prioritário e avançar por etapas",
+    "Limita o esforço ao que gera valor agora e cria práticas reaproveitáveis nas próximas bases."
+   ],
+   [
+    "Corrigir as 30 bases, pois nenhum projeto de IA deve começar com pendências em dados",
+    "Adia o valor por dois anos e trata bases sem uso previsto como igualmente urgentes."
+   ],
+   [
+    "Iniciar com todas as bases como estão e informar aos usuários que pode haver erros",
+    "Transfere o problema aos usuários e põe em risco a confiança na solução."
+   ],
+   [
+    "Trocar os dados internos por dados públicos, que dispensam o trabalho de correção",
+    "Dados públicos não refletem as operações da empresa e também precisam de avaliação."
+   ]
+  ],
+  "resolver": "Nem perfeição em tudo nem ignorar o problema: priorize a qualidade pelo caso de uso e evolua de forma incremental.",
+  "executar": [
+   "Relacione cada base aos casos de uso que dependem dela.",
+   "Defina o nível de qualidade suficiente para o primeiro caso.",
+   "Reaproveite as regras de correção nas bases seguintes."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa vai criar um assistente sobre políticas internas. A avaliação de prontidão analisou só bancos de dados. Que ponto da prontidão ficou de fora?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A situação dos documentos: onde estão, quem os mantém e quem pode lê-los",
+    "O assistente dependerá de conteúdo não estruturado, que também precisa de qualidade, dono e permissões."
+   ],
+   [
+    "A quantidade de tabelas que podem ser convertidas em gráficos para a diretoria",
+    "Gráficos gerenciais não sustentam um assistente que responde sobre políticas escritas."
+   ],
+   [
+    "A velocidade de gravação dos bancos de dados usados pelos sistemas de vendas",
+    "Desempenho de gravação em sistemas de vendas não tem relação com o conteúdo das políticas."
+   ],
+   [
+    "O número de linhas disponíveis para treinar um modelo de previsão numérica",
+    "O caso é responder com base em textos, não prever números a partir de tabelas."
+   ]
+  ],
+  "resolver": "Políticas são documentos. A prontidão para IA generativa inclui o acervo não estruturado, muitas vezes sem dono e sem controle.",
+  "executar": [
+   "Faça um inventário das pastas e portais com políticas.",
+   "Nomeie um responsável por conjunto de documentos.",
+   "Confira as permissões de leitura antes de conectar o assistente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais sinais indicam que silos de dados estão prejudicando as iniciativas de IA de uma empresa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Cada área informa um número diferente de clientes ativos",
+    "Definições e bases isoladas geram versões conflitantes do mesmo fato."
+   ],
+   [
+    "Equipes refazem a mesma extração porque não sabem que ela existe",
+    "Falta de visibilidade entre áreas leva a trabalho duplicado, efeito clássico de silo."
+   ],
+   [
+    "Um dono de dados revisa os pedidos de acesso a informações sensíveis",
+    "É um controle saudável de governança, não um sinal de isolamento."
+   ],
+   [
+    "O catálogo corporativo mostra a origem e o significado de cada base",
+    "Um catálogo ajuda a combater silos, pois torna os dados fáceis de encontrar."
+   ],
+   [
+    "Os dados de vendas são atualizados todos os dias em uma plataforma comum",
+    "Plataforma comum e atualizada é o contrário de um silo."
+   ]
+  ],
+  "resolver": "Silos aparecem como números divergentes e esforço repetido. Dono, catálogo e plataforma comum são parte da solução.",
+  "executar": [
+   "Peça a três áreas o mesmo indicador e compare os valores.",
+   "Levante extrações repetidas entre equipes.",
+   "Registre as bases mais pedidas em um catálogo compartilhado."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um conselho pergunta por que financiar uma estratégia de dados se o objetivo é a IA. Qual resposta é a mais convincente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela dá base confiável e reutilizável a vários casos de IA, em vez de um conserto por projeto",
+    "Uma estratégia comum evita que cada projeto refaça coleta, limpeza e permissões do zero."
+   ],
+   [
+    "Ela é uma exigência técnica dos serviços gerenciados de IA, que não funcionam sem o documento",
+    "Nenhum serviço exige um documento de estratégia; o motivo é de negócio e de qualidade."
+   ],
+   [
+    "Ela substitui a estratégia de IA, já que dados organizados geram valor sem casos de uso",
+    "Dados sem uso definido não geram resultado; as duas estratégias se complementam."
+   ],
+   [
+    "Ela elimina a necessidade de governança, pois os dados passam a ser controlados pela TI",
+    "Governança faz parte da estratégia de dados e envolve as áreas de negócio."
+   ]
+  ],
+  "resolver": "O argumento é escala: a mesma base de dados governada alimenta muitos casos, com menos retrabalho e risco.",
+  "executar": [
+   "Some o tempo que os últimos projetos gastaram preparando dados.",
+   "Mostre quais bases se repetem entre os casos de IA.",
+   "Apresente a estratégia como investimento comum a esses casos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma estratégia de dados foi escrita pela TI e lista tecnologias de armazenamento, sem citar metas da empresa. Qual mudança a aproxima do que a IA precisa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Partir dos resultados de negócio e definir quais dados, papéis e regras os sustentam",
+    "A estratégia deve ligar dados a objetivos; tecnologia vem como meio para isso."
+   ],
+   [
+    "Acrescentar mais opções de armazenamento para cobrir qualquer necessidade futura",
+    "Aumenta a lista de tecnologias, mas mantém a ausência de objetivo e de papéis."
+   ],
+   [
+    "Transferir a redação para um fornecedor de IA, que conhece melhor as tecnologias",
+    "O fornecedor pode apoiar, mas não decide as metas nem as responsabilidades da empresa."
+   ],
+   [
+    "Detalhar o cronograma de troca dos servidores e dos equipamentos do data center",
+    "É um plano de infraestrutura, que não explica como os dados apoiarão o negócio."
+   ]
+  ],
+  "resolver": "A falha descrita é a falta de vínculo com metas. Comece pelo resultado e derive dados, donos e regras.",
+  "executar": [
+   "Escolha os três objetivos de negócio mais importantes.",
+   "Liste os dados críticos para cada um.",
+   "Defina dono, padrão de qualidade e regra de uso para cada conjunto."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um modelo de previsão usa o campo 'data de entrega', mas logística e vendas o preenchem com significados distintos. Ninguém tem autoridade para decidir qual vale. O que falta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um dono do dado, com autoridade para definir o significado e responder pela qualidade",
+    "A propriedade do dado resolve disputas de definição e dá um responsável pela qualidade."
+   ],
+   [
+    "Um modelo mais avançado, capaz de descobrir sozinho qual significado foi usado",
+    "O modelo não tem como saber a intenção de quem preencheu; a definição é decisão de negócio."
+   ],
+   [
+    "Um segundo campo com o mesmo nome em cada sistema para manter as duas versões",
+    "Institucionaliza a ambiguidade e dificulta ainda mais o uso conjunto dos dados."
+   ],
+   [
+    "Um acordo de nível de serviço com o provedor de nuvem que hospeda os dois sistemas",
+    "O provedor cuida da infraestrutura; o significado do campo é responsabilidade da empresa."
+   ]
+  ],
+  "resolver": "A pista é 'ninguém tem autoridade para decidir'. Isso é ausência de propriedade de dados.",
+  "executar": [
+   "Nomeie um dono de negócio para o dado de entrega.",
+   "Registre a definição oficial em um glossário.",
+   "Ajuste os sistemas e comunique a regra às duas áreas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Ao montar a governança de dados para IA, uma empresa distingue o dono do dado (data owner) do curador do dado (data steward). Qual divisão de papéis é a mais usual?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O dono responde pelas decisões sobre o dado; o curador cuida da qualidade no dia a dia",
+    "O dono tem a responsabilidade final e o curador aplica definições, padrões e correções na rotina."
+   ],
+   [
+    "O dono administra os servidores do banco de dados; o curador escreve o código dos modelos",
+    "Descreve funções técnicas de infraestrutura e desenvolvimento, não papéis de governança."
+   ],
+   [
+    "O dono é o cliente final que forneceu o dado; o curador é o provedor de nuvem contratado",
+    "O titular do dado pessoal não é o data owner interno, e o provedor não faz curadoria de negócio."
+   ],
+   [
+    "O dono e o curador fazem o mesmo trabalho, em turnos diferentes, para dar cobertura",
+    "São papéis complementares, com responsabilidades distintas, e não uma escala de plantão."
+   ]
+  ],
+  "resolver": "Dono decide e presta contas; curador mantém a qualidade e as definições no cotidiano.",
+  "executar": [
+   "Escolha donos entre líderes das áreas que geram os dados.",
+   "Indique curadores que conheçam o uso diário.",
+   "Publique os nomes no catálogo de dados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um grupo com cinco unidades quer compartilhar dados para projetos de IA. As unidades temem perder o controle sobre informações sensíveis. O que melhor equilibra compartilhamento e controle?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um marco de compartilhamento com finalidades, níveis de acesso, prazos e responsáveis",
+    "Regras claras permitem o uso conjunto e preservam a autoridade de cada unidade sobre seus dados."
+   ],
+   [
+    "Uma cópia integral de todas as bases em uma pasta comum, aberta às cinco unidades",
+    "Maximiza o acesso, mas elimina o controle sobre dados sensíveis, que é o temor das unidades."
+   ],
+   [
+    "A proibição de qualquer troca, com cada unidade criando os próprios projetos de IA",
+    "Preserva o controle, mas mantém os silos e impede o ganho conjunto."
+   ],
+   [
+    "Acordos verbais entre os gerentes, renovados sempre que surgir um novo projeto de IA",
+    "Sem registro, as regras variam com as pessoas e não podem ser verificadas."
+   ]
+  ],
+  "resolver": "São duas exigências: compartilhar e controlar. Um marco formal define quem usa, para quê, por quanto tempo e quem responde.",
+  "executar": [
+   "Classifique os dados por sensibilidade.",
+   "Defina finalidades permitidas e níveis de acesso para cada classe.",
+   "Registre cada compartilhamento com responsável e data de revisão."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um time central de dados aprova e prepara todos os pedidos de uma multinacional. A fila cresceu com a IA, e as áreas conhecem melhor os próprios dados. Qual modelo tende a resolver o gargalo sem perder padrões?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Governança federada: as áreas cuidam dos seus dados segundo padrões comuns",
+    "Distribui o trabalho a quem conhece o dado e mantém regras corporativas para todos."
+   ],
+   [
+    "Governança centralizada: o time atual ganha poder de vetar mais pedidos",
+    "Reforça o ponto único de aprovação, que é justamente a causa da fila."
+   ],
+   [
+    "Ausência de governança: cada área decide seus formatos, regras e acessos",
+    "Elimina a fila, mas perde os padrões, o que dificulta o uso conjunto e a conformidade."
+   ],
+   [
+    "Governança terceirizada: um fornecedor decide quem pode usar cada base",
+    "Transfere uma decisão de negócio a quem não responde pelos dados da empresa."
+   ]
+  ],
+  "resolver": "As pistas são gargalo central, conhecimento nas áreas e necessidade de padrões. O modelo federado combina os três pontos.",
+  "executar": [
+   "Defina o que é padrão corporativo e o que cada área decide.",
+   "Escolha uma área para testar o modelo federado.",
+   "Compare o tempo de atendimento antes e depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa quer que equipes de negócio encontrem dados confiáveis para novos casos de IA sem depender de contatos pessoais. Qual recurso atende melhor a essa necessidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um catálogo de dados com descrição, dono, origem e qualidade de cada conjunto",
+    "O catálogo torna os dados fáceis de localizar e dá contexto para julgar se são confiáveis."
+   ],
+   [
+    "Um painel com o espaço em disco ocupado por cada sistema de cada departamento",
+    "Informa consumo de infraestrutura, não o significado nem a confiabilidade dos dados."
+   ],
+   [
+    "Um relatório anual com os principais indicadores financeiros já consolidados",
+    "Mostra resultados prontos, mas não ajuda a descobrir quais bases existem."
+   ],
+   [
+    "Uma lista de e-mails dos administradores de bancos de dados de toda a empresa",
+    "Mantém a dependência de contatos, que é o problema a eliminar."
+   ]
+  ],
+  "resolver": "A necessidade é descobrir dados e confiar neles por conta própria: função de um catálogo.",
+  "executar": [
+   "Comece pelo registro das bases mais solicitadas.",
+   "Preencha descrição, dono, origem e nível de qualidade.",
+   "Divulgue o catálogo e meça quantas equipes o utilizam."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais elementos devem constar de um acordo interno para compartilhar dados de clientes com um projeto de IA? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "A finalidade permitida e os usos vedados",
+    "Limita o uso ao que foi combinado e evita reaproveitamento indevido."
+   ],
+   [
+    "O responsável pelo dado e a data de revisão",
+    "Garante quem responde pela decisão e quando a permissão será reavaliada."
+   ],
+   [
+    "A marca do computador usado por cada analista",
+    "É um detalhe de equipamento sem relevância para as regras de compartilhamento."
+   ],
+   [
+    "A lista de concorrentes que usam IA no mesmo setor",
+    "Informação de mercado, que não define regras de uso dos dados."
+   ],
+   [
+    "A previsão de vendas da empresa para os próximos anos",
+    "É conteúdo de planejamento comercial, sem relação com o acesso aos dados."
+   ]
+  ],
+  "resolver": "Um acordo de compartilhamento responde para quê, quem responde e até quando. Os demais itens não regem o uso do dado.",
+  "executar": [
+   "Redija um modelo de acordo de uma página.",
+   "Inclua finalidade, usos vedados, acesso, responsável e revisão.",
+   "Guarde os acordos em um repositório único."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa sem equipe de infraestrutura quer testar IA generativa com demanda incerta. Qual base tecnológica combina melhor com essa situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Serviço gerenciado na nuvem, com pagamento pelo uso",
+    "Evita operar infraestrutura e o custo acompanha a demanda, que ainda é incerta."
+   ],
+   [
+    "Servidores com aceleradores próprios, comprados para o pico previsto",
+    "Exige capital, equipe e previsão de demanda, três coisas que a empresa não tem."
+   ],
+   [
+    "Um data center alugado por cinco anos, com capacidade fixa contratada",
+    "Compromete a empresa com capacidade fixa antes de conhecer a demanda."
+   ],
+   [
+    "Computadores pessoais dos funcionários, com modelos instalados em cada um",
+    "Cria um ambiente sem controle central, difícil de manter e de proteger."
+   ]
+  ],
+  "resolver": "Sem equipe de infraestrutura e com demanda incerta, o melhor é um serviço gerenciado e cobrado pelo consumo.",
+  "executar": [
+   "Estime cenários de uso baixo, médio e alto.",
+   "Simule o custo de cada cenário na AWS Pricing Calculator (calculator.aws).",
+   "Defina um orçamento com alerta antes de abrir o piloto."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um piloto de IA atendeu 40 usuários com bom desempenho. A diretoria quer abrir a solução a 12 mil funcionários no próximo mês. Qual requisito de infraestrutura deve ser avaliado primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Se cotas, capacidade e tempo de resposta suportam o novo volume de uso",
+    "Um salto de 40 para 12 mil usuários muda a escala; limites de serviço e desempenho precisam ser testados."
+   ],
+   [
+    "Se a cor e o logotipo da interface seguem o manual de marca da empresa",
+    "É um cuidado de comunicação, que não impede nem garante o funcionamento em escala."
+   ],
+   [
+    "Se é possível treinar um modelo próprio antes da abertura aos funcionários",
+    "O modelo atual já atende bem; treinar outro não responde à dúvida sobre volume."
+   ],
+   [
+    "Se os 40 usuários do piloto aceitam continuar usando a versão de teste",
+    "Não informa se a solução aguenta uma população trezentas vezes maior."
+   ]
+  ],
+  "resolver": "A mudança decisiva é o volume. Capacidade, cotas e latência que bastavam para 40 usuários podem não bastar para 12 mil.",
+  "executar": [
+   "Estime o número de solicitações por minuto no pico.",
+   "Compare com as cotas do serviço em Service Quotas, no console da AWS.",
+   "Faça um teste de carga e libere o acesso por grupos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um assistente de IA funciona bem no teste, mas os vendedores precisam copiar dados do CRM para ele e colar as respostas de volta. O que a avaliação de infraestrutura deixou de considerar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A integração da IA com os sistemas em que o trabalho acontece",
+    "Sem conexão com o CRM, a solução cria trabalho manual e tende a ser abandonada."
+   ],
+   [
+    "O tamanho do modelo, que deveria ser o maior disponível",
+    "A qualidade das respostas não é a queixa; um modelo maior não elimina o copiar e colar."
+   ],
+   [
+    "A quantidade de telas de cada vendedor em seu posto",
+    "Mais telas aliviam o incômodo, mas mantêm a transferência manual de dados."
+   ],
+   [
+    "O número de idiomas aceitos pelo assistente de IA",
+    "O enunciado não aponta problema de idioma, e sim de fluxo entre sistemas."
+   ]
+  ],
+  "resolver": "Copiar e colar revela falta de integração. A infraestrutura para IA inclui conexões com os sistemas do dia a dia.",
+  "executar": [
+   "Mapeie os sistemas usados em cada etapa da venda.",
+   "Verifique se eles oferecem APIs ou conectores.",
+   "Inclua a integração no escopo e no orçamento da solução."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa hospeda cargas de IA na AWS. Pelo modelo de responsabilidade compartilhada, o que continua sob responsabilidade da empresa ao planejar sua base tecnológica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir quem acessa os dados e como eles são classificados e usados",
+    "O cliente responde pelos seus dados e pela gestão de acesso, mesmo em serviços gerenciados."
+   ],
+   [
+    "Proteger fisicamente os data centers em que os serviços operam",
+    "A segurança física das instalações é responsabilidade da AWS."
+   ],
+   [
+    "Substituir os discos e servidores com defeito na infraestrutura",
+    "A manutenção do hardware da nuvem cabe à AWS."
+   ],
+   [
+    "Manter a rede global que interliga as regiões e as zonas",
+    "A infraestrutura global de rede é operada pela AWS."
+   ]
+  ],
+  "resolver": "A AWS cuida da segurança da nuvem; o cliente, da segurança na nuvem, o que inclui seus dados e acessos.",
+  "executar": [
+   "Leia a página do modelo de responsabilidade compartilhada da AWS.",
+   "Liste o que cabe à sua empresa em cada serviço de IA planejado.",
+   "Atribua um responsável interno a cada item."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa depende de um sistema legado que só exporta dados uma vez por mês. Ela quer uma IA que recomende ofertas durante a ligação do cliente. Qual conclusão a avaliação de infraestrutura deve apontar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O caso exige dados atuais, e a exportação mensal precisa ser modernizada antes",
+    "Recomendar durante a ligação depende de informação recente, que o ciclo mensal não entrega."
+   ],
+   [
+    "O caso pode seguir, porque um modelo de IA compensa a defasagem dos dados",
+    "O modelo não tem como saber o que ocorreu com o cliente depois da última exportação."
+   ],
+   [
+    "O caso deve ser trocado por um relatório anual de vendas feito manualmente",
+    "Abandona o objetivo sem avaliar formas de atualizar os dados com mais frequência."
+   ],
+   [
+    "O caso exige apenas mais atendentes para consultar o sistema durante a ligação",
+    "Não resolve a defasagem dos dados e ainda aumenta o custo do atendimento."
+   ]
+  ],
+  "resolver": "Compare a frequência dos dados com o momento da decisão. Uma recomendação em tempo real não combina com exportação mensal.",
+  "executar": [
+   "Anote para cada caso de uso a idade máxima aceitável do dado.",
+   "Compare com a frequência atual de atualização.",
+   "Estime o esforço para reduzir a diferença, por exemplo com uma API."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais itens fazem parte de uma avaliação da base tecnológica necessária para apoiar iniciativas de IA? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Capacidade de computação e armazenamento para o uso previsto",
+    "A solução precisa de recursos suficientes para o volume de dados e de solicitações."
+   ],
+   [
+    "Controles de segurança e de identidade nos ambientes de IA",
+    "A base deve proteger dados e definir quem acessa cada recurso."
+   ],
+   [
+    "Plano de comunicação para tratar receios dos funcionários",
+    "É gestão de mudança, avaliada na dimensão de pessoas."
+   ],
+   [
+    "Matriz com o retorno financeiro esperado de cada caso de uso",
+    "É análise de valor, usada para priorizar, não para avaliar a tecnologia."
+   ],
+   [
+    "Pesquisa de satisfação dos clientes com a marca da empresa",
+    "Mede percepção de mercado e não informa sobre a base tecnológica."
+   ]
+  ],
+  "resolver": "Base tecnológica trata de computação, armazenamento, rede, integração, segurança e operação. Os demais itens são de pessoas, valor e mercado.",
+  "executar": [
+   "Monte uma lista com computação, armazenamento, rede, integração, segurança e monitoramento.",
+   "Avalie cada item para o volume previsto.",
+   "Registre as lacunas com custo e prazo estimados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Três equipes de uma empresa montaram ambientes de IA separados, com contas, controles e ferramentas diferentes. Os custos e os riscos cresceram. Qual decisão de base tecnológica trata melhor a situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Oferecer uma plataforma comum, com acesso, segurança e custos padronizados",
+    "Uma base compartilhada reduz duplicação e aplica os mesmos controles, sem impedir que as equipes criem."
+   ],
+   [
+    "Encerrar os três ambientes e proibir novas iniciativas até o próximo ano fiscal",
+    "Corta custos e riscos, mas também interrompe o aprendizado e o valor em andamento."
+   ],
+   [
+    "Manter os três ambientes e pedir que cada equipe reduza os próprios gastos",
+    "Conserva a duplicação e as diferenças de controle que geram o risco."
+   ],
+   [
+    "Escolher a equipe mais avançada e dar a ela o uso exclusivo de IA na empresa",
+    "Elimina a diversidade de ambientes à custa de excluir as demais áreas."
+   ]
+  ],
+  "resolver": "Duplicação, custo e risco apontam para falta de plataforma comum. Padronize a base e mantenha a liberdade de criar em cima dela.",
+  "executar": [
+   "Compare ferramentas, contas e controles das três equipes.",
+   "Defina o conjunto padrão com participação delas.",
+   "Migre um ambiente por vez e acompanhe o custo no AWS Cost Explorer."
+  ]
+ }
+]

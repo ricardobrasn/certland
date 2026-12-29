@@ -1,0 +1,586 @@
+[
+ {
+  "dominio": 8,
+  "enunciado": "Uma empresa quer publicar módulos próprios, versionados e com documentação, visíveis somente para os membros da organização. O que o HCP Terraform oferece para isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Private registry",
+    "Ele hospeda módulos e providers da organização, com busca, versões e documentação."
+   ],
+   [
+    "Terraform Registry público",
+    "O que é publicado nele fica disponível para qualquer pessoa."
+   ],
+   [
+    "Variable set global",
+    "Ele distribui valores de variáveis, não módulos."
+   ],
+   [
+    "Policy set da organização",
+    "Ele agrupa políticas que avaliam planos, não módulos reutilizáveis."
+   ]
+  ],
+  "resolver": "As pistas são módulos próprios e acesso restrito à organização. É o papel do registro privado.",
+  "executar": [
+   "Na organização, abra Registry.",
+   "Clique em Publish > Module e escolha o repositório.",
+   "Consulte a página do módulo, com entradas, saídas e exemplo de uso."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "A equipe de plataforma aprovou alguns módulos do Terraform Registry público. Ela quer que os desenvolvedores encontrem esses módulos, com a documentação, no mesmo catálogo dos módulos internos do HCP Terraform. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar os módulos públicos ao registro privado da organização",
+    "O registro privado pode listar módulos e providers públicos ao lado dos internos."
+   ],
+   [
+    "Copiar o código dos módulos públicos para cada um dos workspaces",
+    "A cópia perde o vínculo com as versões e não cria um catálogo para consulta."
+   ],
+   [
+    "Criar um variable set global com os endereços dos módulos públicos",
+    "O conjunto distribui valores de variáveis, sem listar módulos nem documentação."
+   ],
+   [
+    "Transferir os módulos públicos para um projeto chamado Default Project",
+    "Projetos agrupam workspaces e Stacks, e não módulos."
+   ]
+  ],
+  "resolver": "O pedido é um catálogo único com módulos internos e públicos aprovados. O registro privado sincroniza os públicos sem copiar o código.",
+  "executar": [
+   "Na organização, abra Registry e pesquise os módulos públicos.",
+   "No módulo aprovado, use a opção de adicionar à organização.",
+   "Volte ao Registry e confirme que ele aparece na lista de módulos."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um módulo do registro privado foi publicado a partir de um repositório Git, no modo por tags. Como a equipe lança a versão 1.3.0?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviando ao repositório uma tag `v1.3.0`",
+    "O registro importa sozinho as tags que seguem o versionamento semântico."
+   ],
+   [
+    "Criando no repositório um branch `v1.3.0`",
+    "No modo por tags, o nome de um branch não gera versão."
+   ],
+   [
+    "Rodando `terraform apply` no módulo",
+    "O apply cria recursos e não publica versões."
+   ],
+   [
+    "Mudando `required_version` para 1.3.0",
+    "Esse argumento restringe a versão do Terraform, não a do módulo."
+   ]
+  ],
+  "resolver": "No modo por tags, a versão vem da tag semântica. O prefixo `v` é opcional.",
+  "executar": [
+   "Rode `git tag v1.3.0` no commit desejado.",
+   "Rode `git push origin v1.3.0`.",
+   "Veja a nova versão na página do módulo no registro."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma desenvolvedora vai usar a CLI com o HCP Terraform pela primeira vez no notebook. Qual comando obtém e guarda o token de acesso dela?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform login`",
+    "Ele abre o navegador, gera o token e o salva no arquivo de credenciais da CLI."
+   ],
+   [
+    "`terraform init`",
+    "Ele prepara o diretório, mas supõe que a credencial já exista."
+   ],
+   [
+    "`terraform cloud auth`",
+    "Esse subcomando não existe na CLI do Terraform."
+   ],
+   [
+    "`terraform providers lock`",
+    "Ele registra hashes de providers no arquivo de bloqueio de dependências."
+   ]
+  ],
+  "resolver": "Autenticar vem antes de inicializar. Sem hostname, o comando usa `app.terraform.io`.",
+  "executar": [
+   "Rode `terraform login` e confirme com `yes`.",
+   "Gere o token na página que abre e cole no terminal.",
+   "Para encerrar o acesso, rode `terraform logout`."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Sem nenhum credentials helper configurado, onde o `terraform login` guarda o token obtido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em texto simples, no arquivo `credentials.tfrc.json` do usuário",
+    "Por isso o arquivo precisa ser protegido, ou trocado por um credentials helper."
+   ],
+   [
+    "Criptografado, no arquivo `terraform.tfstate` do projeto",
+    "O estado não guarda o token de acesso à CLI."
+   ],
+   [
+    "Em texto simples, no arquivo `.terraform.lock.hcl` do projeto",
+    "Esse arquivo guarda versões e hashes de providers."
+   ],
+   [
+    "Criptografado, no arquivo `variables.tf` da configuração",
+    "O comando não altera arquivos de configuração."
+   ]
+  ],
+  "resolver": "O token vai para a configuração da CLI do usuário, não para o projeto. Ele fica sem criptografia por padrão.",
+  "executar": [
+   "Rode `terraform login` e leia o caminho mostrado antes de confirmar.",
+   "Restrinja a permissão de leitura do arquivo ao seu usuário.",
+   "Avalie um credentials helper para guardar o token em um cofre."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um pipeline sem interação precisa autenticar a CLI em `app.terraform.io`. O token está no cofre do CI e não deve ser gravado em arquivo. Qual opção funciona?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Expor o token na variável `TF_TOKEN_app_terraform_io`",
+    "A CLI lê tokens de variáveis `TF_TOKEN_` com o hostname, trocando pontos por sublinhados."
+   ],
+   [
+    "Expor o token na variável `TF_VAR_app_terraform_io`",
+    "O prefixo `TF_VAR_` define variáveis de entrada da configuração, não credenciais da CLI."
+   ],
+   [
+    "Rodar `terraform login` como primeira etapa do pipeline",
+    "O comando é interativo e depende de um navegador."
+   ],
+   [
+    "Escrever o token no bloco `cloud` do repositório",
+    "O token ficaria gravado em arquivo e exposto no histórico do Git."
+   ]
+  ],
+  "resolver": "As restrições são não interagir e não gravar em arquivo. A variável `TF_TOKEN_` atende às duas.",
+  "executar": [
+   "Crie um token de equipe com o acesso mínimo necessário.",
+   "No CI, defina `TF_TOKEN_app_terraform_io` a partir do cofre.",
+   "Rode `terraform init` e confirme o acesso."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Qual bloco conecta uma configuração ao workspace `rede-prod` da organização `acme` no HCP Terraform, na forma recomendada hoje?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um bloco `cloud` dentro de `terraform`, com `organization` e `workspaces`",
+    "O bloco `cloud` existe desde o Terraform 1.1 e é a integração recomendada."
+   ],
+   [
+    "Um bloco `provider \"cloud\"` na raiz, com `organization` e `workspaces`",
+    "Providers falam com APIs de recursos; a integração da CLI não usa provider."
+   ],
+   [
+    "Um bloco `backend \"local\"` dentro de `terraform`, com `path` do workspace",
+    "O backend local grava o estado no disco."
+   ],
+   [
+    "Um bloco `module` na raiz, com `source` apontando para o workspace",
+    "Módulos reutilizam configuração e não conectam a um workspace."
+   ]
+  ],
+  "resolver": "A conexão faz parte das configurações do próprio Terraform. Ela fica no bloco `terraform`, com o sub-bloco `cloud`.",
+  "executar": [
+   "Escreva `terraform { cloud { organization = \"acme\" workspaces { name = \"rede-prod\" } } }`, com uma quebra de linha por argumento ou bloco.",
+   "Rode `terraform login`.",
+   "Rode `terraform init` e confira a conexão."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma configuração tem, no mesmo bloco `terraform`, um `backend \"s3\"` e um bloco `cloud`. O que acontece no `terraform init`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele falha, porque os dois não podem coexistir",
+    "Cada um define onde fica o estado, e só um pode estar presente."
+   ],
+   [
+    "Ele grava o estado nos dois lugares, por redundância",
+    "O Terraform não replica o estado em dois destinos."
+   ],
+   [
+    "Ele usa o `cloud` e guarda no S3 os planos salvos",
+    "Não há divisão de papéis entre os dois blocos."
+   ],
+   [
+    "Ele usa o S3 e só aproveita o `cloud` para as variáveis",
+    "O bloco `cloud` não funciona como fonte de variáveis isolada."
+   ]
+  ],
+  "resolver": "Os dois blocos competem pela mesma função. É preciso escolher um deles.",
+  "executar": [
+   "Remova o bloco `backend \"s3\"` da configuração.",
+   "Mantenha o bloco `cloud` com a organização e o workspace.",
+   "Rode `terraform init` e aceite a migração do estado, se for oferecida."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um projeto usa estado local. A equipe adicionou o bloco `cloud`, já fez o login e parou outras operações. Qual é o próximo passo para levar o estado ao HCP Terraform?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rodar `terraform init` e aceitar a migração do estado",
+    "O init percebe a mudança e oferece copiar o estado existente para o workspace."
+   ],
+   [
+    "Rodar `terraform import` para cada recurso existente",
+    "A importação é para recursos fora do estado; aqui eles já estão nele."
+   ],
+   [
+    "Rodar `terraform apply` para recriar os recursos",
+    "Recriar a infraestrutura não é necessário para mover o estado."
+   ],
+   [
+    "Rodar `terraform state rm` e depois um novo plano",
+    "Isso tiraria os recursos do estado e faria o Terraform querer criá-los de novo."
+   ]
+  ],
+  "resolver": "Toda troca de lugar do estado passa pelo init. Ele pergunta antes de copiar.",
+  "executar": [
+   "Faça uma cópia de `terraform.tfstate`.",
+   "Rode `terraform init` e responda `yes` à migração.",
+   "Rode `terraform plan` e confirme que não há mudanças inesperadas."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "No bloco `workspaces` do bloco `cloud`, uma equipe quer que o mesmo diretório trabalhe com vários workspaces, como `app-dev` e `app-prod`, alternando pela CLI. Qual argumento usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`tags`",
+    "Associa o diretório a todos os workspaces com as tags indicadas, e a CLI alterna entre eles."
+   ],
+   [
+    "`name`",
+    "Associa o diretório a um único workspace."
+   ],
+   [
+    "`prefix`",
+    "Era do backend `remote` e não é aceito no bloco `cloud`."
+   ],
+   [
+    "`hostname`",
+    "Indica o servidor, por exemplo de um Terraform Enterprise, e fica fora de `workspaces`."
+   ]
+  ],
+  "resolver": "São vários workspaces para um diretório. O argumento `name` só aceita um, e os dois não podem ser usados juntos.",
+  "executar": [
+   "Defina `workspaces { tags = [\"app\"] }` no bloco `cloud`.",
+   "Rode `terraform init` e escolha um workspace.",
+   "Alterne com `terraform workspace select app-prod`."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "A mesma configuração é usada por duas organizações do HCP Terraform. O nome da organização deve vir do ambiente do pipeline, sem mudar o código. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Omitir `organization` e definir `TF_CLOUD_ORGANIZATION`",
+    "A variável é usada quando o argumento não está no bloco `cloud`."
+   ],
+   [
+    "Escrever `organization = var.org` e definir `TF_VAR_org`",
+    "O bloco `cloud` não aceita referências a variáveis, locais ou data sources."
+   ],
+   [
+    "Manter `organization` fixo e definir `TF_CLOUD_ORGANIZATION`",
+    "Quando os dois existem, vale o que está na configuração."
+   ],
+   [
+    "Omitir o bloco `cloud` e definir `TF_CLOUD_ORGANIZATION`",
+    "É preciso ter ao menos um bloco `cloud` vazio para ativar a integração."
+   ]
+  ],
+  "resolver": "O bloco `cloud` é lido antes das variáveis de entrada. Por isso existem variáveis de ambiente próprias, usadas só quando o argumento falta.",
+  "executar": [
+   "Retire `organization` do bloco `cloud`.",
+   "No pipeline, defina `TF_CLOUD_ORGANIZATION=NOME_DA_ORGANIZACAO`.",
+   "Rode `terraform init` e confira a organização usada."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Com um workspace no modo remoto e sem VCS, a CLI envia o diretório da configuração inteiro ao HCP Terraform. Há uma pasta de vídeos que não deve ser enviada. Como excluí-la do envio?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Listá-la em um arquivo `.terraformignore`",
+    "Esse arquivo define o que fica fora do pacote enviado nas execuções pela CLI."
+   ],
+   [
+    "Listá-la somente no arquivo `.gitignore`",
+    "O Git usa esse arquivo, mas o envio da CLI não depende dele."
+   ],
+   [
+    "Listá-la no arquivo `.terraform.lock.hcl`",
+    "Esse arquivo só registra versões de providers."
+   ],
+   [
+    "Listá-la em `exclude` no bloco `cloud`",
+    "O bloco `cloud` não tem esse argumento."
+   ]
+  ],
+  "resolver": "O envio é feito pela CLI, e não pelo Git. O arquivo próprio para isso é o `.terraformignore`.",
+  "executar": [
+   "Crie `.terraformignore` na raiz do diretório.",
+   "Adicione a linha `videos/`.",
+   "Rode `terraform plan` e veja se o envio ficou menor."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma auditoria pede o fim das chaves estáticas da AWS guardadas nos workspaces. Cada execução deve receber credenciais temporárias. Qual recurso do HCP Terraform atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Credenciais dinâmicas de provider, por OIDC",
+    "A nuvem confia no token de identidade da execução e devolve credenciais que expiram."
+   ],
+   [
+    "Variáveis de ambiente marcadas como sensíveis",
+    "O valor fica oculto, mas continua sendo uma chave estática."
+   ],
+   [
+    "Variable set prioritário com as chaves atuais",
+    "Centraliza as chaves, sem torná-las temporárias."
+   ],
+   [
+    "Token de organização usado como chave da AWS",
+    "Esse token só vale no HCP Terraform e não autentica na AWS."
+   ]
+  ],
+  "resolver": "O pedido é trocar segredo fixo por credencial de vida curta. A relação de confiança por OIDC faz isso a cada execução.",
+  "executar": [
+   "Na AWS, crie um provedor OIDC para `app.terraform.io` e uma função IAM que confie nele.",
+   "No workspace, defina `TFC_AWS_PROVIDER_AUTH=true` e `TFC_AWS_RUN_ROLE_ARN=ARN_DA_FUNCAO`.",
+   "Remova as chaves antigas e rode um plano."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "O workspace `app` precisa ler um output do workspace `rede`. A equipe quer dar acesso só aos outputs, e não ao estado completo. O que a documentação recomenda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O data source `tfe_outputs`, do provider `tfe`",
+    "Ele lê os outputs do outro workspace sem exigir acesso ao estado inteiro."
+   ],
+   [
+    "O data source `terraform_remote_state`, do próprio Terraform",
+    "Ele funciona, mas requer que `rede` libere o acesso ao estado dele."
+   ],
+   [
+    "O compartilhamento do estado de `rede` com toda a organização",
+    "Isso amplia o acesso muito além de um output."
+   ],
+   [
+    "O download do estado de `rede` para o repositório de `app`",
+    "O estado pode conter segredos e ficaria desatualizado no Git."
+   ]
+  ],
+  "resolver": "As duas fontes entregam outputs. A diferença é o acesso necessário, e a restrição do enunciado aponta para `tfe_outputs`.",
+  "executar": [
+   "Configure o provider `tfe` com um token de acesso limitado.",
+   "Declare `data \"tfe_outputs\" \"rede\"` com `organization` e `workspace`.",
+   "Use `data.tfe_outputs.rede.values.NOME_DO_OUTPUT`."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um workspace novo usa `terraform_remote_state` para ler outro workspace da mesma organização e recebe erro de acesso negado. As configurações do workspace de origem são as padrão. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A origem não compartilha o estado com outros workspaces por padrão",
+    "É preciso liberar o acesso em Remote state sharing, no workspace de origem."
+   ],
+   [
+    "A origem e o destino precisam estar ligados por um run trigger",
+    "O run trigger encadeia execuções e não concede leitura do estado."
+   ],
+   [
+    "O data source só lê estados guardados em backend S3 ou local",
+    "Ele também lê estados do HCP Terraform, desde que autorizado."
+   ],
+   [
+    "O destino precisa ser administrador da organização de origem",
+    "Basta autorizar o workspace; não se exige papel de administrador."
+   ]
+  ],
+  "resolver": "O padrão segue o menor privilégio: nenhum outro workspace lê o estado. A liberação é feita na origem.",
+  "executar": [
+   "Na origem, abra Settings > General > Remote state sharing.",
+   "Adicione apenas o workspace que precisa da leitura.",
+   "Rode o plano de novo no destino."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um repositório guarda várias configurações, cada uma em uma pasta com o próprio workspace. Hoje, qualquer commit inicia execuções em todos os workspaces. Quais ajustes em cada workspace resolvem isso? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Definir o Terraform Working Directory com a pasta da configuração",
+    "O workspace passa a usar só a configuração daquela pasta."
+   ],
+   [
+    "Disparar execuções só quando arquivos dos caminhos indicados mudarem",
+    "Os padrões de caminho evitam execuções por commits em outras pastas."
+   ],
+   [
+    "Desligar os planos especulativos em pull requests do repositório",
+    "Isso só afeta pull requests; os commits continuariam a disparar tudo."
+   ],
+   [
+    "Habilitar o auto-apply para as execuções acabarem mais rápido",
+    "As execuções desnecessárias continuariam, e agora sem revisão."
+   ],
+   [
+    "Trocar o modo de execução para Agent, com um pool por pasta",
+    "O modo de execução não decide quais commits geram execuções."
+   ]
+  ],
+  "resolver": "O repositório tem várias configurações. Cada workspace precisa saber a pasta dele e reagir só às mudanças que lhe interessam.",
+  "executar": [
+   "Em Settings > Version Control, preencha Terraform Working Directory.",
+   "Em Automatic Run Triggering, escolha a opção por caminhos e informe, por exemplo, `/rede/**/*`.",
+   "Faça um commit em outra pasta e confirme que nada disparou."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Uma ferramenta externa de segurança deve receber o plano e responder se a execução pode seguir, antes do apply. Qual integração do HCP Terraform faz essa chamada durante a execução?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Run task no estágio post-plan",
+    "Ela envia dados da execução ao serviço externo e pode bloquear se for obrigatória."
+   ],
+   [
+    "Run trigger no workspace",
+    "Ele inicia uma execução após o apply de outro workspace."
+   ],
+   [
+    "Notificação do workspace",
+    "Ela avisa sobre eventos, sem esperar resposta para decidir."
+   ],
+   [
+    "Avaliação de saúde",
+    "Ela procura drift e condições que falham, fora do fluxo da execução."
+   ]
+  ],
+  "resolver": "É preciso chamar um serviço e aguardar o veredito. Só a run task faz parte do fluxo com poder de bloqueio.",
+  "executar": [
+   "Na organização, abra Settings > Run Tasks e cadastre o endpoint.",
+   "No workspace, associe a tarefa ao estágio Post-plan.",
+   "Escolha o nível Mandatory e rode um plano."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um script precisa iniciar execuções em alguns workspaces pela API, sem depender da conta de uma pessoa. Que tipo de token é o mais adequado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Token de equipe",
+    "Tem as permissões da equipe nos workspaces e não pertence a um usuário."
+   ],
+   [
+    "Token de organização",
+    "Serve para criar equipes e workspaces, mas não pode iniciar execuções."
+   ],
+   [
+    "Token de agente",
+    "Só permite que agentes se comuniquem com o HCP Terraform."
+   ],
+   [
+    "Token de trilha de auditoria",
+    "Só dá leitura dos registros de auditoria da organização."
+   ]
+  ],
+  "resolver": "São duas pistas: iniciar execuções e não depender de pessoa. O token de organização é a armadilha, pois não inicia execuções.",
+  "executar": [
+   "Crie uma equipe para a automação e dê acesso só aos workspaces necessários.",
+   "Gere o token na página da equipe ou em API Tokens.",
+   "Guarde o token em um cofre e use no cabeçalho `Authorization: Bearer TOKEN`."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Depois de um incidente, um administrador precisa descobrir o que mudou no estado de um workspace entre ontem e hoje e qual execução causou a mudança. Onde ele vê isso com menos esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Na aba States, que lista as versões e as diferenças entre elas",
+    "Cada versão aponta para a execução que a gerou e mostra o que mudou."
+   ],
+   [
+    "Na aba Variables, que lista os valores e as datas de alteração",
+    "Ela mostra as variáveis atuais, não as mudanças do estado."
+   ],
+   [
+    "No registro privado, que lista as versões dos módulos usados",
+    "Ele versiona módulos, não o estado dos workspaces."
+   ],
+   [
+    "No comando `terraform state list`, que mostra os recursos atuais",
+    "Ele lista só o estado corrente, sem histórico nem execução de origem."
+   ]
+  ],
+  "resolver": "O HCP Terraform guarda todas as versões do estado. A aba States associa cada uma à execução correspondente.",
+  "executar": [
+   "Abra o workspace e clique em States.",
+   "Selecione a versão de hoje e veja as diferenças.",
+   "Siga o link da execução para identificar quem a iniciou."
+  ]
+ },
+ {
+  "dominio": 8,
+  "enunciado": "Um workspace remoto tem estimativa de custo e políticas Sentinel executadas como policy checks. Em que ordem as etapas ocorrem em uma execução confirmada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Plan, estimativa de custo, política Sentinel, apply",
+    "O Sentinel vem após a estimativa, então pode usar o custo na decisão."
+   ],
+   [
+    "Política Sentinel, plan, estimativa de custo, apply",
+    "A política precisa dos dados do plano para ser avaliada."
+   ],
+   [
+    "Plan, apply, estimativa de custo, política Sentinel",
+    "Depois do apply seria tarde para barrar a mudança."
+   ],
+   [
+    "Estimativa de custo, plan, política Sentinel, apply",
+    "O custo é calculado sobre os recursos planejados, então depende do plano."
+   ]
+  ],
+  "resolver": "O plano gera os dados. O custo é calculado a partir dele, e o policy check do Sentinel avalia os dois antes do apply. No modo policy evaluation, a avaliação ocorre antes da estimativa.",
+  "executar": [
+   "Habilite a estimativa em Settings > Cost Estimation da organização.",
+   "Rode uma execução em um workspace com policy set.",
+   "Abra a execução e veja as etapas de cima para baixo."
+  ]
+ }
+]

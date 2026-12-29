@@ -1,0 +1,642 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "D",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "DE",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "BE",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "DE",
+  "problema": ""
+ },
+ "18": {
+  "r": "A",
+  "problema": ""
+ },
+ "19": {
+  "r": "D",
+  "problema": ""
+ },
+ "20": {
+  "r": "C",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": "Quase duplicata parcial da questão 18: as duas testam que `terraform validate` não consulta as APIs dos provedores. O gabarito é único em ambas. Sugestão: manter a 18 e trocar o foco da 21 (ex.: verificação de tipos ou `validate -var-file`). Fonte: https://developer.hashicorp.com/terraform/cli/commands/validate"
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "B",
+  "problema": ""
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "AC",
+  "problema": ""
+ },
+ "26": {
+  "r": "C",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "B",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "B",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": ""
+ },
+ "33": {
+  "r": "A",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "B",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": ""
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "BE",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "AB",
+  "problema": ""
+ },
+ "43": {
+  "r": "C",
+  "problema": ""
+ },
+ "44": {
+  "r": "C",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "C",
+  "problema": ""
+ },
+ "48": {
+  "r": "B",
+  "problema": ""
+ },
+ "49": {
+  "r": "B",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "D",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "AB",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "D",
+  "problema": ""
+ },
+ "58": {
+  "r": "A",
+  "problema": ""
+ },
+ "59": {
+  "r": "D",
+  "problema": ""
+ },
+ "60": {
+  "r": "AE",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "D",
+  "problema": ""
+ },
+ "63": {
+  "r": "D",
+  "problema": ""
+ },
+ "64": {
+  "r": "A",
+  "problema": ""
+ },
+ "65": {
+  "r": "D",
+  "problema": ""
+ },
+ "66": {
+  "r": "C",
+  "problema": ""
+ },
+ "67": {
+  "r": "A",
+  "problema": ""
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "C",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "D",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "B",
+  "problema": ""
+ },
+ "75": {
+  "r": "D",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "B",
+  "problema": ""
+ },
+ "78": {
+  "r": "AB",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "BC",
+  "problema": ""
+ },
+ "81": {
+  "r": "A",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "C",
+  "problema": ""
+ },
+ "84": {
+  "r": "C",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "A",
+  "problema": ""
+ },
+ "88": {
+  "r": "A",
+  "problema": ""
+ },
+ "89": {
+  "r": "A",
+  "problema": ""
+ },
+ "90": {
+  "r": "D",
+  "problema": ""
+ },
+ "91": {
+  "r": "A",
+  "problema": ""
+ },
+ "92": {
+  "r": "D",
+  "problema": ""
+ },
+ "93": {
+  "r": "B",
+  "problema": ""
+ },
+ "94": {
+  "r": "B",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "C",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "D",
+  "problema": ""
+ },
+ "100": {
+  "r": "A",
+  "problema": ""
+ },
+ "101": {
+  "r": "BC",
+  "problema": ""
+ },
+ "102": {
+  "r": "B",
+  "problema": ""
+ },
+ "103": {
+  "r": "BC",
+  "problema": ""
+ },
+ "104": {
+  "r": "C",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "D",
+  "problema": ""
+ },
+ "107": {
+  "r": "AC",
+  "problema": ""
+ },
+ "108": {
+  "r": "D",
+  "problema": ""
+ },
+ "109": {
+  "r": "C",
+  "problema": ""
+ },
+ "110": {
+  "r": "C",
+  "problema": ""
+ },
+ "111": {
+  "r": "A",
+  "problema": ""
+ },
+ "112": {
+  "r": "C",
+  "problema": ""
+ },
+ "113": {
+  "r": "B",
+  "problema": ""
+ },
+ "114": {
+  "r": "A",
+  "problema": ""
+ },
+ "115": {
+  "r": "C",
+  "problema": ""
+ },
+ "116": {
+  "r": "D",
+  "problema": ""
+ },
+ "117": {
+  "r": "A",
+  "problema": ""
+ },
+ "118": {
+  "r": "A",
+  "problema": ""
+ },
+ "119": {
+  "r": "C",
+  "problema": ""
+ },
+ "120": {
+  "r": "D",
+  "problema": "Quase duplicata da questão 12: mesmo cenário (restrição ~>, versão mais nova já publicada) e mesma resposta (`terraform init -upgrade`), mudando só provedor para módulo. O gabarito é único. Sugestão: manter só uma ou trocar o foco da 120 (ex.: `terraform get -update`, que atualiza só módulos). Fonte: https://developer.hashicorp.com/terraform/cli/commands/init"
+ },
+ "121": {
+  "r": "D",
+  "problema": ""
+ },
+ "122": {
+  "r": "D",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "B",
+  "problema": ""
+ },
+ "125": {
+  "r": "C",
+  "problema": ""
+ },
+ "126": {
+  "r": "A",
+  "problema": ""
+ },
+ "127": {
+  "r": "D",
+  "problema": ""
+ },
+ "128": {
+  "r": "AB",
+  "problema": ""
+ },
+ "129": {
+  "r": "B",
+  "problema": ""
+ },
+ "130": {
+  "r": "AB",
+  "problema": ""
+ },
+ "131": {
+  "r": "B",
+  "problema": ""
+ },
+ "132": {
+  "r": "DE",
+  "problema": ""
+ },
+ "133": {
+  "r": "B",
+  "problema": ""
+ },
+ "134": {
+  "r": "BD",
+  "problema": ""
+ },
+ "135": {
+  "r": "B",
+  "problema": ""
+ },
+ "136": {
+  "r": "B",
+  "problema": ""
+ },
+ "137": {
+  "r": "D",
+  "problema": ""
+ },
+ "138": {
+  "r": "B",
+  "problema": ""
+ },
+ "139": {
+  "r": "A",
+  "problema": ""
+ },
+ "140": {
+  "r": "AB",
+  "problema": ""
+ },
+ "141": {
+  "r": "C",
+  "problema": ""
+ },
+ "142": {
+  "r": "A",
+  "problema": ""
+ },
+ "143": {
+  "r": "C",
+  "problema": ""
+ },
+ "144": {
+  "r": "B",
+  "problema": ""
+ },
+ "145": {
+  "r": "A",
+  "problema": ""
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "C",
+  "problema": ""
+ },
+ "148": {
+  "r": "D",
+  "problema": ""
+ },
+ "149": {
+  "r": "A",
+  "problema": ""
+ },
+ "150": {
+  "r": "D",
+  "problema": ""
+ },
+ "151": {
+  "r": "B",
+  "problema": ""
+ },
+ "152": {
+  "r": "B",
+  "problema": ""
+ },
+ "153": {
+  "r": "D",
+  "problema": ""
+ },
+ "154": {
+  "r": "A",
+  "problema": ""
+ },
+ "155": {
+  "r": "B",
+  "problema": ""
+ },
+ "156": {
+  "r": "BC",
+  "problema": ""
+ },
+ "157": {
+  "r": "D",
+  "problema": ""
+ },
+ "158": {
+  "r": "C",
+  "problema": ""
+ },
+ "159": {
+  "r": "B",
+  "problema": ""
+ },
+ "160": {
+  "r": "A",
+  "problema": ""
+ }
+}

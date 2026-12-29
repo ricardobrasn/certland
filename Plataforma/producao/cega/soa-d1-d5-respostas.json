@@ -1,0 +1,662 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "A",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "BC",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "B",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "AB",
+  "problema": ""
+ },
+ "15": {
+  "r": "B",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "B",
+  "problema": ""
+ },
+ "20": {
+  "r": "BD",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "D",
+  "problema": ""
+ },
+ "26": {
+  "r": "BD",
+  "problema": ""
+ },
+ "27": {
+  "r": "C",
+  "problema": ""
+ },
+ "28": {
+  "r": "A",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "C",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "B",
+  "problema": ""
+ },
+ "36": {
+  "r": "A",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": ""
+ },
+ "38": {
+  "r": "C",
+  "problema": ""
+ },
+ "39": {
+  "r": "A",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": ""
+ },
+ "41": {
+  "r": "AD",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "D",
+  "problema": ""
+ },
+ "46": {
+  "r": "A",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "C",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "C",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": "O serviço foi renomeado para AWS Ops Agent em 02/12/2026 (nome anterior: AWS DevOps Agent). A resposta continua correta, mas o nome está desatualizado. Usar \"AWS Ops Agent (antigo AWS DevOps Agent)\". Fonte: https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html"
+ },
+ "54": {
+  "r": "C",
+  "problema": "O serviço foi renomeado para AWS Ops Agent em 02/12/2026 (nome anterior: AWS DevOps Agent). A resposta continua correta, mas o nome está desatualizado. Usar \"AWS Ops Agent (antigo AWS DevOps Agent)\". Fonte: https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html ; comportamento com directed actions desativadas confirmado em https://docs.aws.amazon.com/devopsagent/latest/userguide/production-operations-mitigation-plans-index.html"
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "D",
+  "problema": ""
+ },
+ "57": {
+  "r": "B",
+  "problema": "Quase duplicada da 145: ambas são 504 do ALB por aplicação mais lenta que o idle timeout de 60 s (muda só a evidência, métrica x log de acesso, e a ação pedida). Sugestão: manter uma e trocar o cenário da outra."
+ },
+ "58": {
+  "r": "C",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "B",
+  "problema": ""
+ },
+ "61": {
+  "r": "B",
+  "problema": ""
+ },
+ "62": {
+  "r": "B",
+  "problema": ""
+ },
+ "63": {
+  "r": "D",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "C",
+  "problema": ""
+ },
+ "68": {
+  "r": "D",
+  "problema": ""
+ },
+ "69": {
+  "r": "A",
+  "problema": ""
+ },
+ "70": {
+  "r": "AD",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": ""
+ },
+ "72": {
+  "r": "D",
+  "problema": ""
+ },
+ "73": {
+  "r": "AC",
+  "problema": ""
+ },
+ "74": {
+  "r": "BC",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": ""
+ },
+ "76": {
+  "r": "AB",
+  "problema": ""
+ },
+ "77": {
+  "r": "B",
+  "problema": ""
+ },
+ "78": {
+  "r": "C",
+  "problema": ""
+ },
+ "79": {
+  "r": "CD",
+  "problema": ""
+ },
+ "80": {
+  "r": "A",
+  "problema": ""
+ },
+ "81": {
+  "r": "B",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "BD",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "B",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "C",
+  "problema": ""
+ },
+ "88": {
+  "r": "AB",
+  "problema": ""
+ },
+ "89": {
+  "r": "A",
+  "problema": ""
+ },
+ "90": {
+  "r": "B",
+  "problema": ""
+ },
+ "91": {
+  "r": "C",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "D",
+  "problema": ""
+ },
+ "95": {
+  "r": "AB",
+  "problema": ""
+ },
+ "96": {
+  "r": "B",
+  "problema": ""
+ },
+ "97": {
+  "r": "C",
+  "problema": ""
+ },
+ "98": {
+  "r": "D",
+  "problema": ""
+ },
+ "99": {
+  "r": "B",
+  "problema": ""
+ },
+ "100": {
+  "r": "B",
+  "problema": ""
+ },
+ "101": {
+  "r": "A",
+  "problema": ""
+ },
+ "102": {
+  "r": "B",
+  "problema": ""
+ },
+ "103": {
+  "r": "C",
+  "problema": ""
+ },
+ "104": {
+  "r": "D",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "BC",
+  "problema": ""
+ },
+ "107": {
+  "r": "C",
+  "problema": ""
+ },
+ "108": {
+  "r": "D",
+  "problema": ""
+ },
+ "109": {
+  "r": "B",
+  "problema": ""
+ },
+ "110": {
+  "r": "A",
+  "problema": ""
+ },
+ "111": {
+  "r": "C",
+  "problema": ""
+ },
+ "112": {
+  "r": "B",
+  "problema": ""
+ },
+ "113": {
+  "r": "A",
+  "problema": ""
+ },
+ "114": {
+  "r": "B",
+  "problema": ""
+ },
+ "115": {
+  "r": "D",
+  "problema": ""
+ },
+ "116": {
+  "r": "B",
+  "problema": ""
+ },
+ "117": {
+  "r": "B",
+  "problema": ""
+ },
+ "118": {
+  "r": "D",
+  "problema": ""
+ },
+ "119": {
+  "r": "B",
+  "problema": ""
+ },
+ "120": {
+  "r": "C",
+  "problema": ""
+ },
+ "121": {
+  "r": "C",
+  "problema": ""
+ },
+ "122": {
+  "r": "D",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "CD",
+  "problema": ""
+ },
+ "125": {
+  "r": "A",
+  "problema": ""
+ },
+ "126": {
+  "r": "A",
+  "problema": ""
+ },
+ "127": {
+  "r": "AD",
+  "problema": ""
+ },
+ "128": {
+  "r": "A",
+  "problema": ""
+ },
+ "129": {
+  "r": "D",
+  "problema": ""
+ },
+ "130": {
+  "r": "CD",
+  "problema": ""
+ },
+ "131": {
+  "r": "D",
+  "problema": ""
+ },
+ "132": {
+  "r": "B",
+  "problema": ""
+ },
+ "133": {
+  "r": "A",
+  "problema": ""
+ },
+ "134": {
+  "r": "C",
+  "problema": ""
+ },
+ "135": {
+  "r": "C",
+  "problema": ""
+ },
+ "136": {
+  "r": "C",
+  "problema": ""
+ },
+ "137": {
+  "r": "B",
+  "problema": ""
+ },
+ "138": {
+  "r": "D",
+  "problema": "D é a única defensável por eliminação (as Price Classes 100 e 200 excluem a América do Sul; B bloqueia usuários que só aceitam latência maior), mas é fraca: aumentar a taxa de acerto não reduz a transferência do CloudFront ao usuário, que é o que a price class afeta; reduz só o custo da origem. Sugestão: perguntar por que não mudar para as classes 100/200, ou dizer no enunciado que o custo alto está na origem. Fonte: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/usage-charts.html"
+ },
+ "139": {
+  "r": "B",
+  "problema": ""
+ },
+ "140": {
+  "r": "C",
+  "problema": ""
+ },
+ "141": {
+  "r": "D",
+  "problema": ""
+ },
+ "142": {
+  "r": "B",
+  "problema": ""
+ },
+ "143": {
+  "r": "C",
+  "problema": ""
+ },
+ "144": {
+  "r": "CD",
+  "problema": ""
+ },
+ "145": {
+  "r": "C",
+  "problema": "Quase duplicada da 57 (504 do ALB por aplicação mais lenta que o idle timeout). Sugestão: manter uma e trocar o cenário da outra."
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "D",
+  "problema": ""
+ },
+ "148": {
+  "r": "A",
+  "problema": ""
+ },
+ "149": {
+  "r": "C",
+  "problema": ""
+ },
+ "150": {
+  "r": "A",
+  "problema": ""
+ },
+ "151": {
+  "r": "B",
+  "problema": "Imprecisão: com TTL mínimo maior que 0, o CloudFront guarda o objeto pelo TTL mínimo mesmo com no-store/private, e a CachingOptimized usa TTL mínimo de 1 s. Logo, \"sempre Miss\" só vale se os pedidos vierem com mais de 1 s de intervalo. B segue a melhor. Sugestão: citar no enunciado uma política própria com TTL mínimo 0. Fonte: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+ },
+ "152": {
+  "r": "B",
+  "problema": ""
+ },
+ "153": {
+  "r": "AD",
+  "problema": ""
+ },
+ "154": {
+  "r": "D",
+  "problema": ""
+ },
+ "155": {
+  "r": "A",
+  "problema": ""
+ },
+ "156": {
+  "r": "C",
+  "problema": ""
+ },
+ "157": {
+  "r": "AD",
+  "problema": ""
+ },
+ "158": {
+  "r": "D",
+  "problema": ""
+ },
+ "159": {
+  "r": "A",
+  "problema": ""
+ },
+ "160": {
+  "r": "B",
+  "problema": ""
+ },
+ "161": {
+  "r": "A",
+  "problema": ""
+ },
+ "162": {
+  "r": "A",
+  "problema": ""
+ },
+ "163": {
+  "r": "C",
+  "problema": ""
+ },
+ "164": {
+  "r": "C",
+  "problema": ""
+ },
+ "165": {
+  "r": "C",
+  "problema": ""
+ }
+}

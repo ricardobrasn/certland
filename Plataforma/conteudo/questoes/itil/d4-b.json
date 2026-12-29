@@ -1,0 +1,859 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Um projeto de portal corporativo prevê dezoito meses de trabalho antes de qualquer entrega aos usuários. Que recomendação segue o princípio \"progrida iterativamente com feedback\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dividir o trabalho em partes menores, entregar cada uma e ajustar o rumo com o retorno",
+    "Partes gerenciáveis com retorno contínuo permitem corrigir a direção cedo."
+   ],
+   [
+    "Reservar os três últimos meses para uma pesquisa ampla de satisfação com todos os usuários",
+    "O retorno chegaria quando quase nada mais pudesse ser alterado."
+   ],
+   [
+    "Detalhar todos os requisitos antes de começar, para que nenhuma mudança seja necessária depois",
+    "Planejar tudo de uma vez ignora que o contexto muda durante o trabalho."
+   ],
+   [
+    "Dobrar a equipe para concluir o portal em nove meses, mantendo a entrega única no final",
+    "Acelera, mas continua sem retorno intermediário."
+   ]
+  ],
+  "resolver": "Entrega única e distante é o oposto de iterar. A solução precisa unir partes menores e retorno durante o caminho.",
+  "executar": [
+   "Escolha a menor parte do portal que já seria útil.",
+   "Entregue-a a um grupo pequeno.",
+   "Colete opiniões e reveja a prioridade da próxima parte."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que é um ciclo de feedback (feedback loop)?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Situação em que parte da saída de uma atividade é usada como nova entrada",
+    "O retorno realimenta o trabalho e permite ajustar o que vem depois."
+   ],
+   [
+    "Reunião periódica em que o gestor comunica as metas aos colaboradores",
+    "Isso é comunicação de cima para baixo, sem saída que volte como entrada."
+   ],
+   [
+    "Repetição da mesma atividade até que o resultado não apresente defeitos",
+    "Repetir sem usar o resultado como entrada não caracteriza o ciclo."
+   ],
+   [
+    "Sequência de aprovações pelas quais uma solicitação passa até ser atendida",
+    "Isso é um fluxo de aprovação."
+   ]
+  ],
+  "resolver": "A palavra-chave é retorno: algo que sai de uma atividade volta para alimentar trabalho novo.",
+  "executar": [
+   "Escolha uma atividade semanal.",
+   "Identifique qual informação de saída poderia melhorar a próxima execução.",
+   "Defina quem a recebe e quando."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Para que serve um produto mínimo viável (MVP) em uma abordagem iterativa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Obter o máximo de aprendizado com o mínimo de esforço",
+    "O MVP testa uma ideia cedo e com custo baixo, gerando retorno real."
+   ],
+   [
+    "Reduzir o preço final cobrado do consumidor pelo produto",
+    "Preço não é o objetivo do MVP."
+   ],
+   [
+    "Entregar o produto completo, com menos documentação",
+    "O MVP não é o produto completo."
+   ],
+   [
+    "Cumprir o prazo do contrato mesmo sem validar a solução",
+    "O foco é validar e aprender, não apenas cumprir prazo."
+   ]
+  ],
+  "resolver": "MVP é instrumento de aprendizado. As erradas o tratam como corte de custo ou de qualidade.",
+  "executar": [
+   "Escreva a principal dúvida sobre sua ideia.",
+   "Imagine a versão mais simples que responderia a ela.",
+   "Teste com poucos usuários e anote o que aprendeu."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe está há quatro meses analisando dados para decidir como melhorar o cadastro de clientes e nada foi alterado ainda. Como o princípio \"progrida iterativamente com feedback\" trata essa situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recomenda compreender o todo, mas agir logo, evitando a paralisia por análise",
+    "O princípio pede equilíbrio entre entender o contexto e fazer algo que gere aprendizado."
+   ],
+   [
+    "Recomenda prosseguir com a análise até que não restem dúvidas sobre a solução",
+    "Isso prolongaria a paralisia; certezas completas raramente existem."
+   ],
+   [
+    "Recomenda dispensar qualquer análise e implantar a primeira ideia disponível",
+    "Iterar não significa agir sem compreender minimamente o contexto."
+   ],
+   [
+    "Recomenda contratar outra equipe para refazer a análise com um novo método",
+    "Continua adiando a ação e o retorno."
+   ]
+  ],
+  "resolver": "Quatro meses sem mudança mostram excesso de análise. O equilíbrio é entender o suficiente e testar.",
+  "executar": [
+   "Defina um limite de tempo para a análise.",
+   "Escolha uma alteração pequena e reversível.",
+   "Implante e avalie em duas semanas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Por que as iterações precisam de feedback durante todo o trabalho, e não só no planejamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Porque as prioridades podem mudar entre uma iteração e outra",
+    "O retorno contínuo mostra se o trabalho ainda responde ao que as partes interessadas precisam."
+   ],
+   [
+    "Porque o retorno contínuo elimina a necessidade de planejar o trabalho",
+    "Cada iteração ainda precisa de planejamento."
+   ],
+   [
+    "Porque as partes interessadas devem aprovar cada tarefa da equipe",
+    "Feedback é opinião e reação para melhorar, não aprovação de cada tarefa."
+   ],
+   [
+    "Porque sem ele as iterações deixam de ter duração definida",
+    "A duração é decisão de planejamento, sem relação direta com o retorno."
+   ]
+  ],
+  "resolver": "O contexto não para enquanto a equipe trabalha. O feedback mantém foco no que segue relevante.",
+  "executar": [
+   "Agende uma demonstração curta ao fim de cada iteração.",
+   "Pergunte o que mudou desde a última.",
+   "Atualize a lista de prioridades na mesma reunião."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais práticas de trabalho aplicam o princípio \"progrida iterativamente com feedback\"? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Limitar cada etapa a um tamanho que possa ser concluído e avaliado em tempo hábil",
+    "Etapas gerenciáveis mantêm o foco e permitem corrigir cedo."
+   ],
+   [
+    "Reavaliar a iniciativa como um todo à luz do que cada etapa revelou",
+    "O todo também precisa ser revisto com o retorno obtido."
+   ],
+   [
+    "Congelar o escopo inteiro até a conclusão da última etapa",
+    "Impede reagir ao que se aprende."
+   ],
+   [
+    "Reunir o retorno dos usuários para uso apenas em projetos futuros",
+    "O retorno deve influenciar o trabalho em andamento."
+   ],
+   [
+    "Realizar as etapas em segredo para evitar interferência",
+    "Sem visibilidade não há retorno de quem importa."
+   ]
+  ],
+  "resolver": "Iterar envolve etapas pequenas e reavaliação do conjunto. O resto bloqueia ou adia o aprendizado.",
+  "executar": [
+   "Quebre uma iniciativa atual em três etapas.",
+   "Escreva o que quer aprender em cada uma.",
+   "Ao fim da primeira, decida se o plano ainda faz sentido."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Durante uma mudança de plataforma, os usuários só descobriram as novidades no dia da troca e resistiram ao uso. Qual princípio orientador, se aplicado, teria atenuado mais diretamente o problema?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Colabore e promova visibilidade",
+    "Envolver as pessoas e mostrar o trabalho em andamento aumenta a adesão e a relevância."
+   ],
+   [
+    "Mantenha simples e prático",
+    "Não há indício de complexidade excessiva na solução."
+   ],
+   [
+    "Otimize e automatize",
+    "Automação não resolveria a falta de comunicação e envolvimento."
+   ],
+   [
+    "Comece de onde você está",
+    "O caso não fala de desprezo pelo que já existia."
+   ]
+  ],
+  "resolver": "Surpresa e resistência indicam falta de envolvimento e transparência com os afetados.",
+  "executar": [
+   "Liste os grupos afetados pela próxima mudança.",
+   "Defina o que cada um precisa saber e quando.",
+   "Convide representantes para testar antes da troca."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um gerente adia uma decisão há semanas porque dois dos quinze envolvidos não concordam com a proposta. O que o princípio \"colabore e promova visibilidade\" esclarece?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Colaborar não exige consenso para prosseguir",
+    "Ouvir as partes é essencial, mas esperar unanimidade pode paralisar o trabalho."
+   ],
+   [
+    "Colaborar exige que a decisão seja tomada por votação",
+    "O princípio não impõe votação."
+   ],
+   [
+    "Colaborar significa excluir quem discorda da proposta",
+    "Pontos de vista diferentes devem ser considerados, não eliminados."
+   ],
+   [
+    "Colaborar é dispensável quando a decisão é urgente",
+    "Mesmo sob urgência convém envolver as pessoas certas."
+   ]
+  ],
+  "resolver": "O gerente confunde colaboração com unanimidade. O ITIL alerta contra isso.",
+  "executar": [
+   "Registre as objeções dos discordantes.",
+   "Verifique se alguma revela risco relevante.",
+   "Decida, comunique o motivo e marque uma data para rever."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é uma consequência provável de baixa visibilidade sobre uma iniciativa de melhoria?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As pessoas concluem que ela não é prioridade e deixam de apoiá-la",
+    "Sem informação, o trabalho parece pouco importante e perde apoio e boas decisões."
+   ],
+   [
+    "As equipes reduzem o desperdício por receberem menos informação",
+    "Sem visibilidade fica mais difícil localizar desperdício."
+   ],
+   [
+    "Os gestores decidem mais rápido por não precisarem consultar dados",
+    "Decidir sem dados visíveis piora a qualidade da decisão."
+   ],
+   [
+    "Os clientes passam a confiar mais por não verem os problemas",
+    "Falta de transparência tende a corroer a confiança."
+   ]
+  ],
+  "resolver": "Pense no efeito humano do silêncio: o que não aparece parece não importar.",
+  "executar": [
+   "Escolha uma melhoria em andamento.",
+   "Publique em um quadro o objetivo, o estado e o próximo passo.",
+   "Atualize toda semana, mesmo sem novidade."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe quer descobrir onde o trabalho se acumula entre o pedido e a entrega. Qual ação aplica o princípio \"colabore e promova visibilidade\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Exibir em um quadro o fluxo do trabalho em andamento",
+    "Tornar o fluxo visível revela gargalos, capacidade ociosa e desperdício."
+   ],
+   [
+    "Pedir que cada pessoa guarde sua própria lista de tarefas",
+    "Listas isoladas escondem o acúmulo entre etapas."
+   ],
+   [
+    "Enviar ao gestor um relatório confidencial por trimestre",
+    "Restringe a informação e demora a revelar o gargalo."
+   ],
+   [
+    "Aumentar a quantidade de trabalho iniciado ao mesmo tempo",
+    "Mais trabalho simultâneo tende a agravar a fila."
+   ]
+  ],
+  "resolver": "O problema está no fluxo entre pessoas. É preciso torná-lo visível para todos os envolvidos.",
+  "executar": [
+   "Desenhe colunas para cada etapa do fluxo.",
+   "Coloque cada trabalho em um cartão.",
+   "Observe por uma semana qual coluna cresce mais."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Ao comunicar o andamento de uma transformação, que abordagem segue o princípio \"colabore e promova visibilidade\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adaptar mensagem e canal às necessidades de cada público",
+    "Cada público precisa da informação certa, no formato e momento adequados."
+   ],
+   [
+    "Enviar o mesmo relatório técnico completo a todos os públicos",
+    "Públicos diferentes têm necessidades diferentes; o excesso esconde o essencial."
+   ],
+   [
+    "Informar apenas os patrocinadores, que repassam se julgarem necessário",
+    "Deixa outras partes sem visibilidade."
+   ],
+   [
+    "Divulgar resultados somente quando todos forem positivos",
+    "Transparência inclui dificuldades."
+   ]
+  ],
+  "resolver": "Visibilidade não é volume de informação. É a informação certa para as pessoas certas.",
+  "executar": [
+   "Liste os públicos da iniciativa.",
+   "Escreva a pergunta principal de cada um.",
+   "Prepare uma mensagem curta que responda a cada pergunta."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Com quem um provedor de serviço deve colaborar, conforme o princípio \"colabore e promova visibilidade\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Com todas as partes relevantes, como clientes, fornecedores e equipes internas",
+    "A colaboração cruza fronteiras e reúne perspectivas diferentes conforme a necessidade."
+   ],
+   [
+    "Com as equipes internas de tecnologia, preservando clientes e fornecedores dos detalhes",
+    "Deixa de fora quem define necessidades e quem fornece partes da solução."
+   ],
+   [
+    "Com os clientes que pagam mais, pois deles vem a maior parte da receita do serviço",
+    "Usuários e outras partes também influenciam o valor."
+   ],
+   [
+    "Com consultores externos, já que a equipe interna tende a defender o modo atual de trabalho",
+    "Consultores podem ajudar, mas não substituem os envolvidos."
+   ]
+  ],
+  "resolver": "A resposta que inclui as partes relevantes, dentro e fora, é a única sem exclusão indevida.",
+  "executar": [
+   "Escolha um serviço com muitas reclamações.",
+   "Liste quem o usa, quem o fornece e quem o mantém.",
+   "Junte um representante de cada grupo para discutir uma melhoria."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um administrador ajustou o banco de dados para acelerar um relatório e, com isso, deixou lento o sistema de vendas. Qual princípio orientador foi desconsiderado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pense e trabalhe holisticamente",
+    "Os elementos são interligados, e alterar um deles pode afetar os outros."
+   ],
+   [
+    "Progrida iterativamente com feedback",
+    "Poderia limitar o dano, mas a falha central foi ignorar a relação entre sistemas."
+   ],
+   [
+    "Comece de onde você está",
+    "O administrador partiu do ambiente existente; o problema foi outro."
+   ],
+   [
+    "Foco no valor",
+    "A melhora do relatório gerava valor; faltou enxergar o conjunto."
+   ]
+  ],
+  "resolver": "Melhoria local com prejuízo em outra parte é o sinal clássico de falta de visão do todo.",
+  "executar": [
+   "Antes de mudar um componente, liste o que depende dele.",
+   "Consulte os donos desses itens.",
+   "Acompanhe os indicadores de todos após a mudança."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que significa pensar e trabalhar holisticamente ao gerenciar um serviço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tratar o serviço como parte de um todo integrado, considerando as quatro dimensões",
+    "Nenhum serviço, prática ou equipe existe isolado; o resultado depende da integração."
+   ],
+   [
+    "Concentrar o conhecimento de todos os componentes do serviço em um único especialista",
+    "Isso cria dependência de uma pessoa e não garante integração."
+   ],
+   [
+    "Examinar cada componente em separado e somar os resultados das análises",
+    "As interações entre as partes ficam de fora."
+   ],
+   [
+    "Priorizar a dimensão de informação e tecnologia, da qual as demais dependem",
+    "Todas as dimensões são importantes e se influenciam."
+   ]
+  ],
+  "resolver": "Procure a alternativa que fala de integração. Partes somadas ou centralizadas não formam uma visão do todo.",
+  "executar": [
+   "Escolha um serviço e uma folha dividida em quatro.",
+   "Preencha cada parte com uma dimensão.",
+   "Veja qual ficou vazia e investigue."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Ao aplicar \"pense e trabalhe holisticamente\" em um ambiente complexo, o que o ITIL recomenda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reconhecer a complexidade, pois métodos feitos para sistemas simples podem falhar",
+    "Métodos adequados a situações simples não servem para sistemas com muitas interações."
+   ],
+   [
+    "Aplicar um único procedimento detalhado, para que todas as situações fiquem previstas",
+    "Em ambiente complexo não é possível prever tudo."
+   ],
+   [
+    "Dividir o sistema entre equipes independentes, que não precisem trocar informações",
+    "Elimina a visão das interações, essencial em sistemas complexos."
+   ],
+   [
+    "Adiar mudanças até que o comportamento do sistema seja completamente conhecido",
+    "O conhecimento completo não chega; é preciso aprender atuando."
+   ]
+  ],
+  "resolver": "O primeiro passo é reconhecer com que tipo de sistema se está lidando.",
+  "executar": [
+   "Escolha um sistema que já surpreendeu a equipe.",
+   "Anote padrões de interação observados.",
+   "Prefira mudanças pequenas e monitoradas nesse sistema."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa quer entender por que o atendimento piora em certos dias, embora cada equipe relate desempenho normal. Que ação reflete o princípio \"pense e trabalhe holisticamente\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Procurar padrões nas interações entre equipes, sistemas e fornecedores",
+    "Se cada parte parece bem, a causa provável está nas relações entre elas."
+   ],
+   [
+    "Cobrar de cada equipe uma meta individual mais rigorosa",
+    "Otimiza partes que já se dizem normais e ignora as interações."
+   ],
+   [
+    "Substituir a equipe com o maior volume de atendimento",
+    "Pressupõe um culpado isolado sem evidência."
+   ],
+   [
+    "Aguardar que o próximo relatório mensal de cada equipe traga a causa",
+    "Os relatórios isolados já não mostram o problema."
+   ]
+  ],
+  "resolver": "\"Cada equipe relata desempenho normal\" indica que o problema não está dentro delas, mas entre elas.",
+  "executar": [
+   "Marque os dias ruins no calendário.",
+   "Compare com eventos de todas as áreas e fornecedores.",
+   "Reúna os envolvidos para testar uma hipótese."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais atitudes demonstram o princípio \"pense e trabalhe holisticamente\"? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Avaliar como a mudança em um elemento afeta os demais",
+    "Sistemas são interligados, e o efeito de uma mudança se propaga."
+   ],
+   [
+    "Acompanhar fatores externos que influenciam os serviços",
+    "Contexto político, econômico, legal e outros fazem parte da visão do todo."
+   ],
+   [
+    "Otimizar cada departamento até o seu limite individual",
+    "O melhor para cada parte pode não ser o melhor para o todo."
+   ],
+   [
+    "Limitar a análise ao trecho do serviço sob sua gestão",
+    "Restringe a visão justamente onde ela deveria se ampliar."
+   ],
+   [
+    "Resolver primeiro o que for mais fácil de medir",
+    "Facilidade de medir não indica relevância para o conjunto."
+   ]
+  ],
+  "resolver": "As corretas ampliam a visão para interações e contexto. As erradas a estreitam.",
+  "executar": [
+   "Escolha uma mudança prevista.",
+   "Liste efeitos em pessoas, tecnologia, parceiros e processos.",
+   "Acrescente um fator externo que possa interferir."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um formulário de solicitação tem 42 campos porque, ao longo dos anos, cada exceção gerou uma pergunta nova. O que o princípio \"mantenha simples e prático\" recomenda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar regras gerais para tratar exceções, em vez de prever cada caso",
+    "Tentar cobrir toda exceção gera complexidade excessiva; regras gerais lidam melhor com elas."
+   ],
+   [
+    "Automatizar o preenchimento dos 42 campos com dados de outros sistemas",
+    "Mantém a complexidade e apenas a esconde."
+   ],
+   [
+    "Treinar todos os usuários no preenchimento correto do formulário",
+    "Consome esforço para sustentar algo complicado demais."
+   ],
+   [
+    "Dividir o formulário em três partes de 14 campos cada",
+    "A quantidade de exigências continua a mesma."
+   ]
+  ],
+  "resolver": "A causa é tentar cobrir toda exceção. A solução ataca essa causa, não a aparência do formulário.",
+  "executar": [
+   "Verifique quais campos foram usados em decisões no último mês.",
+   "Remova os que ninguém usa.",
+   "Crie um campo livre para situações raras."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Antes de eliminar uma etapa que parece desperdício, o que o princípio \"mantenha simples e prático\" aconselha?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Verificar se ela gera valor sob outra perspectiva, como a conformidade",
+    "Uma etapa inútil para uma equipe pode ser essencial para outra ou para uma exigência legal."
+   ],
+   [
+    "Eliminá-la de imediato, pois toda etapa sem uso aparente é desperdício",
+    "A aparência pode enganar; é preciso conhecer a finalidade."
+   ],
+   [
+    "Mantê-la sempre, pois toda etapa existente foi criada por um bom motivo",
+    "Etapas podem perder a razão de existir."
+   ],
+   [
+    "Automatizá-la, já que assim deixa de consumir tempo da equipe",
+    "Automatizar algo sem valor apenas perpetua o desperdício."
+   ]
+  ],
+  "resolver": "Simplificar exige entender o propósito. O contraexemplo típico é o controle exigido por regulação.",
+  "executar": [
+   "Pergunte quem usa o resultado da etapa.",
+   "Procure exigência legal ou contratual associada.",
+   "Só então decida entre manter, simplificar ou remover."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma área quer coletar muitos dados para decidir melhor, enquanto a operação pede um processo enxuto. Como o princípio \"mantenha simples e prático\" orienta esse conflito?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acordar entre as partes um equilíbrio adequado entre os objetivos",
+    "Objetivos concorrentes são normais, e o equilíbrio deve ser combinado de forma explícita."
+   ],
+   [
+    "Atender à operação, pois a simplicidade prevalece sobre os outros objetivos",
+    "O princípio não anula necessidades legítimas de informação."
+   ],
+   [
+    "Atender à área de dados, pois decisões valem mais que a rotina operacional",
+    "Também ignora um dos lados sem buscar equilíbrio."
+   ],
+   [
+    "Criar dois processos paralelos, um para cada objetivo",
+    "Duplica o trabalho e aumenta a complexidade."
+   ]
+  ],
+  "resolver": "Há dois objetivos válidos em conflito. O caminho é negociar, não declarar vencedor.",
+  "executar": [
+   "Peça a cada lado seus três dados indispensáveis.",
+   "Compare e elimine o que se repete.",
+   "Registre o acordo e reveja em três meses."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual frase melhor resume o princípio \"mantenha simples e prático\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Use o mínimo de passos necessários para alcançar o objetivo",
+    "É a essência do princípio: elimine o que não contribui para o resultado."
+   ],
+   [
+    "Use apenas ferramentas gratuitas e já conhecidas pela equipe",
+    "O princípio não trata de preço nem de familiaridade."
+   ],
+   [
+    "Reduza a qualidade quando o prazo for curto",
+    "Simplicidade não equivale a baixa qualidade."
+   ],
+   [
+    "Evite documentar o trabalho para ganhar velocidade",
+    "Documentação que gera valor deve ser mantida."
+   ]
+  ],
+  "resolver": "Simplicidade é medida pelo objetivo: o que não ajuda a alcançá-lo sai, o que ajuda permanece.",
+  "executar": [
+   "Conte os passos de um processo rotineiro.",
+   "Risque os que não mudam o resultado.",
+   "Teste a versão enxuta com um caso real."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em ambientes de alta complexidade, qual é a forma mais adequada de apoiar as equipes, segundo o princípio \"mantenha simples e prático\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dar autonomia, confiança e recursos, com limites que ajudem a agir",
+    "Limites habilitadores funcionam melhor que regras fixas quando não se pode prever tudo."
+   ],
+   [
+    "Detalhar procedimentos fixos que cubram todos os cenários imagináveis",
+    "Regras fixas falham quando surgem situações imprevistas."
+   ],
+   [
+    "Exigir aprovação superior para cada decisão fora da rotina",
+    "Atrasa a resposta e demonstra falta de confiança."
+   ],
+   [
+    "Retirar qualquer limite ou orientação, para acelerar as decisões",
+    "Sem limites não há direção; o ideal é que eles habilitem a ação."
+   ]
+  ],
+  "resolver": "Regra para tudo e ausência total de regra são extremos. O meio são limites que habilitam.",
+  "executar": [
+   "Escolha uma decisão que hoje precisa de aprovação.",
+   "Defina um limite claro dentro do qual a equipe decide sozinha.",
+   "Avalie os resultados em um mês."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais ações estão de acordo com o princípio \"mantenha simples e prático\"? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Garantir que cada atividade contribua para a criação de valor",
+    "O que não contribui para valor é candidato a sair."
+   ],
+   [
+    "Fazer menos coisas, porém com mais qualidade",
+    "Concentrar esforço em poucas atividades relevantes é parte da recomendação."
+   ],
+   [
+    "Criar um controle novo para cada erro cometido",
+    "Acumular controles aumenta a complexidade."
+   ],
+   [
+    "Escolher sempre a solução mais barata disponível",
+    "Menor preço não significa simplicidade."
+   ],
+   [
+    "Remover controles legais que atrasam a entrega",
+    "Exigências legais têm valor e não podem ser descartadas."
+   ]
+  ],
+  "resolver": "Simplicidade serve ao valor. Cortes que ferem obrigações ou controles por reflexo não seguem o princípio.",
+  "executar": [
+   "Liste as atividades do time em ordem de contribuição.",
+   "Suspenda por duas semanas a última.",
+   "Se ninguém sentir falta, elimine-a."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa pretende usar robôs para executar um processo de reembolso com aprovações duplicadas e retrabalho constante. O que deve ser feito primeiro, segundo o ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Otimizar o processo, removendo desperdícios antes de automatizá-lo",
+    "Automatizar algo ineficiente apenas acelera o desperdício."
+   ],
+   [
+    "Automatizar o processo atual e corrigi-lo depois, com os dados obtidos",
+    "Inverte a ordem recomendada e consolida os defeitos."
+   ],
+   [
+    "Automatizar somente as aprovações, que são a parte mais demorada",
+    "As aprovações são duplicadas; deveriam ser revistas, não aceleradas."
+   ],
+   [
+    "Manter o processo manual, pois reembolsos exigem julgamento humano",
+    "Parte pode ser automatizada depois da otimização."
+   ]
+  ],
+  "resolver": "A ordem do próprio princípio é a resposta: primeiro otimize, depois automatize.",
+  "executar": [
+   "Mapeie os passos do reembolso.",
+   "Elimine aprovações repetidas.",
+   "Meça de novo e só então escolha o que automatizar."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que significa otimizar, no contexto do princípio \"otimize e automatize\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tornar algo tão eficaz, eficiente e útil quanto faz sentido",
+    "A otimização respeita limites de custo, conformidade, tempo e recursos."
+   ],
+   [
+    "Alcançar a perfeição, sem considerar custo ou prazo",
+    "Buscar perfeição ignora as restrições reais."
+   ],
+   [
+    "Substituir o trabalho humano por tecnologia",
+    "Isso descreve automação, não otimização."
+   ],
+   [
+    "Reduzir ao máximo o custo de uma atividade",
+    "Custo é só um dos aspectos; eficácia e utilidade também contam."
+   ]
+  ],
+  "resolver": "Otimizar tem limite: o que é razoável no contexto. Perfeição e corte de custo a qualquer preço não são otimização.",
+  "executar": [
+   "Escolha uma atividade e defina o que seria \"bom o suficiente\".",
+   "Liste as restrições de custo, prazo e regras.",
+   "Melhore até esse ponto e pare."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em uma iniciativa que segue o princípio \"otimize e automatize\", qual é a primeira etapa recomendada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Compreender e acordar o contexto",
+    "Sem entender visão e objetivos, não se sabe o que vale otimizar."
+   ],
+   [
+    "Selecionar a ferramenta de automação",
+    "A ferramenta só faz sentido depois de definir e simplificar o trabalho."
+   ],
+   [
+    "Executar as melhorias em iterações",
+    "A execução vem depois de avaliar o estado atual e acordar o futuro."
+   ],
+   [
+    "Monitorar o impacto das melhorias feitas",
+    "O monitoramento depende de algo já implementado."
+   ]
+  ],
+  "resolver": "O caminho começa por contexto, segue para estado atual, estado futuro, engajamento, execução e monitoramento.",
+  "executar": [
+   "Escreva por que a otimização é necessária.",
+   "Confirme com o responsável a quais objetivos ela serve.",
+   "Só depois levante o estado atual."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Por que o ITIL desaconselha automatizar apenas porque a tecnologia está disponível?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Porque pode elevar custos, criar riscos e reduzir a resiliência",
+    "Automação sem propósito acrescenta complexidade e fragilidade sem gerar valor."
+   ],
+   [
+    "Porque a automação só é eficaz em organizações de grande porte",
+    "Organizações de qualquer porte podem se beneficiar."
+   ],
+   [
+    "Porque o trabalho manual costuma ser mais confiável que o automatizado",
+    "Automação bem aplicada costuma aumentar a consistência."
+   ],
+   [
+    "Porque toda automação exige a substituição completa das equipes",
+    "A automação libera pessoas para decisões mais complexas."
+   ]
+  ],
+  "resolver": "O alerta é contra a automação como fim em si mesma, não contra a automação.",
+  "executar": [
+   "Antes de automatizar, escreva o benefício esperado.",
+   "Estime custo de manutenção e plano para falhas.",
+   "Desista se o benefício não superar os dois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual atividade é a melhor candidata à automação, conforme o princípio \"otimize e automatize\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reinício de senha: frequente, padronizado e já simplificado",
+    "Tarefas repetitivas, bem definidas e já otimizadas são as que mais ganham com automação."
+   ],
+   [
+    "Negociação de contrato com um cliente estratégico insatisfeito",
+    "Exige julgamento, empatia e decisão humana."
+   ],
+   [
+    "Processo de compras em revisão, com regras mudando toda semana",
+    "Ainda não está otimizado nem estável."
+   ],
+   [
+    "Análise de uma falha inédita que envolve vários fornecedores",
+    "É um caso novo e complexo, pouco padronizável."
+   ]
+  ],
+  "resolver": "Procure repetição, padrão e otimização prévia. Situações inéditas ou instáveis ainda precisam de pessoas.",
+  "executar": [
+   "Liste tarefas repetidas mais de vinte vezes por semana.",
+   "Marque as que têm regra clara e estável.",
+   "Comece a automação pela mais simples."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais condições devem acompanhar a automação, segundo o princípio \"otimize e automatize\"? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Respeito às políticas de governança, ética e conformidade",
+    "A automação deve operar dentro das regras que a organização assume."
+   ],
+   [
+    "Métricas para acompanhar o impacto da mudança",
+    "Sem medir, não se sabe se a automação trouxe melhoria."
+   ],
+   [
+    "Eliminação de qualquer intervenção humana",
+    "Pessoas seguem necessárias para decisões complexas e exceções."
+   ],
+   [
+    "Adoção simultânea em todos os processos",
+    "Convém começar por ações simples e de alto impacto."
+   ],
+   [
+    "Escolha da tecnologia mais nova do mercado",
+    "Novidade não é critério; adequação ao objetivo é."
+   ]
+  ],
+  "resolver": "Automação responsável exige limites e verificação. As erradas exageram alcance ou novidade.",
+  "executar": [
+   "Escolha uma automação em uso.",
+   "Confira se há política que a cubra e um responsável.",
+   "Compare o indicador antes e depois dela."
+  ]
+ }
+]

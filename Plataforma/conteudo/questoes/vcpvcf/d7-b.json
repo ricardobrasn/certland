@@ -1,0 +1,593 @@
+[
+  {
+    "dominio": 7,
+    "enunciado": "Um administrador de organização cria muitos namespaces com os mesmos limites de CPU e memória, as mesmas classes de VM e a mesma biblioteca. Como padronizar essa criação no VCF Automation?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Definir uma namespace class e usá-la em cada namespace",
+        "A classe é um modelo reutilizável com limites, classes de VM, armazenamento e bibliotecas."
+      ],
+      [
+        "Definir uma cota de região e dividi-la entre os projetos",
+        "A cota de região é dada pelo provedor à organização e não serve de modelo de namespace."
+      ],
+      [
+        "Definir uma política de lease e associá-la aos projetos",
+        "O lease controla o tempo de vida dos deployments, e não os limites do namespace."
+      ],
+      [
+        "Definir um property group e incluí-lo em cada projeto",
+        "Property groups reúnem propriedades para blueprints, e não para namespaces."
+      ]
+    ],
+    "resolver": "Modelo para criar namespaces iguais é a namespace class. Os limites ainda podem ser ajustados na criação.",
+    "executar": [
+      "No portal da organização, abra `Manage & Govern > Namespace Class` e clique em `New`",
+      "Informe limites, classes de VM, armazenamento e bibliotecas",
+      "Em `Manage & Govern > Projects`, crie o namespace e escolha a classe"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Um membro de projeto consegue pedir itens do catálogo, mas não vê o console de serviços IaaS para criar VMs direto no namespace. Ele não deve administrar o projeto. Qual função atribuir?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Project Advanced User",
+        "O console IaaS é liberado para esta função e para o administrador do projeto."
+      ],
+      [
+        "Project User",
+        "Essa função usa o catálogo, mas não tem acesso ao console de serviços IaaS."
+      ],
+      [
+        "Project Administrator",
+        "Ela libera o console, mas também dá a administração do projeto, que não é desejada."
+      ],
+      [
+        "Project Auditor",
+        "O auditor consulta o projeto e aprova ou rejeita pedidos, sem criar VMs."
+      ]
+    ],
+    "resolver": "Duas funções abrem o console IaaS. A restrição de não administrar o projeto elimina uma delas.",
+    "executar": [
+      "Em `Manage & Govern > Projects`, abra o projeto",
+      "Na lista de usuários, troque a função para `Project Advanced User`",
+      "Peça que o usuário entre de novo e escolha o namespace em `Build & Deploy`"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Antes de criar um namespace em uma organização All Apps, o administrador revisa os pré-requisitos. Quais dois itens já precisam existir? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Um projeto que receberá o namespace",
+        "O namespace só pode ser criado dentro de um projeto."
+      ],
+      [
+        "Uma VPC na região escolhida",
+        "A VPC fornece o domínio de rede isolado em que o namespace funciona."
+      ],
+      [
+        "Um blueprint publicado no catálogo",
+        "Blueprints usam namespaces para provisionar, mas não são necessários para criá-los."
+      ],
+      [
+        "Uma política de aprovação ativa",
+        "Políticas são governança opcional e não impedem a criação do namespace."
+      ],
+      [
+        "Um cluster VKS em execução no projeto",
+        "O cluster é criado dentro de um namespace, portanto vem depois."
+      ]
+    ],
+    "resolver": "Projeto e VPC, além da namespace class, vêm antes. Blueprints, políticas e clusters usam o namespace já criado.",
+    "executar": [
+      "Confira a VPC em `Manage & Govern > Networking > Virtual Private Clouds`",
+      "Confira a classe em `Manage & Govern > Namespace Class`",
+      "No projeto, abra `Namespaces > New Namespace` e escolha classe, região, VPC e zona"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Pedidos do item de catálogo Banco de Dados Grande só podem ser provisionados depois do aceite de um gestor. Os outros itens do catálogo devem continuar liberados na hora. O que o administrador da organização deve criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma Approval Policy com critério que selecione esse item",
+        "A política segura o pedido até a decisão dos aprovadores, e o critério limita o efeito a esse item."
+      ],
+      [
+        "Uma Lease Policy com prazo curto aplicada a esse item",
+        "O lease controla por quanto tempo o deployment existe, e não quem autoriza a criação."
+      ],
+      [
+        "Uma Day 2 Action Policy que restrinja as ações desse item",
+        "Ela trata das ações em deployments já criados, e não do pedido inicial."
+      ],
+      [
+        "Uma IaaS Resource Policy que valide o tamanho do banco",
+        "Ela aceita ou recusa a configuração de forma automática, sem esperar a decisão de uma pessoa."
+      ]
+    ],
+    "resolver": "A exigência é uma decisão humana antes do provisionamento, só para um item. Isso é aprovação com critério.",
+    "executar": [
+      "Na área de políticas da organização, crie uma definição do tipo `Approval Policy`",
+      "No critério, selecione o item de catálogo que precisa de aceite",
+      "Indique os aprovadores e o que acontece se ninguém responder no prazo",
+      "Peça o item com um usuário comum e confirme que o deployment aguarda a decisão"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Um administrador de organização vai criar várias VPCs que usarão os mesmos blocos de IP externos e privados do transit gateway. O que ele deve preparar para simplificar essa configuração?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um perfil de conectividade",
+        "O perfil é o modelo que reúne os blocos e define a ligação da VPC ao transit gateway."
+      ],
+      [
+        "Um gateway de provedor",
+        "Ele é criado pelo provedor, em outro portal, e representa a saída externa."
+      ],
+      [
+        "Uma cota de região",
+        "Ela define computação e armazenamento da organização, e não blocos de IP da VPC."
+      ],
+      [
+        "Um IP space novo",
+        "IP spaces são criados e atribuídos pelo provedor, e não pela organização."
+      ]
+    ],
+    "resolver": "Modelo reutilizável de conexão para VPCs é o perfil de conectividade. Mudanças nele afetam todas as VPCs que o usam.",
+    "executar": [
+      "Em `Manage & Govern > Networking > Virtual Private Clouds`, abra `Connectivity Profiles`",
+      "Clique em `New Connectivity Profile` e escolha a região e os blocos",
+      "Selecione o perfil ao criar cada VPC"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Uma VPC de testes está consumindo quase todos os endereços externos dados à organização. O administrador da organização quer limitar o uso dessa VPC. O que ele deve configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma cota de IP aplicada à VPC",
+        "A cota limita IPs avulsos, CIDRs e tamanho de sub-rede nas VPCs escolhidas."
+      ],
+      [
+        "Uma cota personalizada no IP space",
+        "Essa cota é do provedor e limita a organização inteira, e não uma VPC."
+      ],
+      [
+        "Um lease menor para os deployments",
+        "O lease encerra deployments pelo tempo e não define limite de endereços."
+      ],
+      [
+        "Um namespace com menos memória",
+        "O limite de memória não controla quantos endereços externos são alocados."
+      ]
+    ],
+    "resolver": "Quem controla é a organização, e o alvo é uma VPC: isso corresponde à cota de IP interna da organização.",
+    "executar": [
+      "Em `Manage & Govern > Networking > IP Management > IP Quotas`, clique em `New IP Quota`",
+      "Escolha a região, o escopo externo e os blocos",
+      "Defina os limites e selecione a VPC de testes"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Um arquiteto terminou um blueprint e quer publicá-lo no catálogo, mas o Current Draft não pode ser liberado. O que falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar uma versão do blueprint e publicá-la",
+        "O rascunho atual só pode ir ao catálogo depois de virar uma versão."
+      ],
+      [
+        "Implantar o blueprint uma vez com sucesso",
+        "O teste é recomendável, mas não é a condição para publicar."
+      ],
+      [
+        "Clonar o blueprint para outro projeto",
+        "O clone gera outra cópia em rascunho, com a mesma restrição."
+      ],
+      [
+        "Exportar o blueprint em YAML e importá-lo",
+        "A importação produz novamente um rascunho, que ainda precisa de versão."
+      ]
+    ],
+    "resolver": "O catálogo trabalha com versões. Rascunho é para edição; versão é o que se libera aos usuários.",
+    "executar": [
+      "Abra o blueprint em `Build & Deploy > Content Hub > Blueprint Design`",
+      "Clique em `Version` e marque `Publish this version to the catalog`",
+      "Escolha o projeto com que será compartilhado e clique em `Publish`"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Vários blueprints usam a mesma chave de licença. Os usuários não podem vê-la nem saber que ela existe no formulário, e a manutenção deve ser feita em um só lugar. O que criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um property group do tipo constante",
+        "Constantes aplicam valores de modo invisível para quem solicita e são mantidas em um só lugar."
+      ],
+      [
+        "Um property group de entrada, somente leitura",
+        "Um valor somente leitura não pode ser editado, mas ainda aparece no formulário."
+      ],
+      [
+        "Um formulário personalizado com campo oculto",
+        "O formulário é ligado a cada versão de blueprint, o que espalha a manutenção."
+      ],
+      [
+        "Uma entrada criptografada em cada blueprint",
+        "A entrada criptografada aparece no pedido e teria de ser mantida em cada blueprint."
+      ]
+    ],
+    "resolver": "Dois requisitos: invisível ao solicitante e central. O property group de constantes atende a ambos.",
+    "executar": [
+      "Na área de blueprints, crie um property group e escolha o tipo de constantes",
+      "Adicione a chave e defina o escopo de organização ou projeto",
+      "Refira o grupo no código do blueprint com `propgroup`"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Em um blueprint, a VM de aplicação só pode ser criada depois da VM de banco, mas não usa nenhuma propriedade dela. Como expressar essa ordem?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Adicionar dependsOn à VM de aplicação",
+        "É a dependência explícita, que define a ordem de criação sem precisar de um valor."
+      ],
+      [
+        "Adicionar dependsOn à VM de banco de dados",
+        "A propriedade fica no recurso dependente; assim a ordem ficaria invertida."
+      ],
+      [
+        "Criar um property binding na VM de aplicação",
+        "O binding serve quando um recurso precisa de um valor de outro, o que não ocorre."
+      ],
+      [
+        "Criar uma VPC para cada uma das duas VMs",
+        "A separação de rede não determina a ordem em que as VMs são criadas."
+      ]
+    ],
+    "resolver": "Só ordem, sem valor compartilhado, é dependência explícita. O binding seria a dependência implícita, por valor.",
+    "executar": [
+      "Abra o blueprint no editor de código",
+      "No recurso da aplicação, inclua `dependsOn` com o nome do recurso do banco",
+      "Confira a seta contínua no canvas e teste a implantação"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Sempre que uma VM for criada, seja pelo catálogo ou pelo VM Service, ela deve ser registrada em um CMDB por um workflow. Como automatizar isso no VCF Automation?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Com uma event subscription no tópico IaaS resource event",
+        "O tópico cobre a criação de VMs pelas duas vias, e a assinatura dispara o workflow."
+      ],
+      [
+        "Com uma event subscription no tópico Template configuration",
+        "Esse tópico trata de criação e exclusão de blueprints, e não de VMs."
+      ],
+      [
+        "Com uma política de aprovação que inclua o time do CMDB",
+        "A aprovação pede uma decisão humana e não registra a VM em outro sistema."
+      ],
+      [
+        "Com um workflow publicado no catálogo para uso manual",
+        "Dependeria de alguém pedir o item a cada VM, sem automação."
+      ]
+    ],
+    "resolver": "Reagir a um evento é papel da assinatura. O tópico precisa abranger o catálogo e o VM Service.",
+    "executar": [
+      "Em `Build & Deploy > Subscriptions`, clique em `New`",
+      "Escolha `IaaS resource event` e filtre por `VirtualMachine` e `Create`",
+      "Selecione o workflow do VCF Operations orchestrator que grava no CMDB"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Um administrador de organização All Apps não vê a aba Orchestrate nem consegue usar workflows. Quais duas ações cabem ao administrador do provedor? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Criar a integração com o VCF Operations orchestrator",
+        "O provedor associa a instância do orchestrator à organização All Apps."
+      ],
+      [
+        "Publicar o Orchestrator Rights Bundle para a organização",
+        "Sem o pacote de direitos publicado, a organização não recebe o acesso."
+      ],
+      [
+        "Ativar a flag Classic Tenant Creation no portal",
+        "Essa flag serve para criar a organização VM Apps, e não para workflows."
+      ],
+      [
+        "Aumentar a cota de região da organização em CPU",
+        "A capacidade não influencia o acesso às funções do orchestrator."
+      ],
+      [
+        "Mover os usuários para a organização System",
+        "Usuários da organização continuam nela; o que falta é integração e direitos."
+      ]
+    ],
+    "resolver": "São duas camadas: a ligação técnica com o orchestrator e o direito de uso concedido à organização.",
+    "executar": [
+      "Configure a autenticação do orchestrator para a organização e reinicie os serviços com `/opt/scripts/deploy.sh`",
+      "No portal da organização, crie a integração em `Administer > Connections > Integrations`",
+      "No portal do provedor, publique o pacote em `Access Control > Rights Bundles`"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Um blueprint precisa criar também um registro em um sistema externo, com criação e exclusão junto do deployment. Já há workflows do orchestrator para isso. O que o administrador deve criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um custom resource ligado aos workflows",
+        "Ele aparece como tipo de recurso no blueprint e segue o ciclo de vida do deployment."
+      ],
+      [
+        "Um item de catálogo para cada workflow",
+        "Os itens seriam pedidos à parte, sem acompanhar o ciclo de vida do blueprint."
+      ],
+      [
+        "Um property group com os dados do sistema",
+        "O grupo guarda propriedades, mas não cria nem exclui objetos externos."
+      ],
+      [
+        "Um formulário personalizado para o blueprint",
+        "O formulário muda a tela de solicitação e não gerencia o recurso externo."
+      ]
+    ],
+    "resolver": "Criar e destruir junto do deployment é ciclo de vida de recurso. O custom resource leva os workflows para o blueprint.",
+    "executar": [
+      "Crie o custom resource e dê um tipo iniciado por `Custom.`",
+      "Associe os workflows de criação e destruição, e o de leitura quando usar esquema novo",
+      "Ative o recurso e arraste-o para o canvas do blueprint"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Quando o lease de um deployment expira, um workflow deve interromper o backup das VMs dele. A assinatura usa o tópico Deployment action requested. O que falta para não disparar em outras ações?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma condição que filtre a ação Expire",
+        "Esse tópico também cobre outras ações, e o filtro pelo nome restringe à expiração."
+      ],
+      [
+        "Um grace period de zero dia no lease",
+        "O período de tolerância muda a data de destruição e não filtra eventos."
+      ],
+      [
+        "Um segundo tópico, para blueprints",
+        "Eventos de blueprint não informam a expiração de um deployment."
+      ],
+      [
+        "Uma aprovação para a ação de expirar",
+        "Expire é disparada pelo sistema e não passa por pedido de usuário."
+      ]
+    ],
+    "resolver": "O tópico recebe várias ações de deployment. A condição sobre o nome da ação limita o workflow ao evento desejado.",
+    "executar": [
+      "Em `Build & Deploy > Subscriptions`, edite a assinatura",
+      "Ative `Condition` e informe `event.data.actionName == 'Expire'`",
+      "Selecione o workflow e teste com um lease curto"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Deployments de teste ficam esquecidos e consomem recursos por meses. O administrador quer que eles sejam destruídos sozinhos após 30 dias se ninguém renovar. Qual política criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Lease Policy",
+        "Ela define o prazo do deployment, que é destruído e libera os recursos ao vencer."
+      ],
+      [
+        "Approval Policy",
+        "Ela exige aprovação antes de criar ou alterar, mas não encerra nada pelo tempo."
+      ],
+      [
+        "Day 2 Action Policy",
+        "Ela define quem executa ações nos deployments, sem estabelecer um prazo."
+      ],
+      [
+        "IaaS Resource Policy",
+        "Ela valida o tipo e a configuração dos recursos, e não a duração."
+      ]
+    ],
+    "resolver": "Prazo com renovação opcional é lease. Sem política de lease, os deployments nunca expiram.",
+    "executar": [
+      "Em `Manage & Govern > Policies > Definitions`, clique em `New Policy > Lease Policy`",
+      "Defina o escopo de testes, `Maximum Lease` de 30 dias e o período de tolerância",
+      "Confira a data de expiração em um deployment do projeto"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Uma organização não tinha políticas de Day 2. O administrador cria a primeira, que permite ao grupo de operações executar snapshots. Logo depois, outros usuários perdem o acesso às ações. Por quê?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A primeira política ativa o controle, e só entra quem está nela",
+        "Políticas de Day 2 são listas de inclusão: sem nenhuma, tudo é liberado; com uma, o resto é excluído."
+      ],
+      [
+        "A primeira política copia as permissões e bloqueia o administrador",
+        "Não há cópia de permissões; a regra passa a valer para quem não foi incluído."
+      ],
+      [
+        "A política foi criada como soft, que sempre bloqueia os projetos",
+        "O tipo soft ou hard decide a precedência entre políticas, e não o bloqueio geral."
+      ],
+      [
+        "A política precisa de aprovação, e as ações ficam suspensas até lá",
+        "Aprovação é outro tipo de política, que não foi criada nesse caso."
+      ]
+    ],
+    "resolver": "A política de Day 2 é inclusiva. A partir da primeira, cada grupo precisa ser autorizado de forma explícita.",
+    "executar": [
+      "Em `Manage & Govern > Policies > Enforcement`, veja a decisão aplicada ao deployment",
+      "Crie políticas para as demais funções com as ações permitidas",
+      "Teste com um usuário de cada função"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "A organização quer impedir que clusters Kubernetes de produção sejam criados com menos de três nós de controle, tanto pelo catálogo quanto pelo console de serviços. Qual política usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "IaaS Resource Policy, com o modelo de vários nós de controle",
+        "Ela valida os recursos do namespace nas duas vias, e há um modelo pronto para três nós."
+      ],
+      [
+        "Approval Policy, com o administrador do projeto como aprovador",
+        "A aprovação depende de revisão humana e não valida a configuração sozinha."
+      ],
+      [
+        "Day 2 Action Policy, sem a ação de alterar o tamanho do cluster",
+        "Ela atua depois da criação e não impede um cluster criado com um nó."
+      ],
+      [
+        "Lease Policy, com prazo maior para os clusters de produção",
+        "O prazo do deployment não interfere na quantidade de nós de controle."
+      ]
+    ],
+    "resolver": "Validar a configuração do recurso, inclusive no console de serviços, é o alcance da política de recursos IaaS.",
+    "executar": [
+      "Em `Manage & Govern > Policies > Definitions`, crie uma `IaaS Resource Policy`",
+      "Escolha o modelo `Enforce multi-control-node Kubernetes cluster (production)`",
+      "Limite aos namespaces de produção e teste com um cluster de um nó"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Um deployment está sujeito a uma política de lease soft da organização e a uma hard do projeto, com valores diferentes. Como o VCF Automation decide?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Considera só a hard, mesmo sendo de projeto",
+        "Se há políticas hard, apenas elas são avaliadas; as soft são descartadas."
+      ],
+      [
+        "Considera só a da organização, mesmo sendo soft",
+        "A organização tem precedência entre políticas do mesmo tipo, o que não é o caso."
+      ],
+      [
+        "Aplica a mais recente, pela data de criação",
+        "A data só desempata, e a favor da mais antiga."
+      ],
+      [
+        "Aplica a soma dos dias das duas políticas",
+        "Os valores não são somados."
+      ]
+    ],
+    "resolver": "Ordem de análise: primeiro hard sobre soft, depois organização sobre projeto e, por fim, a mais antiga.",
+    "executar": [
+      "Abra `Manage & Govern > Policies > Enforcement`",
+      "Localize o deployment e leia as notas da decisão",
+      "Se a organização deve prevalecer, altere a política dela para hard"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Um administrador do vSphere adicionou um Supervisor Service ao vCenter e o estado aparece como Active, mas os desenvolvedores não conseguem usá-lo. O que falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Instalar o serviço nos Supervisors desejados",
+        "Adicionar apenas registra o serviço no vCenter; a instalação no Supervisor é outra etapa."
+      ],
+      [
+        "Reativar o serviço, que entrou desativado",
+        "O estado Active mostra que a versão está pronta para ser instalada."
+      ],
+      [
+        "Criar um blueprint para cada namespace",
+        "Blueprints provisionam cargas e não instalam serviços no Supervisor."
+      ],
+      [
+        "Adicionar uma segunda versão do serviço",
+        "Outra versão também ficaria apenas registrada, sem instalação."
+      ]
+    ],
+    "resolver": "Active significa pronto para instalar, e não instalado. Registro no vCenter e instalação no Supervisor são passos separados.",
+    "executar": [
+      "No vSphere Client, abra `Supervisor Management > Services`",
+      "No cartão do serviço, escolha instalar ou gerenciar nos Supervisors",
+      "Selecione a versão e o Supervisor e aplique os valores em YAML"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Um blueprint publicado no catálogo pede doze parâmetros. A equipe quer que o solicitante veja só três campos, com rótulos amigáveis, e que um deles apareça apenas quando o ambiente escolhido for produção. O que deve ser configurado, sem alterar o blueprint?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um formulário personalizado para o item de catálogo",
+        "Ele permite ocultar campos, trocar rótulos e definir quando cada campo fica visível no pedido."
+      ],
+      [
+        "Uma event subscription no tópico de pedido de deployment",
+        "Assinaturas acionam extensibilidade quando o evento ocorre, e não desenham a tela do pedido."
+      ],
+      [
+        "Uma política de compartilhamento de conteúdo do projeto",
+        "Ela define quem enxerga o item no catálogo, e não quais campos aparecem no pedido."
+      ],
+      [
+        "Um property group com os doze parâmetros do blueprint",
+        "Ele reúne propriedades reutilizáveis dentro do blueprint, que teria de ser alterado para usá-lo."
+      ]
+    ],
+    "resolver": "Mudar a aparência e a visibilidade dos campos no pedido é tarefa do formulário do item de catálogo.",
+    "executar": [
+      "Abra o item na administração de conteúdo do catálogo e escolha personalizar o formulário",
+      "Remova da tela os campos que o solicitante não deve ver e deixe neles um valor padrão",
+      "No campo condicional, defina a visibilidade conforme o valor do ambiente",
+      "Ative o formulário e teste o pedido com um usuário comum"
+    ]
+  },
+  {
+    "dominio": 7,
+    "enunciado": "Desenvolvedores que já usam o vSphere Client querem criar VMs e clusters Kubernetes nos próprios namespaces por uma interface gráfica dentro dele, em vez de escrever YAML para o `kubectl`. Qual Supervisor Service oferece isso?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Local Consumption Interface",
+        "Ele acrescenta ao vSphere Client uma interface para criar VMs, clusters e outros recursos no namespace."
+      ],
+      [
+        "Harbor",
+        "É um registro de imagens de contêiner e não cria VMs nem clusters."
+      ],
+      [
+        "Contour",
+        "É um controlador de ingress, que encaminha tráfego HTTP para as aplicações."
+      ],
+      [
+        "ExternalDNS",
+        "Publica registros DNS para serviços e rotas, sem interface de criação de recursos."
+      ]
+    ],
+    "resolver": "O pedido é por uma interface de consumo dos serviços do Supervisor no vSphere Client. Os outros serviços tratam de imagens, ingress e DNS.",
+    "executar": [
+      "Baixe o arquivo do serviço no portal da Broadcom",
+      "Em `Supervisor Management > Services`, adicione o serviço ao vCenter",
+      "Instale-o no Supervisor em que os desenvolvedores trabalham",
+      "Abra um namespace no vSphere Client e confirme as opções de criação"
+    ]
+  }
+]

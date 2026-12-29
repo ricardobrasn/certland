@@ -1,0 +1,855 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "No primeiro ano, uma solução de IA custou R$ 120 mil em licenças, R$ 50 mil em integração e R$ 30 mil em treinamento. Os benefícios medidos somaram R$ 300 mil. Qual foi o ROI?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "50%, considerando R$ 200 mil de custo total",
+    "(300 − 200) ÷ 200 = 0,5, com todos os custos do ano incluídos."
+   ],
+   [
+    "150%, considerando R$ 120 mil de custo de licenças",
+    "Deixa de fora integração e treinamento, o que infla o retorno."
+   ],
+   [
+    "33%, dividindo o ganho líquido pelos benefícios",
+    "O ganho líquido deve ser dividido pelo custo, não pelo benefício."
+   ],
+   [
+    "275%, considerando só R$ 80 mil de integração e treinamento",
+    "Exclui as licenças, que são o maior item de custo."
+   ]
+  ],
+  "resolver": "ROI = (benefícios − custos) ÷ custos. O ponto decisivo é somar todos os custos: 120 + 50 + 30 = 200.",
+  "executar": [
+   "Liste todos os custos do período, não só a licença.",
+   "Calcule (benefícios − custos) ÷ custos.",
+   "Informe junto as premissas usadas para medir os benefícios."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um projeto de IA exige R$ 240 mil de investimento inicial. Ele gera R$ 35 mil de benefício por mês e custa R$ 15 mil por mês para operar. Em quanto tempo o investimento se paga?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "12 meses",
+    "O ganho líquido é de R$ 20 mil por mês, e 240 ÷ 20 = 12."
+   ],
+   [
+    "Cerca de 7 meses",
+    "Divide 240 por 35 e ignora o custo mensal de operação."
+   ],
+   [
+    "16 meses",
+    "Divide 240 por 15, que é o custo de operar, não o ganho."
+   ],
+   [
+    "Cerca de 5 meses",
+    "Soma benefício e custo mensais em vez de subtrair."
+   ]
+  ],
+  "resolver": "O prazo de retorno (payback) usa o benefício líquido mensal: 35 − 15 = 20. Depois, 240 ÷ 20 = 12 meses.",
+  "executar": [
+   "Subtraia o custo mensal do benefício mensal.",
+   "Divida o investimento inicial pelo resultado.",
+   "Refaça a conta com um benefício 20% menor para testar a folga."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa estima que um assistente poupará 2 horas por semana de cada um dos 200 analistas, durante 45 semanas, a R$ 60 por hora. O piloto indica que só metade deles usará a ferramenta com frequência. Qual é a estimativa anual prudente do valor do tempo poupado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "R$ 540 mil",
+    "100 usuários × 2 h × 45 semanas × R$ 60 = R$ 540 mil."
+   ],
+   [
+    "R$ 1,08 milhão",
+    "Supõe que os 200 analistas usarão a ferramenta, contra o que o piloto indicou."
+   ],
+   [
+    "R$ 270 mil",
+    "Aplica duas vezes o desconto de 50% pela adoção."
+   ],
+   [
+    "R$ 24 mil",
+    "É o valor de uma única semana com adoção total."
+   ]
+  ],
+  "resolver": "O benefício deve refletir a adoção real. Com metade dos 200 analistas, a conta parte de 100 pessoas.",
+  "executar": [
+   "Multiplique usuários ativos, horas poupadas, semanas e custo por hora.",
+   "Use a adoção observada no piloto.",
+   "Atualize a estimativa com os dados reais a cada trimestre."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um assistente poupa 30 minutos por dia de cada advogado interno, mas a despesa do departamento não mudou. O diretor financeiro questiona o benefício. Como tratar corretamente essa economia de tempo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mostrar em que o tempo liberado foi usado e o valor disso",
+    "Tempo poupado vira valor quando permite mais trabalho, menos contratação ou menos gasto externo."
+   ],
+   [
+    "Lançar o tempo poupado como redução da despesa no balanço do ano",
+    "A despesa não caiu, então registrar redução seria incorreto."
+   ],
+   [
+    "Descartar o benefício, já que tempo não tem valor",
+    "Tempo realocado para trabalho útil gera valor, mesmo sem corte de despesa."
+   ],
+   [
+    "Dobrar a estimativa",
+    "Aumentar o número sem evidência só piora a credibilidade."
+   ]
+  ],
+  "resolver": "Produtividade não é economia de caixa automática. É preciso mostrar para onde foi a capacidade liberada.",
+  "executar": [
+   "Pergunte às equipes quais tarefas ocuparam o tempo liberado.",
+   "Meça, por exemplo, contratos a mais ou honorários externos a menos.",
+   "Separe no relatório a economia de caixa e o ganho de capacidade."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O projeto A devolve R$ 100 mil no primeiro ano. O projeto B, com o mesmo investimento, devolve R$ 110 mil só no quarto ano. Que técnica ajuda a comparar os dois levando em conta o momento de cada retorno?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Valor presente líquido dos fluxos de cada projeto",
+    "Traz valores de datas diferentes para a mesma base antes de comparar."
+   ],
+   [
+    "Soma simples dos benefícios, sem considerar as datas de recebimento",
+    "Trata um valor recebido em quatro anos como igual ao de hoje."
+   ],
+   [
+    "Número de funcionalidades entregues por projeto",
+    "Não mede retorno financeiro."
+   ],
+   [
+    "Votação dos usuários sobre o projeto de que mais gostam",
+    "Mostra preferência, não o valor no tempo."
+   ]
+  ],
+  "resolver": "Dinheiro recebido mais cedo vale mais. O valor presente líquido desconta os fluxos futuros e torna a comparação justa.",
+  "executar": [
+   "Combine com o financeiro a taxa de desconto.",
+   "Liste os fluxos de cada projeto por ano.",
+   "Use a função VPL (NPV) de uma planilha."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa sofre em média 10 fraudes por ano, com perda de R$ 50 mil cada. Uma solução de IA de R$ 100 mil por ano deve evitar 30% delas. Qual é o benefício líquido anual esperado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "R$ 50 mil",
+    "Evitar 3 fraudes vale R$ 150 mil; menos R$ 100 mil de custo, sobram R$ 50 mil."
+   ],
+   [
+    "R$ 400 mil",
+    "Supõe que todas as fraudes serão evitadas."
+   ],
+   [
+    "R$ 150 mil",
+    "É a perda evitada, antes de descontar o custo da solução."
+   ],
+   [
+    "R$ 350 mil",
+    "É a perda que continua acontecendo mesmo com a solução."
+   ]
+  ],
+  "resolver": "Perda evitada também é benefício: 10 × 30% × R$ 50 mil = R$ 150 mil. Depois se subtrai o custo anual.",
+  "executar": [
+   "Levante a frequência e a perda média dos incidentes.",
+   "Estime a redução com base em piloto, não em promessa.",
+   "Subtraia o custo anual da solução."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O caso de negócio de uma solução de IA se apoia em três suposições incertas: adoção, volume e tempo poupado. O conselho quer saber se o investimento resiste a erros nessas estimativas. O que incluir na apresentação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cenários pessimista, provável e otimista do retorno",
+    "Mostram como o resultado muda e se ele continua positivo quando as premissas pioram."
+   ],
+   [
+    "Somente o cenário otimista, para garantir a aprovação do investimento",
+    "Esconde o risco que o conselho pediu para conhecer."
+   ],
+   [
+    "Uma média de ROI publicada por outras empresas do setor",
+    "Não testa as premissas deste caso de negócio."
+   ],
+   [
+    "Um único número com quatro casas decimais",
+    "Dá aparência de precisão a estimativas incertas."
+   ]
+  ],
+  "resolver": "A pergunta é sobre sensibilidade. Variar as premissas mostra o quanto a decisão depende delas.",
+  "executar": [
+   "Defina valores baixo, médio e alto para cada premissa.",
+   "Recalcule o ROI nos três cenários.",
+   "Destaque qual premissa mais altera o resultado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O cálculo de ROI de um assistente considerou só o desenvolvimento inicial. Quais custos recorrentes devem ser acrescentados? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Consumo do modelo conforme o uso cresce",
+    "O pagamento por uso continua todo mês e aumenta com a adoção."
+   ],
+   [
+    "Monitoramento e atualização do conteúdo e dos prompts",
+    "Manter a qualidade exige trabalho contínuo depois do lançamento."
+   ],
+   [
+    "Tempo gasto na escolha inicial do fornecedor",
+    "É um custo único, anterior ao projeto, e não se repete."
+   ],
+   [
+    "Economia de horas prevista para a equipe de suporte",
+    "É um benefício, não um custo."
+   ],
+   [
+    "Oficina de lançamento do piloto",
+    "É uma despesa pontual do início, não recorrente."
+   ]
+  ],
+  "resolver": "Recorrente é o que volta a cada período. Uso do modelo e manutenção acompanham a solução por toda a vida.",
+  "executar": [
+   "Separe custos únicos e recorrentes em duas colunas.",
+   "Projete os recorrentes conforme a adoção prevista.",
+   "Recalcule o ROI para dois ou três anos."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um chatbot custa R$ 12 mil por mês e conduz 8 mil conversas, das quais 5 mil são resolvidas sem atendente. Um atendimento humano resolvido custa R$ 9. Que valor do chatbot deve ser comparado com os R$ 9?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "R$ 2,40 por conversa resolvida",
+    "12.000 ÷ 5.000 = 2,40, a mesma unidade usada no atendimento humano."
+   ],
+   [
+    "R$ 1,50 por conversa iniciada",
+    "Inclui conversas que acabaram com um atendente e subestima o custo."
+   ],
+   [
+    "R$ 4,00 por conversa não resolvida",
+    "Divide pelo grupo errado, o das 3 mil que não deram resultado."
+   ],
+   [
+    "R$ 12 mil, o valor da fatura mensal",
+    "É um total, sem relação com uma unidade de resultado."
+   ]
+  ],
+  "resolver": "A comparação justa usa a mesma unidade: custo por problema resolvido. Conversas iniciadas não são resultado.",
+  "executar": [
+   "Defina o que conta como \"resolvido\".",
+   "Divida o custo mensal pelos casos resolvidos.",
+   "Acompanhe também o custo dos casos passados ao atendente."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um relatório soma R$ 400 mil de \"horas poupadas\" e R$ 400 mil de \"contratações evitadas\", sendo que as contratações foram evitadas porque as mesmas horas foram liberadas. Qual é o erro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O mesmo benefício foi contado duas vezes",
+    "As contratações evitadas são a forma como as horas viraram valor, não um ganho adicional."
+   ],
+   [
+    "Contratação evitada nunca pode ser considerada um benefício de IA",
+    "Pode, desde que a contratação fosse de fato necessária."
+   ],
+   [
+    "Horas poupadas só valem quando há demissão de funcionários",
+    "O tempo pode gerar valor por realocação ou aumento de capacidade."
+   ],
+   [
+    "Os dois valores deveriam ser multiplicados",
+    "Multiplicar aumentaria ainda mais o exagero."
+   ]
+  ],
+  "resolver": "As duas linhas têm a mesma origem. O caso de negócio deve registrar o ganho uma vez só.",
+  "executar": [
+   "Trace a origem de cada benefício do relatório.",
+   "Agrupe os que vêm da mesma mudança.",
+   "Mantenha a medida com melhor evidência."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa lançou há um mês um assistente cujo objetivo é elevar a receita anual. Ainda não há dados de receita. Qual sinal inicial ajuda a prever se o projeto terá êxito?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uso semanal crescente entre os vendedores previstos",
+    "A adoção pelo público certo vem antes do resultado e indica se ele é possível."
+   ],
+   [
+    "Receita total apurada no fechamento do próximo ano fiscal",
+    "É o resultado final, e chega tarde para corrigir o rumo."
+   ],
+   [
+    "Valor já gasto com licenças no período",
+    "Mostra despesa, não a chance de sucesso."
+   ],
+   [
+    "Lucro do ano anterior ao lançamento da ferramenta",
+    "Descreve o passado, sem relação com o assistente."
+   ]
+  ],
+  "resolver": "Indicador antecedente (leading) muda antes do resultado. Sem uso recorrente, não haverá efeito na receita.",
+  "executar": [
+   "Defina o público-alvo e a frequência de uso esperada.",
+   "Acompanhe usuários ativos por semana.",
+   "Aja cedo se a adoção estagnar, com apoio e ajustes."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Qual par mostra, nessa ordem, um indicador antecedente e um indicador de resultado para uma IA que sugere respostas ao suporte?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Taxa de sugestões aceitas; custo anual do suporte",
+    "A aceitação aparece cedo e antecipa o efeito, que depois surge no custo anual."
+   ],
+   [
+    "Custo anual do suporte; taxa de sugestões aceitas pelos atendentes",
+    "A ordem está invertida: o custo anual é a consequência."
+   ],
+   [
+    "Economia do ano; satisfação apurada no fim do ano",
+    "Os dois são resultados conhecidos só ao final."
+   ],
+   [
+    "Taxa de sugestões aceitas; quantidade de sugestões lidas",
+    "Os dois são sinais iniciais de uso, sem um resultado de negócio."
+   ]
+  ],
+  "resolver": "O antecedente prevê e permite corrigir; o de resultado confirma. Aceitação vem antes da economia.",
+  "executar": [
+   "Escreva a cadeia: uso, mudança no trabalho, resultado.",
+   "Escolha um indicador para cada elo.",
+   "Reveja os antecedentes toda semana e os resultados por trimestre."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um piloto está na terceira semana. Quais sinais sugerem que a solução tende a gerar valor quando for ampliada? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Os usuários voltam a usar a ferramenta sem serem cobrados",
+    "Uso espontâneo e recorrente indica utilidade percebida."
+   ],
+   [
+    "As correções feitas nas respostas diminuem a cada semana",
+    "Menos edição indica qualidade e confiança crescentes."
+   ],
+   [
+    "O evento de lançamento teve muitos participantes",
+    "Curiosidade inicial não garante uso contínuo."
+   ],
+   [
+    "O contrato com o fornecedor foi assinado por três anos",
+    "É um compromisso de compra, não um sinal de valor."
+   ],
+   [
+    "A equipe do projeto recebeu elogios da diretoria",
+    "Elogio não mostra mudança no trabalho dos usuários."
+   ]
+  ],
+  "resolver": "Bons indicadores antecedentes observam comportamento: uso recorrente e menor necessidade de correção.",
+  "executar": [
+   "Meça quantos usuários da primeira semana ainda usam na terceira.",
+   "Registre a parcela de respostas aceitas sem edição.",
+   "Entreviste quem parou de usar."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Durante um piloto, o painel mostra muitos acessos, mas as entrevistas revelam que os funcionários abrem a ferramenta e depois refazem o trabalho na planilha antiga. Como interpretar esse sinal?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um alerta precoce de que o valor esperado pode não surgir",
+    "O trabalho duplicado mostra que a ferramenta ainda não substituiu o processo."
+   ],
+   [
+    "Uma prova de êxito, já que o número de acessos está acima da meta",
+    "Os acessos escondem o retrabalho revelado pelas entrevistas."
+   ],
+   [
+    "Um motivo para comprar licenças para toda a empresa",
+    "Ampliaria um uso que ainda não economiza tempo."
+   ],
+   [
+    "Um defeito do painel de acessos",
+    "A contagem está certa; ela só não mede o uso real no processo."
+   ]
+  ],
+  "resolver": "Voltar ao método antigo é um sinal antecedente negativo. Agir agora evita descobrir a falta de resultado no fim.",
+  "executar": [
+   "Pergunte por que a planilha ainda é necessária.",
+   "Corrija a falta de confiança, de dados ou de integração.",
+   "Acompanhe a parcela de casos concluídos só na ferramenta."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Antes de aprovar uma solução baseada em serviços da AWS, a diretoria quer uma estimativa do custo mensal e anual, com um documento para compartilhar. A empresa ainda nem tem conta na AWS. Qual ferramenta usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Pricing Calculator",
+    "É gratuita, funciona na web antes do uso dos serviços e exporta a estimativa."
+   ],
+   [
+    "AWS Cost Explorer",
+    "Analisa custo e uso de uma conta existente, que a empresa ainda não tem."
+   ],
+   [
+    "AWS Marketplace",
+    "Vende produtos de terceiros e não estima a arquitetura planejada."
+   ],
+   [
+    "Amazon SageMaker AI",
+    "É uma plataforma de ML, não uma ferramenta de orçamento."
+   ]
+  ],
+  "resolver": "\"Antes de usar\" e \"estimativa\" indicam o Pricing Calculator. O Cost Explorer trata do que já foi gasto.",
+  "executar": [
+   "Abra calculator.aws e escolha Create estimate.",
+   "Adicione os serviços e informe o volume previsto.",
+   "Exporte em PDF ou CSV ou compartilhe o link."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Após seis meses usando serviços de IA da AWS, o financeiro quer ver a evolução do gasto por serviço e uma previsão para os próximos meses. Qual ferramenta atende ao pedido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Cost Explorer",
+    "Mostra o histórico de custo e uso, com filtros, e projeta o gasto futuro."
+   ],
+   [
+    "AWS Pricing Calculator",
+    "Cria estimativas a partir de dados informados, sem ler o gasto real."
+   ],
+   [
+    "AWS Cloud Adoption Framework (AWS CAF)",
+    "Orienta a transformação organizacional e não mostra custos."
+   ],
+   [
+    "Amazon Bedrock Guardrails",
+    "Aplica salvaguardas de conteúdo e não analisa gastos."
+   ]
+  ],
+  "resolver": "Há histórico real e pedido de tendência com previsão, que é o papel do Cost Explorer.",
+  "executar": [
+   "No console Billing and Cost Management, abra Cost Explorer.",
+   "Agrupe por Service e escolha o período mensal.",
+   "Estenda a data final para o futuro para ver a previsão."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Dois mil funcionários farão, cada um, poucas perguntas por mês a um assistente. A empresa compara cobrança por usuário e cobrança por consumo, com qualidade equivalente. Qual raciocínio leva à melhor escolha?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uso esporádico por muita gente tende a favorecer o consumo",
+    "Paga-se pelo que é usado, e não por duas mil assinaturas quase ociosas."
+   ],
+   [
+    "Cobrança por usuário é sempre mais barata, por ser previsível",
+    "Previsibilidade ajuda o orçamento, mas não garante o menor custo."
+   ],
+   [
+    "Os dois modelos custam o mesmo quando a qualidade é equivalente",
+    "O custo depende do padrão de uso, não só da qualidade."
+   ],
+   [
+    "O consumo só serve para empresas com menos de cem usuários",
+    "O fator decisivo é a intensidade de uso, não o número de pessoas."
+   ]
+  ],
+  "resolver": "Muitos usuários com pouco uso deixam assinaturas ociosas. Vale comparar o volume estimado nos dois modelos.",
+  "executar": [
+   "Estime perguntas por usuário e custo médio por pergunta.",
+   "Compare com o preço por usuário vezes o número de pessoas.",
+   "Calcule o volume em que os dois modelos se igualam."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa reprocessará com um modelo no Amazon Bedrock um grande acervo de laudos. Ninguém espera os resultados na hora, e a prioridade é o menor custo de inferência. Qual opção avaliar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Inferência em lote (batch)",
+    "Processa muitos prompts de forma assíncrona, com preço menor que o sob demanda nos modelos compatíveis."
+   ],
+   [
+    "Nível Priority",
+    "Cobra mais para responder mais rápido, algo que o caso não pede."
+   ],
+   [
+    "Nível Reserved",
+    "Reserva capacidade para aplicações críticas, com pagamento fixo."
+   ],
+   [
+    "Nível Standard, em tempo real",
+    "Funciona, mas não aproveita a tolerância à espera para reduzir o custo."
+   ]
+  ],
+  "resolver": "Grande volume e nenhuma urgência são o perfil do processamento em lote.",
+  "executar": [
+   "Confirme na documentação se o modelo aceita batch inference.",
+   "Compare os preços em aws.amazon.com/bedrock/pricing.",
+   "Teste com uma pequena parte do acervo antes de enviar tudo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um assistente que ajuda clientes a concluir compras precisa das respostas mais rápidas possíveis no Amazon Bedrock. A empresa aceita pagar mais por requisição, mas não quer reservar capacidade. Qual nível de serviço combina com isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Priority",
+    "Atende primeiro as requisições, com preço maior e sem reserva prévia."
+   ],
+   [
+    "Flex",
+    "Oferece desconto em troca de tempos de processamento maiores."
+   ],
+   [
+    "Reserved",
+    "Exige reservar capacidade por um ou três meses."
+   ],
+   [
+    "Standard",
+    "É o nível padrão, sem a prioridade desejada."
+   ]
+  ],
+  "resolver": "Rapidez com preço maior e sem reserva descreve o nível Priority. A reserva é o que elimina o Reserved.",
+  "executar": [
+   "Leia Service tiers no guia do usuário do Amazon Bedrock.",
+   "Confirme na página do modelo quais níveis ele aceita.",
+   "Use Priority só nas chamadas voltadas ao cliente."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa mantém há um ano, de forma estável, o mesmo volume de instâncias do Amazon SageMaker AI e prevê continuar assim por mais três. Como reduzir o custo sem mudar a solução?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Contratar um SageMaker AI Savings Plan",
+    "Troca um compromisso de gasto por hora, de um ou três anos, por preços menores."
+   ],
+   [
+    "Migrar as mesmas instâncias para cobrança sob demanda",
+    "Sob demanda é o preço cheio, sem desconto por compromisso."
+   ],
+   [
+    "Dobrar o número de instâncias para obter escala",
+    "Aumenta a despesa sem que a empresa precise da capacidade."
+   ],
+   [
+    "Criar uma nova estimativa no AWS Pricing Calculator a cada mês",
+    "Estimar ajuda a planejar, mas não reduz a fatura."
+   ]
+  ],
+  "resolver": "Uso estável e previsível é a condição ideal para assumir compromisso em troca de desconto.",
+  "executar": [
+   "No Cost Explorer, abra Savings Plans e veja Recommendations.",
+   "Escolha o tipo SageMaker AI e compare os prazos.",
+   "Comprometa apenas a parcela que é de fato constante."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma equipe está no primeiro mês de piloto e ainda não sabe se a solução continuará. O fornecedor oferece grande desconto por um compromisso de três anos. Qual é a decisão mais prudente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pagar pelo uso até a demanda ficar previsível",
+    "Preserva a liberdade de mudar ou encerrar enquanto há incerteza."
+   ],
+   [
+    "Assumir os três anos, pois o desconto compensa qualquer mudança futura",
+    "Se o piloto for encerrado, o desconto não paga anos de compromisso sem uso."
+   ],
+   [
+    "Assumir os três anos e transferir a despesa para outra área",
+    "Muda quem paga, sem eliminar o risco."
+   ],
+   [
+    "Encerrar o piloto por falta de desconto",
+    "O preço sem compromisso não invalida o teste."
+   ]
+  ],
+  "resolver": "Desconto por compromisso é bom com demanda conhecida. No piloto, a flexibilidade vale mais.",
+  "executar": [
+   "Defina o uso mínimo estável que justificaria um compromisso.",
+   "Acompanhe o consumo por alguns meses.",
+   "Reabra a negociação quando a solução for ampliada."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma organização teme que várias contas estourem a verba mensal do Amazon Bedrock. Ela quer alertas em minutos e o bloqueio de novas requisições ao atingir o limite. O que configurar no AWS Budgets?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um AI cost budget com bloqueio do Bedrock",
+    "Acompanha o gasto em minutos e pode bloquear novas requisições ao chegar a 100%."
+   ],
+   [
+    "Um orçamento de cobertura de Savings Plans",
+    "Mede quanto do uso está coberto por compromisso, sem limitar o Bedrock."
+   ],
+   [
+    "Um orçamento de utilização de instâncias reservadas",
+    "Avisa sobre reservas pouco usadas, assunto diferente."
+   ],
+   [
+    "Um relatório mensal exportado do Cost Explorer",
+    "Mostra o gasto depois do ocorrido e não bloqueia nada."
+   ]
+  ],
+  "resolver": "Alerta rápido somado ao bloqueio de requisições é a proposta do orçamento de custo de IA no AWS Budgets.",
+  "executar": [
+   "Em Billing and Cost Management, abra Budgets e escolha Create budget.",
+   "Selecione Customize (advanced) e AI cost budget, só com Amazon Bedrock e All models.",
+   "Ative Block Bedrock requests a partir da conta de gerenciamento e inclua alertas antes de 100%. Use um tópico do Amazon SNS para recebê-los em minutos; por e-mail, chega um resumo diário."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Três departamentos usam o Amazon Bedrock na mesma conta. A diretoria quer saber quanto cada aplicação gasta, no próprio Cost Explorer, para cobrar de cada área. Qual prática permite isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Atribuir o uso a cada aplicação com tags de alocação de custos",
+    "As tags, por exemplo em perfis de inferência de aplicação, permitem separar o gasto."
+   ],
+   [
+    "Dividir a fatura em três partes iguais",
+    "Ignora o consumo real e tira o incentivo de economizar."
+   ],
+   [
+    "Pedir a cada área que estime o próprio consumo ao final do mês",
+    "Estimativas não são rastreáveis à fatura."
+   ],
+   [
+    "Bloquear o uso de duas áreas para medir o gasto da terceira",
+    "Interrompe o trabalho para obter um dado que as tags já fornecem."
+   ]
+  ],
+  "resolver": "Para separar custos em uma conta compartilhada, é preciso identificar o uso na origem. Tags fazem isso.",
+  "executar": [
+   "Crie e marque com tags um perfil de inferência por aplicação.",
+   "Em Cost allocation tags, selecione as tags e escolha Activate.",
+   "No Cost Explorer, agrupe por tag; os dados valem a partir da ativação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais ações ajudam a controlar o gasto de uma aplicação que paga ao modelo por token? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Limitar o tamanho das respostas ao que o usuário precisa",
+    "Menos tokens de saída reduzem diretamente o valor de cada requisição."
+   ],
+   [
+    "Enviar ao modelo só os trechos relevantes dos documentos",
+    "Menos contexto desnecessário significa menos tokens de entrada."
+   ],
+   [
+    "Pedir que o modelo explique cada resposta em dez parágrafos",
+    "Aumenta os tokens de saída e o custo."
+   ],
+   [
+    "Repetir cada pergunta três vezes e escolher a melhor resposta",
+    "Triplica o consumo, salvo quando a tarefa exige essa verificação."
+   ],
+   [
+    "Exibir as respostas em uma fonte menor na tela",
+    "A aparência não altera o número de tokens."
+   ]
+  ],
+  "resolver": "No pagamento por token, o custo acompanha o que entra e o que sai. Corte o excesso nos dois lados.",
+  "executar": [
+   "Meça a média de tokens de entrada e saída por requisição.",
+   "Defina um limite de saída por tipo de tarefa.",
+   "Revise quanto de contexto é enviado sem ser usado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A despesa mensal de um assistente dobrou em seis meses. No mesmo período, os casos resolvidos quadruplicaram, com a mesma qualidade. Como o gestor deve interpretar o aumento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O custo por caso caiu pela metade, um sinal de eficiência",
+    "Dobro do gasto para quatro vezes o resultado reduz o custo unitário em 50%."
+   ],
+   [
+    "O custo está fora de controle, e o assistente deve ser desligado",
+    "Olha só o total e ignora o aumento maior do resultado."
+   ],
+   [
+    "O custo por caso dobrou, acompanhando a fatura",
+    "O custo unitário divide a fatura pelos casos, que cresceram mais."
+   ],
+   [
+    "Nada se pode dizer sem o preço por token",
+    "Gasto e casos resolvidos bastam para calcular a variação do custo unitário."
+   ]
+  ],
+  "resolver": "Avalie o custo por resultado: 2 ÷ 4 = 0,5. O gasto total cresce com a adoção, e isso pode ser saudável.",
+  "executar": [
+   "Divida o gasto mensal pelos casos resolvidos.",
+   "Acompanhe o custo unitário ao lado do total.",
+   "Ajuste o orçamento conforme a previsão de volume."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A fatura mostra que instâncias do Amazon SageMaker AI usadas em testes ficam ligadas à noite e nos fins de semana, sem uso. Qual é a medida de controle de custo mais direta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Desligar os recursos de teste quando não estiverem em uso",
+    "A cobrança por instância depende do tempo em execução, então a ociosidade custa dinheiro."
+   ],
+   [
+    "Contratar um compromisso de três anos para baratear as instâncias ociosas",
+    "Dá desconto em algo que não deveria estar ligado."
+   ],
+   [
+    "Transferir os testes para o horário noturno",
+    "Desloca o uso e mantém a ociosidade em outro período."
+   ],
+   [
+    "Trocar a cobrança para outro cartão da empresa",
+    "Muda a forma de pagamento, não o gasto."
+   ]
+  ],
+  "resolver": "Na cobrança por instância, recurso parado e ligado continua custando. Elimine o desperdício antes de buscar desconto.",
+  "executar": [
+   "No Cost Explorer, filtre por Amazon SageMaker e veja o gasto por dia.",
+   "Combine com a equipe técnica o desligamento automático de ambientes ociosos.",
+   "Acompanhe a queda no mês seguinte."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa vai contratar um plano organizacional do AWS Quick (antes Amazon Quick) para 300 pessoas. Qual estrutura de custo ela deve considerar no orçamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Assinatura por usuário, taxa fixa da conta e uso excedente",
+    "Os planos para organizações somam valor por usuário, taxa mensal da conta e consumo acima do incluído."
+   ],
+   [
+    "Somente a cobrança por token de cada pergunta feita pelos usuários",
+    "Essa é a lógica de modelos sob demanda, não a base dos planos do Quick."
+   ],
+   [
+    "Pagamento único de licença perpétua",
+    "O serviço usa assinatura mensal por usuário."
+   ],
+   [
+    "Aluguel de servidores dedicados para cada departamento da empresa",
+    "O serviço é gerenciado e não exige contratar servidores por área."
+   ]
+  ],
+  "resolver": "O Quick é o exemplo de cobrança por assento. Mesmo assim, o orçamento precisa incluir a taxa da conta e o uso excedente.",
+  "executar": [
+   "Consulte aws.amazon.com/quick/pricing e escolha o plano de cada perfil.",
+   "Multiplique os usuários pelo valor mensal e some a taxa da conta.",
+   "Estime o uso acima da franquia com base em um teste."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um diretor quer entender como a IA já influencia a concorrência antes de definir a estratégia. Qual análise responde melhor a isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Comparar onde a IA dos rivais afeta a escolha do cliente",
+    "Mostra quais usos mudam preço, prazo ou experiência, ou seja, o que realmente pesa na disputa."
+   ],
+   [
+    "Contar quantas vezes cada concorrente cita IA em seus anúncios",
+    "Discurso de marketing não revela capacidade nem efeito no cliente."
+   ],
+   [
+    "Copiar a lista de ferramentas do maior concorrente",
+    "As ferramentas não explicam a vantagem nem servem a qualquer contexto."
+   ],
+   [
+    "Avaliar apenas os próprios sistemas internos",
+    "Deixa de fora justamente os concorrentes."
+   ]
+  ],
+  "resolver": "Análise competitiva olha o efeito no mercado, não a presença da tecnologia. O critério é o que muda a decisão do cliente.",
+  "executar": [
+   "Liste os três fatores que mais pesam na escolha do cliente.",
+   "Verifique como cada concorrente usa IA em cada fator.",
+   "Marque onde a sua empresa está atrás, igual ou à frente."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Todas as empresas de um setor já oferecem chatbot de atendimento básico. Uma delas ainda não oferece e quer lançar o seu como \"grande diferencial\". Qual é a avaliação realista?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "É necessário para igualar o setor, mas não diferencia",
+    "O que todos oferecem virou requisito básico e apenas evita uma desvantagem."
+   ],
+   [
+    "É um diferencial duradouro, porque a empresa será a última a lançar",
+    "Chegar por último a um recurso comum não cria vantagem."
+   ],
+   [
+    "É inútil, pois a empresa deve recusar tudo o que os rivais já fazem",
+    "Ficar sem um requisito básico pode custar clientes."
+   ],
+   [
+    "É um diferencial se o chatbot tiver um nome próprio",
+    "O nome não muda o valor percebido de um recurso comum."
+   ]
+  ],
+  "resolver": "Separe paridade de vantagem. Recursos presentes em todos os concorrentes atendem à expectativa mínima do cliente.",
+  "executar": [
+   "Classifique cada uso de IA como paridade ou diferenciação.",
+   "Resolva a paridade com uma solução simples e econômica.",
+   "Direcione o investimento maior ao que os rivais não conseguem copiar."
+  ]
+ }
+]

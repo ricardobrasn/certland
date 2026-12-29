@@ -1,0 +1,902 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "O serviço de pedidos chama por HTTP o serviço de notas fiscais e só responde ao cliente quando a nota é emitida. Quando o serviço de notas cai, os pedidos também falham. A nota pode sair minutos depois, mas nenhuma pode ser perdida. O que o desenvolvedor deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar cada solicitação em uma fila SQS consumida pelo serviço de notas",
+    "A fila guarda a mensagem enquanto o consumidor está fora e o pedido deixa de depender da disponibilidade dele."
+   ],
+   [
+    "Colocar um Application Load Balancer na frente do serviço de notas fiscais",
+    "O balanceador distribui tráfego, mas a chamada continua síncrona e falha se não houver destino saudável."
+   ],
+   [
+    "Aumentar o tempo limite da chamada HTTP e repetir a requisição até três vezes",
+    "O cliente espera mais e o pedido ainda falha se a queda durar além das tentativas."
+   ],
+   [
+    "Publicar a solicitação no Amazon ElastiCache e notificar o serviço por pub/sub",
+    "O pub/sub em memória não guarda a mensagem para um assinante que está fora do ar."
+   ]
+  ],
+  "resolver": "A nota pode atrasar, mas não se perder: é o caso clássico de trocar o acoplamento síncrono por uma fila durável entre produtor e consumidor.",
+  "executar": [
+   "Crie a fila com `aws sqs create-queue --queue-name NOME_DA_FILA`.",
+   "No serviço de pedidos, troque a chamada HTTP por `SendMessage`.",
+   "No serviço de notas, leia com `ReceiveMessage` e apague com `DeleteMessage` só depois de emitir a nota.",
+   "Pare o consumidor, crie pedidos e confirme que as mensagens aguardam na fila."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quando uma venda é concluída, os sistemas de estoque, de fidelidade e de análise precisam receber a mesma mensagem. Cada um processa no próprio ritmo e pode ficar horas fora do ar sem perder dados. Qual desenho atende com menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um tópico SNS com uma fila SQS assinada para cada sistema consumidor",
+    "O SNS entrega uma cópia a cada fila, e cada fila retém as mensagens até o seu consumidor voltar."
+   ],
+   [
+    "Uma única fila SQS padrão lida em paralelo pelos três sistemas consumidores",
+    "Cada mensagem é apagada pelo consumidor que a processou, então os outros dois não a recebem."
+   ],
+   [
+    "Um tópico SNS com os três sistemas assinados diretamente por endpoints HTTPS",
+    "As novas tentativas do SNS têm fim; horas de queda podem levar à perda sem um armazenamento durável."
+   ],
+   [
+    "Uma função Lambda que chama a API dos três sistemas a cada venda",
+    "Cria acoplamento e exige programar repetição, falhas parciais e retenção."
+   ]
+  ],
+  "resolver": "Uma cópia por consumidor pede fan-out; ritmos diferentes e longas quedas pedem uma fila própria para cada um. A combinação é SNS com SQS.",
+  "executar": [
+   "Crie o tópico com `aws sns create-topic --name NOME_DO_TOPICO`.",
+   "Crie uma fila por sistema e libere `sqs:SendMessage` para o tópico na política de cada fila.",
+   "Assine cada fila: `aws sns subscribe --topic-arn ARN_DO_TOPICO --protocol sqs --notification-endpoint ARN_DA_FILA`.",
+   "Publique uma mensagem e confira a cópia nas três filas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um banco digital processa lançamentos de milhares de contas. Os lançamentos de uma mesma conta têm de ser aplicados em ordem, mas contas diferentes podem ser processadas em paralelo. A equipe já criou uma fila SQS FIFO. Como enviar as mensagens?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o número da conta como `MessageGroupId`",
+    "A ordem é garantida dentro de cada grupo, e grupos diferentes podem ser consumidos ao mesmo tempo."
+   ],
+   [
+    "Usar um único `MessageGroupId` fixo para todos os lançamentos",
+    "Mantém a ordem global, mas serializa tudo e elimina o paralelismo entre contas."
+   ],
+   [
+    "Usar o número da conta como `MessageDeduplicationId`",
+    "Esse campo descarta duplicatas; lançamentos distintos da mesma conta seriam ignorados no intervalo de deduplicação."
+   ],
+   [
+    "Usar `DelaySeconds` crescente em cada mensagem da mesma conta",
+    "Atraso não define ordem, e filas FIFO não aceitam atraso por mensagem."
+   ]
+  ],
+  "resolver": "Na fila FIFO, a unidade de ordenação é o grupo de mensagens. Um grupo por conta preserva a ordem necessária e libera o paralelismo.",
+  "executar": [
+   "Envie com `aws sqs send-message --queue-url URL_DA_FILA --message-body CORPO --message-group-id CONTA --message-deduplication-id ID_DO_LANCAMENTO`.",
+   "Envie lançamentos de duas contas intercaladas.",
+   "Consuma com dois processos e confirme a ordem dentro de cada conta."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um endpoint REST Regional do API Gateway chama uma função Lambda que gera um relatório em cerca de 4 minutos. Os clientes recebem erro de tempo esgotado. O relatório é baixado depois, e a equipe não quer conexões abertas durante a geração. Qual é a melhor abordagem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Iniciar o trabalho de forma assíncrona, responder 202 com um identificador e oferecer uma rota de consulta do status",
+    "A requisição termina na hora, e o cliente busca o resultado quando ele estiver pronto."
+   ],
+   [
+    "Aumentar o tempo limite da função Lambda para 15 minutos e manter a integração síncrona atual",
+    "O limite que estoura é o da integração do API Gateway, e a conexão continuaria aberta."
+   ],
+   [
+    "Ativar o cache do estágio para que o API Gateway guarde o relatório enquanto ele é gerado",
+    "O cache só armazena respostas já concluídas; a primeira chamada continuaria estourando o tempo."
+   ],
+   [
+    "Aumentar a concorrência provisionada da função Lambda",
+    "Reduz a partida a frio, que é irrelevante diante de 4 minutos de processamento."
+   ]
+  ],
+  "resolver": "Trabalho longo e entrega posterior indicam o padrão assíncrono: aceitar, processar em segundo plano e consultar o status.",
+  "executar": [
+   "Crie uma rota `POST /relatorios` que coloque o pedido em uma fila SQS e devolva 202 com o identificador.",
+   "Grave o andamento em uma tabela do DynamoDB com o identificador como chave.",
+   "Crie a rota `GET /relatorios/{id}`, que devolve o status e, no fim, uma URL pré-assinada do S3."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe precisa reagir a eventos de um parceiro SaaS e também de serviços da AWS. Cada evento deve ir para destinos diferentes conforme campos do conteúdo, e novas equipes devem se inscrever sem alterar os produtores. Quais recursos do EventBridge atendem a isso? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um barramento de eventos associado à origem de eventos do parceiro",
+    "Eventos de parceiros SaaS integrados chegam por uma origem de parceiro ligada a um barramento."
+   ],
+   [
+    "Regras com padrões de evento que filtram campos do conteúdo",
+    "Cada regra compara campos do evento e o encaminha aos próprios destinos, sem mudar o produtor."
+   ],
+   [
+    "O EventBridge Scheduler com uma programação por parceiro",
+    "O Scheduler dispara em horários definidos; não recebe nem filtra eventos de terceiros."
+   ],
+   [
+    "Uma política de fila SQS que seleciona as mensagens pelo corpo",
+    "Política de fila controla acesso; ela não roteia mensagens conforme o conteúdo."
+   ],
+   [
+    "Uma fila SQS FIFO com um grupo de mensagens por equipe assinante",
+    "Grupos definem ordem de consumo e não entregam cópias a vários assinantes."
+   ]
+  ],
+  "resolver": "Origem SaaS e roteamento por conteúdo com produtores desacoplados são as características do barramento com regras do EventBridge.",
+  "executar": [
+   "No console do EventBridge, abra Partner event sources e associe a origem do parceiro a um barramento.",
+   "Crie a regra: `aws events put-rule --name NOME_DA_REGRA --event-bus-name NOME_DO_BARRAMENTO --event-pattern file://padrao.json`.",
+   "Adicione o destino: `aws events put-targets --rule NOME_DA_REGRA --event-bus-name NOME_DO_BARRAMENTO --targets file://destinos.json`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um fluxo do AWS Step Functions precisa pausar até que um gerente aprove um empréstimo em um portal web, o que pode levar 3 dias. A equipe não quer pagar por computação nem fazer consultas repetidas durante a espera. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um fluxo Standard com uma tarefa `.waitForTaskToken`, concluída pelo portal com `SendTaskSuccess`",
+    "O fluxo fica parado sem consumir computação e só continua quando o portal devolve o token."
+   ],
+   [
+    "Um fluxo Express com uma tarefa `.waitForTaskToken`, concluída pelo portal com `SendTaskSuccess`",
+    "Fluxos Express duram no máximo 5 minutos e não aceitam a integração com token de tarefa."
+   ],
+   [
+    "Um fluxo Standard com um laço de estados `Wait` e `Choice` que lê a aprovação a cada minuto",
+    "Funciona, mas é justamente a consulta repetida que a equipe quer evitar, e cobra por transição."
+   ],
+   [
+    "Uma tarefa Lambda que aguarda a aprovação com `sleep`",
+    "Há cobrança por todo o tempo de execução, e a função é encerrada muito antes de 3 dias."
+   ]
+  ],
+  "resolver": "Espera longa por uma ação externa, sem consulta repetida, é o padrão de callback com token, disponível apenas em fluxos Standard.",
+  "executar": [
+   "Na definição, use o recurso `arn:aws:states:::sqs:sendMessage.waitForTaskToken` e inclua `$$.Task.Token` na mensagem.",
+   "Guarde o token junto com o pedido de aprovação.",
+   "Na aprovação, chame `aws stepfunctions send-task-success --task-token TOKEN --task-output file://saida.json`.",
+   "Defina `TimeoutSeconds` para tratar aprovações esquecidas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma plataforma de IoT inicia mais de 20 mil execuções por segundo de um fluxo do Step Functions. Cada execução dura menos de 10 segundos, e todas as etapas são idempotentes. O objetivo é o menor custo. Qual configuração escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Fluxo Express assíncrono com logs no CloudWatch",
+    "O tipo Express suporta altíssimo volume e curta duração, cobra por requisição e duração e exige etapas idempotentes."
+   ],
+   [
+    "Fluxo Standard com histórico de execução completo",
+    "Cobra por transição de estado e tem taxa de início menor, o que encarece esse volume."
+   ],
+   [
+    "Fluxo Standard aninhado dentro de outro fluxo Standard",
+    "O aninhamento aumenta as transições cobradas e não eleva a vazão necessária."
+   ],
+   [
+    "Fluxo Express síncrono chamado por um estado `Map` de um fluxo Standard",
+    "Acrescenta um fluxo Standard cobrado por transição sem nenhuma necessidade de resposta imediata."
+   ]
+  ],
+  "resolver": "Volume muito alto, duração curta e idempotência são as três pistas do tipo Express; sem precisar de resposta, a chamada é assíncrona.",
+  "executar": [
+   "Crie com `aws stepfunctions create-state-machine --name NOME --type EXPRESS --definition file://fluxo.json --role-arn ARN_DA_ROLE --logging-configuration file://logs.json`.",
+   "Inicie com `aws stepfunctions start-execution --state-machine-arn ARN_DO_FLUXO --input file://entrada.json`.",
+   "Confira os resultados no grupo de logs do CloudWatch."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Após uma instabilidade de segundos, centenas de instâncias de um cliente próprio repetem as chamadas a uma API exatamente nos instantes 1 s, 2 s e 4 s. A API volta a cair a cada onda. Qual mudança no cliente resolve?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acrescentar um componente aleatório (jitter) à espera exponencial",
+    "O sorteio espalha as novas tentativas no tempo e desfaz as ondas sincronizadas."
+   ],
+   [
+    "Trocar a espera exponencial por um intervalo fixo de 1 segundo",
+    "As instâncias continuariam sincronizadas e a carga ficaria ainda mais frequente."
+   ],
+   [
+    "Dobrar o número máximo de tentativas mantendo os mesmos intervalos",
+    "Prolonga o problema: todos continuam repetindo no mesmo instante."
+   ],
+   [
+    "Repetir imediatamente a primeira falha e só depois aplicar a espera exponencial",
+    "A repetição imediata de todos cria uma onda extra no pior momento."
+   ]
+  ],
+  "resolver": "Os clientes já recuam, mas todos ao mesmo tempo. O que falta é aleatoriedade, e não mais ou menos espera.",
+  "executar": [
+   "Calcule a espera como `random(0, min(TETO, BASE * 2^TENTATIVA))`.",
+   "Defina um número máximo de tentativas e um teto para a espera.",
+   "Sempre que puder, use as novas tentativas do SDK da AWS, que já aplicam espera exponencial com jitter."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um desenvolvedor envolveu as chamadas do SDK ao DynamoDB em um laço próprio que repete qualquer exceção 10 vezes. Nos logs há milhares de repetições de `ValidationException`, sempre com o mesmo resultado. Qual é a correção adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Remover o laço e deixar o SDK repetir apenas erros transitórios e de limitação",
+    "O SDK já classifica os erros; os de validação voltam na hora, pois repetir a mesma requisição não muda nada."
+   ],
+   [
+    "Manter o laço e aumentar a espera entre as tentativas para reduzir a carga",
+    "A requisição continua inválida, então a espera só atrasa o mesmo erro."
+   ],
+   [
+    "Manter o laço e aumentar a capacidade de gravação da tabela do DynamoDB",
+    "`ValidationException` indica requisição malformada, e não falta de capacidade."
+   ],
+   [
+    "Ativar o modo `adaptive` do SDK e manter o laço para todas as exceções",
+    "O modo adaptativo regula a taxa sob limitação; não corrige parâmetros inválidos."
+   ]
+  ],
+  "resolver": "Erros 4xx de validação ou de permissão não são recuperáveis por repetição. Só vale repetir falhas transitórias e de limitação, e o SDK já faz isso.",
+  "executar": [
+   "Apague o laço genérico e trate `ValidationException` corrigindo a requisição.",
+   "Se precisar, ajuste `AWS_MAX_ATTEMPTS` e `AWS_RETRY_MODE=standard`.",
+   "Force um erro de chave ausente e confirme que há uma única chamada nos logs."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda lê uma fila SQS padrão e cobra o cartão do cliente. Em casos raros, a mesma mensagem é entregue duas vezes e o cliente é cobrado em dobro. Como tornar o processamento seguro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar o ID do pagamento no DynamoDB com `attribute_not_exists` antes de cobrar e parar se a condição falhar",
+    "A gravação condicional é atômica: só a primeira entrega registra o ID e segue para a cobrança."
+   ],
+   [
+    "Ler o ID do pagamento no DynamoDB com leitura eventual antes de cobrar e gravá-lo depois da cobrança",
+    "Duas entregas simultâneas podem ler antes da gravação, e ambas cobram."
+   ],
+   [
+    "Aumentar o período de retenção da fila para que a mensagem não seja entregue novamente",
+    "A retenção define quanto tempo a mensagem fica guardada; não evita entregas repetidas."
+   ],
+   [
+    "Reduzir o tamanho do lote do mapeamento de origem para uma mensagem",
+    "Lotes menores não mudam a entrega pelo menos uma vez da fila padrão."
+   ]
+  ],
+  "resolver": "Fila padrão entrega pelo menos uma vez, então o consumidor precisa ser idempotente. A trava tem de ser atômica, por isso a condição na gravação.",
+  "executar": [
+   "Crie uma tabela com o ID do pagamento como chave de partição.",
+   "Teste com `aws dynamodb put-item --table-name TABELA --item file://item.json --condition-expression 'attribute_not_exists(PK)'` duas vezes.",
+   "Trate `ConditionalCheckFailedException` como mensagem já processada.",
+   "Avalie o utilitário de idempotência do Powertools for AWS Lambda."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A página de produto chama um serviço de recomendações que às vezes fica lento por vários minutos. Nesses períodos, as threads se esgotam e a página inteira cai. A página deve continuar funcionando sem as recomendações personalizadas. Quais medidas tomar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Definir um tempo limite curto e um disjuntor (circuit breaker) na chamada",
+    "O disjuntor para de chamar o serviço doente e libera as threads rapidamente."
+   ],
+   [
+    "Exibir uma lista padrão de produtos quando a chamada falhar",
+    "É a degradação controlada: a função secundária perde qualidade, e a página continua no ar."
+   ],
+   [
+    "Repetir a chamada até obter resposta, sem limite de tentativas",
+    "As repetições prendem ainda mais threads e sobrecarregam o serviço lento."
+   ],
+   [
+    "Aumentar o tempo limite da chamada para suportar os períodos de lentidão",
+    "Cada requisição seguraria a thread por mais tempo, agravando o esgotamento."
+   ],
+   [
+    "Executar a página e o serviço de recomendações no mesmo processo",
+    "Aumenta o acoplamento: uma falha nas recomendações passa a derrubar tudo."
+   ]
+  ],
+  "resolver": "A dependência é secundária. Isole a falha com tempo limite e disjuntor e ofereça uma resposta alternativa.",
+  "executar": [
+   "Configure tempos limite de conexão e de leitura no cliente HTTP.",
+   "Adote uma biblioteca de circuit breaker, como o Resilience4j em Java.",
+   "Guarde em cache a lista padrão de produtos.",
+   "Simule lentidão no serviço e confirme que a página responde."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um processador em lote, que grava em uma única tabela do DynamoDB, sofre limitação frequente. Ele tolera latência maior. A equipe quer que o próprio SDK diminua o ritmo das requisições quando perceber limitação, sem escrever código. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O modo de novas tentativas `adaptive`",
+    "Ele soma ao modo padrão um limitador no cliente, que reduz a taxa de envio quando há limitação."
+   ],
+   [
+    "O modo de novas tentativas `standard`",
+    "Aplica espera exponencial nas repetições, mas não segura as requisições iniciais."
+   ],
+   [
+    "O modo de novas tentativas `legacy`",
+    "É o comportamento antigo, variável entre SDKs e sem limitador de taxa no cliente."
+   ],
+   [
+    "O valor 1 em `AWS_MAX_ATTEMPTS`",
+    "Desliga as repetições: cada limitação viraria erro direto para a aplicação."
+   ]
+  ],
+  "resolver": "Um único recurso, limitação constante e tolerância à latência formam o cenário recomendado para o modo adaptativo. Com vários recursos no mesmo cliente, ele não é indicado.",
+  "executar": [
+   "Defina `AWS_RETRY_MODE=adaptive` no ambiente do processador ou `retry_mode = adaptive` em `~/.aws/config`.",
+   "Use um cliente do SDK exclusivo para essa tabela.",
+   "Acompanhe `ThrottledRequests` no CloudWatch antes e depois."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma API REST do API Gateway com integração Lambda recebe muitos corpos JSON sem campos obrigatórios. A equipe quer recusar essas requisições com erro 400 antes de invocar a função, com o mínimo de código. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Associar um modelo em JSON Schema ao método e ativar o validador de requisição",
+    "O API Gateway confere o corpo contra o esquema e devolve 400 sem chamar a integração."
+   ],
+   [
+    "Criar um autorizador Lambda que leia o corpo e recuse os campos ausentes",
+    "Autorizadores Lambda não recebem o corpo da requisição e servem para controlar acesso."
+   ],
+   [
+    "Validar o corpo no início da função com Powertools for AWS Lambda e retornar 400",
+    "Funciona como validação, mas a função é invocada e cobrada em cada requisição ruim."
+   ],
+   [
+    "Configurar uma resposta de integração que mapeie os erros da função para 400",
+    "Atua depois da invocação, quando o custo já ocorreu."
+   ]
+  ],
+  "resolver": "A palavra decisiva é antes: a recusa precisa ocorrer no próprio API Gateway, que tem validação nativa em APIs REST.",
+  "executar": [
+   "Crie o modelo: `aws apigateway create-model --rest-api-id ID_DA_API --name NOME --content-type application/json --schema file://esquema.json`.",
+   "Crie o validador: `aws apigateway create-request-validator --rest-api-id ID_DA_API --name corpo --validate-request-body`.",
+   "No console, em Method request, escolha o modelo e o validador e implante o estágio."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um sistema legado só aceita XML, e os novos clientes enviam JSON a uma API REST do API Gateway. A conversão é simples, e a equipe não quer manter código nem servidores intermediários. Qual solução usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Integração HTTP não proxy com modelos de mapeamento VTL na requisição e na resposta",
+    "Os modelos transformam o conteúdo no próprio API Gateway, sem computação adicional."
+   ],
+   [
+    "Integração HTTP proxy com modelos de mapeamento VTL na requisição e na resposta",
+    "Na integração proxy, a requisição passa direto ao destino e os modelos não são aplicados."
+   ],
+   [
+    "Integração Lambda proxy com uma função que converta o conteúdo nas duas direções",
+    "Atende, porém cria código para manter, o que a equipe quer evitar."
+   ],
+   [
+    "API HTTP com mapeamento de parâmetros para reescrever o corpo da requisição",
+    "O mapeamento de APIs HTTP altera cabeçalhos, caminho e query string, mas não o corpo."
+   ]
+  ],
+  "resolver": "Transformar o corpo sem código próprio exige modelos de mapeamento, que existem nas integrações não proxy das APIs REST.",
+  "executar": [
+   "No método, crie a integração do tipo HTTP com a opção de proxy desmarcada.",
+   "Em Integration request, adicione um modelo para `application/json` que gere o XML.",
+   "Em Integration response, crie o modelo inverso.",
+   "Use a aba Test do método para ver o corpo transformado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quando uma requisição é limitada ou recusada pelo autorizador, uma API REST do API Gateway devolve erros em um formato diferente do padrão JSON da empresa. Esses erros ocorrem antes da integração. Como padronizá-los?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Personalizar as respostas do gateway (gateway responses) para esses tipos de erro",
+    "Elas definem cabeçalhos e corpo dos erros gerados pelo próprio API Gateway, como 401, 403 e 429."
+   ],
+   [
+    "Personalizar as respostas de integração (integration responses) para esses códigos de erro",
+    "Só tratam o retorno do backend, que nem chega a ser chamado nesses casos."
+   ],
+   [
+    "Alterar a função Lambda da integração para devolver o corpo padronizado",
+    "A função não é executada quando a requisição é barrada antes."
+   ],
+   [
+    "Criar modelos de resposta no Method response para cada código",
+    "Declaram o formato esperado do método, sem reescrever erros emitidos pelo gateway."
+   ]
+  ],
+  "resolver": "Erro gerado antes da integração é responsabilidade do gateway, então o ajuste fica nas gateway responses.",
+  "executar": [
+   "Execute `aws apigateway put-gateway-response --rest-api-id ID_DA_API --response-type THROTTLED --status-code 429 --response-templates file://modelo.json`.",
+   "Repita para `ACCESS_DENIED` e `UNAUTHORIZED`.",
+   "Implante o estágio e provoque cada erro para conferir o formato."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um site em `https://app.exemplo.com` chama uma API REST do API Gateway em outro domínio, com integração Lambda proxy. O navegador bloqueia um `PUT` por erro de CORS, embora a chamada funcione no Postman. O que é preciso fazer? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Responder ao método `OPTIONS` com os cabeçalhos de CORS",
+    "O `PUT` dispara uma verificação prévia (preflight), que precisa informar origem, métodos e cabeçalhos permitidos."
+   ],
+   [
+    "Incluir `Access-Control-Allow-Origin` na resposta da função Lambda",
+    "Na integração proxy, os cabeçalhos da resposta real vêm da própria função."
+   ],
+   [
+    "Adicionar os cabeçalhos de CORS às requisições enviadas pelo site",
+    "Quem autoriza é o servidor, por meio da resposta; cabeçalhos do cliente não liberam o acesso."
+   ],
+   [
+    "Associar um certificado do ACM ao domínio personalizado da API",
+    "Resolve nome e TLS, mas a origem continua diferente e sujeita a CORS."
+   ],
+   [
+    "Configurar o CORS em um bucket S3 com o nome do domínio",
+    "Só afeta requisições feitas ao próprio bucket."
+   ]
+  ],
+  "resolver": "Funciona no Postman porque só navegadores aplicam CORS. Com proxy, a verificação prévia é tratada no `OPTIONS` e a resposta real sai da função.",
+  "executar": [
+   "No recurso da API, escolha Enable CORS e informe a origem do site.",
+   "Na função, devolva `Access-Control-Allow-Origin` com `https://app.exemplo.com`.",
+   "Implante o estágio novamente.",
+   "Verifique com `curl -i -X OPTIONS URL_DA_API -H 'Origin: https://app.exemplo.com' -H 'Access-Control-Request-Method: PUT'`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Python ligada a uma API REST por integração Lambda proxy termina sem erro nos logs, mas o cliente recebe 502 com a mensagem `Internal server error`. A função retorna diretamente um dicionário com os dados do cliente. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O retorno não segue o formato exigido, com `statusCode` e `body` em texto",
+    "Na integração proxy, a função precisa montar a resposta HTTP; formato inválido gera 502."
+   ],
+   [
+    "A função não tem permissão para gravar os logs de execução no CloudWatch",
+    "O enunciado diz que há logs, e essa falta não causaria 502."
+   ],
+   [
+    "O API Gateway não tem permissão para invocar a função Lambda",
+    "Nesse caso a função nem executaria, e não haveria registro de término normal."
+   ],
+   [
+    "O tempo limite de integração do API Gateway foi excedido pela função",
+    "O estouro desse limite devolve 504, e não uma resposta malformada."
+   ]
+  ],
+  "resolver": "A função termina bem e o gateway devolve 502: o sinal típico de resposta fora do formato da integração proxy.",
+  "executar": [
+   "Retorne `statusCode`, `headers` e `body`, usando `json.dumps(dados)` no corpo.",
+   "Teste com `aws lambda invoke --function-name NOME saida.json` e confira a estrutura.",
+   "Ative os logs de execução do estágio e procure `Malformed Lambda proxy response`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma startup vai expor funções Lambda por HTTP com autenticação por tokens JWT de um provedor OIDC. Não precisa de validação de esquema, cache nem planos de uso, e quer o menor custo por requisição no API Gateway. O que escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma API HTTP com autorizador JWT",
+    "As APIs HTTP custam menos por chamada e validam tokens OIDC nativamente."
+   ],
+   [
+    "Uma API REST com autorizador Lambda que valide o JWT",
+    "Custa mais por requisição e ainda acrescenta a execução do autorizador."
+   ],
+   [
+    "Uma API REST com chaves de API e um plano de uso por cliente",
+    "Chaves de API não autenticam usuários nem validam tokens OIDC."
+   ],
+   [
+    "Uma API WebSocket com autorizador Lambda na rota `$connect`",
+    "É feita para conexões bidirecionais persistentes, e não para requisições HTTP comuns."
+   ]
+  ],
+  "resolver": "Os recursos exclusivos da API REST foram descartados no enunciado, e a API HTTP já traz o autorizador JWT com custo menor.",
+  "executar": [
+   "Crie a API: `aws apigatewayv2 create-api --name NOME --protocol-type HTTP --target ARN_DA_FUNCAO`.",
+   "Crie o autorizador: `aws apigatewayv2 create-authorizer --api-id ID_DA_API --name jwt --authorizer-type JWT --identity-source '$request.header.Authorization' --jwt-configuration Audience=PUBLICO,Issuer=URL_DO_EMISSOR`.",
+   "Associe o autorizador às rotas e teste com e sem token."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma API REST tem os estágios `dev` e `prod`. Cada estágio deve chamar um alias diferente da mesma função Lambda, sem duplicar a definição da API. Como fazer isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar uma variável de estágio no ARN da integração e autorizar a invocação de cada alias",
+    "A integração resolve o alias conforme o estágio, e a permissão precisa existir em cada alias."
+   ],
+   [
+    "Usar uma variável de ambiente da função para indicar o alias que a integração deve chamar",
+    "A variável só é lida depois da invocação; ela não escolhe o destino da integração."
+   ],
+   [
+    "Criar uma API REST para cada estágio e importar nela o mesmo arquivo OpenAPI",
+    "É a duplicação que a equipe quer evitar."
+   ],
+   [
+    "Apontar a integração para `$LATEST` e ativar o cache nos dois estágios",
+    "Os dois estágios executariam o mesmo código não publicado."
+   ]
+  ],
+  "resolver": "O valor que muda por estágio deve ficar no estágio. A variável de estágio entra no ARN: `funcao:${stageVariables.alias}`.",
+  "executar": [
+   "Na integração, informe `NOME_DA_FUNCAO:${stageVariables.alias}`.",
+   "Defina `alias=dev` e `alias=prod` nas variáveis de cada estágio.",
+   "Autorize cada alias: `aws lambda add-permission --function-name NOME:prod --statement-id apigw-prod --action lambda:InvokeFunction --principal apigateway.amazonaws.com --source-arn ARN_DA_API`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma API REST do API Gateway com integração Lambda proxy deve devolver um gráfico em PNG gerado pela função. O navegador, que envia `Accept: image/png`, recebe um texto em base64 no lugar da imagem. O que é preciso configurar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Declarar `image/png` nos tipos de mídia binária da API e reimplantá-la",
+    "Com o tipo declarado, o API Gateway sabe que deve tratar a resposta como binária."
+   ],
+   [
+    "Retornar na função o corpo em base64 com `isBase64Encoded` verdadeiro",
+    "O campo pede que o API Gateway decodifique o corpo antes de enviá-lo ao cliente."
+   ],
+   [
+    "Retornar na função os bytes da imagem direto no campo `body` da resposta",
+    "A resposta da função é JSON, e o corpo precisa ser um texto."
+   ],
+   [
+    "Associar ao método um modelo em JSON Schema que descreva a imagem PNG",
+    "Modelos validam o corpo da requisição, e não convertem a resposta."
+   ],
+   [
+    "Ativar no estágio a compressão de conteúdo com tamanho mínimo zero",
+    "Comprime a resposta, mas não decodifica o texto em base64."
+   ]
+  ],
+  "resolver": "O corpo binário sai da função como texto em base64. Para virar imagem, a função precisa sinalizar isso e a API precisa aceitar o tipo binário.",
+  "executar": [
+   "Adicione `image/png` em Configurações da API, tipos de mídia binária.",
+   "Retorne `statusCode`, `headers` com `Content-Type: image/png`, `body` em base64 e `isBase64Encoded: true`.",
+   "Reimplante com `aws apigateway create-deployment --rest-api-id ID_DA_API --stage-name ESTAGIO`.",
+   "Teste com `curl -H \"Accept: image/png\" -o grafico.png URL`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um aplicativo de leilão precisa enviar cada novo lance do servidor para milhares de navegadores conectados, em tempo real, e também receber lances deles. A equipe quer continuar sem servidores. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma API WebSocket do API Gateway, com os IDs de conexão guardados no DynamoDB",
+    "O gateway mantém as conexões, e o backend envia mensagens pelo ID de cada uma."
+   ],
+   [
+    "Uma API HTTP do API Gateway, consultada pelos navegadores a cada segundo",
+    "A consulta repetida gera tráfego desnecessário e atraso, e o servidor não toma a iniciativa."
+   ],
+   [
+    "Uma API REST do API Gateway com cache de um segundo no estágio",
+    "O cache alivia o backend, mas o cliente ainda precisa perguntar."
+   ],
+   [
+    "Um tópico SNS com cada navegador assinado por um endpoint HTTPS",
+    "Navegadores não expõem endpoints HTTPS para receber entregas do SNS."
+   ]
+  ],
+  "resolver": "Comunicação bidirecional iniciada pelo servidor, sem administrar conexões, corresponde à API WebSocket.",
+  "executar": [
+   "Crie a API: `aws apigatewayv2 create-api --name leilao --protocol-type WEBSOCKET --route-selection-expression '$request.body.action'`.",
+   "Em `$connect` e `$disconnect`, grave e remova o `connectionId` na tabela.",
+   "Envie lances com `aws apigatewaymanagementapi post-to-connection --connection-id ID --data file://lance.json --endpoint-url URL_DO_ESTAGIO`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa vende o acesso a uma API REST em três níveis, cada um com taxa por segundo e cota mensal próprias. Como aplicar esses limites por cliente sem escrever código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um plano de uso por nível e associar a chave de API de cada cliente ao plano dele",
+    "Planos de uso aplicam taxa, pico e cota a cada chave de API associada."
+   ],
+   [
+    "Criar um estágio por nível e definir a limitação de cada estágio com o valor contratado",
+    "O limite do estágio é dividido entre todos os clientes que o utilizam."
+   ],
+   [
+    "Criar uma regra baseada em taxa do AWS WAF para cada endereço IP de cliente",
+    "Conta requisições por origem em uma janela curta e não oferece cota mensal."
+   ],
+   [
+    "Definir a concorrência reservada da função Lambda conforme o nível contratado",
+    "A concorrência vale para a função inteira, sem distinguir quem está chamando."
+   ]
+  ],
+  "resolver": "Limites e cotas por consumidor em uma API REST são a finalidade dos planos de uso com chaves de API.",
+  "executar": [
+   "Crie o plano: `aws apigateway create-usage-plan --name ouro --throttle rateLimit=100,burstLimit=200 --quota limit=1000000,period=MONTH --api-stages apiId=ID_DA_API,stage=prod`.",
+   "Crie a chave: `aws apigateway create-api-key --name CLIENTE --enabled`.",
+   "Associe: `aws apigateway create-usage-plan-key --usage-plan-id ID_DO_PLANO --key-id ID_DA_CHAVE --key-type API_KEY`.",
+   "Exija a chave no método e implante."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um endpoint do API Gateway apenas recebe eventos de telemetria e os coloca em uma fila SQS. Hoje uma função Lambda só repassa o conteúdo, sem nenhuma lógica. A equipe quer reduzir custo e pontos de falha. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Integrar o API Gateway diretamente ao SQS por meio de uma integração de serviço da AWS",
+    "O gateway chama `SendMessage` com uma role do IAM, e a função deixa de ser necessária."
+   ],
+   [
+    "Trocar a função Lambda por uma tarefa do Fargate que receba e repasse os eventos",
+    "Mantém um intermediário sem lógica e acrescenta um serviço para operar."
+   ],
+   [
+    "Aumentar a memória da função Lambda para que cada repasse termine mais rápido",
+    "Ainda há custo por invocação e um componente que não agrega nada."
+   ],
+   [
+    "Invocar a função Lambda de forma assíncrona a partir do gateway",
+    "Muda o modo de chamada, mas a função continua no caminho."
+   ]
+  ],
+  "resolver": "Quando a função só repassa dados, a integração direta entre serviços elimina código, custo e um ponto de falha.",
+  "executar": [
+   "Crie uma role para `apigateway.amazonaws.com` com `sqs:SendMessage` na fila.",
+   "Na API HTTP, crie a integração `SQS-SendMessage` com `aws apigatewayv2 create-integration --api-id ID_DA_API --integration-type AWS_PROXY --integration-subtype SQS-SendMessage --payload-format-version 1.0 --credentials-arn ARN_DA_ROLE --request-parameters file://parametros.json`.",
+   "Envie um evento e confira a mensagem na fila."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma API REST com integração Lambda não proxy deve acionar um processamento em segundo plano e responder ao cliente de imediato, sem esperar a função terminar e sem criar novos recursos. Como configurar a integração?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar o cabeçalho `X-Amz-Invocation-Type` com o valor `Event`",
+    "O Lambda coloca o evento na fila interna e o gateway recebe a confirmação na hora."
+   ],
+   [
+    "Enviar o cabeçalho `X-Amz-Invocation-Type` com o valor `DryRun`",
+    "Esse valor só valida permissões e parâmetros; o código não é executado."
+   ],
+   [
+    "Reduzir o tempo limite da integração para o menor valor permitido",
+    "O cliente receberia um erro de tempo esgotado, e não uma confirmação."
+   ],
+   [
+    "Definir o tempo limite da função Lambda em um segundo",
+    "A função seria encerrada antes de concluir o processamento em segundo plano."
+   ]
+  ],
+  "resolver": "A invocação assíncrona do Lambda é pedida com o tipo `Event`. Na integração não proxy, isso pode ser definido por cabeçalho.",
+  "executar": [
+   "Em Integration request, adicione o cabeçalho `X-Amz-Invocation-Type` com o valor estático `'Event'`.",
+   "Mapeie a resposta do método para o código 202.",
+   "Implante, faça uma chamada e confira que os logs da função terminam depois da resposta."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um script em Python lista os objetos de um bucket com `list_objects_v2` e processa apenas mil, embora existam 40 mil. Qual é a correção mais simples e robusta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o paginador do SDK para `list_objects_v2`",
+    "O paginador segue o token de continuação sozinho até a última página."
+   ],
+   [
+    "Aumentar o parâmetro `MaxKeys` da chamada para 50000",
+    "A API devolve no máximo mil chaves por resposta, seja qual for o valor pedido."
+   ],
+   [
+    "Repetir a mesma chamada 40 vezes e juntar os resultados",
+    "Sem o token de continuação, cada chamada devolve a mesma primeira página."
+   ],
+   [
+    "Aumentar o número máximo de tentativas do cliente do SDK",
+    "Não houve falha: a resposta está apenas dividida em páginas."
+   ]
+  ],
+  "resolver": "Exatamente mil itens é sinal de resposta paginada. O SDK oferece paginadores para não tratar tokens manualmente.",
+  "executar": [
+   "Use `s3.get_paginator('list_objects_v2').paginate(Bucket='NOME_DO_BUCKET')`.",
+   "Percorra as páginas e leia `pagina.get('Contents', [])`.",
+   "Compare o total com `aws s3 ls s3://NOME_DO_BUCKET --recursive --summarize`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma rotina com o SDK cria uma tabela do DynamoDB e grava o primeiro item em seguida, mas falha com `ResourceNotFoundException`. O tempo de criação varia. Como corrigir com menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Chamar o waiter `table_exists` do SDK entre a criação e a gravação",
+    "O waiter consulta o estado periodicamente e só libera quando a tabela está ativa."
+   ],
+   [
+    "Adicionar uma pausa fixa de 5 segundos entre a criação e a gravação",
+    "Como o tempo varia, a pausa pode ser curta demais ou desperdiçar espera."
+   ],
+   [
+    "Criar a tabela no modo sob demanda para que fique disponível na hora",
+    "O modo de capacidade não elimina a fase `CREATING`."
+   ],
+   [
+    "Gravar o primeiro item com `TransactWriteItems` em vez de `PutItem`",
+    "A transação também exige que a tabela exista e esteja ativa."
+   ]
+  ],
+  "resolver": "Criações na AWS são assíncronas. Waiters existem para aguardar o estado certo, sem pausas fixas nem laços próprios.",
+  "executar": [
+   "Em Python, use `client.get_waiter('table_exists').wait(TableName='TABELA')`.",
+   "Na CLI, o equivalente é `aws dynamodb wait table-exists --table-name TABELA`.",
+   "Só depois execute a primeira gravação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Usuários autenticados de um aplicativo móvel enviam vídeos de até 2 GB. Hoje o arquivo passa pela API, que fica sobrecarregada. O bucket S3 deve continuar privado, e o aplicativo não pode ter credenciais da AWS. Qual é a solução?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O backend gera uma URL pré-assinada de envio, e o aplicativo manda o arquivo direto ao S3",
+    "A URL concede acesso temporário a um único objeto, sem expor credenciais nem passar pela API."
+   ],
+   [
+    "O backend cria uma chave de acesso do IAM para cada usuário e a envia ao aplicativo",
+    "Distribui credenciais de longa duração, exatamente o que foi proibido."
+   ],
+   [
+    "O bucket libera `s3:PutObject` ao público somente no prefixo de envios",
+    "O bucket deixaria de ser privado, e qualquer pessoa poderia gravar nele."
+   ],
+   [
+    "O API Gateway recebe o vídeo e o repassa ao S3 por integração de serviço",
+    "O limite de carga do API Gateway é de 10 MB, muito abaixo de 2 GB."
+   ]
+  ],
+  "resolver": "Envio grande, bucket privado e nenhuma credencial no cliente: a URL pré-assinada resolve os três pontos.",
+  "executar": [
+   "No backend em Python, use `s3.generate_presigned_url('put_object', Params={'Bucket': 'BUCKET', 'Key': 'CHAVE'}, ExpiresIn=900)`.",
+   "No aplicativo, faça um `PUT` do arquivo para a URL recebida.",
+   "Confirme com `aws s3api head-object --bucket BUCKET --key CHAVE`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um serviço grava no S3 arquivos de 30 GB por uma rede instável. Quando a conexão cai, o envio recomeça do zero. O que o desenvolvedor deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Upload em várias partes (multipart), reenviando só as partes que falharem",
+    "Cada parte é independente, então uma queda exige repetir apenas o trecho perdido."
+   ],
+   [
+    "Um único `PutObject` com número maior de novas tentativas no SDK",
+    "Cada tentativa recomeça do início, e um `PutObject` único aceita no máximo 5 GB."
+   ],
+   [
+    "Uma gravação na classe S3 Express One Zone com um único `PutObject`",
+    "Muda latência e zona de armazenamento, sem permitir retomar o envio."
+   ],
+   [
+    "Um único `PutObject` pelo endpoint do S3 Transfer Acceleration",
+    "Melhora a rota até a Região, mas não fraciona nem retoma o arquivo."
+   ]
+  ],
+  "resolver": "Retomar de onde parou exige dividir o objeto. Além disso, objetos acima de 5 GB obrigam o uso de multipart.",
+  "executar": [
+   "Use o gerenciador de transferência do SDK, como `upload_file` do boto3 com `TransferConfig`.",
+   "Na CLI, `aws s3 cp ARQUIVO s3://BUCKET/CHAVE` já usa várias partes em arquivos grandes.",
+   "Confira envios pendentes com `aws s3api list-multipart-uploads --bucket BUCKET`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Arquivos de 8 GB no S3 têm um índice nos últimos 64 KB. Uma aplicação precisa apenas do índice para decidir se processa o arquivo e quer reduzir tempo e transferência. Como ler?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Chamar `GetObject` com o cabeçalho `Range: bytes=-65536`",
+    "O S3 devolve só os últimos 64 KB, sem transferir o restante do objeto."
+   ],
+   [
+    "Chamar `HeadObject` e ler o índice nos metadados retornados",
+    "`HeadObject` traz tamanho e metadados, nunca o conteúdo do objeto."
+   ],
+   [
+    "Chamar `GetObject` completo e descartar tudo antes do índice",
+    "Transfere 8 GB para aproveitar 64 KB."
+   ],
+   [
+    "Chamar `SelectObjectContent` com um filtro na última linha do arquivo",
+    "O S3 Select está fechado para novos clientes e lê CSV, JSON ou Parquet, e não um índice binário."
+   ]
+  ],
+  "resolver": "Para ler um trecho conhecido de um objeto grande, use uma leitura por intervalo de bytes.",
+  "executar": [
+   "Execute `aws s3api get-object --bucket BUCKET --key CHAVE --range bytes=-65536 indice.bin`.",
+   "Verifique que o arquivo local tem 64 KB.",
+   "No SDK, passe o mesmo valor no parâmetro `Range`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação em instâncias EC2 usa o SDK da AWS com chaves de acesso gravadas no código. A equipe de segurança exige credenciais temporárias, renovadas automaticamente. Quais ações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Associar às instâncias um perfil com uma role do IAM",
+    "A role fornece credenciais temporárias pelo serviço de metadados, renovadas sem intervenção."
+   ],
+   [
+    "Criar o cliente do SDK sem informar credenciais no código",
+    "Assim o SDK percorre a cadeia padrão de provedores e encontra as credenciais da role."
+   ],
+   [
+    "Mover as chaves para variáveis de ambiente da instância",
+    "Continuam sendo chaves de longa duração e, na cadeia padrão, têm prioridade sobre a role."
+   ],
+   [
+    "Gravar as chaves em `~/.aws/credentials` em cada instância",
+    "Só muda o local de credenciais permanentes."
+   ],
+   [
+    "Chamar `GetSessionToken` com as chaves atuais ao iniciar a aplicação",
+    "Ainda depende das chaves permanentes guardadas na aplicação."
+   ]
+  ],
+  "resolver": "A role entrega credenciais temporárias, mas o SDK só chega a ela se nada anterior na cadeia padrão fornecer outras.",
+  "executar": [
+   "Associe o perfil: `aws ec2 associate-iam-instance-profile --instance-id ID_DA_INSTANCIA --iam-instance-profile Name=NOME_DO_PERFIL`.",
+   "Remova as chaves do código e das variáveis de ambiente.",
+   "Na instância, execute `aws sts get-caller-identity` e confirme a role assumida.",
+   "Desative as chaves antigas no IAM."
+  ]
+ }
+]

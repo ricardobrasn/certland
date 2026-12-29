@@ -1,0 +1,402 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "A",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "D",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "B",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "C",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "D",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "D",
+  "problema": ""
+ },
+ "18": {
+  "r": "A",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "D",
+  "problema": ""
+ },
+ "21": {
+  "r": "A",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "AC",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "D",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "A",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "BE",
+  "problema": ""
+ },
+ "37": {
+  "r": "C",
+  "problema": ""
+ },
+ "38": {
+  "r": "B",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "A",
+  "problema": ""
+ },
+ "41": {
+  "r": "D",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "BD",
+  "problema": ""
+ },
+ "47": {
+  "r": "A",
+  "problema": ""
+ },
+ "48": {
+  "r": "B",
+  "problema": ""
+ },
+ "49": {
+  "r": "D",
+  "problema": ""
+ },
+ "50": {
+  "r": "C",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "A",
+  "problema": "Praticamente a mesma questão que a 44 do lote aib-d4: assistente ligado a documentos corporativos expõe salários e a resposta é respeitar as permissões do usuário, inclusive com distratores iguais (modelo maior, pedir que não perguntem). Gabarito correto. Sugestão: reescrever uma delas com outro risco."
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "D",
+  "problema": ""
+ },
+ "57": {
+  "r": "D",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "B",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "BE",
+  "problema": ""
+ },
+ "63": {
+  "r": "D",
+  "problema": ""
+ },
+ "64": {
+  "r": "A",
+  "problema": ""
+ },
+ "65": {
+  "r": "D",
+  "problema": ""
+ },
+ "66": {
+  "r": "D",
+  "problema": ""
+ },
+ "67": {
+  "r": "C",
+  "problema": ""
+ },
+ "68": {
+  "r": "A",
+  "problema": ""
+ },
+ "69": {
+  "r": "A",
+  "problema": ""
+ },
+ "70": {
+  "r": "C",
+  "problema": ""
+ },
+ "71": {
+  "r": "BC",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "CD",
+  "problema": ""
+ },
+ "74": {
+  "r": "C",
+  "problema": ""
+ },
+ "75": {
+  "r": "AD",
+  "problema": ""
+ },
+ "76": {
+  "r": "A",
+  "problema": ""
+ },
+ "77": {
+  "r": "CD",
+  "problema": ""
+ },
+ "78": {
+  "r": "D",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "D",
+  "problema": ""
+ },
+ "81": {
+  "r": "B",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "BD",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "D",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "C",
+  "problema": ""
+ },
+ "88": {
+  "r": "B",
+  "problema": ""
+ },
+ "89": {
+  "r": "D",
+  "problema": ""
+ },
+ "90": {
+  "r": "A",
+  "problema": ""
+ },
+ "91": {
+  "r": "BE",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "A",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "AC",
+  "problema": ""
+ },
+ "97": {
+  "r": "B",
+  "problema": ""
+ },
+ "98": {
+  "r": "CE",
+  "problema": ""
+ },
+ "99": {
+  "r": "A",
+  "problema": ""
+ },
+ "100": {
+  "r": "CE",
+  "problema": ""
+ }
+}

@@ -1,0 +1,885 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Uma rede de varejo tem 40 TB de vendas em esquema estrela. Analistas fazem somas e junções entre a tabela fato e várias dimensões o dia inteiro, com painéis que varrem poucas colunas por consulta. Qual repositório é o mais adequado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Redshift com nós RA3 e tabelas colunares distribuídas",
+    "O armazenamento colunar e o processamento paralelo massivo servem exatamente a agregações e junções sobre grandes volumes."
+   ],
+   [
+    "Amazon RDS para PostgreSQL com réplicas de leitura para os painéis",
+    "O armazenamento por linha lê todas as colunas, e cada réplica processa a consulta sozinha; 40 TB de varredura analítica fica lento."
+   ],
+   [
+    "Amazon DynamoDB com um índice secundário global para cada dimensão",
+    "O DynamoDB não faz junções nem agregações no servidor; ele é feito para acesso por chave."
+   ],
+   [
+    "Amazon ElastiCache com as vendas pré-carregadas em estruturas hash",
+    "Manter 40 TB em memória é caro e o cache não executa junções analíticas em SQL."
+   ]
+  ],
+  "resolver": "Junções, agregações e leitura de poucas colunas sobre dezenas de TB descrevem carga analítica (OLAP), que pede um data warehouse colunar.",
+  "executar": [
+   "Crie o cluster com `aws redshift create-cluster --cluster-identifier NOME --node-type ra3.xlplus --number-of-nodes 2 --master-username USUARIO --manage-master-password`.",
+   "Crie a tabela fato e as dimensões e carregue com `COPY`.",
+   "Rode uma consulta de painel com `EXPLAIN` e confira o plano de junção."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo grava e lê perfis sempre por `id_usuario`. O tráfego vai de quase zero a centenas de milhares de requisições por segundo sem aviso, a latência deve ficar em milissegundos de um dígito e a equipe não quer planejar capacidade. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon DynamoDB com tabela em modo de capacidade sob demanda",
+    "O acesso por chave tem latência de milissegundos de um dígito e o modo sob demanda cobra por requisição, sem provisionamento."
+   ],
+   [
+    "Amazon DynamoDB com capacidade provisionada fixa e sem ajuste automático",
+    "A capacidade fixa provoca limitação nos picos ou desperdício nos vales, e exige planejamento."
+   ],
+   [
+    "Amazon Redshift Serverless com a tabela distribuída por `id_usuario`",
+    "O Redshift é voltado a consultas analíticas, não a centenas de milhares de leituras pontuais por segundo."
+   ],
+   [
+    "Amazon Athena sobre arquivos Parquet particionados por `id_usuario`",
+    "O Athena consulta arquivos no S3 com latência de segundos e não atende gravações transacionais por item."
+   ]
+  ],
+  "resolver": "Chave conhecida mais tráfego imprevisível mais nenhum planejamento de capacidade leva ao DynamoDB sob demanda.",
+  "executar": [
+   "Crie com `aws dynamodb create-table --table-name perfis --attribute-definitions AttributeName=id_usuario,AttributeType=S --key-schema AttributeName=id_usuario,KeyType=HASH --billing-mode PAY_PER_REQUEST`.",
+   "Leia um item com `aws dynamodb get-item --table-name perfis --key '{\"id_usuario\":{\"S\":\"ID\"}}'`.",
+   "Acompanhe `ConsumedReadCapacityUnits` no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A área financeira roda consultas SQL complexas em um data warehouse apenas durante o fechamento, cerca de três horas por semana. Nos outros dias, não há uso. A empresa quer pagar computação só quando houver consulta e não quer administrar cluster. Qual opção atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Redshift Serverless com um grupo de trabalho dedicado",
+    "A computação é cobrada em RPU por segundo de atividade e some quando não há consultas, sem cluster para administrar."
+   ],
+   [
+    "Cluster Redshift provisionado com nós reservados por três anos",
+    "A reserva faz sentido para uso contínuo; aqui se pagaria por nós ociosos quase a semana toda."
+   ],
+   [
+    "Cluster Amazon EMR permanente com Hive e nós sob demanda",
+    "O cluster ligado cobra pelas instâncias ociosas e precisa de administração."
+   ],
+   [
+    "Cluster Redshift provisionado com escalabilidade de simultaneidade",
+    "Esse recurso acrescenta capacidade nos picos, mas o cluster principal continua sendo cobrado o tempo todo."
+   ]
+  ],
+  "resolver": "Uso raro e intermitente com cobrança só durante a consulta aponta para a versão sem servidor do Redshift.",
+  "executar": [
+   "Crie o namespace: `aws redshift-serverless create-namespace --namespace-name financeiro`.",
+   "Crie o grupo: `aws redshift-serverless create-workgroup --workgroup-name fechamento --namespace-name financeiro --base-capacity 32`.",
+   "Defina um limite de RPU-hora em Redshift Serverless > Limits para controlar o gasto."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um cluster Redshift guarda dez anos de histórico. O volume cresce 30% ao ano, mas a carga de consultas é estável e se concentra nos últimos meses. Hoje a equipe adiciona nós só para ganhar disco. Que mudança resolve isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Migrar o cluster para nós RA3 com armazenamento gerenciado",
+    "O RA3 cobra computação e armazenamento em separado e mantém os dados quentes em SSD local, então o disco cresce sem novos nós."
+   ],
+   [
+    "Ativar a escalabilidade de simultaneidade em todas as filas do WLM",
+    "Isso ajuda quando faltam recursos para consultas simultâneas, e não quando falta espaço em disco."
+   ],
+   [
+    "Trocar a distribuição de todas as tabelas para o estilo `ALL`",
+    "O estilo `ALL` copia a tabela em cada nó e aumenta o consumo de disco."
+   ],
+   [
+    "Criar réplicas de leitura do cluster em outra zona de disponibilidade",
+    "O Redshift não usa réplicas de leitura como o RDS, e copiar dados não reduz o espaço necessário."
+   ]
+  ],
+  "resolver": "A pista é pagar nós só para ganhar disco: é preciso separar armazenamento de computação, o que o RA3 faz.",
+  "executar": [
+   "Veja o uso com `SELECT \"table\", size, pct_used FROM svv_table_info ORDER BY size DESC;`.",
+   "Redimensione com `aws redshift resize-cluster --cluster-identifier NOME --node-type ra3.4xlarge --number-of-nodes NUMERO`.",
+   "Acompanhe `aws redshift describe-resize --cluster-identifier NOME`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um cluster Amazon EMR processa lotes noturnos com Spark e grava o resultado final no HDFS. A equipe quer desligar o cluster ao fim de cada lote para economizar, sem perder os resultados e deixando-os disponíveis para o Athena. O que mudar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar a saída no Amazon S3 pelo EMRFS e usar clusters transitórios",
+    "O S3 persiste fora do cluster e é lido pelo Athena, então o cluster pode terminar ao fim do lote."
+   ],
+   [
+    "Aumentar o fator de replicação do HDFS para três em todos os nós",
+    "A replicação protege contra a perda de um nó, mas o HDFS some quando o cluster termina."
+   ],
+   [
+    "Mover a saída para volumes de armazenamento de instância mais rápidos",
+    "O armazenamento de instância é efêmero e desaparece com o cluster."
+   ],
+   [
+    "Manter apenas os nós de tarefa ligados depois do fim de cada lote",
+    "Nós de tarefa não armazenam dados no HDFS, e o cluster não funciona só com eles."
+   ]
+  ],
+  "resolver": "HDFS é ligado à vida do cluster. Separar o armazenamento, com S3, é o que permite desligar a computação.",
+  "executar": [
+   "No job Spark, grave com `df.write.parquet(\"s3://BUCKET/saida/\")`.",
+   "Crie o cluster com `aws emr create-cluster ... --auto-terminate` e o passo Spark em `--steps`.",
+   "Registre a saída no Glue Data Catalog e consulte no Athena."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um job Spark iterativo no Amazon EMR relê dezenas de vezes os mesmos arquivos intermediários entre etapas. A entrada e a saída finais ficam no S3, e os intermediários podem ser refeitos se algo falhar. Onde guardar os intermediários para reduzir o tempo do job?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "No HDFS do próprio cluster, em discos locais dos nós principais",
+    "A leitura local repetida evita idas ao S3, e a perda ao fim do cluster é aceitável porque os dados são refeitos."
+   ],
+   [
+    "No S3 Glacier Instant Retrieval, com o EMRFS configurado no cluster",
+    "Essa classe cobra por recuperação e serve a dados raramente lidos, o contrário deste uso."
+   ],
+   [
+    "Em uma tabela do DynamoDB com um item para cada linha intermediária",
+    "Gravar e reler grandes lotes linha a linha consome muita capacidade e é mais lento que arquivos locais."
+   ],
+   [
+    "Em um cluster Redshift carregado por `COPY` ao fim de cada etapa",
+    "Carregar e descarregar um data warehouse entre etapas soma tempo e custo sem necessidade."
+   ]
+  ],
+  "resolver": "Releitura intensa mais dado descartável é o caso em que o HDFS ainda faz sentido, com S3 só nas pontas.",
+  "executar": [
+   "No passo Spark, grave os intermediários em `hdfs:///tmp/etapa1/`.",
+   "Confira o espaço com `hdfs dfsadmin -report` no nó primário.",
+   "Ao fim, copie só o resultado com `s3-dist-cp --src hdfs:///saida --dest s3://BUCKET/saida/`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um catálogo de produtos está no Aurora PostgreSQL. A empresa quer busca por similaridade semântica combinada, na mesma consulta SQL, com filtros de preço e estoque, sem manter outro banco. Qual solução exige menos componentes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Habilitar a extensão `pgvector` e criar um índice HNSW na coluna de vetores",
+    "Os vetores ficam na mesma tabela, então a busca aproximada e os filtros relacionais vão em um único SQL."
+   ],
+   [
+    "Replicar os produtos para o Amazon Neptune e percorrer as relações do grafo",
+    "O Neptune seria mais um banco para manter, e percorrer relações não é medir similaridade de texto."
+   ],
+   [
+    "Guardar os vetores em texto e criar um índice B-tree sobre essa coluna",
+    "O B-tree ordena valores e não calcula a proximidade entre vetores."
+   ],
+   [
+    "Exportar os produtos para o S3 e comparar os vetores com consultas no Athena",
+    "Cria um segundo caminho de dados, com atraso e latência de segundos, fora do banco atual."
+   ]
+  ],
+  "resolver": "A exigência é não ter outro banco e unir vetor com filtro relacional: isso é o papel do `pgvector` no Aurora PostgreSQL.",
+  "executar": [
+   "Execute `CREATE EXTENSION IF NOT EXISTS vector;`.",
+   "Adicione a coluna: `ALTER TABLE produtos ADD COLUMN emb vector(1024);`.",
+   "Crie o índice: `CREATE INDEX ON produtos USING hnsw (emb vector_cosine_ops);`.",
+   "Consulte com `SELECT id FROM produtos WHERE preco < 100 ORDER BY emb <=> 'VETOR' LIMIT 10;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um serviço de carrinho usa pares chave-valor, precisa de leitura em microssegundos e será o banco principal, sem outra cópia dos dados. A perda de gravações confirmadas numa falha de nó não é aceitável. Qual serviço atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon MemoryDB com o cluster em várias zonas de disponibilidade",
+    "Ele mantém os dados em memória e grava em um log transacional durável Multi-AZ, por isso serve como banco principal."
+   ],
+   [
+    "Amazon ElastiCache para Memcached com vários nós no mesmo cluster",
+    "O Memcached não persiste nem replica dados; a queda de um nó perde a parte dele."
+   ],
+   [
+    "Amazon ElastiCache para Valkey com uma réplica em replicação assíncrona",
+    "A replicação assíncrona pode perder gravações recentes na troca de nó; o uso típico é como cache."
+   ],
+   [
+    "Amazon DynamoDB com leituras consistentes e capacidade sob demanda",
+    "É durável, mas a latência normal é de milissegundos, e não de microssegundos."
+   ]
+  ],
+  "resolver": "Microssegundos sozinho poderia ser cache. O que decide é ser banco principal e não perder gravação confirmada: MemoryDB.",
+  "executar": [
+   "No console, abra MemoryDB > Clusters > Create cluster e escolha ao menos uma réplica por fragmento.",
+   "Conecte com `valkey-cli -h ENDPOINT -p 6379 --tls -c`.",
+   "Force um failover com `aws memorydb failover-shard --cluster-name NOME --shard-name 0001` e confira que os dados continuam lá."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela com `pgvector` começa vazia e recebe novos vetores o dia todo. A equipe precisa de alta revocação e baixa latência desde o primeiro dia, e aceita gastar mais memória e tempo de construção. Que índice escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "HNSW, porque o grafo é montado por inserções, sem etapa de treino",
+    "O grafo em camadas cresce a cada inserção e mantém boa relação entre velocidade e revocação, ao custo de memória."
+   ],
+   [
+    "IVFFlat, porque os centroides se ajustam sozinhos a cada nova inserção",
+    "Os centroides são calculados na criação do índice; criado com a tabela vazia, ele agrupa mal os vetores que chegam."
+   ],
+   [
+    "GIN, porque ele indexa cada dimensão do vetor como um termo separado",
+    "O GIN serve a texto e a JSON; não calcula distância entre vetores."
+   ],
+   [
+    "BRIN, porque ele resume blocos de linhas gravadas em ordem de chegada",
+    "O BRIN ajuda em intervalos de valores ordenados, como datas, e não em busca por proximidade."
+   ]
+  ],
+  "resolver": "Tabela vazia e carga contínua eliminam o IVF, que precisa de dados representativos para formar as listas. HNSW não tem treino.",
+  "executar": [
+   "Crie: `CREATE INDEX ON docs USING hnsw (emb vector_l2_ops) WITH (m = 16, ef_construction = 128);`.",
+   "Ajuste a consulta: `SET hnsw.ef_search = 100;`.",
+   "Compare o resultado aproximado com a busca exata, sem índice, para medir a revocação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma base com milhões de vetores é carregada uma vez por mês e depois só recebe consultas. A janela de carga é curta e a memória do banco é limitada. Uma pequena perda de revocação é aceitável. Que tipo de índice vetorial favorece esse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "IVF, criado depois da carga para agrupar os vetores em listas",
+    "Ele calcula centroides sobre os dados já carregados, constrói mais rápido e usa menos memória que o HNSW."
+   ],
+   [
+    "HNSW, criado antes da carga com o maior número possível de ligações",
+    "O grafo com muitas ligações consome mais memória e deixa a carga mais lenta."
+   ],
+   [
+    "Busca exata sem índice, com paralelismo máximo em todas as consultas",
+    "Dá revocação total, mas compara cada consulta com milhões de vetores."
+   ],
+   [
+    "Hash sobre o vetor inteiro, para localizar os valores vizinhos direto",
+    "Um índice hash só encontra igualdade exata, não os vizinhos mais próximos."
+   ]
+  ],
+  "resolver": "Dados estáticos, memória curta e construção rápida são as três condições em que o IVF ganha do HNSW.",
+  "executar": [
+   "Carregue os dados primeiro com `COPY`.",
+   "Crie o índice: `CREATE INDEX ON docs USING ivfflat (emb vector_cosine_ops) WITH (lists = 1000);`.",
+   "Ajuste `SET ivfflat.probes = 20;` para trocar velocidade por revocação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa vai guardar centenas de milhões de vetores de documentos antigos. As consultas são poucas por hora, e uma latência abaixo de um segundo é suficiente. O objetivo é o menor custo, sem provisionar infraestrutura. Onde armazenar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em um índice vetorial do Amazon S3 Vectors",
+    "Ele guarda e consulta vetores sem servidor, com latência abaixo de um segundo e custo voltado a consultas pouco frequentes."
+   ],
+   [
+    "Em um cluster do Amazon MemoryDB com HNSW",
+    "Manter centenas de milhões de vetores em memória é caro e só se justifica com latência muito baixa."
+   ],
+   [
+    "Em arquivos Parquet no S3 consultados pelo Athena",
+    "O Athena não tem índice vetorial, então cada busca varreria todos os vetores."
+   ],
+   [
+    "Em um domínio provisionado do OpenSearch com nós dedicados",
+    "Funciona, mas cobra pelos nós o tempo todo, mesmo com poucas consultas por hora."
+   ]
+  ],
+  "resolver": "Volume enorme, consulta rara e tolerância a subsegundo apontam para armazenamento vetorial em objeto, em vez de banco em memória ou nós fixos.",
+  "executar": [
+   "Crie o bucket: `aws s3vectors create-vector-bucket --vector-bucket-name NOME`.",
+   "Crie o índice: `aws s3vectors create-index --vector-bucket-name NOME --index-name docs --data-type float32 --dimension 1024 --distance-metric cosine`.",
+   "Consulte com `aws s3vectors query-vectors` informando o vetor e `--top-k 10`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma consulta usa `ORDER BY emb <=> :v LIMIT 10` (distância de cosseno) no Aurora PostgreSQL com `pgvector`. O plano mostra varredura completa, embora exista um índice HNSW criado com `vector_l2_ops`. Qual é a correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recriar o índice com a classe de operadores `vector_cosine_ops`",
+    "O índice só é usado quando a classe de operadores corresponde ao operador de distância da consulta."
+   ],
+   [
+    "Aumentar `hnsw.ef_search` para que o planejador aceite o índice atual",
+    "Esse parâmetro altera quantos candidatos são visitados, mas não torna o índice compatível com outra distância."
+   ],
+   [
+    "Trocar o `LIMIT 10` por um filtro `WHERE` de distância máxima",
+    "O índice é aproveitado justamente por `ORDER BY` com `LIMIT`; tirar o limite piora o plano."
+   ],
+   [
+    "Converter a coluna de `vector` para `jsonb` antes de criar o índice",
+    "Em `jsonb` os operadores de distância do `pgvector` deixam de existir."
+   ]
+  ],
+  "resolver": "Cada índice vetorial atende a uma métrica. Consulta em cosseno com índice L2 não se encontram, e o banco volta à varredura.",
+  "executar": [
+   "Veja o plano com `EXPLAIN ANALYZE` na consulta.",
+   "Confira os índices em `SELECT indexdef FROM pg_indexes WHERE tablename = 'docs';`.",
+   "Crie o novo: `CREATE INDEX CONCURRENTLY ON docs USING hnsw (emb vector_cosine_ops);` e apague o antigo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma ferramenta antifraude compara cada transação com 5.000 vetores de casos conhecidos no Amazon MemoryDB. O resultado precisa ser exato, sem aproximação, e o conjunto quase não cresce. Qual algoritmo de índice vetorial usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "FLAT, que compara a consulta com todos os vetores do índice",
+    "A força bruta dá o vizinho exato, e com 5.000 vetores o tempo linear continua baixo."
+   ],
+   [
+    "HNSW com `EF_RUNTIME` mínimo, que visita poucos nós do grafo",
+    "Um valor baixo acelera a busca, mas reduz a revocação de um método que já é aproximado."
+   ],
+   [
+    "HNSW com `M` alto, que garante a resposta exata em qualquer volume",
+    "Mais ligações melhoram a revocação, mas o HNSW continua sem garantia de exatidão."
+   ],
+   [
+    "Índice de campo `TAG`, que agrupa os vetores por igualdade",
+    "Campos `TAG` filtram por rótulo e não calculam distância."
+   ]
+  ],
+  "resolver": "Exigência de exatidão com conjunto pequeno é o caso do índice FLAT; os métodos aproximados existem para grandes volumes.",
+  "executar": [
+   "Crie o índice com `FT.CREATE idx ON HASH PREFIX 1 caso: SCHEMA emb VECTOR FLAT 6 TYPE FLOAT32 DIM 256 DISTANCE_METRIC COSINE`.",
+   "Consulte com `FT.SEARCH idx \"*=>[KNN 5 @emb $v]\" PARAMS 2 v VETOR_BINARIO DIALECT 2`.",
+   "Meça a latência enquanto o conjunto cresce."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um treinamento de aprendizado de máquina relê milhões de objetos pequenos e gasta a maior parte do tempo esperando o S3 Standard. A computação roda em uma só zona de disponibilidade, e os dados podem ser recriados. Que armazenamento reduz a latência para milissegundos de um dígito?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "S3 Express One Zone, em um bucket de diretório na mesma zona",
+    "A classe foi feita para acesso muito frequente com latência de milissegundos de um dígito, perto da computação."
+   ],
+   [
+    "S3 Standard, com aceleração de transferência ativada no bucket",
+    "A aceleração ajuda envios de longa distância pela internet, e não leituras dentro da região."
+   ],
+   [
+    "S3 One Zone-IA, em um bucket de uso geral na mesma região",
+    "Tem a mesma ordem de latência do Standard e cobra por recuperação, ruim para releituras."
+   ],
+   [
+    "S3 Intelligent-Tiering, com os níveis de arquivo desativados",
+    "Otimiza custo conforme o acesso, sem diminuir a latência do nível frequente."
+   ]
+  ],
+  "resolver": "Latência é a restrição, e a zona única com dados recriáveis elimina a objeção à classe de uma só zona.",
+  "executar": [
+   "Crie um bucket de diretório em S3 > Directory buckets, na zona da computação.",
+   "Copie os dados: `aws s3 cp s3://ORIGEM/treino/ s3://NOME--ID_DA_ZONA--x-s3/treino/ --recursive`.",
+   "Compare o tempo por época do treinamento."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um sistema de conteúdo usa os drivers do MongoDB e grava documentos JSON aninhados, com campos que variam por tipo de artigo e consultas por atributos internos. A empresa quer um banco gerenciado pela AWS com o mínimo de mudança no código. Qual escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon DocumentDB, compatível com a API do MongoDB",
+    "Mantém os drivers, o modelo de documentos e os índices em campos internos, com o cluster gerenciado."
+   ],
+   [
+    "Amazon Keyspaces, compatível com o Apache Cassandra",
+    "Usa CQL e tabelas de colunas largas, então o acesso a dados teria de ser reescrito."
+   ],
+   [
+    "Amazon DynamoDB, com cada documento em um atributo do tipo mapa",
+    "Aceita JSON, mas troca a API e não permite criar índice sobre um campo dentro do mapa."
+   ],
+   [
+    "Amazon RDS para MySQL, com os documentos em colunas `JSON`",
+    "Guarda JSON, mas exige reescrever as consultas em SQL e trocar os drivers."
+   ]
+  ],
+  "resolver": "Os drivers do MongoDB e a pouca mudança de código decidem pelo banco compatível com essa API.",
+  "executar": [
+   "Crie: `aws docdb create-db-cluster --db-cluster-identifier conteudo --engine docdb --master-username USUARIO --manage-master-user-password`.",
+   "Avalie os operadores usados com a ferramenta de compatibilidade do Amazon DocumentDB.",
+   "Aponte a cadeia de conexão da aplicação de teste para o novo cluster."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um tópico do Amazon MSK provisionado precisa guardar 60 dias de eventos. Quase todas as leituras são das últimas horas, e o custo do EBS dos brokers está alto. Como reduzir o custo mantendo os 60 dias acessíveis pela API do Kafka?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o armazenamento em camadas e reduzir a retenção local do tópico",
+    "Os segmentos antigos vão para a camada de baixo custo e continuam lidos pela mesma API; só os recentes ficam no EBS."
+   ],
+   [
+    "Reduzir a retenção total do tópico para algumas horas e manter o EBS atual",
+    "Baixa o custo, mas apaga os eventos que precisam ficar disponíveis por 60 dias."
+   ],
+   [
+    "Aumentar o número de partições do tópico para espalhar os segmentos",
+    "Mais partições distribuem a carga, mas a quantidade de bytes guardada é a mesma."
+   ],
+   [
+    "Exportar os segmentos para o S3 com um conector e apagar os do tópico",
+    "Os dados ficam baratos, mas os consumidores deixam de lê-los pela API do Kafka."
+   ]
+  ],
+  "resolver": "Dados quentes por horas e frios por semanas, no mesmo tópico, é o desenho do armazenamento em camadas do MSK.",
+  "executar": [
+   "Confira se a versão e o tipo de broker do cluster aceitam tiered storage.",
+   "Ative no cluster: `aws kafka update-storage --cluster-arn ARN --current-version VERSAO --storage-mode TIERED`.",
+   "No tópico, use `kafka-configs.sh` para definir `remote.storage.enable=true`, `local.retention.ms` e `retention.ms`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Analistas usam o Redshift e, algumas vezes por dia, precisam cruzar o histórico com o status atual de pedidos em um Aurora PostgreSQL, sem pipeline de cópia. A equipe optou por consultas federadas, e a rede já está liberada. O que precisa ser configurado? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um segredo no Secrets Manager e uma função IAM do Redshift que possa lê-lo",
+    "A consulta federada obtém usuário e senha do Aurora nesse segredo, por meio da função associada."
+   ],
+   [
+    "Um esquema externo criado com `FROM POSTGRES` e o endpoint do Aurora",
+    "O esquema externo torna as tabelas do Aurora visíveis e permite juntá-las às locais."
+   ],
+   [
+    "Um crawler do Glue que catalogue as tabelas do Aurora no Data Catalog",
+    "A consulta federada lê os metadados direto do banco, sem passar pelo catálogo."
+   ],
+   [
+    "Um bucket do S3 que receba a exportação das tabelas do Aurora",
+    "Exportar criaria a cópia que se quer evitar."
+   ],
+   [
+    "Um datashare em que o Aurora seja o produtor dos dados",
+    "O compartilhamento ocorre entre data warehouses Redshift; o Aurora não é produtor."
+   ]
+  ],
+  "resolver": "Consulta federada tem duas peças do lado do Redshift: credencial acessível pela função e esquema externo apontando para o banco.",
+  "executar": [
+   "Guarde a credencial no Secrets Manager e associe ao cluster uma função IAM com `secretsmanager:GetSecretValue`.",
+   "Crie: `CREATE EXTERNAL SCHEMA pedidos FROM POSTGRES DATABASE 'loja' SCHEMA 'public' URI 'ENDPOINT' IAM_ROLE 'ARN_DA_FUNCAO' SECRET_ARN 'ARN_DO_SEGREDO';`.",
+   "Teste uma junção entre `pedidos.TABELA` e uma tabela local."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um Redshift provisionado guarda dois anos de eventos. Outros oito anos, em Parquet no S3, são consultados poucas vezes por mês, sempre em junção com as dimensões do cluster. A empresa não quer carregar esse histórico. Qual é a melhor abordagem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar tabelas externas e consultar o histórico com o Redshift Spectrum",
+    "O Spectrum lê o Parquet direto no S3 e permite a junção com as tabelas locais, cobrando pelos dados lidos."
+   ],
+   [
+    "Executar `COPY` do histórico para tabelas temporárias a cada consulta",
+    "Carregar oito anos de dados por consulta é lento e ocupa o cluster, justamente o que se quer evitar."
+   ],
+   [
+    "Usar uma consulta federada apontando para o bucket do histórico",
+    "Consultas federadas acessam bancos PostgreSQL e MySQL, e não arquivos no S3."
+   ],
+   [
+    "Migrar o histórico para o DynamoDB e consultar com PartiQL",
+    "O PartiQL do DynamoDB não faz junção com tabelas do Redshift, e a migração duplicaria os dados."
+   ]
+  ],
+  "resolver": "Arquivos frios no S3 mais junção com tabelas locais mais uso raro: consulta externa com o Spectrum, sem carga.",
+  "executar": [
+   "Crie: `CREATE EXTERNAL SCHEMA hist FROM DATA CATALOG DATABASE 'eventos' IAM_ROLE 'ARN_DA_FUNCAO';`.",
+   "Consulte com filtro na coluna de partição e junção com a dimensão local.",
+   "Veja os dados lidos em `SYS_EXTERNAL_QUERY_DETAIL`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um painel dispara a mesma agregação pesada centenas de vezes por hora sobre tabelas do Redshift que mudam de hora em hora. A equipe quer respostas rápidas, com atualização incremental e sem escrever um job próprio. O que criar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma visão materializada com atualização automática",
+    "O resultado fica pré-calculado e o Redshift aplica as mudanças de forma incremental quando a consulta permite."
+   ],
+   [
+    "Uma visão comum com a agregação do painel",
+    "A visão comum guarda só o SQL; a agregação é refeita a cada chamada."
+   ],
+   [
+    "Uma tabela criada por `CTAS` com a agregação do painel",
+    "A tabela fica parada no tempo, e a equipe teria de criar um job para refazê-la."
+   ],
+   [
+    "Uma visão sem associação de esquema (`WITH NO SCHEMA BINDING`)",
+    "Essa opção só desacopla a visão das tabelas de base; nada é pré-calculado."
+   ]
+  ],
+  "resolver": "Consulta repetida com dados que mudam pouco pede resultado pré-calculado, e a atualização automática evita o job.",
+  "executar": [
+   "Crie: `CREATE MATERIALIZED VIEW mv_vendas AUTO REFRESH YES AS SELECT loja, SUM(valor) FROM vendas GROUP BY loja;`.",
+   "Force uma atualização com `REFRESH MATERIALIZED VIEW mv_vendas;`.",
+   "Confira o estado em `SELECT * FROM svv_mv_info;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Trinta parceiros enviam arquivos por SFTP com chaves SSH para um servidor próprio, e um script copia tudo para o S3. A empresa quer aposentar o servidor sem que os parceiros mudem de cliente ou de protocolo. O que implantar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um servidor SFTP do AWS Transfer Family com o S3 como armazenamento",
+    "O endpoint gerenciado aceita os mesmos clientes e chaves e grava os arquivos direto no bucket."
+   ],
+   [
+    "Um agente do AWS DataSync instalado na rede de cada um dos parceiros",
+    "O DataSync exigiria instalar software nos parceiros e trocar a forma de envio."
+   ],
+   [
+    "URLs pré-assinadas do S3 enviadas por e-mail a cada um dos parceiros",
+    "Os parceiros teriam de trocar o SFTP por envio via HTTPS."
+   ],
+   [
+    "Uma instância EC2 com OpenSSH e o bucket montado como sistema de arquivos",
+    "Mantém o protocolo, mas continua sendo um servidor para a empresa administrar."
+   ]
+  ],
+  "resolver": "Preservar SFTP e as chaves, eliminando servidor próprio, é a função do Transfer Family.",
+  "executar": [
+   "Crie: `aws transfer create-server --protocols SFTP --identity-provider-type SERVICE_MANAGED --domain S3`.",
+   "Crie o usuário: `aws transfer create-user --server-id ID --user-name PARCEIRO --role ARN_DA_FUNCAO --home-directory /BUCKET/PARCEIRO --ssh-public-key-body CHAVE_PUBLICA`.",
+   "Aponte o DNS antigo para o novo endpoint e teste com `sftp`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Toda noite, uma empresa precisa buscar arquivos no servidor SFTP de um fornecedor e gravá-los no S3. O fornecedor não vai alterar nada do lado dele. A equipe não quer manter código de cliente SFTP. Qual recurso usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um conector SFTP do AWS Transfer Family",
+    "O conector é o lado cliente gerenciado: ele se liga ao servidor remoto e transfere os arquivos para o S3."
+   ],
+   [
+    "Um servidor SFTP do AWS Transfer Family",
+    "O servidor recebe conexões; exigiria que o fornecedor passasse a enviar os arquivos."
+   ],
+   [
+    "Uma função Lambda com biblioteca SFTP",
+    "Funciona, mas é código de cliente que a equipe quer deixar de manter."
+   ],
+   [
+    "Um crawler do AWS Glue sobre o servidor",
+    "O crawler cataloga dados em fontes suportadas; ele não baixa arquivos por SFTP."
+   ]
+  ],
+  "resolver": "Repare em quem inicia a conexão: a empresa busca no servidor de outro, então é conector, e não servidor.",
+  "executar": [
+   "Guarde a credencial do fornecedor no Secrets Manager.",
+   "Crie: `aws transfer create-connector --url sftp://HOST --access-role ARN_DA_FUNCAO --sftp-config UserSecretId=SEGREDO,TrustedHostKeys=CHAVE_DO_HOST`.",
+   "Agende no EventBridge Scheduler a chamada `StartFileTransfer` com `RetrieveFilePaths` e `LocalDirectoryPath`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Durante o fechamento, uma transação no Redshift atualiza as tabelas `saldo` e `lancamento` em vários comandos. Nenhuma outra sessão pode ler ou gravar nas duas até o fim, e a trava deve sumir sozinha ao terminar. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Abrir a transação com `BEGIN` e executar `LOCK saldo, lancamento;` antes das mudanças",
+    "O `LOCK` obtém trava exclusiva das tabelas, bloqueia leituras e gravações e é liberado quando a transação termina."
+   ],
+   [
+    "Executar `LOCK saldo, lancamento;` com confirmação automática antes de cada comando",
+    "Fora de um bloco de transação, a trava acaba assim que o próprio comando termina."
+   ],
+   [
+    "Executar `REVOKE SELECT` nas tabelas para todos e devolver o acesso no final",
+    "Muda permissões de forma manual e, se o processo falhar, os usuários ficam sem acesso."
+   ],
+   [
+    "Confiar na trava comum do `UPDATE`, que já impede as leituras das outras sessões",
+    "As outras sessões continuam lendo a última versão confirmada durante um `UPDATE`."
+   ]
+  ],
+  "resolver": "Bloquear também a leitura exige trava explícita, e ela só tem efeito dentro de um bloco de transação.",
+  "executar": [
+   "Execute `BEGIN;` e `LOCK saldo, lancamento;`.",
+   "Rode as atualizações e termine com `COMMIT;`.",
+   "Em outra sessão, veja as travas com `SELECT * FROM svv_transactions;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um `ALTER TABLE` no Redshift está parado há uma hora. A equipe suspeita de uma sessão esquecida com transação aberta na mesma tabela. Como identificar e resolver com o menor impacto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Localizar o processo que retém a trava em `SVV_TRANSACTIONS` e encerrá-lo com `PG_TERMINATE_BACKEND`",
+    "A visão mostra quem detém a trava e quem espera; encerrar só essa sessão desfaz a transação e libera a tabela."
+   ],
+   [
+    "Reiniciar o cluster inteiro para derrubar as conexões e liberar as travas existentes",
+    "Libera a trava, mas interrompe todos os usuários para resolver uma única sessão."
+   ],
+   [
+    "Consultar `STL_LOAD_ERRORS` e repetir a carga que deixou a tabela bloqueada",
+    "Essa tabela registra erros de `COPY`, e não travas em andamento."
+   ],
+   [
+    "Executar `VACUUM FULL` na tabela para descartar as transações antigas",
+    "O `VACUUM` reorganiza linhas e também ficaria esperando a trava."
+   ]
+  ],
+  "resolver": "DDL parado costuma ser espera por trava. Primeiro identifique o dono dela, depois encerre só aquela sessão.",
+  "executar": [
+   "Rode `SELECT txn_owner, pid, relation, lock_mode, granted FROM svv_transactions;`.",
+   "Confirme com o dono da sessão se ela pode ser encerrada.",
+   "Execute `SELECT PG_TERMINATE_BACKEND(PID);` e acompanhe o `ALTER TABLE`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Dez processos leem tarefas pendentes da mesma tabela em um RDS para PostgreSQL. Dois deles às vezes pegam a mesma tarefa, e uma tentativa de travar a tabela inteira deixou tudo em série. Como garantir uma tarefa por processo com paralelismo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ler com `SELECT ... FOR UPDATE SKIP LOCKED LIMIT 1` dentro da transação",
+    "Cada processo trava só a linha que pegou, e os demais pulam as linhas travadas sem esperar."
+   ],
+   [
+    "Ler com `SELECT ... FOR SHARE LIMIT 1` dentro da transação",
+    "A trava compartilhada pode ser obtida por vários processos ao mesmo tempo na mesma linha."
+   ],
+   [
+    "Executar `LOCK TABLE tarefas IN ACCESS EXCLUSIVE MODE` por menos tempo",
+    "Continua uma trava de tabela inteira, então os processos seguem um de cada vez."
+   ],
+   [
+    "Ler de uma réplica de leitura e marcar a tarefa na instância principal",
+    "A réplica tem atraso e não trava nada, então duas leituras podem ver a mesma tarefa."
+   ]
+  ],
+  "resolver": "Travar por linha e pular o que já foi pego dá exclusividade sem fila de espera.",
+  "executar": [
+   "Comece com `BEGIN;` e rode `SELECT id FROM tarefas WHERE status='pendente' ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1;`.",
+   "Atualize o status da tarefa e faça `COMMIT;`.",
+   "Observe as travas em `SELECT * FROM pg_locks WHERE NOT granted;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Dois jobs gravam ao mesmo tempo nas mesmas tabelas do Redshift, em um banco com isolamento SERIALIZABLE. Um deles falha de vez em quando com o erro 1023 (violação de isolamento serializável). Quais medidas tratam o problema? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Fazer os dois jobs travarem as mesmas tabelas com `LOCK` no início da transação",
+    "A trava explícita põe as transações em fila e evita que as leituras e gravações se cruzem."
+   ],
+   [
+    "Repetir a transação cancelada, com espera e limite de tentativas",
+    "O Redshift desfaz a transação em conflito por inteiro, então repeti-la depois é seguro e recomendado."
+   ],
+   [
+    "Aumentar a memória da fila do WLM em que os dois jobs são executados",
+    "O erro é de conflito lógico entre transações, e não de falta de recursos."
+   ],
+   [
+    "Recriar as tabelas com estilo de distribuição `EVEN` em vez de `KEY`",
+    "A distribuição muda onde as linhas ficam, e não a ordem entre as transações."
+   ],
+   [
+    "Dividir os arquivos de entrada em partes menores antes da carga",
+    "Melhora o paralelismo do `COPY`, mas as duas transações continuam em conflito."
+   ]
+  ],
+  "resolver": "O erro 1023 surge quando as transações não têm uma ordem serial válida. As saídas são serializar com trava ou repetir a que perdeu.",
+  "executar": [
+   "Veja as tabelas envolvidas em `SELECT * FROM stl_tr_conflict ORDER BY xact_start_ts DESC;`.",
+   "Coloque `BEGIN; LOCK TABELA1, TABELA2;` no início dos dois jobs.",
+   "Confira o isolamento do banco em `SELECT * FROM stv_db_isolation_level;` e avalie se SNAPSHOT basta."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um data lake no S3 precisa aceitar `UPDATE`, `DELETE` e `MERGE` por linha, com gravações simultâneas do EMR e do Athena e leituras sempre consistentes. Os dados devem continuar no S3 em formato aberto. O que adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tabelas Apache Iceberg registradas no AWS Glue Data Catalog",
+    "O formato mantém metadados com transações ACID, e Athena e EMR gravam na mesma tabela por meio do catálogo."
+   ],
+   [
+    "Tabelas Hive em Parquet com partições diárias no AWS Glue Data Catalog",
+    "Sem camada transacional, alterar uma linha exige reescrever arquivos, e um leitor pode ver o estado parcial."
+   ],
+   [
+    "Tabelas em Parquet com o versionamento do bucket S3 ativado",
+    "O versionamento guarda versões de objetos isolados, e não uma transação sobre vários arquivos."
+   ],
+   [
+    "Tabelas internas do Redshift alimentadas por `COPY` a cada gravação",
+    "Têm transações, mas os dados sairiam do formato aberto no S3."
+   ]
+  ],
+  "resolver": "Alteração por linha com ACID, vários motores e formato aberto no S3 é a definição de um formato de tabela aberto.",
+  "executar": [
+   "No Athena: `CREATE TABLE lago.pedidos (id bigint, status string) LOCATION 's3://BUCKET/pedidos/' TBLPROPERTIES ('table_type'='ICEBERG');`.",
+   "Teste `MERGE INTO lago.pedidos t USING lago.novos s ON t.id = s.id WHEN MATCHED THEN UPDATE SET status = s.status WHEN NOT MATCHED THEN INSERT (id, status) VALUES (s.id, s.status);`.",
+   "Leia a mesma tabela pelo Spark no EMR usando o catálogo do Glue."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma carga errada alterou uma tabela Apache Iceberg às 9h. O analista precisa consultar no Athena como a tabela estava às 8h, sem restaurar arquivos. Os snapshots ainda não foram expirados. Como fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Consultar a tabela com a cláusula `FOR TIMESTAMP AS OF`",
+    "A viagem no tempo lê o snapshot vigente naquele instante, sem alterar nem copiar os arquivos."
+   ],
+   [
+    "Restaurar as versões anteriores dos objetos pelo versionamento do S3",
+    "Voltar objetos à mão pode deixá-los incompatíveis com os metadados, e o pedido era não restaurar."
+   ],
+   [
+    "Executar `VACUUM` na tabela e repetir a consulta em seguida",
+    "O `VACUUM` do Athena expira snapshots antigos e pode eliminar justamente a versão desejada."
+   ],
+   [
+    "Executar `MSCK REPAIR TABLE` para recarregar as partições antigas",
+    "Esse comando adiciona partições no estilo Hive e não se aplica ao histórico de uma tabela Iceberg."
+   ]
+  ],
+  "resolver": "Iceberg guarda snapshots a cada gravação. Enquanto o snapshot existir, basta pedir a leitura naquele horário.",
+  "executar": [
+   "Liste os snapshots: `SELECT * FROM \"lago\".\"pedidos$history\";`.",
+   "Consulte: `SELECT * FROM lago.pedidos FOR TIMESTAMP AS OF TIMESTAMP '2026-12-01 08:00:00 UTC';`.",
+   "Se preciso, regrave as linhas corretas com `MERGE INTO` a partir dessa leitura."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela Iceberg no EMR recebe pequenas atualizações por linha a cada minuto. As gravações estão lentas, porque cada uma reescreve arquivos inteiros. As leituras precisam continuar rápidas com o passar das semanas. Quais medidas tomar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Mudar as atualizações da tabela para o modo `merge-on-read`",
+    "Cada mudança grava só um pequeno arquivo de exclusão e as linhas novas, sem reescrever o arquivo de dados."
+   ],
+   [
+    "Compactar a tabela com frequência por uma rotina agendada",
+    "A compactação incorpora os arquivos de exclusão e junta os pequenos, o que mantém a leitura rápida."
+   ],
+   [
+    "Mudar as atualizações da tabela para o modo `copy-on-write`",
+    "É o modo que reescreve arquivos inteiros a cada mudança, a causa da lentidão atual."
+   ],
+   [
+    "Desativar os snapshots para diminuir os metadados gravados",
+    "Cada gravação do Iceberg gera um snapshot; não há como operar a tabela sem eles."
+   ],
+   [
+    "Converter os arquivos de dados de Parquet para CSV",
+    "CSV não é formato de dados do Iceberg e deixaria a leitura muito pior."
+   ]
+  ],
+  "resolver": "Merge-on-read acelera a gravação e transfere trabalho para a leitura; a compactação periódica paga essa dívida.",
+  "executar": [
+   "No Spark: `ALTER TABLE lago.pedidos SET TBLPROPERTIES ('write.update.mode'='merge-on-read','write.delete.mode'='merge-on-read','write.merge.mode'='merge-on-read');`.",
+   "Agende `CALL CATALOGO.system.rewrite_data_files(table => 'lago.pedidos');`.",
+   "Compare o tempo de gravação e de leitura antes e depois."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma equipe pequena vai criar dezenas de tabelas Apache Iceberg e não quer agendar compactação, limpeza de snapshots nem remoção de arquivos órfãos. As tabelas precisam ser lidas pelo Athena e pelo Redshift. Qual opção já traz essa manutenção ativada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Buckets de tabela do Amazon S3 Tables integrados ao Glue Data Catalog",
+    "O S3 Tables compacta arquivos, gerencia snapshots e remove arquivos não referenciados por padrão."
+   ],
+   [
+    "Buckets de uso geral com tabelas Iceberg criadas por comandos no Athena",
+    "As tabelas funcionam, mas a manutenção precisa ser configurada ou executada pela equipe."
+   ],
+   [
+    "Buckets de uso geral com regras de ciclo de vida para os objetos antigos",
+    "O ciclo de vida não entende os metadados do Iceberg e pode apagar arquivos ainda em uso."
+   ],
+   [
+    "Buckets de diretório do S3 Express One Zone com os arquivos Parquet",
+    "Reduz a latência de acesso, mas não oferece manutenção de tabelas Iceberg."
+   ]
+  ],
+  "resolver": "A frase decisiva é não agendar manutenção: os buckets de tabela são o armazenamento que já faz isso.",
+  "executar": [
+   "Crie: `aws s3tables create-table-bucket --name NOME`.",
+   "Crie o namespace: `aws s3tables create-namespace --table-bucket-arn ARN --namespace vendas`.",
+   "Veja a configuração com `aws s3tables get-table-maintenance-configuration --table-bucket-arn ARN --namespace vendas --name TABELA`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela do DynamoDB atende um painel de ofertas em que os mesmos itens são lidos milhares de vezes por segundo. A leitura eventual é aceita, a latência precisa cair para microssegundos e a mudança no código deve ser mínima. O que adicionar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um cluster do DynamoDB Accelerator (DAX) na frente da tabela",
+    "O DAX é um cache compatível com a API do DynamoDB, então basta trocar o cliente para ler em microssegundos."
+   ],
+   [
+    "Um índice secundário global com a mesma chave de partição",
+    "O índice é outra cópia dos dados com a mesma latência de milissegundos."
+   ],
+   [
+    "Leituras fortemente consistentes em todas as chamadas",
+    "Consomem o dobro de capacidade e não reduzem a latência."
+   ],
+   [
+    "Tabelas globais com réplica em uma segunda região",
+    "Aproximam os dados de usuários distantes, mas cada leitura continua em milissegundos."
+   ]
+  ],
+  "resolver": "Itens quentes, consistência eventual e microssegundos com pouca mudança de código formam o caso clássico do DAX.",
+  "executar": [
+   "No console do DynamoDB, abra DAX > Clusters > Create cluster, na VPC da aplicação.",
+   "Troque o cliente do SDK pelo cliente DAX apontando para o endpoint do cluster.",
+   "Acompanhe `ItemCacheHits` e `ItemCacheMisses` no CloudWatch."
+  ]
+ }
+]

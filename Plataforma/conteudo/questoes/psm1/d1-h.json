@@ -1,0 +1,860 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Em que momento nasce um Increment?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Quando um item do Product Backlog atende à Definition of Done",
+    "É exatamente o momento descrito no guia."
+   ],
+   [
+    "Quando o Product Owner aprova o item na Sprint Review",
+    "O Increment não depende de aprovação na Review."
+   ],
+   [
+    "Quando a Sprint termina e os itens são reunidos",
+    "Pode haver Increments bem antes do fim da Sprint."
+   ],
+   [
+    "Quando o item é liberado para os clientes finais",
+    "Liberar é uma decisão posterior ao surgimento do Increment."
+   ]
+  ],
+  "resolver": "O que cria o Increment é o padrão de qualidade atendido, não um evento, uma data ou uma entrega.",
+  "executar": [
+   "Escolha um item recente e confira-o com cada critério da Definition of Done.",
+   "Marque a data em que o último critério foi atendido: ali surgiu o Increment."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um time concluiu quatro itens em dias diferentes da mesma Sprint, todos conforme a Definition of Done. Quantos Increments podem existir nessa Sprint?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Vários, e a soma deles é apresentada na Sprint Review",
+    "O guia admite múltiplos Increments em uma Sprint."
+   ],
+   [
+    "Só um, criado quando a Sprint Review é encerrada",
+    "O Increment não depende da Review para existir."
+   ],
+   [
+    "Só um, desde que os quatro itens sejam liberados juntos",
+    "A liberação conjunta não é um requisito."
+   ],
+   [
+    "Nenhum, até que o Product Goal seja atingido",
+    "Cada Increment é um passo rumo ao Product Goal."
+   ]
+  ],
+  "resolver": "Cada item concluído pode gerar um Increment. Na Review, inspeciona-se o conjunto.",
+  "executar": [
+   "Conte quantos itens concluídos poderiam ter sido usados antes do fim da última Sprint.",
+   "Discuta com o time o que impede entregá-los mais cedo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Para que gere valor, qual característica o Increment precisa ter?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ser utilizável",
+    "O guia afirma que, para gerar valor, ele deve ser utilizável."
+   ],
+   [
+    "Ser vendido",
+    "A venda não é condição para ser um Increment."
+   ],
+   [
+    "Ser grande",
+    "Não há tamanho mínimo; importa o valor."
+   ],
+   [
+    "Ser inédito",
+    "Melhorar algo existente também gera valor."
+   ]
+  ],
+  "resolver": "Partes que ninguém consegue usar não permitem aprender nem gerar valor.",
+  "executar": [
+   "Pergunte: alguém poderia usar isto hoje?",
+   "Divida os itens de modo que cada parte possa ser usada."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um item novo funciona sozinho, mas quebra uma função entregue na Sprint anterior. Que característica do Increment não foi respeitada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Somar-se aos Increments anteriores, com verificação de que tudo funciona junto",
+    "O Increment é aditivo e verificado por completo."
+   ],
+   [
+    "Ser menor do que os Increments anteriores, para reduzir o risco de regressão",
+    "O tamanho relativo não é uma característica exigida."
+   ],
+   [
+    "Ser independente dos Increments anteriores, sem compartilhar nenhuma função",
+    "O guia pede o contrário: que todos funcionem juntos."
+   ],
+   [
+    "Ser aceito formalmente pelos mesmos usuários dos Increments que vieram antes",
+    "Não existe aceite formal como condição."
+   ]
+  ],
+  "resolver": "Não basta que o novo funcione isolado: o conjunto precisa continuar funcionando.",
+  "executar": [
+   "Inclua testes de regressão na Definition of Done.",
+   "Execute-os a cada integração, não apenas no fim da Sprint."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Qual é o principal benefício da Definition of Done?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um entendimento comum do que é trabalho concluído",
+    "Ela dá transparência sobre o estado do Increment."
+   ],
+   [
+    "Definir a ordem em que os itens devem ser feitos",
+    "A ordem está no Product Backlog."
+   ],
+   [
+    "Garantir que o produto não terá nenhum defeito",
+    "Ela eleva a qualidade, mas não elimina todos os defeitos."
+   ],
+   [
+    "Autorizar o pagamento das entregas pelo cliente",
+    "Ela não é um instrumento contratual."
+   ]
+  ],
+  "resolver": "Quando alguém diz que algo está concluído, todos precisam entender a mesma coisa.",
+  "executar": [
+   "Peça a cada pessoa do time que escreva o que significa concluído.",
+   "Compare as respostas com a Definition of Done e resolva as diferenças."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um item está quase pronto, mas falta um critério da Definition of Done. O Product Owner quer mostrá-lo na Sprint Review. O que o guia determina?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele não pode ser apresentado e volta ao Product Backlog",
+    "Itens fora da Definition of Done não são liberados nem apresentados."
+   ],
+   [
+    "Ele pode ser apresentado, se o time avisar o que falta",
+    "O guia não admite a exceção, mesmo com aviso."
+   ],
+   [
+    "Ele pode ser liberado, mas não apresentado na Review",
+    "Também não pode ser liberado."
+   ],
+   [
+    "Ele deve ser concluído durante a própria Sprint Review",
+    "A Review é para inspecionar resultados, não para terminar itens."
+   ]
+  ],
+  "resolver": "Falta um critério, então o item não faz parte do Increment.",
+  "executar": [
+   "Devolva o item ao Product Backlog com a indicação do critério pendente.",
+   "Explique aos stakeholders a situação sem demonstrar o item."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A organização tem uma Definition of Done padrão. Um Scrum Team quer acrescentar testes de acessibilidade à sua. Isso é permitido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sim, porque o padrão da organização é o mínimo a ser seguido",
+    "O time pode ser mais exigente, nunca menos."
+   ],
+   [
+    "Sim, desde que retire outro critério para manter o equilíbrio",
+    "Retirar um critério violaria o mínimo da organização."
+   ],
+   [
+    "Não, porque todos os times devem ter uma definição idêntica",
+    "A igualdade só é exigida entre times do mesmo produto."
+   ],
+   [
+    "Não, porque apenas a organização pode alterar os critérios",
+    "O time pode somar critérios próprios."
+   ]
+  ],
+  "resolver": "Mínimo significa piso, não teto.",
+  "executar": [
+   "Peça a definição padrão da organização e coloque-a como base.",
+   "Acrescente os critérios próprios do produto e divulgue o resultado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A organização não tem nenhum padrão de Definition of Done. Quem deve criar a definição adequada ao produto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Scrum Team",
+    "O guia atribui a ele a criação quando não há padrão da organização."
+   ],
+   [
+    "O Scrum Master",
+    "Ele pode facilitar a conversa, mas não a define sozinho."
+   ],
+   [
+    "O departamento de qualidade",
+    "Pode contribuir, mas a criação cabe ao Scrum Team."
+   ],
+   [
+    "O principal stakeholder",
+    "Ele pode informar expectativas, mas não cria a definição."
+   ]
+  ],
+  "resolver": "Sem padrão da organização, o time inteiro cria a sua. Os Developers são obrigados a cumpri-la.",
+  "executar": [
+   "Reúna o Scrum Team e liste o que é preciso para liberar algo com segurança.",
+   "Transforme a lista em critérios verificáveis."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Dois Scrum Teams trabalham no mesmo produto. Um exige testes automatizados para concluir um item; o outro, não. O que deve mudar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os times devem definir juntos e cumprir a mesma Definition of Done",
+    "É a regra do guia para times do mesmo produto."
+   ],
+   [
+    "Cada time deve manter a sua e avisar o outro das diferenças",
+    "Definições diferentes tornam confuso o estado do produto."
+   ],
+   [
+    "O Product Owner deve escolher qual das duas definições vale",
+    "A definição é construída pelos times em conjunto."
+   ],
+   [
+    "Um terceiro time deve testar os itens de quem não automatiza",
+    "Isso cria uma dependência e mantém o padrão desigual."
+   ]
+  ],
+  "resolver": "Mesmo produto, mesmo padrão. Só assim o Increment integrado tem um estado compreensível.",
+  "executar": [
+   "Compare as duas definições lado a lado.",
+   "Acordem uma versão única e um prazo para que os dois times a cumpram."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quem é obrigado a seguir a Definition of Done ao realizar o trabalho?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os Developers",
+    "O guia afirma que eles são obrigados a cumpri-la."
+   ],
+   [
+    "Os stakeholders",
+    "Eles se beneficiam dela, mas não fazem o trabalho."
+   ],
+   [
+    "A equipe de suporte",
+    "Ela não está definida no Scrum."
+   ],
+   [
+    "Ninguém, pois é só uma sugestão",
+    "A definição é um compromisso, não uma recomendação."
+   ]
+  ],
+  "resolver": "Quem cria o Increment instila qualidade ao aderir à Definition of Done.",
+  "executar": [
+   "Deixe a definição junto do quadro da Sprint.",
+   "Confira-a a cada item, não só no fim da Sprint."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Qual é a diferença entre a Definition of Done e os critérios de aceite de um item?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A primeira vale para todo o Increment; os critérios são específicos do item",
+    "Os critérios de aceite são uma prática complementar, por item."
+   ],
+   [
+    "A primeira é escrita pelo cliente; os critérios são escritos pelos Developers",
+    "A autoria não é o que diferencia os dois."
+   ],
+   [
+    "A primeira é opcional no Scrum; os critérios de aceite são obrigatórios",
+    "É o contrário: o guia só exige a Definition of Done."
+   ],
+   [
+    "A primeira trata de prazos; os critérios tratam do custo de cada um dos itens",
+    "Nenhum dos dois trata de prazo ou custo."
+   ]
+  ],
+  "resolver": "Um é o padrão de qualidade comum; o outro descreve o comportamento esperado de um item.",
+  "executar": [
+   "Pegue um item e separe os critérios que valem para qualquer outro.",
+   "Mova esses critérios para a Definition of Done."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Ao fim da Sprint, um item está 90% concluído. Como ele deve ser considerado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Como não concluído, sem fazer parte do Increment",
+    "Ou o item atende à Definition of Done, ou não atende."
+   ],
+   [
+    "Como 90% de um Increment, somado aos demais itens",
+    "Não existe Increment parcial por percentual."
+   ],
+   [
+    "Como concluído, se os 10% restantes forem documentação",
+    "Se a definição inclui documentação, falta concluir."
+   ],
+   [
+    "Como concluído, mas com uma pendência para a outra Sprint",
+    "Isso esconde o trabalho que falta."
+   ]
+  ],
+  "resolver": "Concluído é uma condição binária. Percentuais dão uma falsa sensação de progresso.",
+  "executar": [
+   "Pare de relatar percentuais por item.",
+   "Mostre apenas itens concluídos e não concluídos."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais fatos indicam que a Definition of Done precisa ser fortalecida? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Itens tidos como concluídos voltam com defeitos",
+    "O padrão atual deixa passar falhas."
+   ],
+   [
+    "Itens concluídos exigem mais trabalho antes da liberação",
+    "Há trabalho não feito fora da definição."
+   ],
+   [
+    "Os stakeholders pedem mais funcionalidades na Review",
+    "Pedidos novos vão para o Product Backlog."
+   ],
+   [
+    "O time seleciona menos itens do que na Sprint anterior",
+    "A quantidade varia e não indica o nível de qualidade."
+   ],
+   [
+    "O Product Owner muda a ordem dos itens com frequência",
+    "A ordem não tem relação com o padrão de qualidade."
+   ]
+  ],
+  "resolver": "Se ainda falta algo depois de concluído, a definição está incompleta.",
+  "executar": [
+   "Liste os defeitos das últimas Sprints e o que os teria evitado.",
+   "Leve à Retrospective uma proposta de novo critério."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O time tornou a Definition of Done mais rigorosa. Que consequência pode surgir em relação ao que já foi entregue?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pode aparecer trabalho a fazer em Increments anteriores",
+    "O novo padrão pode revelar lacunas no que já existia."
+   ],
+   [
+    "Os Increments anteriores são anulados automaticamente",
+    "O que foi entregue continua existindo."
+   ],
+   [
+    "O Product Goal deve ser trocado por outro mais simples",
+    "O padrão de qualidade não determina a troca do objetivo."
+   ],
+   [
+    "As Sprints seguintes precisam ter uma duração maior",
+    "A duração não depende do rigor da definição."
+   ]
+  ],
+  "resolver": "Um padrão maior ilumina o que faltava antes. Esse trabalho deve se tornar visível no Product Backlog.",
+  "executar": [
+   "Verifique partes antigas do produto com o novo critério.",
+   "Registre as lacunas relevantes como itens do Product Backlog."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um time criou uma Definition of Ready e recusa qualquer item que não cumpra todos os critérios dela. Como isso se relaciona com o Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não faz parte do Scrum e, usada como barreira, pode prejudicar a colaboração",
+    "É uma prática opcional; vista como portão, atrasa conversas úteis."
+   ],
+   [
+    "É um compromisso oficial do Product Backlog, ao lado do Product Goal vigente",
+    "O compromisso do Product Backlog é só o Product Goal."
+   ],
+   [
+    "É exigida pelo guia, mas a decisão de recusar itens caberia ao Scrum Master",
+    "O guia não a exige, e ele não tem essa função."
+   ],
+   [
+    "É a etapa inicial da Definition of Done, e deve ter os mesmos critérios que ela",
+    "São ideias distintas; uma trata do início e a outra, da conclusão."
+   ]
+  ],
+  "resolver": "O guia só define quando um item está concluído. Para começar, basta que o time consiga concluí-lo em uma Sprint.",
+  "executar": [
+   "Transforme a lista em perguntas para o refinamento, sem poder de veto.",
+   "Observe se a conversa entre Product Owner e Developers melhora."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Há dez Sprints, o time adia os testes de desempenho por não constarem na Definition of Done, embora sejam necessários para liberar o produto. Quais são os riscos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O trabalho não feito se acumula, e o progresso real fica oculto",
+    "O produto parece mais pronto do que está."
+   ],
+   [
+    "O esforço necessário para liberar o produto fica difícil de prever",
+    "Problemas acumulados só aparecem quando os testes forem feitos."
+   ],
+   [
+    "O Scrum Team perde o direito de liberar o produto por conta própria",
+    "O guia não prevê uma perda desse tipo."
+   ],
+   [
+    "O Product Backlog passa a ter mais itens do que o guia permite",
+    "Não há limite de itens."
+   ],
+   [
+    "O Sprint Goal deixa de ser necessário até os testes serem feitos",
+    "Toda Sprint continua tendo um objetivo."
+   ]
+  ],
+  "resolver": "O que falta para liberar é trabalho não feito. Quanto mais se acumula, mais imprevisível é o esforço final.",
+  "executar": [
+   "Liste tudo o que falta entre concluído e liberado.",
+   "Leve um item dessa lista por vez para a Definition of Done."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Para ganhar velocidade, o time aceitou atalhos no código, e cada mudança demora mais que a anterior. Como tratar essa dívida técnica no Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Torná-la visível e reduzi-la aos poucos, evitando criar mais",
+    "Transparência e trabalho contínuo evitam que ela paralise o produto."
+   ],
+   [
+    "Escondê-la dos stakeholders, para não abalar a confiança deles",
+    "Esconder impede decisões baseadas na realidade."
+   ],
+   [
+    "Aguardar que o produto esteja completo para então reescrevê-lo",
+    "A dívida cresce, e o produto não tem um ponto de término."
+   ],
+   [
+    "Contratar um time externo que cuide só dela, fora do Scrum Team",
+    "Quem cria o Increment responde pela qualidade dele."
+   ]
+  ],
+  "resolver": "A dívida torna o futuro menos previsível. Deve ser conhecida por todos e tratada junto com o trabalho normal.",
+  "executar": [
+   "Registre no Product Backlog as dívidas que mais atrasam o time.",
+   "Fortaleça a Definition of Done para não criar novas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Increment está concluído, mas o Product Owner decide esperar um mês para liberá-lo por causa de uma data comercial. Isso contraria o Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não, pois o Increment deve ser utilizável, mas a liberação pode esperar",
+    "Toda Sprint busca algo utilizável; quando liberar depende do valor."
+   ],
+   [
+    "Não, desde que todos os Developers aprovem a nova data de liberação",
+    "O guia não exige essa aprovação."
+   ],
+   [
+    "Sim, pois todo Increment tem de ser liberado até o fim da sua Sprint",
+    "O guia não obriga a liberar em cada Sprint."
+   ],
+   [
+    "Sim, pois um Increment não liberado deixa de atender à Definition of Done",
+    "O critério trata da qualidade, não da liberação."
+   ]
+  ],
+  "resolver": "Diferencie poder ser usado de ser liberado. Mas esperar também tem custo: adia o aprendizado.",
+  "executar": [
+   "Discuta com o Product Owner o que se deixa de aprender nesse mês.",
+   "Avalie liberar antes para um grupo pequeno de usuários."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Os três times de um produto concluem seus itens, mas a integração só ocorre a cada três Sprints. Qual prática está mais de acordo com o Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Integrar o trabalho dos três times em cada Sprint, em um Increment utilizável",
+    "Sem integração, não se sabe se o conjunto funciona."
+   ],
+   [
+    "Criar um quarto time, que integre o trabalho dos outros a cada três Sprints",
+    "Isso mantém o retorno tardio e cria uma dependência."
+   ],
+   [
+    "Manter o ciclo atual e apresentar cada parte em uma Sprint Review separada",
+    "Partes separadas não mostram o estado do produto."
+   ],
+   [
+    "Alinhar a integração com as datas de liberação combinadas com os clientes",
+    "Esperar a liberação esconde problemas por mais tempo."
+   ]
+  ],
+  "resolver": "O Increment precisa funcionar em conjunto com tudo o que veio antes, o que inclui o trabalho dos outros times.",
+  "executar": [
+   "Coloque a integração como critério da Definition of Done comum.",
+   "Automatize-a para que ocorra várias vezes na Sprint."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um item atende à Definition of Done na primeira semana da Sprint, e o Product Owner quer liberá-lo aos clientes. Um gerente diz que é preciso esperar a Sprint Review. O que o Scrum Guide indica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Increment pode ser entregue antes do fim da Sprint, sem esperar a Review",
+    "Correta: a Sprint Review nunca deve ser vista como um portão para liberar valor."
+   ],
+   [
+    "A entrega depende da aceitação formal dos stakeholders durante a Review",
+    "A Review inspeciona o resultado e discute o que fazer a seguir; não é etapa de aprovação."
+   ],
+   [
+    "O item só passa a compor um Increment quando a Sprint termina",
+    "O Increment nasce no momento em que o item atende à Definition of Done."
+   ],
+   [
+    "A entrega antecipada exige encerrar a Sprint e planejar uma nova",
+    "Entregar durante a Sprint não altera a duração dela."
+   ]
+  ],
+  "resolver": "Duas pistas resolvem: o item já atende à Definition of Done, e o Product Owner quer entregar. Vários Increments podem surgir e ser entregues na mesma Sprint.",
+  "executar": [
+   "Confirme que o item cumpre cada critério da Definition of Done.",
+   "Libere o Increment quando fizer sentido para o produto.",
+   "Leve à Sprint Review o que os clientes já mostraram com o uso."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um time faz Sprints de um mês em um mercado que muda a cada semana. Várias vezes o Sprint Goal perdeu o sentido antes do fim. Que ajuste é mais coerente com o Scrum Guide?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar Sprints mais curtas, que limitam o risco de custo e esforço a um período menor",
+    "Correta: o guia associa horizontes longos a mais complexidade e risco, e Sprints curtas a mais ciclos de aprendizado."
+   ],
+   [
+    "Manter a Sprint de um mês e trocar o Sprint Goal toda semana, conforme o mercado",
+    "O Sprint Goal dá estabilidade; trocá-lo sempre elimina o foco da Sprint."
+   ],
+   [
+    "Ampliar a Sprint para dois meses, para absorver as mudanças em um ciclo só",
+    "Sprints têm no máximo um mês, e ampliar o horizonte aumenta o risco."
+   ],
+   [
+    "Trabalhar sem Sprint Goal até que o mercado volte a ficar estável",
+    "O Sprint Goal é o compromisso do Sprint Backlog e não é opcional."
+   ]
+  ],
+  "resolver": "A pista é o objetivo perder o sentido antes do fim. Quando o horizonte é longo demais para o ambiente, encurtar a Sprint aumenta a frequência de inspeção e adaptação.",
+  "executar": [
+   "Levante quantos Sprint Goals ficaram obsoletos nos últimos seis meses.",
+   "Combine com o time uma duração menor e a mantenha fixa.",
+   "Avalie o efeito depois de algumas Sprints."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um produto médico só pode ser liberado com um registro de rastreabilidade para cada mudança. Onde esse requisito deve entrar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Na Definition of Done, por ser exigido de todo o trabalho",
+    "Um requisito permanente de qualidade cabe nessa definição."
+   ],
+   [
+    "No Sprint Goal, por ser importante em todas as Sprints",
+    "O Sprint Goal diz por que a Sprint é valiosa."
+   ],
+   [
+    "No Product Goal, por ser uma obrigação de longo prazo",
+    "O Product Goal descreve um estado futuro do produto."
+   ],
+   [
+    "Em uma Sprint final, reservada só para os documentos",
+    "Isso adia trabalho necessário e acumula risco."
+   ]
+  ],
+  "resolver": "Exigência repetida em cada mudança é critério de conclusão, não um item isolado.",
+  "executar": [
+   "Liste as exigências regulatórias que valem para toda mudança.",
+   "Escreva cada uma como critério verificável e automatize o registro, se possível."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O sistema precisa responder em até dois segundos em todas as telas. Quais formas de tratar essa exigência são coerentes com o Scrum? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Incluir o limite de tempo na Definition of Done",
+    "Assim ele passa a valer para todo Increment."
+   ],
+   [
+    "Registrar no Product Backlog as melhorias nas telas lentas",
+    "O trabalho necessário fica visível e ordenado."
+   ],
+   [
+    "Deixar o tema para um time de desempenho ao fim do projeto",
+    "Adiar esconde o risco até ser tarde."
+   ],
+   [
+    "Tratar o limite como meta individual de cada Developer",
+    "A responsabilidade é do time, não de indivíduos."
+   ],
+   [
+    "Avisar os usuários e retirar a exigência do produto",
+    "Ignorar a necessidade não a atende."
+   ]
+  ],
+  "resolver": "Requisitos de qualidade permanentes viram critério; o que já está fora do padrão vira item do backlog.",
+  "executar": [
+   "Automatize a medição do tempo de resposta.",
+   "Crie itens para as telas que hoje passam de dois segundos."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Como a Definition of Done influencia a Sprint Planning?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mostra aos Developers todo o trabalho exigido para concluir cada item",
+    "Isso afeta quanto eles conseguem selecionar."
+   ],
+   [
+    "Determina a ordem em que o Product Owner apresenta cada um dos itens",
+    "A ordem vem do Product Backlog."
+   ],
+   [
+    "Estabelece o número máximo de itens que a Sprint seguinte pode conter",
+    "Ela não fixa quantidade; dá base para avaliar."
+   ],
+   [
+    "Substitui o Sprint Goal quando os itens não têm relação entre si",
+    "São compromissos distintos e não se substituem."
+   ]
+  ],
+  "resolver": "Quanto mais exigente o padrão, mais trabalho por item. A seleção deve considerar isso.",
+  "executar": [
+   "Leia a Definition of Done antes de selecionar itens.",
+   "Ao decompor cada item, inclua o trabalho de cada critério."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Dois Scrum Teams do mesmo produto têm Sprints com datas de início diferentes. O que o Scrum Guide diz sobre isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não exige que as Sprints sejam sincronizadas",
+    "O guia não traz regra sobre alinhar datas entre times."
+   ],
+   [
+    "Exige datas iguais em times do mesmo produto",
+    "Pode ser conveniente, mas não é uma exigência."
+   ],
+   [
+    "Exige que um time espere o término do outro",
+    "Essa espera não é prevista."
+   ],
+   [
+    "Proíbe que dois times atuem no mesmo produto",
+    "O guia prevê vários times no mesmo produto."
+   ]
+  ],
+  "resolver": "Alinhar as datas pode facilitar a integração, mas é uma escolha dos times.",
+  "executar": [
+   "Avalie com os times se as datas diferentes atrapalham a integração.",
+   "Se atrapalharem, teste o alinhamento por algumas Sprints."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quatro Scrum Teams atuam no mesmo produto. O que cada um deles deve ter como próprio?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um Sprint Backlog, com o plano dos seus Developers",
+    "Cada time planeja e gerencia o próprio trabalho da Sprint."
+   ],
+   [
+    "Um Product Backlog, com os itens da sua especialidade",
+    "O Product Backlog é único por produto."
+   ],
+   [
+    "Um Product Goal, ligado às metas do seu gerente direto",
+    "O Product Goal é compartilhado entre os times."
+   ],
+   [
+    "Uma Definition of Done, com critérios só do seu interesse",
+    "Times do mesmo produto seguem a mesma definição."
+   ]
+  ],
+  "resolver": "O que é do produto se compartilha; o plano da Sprint é de cada time.",
+  "executar": [
+   "Desenhe quais artefatos são comuns e quais são de cada time.",
+   "Deixe os Sprint Backlogs visíveis entre os times para expor dependências."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quatro times foram divididos por camada técnica: tela, serviço, dados e testes. Nenhum entrega valor sozinho, e as esperas são longas. Qual reorganização tende a ajudar mais?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Times com todas as habilidades para concluir funcionalidades inteiras",
+    "Reduz dependências e permite um Increment por Sprint em cada time."
+   ],
+   [
+    "Times por camada, com um gerente encarregado de controlar as esperas",
+    "Controlar as esperas não elimina as dependências."
+   ],
+   [
+    "Times por camada, com Sprints de durações diferentes para cada etapa",
+    "Isso aumenta a dificuldade de integrar o trabalho."
+   ],
+   [
+    "Um único time com todas as pessoas, para eliminar qualquer fronteira",
+    "Um time grande demais perde agilidade e comunicação."
+   ]
+  ],
+  "resolver": "As dependências vêm da divisão por camada. Times multifuncionais conseguem concluir valor de ponta a ponta.",
+  "executar": [
+   "Mapeie quantos times participam de uma única funcionalidade.",
+   "Forme um time piloto com as quatro habilidades e compare o tempo de conclusão."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um produto evolui devagar, e a diretoria quer passar de um para cinco Scrum Teams. Qual é a primeira recomendação do Scrum Master?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Verificar se o time atual já gera Increments concluídos e o que o limita",
+    "Escalar um time que não conclui o trabalho multiplica os problemas."
+   ],
+   [
+    "Contratar logo os quatro times, para que aprendam juntos desde o início",
+    "Mais times trazem dependências e custos de integração."
+   ],
+   [
+    "Nomear um Scrum Master chefe, que coordene o trabalho dos cinco times",
+    "O cargo não ataca a causa da lentidão."
+   ],
+   [
+    "Dividir o produto em cinco backlogs, um para cada time a ser formado",
+    "Fragmentar o backlog prejudica a visão do produto."
+   ]
+  ],
+  "resolver": "Antes de escalar, é preciso ter Scrum funcionando em um time. O gargalo pode ser outro, como dívida técnica ou aprovações.",
+  "executar": [
+   "Levante quantos itens foram concluídos nas últimas Sprints e o que atrasou os demais.",
+   "Resolva o maior impedimento e só então reavalie a necessidade de escalar."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Ao adicionar um segundo Scrum Team ao mesmo produto, o que é provável que aconteça com a produtividade do primeiro time no início?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Diminuir, por causa da integração, da comunicação e das dependências",
+    "Coordenar mais pessoas tem custo, sobretudo no começo."
+   ],
+   [
+    "Dobrar, porque a quantidade de itens passa a ser dividida por dois",
+    "O ganho não é linear nem imediato."
+   ],
+   [
+    "Ficar igual, porque um time não tem contato com o trabalho do outro",
+    "Os dois mexem no mesmo produto e precisam integrar."
+   ],
+   [
+    "Aumentar, porque o segundo time assume todos os eventos do primeiro",
+    "Cada time realiza seus próprios eventos da Sprint."
+   ]
+  ],
+  "resolver": "Mais pessoas no mesmo produto criam novas conexões a cuidar.",
+  "executar": [
+   "Avise os stakeholders sobre essa queda inicial esperada.",
+   "Invista cedo em integração contínua e em acordos entre os times."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais afirmações sobre a Definition of Done estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "É o compromisso associado ao Increment",
+    "Cada artefato tem um compromisso; este é o do Increment."
+   ],
+   [
+    "Descreve o estado do Increment que atende à qualidade exigida",
+    "É a descrição formal prevista no guia."
+   ],
+   [
+    "É definida de novo para cada item durante a Sprint Planning",
+    "Ela vale para todo o trabalho, não por item."
+   ],
+   [
+    "Pode ser deixada de lado se o Product Owner aceitar o risco",
+    "O guia não prevê essa dispensa."
+   ],
+   [
+    "É necessária apenas em produtos de software",
+    "O Scrum e seus compromissos valem para qualquer tipo de produto."
+   ]
+  ],
+  "resolver": "Ela é uma descrição formal, estável entre itens e ligada ao Increment.",
+  "executar": [
+   "Escreva a definição em uma página e publique-a para todos os interessados.",
+   "Reveja-a periodicamente na Sprint Retrospective."
+  ]
+ }
+]

@@ -1,0 +1,742 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "A",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "B",
+  "problema": ""
+ },
+ "5": {
+  "r": "D",
+  "problema": "Leve: a resposta D continua válida, mas o Dataflow Gen1 do Power BI está em estado 'legacy', sem novos recursos; com Fabric, a Microsoft recomenda o Dataflow Gen2. Sugestão: trocar D por 'Um fluxo de dados (dataflow) no workspace' e citar o Gen2 na explicação. https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-introduction-self-service"
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "C",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "B",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "D",
+  "problema": ""
+ },
+ "12": {
+  "r": "D",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "D",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "AE",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "B",
+  "problema": ""
+ },
+ "24": {
+  "r": "B",
+  "problema": ""
+ },
+ "25": {
+  "r": "CD",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "C",
+  "problema": ""
+ },
+ "28": {
+  "r": "A",
+  "problema": ""
+ },
+ "29": {
+  "r": "BD",
+  "problema": ""
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": ""
+ },
+ "33": {
+  "r": "A",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "AD",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "C",
+  "problema": ""
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "AC",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": ""
+ },
+ "41": {
+  "r": "C",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "C",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "C",
+  "problema": ""
+ },
+ "51": {
+  "r": "D",
+  "problema": ""
+ },
+ "52": {
+  "r": "C",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "C",
+  "problema": ""
+ },
+ "60": {
+  "r": "B",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "B",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "AE",
+  "problema": ""
+ },
+ "67": {
+  "r": "B",
+  "problema": ""
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "A",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "D",
+  "problema": ""
+ },
+ "73": {
+  "r": "B",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": ""
+ },
+ "75": {
+  "r": "A",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "C",
+  "problema": ""
+ },
+ "78": {
+  "r": "AD",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "A",
+  "problema": ""
+ },
+ "82": {
+  "r": "C",
+  "problema": ""
+ },
+ "83": {
+  "r": "B",
+  "problema": ""
+ },
+ "84": {
+  "r": "AC",
+  "problema": ""
+ },
+ "85": {
+  "r": "C",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "D",
+  "problema": ""
+ },
+ "88": {
+  "r": "D",
+  "problema": "Quase duplicada da 87 (mesmo conceito: Duplicar copia as etapas, Referência parte do resultado). Sugestão: manter só uma das duas; a 88 é a mais aplicada."
+ },
+ "89": {
+  "r": "D",
+  "problema": ""
+ },
+ "90": {
+  "r": "C",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "D",
+  "problema": ""
+ },
+ "95": {
+  "r": "D",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "A",
+  "problema": ""
+ },
+ "98": {
+  "r": "BD",
+  "problema": "Quase duplicada da 39 (mesma solução: cortar espaços e padronizar maiúsculas/minúsculas). Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "99": {
+  "r": "C",
+  "problema": ""
+ },
+ "100": {
+  "r": "AB",
+  "problema": ""
+ },
+ "101": {
+  "r": "B",
+  "problema": ""
+ },
+ "102": {
+  "r": "C",
+  "problema": ""
+ },
+ "103": {
+  "r": "AB",
+  "problema": ""
+ },
+ "104": {
+  "r": "B",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "D",
+  "problema": ""
+ },
+ "107": {
+  "r": "CD",
+  "problema": "Sobreposição com a 105 (efeito de desmarcar Habilitar carga). Aceitável como par, mas convém não sortear as duas no mesmo simulado."
+ },
+ "108": {
+  "r": "C",
+  "problema": ""
+ },
+ "109": {
+  "r": "DE",
+  "problema": ""
+ },
+ "110": {
+  "r": "D",
+  "problema": ""
+ },
+ "111": {
+  "r": "D",
+  "problema": ""
+ },
+ "112": {
+  "r": "AB",
+  "problema": ""
+ },
+ "113": {
+  "r": "C",
+  "problema": ""
+ },
+ "114": {
+  "r": "B",
+  "problema": ""
+ },
+ "115": {
+  "r": "B",
+  "problema": ""
+ },
+ "116": {
+  "r": "A",
+  "problema": ""
+ },
+ "117": {
+  "r": "D",
+  "problema": ""
+ },
+ "118": {
+  "r": "D",
+  "problema": ""
+ },
+ "119": {
+  "r": "C",
+  "problema": "Leve: C continua a melhor resposta, mas 'pedidos de acesso' é impreciso: a lista de contatos do workspace recebe avisos de problemas; pedidos de acesso a um item vão ao contato do relatório ou painel (por padrão, quem o criou), e o workspace só é usado se esse contato estiver vazio. Correção: trocar o enunciado para 'Os avisos sobre problemas de um workspace chegam a...'. https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-the-new-workspaces ; https://learn.microsoft.com/en-us/power-bi/create-reports/service-item-contact"
+ },
+ "120": {
+  "r": "C",
+  "problema": "Desatualizada em parte: os org apps já estão em disponibilidade geral e permitem vários aplicativos no mesmo workspace, com cores e link próprios. O limite de um por workspace vale só para o 'workspace app', logo 'o segundo exige outro workspace' não é a única saída. Correção: em C, 'Cada workspace publica um só aplicativo de workspace; no mesmo workspace, o segundo teria de ser um item de aplicativo organizacional (org app)', ajustando o enunciado para não exigir o tipo 'aplicativo de workspace'. https://learn.microsoft.com/en-us/power-bi/explore-reports/org-app-items"
+ },
+ "121": {
+  "r": "A",
+  "problema": ""
+ },
+ "122": {
+  "r": "B",
+  "problema": ""
+ },
+ "123": {
+  "r": "D",
+  "problema": ""
+ },
+ "124": {
+  "r": "A",
+  "problema": ""
+ },
+ "125": {
+  "r": "AB",
+  "problema": ""
+ },
+ "126": {
+  "r": "B",
+  "problema": ""
+ },
+ "127": {
+  "r": "C",
+  "problema": ""
+ },
+ "128": {
+  "r": "A",
+  "problema": ""
+ },
+ "129": {
+  "r": "BE",
+  "problema": ""
+ },
+ "130": {
+  "r": "A",
+  "problema": ""
+ },
+ "131": {
+  "r": "B",
+  "problema": ""
+ },
+ "132": {
+  "r": "B",
+  "problema": ""
+ },
+ "133": {
+  "r": "C",
+  "problema": ""
+ },
+ "134": {
+  "r": "A",
+  "problema": ""
+ },
+ "135": {
+  "r": "A",
+  "problema": ""
+ },
+ "136": {
+  "r": "D",
+  "problema": ""
+ },
+ "137": {
+  "r": "C",
+  "problema": ""
+ },
+ "138": {
+  "r": "A",
+  "problema": ""
+ },
+ "139": {
+  "r": "A",
+  "problema": ""
+ },
+ "140": {
+  "r": "D",
+  "problema": ""
+ },
+ "141": {
+  "r": "A",
+  "problema": ""
+ },
+ "142": {
+  "r": "A",
+  "problema": ""
+ },
+ "143": {
+  "r": "A",
+  "problema": ""
+ },
+ "144": {
+  "r": "A",
+  "problema": ""
+ },
+ "145": {
+  "r": "AE",
+  "problema": ""
+ },
+ "146": {
+  "r": "C",
+  "problema": ""
+ },
+ "147": {
+  "r": "A",
+  "problema": ""
+ },
+ "148": {
+  "r": "C",
+  "problema": ""
+ },
+ "149": {
+  "r": "B",
+  "problema": ""
+ },
+ "150": {
+  "r": "D",
+  "problema": ""
+ },
+ "151": {
+  "r": "C",
+  "problema": ""
+ },
+ "152": {
+  "r": "C",
+  "problema": ""
+ },
+ "153": {
+  "r": "CD",
+  "problema": ""
+ },
+ "154": {
+  "r": "A",
+  "problema": ""
+ },
+ "155": {
+  "r": "B",
+  "problema": ""
+ },
+ "156": {
+  "r": "B",
+  "problema": ""
+ },
+ "157": {
+  "r": "A",
+  "problema": ""
+ },
+ "158": {
+  "r": "AD",
+  "problema": ""
+ },
+ "159": {
+  "r": "A",
+  "problema": ""
+ },
+ "160": {
+  "r": "D",
+  "problema": ""
+ },
+ "161": {
+  "r": "C",
+  "problema": ""
+ },
+ "162": {
+  "r": "AE",
+  "problema": ""
+ },
+ "163": {
+  "r": "D",
+  "problema": ""
+ },
+ "164": {
+  "r": "B",
+  "problema": ""
+ },
+ "165": {
+  "r": "B",
+  "problema": ""
+ },
+ "166": {
+  "r": "A",
+  "problema": ""
+ },
+ "167": {
+  "r": "C",
+  "problema": ""
+ },
+ "168": {
+  "r": "B",
+  "problema": ""
+ },
+ "169": {
+  "r": "C",
+  "problema": "Quase duplicada da 8 (mesma resposta: permissão Compilar/Build para usar o modelo sem editar o workspace). Sugestão: manter só uma ou mudar o cenário de uma delas."
+ },
+ "170": {
+  "r": "B",
+  "problema": ""
+ },
+ "171": {
+  "r": "D",
+  "problema": ""
+ },
+ "172": {
+  "r": "C",
+  "problema": ""
+ },
+ "173": {
+  "r": "B",
+  "problema": ""
+ },
+ "174": {
+  "r": "AB",
+  "problema": ""
+ },
+ "175": {
+  "r": "B",
+  "problema": ""
+ },
+ "176": {
+  "r": "D",
+  "problema": ""
+ },
+ "177": {
+  "r": "AC",
+  "problema": ""
+ },
+ "178": {
+  "r": "C",
+  "problema": ""
+ },
+ "179": {
+  "r": "C",
+  "problema": ""
+ },
+ "180": {
+  "r": "C",
+  "problema": ""
+ },
+ "181": {
+  "r": "CD",
+  "problema": ""
+ },
+ "182": {
+  "r": "B",
+  "problema": ""
+ },
+ "183": {
+  "r": "CD",
+  "problema": ""
+ },
+ "184": {
+  "r": "D",
+  "problema": ""
+ },
+ "185": {
+  "r": "C",
+  "problema": ""
+ }
+}

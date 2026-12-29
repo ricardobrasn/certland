@@ -1,0 +1,676 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa aprova reembolsos de até R$ 200 com recibo válido e envia os demais ao gestor. A regra não muda há anos, e a auditoria exige o mesmo resultado sempre. Qual abordagem é a mais indicada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Automação baseada em regras",
+    "Critério claro, estável e auditável se resolve com regras simples e previsíveis."
+   ],
+   [
+    "Modelo de linguagem que decide cada pedido",
+    "Acrescenta custo e variação a uma decisão que já tem um critério exato."
+   ],
+   [
+    "Modelo preditivo treinado com reembolsos antigos",
+    "Aprenderia por aproximação uma regra que já se conhece por completo."
+   ],
+   [
+    "Agente autônomo que renegocia os limites",
+    "A empresa não quer mudar limites, e sim aplicar os existentes."
+   ]
+  ],
+  "resolver": "Se dá para escrever a decisão em poucas linhas de \"se, então\" e ela quase nunca muda, a regra vence em custo, clareza e auditoria.",
+  "executar": [
+   "Tente escrever a decisão como uma lista de condições.",
+   "Se a lista for curta e estável, automatize com regras.",
+   "Se ela crescer sem parar com exceções, reavalie o uso de IA."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um sistema antifraude usa 1.800 regras manuais. A cada mês surgem golpes novos, e as regras se contradizem. O que justifica avaliar machine learning nesse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os padrões mudam e são complexos demais para manter como regras escritas à mão",
+    "O ML pode aprender combinações de sinais e ser atualizado com novos exemplos."
+   ],
+   [
+    "Regras manuais nunca funcionam em instituições financeiras, qualquer que seja o seu número",
+    "Regras funcionam bem para critérios claros e podem conviver com o ML."
+   ],
+   [
+    "O machine learning dispensa a revisão humana e elimina o risco de bloquear clientes legítimos",
+    "Modelos também erram e exigem supervisão e tratamento de exceções."
+   ],
+   [
+    "O machine learning não usa dados históricos, o que evita guardar informações das transações",
+    "O aprendizado depende justamente de histórico de transações."
+   ]
+  ],
+  "resolver": "Os sinais de que as regras chegaram ao limite são volume, contradição e mudança constante. O ML não precisa substituir tudo: as regras legais podem permanecer.",
+  "executar": [
+   "Conte quantas regras foram criadas e alteradas no último ano.",
+   "Meça quantos alertas de cada regra eram fraude de verdade.",
+   "Faça um piloto de ML em paralelo, sem bloquear transações."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma concessionária de água recebe reclamações em texto livre, com gírias e erros de digitação, e precisa encaminhá-las ao setor certo. Um filtro por palavras-chave acerta pouco. Qual é o próximo passo mais razoável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Testar uma solução de IA que classifique o texto pelo significado",
+    "Modelos de linguagem lidam com variações de escrita que as palavras-chave não captam."
+   ],
+   [
+    "Duplicar a lista de palavras-chave até cobrir todas as gírias possíveis",
+    "A linguagem livre tem variações demais para uma lista manual completa."
+   ],
+   [
+    "Obrigar os clientes a escrever usando somente termos técnicos do setor",
+    "Transfere o problema ao cliente e piora a experiência."
+   ],
+   [
+    "Usar um modelo de previsão de consumo de água por bairro da cidade",
+    "Prever consumo não ajuda a interpretar o texto de reclamações."
+   ]
+  ],
+  "resolver": "A entrada é ambígua e variada, e já há evidência de que a regra falha. Esse é o ponto em que a IA passa a compensar.",
+  "executar": [
+   "Separe 200 reclamações com o setor correto já conhecido.",
+   "Compare o acerto do filtro atual com o da solução de IA.",
+   "Encaminhe a uma pessoa os casos de baixa confiança."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais características de uma tarefa favorecem automação por regras em vez de IA? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O resultado precisa ser idêntico para a mesma entrada e fácil de demonstrar",
+    "Regras são determinísticas e permitem mostrar exatamente por que houve aquele resultado."
+   ],
+   [
+    "A lógica é conhecida por completo e muda raramente",
+    "Se a lógica já está descrita, não há o que aprender com dados."
+   ],
+   [
+    "A entrada é formada por imagens com iluminação e ângulos variados",
+    "Descrever imagens variadas com regras é muito difícil; IA é mais adequada."
+   ],
+   [
+    "Os padrões relevantes são desconhecidos pela equipe",
+    "Descobrir padrões em dados é uma razão para usar ML."
+   ],
+   [
+    "O volume de exceções cresce toda semana",
+    "Exceções crescentes tornam as regras caras de manter e apontam para IA."
+   ]
+  ],
+  "resolver": "Lógica conhecida e necessidade de resultado exato pedem regras. Variedade, ambiguidade e padrões desconhecidos pedem IA.",
+  "executar": [
+   "Aplique as cinco características como uma lista de verificação aos próximos pedidos de automação.",
+   "Registre a justificativa quando a escolha for IA."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma folha de pagamento precisa calcular descontos conforme a tabela legal. Um gestor sugere que um modelo de linguagem faça o cálculo \"porque é mais moderno\". Qual arranjo é o mais seguro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Regras fazem o cálculo, e a IA pode explicar o resultado ao funcionário",
+    "Cada parte faz o que faz bem: o cálculo é exato e a explicação é em linguagem natural."
+   ],
+   [
+    "O modelo de linguagem faz o cálculo, e uma regra define a cor do relatório",
+    "O cálculo legal ficaria sujeito a erros de um sistema probabilístico."
+   ],
+   [
+    "O modelo de linguagem faz o cálculo duas vezes e fica com a média dos valores",
+    "A média de duas estimativas não garante o valor legal."
+   ],
+   [
+    "Um modelo preditivo estima o desconto com base nos meses anteriores",
+    "Estimar o que a lei define com exatidão cria erros desnecessários."
+   ]
+  ],
+  "resolver": "O desenho híbrido costuma ser o melhor: regras para o que precisa ser exato e IA para a parte de linguagem.",
+  "executar": [
+   "Marque no processo as etapas que exigem exatidão legal.",
+   "Mantenha essas etapas em regras testadas.",
+   "Use IA só nas etapas de comunicação e com texto revisado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um gerente quer IA para escolher a cor do rótulo de envio: vermelho para frágil e azul para comum. O sistema já sabe se o item é frágil. O que o analista deve recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra simples no sistema atual, sem IA",
+    "Com a informação já disponível e só dois resultados, uma condição resolve."
+   ],
+   [
+    "Um modelo de visão que examine cada caixa",
+    "O sistema já sabe se o item é frágil, então não há o que reconhecer."
+   ],
+   [
+    "Um modelo generativo que sugira uma cor nova",
+    "Cores criativas confundiriam a operação, que precisa de um padrão."
+   ],
+   [
+    "Um agente que consulte o setor de design a cada envio",
+    "Acrescenta etapas e custo a uma decisão imediata."
+   ]
+  ],
+  "resolver": "Recusar IA onde ela não agrega também é estratégia. O custo de operar um modelo não se paga em uma decisão de uma linha.",
+  "executar": [
+   "Pergunte em cada pedido: qual incerteza a IA resolveria?",
+   "Se não houver incerteza, encaminhe como melhoria comum de sistema."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa compara um robô de automação de telas (RPA) com um agente de IA para tratar faturas que chegam em layouts muito diferentes. Qual é a limitação do RPA nesse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele segue passos predefinidos e tende a falhar quando o layout muda",
+    "Sem interpretação do conteúdo, cada formato novo exige ajuste manual."
+   ],
+   [
+    "Ele não consegue repetir a mesma tarefa muitas vezes por dia",
+    "Repetição em grande volume é justamente o ponto forte do RPA."
+   ],
+   [
+    "Ele só pode ser usado por empresas que treinam modelos próprios",
+    "O RPA não depende de modelos treinados."
+   ],
+   [
+    "Ele altera sozinho os seus objetivos e dificulta a auditoria",
+    "O RPA tradicional não tem autonomia para mudar objetivos."
+   ]
+  ],
+  "resolver": "A pista é \"layouts muito diferentes\". Automação de roteiro fixo funciona com entrada padronizada; a variação pede interpretação.",
+  "executar": [
+   "Conte quantos layouts de fatura chegam por mês.",
+   "Mantenha o RPA para os formatos padronizados.",
+   "Teste IA de extração nos demais e compare o retrabalho."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Qual situação descreve um agente de IA, e não apenas um assistente de perguntas e respostas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recebe a meta de remarcar um voo, consulta opções, escolhe os passos e efetua a troca",
+    "Há um objetivo, planejamento de etapas e uso de sistemas para agir."
+   ],
+   [
+    "Recebe uma pergunta sobre bagagem e devolve o trecho da política da companhia aérea",
+    "Recuperar e redigir uma resposta não envolve planejar nem agir."
+   ],
+   [
+    "Recebe um texto em inglês sobre o voo e devolve a tradução dele em português",
+    "É uma transformação única de conteúdo, sem decisão sobre próximos passos."
+   ],
+   [
+    "Recebe o histórico do cliente e devolve a probabilidade de ele cancelar a viagem",
+    "É uma previsão de ML; agir com base nela caberia a outro sistema ou pessoa."
+   ]
+  ],
+  "resolver": "Procure objetivo, decisão sobre os passos e ação em sistemas. Se a solução só devolve uma resposta, ela não está atuando como agente.",
+  "executar": [
+   "Liste as ferramentas de IA da empresa e marque as que executam ações em outros sistemas.",
+   "Para cada uma, anote quais ações podem ser desfeitas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um agente de compras analisa o estoque, consulta preços no sistema de fornecedores e emite pedidos de até R$ 5 mil. Qual capacidade permite que ele consulte preços e emita os pedidos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uso de ferramentas",
+    "As ferramentas ligam o agente a sistemas externos para obter dados e executar ações."
+   ],
+   [
+    "Janela de contexto",
+    "Ela define quanto conteúdo o modelo considera por vez, não o acesso a sistemas."
+   ],
+   [
+    "Ajuste fino",
+    "Ajuste fino altera o comportamento do modelo e não o conecta a sistemas."
+   ],
+   [
+    "Geração de imagens",
+    "Criar imagens não tem relação com consultar preços ou emitir pedidos."
+   ]
+  ],
+  "resolver": "O modelo decide o que fazer, e as ferramentas fazem a ponte com o mundo real. Por isso o controle de acesso às ferramentas é uma questão de negócio.",
+  "executar": [
+   "Peça a lista de ferramentas que o agente pode acionar.",
+   "Defina o limite de valor e quem aprova acima dele.",
+   "Exija registro de cada ação executada."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa vai dar a um agente a tarefa de responder a avaliações de clientes. A diretoria quer aumentar a autonomia dele aos poucos. Qual sequência é a mais prudente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sugerir rascunhos, depois publicar com aprovação e por fim publicar sozinho casos simples",
+    "A autonomia cresce conforme o desempenho é comprovado, com supervisão em cada etapa."
+   ],
+   [
+    "Publicar sozinho todos os casos e, se surgirem reclamações, passar a sugerir rascunhos",
+    "Começa no nível de maior risco, e o dano à marca viria antes do aprendizado."
+   ],
+   [
+    "Publicar sozinho os casos polêmicos primeiro e deixar os casos simples para as pessoas",
+    "Inverte o risco: os casos delicados são os que mais precisam de julgamento humano."
+   ],
+   [
+    "Manter o agente desligado até existir garantia formal de que ele nunca cometerá erros",
+    "Essa garantia não existe, e a espera impediria qualquer aprendizado."
+   ]
+  ],
+  "resolver": "Autonomia não é liga ou desliga: é um grau. Ela deve ser proporcional ao risco da ação e à evidência de bom desempenho.",
+  "executar": [
+   "Defina os níveis de autonomia e o critério numérico para passar de um ao outro.",
+   "Acompanhe a porcentagem de rascunhos aprovados sem edição.",
+   "Mantenha um botão de pausa sob controle da área de negócio."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em um grupo de empresas, o agente de viagens de uma unidade precisa pedir ao agente financeiro de outra unidade que reserve orçamento. Os dois foram criados com tecnologias diferentes. Qual capacidade está em jogo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Comunicação entre agentes, apoiada em um protocolo comum",
+    "Um padrão compartilhado permite que agentes distintos troquem pedidos e resultados."
+   ],
+   [
+    "Treinamento conjunto dos dois modelos com os mesmos dados",
+    "Os agentes não precisam ser treinados juntos para trocar mensagens."
+   ],
+   [
+    "Ampliação da janela de contexto do agente de viagens",
+    "Mais contexto não cria um canal com o outro agente."
+   ],
+   [
+    "Substituição dos dois agentes por uma planilha compartilhada",
+    "Remove a capacidade desejada em vez de viabilizá-la."
+   ]
+  ],
+  "resolver": "Agentes de origens diferentes só colaboram se falarem a mesma língua técnica. Para o negócio, protocolos abertos reduzem a dependência de um fornecedor.",
+  "executar": [
+   "Pergunte aos fornecedores quais protocolos abertos entre agentes eles suportam, como o A2A.",
+   "Defina quais pedidos um agente pode fazer ao outro e com que limite."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um processo de abertura de conta usa um agente que verifica documentos, outro que avalia risco e outro que escreve ao cliente. Um componente central distribui o trabalho, junta os resultados e decide quando chamar uma pessoa. Que papel é esse?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Orquestração",
+    "Coordena agentes especializados, controla o andamento e trata exceções."
+   ],
+   [
+    "Rotulagem",
+    "Rotular é marcar exemplos com a resposta certa para o treinamento."
+   ],
+   [
+    "Tokenização",
+    "Tokenizar é dividir o texto em unidades que o modelo processa."
+   ],
+   [
+    "Destilação",
+    "Destilar é transferir conhecimento de um modelo maior para um menor."
+   ]
+  ],
+  "resolver": "As palavras-chave são \"distribui\", \"junta\" e \"decide quando chamar\". Isso descreve coordenação, e não uma técnica de treinamento.",
+  "executar": [
+   "Desenhe o fluxo com uma raia para cada agente e uma para o coordenador.",
+   "Marque os pontos em que uma pessoa deve ser acionada.",
+   "Defina o que acontece se um dos agentes falhar."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe propõe um agente autônomo para executar um relatório que segue sempre os mesmos quatro passos, sem decisões no caminho. Qual avaliação é a mais correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um fluxo automatizado comum basta; o agente traria custo e imprevisibilidade sem ganho",
+    "Quando o caminho é fixo, não há decisão a delegar a um agente."
+   ],
+   [
+    "O agente é obrigatório, porque processos com mais de três passos exigem autonomia",
+    "O número de passos não define a necessidade; o que conta é haver decisões variáveis."
+   ],
+   [
+    "O agente é a melhor opção, porque sempre custa menos que um fluxo tradicional",
+    "Agentes costumam fazer várias chamadas a modelos, e isso tende a custar mais."
+   ],
+   [
+    "O relatório deve voltar a ser manual, já que não se justifica o uso de agente",
+    "Descartar o agente não impede uma automação simples."
+   ]
+  ],
+  "resolver": "Agentes valem a pena quando o caminho até o objetivo varia. Com um caminho único, prefira a solução mais simples e previsível.",
+  "executar": [
+   "Escreva os passos e marque onde há uma decisão que depende do contexto.",
+   "Se não houver nenhuma, peça um fluxo automatizado.",
+   "Compare o custo mensal das duas alternativas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais fatores fazem um agente de IA exigir controles mais fortes do que um chatbot que só responde a perguntas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ele pode executar ações com efeito real em sistemas da empresa",
+    "Um erro deixa de ser apenas um texto ruim e vira um pedido, um pagamento ou uma exclusão."
+   ],
+   [
+    "Ele encadeia várias decisões, e um erro inicial pode se propagar",
+    "Cada etapa usa o resultado da anterior, o que amplia o impacto de uma falha."
+   ],
+   [
+    "Ele sempre usa modelos treinados do zero pela própria empresa",
+    "Agentes podem usar modelos prontos de terceiros."
+   ],
+   [
+    "Ele não consegue registrar o que fez durante a execução",
+    "É possível, e recomendável, registrar cada passo de um agente."
+   ],
+   [
+    "Ele só opera com dados públicos retirados da internet",
+    "Agentes podem acessar dados internos, e isso é parte do cuidado necessário."
+   ]
+  ],
+  "resolver": "O que muda é a capacidade de agir e de seguir sozinho por várias etapas. Os controles devem se concentrar nas ações permitidas e nos pontos de parada.",
+  "executar": [
+   "Dê ao agente apenas os acessos necessários à tarefa.",
+   "Exija aprovação humana para ações irreversíveis.",
+   "Revise os registros de execução toda semana no início."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma rede de clínicas quer automatizar agendamentos. O sistema deve conversar com o paciente, verificar horários em três agendas, propor opções e confirmar a consulta. Que tipo de solução atende melhor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um agente de IA conectado às agendas, com repasse a uma pessoa quando necessário",
+    "O caso combina conversa, decisão entre opções e ação em sistemas."
+   ],
+   [
+    "Um modelo preditivo que estime quantos pacientes vão marcar consulta no mês",
+    "Prever o volume não conversa com o paciente nem confirma horários."
+   ],
+   [
+    "Um gerador de imagens que mostre ao paciente um calendário ilustrado da semana",
+    "Uma imagem não verifica disponibilidade nem registra a consulta."
+   ],
+   [
+    "Uma página de perguntas frequentes com as regras de agendamento de cada clínica",
+    "Informa as regras, mas não executa o agendamento."
+   ]
+  ],
+  "resolver": "Compare cada opção com os verbos do enunciado: conversar, verificar, propor e confirmar. Só uma cobre todos.",
+  "executar": [
+   "Liste os verbos do processo e o sistema ligado a cada um.",
+   "Comece com uma clínica e um tipo de consulta.",
+   "Defina as situações em que uma pessoa assume, como urgências."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um modelo de demanda acertava bem no lançamento. Um ano depois, sem nenhuma alteração no sistema, os erros dobraram. Consumidores passaram a comprar por outros canais. Como se chama esse fenômeno?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Desvio do modelo (model drift)",
+    "O desempenho cai porque a realidade se afastou do que havia nos dados de treinamento."
+   ],
+   [
+    "Alucinação do modelo",
+    "Alucinação é conteúdo falso criado por modelos generativos, não perda gradual de acerto."
+   ],
+   [
+    "Falta de tokens no modelo",
+    "Limites de tokens afetam modelos de linguagem, e não uma previsão de demanda ao longo do tempo."
+   ],
+   [
+    "Injeção de prompt no modelo",
+    "É um ataque por instruções maliciosas, sem relação com a mudança de hábitos."
+   ]
+  ],
+  "resolver": "As pistas são \"sem alteração no sistema\" e \"consumidores mudaram\". O modelo ficou parado enquanto o mundo andou.",
+  "executar": [
+   "Compare mês a mês a previsão com o valor real.",
+   "Defina o nível de erro que dispara uma revisão.",
+   "Planeje um novo treinamento com dados recentes."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um orçamento de IA prevê apenas o desenvolvimento, sem verba para depois da implantação. Qual é a principal objeção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Modelos perdem desempenho com o tempo e precisam de acompanhamento e atualização",
+    "Dados, comportamento e regras mudam, e a solução precisa mudar junto."
+   ],
+   [
+    "Modelos precisam ser descartados e recriados do zero todo mês por exigência técnica",
+    "Não existe essa exigência; a atualização depende do desempenho observado."
+   ],
+   [
+    "Modelos implantados deixam de consumir recursos, e a verba deveria ser devolvida",
+    "A inferência consome recursos enquanto a solução é usada."
+   ],
+   [
+    "Modelos só funcionam enquanto a equipe que os criou continuar na empresa",
+    "Com documentação e processos, outras pessoas podem manter a solução."
+   ]
+  ],
+  "resolver": "Trate a IA como um serviço vivo, e não como uma obra entregue. Monitorar e atualizar são custos recorrentes.",
+  "executar": [
+   "Inclua no caso de negócio linhas de monitoramento, novo treinamento e suporte.",
+   "Nomeie um dono da solução depois da implantação.",
+   "Agende revisões trimestrais de desempenho."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um banco quer descobrir cedo que seu modelo de crédito está perdendo qualidade, mas a inadimplência só é conhecida meses depois. O que ele pode acompanhar desde já?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mudanças no perfil dos dados de entrada em relação aos do treinamento",
+    "Se os clientes atuais diferem muito dos do treino, há um alerta antes de o resultado ser conhecido."
+   ],
+   [
+    "O número de reuniões que a equipe de dados realiza a cada semana do mês",
+    "Reuniões não medem o comportamento do modelo."
+   ],
+   [
+    "A acurácia que foi registrada no relatório de aprovação do modelo, no ano passado",
+    "É um valor antigo e fixo, que não mostra a situação atual."
+   ],
+   [
+    "A velocidade com que o modelo responde a cada proposta enviada pela agência",
+    "A rapidez pode ser ótima mesmo com previsões ruins."
+   ]
+  ],
+  "resolver": "Quando o resultado real demora, observe a entrada. Um desvio nos dados é um indício antecipado, a ser confirmado depois com o resultado.",
+  "executar": [
+   "Peça um painel que compare renda, idade e região dos clientes atuais com os do treino.",
+   "Defina um limite de diferença que gere alerta.",
+   "Confirme com a inadimplência real assim que ela for conhecida."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O monitoramento mostra queda no acerto de um modelo que sugere preços. Qual deve ser a primeira resposta da gestão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Investigar a causa e avaliar o impacto antes de decidir entre corrigir, treinar ou pausar",
+    "A causa pode ser um dado quebrado, uma mudança de mercado ou outra, e cada uma pede uma ação."
+   ],
+   [
+    "Treinar o modelo imediatamente com todos os dados disponíveis, sem fazer análise",
+    "Se a causa for um dado quebrado, treinar com ele piora o problema."
+   ],
+   [
+    "Desligar todas as soluções de IA da empresa até o fim do trimestre",
+    "A reação é desproporcional ao problema de um único modelo."
+   ],
+   [
+    "Aguardar um ano para confirmar se a queda é mesmo permanente",
+    "A espera acumula prejuízo enquanto preços errados são sugeridos."
+   ]
+  ],
+  "resolver": "Alerta não é diagnóstico. Primeiro entenda a causa e o tamanho do dano; depois escolha a correção.",
+  "executar": [
+   "Verifique se alguma fonte de dados mudou perto da data da queda.",
+   "Calcule o impacto financeiro dos preços sugeridos no período.",
+   "Defina um plano de contingência, como voltar à tabela manual."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais eventos devem levar a empresa a reavaliar um modelo já em produção? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "A entrada em um novo mercado, com clientes de perfil diferente",
+    "O modelo não aprendeu com esse público, e seu desempenho ali é desconhecido."
+   ],
+   [
+    "Uma mudança na regulação que afeta a decisão apoiada pelo modelo",
+    "O que era aceitável pode deixar de ser, e o modelo precisa refletir a regra nova."
+   ],
+   [
+    "Uma nova identidade visual aplicada às telas que mostram o resultado",
+    "Muda a aparência, e não os dados, o público nem a decisão."
+   ],
+   [
+    "Um mês em que o acerto ficou igual ao dos meses anteriores",
+    "Desempenho estável não é, por si só, motivo para uma reavaliação extraordinária."
+   ],
+   [
+    "A mudança da equipe de dados para outro andar do mesmo prédio",
+    "Não afeta os dados nem o uso do modelo."
+   ]
+  ],
+  "resolver": "Reavalie quando muda quem é afetado, o que os dados representam ou a regra da decisão. Não espere apenas pelo calendário.",
+  "executar": [
+   "Escreva uma lista de gatilhos de reavaliação para cada modelo.",
+   "Inclua a área jurídica e a comercial entre os que podem acionar a revisão."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um assistente generativo de atendimento não teve o prompt nem os documentos alterados, mas o fornecedor vai trocar a versão do modelo. O que a empresa deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Repetir os testes com casos de referência antes de adotar a nova versão",
+    "O mesmo prompt pode produzir respostas diferentes em outra versão do modelo."
+   ],
+   [
+    "Adotar logo, pois versões novas mantêm sempre as mesmas respostas da anterior",
+    "Não há essa garantia; tom, formato e qualidade podem mudar."
+   ],
+   [
+    "Recusar para sempre qualquer atualização, para preservar o comportamento",
+    "Versões antigas podem ser descontinuadas, e a empresa perderia melhorias."
+   ],
+   [
+    "Apagar os documentos de referência para que o novo modelo comece do zero",
+    "Os documentos são a base das respostas e não dependem da versão do modelo."
+   ]
+  ],
+  "resolver": "Mudanças também vêm de fora. Um conjunto fixo de perguntas e respostas esperadas permite comparar versões com rapidez.",
+  "executar": [
+   "Monte de 50 a 100 perguntas reais com respostas aprovadas.",
+   "Rode o conjunto nas duas versões e compare.",
+   "Consulte a página de ciclo de vida de modelos na documentação do Amazon Bedrock e anote as datas que afetam a solução."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa monitora disponibilidade e tempo de resposta do seu assistente de IA, e os dois indicadores estão ótimos. Mesmo assim, as reclamações aumentam. O que falta no monitoramento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acompanhar a qualidade das respostas e o resultado para o usuário",
+    "Um sistema pode estar no ar e rápido e, ainda assim, responder mal."
+   ],
+   [
+    "Medir a disponibilidade a cada segundo, e não mais a cada minuto",
+    "Mais detalhe em um indicador que já está ótimo não explica as reclamações."
+   ],
+   [
+    "Reduzir o tempo de resposta até que a demora fique imperceptível",
+    "A velocidade já é boa e não é a causa apontada."
+   ],
+   [
+    "Contar quantas linhas de código foram escritas para o assistente",
+    "O tamanho do código não mostra se as respostas são úteis."
+   ]
+  ],
+  "resolver": "Soluções de IA pedem duas camadas de monitoramento: a saúde do sistema e a qualidade do que ele produz.",
+  "executar": [
+   "Revise uma amostra semanal de conversas com uma pessoa da área.",
+   "Acompanhe avaliações dos usuários e a taxa de repasse para humanos.",
+   "Leve os dois tipos de indicador para o mesmo painel."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma loja usa um modelo para recomendar produtos. A diretora pergunta por que não basta atualizá-lo em datas fixas, uma vez por ano. Qual resposta é a melhor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O ritmo de mudança do negócio varia, e o monitoramento indica quando atualizar",
+    "Combinar uma agenda com alertas evita atualizar tarde demais ou sem necessidade."
+   ],
+   [
+    "Atualizar um modelo sempre piora o resultado, então o ideal é nunca fazer isso",
+    "Uma atualização testada com dados recentes costuma recuperar o desempenho."
+   ],
+   [
+    "Todo modelo precisa ser atualizado a cada hora, qualquer que seja o seu uso",
+    "A frequência depende do caso; uma atualização por hora pode ser puro desperdício."
+   ],
+   [
+    "Modelos de recomendação se atualizam sozinhos sempre que o site é acessado",
+    "Isso não é automático; depende de como a solução foi construída."
+   ]
+  ],
+  "resolver": "A frequência certa vem da evidência. Produtos de moda mudam em semanas; peças industriais, em anos.",
+  "executar": [
+   "Mostre à diretora a curva de acerto desde a última atualização.",
+   "Defina um limite mínimo de desempenho como gatilho.",
+   "Mantenha também uma revisão periódica, mesmo sem alertas."
+  ]
+ }
+]

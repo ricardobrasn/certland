@@ -1,0 +1,398 @@
+{
+ "1": {
+  "r": "C",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": "Menor (nome): resposta correta, mas a documentação atual intitula a plataforma \"Gemini platform\" em várias páginas, ao lado de \"Gemini Enterprise Agent Platform\". Sugestão: usar \"Agent Runtime, na plataforma de agentes do Google Cloud\". https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview"
+ },
+ "4": {
+  "r": "AC",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "AB",
+  "problema": ""
+ },
+ "11": {
+  "r": "BC",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "A",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "AE",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "D",
+  "problema": ""
+ },
+ "21": {
+  "r": "D",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "D",
+  "problema": ""
+ },
+ "26": {
+  "r": "D",
+  "problema": ""
+ },
+ "27": {
+  "r": "AB",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "D",
+  "problema": ""
+ },
+ "30": {
+  "r": "D",
+  "problema": ""
+ },
+ "31": {
+  "r": "B",
+  "problema": ""
+ },
+ "32": {
+  "r": "AB",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "BC",
+  "problema": "Menor: --base-image não é exclusivo de funções; vale também para implantações a partir do código-fonte. Só --function é próprio. Sugestão: trocar a pergunta por \"Quais dois parâmetros usar, além de --source?\". https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy"
+ },
+ "35": {
+  "r": "D",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "AB",
+  "problema": ""
+ },
+ "39": {
+  "r": "A",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": ""
+ },
+ "41": {
+  "r": "C",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": ""
+ },
+ "45": {
+  "r": "A",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "B",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "B",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "A",
+  "problema": ""
+ },
+ "54": {
+  "r": "C",
+  "problema": "Duas respostas defensáveis: em us-central1, Nearline custa cerca de US$ 0,01/GB-mês + US$ 0,01/GB lido. Com leitura integral mensal, 2 meses custam cerca de US$ 0,04/GB, igual a Standard (2 x 0,02), e Nearline ainda tem operações mais caras. Sugestão: \"uma pequena parte dos backups é consultada cerca de uma vez por mês\". https://cloud.google.com/storage/pricing"
+ },
+ "55": {
+  "r": "D",
+  "problema": ""
+ },
+ "56": {
+  "r": "D",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "B",
+  "problema": ""
+ },
+ "59": {
+  "r": "C",
+  "problema": ""
+ },
+ "60": {
+  "r": "BE",
+  "problema": "Redação: a alternativa B diz \"desses agentes\", mas os agentes só aparecem na E; a referência fica solta e entrega o par. Sugestão para B: \"Criar um job agendado do Storage Transfer Service que use um pool de agentes\"."
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "A",
+  "problema": ""
+ },
+ "63": {
+  "r": "B",
+  "problema": ""
+ },
+ "64": {
+  "r": "D",
+  "problema": ""
+ },
+ "65": {
+  "r": "B",
+  "problema": ""
+ },
+ "66": {
+  "r": "BD",
+  "problema": ""
+ },
+ "67": {
+  "r": "D",
+  "problema": ""
+ },
+ "68": {
+  "r": "AD",
+  "problema": ""
+ },
+ "69": {
+  "r": "B",
+  "problema": ""
+ },
+ "70": {
+  "r": "B",
+  "problema": ""
+ },
+ "71": {
+  "r": "D",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "A",
+  "problema": ""
+ },
+ "74": {
+  "r": "C",
+  "problema": ""
+ },
+ "75": {
+  "r": "A",
+  "problema": ""
+ },
+ "76": {
+  "r": "C",
+  "problema": ""
+ },
+ "77": {
+  "r": "C",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "BD",
+  "problema": ""
+ },
+ "80": {
+  "r": "A",
+  "problema": ""
+ },
+ "81": {
+  "r": "BD",
+  "problema": ""
+ },
+ "82": {
+  "r": "A",
+  "problema": ""
+ },
+ "83": {
+  "r": "D",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "A",
+  "problema": ""
+ },
+ "88": {
+  "r": "B",
+  "problema": ""
+ },
+ "89": {
+  "r": "A",
+  "problema": ""
+ },
+ "90": {
+  "r": "A",
+  "problema": ""
+ },
+ "91": {
+  "r": "D",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "B",
+  "problema": ""
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "CD",
+  "problema": ""
+ },
+ "96": {
+  "r": "D",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "AE",
+  "problema": ""
+ }
+}

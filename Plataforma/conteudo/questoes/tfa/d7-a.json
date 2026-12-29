@@ -1,0 +1,884 @@
+[
+ {
+  "dominio": 7,
+  "enunciado": "Uma instância criada à mão tem o ID `i-0abc123` e deve ser associada ao recurso `aws_instance.web`, já escrito no código. Qual comando faz isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform import aws_instance.web i-0abc123`",
+    "A ordem é o endereço no Terraform e depois o ID do objeto real."
+   ],
+   [
+    "`terraform import i-0abc123 aws_instance.web`",
+    "Os argumentos estão trocados; o endereço vem primeiro."
+   ],
+   [
+    "`terraform state mv i-0abc123 aws_instance.web`",
+    "O `state mv` troca endereços que já estão no estado e não aceita ID da nuvem."
+   ],
+   [
+    "`terraform apply -import=i-0abc123`",
+    "O apply não tem a opção `-import`; ele importa por meio de blocos `import`."
+   ]
+  ],
+  "resolver": "O objeto existe na nuvem, mas não no estado, então é um caso de import. A sintaxe é `terraform import ENDERECO ID`.",
+  "executar": [
+   "Escreva o bloco `resource \"aws_instance\" \"web\"`.",
+   "Rode `terraform import aws_instance.web i-0abc123`.",
+   "Rode `terraform plan` e ajuste o código até não haver diferenças."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Alguém roda `terraform import aws_s3_bucket.fotos fotos-2024`, mas não há nenhum bloco `aws_s3_bucket.fotos` no código. O que acontece?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O comando falha e pede que o recurso seja declarado antes",
+    "O import pela CLI exige um bloco `resource` para o endereço de destino."
+   ],
+   [
+    "O comando cria o bloco no arquivo `main.tf` automaticamente",
+    "O `terraform import` nunca escreve configuração."
+   ],
+   [
+    "O comando importa e o bucket é apagado no apply seguinte",
+    "Ele nem chega a importar sem o bloco de destino."
+   ],
+   [
+    "O comando cria um bucket novo com o nome que foi informado",
+    "Importar não cria objetos na nuvem, apenas associa os existentes."
+   ]
+  ],
+  "resolver": "O comando só grava no estado. A configuração do recurso é responsabilidade sua e precisa existir, ainda que mínima.",
+  "executar": [
+   "Declare `resource \"aws_s3_bucket\" \"fotos\" {}`.",
+   "Rode o import novamente.",
+   "Complete os argumentos com base em `terraform state show aws_s3_bucket.fotos`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Uma equipe quer importar recursos existentes pelo pipeline, vendo no plano o que será importado antes de gravar no estado. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Blocos `import` na configuração, com plan e apply",
+    "A importação faz parte do plano e passa pela mesma revisão das outras mudanças."
+   ],
+   [
+    "O comando `terraform import` com a opção `-dry-run`",
+    "O comando de import não tem essa opção; ele grava direto no estado."
+   ],
+   [
+    "O comando `terraform state push` com um estado pronto",
+    "Editar e enviar o estado à mão é arriscado e não oferece plano."
+   ],
+   [
+    "Blocos `data` com o identificador de cada recurso",
+    "Data sources só leem os objetos e não os colocam sob gestão."
+   ]
+  ],
+  "resolver": "A exigência é revisar antes e rodar em pipeline. A importação declarativa, presente desde a versão 1.5, foi feita para isso.",
+  "executar": [
+   "Declare `import { to = aws_s3_bucket.fotos id = \"fotos-2024\" }`, com um argumento por linha.",
+   "Rode `terraform plan` e procure `1 to import`.",
+   "Aplique depois da revisão."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um engenheiro escreveu blocos `import` para doze recursos, mas não tem o código deles. Como o Terraform pode ajudar a criá-lo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Com `terraform plan -generate-config-out=gerado.tf`",
+    "O plano escreve no arquivo os blocos `resource` que faltam para os imports."
+   ],
+   [
+    "Com `terraform import -generate-config-out=gerado.tf`",
+    "A opção é do plan; o comando `terraform import` não gera código."
+   ],
+   [
+    "Com `terraform show -json > gerado.tf`",
+    "A saída é um JSON do estado, e não uma configuração em HCL."
+   ],
+   [
+    "Com `terraform fmt -write=gerado.tf`",
+    "O `fmt` só ajusta o estilo de arquivos que já existem."
+   ]
+  ],
+  "resolver": "Existem os blocos `import` e falta o código. A geração de configuração acontece durante o plano, em um arquivo novo.",
+  "executar": [
+   "Escreva os blocos `import` com `to` e `id`.",
+   "Rode `terraform plan -generate-config-out=gerado.tf`.",
+   "Revise o arquivo, simplifique e rode `terraform apply`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "O comando `terraform plan -generate-config-out=recursos.tf` falhou logo de início. O arquivo `recursos.tf` já existia, com outros recursos. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A opção exige o caminho de um arquivo que ainda não existe",
+    "O Terraform se recusa a escrever sobre um arquivo existente."
+   ],
+   [
+    "A opção exige um arquivo com a extensão `.tfimport`",
+    "Não existe essa extensão; o usual é gerar um arquivo `.tf`."
+   ],
+   [
+    "A opção exige que o arquivo tenha um bloco `terraform` no topo",
+    "O conteúdo é gerado pelo Terraform, sem esse requisito."
+   ],
+   [
+    "A opção exige um arquivo dentro da pasta `.terraform`",
+    "O caminho pode ser qualquer um, desde que seja novo."
+   ]
+  ],
+  "resolver": "A pista é o arquivo já existir. Gere em um nome novo e depois mova os blocos para onde quiser.",
+  "executar": [
+   "Rode `terraform plan -generate-config-out=gerado.tf`.",
+   "Mova os blocos úteis para `recursos.tf`.",
+   "Apague `gerado.tf` e rode `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "A geração de configuração para uma instância terminou com erro de argumentos conflitantes entre `ipv6_address_count` e `ipv6_addresses`, mas o arquivo foi criado. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Remover um dos dois argumentos e rodar o plano de novo",
+    "O gerador pode incluir opções que se excluem; cabe a você escolher uma."
+   ],
+   [
+    "Apagar o arquivo e importar pelo comando `terraform import`",
+    "O comando exigiria escrever o código todo à mão, sem necessidade."
+   ],
+   [
+    "Atualizar o provedor para que o conflito deixe de existir",
+    "Os argumentos são mutuamente exclusivos por definição do recurso."
+   ],
+   [
+    "Mudar o ID do bloco `import` e gerar a configuração outra vez",
+    "O ID está correto, já que os dados da instância foram lidos."
+   ]
+  ],
+  "resolver": "O código gerado é um ponto de partida. Mesmo com o erro, o Terraform grava o arquivo para que você o corrija.",
+  "executar": [
+   "Abra o arquivo gerado e localize os argumentos citados.",
+   "Deixe só o que representa a sua intenção.",
+   "Rode `terraform plan` e repita até não haver erros."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Onde descobrir se o identificador usado na importação de um recurso é um nome, um ARN ou uma combinação de campos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Na seção de import da página do recurso, na documentação do provedor",
+    "O formato é definido por tipo de recurso, e cada página o descreve."
+   ],
+   [
+    "Na saída de `terraform providers schema`, no campo chamado `import_id`",
+    "O esquema descreve argumentos e atributos e não traz esse campo."
+   ],
+   [
+    "Na saída de `terraform validate`, que lista os IDs aceitos pelo recurso",
+    "O validate confere o código e não consulta objetos nem formatos de ID."
+   ],
+   [
+    "No arquivo `.terraform.lock.hcl`, junto da versão do provedor",
+    "O arquivo guarda versões e hashes dos provedores."
+   ]
+  ],
+  "resolver": "Não há regra única para o ID. Uma instância usa `i-...`, uma regra de firewall pode usar vários campos unidos por separadores.",
+  "executar": [
+   "Abra a página do recurso em `registry.terraform.io`.",
+   "Vá até a seção Import, no fim da página.",
+   "Copie o formato do exemplo e troque pelos seus valores."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Logo depois de importar um banco de dados, o `terraform plan` propõe alterar três atributos dele. O que isso significa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O código ainda não descreve o banco como ele realmente é",
+    "Importar não ajusta o código; as diferenças aparecem no plano até você corrigi-lo."
+   ],
+   [
+    "A importação falhou e precisa ser repetida com outro ID",
+    "Se tivesse falhado, o recurso não estaria no estado para ser comparado."
+   ],
+   [
+    "O estado foi corrompido e deve voltar para o backup",
+    "O estado está correto; ele reflete o objeto real."
+   ],
+   [
+    "O banco será recriado, pois todo recurso importado é refeito",
+    "Só há recriação se um atributo alterado a exigir, e o plano avisa."
+   ]
+  ],
+  "resolver": "O estado mostra a realidade e o código, a intenção. Antes de aplicar, decida em cada diferença qual dos dois está certo.",
+  "executar": [
+   "Rode `terraform state show ENDERECO` para ver os valores reais.",
+   "Ajuste os argumentos no código.",
+   "Repita `terraform plan` até ele não mostrar mudanças."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Uma fila existente deve ser importada para o recurso `aws_sqs_queue.pedidos`, que fica dentro do módulo `mensagens`. Que endereço usar no import?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`module.mensagens.aws_sqs_queue.pedidos`",
+    "O endereço de um recurso em módulo começa por `module.<NOME>`."
+   ],
+   [
+    "`mensagens.aws_sqs_queue.pedidos`",
+    "Falta a palavra `module`, que faz parte do endereço."
+   ],
+   [
+    "`aws_sqs_queue.mensagens.pedidos`",
+    "O nome do módulo vem no início, e não no meio do endereço."
+   ],
+   [
+    "`./modules/mensagens/aws_sqs_queue.pedidos`",
+    "O endereço usa nomes da configuração, e não caminhos de pastas."
+   ]
+  ],
+  "resolver": "O nome certo é o do bloco `module`, não o da pasta. O mesmo formato aparece no `terraform state list`.",
+  "executar": [
+   "Rode `terraform init` para instalar o módulo.",
+   "Rode `terraform import module.mensagens.aws_sqs_queue.pedidos URL_DA_FILA`.",
+   "Confira com `terraform state list module.mensagens`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Em um shell Bash, é preciso importar a instância `prod` de um recurso com `for_each`. Qual comando está escrito corretamente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform import 'aws_instance.app[\"prod\"]' i-0abc123`",
+    "As aspas simples preservam os colchetes e as aspas duplas da chave."
+   ],
+   [
+    "`terraform import 'aws_instance.app[each.key=\"prod\"]' i-0abc123`",
+    "`each.key` só existe dentro da configuração; no endereço vai apenas a chave entre colchetes."
+   ],
+   [
+    "`terraform import 'aws_instance.app[0]' i-0abc123`",
+    "Índice numérico é usado com `count`, não com `for_each`."
+   ],
+   [
+    "`terraform import 'aws_instance.app' i-0abc123 --key prod`",
+    "Não existe a opção `--key`; a chave faz parte do endereço."
+   ]
+  ],
+  "resolver": "A chave de `for_each` é um texto entre aspas duplas, que precisam sobreviver ao shell. No Bash, resolve-se com aspas simples em volta.",
+  "executar": [
+   "Rode `terraform state list` para ver como o endereço é escrito.",
+   "Coloque o endereço inteiro entre aspas simples.",
+   "No PowerShell, escape também as aspas internas: `[\\\"prod\\\"]`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Vinte buckets parecidos precisam ser importados para um recurso que usa `for_each` com o mapa `local.buckets`. Como fazer isso com menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um bloco `import` com `for_each` sobre o mesmo mapa",
+    "`each.key` e `each.value` podem ser usados em `to` e em `id`."
+   ],
+   [
+    "Um bloco `import` com uma lista de IDs no argumento `id`",
+    "O `id` é um único texto, e não uma lista."
+   ],
+   [
+    "Um comando `terraform import` com os vinte IDs na sequência",
+    "O comando aceita um endereço e um ID por vez."
+   ],
+   [
+    "Um bloco `import` com `count = 20` e IDs em ordem",
+    "O bloco `import` aceita `for_each`, mas não `count`."
+   ]
+  ],
+  "resolver": "Os dados já estão em um mapa. O mesmo mapa pode alimentar o recurso e a importação.",
+  "executar": [
+   "Declare `import` com `for_each = local.buckets`.",
+   "Defina `to = aws_s3_bucket.b[each.key]` e `id = each.value`.",
+   "Rode `terraform plan` e confira `20 to import`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um bloco `import` usa como `id` o atributo de um recurso que ainda será criado no mesmo apply. O plano falha. Por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O `id` precisa ser conhecido na hora do plano",
+    "O Terraform lê o objeto real durante o plano, então precisa do identificador já ali."
+   ],
+   [
+    "O `id` só aceita texto literal, nunca expressões",
+    "Expressões são aceitas, desde que o resultado seja conhecido no plano."
+   ],
+   [
+    "O `id` precisa ser marcado como sensível",
+    "Não há essa exigência para identificadores."
+   ],
+   [
+    "O `id` só pode apontar para um recurso do mesmo tipo",
+    "O argumento é um texto, e o erro vem de o valor ainda não existir."
+   ]
+  ],
+  "resolver": "Importar é adotar algo que já existe. Se o ID só surge depois do apply, o objeto ainda não existe para ser importado.",
+  "executar": [
+   "Troque a referência por um valor literal, uma variável ou um `local` conhecido.",
+   "Rode `terraform plan`.",
+   "Se o objeto será criado pelo Terraform, elimine o bloco `import`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Com um bloco `import`, o plano de um banco de produção mostra `1 to import, 1 to add, 1 to destroy`, e aponta `forces replacement` no argumento `username`. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Corrigir `username` no código para o valor real e replanejar",
+    "A diferença nesse argumento é o que faria o banco ser substituído logo após o import."
+   ],
+   [
+    "Aplicar assim mesmo, pois todo import exige recriar o objeto",
+    "Um import comum não destrói nada; aqui o banco de produção seria perdido."
+   ],
+   [
+    "Aplicar com `-refresh=false`, para ignorar a diferença lida",
+    "A diferença entre o código e o objeto continuaria a existir."
+   ],
+   [
+    "Trocar o bloco pelo comando `terraform import` e aplicar",
+    "O recurso entraria no estado, mas o plano seguinte proporia a mesma substituição."
+   ]
+  ],
+  "resolver": "A vantagem do bloco `import` é ver o problema antes. O plano ideal de importação mostra zero criações, mudanças e destruições.",
+  "executar": [
+   "Localize no plano a linha com `forces replacement`.",
+   "Ajuste o argumento no código.",
+   "Rode `terraform plan` até ver só `1 to import`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um recurso está em `eu-west-1`, e a configuração tem um provedor AWS com `alias = \"irlanda\"` para essa região. Como importá-lo com um bloco `import`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Indicar `provider = aws.irlanda` no bloco `import` e no recurso",
+    "Os dois blocos precisam usar a mesma configuração com alias."
+   ],
+   [
+    "Indicar `region = \"eu-west-1\"` no bloco `import` e no recurso",
+    "O bloco `import` não tem argumento de região; ela vem do provedor."
+   ],
+   [
+    "Indicar o ID no formato `eu-west-1/ID` e omitir o provedor",
+    "O formato do ID é definido pelo recurso, e isso não troca o provedor."
+   ],
+   [
+    "Indicar `alias = \"irlanda\"` no bloco `import` e omitir no recurso",
+    "O argumento é `provider`; `alias` só aparece no bloco do provedor."
+   ]
+  ],
+  "resolver": "Sem indicação, vale o provedor padrão, que procuraria o objeto na região errada. O alias é informado com `provider`.",
+  "executar": [
+   "Declare o recurso com `provider = aws.irlanda`.",
+   "Acrescente `provider = aws.irlanda` ao bloco `import`.",
+   "Rode `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um bloco `import` já foi aplicado com sucesso, e o recurso está no estado. O que acontece se o bloco permanecer no código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Nada: os próximos planos não repetem a importação",
+    "O Terraform vê que o recurso já está no estado, e o bloco serve de registro."
+   ],
+   [
+    "O recurso é importado de novo, com um segundo endereço",
+    "O endereço de destino é o mesmo, e a operação não se repete."
+   ],
+   [
+    "O plano falha até que o bloco seja apagado do código",
+    "Manter o bloco é permitido e até recomendado como histórico."
+   ],
+   [
+    "O recurso é recriado, porque há duas definições dele",
+    "O bloco `import` não é uma definição de recurso."
+   ]
+  ],
+  "resolver": "O bloco é idempotente. Você pode apagá-lo ou deixá-lo como registro da origem do recurso.",
+  "executar": [
+   "Rode `terraform plan` depois do apply e veja que não há importações.",
+   "Decida com a equipe se os blocos ficam em `imports.tf`.",
+   "Se apagar, rode o plano e confirme que nada muda."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um recurso foi importado pela CLI para o endereço errado. Ele deve continuar existindo na nuvem. Como desfazer a associação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform state rm ENDERECO`",
+    "O objeto sai do estado e continua a existir, pronto para nova importação."
+   ],
+   [
+    "`terraform destroy -target=ENDERECO`",
+    "Isso apagaria o objeto real na nuvem."
+   ],
+   [
+    "`terraform import -undo ENDERECO`",
+    "O comando de import não tem uma opção para desfazer."
+   ],
+   [
+    "`terraform untaint ENDERECO`",
+    "Isso só remove a marca de recriação de um recurso."
+   ]
+  ],
+  "resolver": "O erro está apenas no estado, então a correção também. Se o tipo do recurso for o mesmo, `terraform state mv` para o endereço certo também serve.",
+  "executar": [
+   "Confira com `terraform state list`.",
+   "Rode `terraform state rm ENDERECO_ERRADO`.",
+   "Rode `terraform import ENDERECO_CERTO ID` e depois `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "O `terraform import` falha porque o bloco `provider` obtém a região de um data source. Qual é a regra que está sendo violada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "No import, o provedor não pode depender de um data source",
+    "A configuração usada pelo comando só pode depender de variáveis, não de outras leituras."
+   ],
+   [
+    "No import, o provedor precisa ser informado com `-provider`",
+    "Essa opção está obsoleta e não é necessária."
+   ],
+   [
+    "No import, o provedor só aceita valores escritos no código",
+    "Variáveis são aceitas na configuração do provedor."
+   ],
+   [
+    "No import, o provedor é ignorado, e vale a região do ID",
+    "O Terraform usa o provedor para ler o objeto na API."
+   ]
+  ],
+  "resolver": "O comando precisa configurar o provedor antes de qualquer outra coisa. Um data source só seria lido depois.",
+  "executar": [
+   "Troque o data source por `var.regiao` no bloco `provider`.",
+   "Rode `terraform import -var 'regiao=sa-east-1' ENDERECO ID`.",
+   "Rode `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Uma equipe importa um cluster já existente, sem outras alterações no plano. Quais são as consequências? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O cluster continua como está e passa a constar no estado",
+    "A importação lê o objeto e registra seus atributos, sem modificá-lo."
+   ],
+   [
+    "O cluster passa a poder ser destruído pelo Terraform",
+    "Com o objeto no estado, um `destroy` ou a remoção do bloco o apagaria."
+   ],
+   [
+    "O cluster é reiniciado para receber as etiquetas do Terraform",
+    "O Terraform não marca nem reinicia objetos ao importá-los."
+   ],
+   [
+    "O cluster deixa de aceitar alterações feitas pelo console",
+    "O Terraform não bloqueia mudanças externas; ele as detecta como desvio."
+   ],
+   [
+    "O cluster é copiado, e o original é apagado no fim",
+    "Nenhuma cópia é feita; é o mesmo objeto."
+   ]
+  ],
+  "resolver": "Importar altera o estado, não a nuvem. A partir daí, porém, o Terraform gerencia o ciclo de vida inteiro, inclusive a destruição.",
+  "executar": [
+   "Faça um backup com `terraform state pull > backup.tfstate`.",
+   "Importe e rode `terraform plan`.",
+   "Considere `prevent_destroy` em recursos críticos."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Quais afirmações sobre as duas formas de importar, o comando `terraform import` e o bloco `import`, estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O comando grava no estado assim que é executado, sem plano",
+    "Não há prévia, por isso convém ter um backup do estado antes."
+   ],
+   [
+    "O bloco permite importar vários recursos em um só apply",
+    "Cada bloco entra no plano, e todos são aplicados juntos."
+   ],
+   [
+    "O comando gera sozinho os blocos `resource` que faltam",
+    "Só a importação por blocos, com `-generate-config-out`, gera configuração."
+   ],
+   [
+    "O bloco dispensa a existência do recurso no código no apply",
+    "O destino precisa ter um bloco `resource`, escrito ou gerado."
+   ],
+   [
+    "O comando deixou de existir a partir da versão 1.5",
+    "Os blocos chegaram na 1.5, mas o comando continua disponível."
+   ]
+  ],
+  "resolver": "O comando é imediato e individual. O bloco é declarativo, revisável e aceita lotes.",
+  "executar": [
+   "Importe um recurso de teste pelo comando.",
+   "Importe outro com um bloco `import`.",
+   "Compare o que cada caminho mostra antes de mudar o estado."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "O arquivo criado por `-generate-config-out` funciona, mas tem dezenas de argumentos nulos e IDs fixos. Quais ajustes são recomendados antes de incorporá-lo ao projeto? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Remover os argumentos opcionais que só repetem o padrão",
+    "O gerador escreve tudo o que pode, e o excesso dificulta a manutenção."
+   ],
+   [
+    "Trocar IDs fixos por referências a outros recursos",
+    "O gerador não detecta relações, e sem elas não há dependência entre os objetos."
+   ],
+   [
+    "Copiar os mesmos valores para o `terraform.tfstate`",
+    "O estado é atualizado pelo apply e não deve ser editado à mão."
+   ],
+   [
+    "Manter o arquivo intocado, pois o Terraform o atualiza",
+    "O arquivo é gerado uma vez e nunca é atualizado."
+   ],
+   [
+    "Converter o arquivo para JSON, o formato exigido",
+    "O arquivo gerado já é HCL válido para o Terraform."
+   ]
+  ],
+  "resolver": "O gerador entrega um rascunho fiel aos valores, mas sem intenção. Limpar e religar os recursos é trabalho humano.",
+  "executar": [
+   "Apague os argumentos nulos e os valores padrão.",
+   "Troque, por exemplo, `vpc_id = \"vpc-123\"` por `aws_vpc.principal.id`.",
+   "Rode `terraform plan` após cada ajuste e espere ver apenas as importações."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "No Terraform 1.12, um bloco `import` aceita `identity` em vez de `id`. Para que serve esse argumento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Identificar o objeto por um conjunto de atributos nomeados",
+    "As chaves dependem do tipo de recurso e evitam montar um texto com vários campos."
+   ],
+   [
+    "Informar o usuário que autorizou a importação do recurso",
+    "O bloco não registra pessoas; ele identifica objetos."
+   ],
+   [
+    "Informar a credencial usada para ler o objeto na nuvem",
+    "As credenciais são do provedor, escolhido com `provider`."
+   ],
+   [
+    "Complementar o `id`, quando os dois são exigidos no bloco",
+    "Os dois argumentos não podem ser usados juntos."
+   ]
+  ],
+  "resolver": "É outra forma de apontar para o objeto real, com campos separados. Só vale para recursos cujo provedor ofereça esse suporte.",
+  "executar": [
+   "Consulte a página do recurso e veja se há exemplo com `identity`.",
+   "Declare `identity = { CAMPO = \"VALOR\" }` no bloco.",
+   "Rode `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um engenheiro herdou um projeto e quer ver quais recursos o Terraform gerencia, só com os endereços. Que comando usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform state list`",
+    "Ele mostra um endereço por linha, sem os atributos."
+   ],
+   [
+    "`terraform show`",
+    "Ele mostra também todos os atributos, o que é bem mais do que o pedido."
+   ],
+   [
+    "`terraform providers`",
+    "Ele mostra os provedores exigidos pela configuração e pelo estado."
+   ],
+   [
+    "`terraform output`",
+    "Ele mostra os valores de saída da raiz, e não os recursos."
+   ]
+  ],
+  "resolver": "O pedido é o inventário de endereços. É o ponto de partida para os demais comandos `terraform state`.",
+  "executar": [
+   "Rode `terraform init` na pasta do projeto.",
+   "Rode `terraform state list`.",
+   "Conte os recursos: `terraform state list | wc -l`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "É preciso consultar no estado o IP e o tipo de uma única instância, `aws_instance.web`. Qual comando mostra só os atributos dela?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform state show aws_instance.web`",
+    "Ele exibe os atributos de um único recurso do estado."
+   ],
+   [
+    "`terraform state list aws_instance.web`",
+    "Ele confirma que o endereço existe, mas não mostra atributos."
+   ],
+   [
+    "`terraform show aws_instance.web`",
+    "O argumento de `terraform show` é um arquivo de plano ou de estado."
+   ],
+   [
+    "`terraform state pull aws_instance.web`",
+    "O `pull` devolve o estado inteiro e não aceita endereço."
+   ]
+  ],
+  "resolver": "São três comandos parecidos: `list` dá endereços, `state show` detalha um e `show` exibe tudo.",
+  "executar": [
+   "Ache o endereço com `terraform state list`.",
+   "Rode `terraform state show aws_instance.web`.",
+   "Em módulos, use o endereço completo, como `module.app.aws_instance.web`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um alerta cita o grupo de segurança `sg-1234abcd`. Qual comando descobre a que endereço do Terraform ele corresponde?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform state list -id=sg-1234abcd`",
+    "A opção filtra a lista pelo ID do objeto real."
+   ],
+   [
+    "`terraform state show sg-1234abcd`",
+    "O `state show` espera um endereço do Terraform, e não um ID da nuvem."
+   ],
+   [
+    "`terraform import sg-1234abcd`",
+    "Importar serve para objetos fora do estado e exige também um endereço."
+   ],
+   [
+    "`terraform console -id=sg-1234abcd`",
+    "O console avalia expressões e não tem essa opção."
+   ]
+  ],
+  "resolver": "Você tem o ID e quer o endereço, o caminho inverso do usual. O filtro `-id` existe para isso.",
+  "executar": [
+   "Rode `terraform state list -id=sg-1234abcd`.",
+   "Com o endereço, rode `terraform state show ENDERECO`.",
+   "Procure o bloco correspondente no código."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Em um estado com centenas de recursos, como listar só os que pertencem ao módulo `rede`, incluindo os módulos dentro dele?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform state list module.rede`",
+    "O endereço de um módulo filtra seus recursos e os dos módulos internos."
+   ],
+   [
+    "`terraform state list -filter=rede`",
+    "Não há a opção `-filter`; o filtro é o próprio endereço."
+   ],
+   [
+    "`terraform state show module.rede`",
+    "O `state show` exige o endereço de um único recurso."
+   ],
+   [
+    "`terraform modules rede`",
+    "Esse comando lista declarações de módulos, sem os recursos do estado."
+   ]
+  ],
+  "resolver": "O `state list` aceita endereços como filtro. Usar o do módulo traz tudo o que está abaixo dele.",
+  "executar": [
+   "Rode `terraform state list` e veja os prefixos `module.`.",
+   "Rode `terraform state list module.rede`.",
+   "Para um recurso só, use `terraform state list TIPO.NOME`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um engenheiro quer ler no terminal todos os recursos do estado com seus atributos, em texto formatado para pessoas e com um só comando. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform show`",
+    "Sem indicar um arquivo, o comando apresenta o estado atual completo em formato legível."
+   ],
+   [
+    "`terraform state list`",
+    "Mostra apenas os endereços dos recursos, sem os atributos."
+   ],
+   [
+    "`terraform state show`",
+    "Exige o endereço de um recurso e mostra um de cada vez."
+   ],
+   [
+    "`terraform state pull`",
+    "Devolve o estado inteiro, mas em JSON bruto."
+   ]
+  ],
+  "resolver": "São três pistas: todos os recursos, com atributos e em formato legível. Só um dos comandos reúne as três.",
+  "executar": [
+   "Rode `terraform show`",
+   "Para percorrer uma saída longa, use `terraform show -no-color | less`",
+   "Para um único recurso, use `terraform state show ENDERECO`"
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Para acompanhar um pipeline, a equipe quer que os logs do Terraform tragam somente avisos e erros. Qual valor usar em `TF_LOG`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`WARN`",
+    "Esse nível inclui os avisos e o que é mais grave, ou seja, os erros."
+   ],
+   [
+    "`INFO`",
+    "Acrescenta mensagens informativas, que a equipe não quer."
+   ],
+   [
+    "`ERROR`",
+    "Traz só os erros e deixa os avisos de fora."
+   ],
+   [
+    "`DEBUG`",
+    "É um dos níveis mais detalhados e traria muito mais do que foi pedido."
+   ]
+  ],
+  "resolver": "Do mais ao menos detalhado, os níveis são `TRACE`, `DEBUG`, `INFO`, `WARN` e `ERROR`. Cada um inclui os mais graves.",
+  "executar": [
+   "Rode `export TF_LOG=WARN`",
+   "Se quiser um arquivo, rode `export TF_LOG_PATH=./terraform.log`",
+   "Rode `terraform plan` e compare com o nível `INFO`"
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "O recurso `aws_instance.web` já está no estado, ligado a uma máquina. Alguém roda `terraform import aws_instance.web` com o ID de outra máquina. O que acontece?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O comando falha, pois o endereço já tem um objeto",
+    "O Terraform pede que o objeto atual seja retirado do estado antes de importar para esse endereço."
+   ],
+   [
+    "O comando troca o objeto antigo pelo novo no estado",
+    "O import não sobrescreve uma associação existente."
+   ],
+   [
+    "O comando liga as duas máquinas ao mesmo endereço",
+    "Cada endereço de instância corresponde a um único objeto."
+   ],
+   [
+    "O comando destrói a máquina antiga e importa a nova",
+    "O import não destrói objetos reais."
+   ]
+  ],
+  "resolver": "A relação é de um objeto para cada endereço. Para gerenciar as duas máquinas, a segunda precisa de um endereço próprio.",
+  "executar": [
+   "Veja o ID atual com `terraform state show aws_instance.web`",
+   "Declare outro bloco, como `resource \"aws_instance\" \"web2\"`",
+   "Rode `terraform import aws_instance.web2 ID_DA_MAQUINA` e depois `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Alguém rodou `terraform state rm aws_s3_bucket.logs`, mas manteve o bloco `resource` no código. O que o próximo `terraform plan` propõe?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar o bucket, porque o Terraform não o conhece mais",
+    "A criação pode falhar, pois o bucket antigo ainda existe com o mesmo nome."
+   ],
+   [
+    "Destruir o bucket, porque ele foi retirado do estado",
+    "O Terraform só destrói objetos que estão no estado."
+   ],
+   [
+    "Importar o bucket, porque o nome é igual ao do código",
+    "Não há importação automática por coincidência de nome."
+   ],
+   [
+    "Nada, porque o bucket continua existindo na nuvem",
+    "O plano compara código e estado, e o estado não tem mais o bucket."
+   ]
+  ],
+  "resolver": "O comando faz o Terraform esquecer o objeto, sem apagá-lo. Como o código ainda o pede, ele planeja criá-lo.",
+  "executar": [
+   "Para voltar atrás, rode `terraform import aws_s3_bucket.logs NOME_DO_BUCKET`.",
+   "Para deixar de gerenciar, apague também o bloco do código.",
+   "Rode `terraform plan` e confirme que não há mudanças."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Antes de rodar `terraform state rm 'module.antigo'`, a equipe quer saber exatamente que instâncias seriam retiradas do estado. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acrescentar `-dry-run` ao comando",
+    "A opção lista o que corresponde ao endereço, sem retirar nada."
+   ],
+   [
+    "Acrescentar `-lock=false` ao comando",
+    "Isso desliga o bloqueio e executa a remoção de verdade."
+   ],
+   [
+    "Acrescentar `-backup=lista.txt` ao comando",
+    "Isso escolheria o arquivo de backup, mas a remoção seria feita."
+   ],
+   [
+    "Acrescentar `-refresh-only` ao comando",
+    "Essa opção é do plan e do apply, não dos comandos de estado."
+   ]
+  ],
+  "resolver": "O pedido é uma simulação. Os subcomandos `rm` e `mv` têm `-dry-run` para mostrar o alcance do endereço.",
+  "executar": [
+   "Rode `terraform state rm -dry-run 'module.antigo'`.",
+   "Confira a lista com `terraform state list module.antigo`.",
+   "Só então rode o comando sem a opção."
+  ]
+ }
+]

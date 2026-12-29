@@ -1,0 +1,768 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "A equipe de campo deixou de preencher o formulário de segurança do trabalho. Em conversa, os técnicos contam que o formulário tem 14 páginas e leva 40 minutos por turno. Qual é a melhor resposta do gerente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Retomar o registro já e simplificar o formulário com a área de segurança",
+    "Restabelece o controle e remove a causa do descumprimento."
+   ],
+   [
+    "Suspender o formulário até que a área de segurança crie um mais curto",
+    "Deixaria a equipe sem controle de segurança nesse intervalo."
+   ],
+   [
+    "Preencher os formulários atrasados no escritório para regularizar os registros",
+    "Criar registros depois, sem verificação, é falsificar evidência."
+   ],
+   [
+    "Aplicar advertência aos técnicos e manter o formulário atual sem alteração",
+    "Pune o efeito e mantém a causa, que deve se repetir."
+   ]
+  ],
+  "resolver": "Há duas necessidades: voltar a cumprir agora e tratar por que o processo é evitado. Só uma opção cobre ambas.",
+  "executar": [
+   "Retome o preenchimento no próximo turno.",
+   "Reúna técnicos e a área de segurança para cortar campos repetidos.",
+   "Verifique em duas semanas se a adesão melhorou."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Você herdou um projeto de equipamento médico na metade da execução. Não há registro de quais exigências regulatórias foram atendidas. O que fazer primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conduzir uma análise de lacunas entre as exigências e o que já foi feito",
+    "Mostra a situação real e orienta as correções necessárias."
+   ],
+   [
+    "Seguir o plano e verificar as exigências no pedido de registro do produto",
+    "Uma falha descoberta no fim pode invalidar meses de trabalho."
+   ],
+   [
+    "Reiniciar o projeto para garantir que todas as exigências sejam atendidas",
+    "Descarta trabalho possivelmente válido sem ter um diagnóstico."
+   ],
+   [
+    "Pedir ao gerente anterior uma confirmação de que tudo estava em ordem",
+    "Uma lembrança pessoal não substitui a verificação das evidências."
+   ]
+  ],
+  "resolver": "Sem dados sobre a conformidade atual, a primeira ação é diagnosticar: exigido, atendido, faltante.",
+  "executar": [
+   "Obtenha a lista de exigências com a área regulatória.",
+   "Compare cada item com as evidências existentes.",
+   "Priorize as lacunas por consequência e inclua as correções no plano."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A empresa passou a divulgar as emissões de carbono de seus projetos, e o cliente exige esses dados no contrato. Seu projeto está em planejamento. Como tratar a exigência?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Incluir a coleta de emissões no plano, com método, frequência e responsável",
+    "A exigência de sustentabilidade é um requisito e precisa ser planejada desde o início."
+   ],
+   [
+    "Estimar as emissões no encerramento, a partir do total gasto pelo projeto",
+    "Sem coleta durante o trabalho, os dados seriam pouco confiáveis."
+   ],
+   [
+    "Tratar o assunto como ação de marketing, sem relação com o escopo do projeto",
+    "O contrato torna os dados uma obrigação, não uma divulgação opcional."
+   ],
+   [
+    "Comprar créditos de carbono para que a coleta dos dados deixe de ser exigida",
+    "Compensar emissões não substitui a obrigação de medi-las e informá-las."
+   ]
+  ],
+  "resolver": "Sustentabilidade aparece aqui como requisito de conformidade contratual. Requisitos são planejados, medidos e comprovados.",
+  "executar": [
+   "Confirme com o cliente o método de cálculo aceito.",
+   "Atribua responsável e frequência de coleta.",
+   "Inclua o dado no relatório periódico do projeto."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Ao receber um lote de cabos, a equipe percebe que a certificação obrigatória do fabricante venceu há dois meses. Parte do lote anterior já foi instalada. O que fazer imediatamente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Isolar o lote novo e verificar a situação do material que já foi instalado",
+    "Contém o problema e dimensiona a exposição existente."
+   ],
+   [
+    "Instalar o lote novo e solicitar ao fabricante a renovação do certificado",
+    "Amplia o uso de material sem a certificação obrigatória."
+   ],
+   [
+    "Remover todo o cabo instalado antes de fazer qualquer outra verificação",
+    "O lote anterior pode ter sido fabricado com certificação válida."
+   ],
+   [
+    "Testar uma amostra do lote na obra e usar o resultado como certificação",
+    "Um teste próprio não substitui a certificação que a norma exige."
+   ]
+  ],
+  "resolver": "Diante de possível não conformidade, primeiro contenha e avalie a extensão; depois escolha a correção.",
+  "executar": [
+   "Separe e identifique o lote como não liberado.",
+   "Compare a data de fabricação do lote instalado com a validade do certificado.",
+   "Registre a não conformidade e acione o fornecedor."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto em um hospital precisa manter a equipe dentro das regras de privacidade durante os 18 meses de execução. Quais métodos ajudam a sustentar a conformidade ao longo do trabalho? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Auditorias internas periódicas com tratamento dos desvios encontrados",
+    "Verificam a prática real e provocam correções."
+   ],
+   [
+    "Treinamento na entrada de cada pessoa, com reforço ao longo do projeto",
+    "Mantém o conhecimento mesmo com a troca de integrantes."
+   ],
+   [
+    "Assinatura de um termo único, no início, por todos os gerentes de área",
+    "Um ato isolado não sustenta a prática por 18 meses."
+   ],
+   [
+    "Verificação concentrada no último mês, com toda a documentação reunida",
+    "Descobre os desvios quando já não há tempo de corrigi-los."
+   ],
+   [
+    "Restrição do assunto à área jurídica, para não distrair a equipe do projeto",
+    "Quem manipula os dados precisa conhecer as regras."
+   ]
+  ],
+  "resolver": "A pista é \"durante os 18 meses\": servem os métodos contínuos, que mantêm conhecimento e verificam a prática.",
+  "executar": [
+   "Marque auditorias trimestrais no cronograma.",
+   "Inclua o treinamento na lista de entrada de novos integrantes.",
+   "Acompanhe os desvios até o encerramento."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O patrocinador pergunta por que gastar R$ 200 mil para atender a uma norma ambiental, se a multa prevista é de R$ 150 mil. Qual análise o gerente deve apresentar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As consequências completas: embargo, danos, reputação e responsabilidade legal, além da multa",
+    "A multa é só uma parte do efeito, e a norma continua obrigatória."
+   ],
+   [
+    "A comparação direta entre os dois valores, que mostra economia de R$ 50 mil se a multa for paga",
+    "Reduz a obrigação legal a uma conta e ignora os outros efeitos."
+   ],
+   [
+    "A probabilidade de fiscalização, para calcular quanto a multa custaria em média à empresa",
+    "Trata a chance de ser flagrado como justificativa para descumprir."
+   ],
+   [
+    "A opção de dividir os R$ 200 mil com o fornecedor, para que o custo fique abaixo da multa",
+    "Discute quem paga sem responder sobre as consequências do descumprimento."
+   ]
+  ],
+  "resolver": "Analisar o descumprimento vai além da multa. E o cumprimento de norma obrigatória não depende de ela ser mais barata que a sanção.",
+  "executar": [
+   "Liste efeitos legais, operacionais, ambientais e de reputação.",
+   "Peça ao jurídico a descrição das sanções possíveis.",
+   "Apresente o custo de cumprir ao lado do quadro completo."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A licença ambiental da obra atrasou 30 dias, e o terreno já está preparado. O construtor sugere iniciar as fundações porque \"a licença certamente vai sair\". Qual é a melhor decisão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adiar as fundações e antecipar atividades que não dependam da licença",
+    "Respeita a exigência e usa o tempo de espera de modo produtivo."
+   ],
+   [
+    "Iniciar as fundações e parar apenas se o órgão ambiental fizer vistoria",
+    "Assume conscientemente uma infração na expectativa de não ser visto."
+   ],
+   [
+    "Iniciar as fundações e registrar a falta da licença como risco aceito",
+    "Descumprir uma exigência legal não é um risco que o projeto possa aceitar."
+   ],
+   [
+    "Parar todas as atividades do projeto até que a licença seja concedida",
+    "Interrompe também o trabalho permitido e amplia o atraso."
+   ]
+  ],
+  "resolver": "A licença é condição para as fundações, não para todo o projeto. Replaneje o que é permitido e não avance no que não é.",
+  "executar": [
+   "Separe as atividades que dependem da licença das demais.",
+   "Consulte o órgão sobre pendências e prazo.",
+   "Atualize o cronograma e comunique o impacto ao patrocinador."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Três semanas após a entrada em produção, a equipe descobre que o sistema não registra um consentimento exigido por lei. O product owner sugere corrigir em silêncio na próxima versão. O que o gerente deve fazer? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Comunicar a área de conformidade e avaliar o alcance",
+    "Quem responde pela obrigação precisa saber e decidir sobre notificações."
+   ],
+   [
+    "Priorizar a correção e guardar as evidências do caso",
+    "A falha legal passa à frente de outros itens e precisa ser demonstrável."
+   ],
+   [
+    "Corrigir na próxima versão e só comunicar se algum cliente reclamar",
+    "Oculta uma não conformidade com possível dever de notificação."
+   ],
+   [
+    "Desligar o sistema por prazo indeterminado, antes de avaliar o alcance",
+    "Pode ser desproporcional sem saber quantas pessoas foram afetadas."
+   ],
+   [
+    "Registrar a falha como melhoria no fim do backlog, para ser tratada depois",
+    "Uma exigência legal descumprida não é melhoria de baixa prioridade."
+   ]
+  ],
+  "resolver": "Não conformidade já ocorrida exige transparência, avaliação de alcance e correção prioritária, nesta ordem.",
+  "executar": [
+   "Avise a área de conformidade no mesmo dia.",
+   "Levante quantos registros foram afetados e desde quando.",
+   "Coloque a correção no topo do backlog e guarde as evidências."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um diretor do cliente liga para uma desenvolvedora e pede a inclusão de um novo relatório em um projeto preditivo com linha de base aprovada. Ela pergunta ao gerente o que fazer. Qual é a orientação correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Registrar o pedido e avaliar seu impacto antes de encaminhá-lo para decisão",
+    "O controle de mudanças começa por registro e análise."
+   ],
+   [
+    "Desenvolver o relatório nas horas livres, já que ele não altera os custos",
+    "Mesmo sem custo aparente, há efeito em escopo, testes e manutenção."
+   ],
+   [
+    "Recusar o pedido, pois a linha de base aprovada não pode mais ser alterada",
+    "A linha de base pode mudar por meio do processo formal."
+   ],
+   [
+    "Atualizar a linha de base e informar o diretor da nova data de entrega",
+    "A atualização só ocorre depois da aprovação da mudança."
+   ]
+  ],
+  "resolver": "Com linha de base aprovada, nenhum pedido vai direto para a execução nem é negado sem análise: ele entra no processo.",
+  "executar": [
+   "Registre a solicitação com autor, motivo e data.",
+   "Analise efeitos em escopo, prazo, custo, qualidade e risco.",
+   "Encaminhe à instância que tem alçada para decidir."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Dois pedidos de mudança aguardam decisão: um reduz a espessura de uma peça; o outro aumenta a carga que ela deve suportar. Cada análise de impacto, feita em separado, concluiu que o pedido é viável. O que o gerente deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pedir uma análise conjunta, já que um pedido afeta a viabilidade do outro",
+    "Mudanças que se influenciam precisam ser avaliadas em conjunto."
+   ],
+   [
+    "Encaminhar os dois para aprovação, já que cada um foi considerado viável",
+    "A viabilidade isolada não garante que os dois funcionem juntos."
+   ],
+   [
+    "Aprovar apenas o primeiro pedido que chegou e rejeitar o outro sem análise",
+    "A ordem de chegada não indica qual mudança traz mais valor."
+   ],
+   [
+    "Implementar os dois em sequência e verificar depois se a peça suporta a carga",
+    "Descobre a incompatibilidade tarde, com possível risco à segurança."
+   ]
+  ],
+  "resolver": "Peça mais fina e carga maior puxam em sentidos opostos. A integração das análises revela o conflito antes da decisão.",
+  "executar": [
+   "Procure no registro de mudanças outros pedidos sobre o mesmo componente.",
+   "Solicite à engenharia o cálculo com as duas alterações.",
+   "Leve ao comitê as combinações viáveis e a recomendação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O comitê rejeitou a mudança solicitada pela gerente de vendas. Ela só soube disso um mês depois, por um colega, e ficou irritada. O que deixou de ser feito?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Registrar a decisão e informar a solicitante, com o motivo",
+    "A situação de cada pedido deve ser comunicada, inclusive quando é negado."
+   ],
+   [
+    "Convidar a solicitante para votar na reunião do comitê",
+    "Quem solicita pode explicar o pedido, mas não precisa votar."
+   ],
+   [
+    "Implementar uma versão reduzida do pedido como cortesia",
+    "Seria executar uma mudança que foi rejeitada."
+   ],
+   [
+    "Reapresentar o pedido ao comitê até obter a aprovação",
+    "A rejeição é uma decisão válida, salvo fato novo."
+   ]
+  ],
+  "resolver": "O processo não termina na decisão: o status da mudança precisa chegar a quem pediu e a quem é afetado.",
+  "executar": [
+   "Atualize o registro de mudanças com decisão e motivo.",
+   "Informe a solicitante em até um ou dois dias.",
+   "Explique como reapresentar o pedido se surgirem novos dados."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Durante uma revisão, o gerente descobre que um técnico já alterou o layout da fábrica a pedido de um supervisor, sem nenhuma aprovação. A alteração parece útil. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Documentar a alteração, analisar seus efeitos e submetê-la à decisão formal",
+    "A mudança precisa ser avaliada mesmo já feita; o resultado decide se fica."
+   ],
+   [
+    "Manter a alteração, porque o resultado é útil, e alertar o técnico em particular",
+    "Legitima o desvio do processo e deixa efeitos sem avaliação."
+   ],
+   [
+    "Mandar desfazer a alteração de imediato, antes de qualquer análise de efeitos",
+    "Desfazer também tem custo e risco e deve ser uma decisão informada."
+   ],
+   [
+    "Incluir a alteração na linha de base, sem registro, para alinhar os documentos",
+    "Esconde a mudança e compromete a rastreabilidade."
+   ]
+  ],
+  "resolver": "A utilidade aparente não dispensa avaliação. Traga a mudança para dentro do processo e corrija a causa do desvio.",
+  "executar": [
+   "Registre o que foi alterado, por quem e quando.",
+   "Avalie segurança, custo e dependências.",
+   "Reforce com a equipe e com os supervisores o canal de pedidos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto híbrido fabrica um equipamento de forma preditiva e desenvolve seu software de forma adaptativa. Um cliente pede duas alterações: um sensor maior no equipamento e a mudança da ordem de duas funções no software. Como tratar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sensor pelo controle formal de mudanças; ordem das funções pelo product owner",
+    "Cada parte segue o mecanismo de mudança da sua abordagem."
+   ],
+   [
+    "As duas pelo comitê de mudanças, para manter um processo único no projeto",
+    "Burocratiza a reordenação do backlog, que é parte normal do trabalho adaptativo."
+   ],
+   [
+    "As duas pelo product owner, já que o projeto possui um backlog priorizado",
+    "O sensor afeta a linha de base do equipamento e exige controle formal."
+   ],
+   [
+    "Sensor pelo product owner; ordem das funções pelo controle formal de mudanças",
+    "Inverte os mecanismos de cada parte do projeto."
+   ]
+  ],
+  "resolver": "Separe o que afeta linha de base do que é priorização de backlog. No híbrido, os dois mecanismos convivem.",
+  "executar": [
+   "Descreva no plano que tipos de mudança seguem cada caminho.",
+   "Avalie se o sensor maior afeta o software e registre a dependência.",
+   "Informe o cliente sobre o andamento dos dois pedidos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um servidor essencial falhou, e a troca urgente precisa ocorrer em duas horas. O comitê de mudanças só se reúne amanhã. O plano prevê um procedimento para mudanças de emergência. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Seguir o procedimento de emergência e documentar tudo logo em seguida",
+    "O caminho previsto permite agir rápido sem perder o controle."
+   ],
+   [
+    "Aguardar a reunião de amanhã, pois toda mudança exige o comitê completo",
+    "O próprio plano prevê uma via para casos urgentes."
+   ],
+   [
+    "Trocar o servidor sem registro, porque a operação não pode esperar",
+    "A urgência não dispensa a autorização prevista nem o registro."
+   ],
+   [
+    "Pedir ao fornecedor que decida, já que ele conhece melhor o equipamento",
+    "O fornecedor não tem autoridade sobre as mudanças do projeto."
+   ]
+  ],
+  "resolver": "A existência de um procedimento de emergência é a pista. Ele define quem autoriza rápido e o que se registra depois.",
+  "executar": [
+   "Contate o decisor indicado para emergências.",
+   "Execute a troca com um plano de reversão.",
+   "Complete o registro e leve o caso à próxima reunião do comitê."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma bomba já instalada e em teste vibra fora da especificação e precisa de conserto. A equipe também propõe trocar o óleo com mais frequência nas demais bombas, para que não apresentem o problema. Como classificar as duas ações?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reparo de defeito na primeira e ação preventiva na segunda",
+    "Uma corrige o componente não conforme; a outra evita ocorrência futura."
+   ],
+   [
+    "Ação preventiva na primeira e reparo de defeito na segunda",
+    "A classificação está invertida: o defeito já existe na primeira bomba."
+   ],
+   [
+    "Ação corretiva na primeira e atualização de escopo na segunda",
+    "A troca de óleo não acrescenta entregas; ela previne falhas."
+   ],
+   [
+    "Reparo de defeito em ambas, porque todas são bombas iguais",
+    "As demais ainda não apresentam defeito a reparar."
+   ]
+  ],
+  "resolver": "Pergunte se o problema já existe naquele item. Se existe, é reparo do defeito; se ainda pode ocorrer, é prevenção.",
+  "executar": [
+   "Registre o defeito com a medição de vibração.",
+   "Abra a ação preventiva com a nova frequência de troca.",
+   "Acompanhe a vibração das bombas para verificar o efeito."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A montagem usou a revisão C de um desenho, mas a revisão D estava aprovada havia uma semana. A mudança seguiu todas as etapas de aprovação. Que prática falhou?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A gestão de configuração, que controla as versões em uso",
+    "Ela garante que todos trabalhem com a versão vigente."
+   ],
+   [
+    "A análise de impacto, que estima os efeitos da mudança",
+    "A mudança foi analisada e aprovada corretamente."
+   ],
+   [
+    "A validação de escopo, que obtém o aceite das entregas",
+    "O aceite ocorre depois da entrega e não controla versões de desenho."
+   ],
+   [
+    "A coleta de requisitos, que define o que será entregue",
+    "O requisito correto já estava na revisão D."
+   ]
+  ],
+  "resolver": "A decisão foi correta, mas a versão errada chegou ao campo. Isso é controle de versões, papel da gestão de configuração.",
+  "executar": [
+   "Recolha ou invalide as cópias da revisão C.",
+   "Mantenha um único local com as versões vigentes.",
+   "Exija a conferência da revisão antes de iniciar cada montagem."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um pedido de mudança chegou com a frase \"impacto: baixo\" e nenhuma outra informação. O que deve ser acrescentado para que o comitê decida bem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Os efeitos estimados em prazo, custo, qualidade e risco",
+    "São a base para comparar o benefício com o custo da mudança."
+   ],
+   [
+    "As alternativas consideradas, inclusive a de não mudar",
+    "Permitem ao comitê escolher, e não apenas aceitar ou negar."
+   ],
+   [
+    "A assinatura de todos os integrantes da equipe do projeto",
+    "A adesão unânime não informa o impacto da mudança."
+   ],
+   [
+    "O histórico de pedidos que o solicitante já fez ao projeto",
+    "O pedido deve ser avaliado pelo mérito, não pelo autor."
+   ],
+   [
+    "A nova linha de base, já substituída nos planos oficiais",
+    "Só se substitui a linha de base depois da aprovação."
+   ]
+  ],
+  "resolver": "Decidir exige saber o efeito da mudança e as opções existentes. O restante é burocracia ou etapa posterior.",
+  "executar": [
+   "Use um formulário curto com campos para cada tipo de efeito.",
+   "Consulte os responsáveis pelas áreas afetadas.",
+   "Inclua a recomendação e a consequência de não mudar."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma lei recém-publicada obriga o produto a oferecer um aviso em áudio. A mudança é inevitável. O product owner e o gerente, em um projeto com contrato de data fixa, querem saber se ela precisa de análise. Qual é a resposta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sim: a obrigação define o quê, mas é preciso avaliar como, quando e a que custo",
+    "A análise orienta a forma de atender e o ajuste dos compromissos."
+   ],
+   [
+    "Não: como não pode ser rejeitada, ela deve ser implementada sem registro nem análise",
+    "Sem análise, os efeitos em prazo e custo aparecem de surpresa."
+   ],
+   [
+    "Sim: se o custo for alto demais, o comitê do projeto poderá optar por rejeitá-la",
+    "O comitê não pode decidir pelo descumprimento de uma lei."
+   ],
+   [
+    "Não: a lei é posterior ao contrato, então o produto está dispensado da exigência",
+    "A data do contrato não isenta, por si só, um produto que está para ser lançado."
+   ]
+  ],
+  "resolver": "Mudança obrigatória não dispensa planejamento. O que se decide é a melhor maneira de cumprir e o que ajustar.",
+  "executar": [
+   "Confirme com o jurídico o prazo e o alcance da lei.",
+   "Estime duas formas de atender.",
+   "Leve o ajuste de escopo, prazo ou custo à aprovação e atualize o contrato, se for o caso."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Em quatro meses, uma única área do cliente apresentou 23 pedidos de mudança, todos sobre o mesmo módulo. Cada pedido foi bem tratado. O que o gerente deveria investigar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Se as necessidades dessa área foram bem entendidas no início",
+    "A concentração sugere uma falha na origem dos requisitos."
+   ],
+   [
+    "Se a área do cliente deveria perder o direito de pedir mudanças",
+    "Restringe a voz do cliente sem tratar a causa."
+   ],
+   [
+    "Se o comitê poderia analisar os pedidos com maior velocidade",
+    "A velocidade não reduz a causa de tantos pedidos."
+   ],
+   [
+    "Se os pedidos restantes caberiam no orçamento do projeto",
+    "Trata o efeito financeiro, não o motivo da repetição."
+   ]
+  ],
+  "resolver": "O padrão importa mais que cada pedido. Muitos pedidos no mesmo ponto indicam requisito mal compreendido.",
+  "executar": [
+   "Classifique os 23 pedidos por motivo.",
+   "Faça uma sessão com a área usando protótipo ou exemplos reais.",
+   "Ajuste os requisitos do módulo em uma única revisão."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Nenhuma das 30 pequenas mudanças aprovadas pelo gerente passou de meio dia de trabalho. Mesmo assim, o projeto está 12 dias atrasado sem outra causa aparente. Que controle faltou?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acompanhar o efeito acumulado das mudanças sobre a linha de base",
+    "Mudanças pequenas somadas consumiram o prazo sem alarme."
+   ],
+   [
+    "Exigir aprovação do patrocinador para qualquer mudança solicitada",
+    "Sobrecarrega o patrocinador; um limite acumulado resolve melhor."
+   ],
+   [
+    "Proibir mudanças depois que a linha de base tiver sido aprovada",
+    "Impede também as mudanças que trazem benefício."
+   ],
+   [
+    "Arredondar para um dia cada mudança, a fim de criar uma folga",
+    "Distorce as estimativas e não mostra o total consumido."
+   ]
+  ],
+  "resolver": "Até 30 vezes meio dia são 15 dias. Individualmente pequenas, as mudanças têm efeito conjunto relevante.",
+  "executar": [
+   "Some os efeitos no registro de mudanças.",
+   "Defina um limite acumulado que exija escalonamento.",
+   "Mostre o total em cada relatório de status."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Em um contrato de preço fixo, o fornecedor afirma que uma alteração pedida verbalmente pelo seu analista custará 10% a mais e já começou a executá-la. O que o gerente deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tratar o caso pelo controle de mudanças do contrato, com área de compras",
+    "Só uma alteração formal, por quem tem autoridade, muda escopo e preço."
+   ],
+   [
+    "Pagar os 10%, já que o pedido partiu de alguém da equipe do projeto",
+    "O analista não tinha autoridade para alterar o contrato."
+   ],
+   [
+    "Recusar qualquer conversa, pois contratos de preço fixo não admitem mudanças",
+    "Contratos de preço fixo podem ser alterados por acordo formal."
+   ],
+   [
+    "Compensar o fornecedor em outro contrato, para evitar alterar o atual",
+    "Oculta a mudança e mistura obrigações de contratos distintos."
+   ]
+  ],
+  "resolver": "Pedido verbal não altera contrato. Avalie e formalize, ou interrompa, pelo mecanismo contratual.",
+  "executar": [
+   "Peça ao fornecedor que suspenda a alteração até a decisão.",
+   "Avalie necessidade, preço e prazo com compras.",
+   "Formalize um aditivo ou registre a recusa e oriente a equipe sobre pedidos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um engenheiro descobriu como fazer sua tarefa em menos tempo, sem alterar a entrega, o custo, os requisitos ou outras tarefas. Ele pergunta se precisa abrir um pedido de mudança. Qual é a melhor resposta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não precisa; pode adotar o método e compartilhar o ganho com a equipe",
+    "Sem efeito em linha de base ou em terceiros, a decisão é da equipe."
+   ],
+   [
+    "Precisa, porque toda alteração no modo de trabalho deve passar pelo comitê",
+    "O controle formal protege linhas de base, não cada detalhe de execução."
+   ],
+   [
+    "Não precisa, mas deve esconder o ganho para usá-lo como folga pessoal",
+    "Ocultar ganhos prejudica a transparência e o planejamento."
+   ],
+   [
+    "Precisa, e deve manter o método antigo até o encerramento do projeto",
+    "Desperdiça uma melhoria sem risco aparente."
+   ]
+  ],
+  "resolver": "Verifique o que a mudança afeta. Se nada controlado é alterado, prevalece a autonomia da equipe.",
+  "executar": [
+   "Confirme que requisitos e tarefas vizinhas não mudam.",
+   "Adote o método e atualize a previsão da tarefa.",
+   "Mostre a técnica aos colegas na próxima reunião."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma mudança aprovada prometia reduzir em 15% o tempo de montagem. Ela foi implementada há um mês. Qual atividade completa o ciclo de controle dessa mudança?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Verificar se foi executada como aprovada e se o ganho apareceu",
+    "Confirma a implementação correta e o resultado esperado."
+   ],
+   [
+    "Aprovar novamente a mudança, agora com os dados reais do mês",
+    "A aprovação já ocorreu; falta verificar, não aprovar outra vez."
+   ],
+   [
+    "Arquivar o pedido, porque a implementação encerra o processo",
+    "Sem verificação, ninguém sabe se a mudança funcionou."
+   ],
+   [
+    "Solicitar outra mudança que eleve a meta de redução para 20%",
+    "Propõe nova meta sem conhecer o resultado da anterior."
+   ]
+  ],
+  "resolver": "Implementar não é o fim. É preciso conferir se foi feito conforme aprovado e se trouxe o efeito prometido.",
+  "executar": [
+   "Meça o tempo médio de montagem antes e depois.",
+   "Compare com os 15% prometidos.",
+   "Encerre o pedido ou abra uma ação se o ganho não aparecer."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um participante importante sugere, na revisão de uma iteração, uma função que mudaria o objetivo da versão já combinada com o patrocinador. O backlog é flexível. O que o product owner e o gerente devem fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar a troca e levá-la ao patrocinador, porque ela altera o objetivo da versão",
+    "O backlog é flexível, mas o compromisso com o patrocinador não muda sozinho."
+   ],
+   [
+    "Incluir a função na próxima iteração, porque no trabalho ágil o escopo é livre",
+    "A flexibilidade do backlog não autoriza alterar metas acordadas sem consulta."
+   ],
+   [
+    "Recusar a sugestão, porque o objetivo da versão foi combinado com o patrocinador",
+    "Descarta uma ideia talvez valiosa sem avaliá-la."
+   ],
+   [
+    "Fazer a função em paralelo, com horas extras, para manter também o objetivo atual",
+    "Sobrecarrega a equipe e evita a decisão de prioridade."
+   ]
+  ],
+  "resolver": "Diferencie detalhe de backlog de objetivo da versão. Mudança no objetivo volta para quem firmou o compromisso.",
+  "executar": [
+   "Registre a sugestão no backlog com seu benefício esperado.",
+   "Mostre o que sairia da versão para ela entrar.",
+   "Obtenha a decisão do patrocinador e atualize o roteiro do produto."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma alteração no projeto elétrico foi aprovada. A equipe de compras não soube e adquiriu o cabo antigo. O que evitaria a repetição desse tipo de falha?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Identificar, em cada mudança, as áreas afetadas e confirmar que foram avisadas",
+    "A comunicação dirigida garante que cada área ajuste seu trabalho."
+   ],
+   [
+    "Enviar todas as mudanças a todos os funcionários da empresa por e-mail",
+    "O excesso de mensagens faz com que as relevantes se percam."
+   ],
+   [
+    "Pedir à área de compras que consulte o comitê antes de cada aquisição",
+    "Cria um gargalo e transfere a responsabilidade a quem não foi avisado."
+   ],
+   [
+    "Reduzir a quantidade de mudanças aprovadas até o fim do projeto elétrico",
+    "Diminui a exposição, mas a falha voltaria na próxima mudança."
+   ]
+  ],
+  "resolver": "A mudança foi aprovada, mas não chegou a quem precisava agir. A análise de impacto deve listar também quem avisar.",
+  "executar": [
+   "Inclua no pedido o campo \"áreas afetadas\".",
+   "Avise cada área e peça confirmação.",
+   "Só libere a implementação depois das confirmações."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O registro de riscos previa a possível falta de um especialista em soldagem, com resposta definida. Hoje ele pediu demissão. O que o gerente deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Passar o caso ao registro de problemas e executar a resposta planejada",
+    "O risco se concretizou; agora é um problema a ser tratado."
+   ],
+   [
+    "Aumentar para 100% a probabilidade do risco e continuar monitorando",
+    "O evento já ocorreu; monitorar não resolve a falta do especialista."
+   ],
+   [
+    "Abrir um novo risco sobre a contratação e aguardar a próxima revisão",
+    "A situação exige ação agora, não outra previsão."
+   ],
+   [
+    "Encerrar o risco no registro, porque ele já não pode mais ser evitado",
+    "Encerrar sem agir deixa o impacto sem tratamento."
+   ]
+  ],
+  "resolver": "Risco é incerteza; problema é fato presente. A demissão ocorreu, então a resposta prevista é acionada e acompanhada como problema.",
+  "executar": [
+   "Registre o problema com responsável e prazo.",
+   "Acione a resposta prevista, como o soldador substituto.",
+   "Atualize o registro de riscos e informe os afetados."
+  ]
+ }
+]

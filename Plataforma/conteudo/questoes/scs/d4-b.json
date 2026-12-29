@@ -1,0 +1,859 @@
+[
+  {
+    "dominio": 4,
+    "enunciado": "Um workflow do GitHub Actions assumia uma função do IAM por OIDC sem problemas. Depois que o time configurou o job para usar um GitHub Environment chamado `producao`, `AssumeRoleWithWebIdentity` passou a retornar acesso negado. A confiança exige `sub` igual a `repo:acme/loja:ref:refs/heads/main`. Qual é a causa?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O valor de `sub` mudou para `repo:acme/loja:environment:producao`",
+        "Quando o job usa um environment, o GitHub troca a referência da branch pelo ambiente no `sub`."
+      ],
+      [
+        "O valor de `aud` mudou para `producao` no token emitido pelo GitHub",
+        "O público vem da ação que pede o token e não muda por causa do environment."
+      ],
+      [
+        "O certificado do GitHub expirou e a impressão digital no IAM ficou inválida",
+        "Isso afetaria todos os workflows, e não só o job que ganhou um environment."
+      ],
+      [
+        "A função precisa de `sts:TagSession` para receber o nome do ambiente como tag",
+        "O environment não vira tag de sessão no OIDC do GitHub."
+      ]
+    ],
+    "resolver": "O que mudou foi o environment, e a condição compara o `sub` de forma exata. Ajuste a condição ao novo formato em vez de liberar com curinga.",
+    "executar": [
+      "No CloudTrail, abra o evento `AssumeRoleWithWebIdentity` com erro e leia `userIdentity.userName`, que traz o `sub`.",
+      "Atualize a condição para `repo:acme/loja:environment:producao`.",
+      "Proteja o environment no GitHub com aprovação e branches permitidas."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma analista teve a conta apagada por engano no provedor de identidade externo e recriada com o mesmo nome. O SCIM a recriou no IAM Identity Center, e o nome dela continua aparecendo na atribuição da conta Financeiro, mas o acesso falha. Como resolver?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Remover a atribuição antiga e atribuir de novo a usuária ao conjunto de permissões",
+        "A atribuição aponta para o identificador interno antigo; recriá-la passa a usar o novo."
+      ],
+      [
+        "Provisionar novamente o conjunto de permissões na conta Financeiro",
+        "Atualiza a função na conta, mas a atribuição continua ligada ao identificador que não existe mais."
+      ],
+      [
+        "Pedir à usuária que registre de novo o dispositivo de MFA",
+        "O login funciona; o que falha é a autorização na conta."
+      ],
+      [
+        "Gerar um novo token de acesso SCIM e reiniciar a sincronização",
+        "A sincronização está funcionando, pois a usuária foi recriada."
+      ]
+    ],
+    "resolver": "Mesmo nome, outro identificador interno. O console mostra o nome, mas a permissão ainda referencia a identidade apagada.",
+    "executar": [
+      "Compare o `UserId` com `aws identitystore list-users --identity-store-id ID`.",
+      "Liste as atribuições com `aws sso-admin list-account-assignments --instance-arn ARN --account-id CONTA --permission-set-arn ARN_PS`.",
+      "Remova e recrie a atribuição, de preferência por grupo."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "No IAM Identity Center, um conjunto de permissões que referencia a política gerenciada pelo cliente `LeituraFaturas` foi atribuído com sucesso à conta A, mas a atribuição à conta B falha. O que explica o erro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A política `LeituraFaturas` não existe na conta B com o mesmo nome e caminho",
+        "O Identity Center só referencia a política; ela precisa ser criada antes em cada conta de destino."
+      ],
+      [
+        "A conta B não tem um provedor de identidade SAML criado manualmente pelo administrador",
+        "O próprio Identity Center cria o provedor necessário nas contas."
+      ],
+      [
+        "A política `LeituraFaturas` tem permissões diferentes nas contas A e B",
+        "O conteúdo pode variar entre contas sem impedir a atribuição."
+      ],
+      [
+        "Conjuntos de permissões aceitam só políticas gerenciadas pela AWS e políticas em linha",
+        "Eles aceitam também políticas gerenciadas pelo cliente e limites de permissões."
+      ]
+    ],
+    "resolver": "Políticas gerenciadas pelo cliente não são copiadas pelo Identity Center. Se faltar em uma conta, o provisionamento falha exatamente nela.",
+    "executar": [
+      "Na conta B, rode `aws iam list-policies --scope Local --query \"Policies[?PolicyName=='LeituraFaturas']\"`.",
+      "Distribua a política a todas as contas com CloudFormation StackSets.",
+      "Repita a atribuição e acompanhe com `aws sso-admin list-account-assignment-creation-status --instance-arn ARN`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Após migrar o IAM Identity Center para um provedor SAML externo, parte dos usuários recebe `An unexpected error has occurred` ao entrar. Os usuários já existem no Identity Center. Nos que falham, o nome de usuário é a matrícula, e o provedor envia o e-mail no NameID. Qual é a correção?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Fazer o valor do NameID coincidir exatamente com o nome de usuário no Identity Center",
+        "A correspondência é feita pelo nome de usuário, e não pelo atributo de e-mail."
+      ],
+      [
+        "Ativar a criação automática de usuários no primeiro login SAML",
+        "O Identity Center não cria usuários no momento do login federado."
+      ],
+      [
+        "Preencher o atributo de e-mail desses usuários com o mesmo valor enviado no NameID",
+        "O e-mail não é usado na correspondência de entrada, então a falha continuaria."
+      ],
+      [
+        "Ativar a criptografia das asserções SAML no provedor de identidade",
+        "O Identity Center não aceita asserções criptografadas, o que pioraria o quadro."
+      ]
+    ],
+    "resolver": "Compare o que chega na asserção com o nome de usuário cadastrado. Quem tem a matrícula como nome nunca vai casar com um NameID de e-mail.",
+    "executar": [
+      "No CloudTrail, filtre pelo evento `ExternalIdPDirectoryLogin` e veja os erros.",
+      "No provedor, ajuste o mapeamento SCIM de `userName` para o mesmo atributo usado no NameID.",
+      "Sincronize e teste com um usuário que falhava."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um administrador da conta de Desenvolvimento tenta acrescentar uma permissão à função `AWSReservedSSO_Dev_1a2b3c` no console do IAM e recebe `Cannot perform the operation on the protected role`. Como conceder a permissão corretamente?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Alterar o conjunto de permissões correspondente no IAM Identity Center e provisioná-lo de novo",
+        "Essas funções são criadas e mantidas pelo serviço; a mudança nasce no conjunto de permissões."
+      ],
+      [
+        "Assumir a função raiz da conta de Desenvolvimento e editar a política em linha",
+        "A proteção impede a edição por qualquer principal da conta."
+      ],
+      [
+        "Remover a política de confiança da função para liberar a edição das permissões",
+        "A política de confiança também é protegida."
+      ],
+      [
+        "Pedir ao time de Organizations a retirada da SCP que protege a função",
+        "A mensagem vem da proteção do próprio serviço, e não de uma SCP."
+      ]
+    ],
+    "resolver": "O prefixo `AWSReservedSSO_` identifica funções geradas por conjuntos de permissões. Elas são só leitura no IAM.",
+    "executar": [
+      "Abra IAM Identity Center > Permission sets > Dev e edite a política em linha.",
+      "Provisione com `aws sso-admin provision-permission-set --instance-arn ARN --permission-set-arn ARN_PS --target-type ALL_PROVISIONED_ACCOUNTS`.",
+      "Faça login de novo na conta e teste."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Todos os usuários que entram no portal do IAM Identity Center com credenciais do Active Directory local passaram a receber erro na mesma manhã. A integração usa AD Connector, a rede não mudou, e na véspera houve troca geral de senhas de contas de serviço. O que fazer primeiro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Atualizar no AD Connector a senha da conta de serviço",
+        "O conector usa essa conta para consultar o domínio; com senha antiga, nenhum login é validado."
+      ],
+      [
+        "Recriar a relação de confiança entre o AD local e o Identity Center",
+        "O AD Connector não usa relação de confiança entre domínios."
+      ],
+      [
+        "Trocar a fonte de identidade para o diretório interno do Identity Center",
+        "Mudar a fonte de identidade pode apagar atribuições e não trata a causa."
+      ],
+      [
+        "Reimportar o certificado SAML do Active Directory no Identity Center",
+        "A integração por AD Connector não depende de certificado SAML."
+      ]
+    ],
+    "resolver": "Falha de todos ao mesmo tempo, sem mudança de rede e logo após a troca de senhas de serviço: a credencial do conector ficou defasada.",
+    "executar": [
+      "No console do Directory Service, abra Directories e escolha o ID do AD Connector.",
+      "Em Service account credentials, escolha Update e informe o usuário e a nova senha.",
+      "Confirme no AD local que a conta de serviço não está bloqueada nem expirada.",
+      "Teste o login de um usuário no portal."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um funcionário foi desligado às 9h e teve o acesso desativado no IAM Identity Center na mesma hora. Às 14h, o CloudTrail ainda mostra chamadas dele em uma conta de produção, feitas pela AWS CLI. O conjunto de permissões tem sessão de 12 horas. Qual é a explicação?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A sessão da função do IAM já aberta continua válida até expirar, mesmo com o usuário desativado",
+        "Sessões de conta são independentes da sessão do portal e duram o que o conjunto de permissões definir."
+      ],
+      [
+        "A desativação no Identity Center só tem efeito após a próxima sincronização SCIM do provedor",
+        "A desativação feita no Identity Center bloqueia novos logins imediatamente."
+      ],
+      [
+        "A AWS CLI guarda a senha do usuário e renova a sessão sem consultar o Identity Center",
+        "A CLI guarda tokens e credenciais temporárias, e a renovação seria recusada."
+      ],
+      [
+        "As sessões de conta são encerradas em até 30 minutos, então as chamadas vêm de outra pessoa",
+        "O prazo de 30 minutos vale para sessões de aplicativos, e não para sessões de função do IAM."
+      ]
+    ],
+    "resolver": "Portal, aplicativos e contas têm relógios diferentes. Sessões de função já emitidas não dependem mais do Identity Center, então a duração do conjunto de permissões define a janela de exposição.",
+    "executar": [
+      "Reduza a duração com `aws sso-admin update-permission-set --instance-arn ARN --permission-set-arn ARN_PS --session-duration PT1H`.",
+      "Provisione o conjunto de permissões de novo nas contas.",
+      "No desligamento, aplique também uma negação para o usuário nas sessões abertas.",
+      "Confirme no CloudTrail que as chamadas pararam."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma aplicação que assina requisições à AWS sem SDK começou a receber `SignatureDoesNotMatch` e `RequestExpired` em um único servidor. As mesmas credenciais funcionam nos demais. Qual é a causa mais provável?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O relógio do servidor está fora de sincronia",
+        "A assinatura inclui data e hora, e a AWS recusa requisições muito distantes do horário real."
+      ],
+      [
+        "A chave de acesso foi desativada no IAM",
+        "A falha ocorreria em todos os servidores, com um erro de credencial inválida."
+      ],
+      [
+        "A política do IAM não permite a ação chamada",
+        "O erro seria de acesso negado, depois de validada a assinatura."
+      ],
+      [
+        "O servidor não consegue alcançar o endpoint do AWS STS",
+        "Haveria tempo esgotado na conexão, e não uma resposta sobre a assinatura."
+      ]
+    ],
+    "resolver": "Um servidor só, credenciais boas e mensagens sobre assinatura e expiração: o suspeito é o relógio, e não a permissão.",
+    "executar": [
+      "No servidor, rode `chronyc tracking` ou `timedatectl` e veja a diferença.",
+      "Aponte o NTP para o Amazon Time Sync Service em `169.254.169.123` (no EC2).",
+      "Repita a chamada e considere migrar para um SDK, que cuida da assinatura."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Dez pessoas usam a mesma função `Operador`. Uma chamada `DeleteTable` no CloudTrail mostra só `assumed-role/Operador/sessao1` e uma chave de acesso com prefixo `ASIA`. Todos usam o nome `sessao1`. Como descobrir quem fez a chamada?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Procurar o evento `AssumeRole` que devolveu essa mesma chave `ASIA` e ver quem o chamou",
+        "O evento registra em `responseElements` a chave temporária emitida e em `userIdentity` quem a pediu."
+      ],
+      [
+        "Chamar `aws sts get-access-key-info` com a chave `ASIA` e ler o nome do usuário",
+        "Essa operação devolve só o número da conta dona da chave."
+      ],
+      [
+        "Consultar o relatório de credenciais do IAM e localizar o dono da chave `ASIA`",
+        "O relatório cobre credenciais de longo prazo de usuários, e não chaves temporárias."
+      ],
+      [
+        "Consultar a data de último uso da função `Operador` na página do IAM",
+        "Informa quando a função foi usada, e não por quem."
+      ]
+    ],
+    "resolver": "A chave temporária é o elo entre os dois eventos: quem recebeu no `AssumeRole` é quem a usou no `DeleteTable`.",
+    "executar": [
+      "Copie `userIdentity.accessKeyId` do evento `DeleteTable`.",
+      "No Athena, busque eventos `AssumeRole` em que `responseelements` contenha essa chave.",
+      "Leia `userIdentity.arn` do evento encontrado.",
+      "Para o futuro, exija `sts:RoleSessionName` igual a `${aws:username}` na confiança da função."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Usuários federados a uma conta por um provedor SAML do IAM começaram a receber `Response signature invalid` ao entrar no console. Na véspera, o time do AD FS renovou o certificado de assinatura de tokens. O que corrige o problema?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Atualizar no provedor SAML do IAM o documento de metadados exportado do AD FS",
+        "O IAM valida a assinatura com o certificado presente nos metadados, que ficou desatualizado."
+      ],
+      [
+        "Incluir na política de confiança da função o número de série do novo certificado",
+        "A confiança verifica declarações como `SAML:aud`; o certificado fica no provedor."
+      ],
+      [
+        "Importar o novo certificado no AWS Certificate Manager e associá-lo às funções federadas",
+        "O ACM não participa da validação de asserções SAML."
+      ],
+      [
+        "Aumentar a duração de sessão enviada na asserção pelo AD FS",
+        "A assinatura é recusada antes de a duração importar."
+      ]
+    ],
+    "resolver": "\"Assinatura inválida\" logo após renovar o certificado do IdP: a AWS ainda confia no certificado antigo.",
+    "executar": [
+      "Baixe os metadados em `https://SERVIDOR/FederationMetadata/2007-06/FederationMetadata.xml`.",
+      "Rode `aws iam update-saml-provider --saml-provider-arn ARN --saml-metadata-document file://metadata.xml`.",
+      "Teste o login e inclua a renovação do certificado no calendário da equipe."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um API Gateway REST usa um autorizador do tipo user pool do Amazon Cognito, e o método tem o escopo `pedidos/ler` configurado. O aplicativo envia o ID token do usuário no cabeçalho e recebe 401. O token é válido e não expirou. O que corrigir?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Enviar o access token, que é o que carrega os escopos",
+        "Com escopos configurados no método, o autorizador espera um access token e confere a declaração `scope`."
+      ],
+      [
+        "Enviar o refresh token, que comprova a sessão ativa",
+        "O refresh token só serve para obter novos tokens junto ao Cognito."
+      ],
+      [
+        "Trocar as credenciais do usuário por chaves no identity pool",
+        "Isso seria usado com autorização do IAM no método, e não com esse autorizador."
+      ],
+      [
+        "Adicionar o escopo `pedidos/ler` como atributo do perfil do usuário",
+        "Atributos aparecem no ID token e não são avaliados como escopo."
+      ]
+    ],
+    "resolver": "ID token fala de identidade; access token fala de autorização. Se o método exige escopos, só o access token serve.",
+    "executar": [
+      "Decodifique o token localmente e veja `token_use` e `scope`.",
+      "No app client, habilite o escopo `pedidos/ler` e solicite-o no login.",
+      "Envie o access token em `Authorization`.",
+      "Teste o autorizador em API Gateway > Authorizers > Test."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma aplicação obtém credenciais em um identity pool do Amazon Cognito. Usuários logados recebem `Not authorized to perform sts:AssumeRoleWithWebIdentity`, enquanto visitantes conseguem acesso. A função dos autenticados foi copiada da função dos visitantes. Qual é o erro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A confiança da função ainda exige `amr` igual a `unauthenticated`",
+        "O Cognito informa `authenticated` em `amr` para usuários logados, e a condição copiada não é atendida."
+      ],
+      [
+        "A confiança da função ainda aponta para o serviço `cognito-idp.amazonaws.com`",
+        "Funções de identity pool confiam no provedor federado `cognito-identity.amazonaws.com`, igual para os dois casos."
+      ],
+      [
+        "As permissões da função não incluem `sts:AssumeRoleWithWebIdentity`",
+        "Essa autorização pertence à política de confiança, e não às permissões da própria função."
+      ],
+      [
+        "Os usuários logados precisam pertencer a um grupo do user pool com função associada",
+        "Grupos são opcionais; sem eles vale a função autenticada padrão."
+      ]
+    ],
+    "resolver": "A diferença entre as duas funções está no `amr`. Ao copiar a de visitantes, a condição ficou restrita a sessões não autenticadas.",
+    "executar": [
+      "Veja a confiança com `aws iam get-role --role-name FUNCAO --query Role.AssumeRolePolicyDocument`.",
+      "Ajuste `cognito-identity.amazonaws.com:amr` para `authenticated` com `ForAnyValue:StringLike`.",
+      "Mantenha `cognito-identity.amazonaws.com:aud` igual ao ID do identity pool."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma empresa de gestão documental precisa decidir, dentro da própria aplicação, se um usuário pode ver, editar ou aprovar cada documento, com regras por papel e por atributos como departamento e valor. As regras hoje estão espalhadas no código. O que usar para centralizá-las e auditá-las?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Amazon Verified Permissions, com políticas em Cedar consultadas a cada ação",
+        "Tira a autorização do código e avalia papéis e atributos para recursos da própria aplicação."
+      ],
+      [
+        "Políticas do IAM, com um usuário do IAM para cada usuário da aplicação",
+        "O IAM controla ações em serviços da AWS e não foi feito para documentos e usuários finais de um aplicativo."
+      ],
+      [
+        "Grupos do Amazon Cognito, com um grupo para cada combinação de papel e documento",
+        "Grupos informam papéis, mas a explosão de combinações é inviável e não avalia atributos."
+      ],
+      [
+        "AWS IAM Identity Center, com um conjunto de permissões para cada tipo de documento",
+        "Conjuntos de permissões dão acesso a contas AWS, e não a ações internas de um aplicativo."
+      ]
+    ],
+    "resolver": "Autorização refinada de um aplicativo próprio, com papéis e atributos, é o papel do Verified Permissions. O IAM protege APIs da AWS.",
+    "executar": [
+      "Crie um repositório de políticas em Amazon Verified Permissions com o esquema de usuários, ações e documentos.",
+      "Escreva as políticas em Cedar e teste na bancada de testes do console.",
+      "No código, chame `aws verifiedpermissions is-authorized --policy-store-id ID --principal entityType=App::User,entityId=USUARIO --action actionType=App::Action,actionId=ver --resource entityType=App::Documento,entityId=DOC` pelo SDK.",
+      "Registre as decisões no CloudTrail como eventos de dados, se precisar de auditoria."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Em um repositório do Amazon Verified Permissions, uma política `permit` deixa gerentes aprovarem qualquer despesa. Outra, `forbid`, proíbe qualquer pessoa de aprovar a própria despesa. Um gerente tenta aprovar uma despesa que ele mesmo criou. Qual é a decisão?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Negada, porque um `forbid` atendido prevalece sobre qualquer `permit`",
+        "No Cedar, a negação explícita sempre vence, sem depender de ordem."
+      ],
+      [
+        "Permitida, porque o `permit` cita o papel e é mais específico",
+        "O Cedar não classifica políticas por especificidade."
+      ],
+      [
+        "Permitida, porque a primeira política criada tem precedência",
+        "A ordem de criação não influencia a avaliação."
+      ],
+      [
+        "Indefinida, e a aplicação precisa resolver o conflito entre as duas",
+        "A resposta é sempre `ALLOW` ou `DENY`."
+      ]
+    ],
+    "resolver": "A lógica é parecida com a do IAM: nega por padrão, precisa de um `permit`, e qualquer `forbid` aplicável encerra a questão.",
+    "executar": [
+      "Crie as duas políticas em um repositório de teste.",
+      "Na bancada de testes, simule o gerente como dono da despesa.",
+      "Veja em `determiningPolicies` qual política definiu a decisão."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Em um editor colaborativo que usa o Amazon Verified Permissions, o dono de um arquivo pode compartilhá-lo com outra pessoa como leitor. São milhares de compartilhamentos por dia, e uma mudança na regra de leitor deve valer para todos de uma vez. Como modelar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um modelo de política (template), com uma política vinculada a cada compartilhamento",
+        "Cada vínculo preenche pessoa e arquivo, e alterar o modelo atualiza todas as políticas ligadas a ele."
+      ],
+      [
+        "Uma política estática por compartilhamento, com a pessoa e o arquivo escritos no próprio texto",
+        "Mudar a regra exigiria reescrever cada uma das políticas."
+      ],
+      [
+        "Um repositório de políticas por arquivo, com a lista de leitores nas políticas",
+        "Multiplica repositórios e não permite uma mudança única de regra."
+      ],
+      [
+        "Uma única política `permit` sem restrição, com o controle de leitores feito no código",
+        "Libera tudo no Verified Permissions e devolve a autorização ao código."
+      ]
+    ],
+    "resolver": "Relações criadas em tempo de execução com uma regra comum são o caso dos modelos de política do Cedar, com os marcadores `?principal` e `?resource`.",
+    "executar": [
+      "Crie o modelo com `aws verifiedpermissions create-policy-template --policy-store-id ID --statement file://leitor.cedar`.",
+      "No compartilhamento, chame `create-policy` com `templateLinked`, informando pessoa e arquivo.",
+      "Ao revogar, apague a política vinculada com `delete-policy`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um SaaS usa o Amazon Verified Permissions e atende clientes regulados que exigem isolamento: cada cliente quer regras e esquema próprios, e um erro na política de um não pode afetar outro. Qual desenho atende melhor?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um repositório de políticas para cada cliente",
+        "O repositório é o limite de isolamento: políticas, esquema e avaliação ficam separados."
+      ],
+      [
+        "Um repositório único, com o ID do cliente como atributo nas políticas",
+        "Todas as políticas são avaliadas juntas, e um erro em uma delas pode atingir outros clientes."
+      ],
+      [
+        "Um repositório único, com um modelo de política para cada cliente",
+        "Os modelos convivem no mesmo repositório e compartilham o mesmo esquema."
+      ],
+      [
+        "Uma fonte de identidade por cliente em um repositório único",
+        "Separa a origem dos usuários, mas não as políticas nem o esquema."
+      ]
+    ],
+    "resolver": "Regras e esquemas diferentes, com falha contida, pedem separação física das políticas. O desenho único é mais simples de operar, mas isola menos.",
+    "executar": [
+      "No cadastro do cliente, crie o repositório com `aws verifiedpermissions create-policy-store --validation-settings mode=STRICT`.",
+      "Guarde a relação cliente e `policyStoreId` na aplicação.",
+      "Obtenha o cliente do token validado, e nunca de um parâmetro enviado pelo usuário."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Equipes de produto podem criar funções do IAM, mas o time central quer que elas passem adiante (`iam:PassRole`) só as funções de aplicação, sem listar nomes e sem depender de prefixos no nome da função. Qual recurso do IAM organiza isso?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Caminhos do IAM, com as funções criadas em `/app/` e a política limitada a `role/app/*`",
+        "O caminho faz parte do ARN, então o curinga cobre todas as funções daquele ramo, atuais e futuras."
+      ],
+      [
+        "Grupos do IAM, com as funções de aplicação reunidas em um grupo `app`",
+        "Grupos do IAM contêm usuários, e não funções."
+      ],
+      [
+        "Aliases de conta, com um alias `app` associado às funções de aplicação",
+        "O alias muda a URL de login da conta e não agrupa funções."
+      ],
+      [
+        "Políticas em linha, com uma cópia da permissão dentro de cada função de aplicação",
+        "`iam:PassRole` é avaliado em quem passa a função, e isso exigiria tratar uma a uma."
+      ]
+    ],
+    "resolver": "Sem lista nem prefixo de nome, resta o caminho, um componente do ARN pensado para organizar e delegar.",
+    "executar": [
+      "Crie com `aws iam create-role --role-name api --path /app/ --assume-role-policy-document file://confianca.json`.",
+      "Use `arn:aws:iam::CONTA:role/app/*` no `Resource` da política.",
+      "Na permissão de `iam:CreateRole`, use o mesmo recurso, para que ninguém crie fora do ramo."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma função do IAM usada pelo IAM Roles Anywhere confia em `rolesanywhere.amazonaws.com` sem condição alguma. A CA interna emite certificados para toda a empresa. A função deve servir só ao servidor `backup01` e só pela âncora de confiança correta. Quais condições incluir na confiança? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "`aws:SourceArn` igual ao ARN da âncora de confiança",
+        "Impede que a função seja assumida por meio de outra âncora."
+      ],
+      [
+        "`aws:PrincipalTag/x509Subject/CN` igual a `backup01`",
+        "O serviço expõe os campos do certificado como tags, o que restringe o titular."
+      ],
+      [
+        "`aws:SourceIp` igual ao endereço interno do servidor",
+        "O serviço chama o STS em nome do cliente, e um IP privado não identifica quem pede."
+      ],
+      [
+        "`sts:ExternalId` igual ao número de série do certificado",
+        "O ID externo é um parâmetro de `AssumeRole` usado com terceiros, e o Roles Anywhere não o envia."
+      ],
+      [
+        "`aws:PrincipalOrgID` igual ao ID da organização",
+        "Não distingue um servidor de outro, e o principal aqui é um serviço da AWS."
+      ]
+    ],
+    "resolver": "A CA emite para todos, então a confiança precisa dizer qual âncora e qual certificado. São chaves que o próprio Roles Anywhere preenche.",
+    "executar": [
+      "Veja o titular com `openssl x509 -noout -subject -in cert.pem`.",
+      "Mantenha `sts:AssumeRole`, `sts:TagSession` e `sts:SetSourceIdentity` na confiança e inclua as duas condições.",
+      "Teste com outro certificado da mesma CA e confirme a negação."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma função na conta A precisa ler objetos de um bucket do Amazon S3 na conta B. A política do bucket permite `s3:GetObject` ao ARN da função, os objetos usam SSE-S3 e não há SCPs. Mesmo assim, o acesso é negado. O que falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma política de identidade na função que permita `s3:GetObject` no bucket",
+        "Entre contas, os dois lados precisam permitir: o recurso e a identidade."
+      ],
+      [
+        "Uma relação de confiança da função com a conta B",
+        "A confiança define quem assume a função, e ela já está em uso na conta A."
+      ],
+      [
+        "Uma ACL no bucket que conceda leitura à conta A",
+        "A política do bucket já dá a permissão do lado do recurso."
+      ],
+      [
+        "Uma permissão na chave do KMS para a conta A",
+        "Com SSE-S3 não existe chave do KMS a liberar."
+      ]
+    ],
+    "resolver": "Na mesma conta, bastaria a política do bucket. Entre contas, a decisão é tomada nas duas, e a conta A ainda não autorizou a própria função.",
+    "executar": [
+      "Veja a mensagem de erro: ela deve citar a ausência de permissão em política baseada em identidade.",
+      "Anexe à função uma política com `s3:GetObject` em `arn:aws:s3:::BUCKET/*`.",
+      "Teste com `aws s3api get-object --bucket BUCKET --key CHAVE saida.dat`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma aplicação na conta A deve operar vários serviços na conta B: EC2, CloudWatch e RDS, muitos deles sem política baseada em recurso. As políticas da conta B são geridas pela própria conta B. Qual forma de acesso usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma função na conta B que confie na função da conta A, que por sua vez pode chamar `sts:AssumeRole`",
+        "A função concentra as permissões na conta B e serve para qualquer serviço, com ou sem política de recurso."
+      ],
+      [
+        "Uma política baseada em recurso em cada instância do EC2 e do RDS, com a função da conta A como principal",
+        "Instâncias do EC2 e do RDS não aceitam esse tipo de política."
+      ],
+      [
+        "Uma política de identidade na conta A que liste os ARNs dos recursos da conta B",
+        "Sem permissão do lado da conta B, a chamada entre contas é negada."
+      ],
+      [
+        "Um usuário do IAM na conta B, com as chaves de acesso guardadas na conta A",
+        "Funciona, mas cria credenciais de longo prazo que precisam ser protegidas e trocadas."
+      ]
+    ],
+    "resolver": "Política de recurso só ajuda nos serviços que a suportam. Para os demais, o acesso entre contas passa por assumir uma função no destino.",
+    "executar": [
+      "Na conta B, crie a função com a confiança no ARN da função da conta A.",
+      "Na conta A, permita `sts:AssumeRole` no ARN da função da conta B.",
+      "Teste com `aws sts assume-role --role-arn ARN_B --role-session-name teste`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma fila do Amazon SQS permite `sqs:SendMessage` ao serviço `sns.amazonaws.com`, sem condições. Um auditor aponta que qualquer cliente da AWS poderia usar um tópico próprio para enviar mensagens a ela. Qual mudança corrige isso com a maior precisão?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Incluir condição em `aws:SourceArn` com o ARN do tópico esperado",
+        "Só chamadas do SNS feitas em nome daquele tópico passam a ser aceitas."
+      ],
+      [
+        "Incluir condição em `aws:PrincipalOrgID` com o ID da organização",
+        "O principal é o serviço SNS, que não pertence à organização, então a condição não funciona como esperado."
+      ],
+      [
+        "Trocar o serviço por `Principal: *` com condição em `aws:SecureTransport`",
+        "Exige TLS, mas abre a fila para qualquer pessoa."
+      ],
+      [
+        "Incluir condição em `aws:SourceAccount` com o número da própria conta",
+        "Reduz o risco, mas ainda aceita qualquer tópico da conta, o que é menos preciso."
+      ]
+    ],
+    "resolver": "É o representante confuso entre serviços. As duas chaves de origem ajudam, mas a pergunta pede a maior precisão: o ARN do tópico.",
+    "executar": [
+      "Edite a política com `aws sqs set-queue-attributes --queue-url URL --attributes file://atributos.json`.",
+      "Inclua `\"ArnEquals\": {\"aws:SourceArn\": \"ARN_DO_TOPICO\"}`.",
+      "Publique no tópico e confirme a entrega; repita com outro tópico e confirme a recusa."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um tópico do Amazon SNS deve aceitar publicações de funções de qualquer conta da OU Pagamentos e de suas OUs filhas. Contas entram e saem dessa OU toda semana. As demais contas da organização não podem publicar. Qual política do tópico atende sem edições frequentes?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Principal `*` com condição em `aws:PrincipalOrgPaths` para o caminho da OU, com curinga no fim",
+        "O caminho identifica a OU de quem chama, e o curinga inclui as filhas; contas movidas ganham ou perdem acesso sem edição."
+      ],
+      [
+        "Principal `*` com condição em `aws:PrincipalOrgID` igual ao ID da organização da empresa",
+        "Essa chave libera a organização inteira, e não apenas a OU Pagamentos."
+      ],
+      [
+        "Principal `*` com condição em `aws:ResourceOrgPaths` para o caminho da OU, com curinga no fim",
+        "Essa chave descreve a posição da conta dona do recurso, e não a de quem publica."
+      ],
+      [
+        "O ID da OU Pagamentos e os das OUs filhas informados diretamente no elemento `Principal`",
+        "O elemento `Principal` não aceita IDs de OU."
+      ]
+    ],
+    "resolver": "Quem chama precisa estar em uma parte da organização, então a chave é `aws:PrincipalOrgPaths`. Por ser multivalorada, ela pede `ForAnyValue:StringLike`.",
+    "executar": [
+      "Obtenha os IDs com `aws organizations describe-organization --query Organization.Id`, `aws organizations list-roots` e `aws organizations list-organizational-units-for-parent --parent-id RAIZ`.",
+      "Escreva a condição `\"ForAnyValue:StringLike\": {\"aws:PrincipalOrgPaths\": [\"o-ID/r-ID/ou-ID/*\"]}`.",
+      "Aplique com `aws sns set-topic-attributes --topic-arn ARN --attribute-name Policy --attribute-value file://politica.json`.",
+      "Dê às funções `sns:Publish` na política de identidade e teste com uma conta de outra OU."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma automação apagou a função `Coletor` da conta A e a recriou com o mesmo nome. Desde então, ela não consegue assumir a função `Leitura` da conta B, que confiava no ARN dela. Na confiança de `Leitura` aparece agora um principal que começa com `AROA`. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Regravar a política de confiança de `Leitura` com o ARN da função `Coletor`",
+        "Ao salvar, o IAM converte o ARN no identificador único atual da função recriada."
+      ],
+      [
+        "Aguardar a propagação do IAM, que recupera o vínculo pelo nome da função",
+        "O vínculo é com o identificador único antigo e não se refaz sozinho."
+      ],
+      [
+        "Renomear a função `Coletor` para o valor `AROA` que aparece na confiança",
+        "O identificador é gerado pela AWS e não pode ser atribuído como nome."
+      ],
+      [
+        "Aumentar a duração máxima da sessão da função `Leitura` na conta B",
+        "A negação ocorre porque o principal não coincide, e não por duração."
+      ]
+    ],
+    "resolver": "O IAM guarda o ID único do principal para evitar que uma função recriada herde a confiança. O `AROA` exposto indica que o dono original não existe mais.",
+    "executar": [
+      "Veja a confiança com `aws iam get-role --role-name Leitura`.",
+      "Compare com o `RoleId` de `aws iam get-role --role-name Coletor` na conta A.",
+      "Regrave com `aws iam update-assume-role-policy --role-name Leitura --policy-document file://confianca.json`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Desenvolvedores precisam criar funções Lambda e associar a elas a função de execução `lambda-app`. A política atual tem `iam:PassRole` em `*`. Um teste mostrou que alguém poderia criar uma instância do EC2 com uma função administrativa. Como restringir ao necessário? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Limitar o `Resource` de `iam:PassRole` ao ARN da função `lambda-app`",
+        "Impede que funções mais poderosas sejam entregues a um serviço."
+      ],
+      [
+        "Condicionar `iam:PassRole` a `iam:PassedToService` igual a `lambda.amazonaws.com`",
+        "Garante que a função só possa ser passada ao Lambda, e não ao EC2."
+      ],
+      [
+        "Condicionar `iam:PassRole` a `aws:CalledVia` igual a `lambda.amazonaws.com`",
+        "Quem chama é o desenvolvedor, diretamente, e não o Lambda em nome dele."
+      ],
+      [
+        "Trocar `iam:PassRole` por `sts:AssumeRole` no ARN da função `lambda-app`",
+        "Assumir a função é outra operação e não permite associá-la ao Lambda."
+      ],
+      [
+        "Remover `iam:PassRole` por completo e manter apenas `lambda:CreateFunction` em todos os recursos",
+        "Criar a função exige passar a função de execução, então a criação falharia."
+      ]
+    ],
+    "resolver": "`iam:PassRole` amplo é um caminho de escalonamento. Restrinja o que pode ser passado e para qual serviço.",
+    "executar": [
+      "Escreva a instrução com `Resource` igual a `arn:aws:iam::CONTA:role/lambda-app` e a condição `iam:PassedToService`.",
+      "Teste a criação da função Lambda.",
+      "Tente `aws ec2 run-instances` com um perfil administrativo e confirme a negação."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma empresa tem 50 projetos e cria outros todo mês. Cada equipe deve gerenciar só as instâncias do Amazon EC2 do seu projeto. Hoje existe uma política por projeto, com ARNs. A meta é ter uma só política, que não mude quando surgir um projeto. Como fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Permitir a ação quando `aws:ResourceTag/projeto` for igual a `${aws:PrincipalTag/projeto}`",
+        "É ABAC: a decisão compara a tag da identidade com a do recurso, e projetos novos só precisam de tags."
+      ],
+      [
+        "Permitir a ação quando `aws:RequestTag/projeto` for igual a `${aws:PrincipalTag/projeto}`",
+        "`aws:RequestTag` olha tags enviadas na chamada, úteis na criação, e não as do recurso existente."
+      ],
+      [
+        "Permitir a ação quando `aws:ResourceTag/projeto` estiver em uma lista com os 50 nomes",
+        "A lista teria de mudar a cada projeto e deixaria cada equipe atuar em todos."
+      ],
+      [
+        "Permitir a ação em uma função por projeto, assumida por um grupo do IAM por projeto",
+        "É RBAC e cresce com funções, grupos e políticas a cada projeto."
+      ]
+    ],
+    "resolver": "\"Uma política que não muda\" aponta para ABAC, com variável de política no lugar do valor fixo.",
+    "executar": [
+      "Marque funções ou sessões com a tag `projeto`.",
+      "Crie a política com `ec2:StartInstances` e `ec2:StopInstances` e a condição `StringEquals` acima.",
+      "Teste com uma instância de outro projeto.",
+      "Proteja a alteração da tag `projeto` nos dois lados."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Em um modelo ABAC, equipes só operam instâncias do Amazon EC2 cuja tag `projeto` é igual à delas. Um auditor descobriu que a mesma política permite `ec2:CreateTags` e `ec2:DeleteTags` em `*`. Por que isso é grave?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma equipe pode trocar a tag de uma instância alheia e passar a controlá-la",
+        "Se a tag decide o acesso, quem altera a tag altera a própria autorização."
+      ],
+      [
+        "Uma equipe pode trocar a tag da própria sessão e assumir outro projeto",
+        "Tags de sessão são definidas ao assumir a função e não mudam com ações do EC2."
+      ],
+      [
+        "Uma equipe pode ultrapassar o limite de tags por recurso e bloquear novas instâncias",
+        "O limite de tags por recurso é um incômodo operacional, e não um desvio de autorização."
+      ],
+      [
+        "Uma equipe pode apagar as tags reservadas com prefixo `aws:`",
+        "Tags com esse prefixo são reservadas e não podem ser alteradas por usuários."
+      ]
+    ],
+    "resolver": "No ABAC, a tag é o controle de acesso. Permissão irrestrita para marcar recursos vira escalonamento de privilégio.",
+    "executar": [
+      "Permita `ec2:CreateTags` só com `ec2:CreateAction` igual a `RunInstances`, no momento da criação.",
+      "Negue `ec2:CreateTags` e `ec2:DeleteTags` para a chave `projeto` com `aws:TagKeys`, exceto para a função de governança.",
+      "Teste a troca da tag em uma instância de outro projeto."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma política ABAC só funciona se toda instância do Amazon EC2 nascer com a tag `centro` igual à tag do criador. Qual condição deve ser aplicada a `ec2:RunInstances` no recurso instância para recusar a criação sem a tag ou com valor diferente?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "`aws:RequestTag/centro` igual a `${aws:PrincipalTag/centro}`",
+        "A chave verifica a tag enviada na requisição; se faltar ou for diferente, a permissão não se aplica."
+      ],
+      [
+        "`aws:ResourceTag/centro` igual a `${aws:PrincipalTag/centro}`",
+        "A instância ainda não existe, então não há tag de recurso para comparar."
+      ],
+      [
+        "`aws:TagKeys` contendo a chave `centro`, com `ForAllValues`",
+        "Confere quais chaves foram enviadas, sem conferir o valor, e passa se nenhuma tag for enviada."
+      ],
+      [
+        "`aws:PrincipalTag/centro` diferente de vazio",
+        "Verifica só a identidade; a instância poderia nascer sem tag."
+      ]
+    ],
+    "resolver": "Na criação, o que existe é a requisição. Compare a tag pedida com a do principal e deixe `ResourceTag` para ações em recursos já criados.",
+    "executar": [
+      "Aplique a condição só ao recurso `arn:aws:ec2:*:*:instance/*` e libere sem ela imagem, sub-rede e demais recursos.",
+      "Permita `ec2:CreateTags` com `ec2:CreateAction` igual a `RunInstances`.",
+      "Teste com `aws ec2 run-instances --image-id AMI --instance-type t3.micro --tag-specifications 'ResourceType=instance,Tags=[{Key=centro,Value=X}]'`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma empresa usa o IAM Identity Center com o Okta e quer que um só conjunto de permissões dê a cada pessoa acesso apenas a segredos do AWS Secrets Manager com a tag do departamento dela. O departamento já é atributo no Okta. Qual configuração leva esse atributo à sessão na AWS?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar os atributos para controle de acesso e mapear o departamento, usado como `aws:PrincipalTag`",
+        "O Identity Center passa o atributo como tag de sessão para a função na conta."
+      ],
+      [
+        "Aplicar uma tag de departamento ao conjunto de permissões e usá-la como `aws:PrincipalTag`",
+        "A tag do conjunto é igual para todos e não reflete quem entrou."
+      ],
+      [
+        "Criar um conjunto de permissões por departamento, com os ARNs dos segredos",
+        "Resolve por papel, mas contraria o pedido de um único conjunto."
+      ],
+      [
+        "Aplicar a tag de departamento às funções `AWSReservedSSO_` de cada conta",
+        "Essas funções são protegidas e compartilhadas por todos os usuários do conjunto."
+      ]
+    ],
+    "resolver": "O valor precisa ser da pessoa, e não da função. O recurso de atributos para controle de acesso transforma o atributo do diretório em tag de sessão.",
+    "executar": [
+      "Em IAM Identity Center > Settings > Attributes for access control, ative e mapeie `departamento` para `${path:enterprise.department}`.",
+      "No conjunto de permissões, use `secretsmanager:ResourceTag/departamento` igual a `${aws:PrincipalTag/departamento}`.",
+      "Entre na conta e veja `principalTags` no evento de login do CloudTrail."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um aplicativo usa um identity pool do Amazon Cognito para acessar o Amazon S3. Todos os usuários autenticados assumem a mesma função, e cada um só pode ler e gravar os próprios arquivos em um bucket compartilhado. Como escrever a política da função?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Limitar o recurso a `BUCKET/${cognito-identity.amazonaws.com:sub}/*`",
+        "A variável é trocada pelo ID de identidade de quem chama, isolando cada prefixo."
+      ],
+      [
+        "Limitar o recurso a `BUCKET/${aws:username}/*`",
+        "Essa variável só existe para usuários do IAM, e não em sessões federadas do Cognito."
+      ],
+      [
+        "Limitar o recurso a `BUCKET/*` e filtrar o prefixo do usuário no código do aplicativo",
+        "O controle no cliente pode ser contornado com as próprias credenciais."
+      ],
+      [
+        "Limitar o recurso a `BUCKET/${aws:PrincipalAccount}/*`",
+        "A variável resolve para o número da conta, igual para todos."
+      ]
+    ],
+    "resolver": "Uma função para todos exige uma variável que identifique o usuário. No identity pool, ela é o `sub` do `cognito-identity`.",
+    "executar": [
+      "Escreva a política com `s3:GetObject` e `s3:PutObject` no recurso com a variável.",
+      "Para listar, permita `s3:ListBucket` com condição em `s3:prefix`.",
+      "No aplicativo, use o `IdentityId` como prefixo da chave.",
+      "Com um segundo usuário, tente ler o arquivo do primeiro."
+    ]
+  }
+]

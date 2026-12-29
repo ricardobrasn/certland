@@ -1,0 +1,629 @@
+[
+  {
+    "dominio": 1,
+    "enunciado": "Uma empresa teme que credenciais roubadas sejam usadas para baixar em massa objetos do Amazon S3. Ela quer detecção gerenciada de padrões anormais de acesso a objetos em todos os buckets da conta. A trilha existente não registra eventos de dados, e o time não quer esse custo. O que ativar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "S3 Protection do GuardDuty",
+        "Analisa os eventos de dados do S3 por um canal próprio, sem exigir que a trilha os registre."
+      ],
+      [
+        "Eventos de dados do S3 na trilha, com consultas agendadas no Athena",
+        "Traz o custo que o time quer evitar e deixa a lógica de detecção com a equipe."
+      ],
+      [
+        "CloudTrail Insights",
+        "Aponta volume e taxa de erro anormais em APIs de gerenciamento, sem tratar downloads de objetos."
+      ],
+      [
+        "Regras do AWS Config para buckets públicos",
+        "Avaliam a configuração dos buckets, e não o uso por credenciais válidas."
+      ]
+    ],
+    "resolver": "É preciso perfil de comportamento sobre acesso a objetos, sem mexer na trilha. A S3 Protection recebe esses eventos de forma independente.",
+    "executar": [
+      "No GuardDuty, abra S3 Protection e ative para a conta ou a organização.",
+      "Confirme com `aws guardduty get-detector --detector-id DETECTOR_ID`, em `Features`.",
+      "Crie uma regra do EventBridge para tipos como `Exfiltration:S3/AnomalousBehavior`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O setor de inteligência de um banco mantém uma relação própria de domínios e IPs usados por fraudadores. Ele quer que o GuardDuty gere findings quando qualquer recurso das contas da organização se comunicar com eles. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma lista de ameaças do GuardDuty com esses domínios e IPs, na conta administradora",
+        "O serviço passa a gerar findings para atividade que envolva itens da lista, também nas contas-membro."
+      ],
+      [
+        "Uma lista de confiança do GuardDuty com esses domínios e IPs, em cada conta-membro",
+        "Faz o contrário: o GuardDuty deixa de gerar findings para esses itens."
+      ],
+      [
+        "Uma lista de domínios no Route 53 Resolver DNS Firewall, com a ação BLOCK",
+        "Impede a resolução dos nomes, mas não cobre IPs nem gera findings do GuardDuty."
+      ],
+      [
+        "Um IP set no AWS WAF, com a ação Count",
+        "Vê somente requisições recebidas por aplicações web protegidas."
+      ]
+    ],
+    "resolver": "O banco tem inteligência própria e quer findings. As listas de ameaças personalizam a detecção do GuardDuty com esses dados.",
+    "executar": [
+      "Grave a relação em um arquivo no S3.",
+      "Crie com `aws guardduty create-threat-entity-set --detector-id DETECTOR_ID --name fraude --format TXT --location s3://BUCKET/fraude.txt --activate`.",
+      "Automatize a atualização do arquivo e da lista com `update-threat-entity-set`.",
+      "Repita em cada Região."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um banco usa clusters do Amazon Aurora com milhares de logins por dia. A equipe quer alertas de força bruta bem-sucedida e de logins fora do padrão, sem agentes, sem ativar logs do banco e sem impacto no desempenho. O que atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "GuardDuty RDS Protection",
+        "Analisa a atividade de login dos bancos suportados e cria um perfil do que é normal, sem configuração no banco."
+      ],
+      [
+        "Database Activity Streams com uma aplicação consumidora própria",
+        "Entrega a atividade do banco quase em tempo real, mas a detecção de anomalias teria de ser construída."
+      ],
+      [
+        "Amazon RDS Performance Insights com alarmes de carga",
+        "Mede carga e esperas de consultas, e não o risco de um login."
+      ],
+      [
+        "Regras gerenciadas do AWS Config para clusters do Aurora",
+        "Avaliam a configuração do cluster, e não quem fez login."
+      ]
+    ],
+    "resolver": "A pista é a detecção de logins anômalos sem tocar no banco. É o escopo da RDS Protection.",
+    "executar": [
+      "No GuardDuty, abra RDS Protection e ative para a organização.",
+      "Confirme a versão do mecanismo na lista de bancos suportados.",
+      "Aguarde o período de aprendizado do comportamento normal.",
+      "Crie uma regra do EventBridge para tipos que comecem por `CredentialAccess:RDS`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Funções do AWS Lambda ligadas a uma VPC podem ter sido alteradas para minerar criptomoedas ou falar com servidores de comando e controle. A equipe quer ser avisada disso por uma detecção gerenciada, que cubra também funções fora de VPC. O que ativar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Lambda Protection do GuardDuty",
+        "Monitora os logs de atividade de rede das invocações, com ou sem VPC, à procura de destinos maliciosos."
+      ],
+      [
+        "Lambda standard scanning do Amazon Inspector",
+        "Encontra vulnerabilidades em dependências e não observa o tráfego das invocações."
+      ],
+      [
+        "Lambda Insights do CloudWatch",
+        "Mostra CPU, memória e duração, úteis como indício, mas sem inteligência de ameaças."
+      ],
+      [
+        "Eventos de dados `Invoke` do AWS CloudTrail",
+        "Registram quem invocou a função, e não com quem ela se comunicou."
+      ]
+    ],
+    "resolver": "Mineração e comando e controle deixam rastro na rede. A Lambda Protection usa esses registros sem exigir VPC nem VPC Flow Logs.",
+    "executar": [
+      "No GuardDuty, abra Lambda Protection e ative.",
+      "Ou rode `aws guardduty update-detector --detector-id DETECTOR_ID --features Name=LAMBDA_NETWORK_LOGS,Status=ENABLED`.",
+      "Procure findings como `CryptoCurrency:Lambda/BitcoinTool.B`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma conta que não usa o GuardDuty recebe currículos de candidatos em um bucket do Amazon S3. Cada arquivo novo deve ser verificado contra malware antes do uso, e as aplicações só podem ler os aprovados. A equipe quer o menor esforço operacional. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar a Malware Protection for S3 no bucket, com tags nos objetos, e uma bucket policy que só libere a leitura de objetos com a tag aprovada",
+        "O recurso funciona sozinho, sem ativar o GuardDuty, e grava o resultado na tag."
+      ],
+      [
+        "Ativar a S3 Protection do GuardDuty e bloquear a leitura quando houver finding",
+        "Ela analisa eventos de acesso ao S3 e não verifica o conteúdo dos arquivos."
+      ],
+      [
+        "Criar um job diário do Amazon Macie no bucket e mover os arquivos reprovados para uma área de quarentena",
+        "O Macie procura dados sensíveis, e não malware."
+      ],
+      [
+        "Rodar um antivírus de código aberto em uma função Lambda a cada evento de criação de objeto no bucket",
+        "Pode funcionar, mas a equipe teria de manter o motor, as assinaturas e os limites de tamanho."
+      ]
+    ],
+    "resolver": "Verificação de malware por objeto novo, sem o restante do GuardDuty, é o uso independente da Malware Protection for S3. A tag permite negar a leitura até o resultado sair.",
+    "executar": [
+      "Em GuardDuty, Malware Protection for S3, escolha o bucket e ative a opção de marcar objetos.",
+      "Na bucket policy, negue `s3:GetObject` quando `s3:ExistingObjectTag/GuardDutyMalwareScanStatus` não for `NO_THREATS_FOUND`.",
+      "Restrinja quem pode alterar tags de objetos.",
+      "Teste com o arquivo EICAR."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma consultoria fará um teste de invasão autorizado por três semanas, a partir de três endereços IP públicos fixos. O SOC não quer findings do GuardDuty gerados por essa origem, mas precisa continuar vendo todos os demais, inclusive dos mesmos tipos. Qual é a melhor configuração?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma lista de entidades confiáveis com os três IPs, ativada durante o teste",
+        "O GuardDuty deixa de gerar findings para a atividade dessas origens e mantém a detecção para as outras."
+      ],
+      [
+        "Uma lista de ameaças com os três IPs, removida ao final do teste",
+        "Faz o oposto: gera findings para qualquer atividade dessas origens."
+      ],
+      [
+        "Regras de supressão para os tipos de finding mais comuns em testes de invasão",
+        "Esconderiam também ataques reais dos mesmos tipos, vindos de outras origens."
+      ],
+      [
+        "A suspensão do GuardDuty nas contas do escopo durante as três semanas",
+        "Deixaria as contas sem detecção alguma no período."
+      ]
+    ],
+    "resolver": "O recorte pedido é por origem, e não por tipo de finding. Essa é a função da lista de confiança, que deve ser desativada no fim do teste.",
+    "executar": [
+      "Grave os IPs em um arquivo de texto no S3.",
+      "Crie com `aws guardduty create-trusted-entity-set --detector-id DETECTOR_ID --name pentest --format TXT --location s3://BUCKET/ips.txt --activate`.",
+      "Aguarde o status Active antes do início do teste.",
+      "Desative a lista na data de término."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O GuardDuty gera todos os dias `Recon:EC2/Portscan` para um scanner de vulnerabilidades interno, identificado por uma tag. O time quer tirar esse ruído do Security Hub CSPM e do SIEM, manter o registro no GuardDuty e continuar alertando se outra instância fizer varredura. O que criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma regra de supressão que combine o tipo do finding com a tag da instância",
+        "Os findings que casam são arquivados na chegada, continuam consultáveis e não seguem para Security Hub CSPM nem EventBridge."
+      ],
+      [
+        "Uma regra de supressão apenas com o tipo do finding",
+        "Também esconderia varreduras feitas por instâncias comprometidas."
+      ],
+      [
+        "Uma lista de IPs confiáveis com o endereço privado do scanner",
+        "As listas valem para endereços roteáveis publicamente, e o finding deixaria de ser gerado e registrado."
+      ],
+      [
+        "Uma regra do EventBridge que descarte os findings do scanner antes do SIEM",
+        "Limpa o SIEM, mas os findings ainda chegariam ao Security Hub CSPM pela integração nativa."
+      ]
+    ],
+    "resolver": "É preciso arquivar só o caso conhecido, com critério estreito, e manter o histórico. A regra de supressão com dois critérios faz isso.",
+    "executar": [
+      "Na página Findings, filtre por Finding type e pela chave e valor da tag da instância.",
+      "Escolha Create suppression rule e dê um nome.",
+      "Ou use `aws guardduty create-filter --detector-id DETECTOR_ID --name NOME --action ARCHIVE --finding-criteria file://criterio.json`.",
+      "Revise a regra periodicamente com o filtro Archived."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma automação reage a findings do GuardDuty recebidos pelo Amazon EventBridge. O primeiro aviso chega em minutos, mas novas ocorrências do mesmo finding só aparecem horas depois. O time precisa delas em até 15 minutos. O que mudar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A frequência de atualização dos findings, na conta administradora, para 15 minutos",
+        "O padrão para ocorrências seguintes é de 6 horas; o ajuste aceita 15 minutos, 1 hora ou 6 horas."
+      ],
+      [
+        "A regra do EventBridge, para um agendamento de 15 minutos",
+        "Um agendamento dispararia a automação sem novos dados do GuardDuty."
+      ],
+      [
+        "A frequência de atualização dos findings, em cada uma das contas-membro da organização",
+        "As contas-membro herdam o valor da administradora e não podem alterá-lo."
+      ],
+      [
+        "A lista de ameaças do GuardDuty, para incluir os recursos já afetados",
+        "Listas personalizam a detecção e não alteram a entrega de eventos."
+      ]
+    ],
+    "resolver": "O primeiro finding é quase imediato, mas as repetições são agregadas. O intervalo de publicação é uma configuração da conta administradora.",
+    "executar": [
+      "Na conta administradora, rode `aws guardduty update-detector --detector-id DETECTOR_ID --finding-publishing-frequency FIFTEEN_MINUTES`.",
+      "Repita em cada Região.",
+      "Valide pelo campo `service.count` do evento."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O setor regulatório exige guardar os findings do GuardDuty por cinco anos. Hoje eles somem do console depois de 90 dias. A equipe vai exportá-los para um bucket do Amazon S3. O que é necessário para a exportação funcionar? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Uma chave do KMS cuja política permita ao GuardDuty gerar chaves de dados",
+        "A exportação sempre usa KMS, e o serviço precisa de permissão na chave."
+      ],
+      [
+        "Uma bucket policy que permita ao GuardDuty gravar objetos no bucket",
+        "Sem ela, o serviço não consegue entregar os arquivos."
+      ],
+      [
+        "Uma trilha do CloudTrail com eventos de dados do bucket",
+        "Audita acessos ao bucket e não participa da exportação."
+      ],
+      [
+        "Um administrador delegado do Security Hub CSPM na mesma conta",
+        "A exportação é direta do GuardDuty e não depende do Security Hub CSPM."
+      ],
+      [
+        "Um bucket e uma chave em Regiões diferentes, para redundância",
+        "O bucket e a chave precisam estar na mesma Região."
+      ]
+    ],
+    "resolver": "O GuardDuty guarda findings por 90 dias. A exportação para o S3 exige permissão nos dois recursos usados: o bucket e a chave.",
+    "executar": [
+      "Na política da chave, permita `kms:GenerateDataKey` a `guardduty.amazonaws.com`, com condição de conta e detector.",
+      "Na bucket policy, permita `s3:PutObject` e `s3:GetBucketLocation`.",
+      "Configure com `aws guardduty create-publishing-destination --detector-id DETECTOR_ID --destination-type S3 --destination-properties DestinationArn=BUCKET_ARN,KmsKeyArn=CHAVE_ARN`.",
+      "Crie uma regra de ciclo de vida de cinco anos no bucket."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Analistas entram em cinco Regiões para ver findings do Security Hub CSPM. A direção quer uma única tela com findings e pontuações de segurança de todas as Regiões e contas, e as mudanças feitas ali devem valer na origem. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A agregação entre Regiões, com uma Região principal (home) e as demais vinculadas",
+        "Findings e atualizações são replicados entre a Região principal e as vinculadas, nos dois sentidos."
+      ],
+      [
+        "Uma regra do EventBridge em cada Região, com destino ao barramento da Região escolhida",
+        "Entrega eventos, mas não reúne pontuações nem devolve alterações à origem."
+      ],
+      [
+        "Um painel do CloudWatch com métricas das cinco Regiões",
+        "Mostra números, e não os findings para tratamento."
+      ],
+      [
+        "Uma consulta do Athena sobre os findings exportados para o S3 em cada Região",
+        "Serve para relatórios, sem atualizar o estado dos findings."
+      ]
+    ],
+    "resolver": "Visão única com atualização na origem é o que a agregação entre Regiões oferece de forma nativa.",
+    "executar": [
+      "Na Região escolhida, rode `aws securityhub create-finding-aggregator --region-linking-mode ALL_REGIONS`.",
+      "Confirme que o Security Hub CSPM está ativo nas Regiões vinculadas.",
+      "Altere o status de um finding e verifique na Região de origem."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Toda segunda-feira, um analista exporta os findings do Security Hub CSPM para uma planilha, só para descobrir quais instâncias do EC2 acumulam mais findings críticos ativos. Como ter essa visão sempre atualizada no próprio serviço?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um insight personalizado, filtrado por severidade e agrupado por ID do recurso",
+        "O insight mantém a lista de recursos ordenada pela quantidade de findings que casam com os filtros."
+      ],
+      [
+        "Uma regra de automação, filtrada por severidade e tipo de recurso",
+        "A regra altera campos dos findings, sem agrupar nem contar."
+      ],
+      [
+        "Uma ação personalizada aplicada aos findings críticos do tipo instância",
+        "A ação envia ao EventBridge os findings escolhidos pelo analista."
+      ],
+      [
+        "Um padrão de segurança com controles do EC2",
+        "Mostra controles aprovados e reprovados, sem um ranking por instância."
+      ]
+    ],
+    "resolver": "A necessidade é agrupar e contar findings por um atributo. No Security Hub CSPM isso é um insight.",
+    "executar": [
+      "Em Security Hub CSPM, abra Insights, Create insight.",
+      "Filtre por `SeverityLabel` igual a `CRITICAL`, `RecordState` igual a `ACTIVE` e tipo `AwsEc2Instance`.",
+      "Em Group by, escolha Resource ID.",
+      "Ou use `aws securityhub create-insight --name NOME --filters file://filtros.json --group-by-attribute ResourceId`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "No Security Hub CSPM, findings de severidade média em contas de produção devem virar críticos assim que chegam, e os da conta de laboratório devem ser suprimidos. A equipe não quer manter código. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Regras de automação do Security Hub CSPM na conta administradora",
+        "Elas alteram severidade e status na ingestão, com base em critérios como o ID da conta."
+      ],
+      [
+        "Insights personalizados do Security Hub CSPM agrupados por conta",
+        "Insights agrupam e exibem findings, sem modificá-los."
+      ],
+      [
+        "Ações personalizadas do Security Hub CSPM ligadas ao EventBridge",
+        "Dependem de um analista escolher os findings e acionar a ação."
+      ],
+      [
+        "Uma função Lambda acionada pelo EventBridge que chame `BatchUpdateFindings`",
+        "Alcança o resultado, mas traz código para manter."
+      ]
+    ],
+    "resolver": "Alterar campos na chegada, por critério e sem código é a definição das regras de automação.",
+    "executar": [
+      "Em Security Hub CSPM, abra Automations, Create rule.",
+      "Critério: `AwsAccountId` das contas de produção e `SeverityLabel` igual a `MEDIUM`; ação: severidade `CRITICAL`.",
+      "Crie outra regra para o laboratório, com `Workflow.Status` igual a `SUPPRESSED`.",
+      "Ajuste a ordem das regras, pois a última aplicada prevalece no mesmo campo."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma empresa tem milhares de findings de vulnerabilidade, configuração e ameaça. Ela quer que a AWS os correlacione e mostre primeiro os recursos em que a combinação cria um caminho real de ataque, como uma instância exposta à internet, vulnerável e com permissões amplas. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Os exposure findings do AWS Security Hub",
+        "Eles correlacionam sinais de serviços como Inspector, GuardDuty, Macie e Security Hub CSPM em riscos priorizados."
+      ],
+      [
+        "A pontuação de segurança do Security Hub CSPM",
+        "É a proporção de controles aprovados, sem relacionar sinais do mesmo recurso."
+      ],
+      [
+        "A lista de findings do Amazon Inspector, ordenada pela pontuação de risco",
+        "Considera a vulnerabilidade e a exposição de rede, mas não as ameaças e permissões em conjunto."
+      ],
+      [
+        "Os findings de sequência de ataque do Amazon GuardDuty",
+        "Correlacionam atividade suspeita já em curso, e não a exposição que ainda pode ser explorada."
+      ]
+    ],
+    "resolver": "O pedido é priorizar risco combinado antes do ataque. Isso descreve os exposure findings, que fazem parte do plano Essentials do Security Hub.",
+    "executar": [
+      "Ative o Security Hub com o plano Essentials nas Regiões necessárias.",
+      "Mantenha Security Hub CSPM, GuardDuty, Inspector e Macie ativos para alimentar a correlação.",
+      "Abra Exposure e ordene por severidade.",
+      "Trate as características (traits) que mais reduzem a exposição."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma ferramenta interna analisa configurações de roteadores e gera resultados em JSON próprio. O CISO quer vê-los no Security Hub CSPM, ao lado dos findings da AWS. Como integrar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Converter os resultados para o formato ASFF e enviá-los com `BatchImportFindings`",
+        "O Security Hub CSPM recebe findings próprios nesse formato, pelo produto padrão da conta."
+      ],
+      [
+        "Gravar os resultados em um bucket do S3 e registrá-lo como fonte no Security Hub CSPM",
+        "O Security Hub CSPM não lê findings de um bucket."
+      ],
+      [
+        "Publicar os resultados no barramento padrão do EventBridge com a origem `aws.securityhub`",
+        "Origens com o prefixo `aws.` são reservadas aos serviços da AWS."
+      ],
+      [
+        "Enviar os resultados com a operação `BatchUpdateFindings`",
+        "Essa operação altera findings que já existem e não cria novos."
+      ]
+    ],
+    "resolver": "Para criar findings é preciso o formato esperado e a operação de importação. A de atualização serve à triagem.",
+    "executar": [
+      "Monte o JSON com `ProductArn` no formato `arn:aws:securityhub:REGIAO:CONTA:product/CONTA/default`.",
+      "Envie com `aws securityhub batch-import-findings --findings file://findings.json`.",
+      "Reutilize o mesmo `Id` para atualizar um finding já enviado.",
+      "Veja o resultado em Findings, filtrando pelo nome do produto."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O Amazon Macie já está ativo em uma conta. O time quer ser avisado logo que um bucket se tornar público, ou for compartilhado com uma conta de fora da organização, sem analisar o conteúdo dos objetos. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Os findings de política do Macie, encaminhados por uma regra do EventBridge",
+        "O Macie acompanha os buckets e gera esses findings quando uma mudança reduz a segurança deles."
+      ],
+      [
+        "Os findings de dados sensíveis do Macie, encaminhados por uma regra do EventBridge",
+        "Dependem da análise do conteúdo e relatam o que há nos objetos."
+      ],
+      [
+        "Um job diário do Macie em todos os buckets, com amostragem de 1% dos objetos",
+        "Também analisa conteúdo e pode avisar só no dia seguinte."
+      ],
+      [
+        "Uma lista de permissões do Macie com os buckets autorizados a ser públicos",
+        "Listas de permissões definem textos a ignorar, e não buckets."
+      ]
+    ],
+    "resolver": "O alerta é sobre a configuração do bucket, e não sobre o conteúdo. No Macie, isso é um finding de política.",
+    "executar": [
+      "Crie a regra com `source` `aws.macie` e `detail.type` iniciando por `Policy:IAMUser/S3Bucket`.",
+      "Use um tópico do SNS como destino.",
+      "Tipos a observar: `S3BucketPublic` e `S3BucketSharedExternally`.",
+      "Teste em um bucket sem dados."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Os jobs do Amazon Macie apontam milhares de achados de cartão de crédito que são, na verdade, os 30 números de teste usados pela equipe de qualidade nos arquivos de homologação. Cartões reais nos mesmos arquivos ainda devem ser apontados. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar uma lista de permissões com os 30 números e incluí-la nos jobs",
+        "O Macie ignora ocorrências que casam com a lista e continua relatando as demais."
+      ],
+      [
+        "Criar uma regra de supressão para findings de cartão de crédito nesses buckets",
+        "Arquivaria também os findings de cartões reais."
+      ],
+      [
+        "Excluir dos jobs o identificador gerenciado de cartão de crédito",
+        "Nenhum cartão, real ou de teste, seria detectado."
+      ],
+      [
+        "Excluir dos jobs os objetos do prefixo de homologação",
+        "Os cartões reais desses arquivos deixariam de ser vistos."
+      ]
+    ],
+    "resolver": "O ruído vem de valores exatos e conhecidos. A lista de permissões ignora só esses textos, dentro do objeto.",
+    "executar": [
+      "Grave os números em um arquivo de texto no S3, um por linha.",
+      "Crie com `aws macie2 create-allow-list --name cartoes-teste --criteria \"s3WordsList={bucketName=BUCKET,objectKey=cartoes.txt}\"`.",
+      "Selecione a lista ao criar o job.",
+      "Compare a quantidade de achados com a execução anterior."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma equipe precisa verificar continuamente se toda função Lambda da conta tem fila de mensagens mortas configurada e uma tag de dono. Não há regra gerenciada que combine as duas condições, e ela não quer manter código em Lambda para a avaliação. O que criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma regra personalizada do AWS Config escrita na linguagem Guard",
+        "Regras de política personalizada avaliam a configuração gravada do recurso sem uma função própria."
+      ],
+      [
+        "Uma regra personalizada do AWS Config apoiada em uma função Lambda",
+        "Funciona, mas exige escrever e manter a função, o que a equipe não quer."
+      ],
+      [
+        "Uma associação do State Manager com as funções como alvo",
+        "O State Manager mantém o estado de nós gerenciados, e não de funções Lambda."
+      ],
+      [
+        "Um filtro de métrica nos logs das funções",
+        "Os logs mostram a execução, e não a configuração do recurso."
+      ]
+    ],
+    "resolver": "Avaliação contínua de configuração é AWS Config. A linguagem Guard dispensa a função Lambda.",
+    "executar": [
+      "No AWS Config, abra Rules, Add rule e escolha Create custom rule using Guard.",
+      "Escreva condições sobre `configuration.deadLetterConfig` e `tags`.",
+      "Defina o tipo de recurso `AWS::Lambda::Function` e o disparo por mudança de configuração.",
+      "Veja o resultado com `aws configservice get-compliance-details-by-config-rule --config-rule-name REGRA`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O compliance quer aplicar em todas as contas o mesmo conjunto de 60 verificações do AWS Config, com correções para algumas delas, como uma unidade versionada e que as contas não possam alterar. O que implantar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um conformance pack da organização, a partir da conta administradora delegada",
+        "Ele agrupa regras e correções em um pacote único, aplicado a todas as contas e protegido de mudanças locais."
+      ],
+      [
+        "Um agregador do AWS Config para a organização",
+        "O agregador reúne a visão de conformidade, mas não implanta regras."
+      ],
+      [
+        "Um padrão do Security Hub CSPM com 60 controles escolhidos, ativado em toda a organização por política central",
+        "Usa os controles da AWS e não empacota regras próprias com correções."
+      ],
+      [
+        "Um StackSet com 60 regras do AWS Config",
+        "Funciona, mas quem administra a conta pode alterar ou apagar as regras."
+      ]
+    ],
+    "resolver": "Conjunto único com correções, em toda a organização e imutável para as contas: é o conformance pack organizacional.",
+    "executar": [
+      "Escreva o template YAML com `AWS::Config::ConfigRule` e `AWS::Config::RemediationConfiguration`.",
+      "Implante com `aws configservice put-organization-conformance-pack --organization-conformance-pack-name NOME --template-s3-uri s3://BUCKET/pacote.yaml`.",
+      "Verifique com `aws configservice get-organization-conformance-pack-detailed-status --organization-conformance-pack-name NOME`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "A auditoria interna precisa ver, em uma conta, o inventário e o estado de conformidade do AWS Config de todas as contas e Regiões da organização. Ela não deve ter acesso às contas de origem nem alterar nada nelas. O que criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um agregador do AWS Config com a organização como fonte",
+        "Ele reúne dados somente leitura de várias contas e Regiões, sem pedir autorização a cada conta."
+      ],
+      [
+        "Um canal de entrega do AWS Config para o mesmo bucket em todas as contas",
+        "Centraliza arquivos de histórico, sem uma visão consultável de conformidade."
+      ],
+      [
+        "Uma função do IAM de leitura em cada conta, assumida pela auditoria",
+        "Dá acesso às contas de origem, o que a restrição proíbe."
+      ],
+      [
+        "Um conformance pack de auditoria em cada conta",
+        "Implanta regras e não consolida os resultados em uma conta."
+      ]
+    ],
+    "resolver": "Consolidar para leitura é o papel do agregador. Com a organização como fonte, contas novas entram sozinhas.",
+    "executar": [
+      "Registre a conta de auditoria como administradora delegada de `config.amazonaws.com`.",
+      "Crie com `aws configservice put-configuration-aggregator --configuration-aggregator-name org --organization-aggregation-source RoleArn=ROLE_ARN,AllAwsRegions=true`.",
+      "Consulte com `aws configservice select-aggregate-resource-config --configuration-aggregator-name org --expression \"SELECT accountId, COUNT(*) GROUP BY accountId\"`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Auditorias mostram que o CloudWatch agent aparece parado ou desinstalado em algumas instâncias, o que abre falhas na coleta de logs de segurança. O time quer que cada instância gerenciada volte sozinha ao estado correto e que os desvios fiquem registrados como não conformidade. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma associação do State Manager, com agendamento, que instale e configure o agente",
+        "O Systems Manager reaplica o estado desejado no intervalo definido e registra a conformidade da associação."
+      ],
+      [
+        "Uma execução do Run Command em todas as instâncias gerenciadas, repetida após cada auditoria",
+        "Corrige o estado uma vez, sem reaplicar quando houver novo desvio."
+      ],
+      [
+        "Uma regra do AWS Config que avalie as tags das instâncias",
+        "Tags não indicam se o agente está em execução, e a regra não o reinstala."
+      ],
+      [
+        "Um script no user data do launch template",
+        "Roda, por padrão, só na primeira inicialização e não alcança instâncias já existentes."
+      ]
+    ],
+    "resolver": "Manter um estado ao longo do tempo é a função do State Manager. O Run Command age uma vez.",
+    "executar": [
+      "Crie com `aws ssm create-association --name AWS-ConfigureAWSPackage --targets Key=tag:Ambiente,Values=producao --parameters action=Install,name=AmazonCloudWatchAgent --schedule-expression \"rate(12 hours)\"`.",
+      "Crie outra associação com `AmazonCloudWatch-ManageAgent` para configurar e iniciar o agente.",
+      "Acompanhe em Systems Manager, Compliance."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma empresa quer uma armadilha simples para detectar invasores dentro de uma conta: um segredo falso no AWS Secrets Manager, que nenhuma aplicação usa. Qualquer leitura deve gerar alerta em minutos, com o mínimo de falso positivo. A trilha já registra eventos de gerenciamento. Como fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar um filtro de métrica nos logs do CloudTrail para `GetSecretValue` com o ARN ou o nome do segredo falso, e um alarme",
+        "Como ninguém legítimo lê esse segredo, uma única ocorrência já é um sinal forte. O evento traz o identificador enviado na chamada, que pode ser o nome ou o ARN."
+      ],
+      [
+        "Criar um alarme para a métrica de chamadas do Secrets Manager na conta",
+        "A métrica soma todos os segredos e não isola o falso."
+      ],
+      [
+        "Ativar a rotação do segredo falso e alertar quando ela falhar",
+        "Rotação não detecta leitura e ainda criaria acessos legítimos ao segredo."
+      ],
+      [
+        "Procurar por `GetSecretValue` uma vez por semana no histórico de eventos do CloudTrail",
+        "Depende de revisão manual e não alerta em minutos."
+      ]
+    ],
+    "resolver": "O valor da armadilha está na exclusividade: qualquer acesso é suspeito. Basta observar esse segredo nos eventos já registrados, pelo nome e pelo ARN.",
+    "executar": [
+      "Crie o segredo com um nome atraente e valores sem utilidade.",
+      "Crie o filtro com `aws logs put-metric-filter --log-group-name GRUPO --filter-name armadilha --filter-pattern '{ $.eventName = \"GetSecretValue\" && $.requestParameters.secretId = \"*NOME*\" }' --metric-transformations metricName=Armadilha,metricNamespace=Seguranca,metricValue=1`.",
+      "Crie um alarme para valor maior ou igual a 1, com aviso ao SOC.",
+      "Teste lendo o segredo."
+    ]
+  }
+]

@@ -1,0 +1,742 @@
+{
+"1": {
+"r": "A",
+"problema": ""
+},
+"2": {
+"r": "A",
+"problema": ""
+},
+"3": {
+"r": "A",
+"problema": ""
+},
+"4": {
+"r": "C",
+"problema": ""
+},
+"5": {
+"r": "A",
+"problema": ""
+},
+"6": {
+"r": "D",
+"problema": ""
+},
+"7": {
+"r": "D",
+"problema": ""
+},
+"8": {
+"r": "B",
+"problema": ""
+},
+"9": {
+"r": "B",
+"problema": ""
+},
+"10": {
+"r": "B",
+"problema": ""
+},
+"11": {
+"r": "D",
+"problema": ""
+},
+"12": {
+"r": "AD",
+"problema": ""
+},
+"13": {
+"r": "C",
+"problema": ""
+},
+"14": {
+"r": "A",
+"problema": ""
+},
+"15": {
+"r": "AD",
+"problema": ""
+},
+"16": {
+"r": "D",
+"problema": ""
+},
+"17": {
+"r": "C",
+"problema": ""
+},
+"18": {
+"r": "A",
+"problema": ""
+},
+"19": {
+"r": "A",
+"problema": ""
+},
+"20": {
+"r": "B",
+"problema": ""
+},
+"21": {
+"r": "D",
+"problema": ""
+},
+"22": {
+"r": "A",
+"problema": ""
+},
+"23": {
+"r": "D",
+"problema": ""
+},
+"24": {
+"r": "D",
+"problema": ""
+},
+"25": {
+"r": "A",
+"problema": ""
+},
+"26": {
+"r": "A",
+"problema": ""
+},
+"27": {
+"r": "D",
+"problema": ""
+},
+"28": {
+"r": "B",
+"problema": ""
+},
+"29": {
+"r": "A",
+"problema": ""
+},
+"30": {
+"r": "CE",
+"problema": ""
+},
+"31": {
+"r": "BE",
+"problema": ""
+},
+"32": {
+"r": "C",
+"problema": ""
+},
+"33": {
+"r": "A",
+"problema": ""
+},
+"34": {
+"r": "B",
+"problema": ""
+},
+"35": {
+"r": "C",
+"problema": ""
+},
+"36": {
+"r": "A",
+"problema": ""
+},
+"37": {
+"r": "A",
+"problema": ""
+},
+"38": {
+"r": "B",
+"problema": ""
+},
+"39": {
+"r": "A",
+"problema": ""
+},
+"40": {
+"r": "BC",
+"problema": ""
+},
+"41": {
+"r": "B",
+"problema": ""
+},
+"42": {
+"r": "D",
+"problema": ""
+},
+"43": {
+"r": "C",
+"problema": ""
+},
+"44": {
+"r": "A",
+"problema": ""
+},
+"45": {
+"r": "D",
+"problema": ""
+},
+"46": {
+"r": "B",
+"problema": ""
+},
+"47": {
+"r": "A",
+"problema": ""
+},
+"48": {
+"r": "C",
+"problema": ""
+},
+"49": {
+"r": "D",
+"problema": ""
+},
+"50": {
+"r": "BC",
+"problema": ""
+},
+"51": {
+"r": "D",
+"problema": ""
+},
+"52": {
+"r": "D",
+"problema": ""
+},
+"53": {
+"r": "A",
+"problema": ""
+},
+"54": {
+"r": "A",
+"problema": ""
+},
+"55": {
+"r": "D",
+"problema": ""
+},
+"56": {
+"r": "A",
+"problema": ""
+},
+"57": {
+"r": "C",
+"problema": ""
+},
+"58": {
+"r": "B",
+"problema": ""
+},
+"59": {
+"r": "A",
+"problema": ""
+},
+"60": {
+"r": "D",
+"problema": ""
+},
+"61": {
+"r": "B",
+"problema": ""
+},
+"62": {
+"r": "C",
+"problema": ""
+},
+"63": {
+"r": "A",
+"problema": ""
+},
+"64": {
+"r": "CE",
+"problema": ""
+},
+"65": {
+"r": "B",
+"problema": ""
+},
+"66": {
+"r": "BC",
+"problema": ""
+},
+"67": {
+"r": "B",
+"problema": ""
+},
+"68": {
+"r": "B",
+"problema": ""
+},
+"69": {
+"r": "D",
+"problema": ""
+},
+"70": {
+"r": "B",
+"problema": ""
+},
+"71": {
+"r": "D",
+"problema": ""
+},
+"72": {
+"r": "C",
+"problema": ""
+},
+"73": {
+"r": "A",
+"problema": ""
+},
+"74": {
+"r": "D",
+"problema": ""
+},
+"75": {
+"r": "C",
+"problema": ""
+},
+"76": {
+"r": "A",
+"problema": ""
+},
+"77": {
+"r": "D",
+"problema": ""
+},
+"78": {
+"r": "AB",
+"problema": ""
+},
+"79": {
+"r": "B",
+"problema": ""
+},
+"80": {
+"r": "BC",
+"problema": ""
+},
+"81": {
+"r": "A",
+"problema": ""
+},
+"82": {
+"r": "A",
+"problema": ""
+},
+"83": {
+"r": "D",
+"problema": ""
+},
+"84": {
+"r": "D",
+"problema": ""
+},
+"85": {
+"r": "A",
+"problema": ""
+},
+"86": {
+"r": "B",
+"problema": ""
+},
+"87": {
+"r": "CE",
+"problema": ""
+},
+"88": {
+"r": "A",
+"problema": ""
+},
+"89": {
+"r": "C",
+"problema": ""
+},
+"90": {
+"r": "B",
+"problema": ""
+},
+"91": {
+"r": "B",
+"problema": ""
+},
+"92": {
+"r": "B",
+"problema": ""
+},
+"93": {
+"r": "B",
+"problema": ""
+},
+"94": {
+"r": "BE",
+"problema": ""
+},
+"95": {
+"r": "B",
+"problema": ""
+},
+"96": {
+"r": "A",
+"problema": ""
+},
+"97": {
+"r": "B",
+"problema": ""
+},
+"98": {
+"r": "A",
+"problema": ""
+},
+"99": {
+"r": "A",
+"problema": ""
+},
+"100": {
+"r": "D",
+"problema": ""
+},
+"101": {
+"r": "C",
+"problema": "Observação menor (resposta C segue correta): o Azure Blueprints será desativado em 31/01/2027, com retirada em fases desde 31/07/2026; 'usa Azure Blueprints' ficará datado em poucas semanas. Correção sugerida: 'usava Azure Blueprints, serviço em desativação, e precisa de substituto...'; conferir se a explicação cita a data antiga (11/07/2026). Fonte: https://learn.microsoft.com/en-us/azure/governance/blueprints/overview"
+},
+"102": {
+"r": "A",
+"problema": ""
+},
+"103": {
+"r": "A",
+"problema": ""
+},
+"104": {
+"r": "D",
+"problema": ""
+},
+"105": {
+"r": "B",
+"problema": ""
+},
+"106": {
+"r": "B",
+"problema": ""
+},
+"107": {
+"r": "C",
+"problema": ""
+},
+"108": {
+"r": "C",
+"problema": ""
+},
+"109": {
+"r": "D",
+"problema": ""
+},
+"110": {
+"r": "D",
+"problema": ""
+},
+"111": {
+"r": "A",
+"problema": ""
+},
+"112": {
+"r": "BC",
+"problema": ""
+},
+"113": {
+"r": "CE",
+"problema": ""
+},
+"114": {
+"r": "D",
+"problema": ""
+},
+"115": {
+"r": "AC",
+"problema": ""
+},
+"116": {
+"r": "D",
+"problema": ""
+},
+"117": {
+"r": "A",
+"problema": ""
+},
+"118": {
+"r": "A",
+"problema": ""
+},
+"119": {
+"r": "C",
+"problema": ""
+},
+"120": {
+"r": "A",
+"problema": ""
+},
+"121": {
+"r": "D",
+"problema": ""
+},
+"122": {
+"r": "A",
+"problema": ""
+},
+"123": {
+"r": "B",
+"problema": ""
+},
+"124": {
+"r": "C",
+"problema": ""
+},
+"125": {
+"r": "AD",
+"problema": ""
+},
+"126": {
+"r": "D",
+"problema": ""
+},
+"127": {
+"r": "D",
+"problema": ""
+},
+"128": {
+"r": "B",
+"problema": "Premissa desatualizada: a Microsoft passou a impor a exclusão reversível (secure by default) nos cofres dos Serviços de Recuperação e de Backup em todas as regiões públicas; ela não pode mais ser desabilitada, então não há aprovação a dar. Resource Guard (B) continua sendo a ideia certa, mas o cenário precisa mudar. Correção sugerida: trocar 'desabilitar a exclusão reversível' por 'reduzir a retenção da política de backup' ou 'desabilitar a imutabilidade (não bloqueada)', operações críticas ainda protegidas pela MUA. Fontes: https://learn.microsoft.com/en-us/azure/backup/backup-azure-enhanced-soft-delete-about e https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization-concept"
+},
+"129": {
+"r": "C",
+"problema": ""
+},
+"130": {
+"r": "B",
+"problema": ""
+},
+"131": {
+"r": "A",
+"problema": ""
+},
+"132": {
+"r": "A",
+"problema": ""
+},
+"133": {
+"r": "A",
+"problema": ""
+},
+"134": {
+"r": "CD",
+"problema": "Fato desatualizado na alternativa D: o cofre de Backup e o cluster AKS precisam estar na mesma região, mas podem ficar em assinaturas diferentes do mesmo locatário. CD ainda é a melhor resposta. Correção sugerida: D) 'Um cofre de Backup na mesma região do cluster'; ajustar a explicação. Fonte: https://learn.microsoft.com/en-us/azure/backup/azure-kubernetes-service-cluster-backup-support-matrix"
+},
+"135": {
+"r": "B",
+"problema": ""
+},
+"136": {
+"r": "B",
+"problema": ""
+},
+"137": {
+"r": "D",
+"problema": ""
+},
+"138": {
+"r": "C",
+"problema": ""
+},
+"139": {
+"r": "B",
+"problema": ""
+},
+"140": {
+"r": "D",
+"problema": ""
+},
+"141": {
+"r": "B",
+"problema": ""
+},
+"142": {
+"r": "D",
+"problema": ""
+},
+"143": {
+"r": "B",
+"problema": ""
+},
+"144": {
+"r": "C",
+"problema": ""
+},
+"145": {
+"r": "C",
+"problema": ""
+},
+"146": {
+"r": "D",
+"problema": ""
+},
+"147": {
+"r": "D",
+"problema": ""
+},
+"148": {
+"r": "D",
+"problema": ""
+},
+"149": {
+"r": "B",
+"problema": ""
+},
+"150": {
+"r": "C",
+"problema": ""
+},
+"151": {
+"r": "DE",
+"problema": ""
+},
+"152": {
+"r": "C",
+"problema": ""
+},
+"153": {
+"r": "A",
+"problema": ""
+},
+"154": {
+"r": "A",
+"problema": ""
+},
+"155": {
+"r": "C",
+"problema": ""
+},
+"156": {
+"r": "AB",
+"problema": ""
+},
+"157": {
+"r": "B",
+"problema": ""
+},
+"158": {
+"r": "D",
+"problema": ""
+},
+"159": {
+"r": "B",
+"problema": ""
+},
+"160": {
+"r": "B",
+"problema": ""
+},
+"161": {
+"r": "C",
+"problema": ""
+},
+"162": {
+"r": "AB",
+"problema": ""
+},
+"163": {
+"r": "C",
+"problema": ""
+},
+"164": {
+"r": "B",
+"problema": ""
+},
+"165": {
+"r": "B",
+"problema": ""
+},
+"166": {
+"r": "AE",
+"problema": ""
+},
+"167": {
+"r": "D",
+"problema": ""
+},
+"168": {
+"r": "C",
+"problema": ""
+},
+"169": {
+"r": "BC",
+"problema": ""
+},
+"170": {
+"r": "C",
+"problema": ""
+},
+"171": {
+"r": "B",
+"problema": ""
+},
+"172": {
+"r": "C",
+"problema": ""
+},
+"173": {
+"r": "B",
+"problema": ""
+},
+"174": {
+"r": "B",
+"problema": ""
+},
+"175": {
+"r": "C",
+"problema": ""
+},
+"176": {
+"r": "BD",
+"problema": ""
+},
+"177": {
+"r": "B",
+"problema": ""
+},
+"178": {
+"r": "C",
+"problema": ""
+},
+"179": {
+"r": "AD",
+"problema": ""
+},
+"180": {
+"r": "D",
+"problema": ""
+},
+"181": {
+"r": "AB",
+"problema": ""
+},
+"182": {
+"r": "A",
+"problema": ""
+},
+"183": {
+"r": "C",
+"problema": ""
+},
+"184": {
+"r": "A",
+"problema": ""
+},
+"185": {
+"r": "B",
+"problema": ""
+}
+}

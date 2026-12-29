@@ -1,0 +1,1022 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "C",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "BC",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "AD",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "D",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "BD",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "B",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "A",
+  "problema": ""
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "BD",
+  "problema": ""
+ },
+ "28": {
+  "r": "A",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "A",
+  "problema": ""
+ },
+ "32": {
+  "r": "C",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "C",
+  "problema": "Quase duplicada da questão 23: mesmo cenário de descobrir grupos de clientes sem categorias; muda só o nível da resposta (clustering x não supervisionado). Correção: trocar o cenário de uma delas."
+ },
+ "35": {
+  "r": "C",
+  "problema": ""
+ },
+ "36": {
+  "r": "B",
+  "problema": ""
+ },
+ "37": {
+  "r": "C",
+  "problema": ""
+ },
+ "38": {
+  "r": "D",
+  "problema": ""
+ },
+ "39": {
+  "r": "A",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "C",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": "A AWS renomeou o Amazon Quick para AWS Quick em 09/11/2026. Afeta só o distrator D. Correção: 'AWS Quick'. Fonte: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "C",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "BE",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "AD",
+  "problema": ""
+ },
+ "53": {
+  "r": "AD",
+  "problema": ""
+ },
+ "54": {
+  "r": "BD",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "B",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "B",
+  "problema": ""
+ },
+ "62": {
+  "r": "B",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "D",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": "A AWS renomeou o Amazon Quick para AWS Quick em 09/11/2026. A resposta segue única, mas usa o nome antigo. Correção: alternativa A = 'AWS Quick'. Fonte: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+ },
+ "66": {
+  "r": "A",
+  "problema": ""
+ },
+ "67": {
+  "r": "C",
+  "problema": ""
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "C",
+  "problema": ""
+ },
+ "70": {
+  "r": "C",
+  "problema": ""
+ },
+ "71": {
+  "r": "CD",
+  "problema": ""
+ },
+ "72": {
+  "r": "A",
+  "problema": ""
+ },
+ "73": {
+  "r": "CE",
+  "problema": ""
+ },
+ "74": {
+  "r": "B",
+  "problema": ""
+ },
+ "75": {
+  "r": "C",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "CE",
+  "problema": ""
+ },
+ "78": {
+  "r": "AB",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "A",
+  "problema": ""
+ },
+ "81": {
+  "r": "D",
+  "problema": ""
+ },
+ "82": {
+  "r": "A",
+  "problema": ""
+ },
+ "83": {
+  "r": "C",
+  "problema": ""
+ },
+ "84": {
+  "r": "D",
+  "problema": ""
+ },
+ "85": {
+  "r": "D",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "A",
+  "problema": ""
+ },
+ "88": {
+  "r": "D",
+  "problema": ""
+ },
+ "89": {
+  "r": "AD",
+  "problema": ""
+ },
+ "90": {
+  "r": "DE",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "D",
+  "problema": ""
+ },
+ "96": {
+  "r": "C",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "BC",
+  "problema": "Quase duplicada da questão 91: semelhança leve; ambas cobram reduzir a temperatura para respostas consistentes. Correção: na 98, focar somente Top P e Top K."
+ },
+ "99": {
+  "r": "B",
+  "problema": ""
+ },
+ "100": {
+  "r": "C",
+  "problema": ""
+ },
+ "101": {
+  "r": "C",
+  "problema": ""
+ },
+ "102": {
+  "r": "D",
+  "problema": ""
+ },
+ "103": {
+  "r": "C",
+  "problema": ""
+ },
+ "104": {
+  "r": "C",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "C",
+  "problema": ""
+ },
+ "107": {
+  "r": "C",
+  "problema": ""
+ },
+ "108": {
+  "r": "D",
+  "problema": ""
+ },
+ "109": {
+  "r": "CD",
+  "problema": ""
+ },
+ "110": {
+  "r": "A",
+  "problema": ""
+ },
+ "111": {
+  "r": "B",
+  "problema": ""
+ },
+ "112": {
+  "r": "B",
+  "problema": ""
+ },
+ "113": {
+  "r": "D",
+  "problema": "Imprecisão leve: a busca vetorial é do Neptune Analytics, não do Neptune Database. Correção: alternativa D = 'Amazon Neptune Analytics'. Fonte: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html"
+ },
+ "114": {
+  "r": "A",
+  "problema": ""
+ },
+ "115": {
+  "r": "C",
+  "problema": ""
+ },
+ "116": {
+  "r": "AB",
+  "problema": ""
+ },
+ "117": {
+  "r": "A",
+  "problema": ""
+ },
+ "118": {
+  "r": "B",
+  "problema": ""
+ },
+ "119": {
+  "r": "C",
+  "problema": ""
+ },
+ "120": {
+  "r": "B",
+  "problema": ""
+ },
+ "121": {
+  "r": "A",
+  "problema": ""
+ },
+ "122": {
+  "r": "BC",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": "Quase duplicada da questão 14: semelhança leve; ambas definem agente pelo par 'planeja etapas e usa ferramentas'. Correção: manter só se a repetição entre domínios for aceitável."
+ },
+ "124": {
+  "r": "D",
+  "problema": ""
+ },
+ "125": {
+  "r": "D",
+  "problema": ""
+ },
+ "126": {
+  "r": "B",
+  "problema": ""
+ },
+ "127": {
+  "r": "D",
+  "problema": ""
+ },
+ "128": {
+  "r": "C",
+  "problema": ""
+ },
+ "129": {
+  "r": "AE",
+  "problema": ""
+ },
+ "130": {
+  "r": "AB",
+  "problema": ""
+ },
+ "131": {
+  "r": "B",
+  "problema": ""
+ },
+ "132": {
+  "r": "D",
+  "problema": ""
+ },
+ "133": {
+  "r": "C",
+  "problema": ""
+ },
+ "134": {
+  "r": "B",
+  "problema": ""
+ },
+ "135": {
+  "r": "C",
+  "problema": ""
+ },
+ "136": {
+  "r": "C",
+  "problema": ""
+ },
+ "137": {
+  "r": "C",
+  "problema": ""
+ },
+ "138": {
+  "r": "B",
+  "problema": ""
+ },
+ "139": {
+  "r": "AE",
+  "problema": ""
+ },
+ "140": {
+  "r": "D",
+  "problema": ""
+ },
+ "141": {
+  "r": "D",
+  "problema": ""
+ },
+ "142": {
+  "r": "D",
+  "problema": ""
+ },
+ "143": {
+  "r": "D",
+  "problema": ""
+ },
+ "144": {
+  "r": "A",
+  "problema": ""
+ },
+ "145": {
+  "r": "A",
+  "problema": ""
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "A",
+  "problema": ""
+ },
+ "148": {
+  "r": "B",
+  "problema": ""
+ },
+ "149": {
+  "r": "A",
+  "problema": ""
+ },
+ "150": {
+  "r": "D",
+  "problema": ""
+ },
+ "151": {
+  "r": "D",
+  "problema": ""
+ },
+ "152": {
+  "r": "AC",
+  "problema": ""
+ },
+ "153": {
+  "r": "A",
+  "problema": ""
+ },
+ "154": {
+  "r": "A",
+  "problema": ""
+ },
+ "155": {
+  "r": "A",
+  "problema": ""
+ },
+ "156": {
+  "r": "DE",
+  "problema": ""
+ },
+ "157": {
+  "r": "B",
+  "problema": ""
+ },
+ "158": {
+  "r": "C",
+  "problema": ""
+ },
+ "159": {
+  "r": "C",
+  "problema": ""
+ },
+ "160": {
+  "r": "B",
+  "problema": ""
+ },
+ "161": {
+  "r": "B",
+  "problema": ""
+ },
+ "162": {
+  "r": "C",
+  "problema": ""
+ },
+ "163": {
+  "r": "BE",
+  "problema": ""
+ },
+ "164": {
+  "r": "B",
+  "problema": ""
+ },
+ "165": {
+  "r": "A",
+  "problema": ""
+ },
+ "166": {
+  "r": "B",
+  "problema": ""
+ },
+ "167": {
+  "r": "AD",
+  "problema": ""
+ },
+ "168": {
+  "r": "A",
+  "problema": ""
+ },
+ "169": {
+  "r": "B",
+  "problema": ""
+ },
+ "170": {
+  "r": "C",
+  "problema": ""
+ },
+ "171": {
+  "r": "C",
+  "problema": ""
+ },
+ "172": {
+  "r": "A",
+  "problema": ""
+ },
+ "173": {
+  "r": "A",
+  "problema": ""
+ },
+ "174": {
+  "r": "A",
+  "problema": ""
+ },
+ "175": {
+  "r": "AB",
+  "problema": ""
+ },
+ "176": {
+  "r": "B",
+  "problema": ""
+ },
+ "177": {
+  "r": "B",
+  "problema": ""
+ },
+ "178": {
+  "r": "B",
+  "problema": ""
+ },
+ "179": {
+  "r": "A",
+  "problema": ""
+ },
+ "180": {
+  "r": "C",
+  "problema": ""
+ },
+ "181": {
+  "r": "B",
+  "problema": ""
+ },
+ "182": {
+  "r": "C",
+  "problema": ""
+ },
+ "183": {
+  "r": "D",
+  "problema": ""
+ },
+ "184": {
+  "r": "AC",
+  "problema": ""
+ },
+ "185": {
+  "r": "AB",
+  "problema": ""
+ },
+ "186": {
+  "r": "C",
+  "problema": ""
+ },
+ "187": {
+  "r": "D",
+  "problema": ""
+ },
+ "188": {
+  "r": "C",
+  "problema": ""
+ },
+ "189": {
+  "r": "CD",
+  "problema": ""
+ },
+ "190": {
+  "r": "A",
+  "problema": ""
+ },
+ "191": {
+  "r": "C",
+  "problema": ""
+ },
+ "192": {
+  "r": "B",
+  "problema": ""
+ },
+ "193": {
+  "r": "B",
+  "problema": ""
+ },
+ "194": {
+  "r": "A",
+  "problema": ""
+ },
+ "195": {
+  "r": "B",
+  "problema": "Quase duplicada da questão 80: ambas têm como resposta o teste A/B com usuários reais. Correção: remover uma ou cobrar outro aspecto do teste, como a métrica de decisão."
+ },
+ "196": {
+  "r": "A",
+  "problema": ""
+ },
+ "197": {
+  "r": "C",
+  "problema": ""
+ },
+ "198": {
+  "r": "B",
+  "problema": ""
+ },
+ "199": {
+  "r": "A",
+  "problema": ""
+ },
+ "200": {
+  "r": "D",
+  "problema": ""
+ },
+ "201": {
+  "r": "A",
+  "problema": ""
+ },
+ "202": {
+  "r": "A",
+  "problema": ""
+ },
+ "203": {
+  "r": "B",
+  "problema": ""
+ },
+ "204": {
+  "r": "D",
+  "problema": ""
+ },
+ "205": {
+  "r": "A",
+  "problema": ""
+ },
+ "206": {
+  "r": "A",
+  "problema": ""
+ },
+ "207": {
+  "r": "C",
+  "problema": ""
+ },
+ "208": {
+  "r": "A",
+  "problema": ""
+ },
+ "209": {
+  "r": "C",
+  "problema": "Quase duplicada da questão 81: mesmo cenário (classificar mensagens curtas, modelo pequeno x grande de mesma qualidade) e mesma resposta. Correção: trocar o cenário ou remover uma delas."
+ },
+ "210": {
+  "r": "D",
+  "problema": ""
+ },
+ "211": {
+  "r": "AB",
+  "problema": ""
+ },
+ "212": {
+  "r": "C",
+  "problema": ""
+ },
+ "213": {
+  "r": "D",
+  "problema": ""
+ },
+ "214": {
+  "r": "B",
+  "problema": ""
+ },
+ "215": {
+  "r": "B",
+  "problema": ""
+ },
+ "216": {
+  "r": "B",
+  "problema": ""
+ },
+ "217": {
+  "r": "C",
+  "problema": ""
+ },
+ "218": {
+  "r": "AB",
+  "problema": ""
+ },
+ "219": {
+  "r": "CD",
+  "problema": ""
+ },
+ "220": {
+  "r": "C",
+  "problema": "Quase duplicada da questão 171: ambas perguntam o que faltou aos dados de treino e a resposta é representatividade. Correção: remover uma ou mudar o foco da pergunta."
+ },
+ "221": {
+  "r": "C",
+  "problema": ""
+ },
+ "222": {
+  "r": "DE",
+  "problema": ""
+ },
+ "223": {
+  "r": "D",
+  "problema": ""
+ },
+ "224": {
+  "r": "A",
+  "problema": ""
+ },
+ "225": {
+  "r": "D",
+  "problema": ""
+ },
+ "226": {
+  "r": "B",
+  "problema": ""
+ },
+ "227": {
+  "r": "A",
+  "problema": "Quase duplicada da questão 172: rotuladores que divergem e resposta de revisar as diretrizes. Correção: remover uma ou perguntar sobre métrica de concordância entre anotadores."
+ },
+ "228": {
+  "r": "D",
+  "problema": ""
+ },
+ "229": {
+  "r": "A",
+  "problema": ""
+ },
+ "230": {
+  "r": "C",
+  "problema": "Quase duplicada da questão 178: ambas pedem o recurso que mede automaticamente robustez e toxicidade, com a mesma resposta (avaliação de modelos do Bedrock). Correção: remover uma ou mudar o foco, por exemplo para a métrica de cada tarefa."
+ },
+ "231": {
+  "r": "D",
+  "problema": "Quase duplicada da questão 176: ambas pedem avaliação humana para tom/voz da marca. Correção: remover uma ou trocar o critério e o cenário."
+ },
+ "232": {
+  "r": "D",
+  "problema": "Quase duplicada da questão 180: semelhança leve; ambas cobram o conceito de LLM como juiz (cenário x definição). Correção: manter só se a repetição entre domínios for aceitável."
+ },
+ "233": {
+  "r": "AE",
+  "problema": ""
+ },
+ "234": {
+  "r": "A",
+  "problema": ""
+ },
+ "235": {
+  "r": "D",
+  "problema": "Quase duplicada da questão 46: semelhança leve; ambas pedem o modelo interpretável para justificar um pedido negado. Correção: trocar o cenário da 235."
+ },
+ "236": {
+  "r": "B",
+  "problema": ""
+ },
+ "237": {
+  "r": "A",
+  "problema": ""
+ },
+ "238": {
+  "r": "A",
+  "problema": ""
+ },
+ "239": {
+  "r": "C",
+  "problema": ""
+ },
+ "240": {
+  "r": "A",
+  "problema": ""
+ },
+ "241": {
+  "r": "A",
+  "problema": ""
+ },
+ "242": {
+  "r": "A",
+  "problema": ""
+ },
+ "243": {
+  "r": "AC",
+  "problema": ""
+ },
+ "244": {
+  "r": "DE",
+  "problema": ""
+ },
+ "245": {
+  "r": "A",
+  "problema": ""
+ },
+ "246": {
+  "r": "B",
+  "problema": ""
+ },
+ "247": {
+  "r": "B",
+  "problema": ""
+ },
+ "248": {
+  "r": "A",
+  "problema": ""
+ },
+ "249": {
+  "r": "AB",
+  "problema": ""
+ },
+ "250": {
+  "r": "BD",
+  "problema": ""
+ },
+ "251": {
+  "r": "C",
+  "problema": ""
+ },
+ "252": {
+  "r": "B",
+  "problema": ""
+ },
+ "253": {
+  "r": "D",
+  "problema": ""
+ },
+ "254": {
+  "r": "A",
+  "problema": ""
+ },
+ "255": {
+  "r": "B",
+  "problema": ""
+ }
+}

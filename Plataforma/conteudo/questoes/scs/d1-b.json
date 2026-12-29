@@ -1,0 +1,635 @@
+[
+  {
+    "dominio": 1,
+    "enunciado": "A trilha do CloudTrail de uma conta envia eventos ao CloudWatch Logs. O SOC quer um alarme para qualquer uso do usuário raiz, sem contar eventos gerados por serviços da AWS em nome da conta. Qual padrão de filtro de métrica atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "`{ $.userIdentity.type = \"Root\" && $.userIdentity.invokedBy NOT EXISTS && $.eventType != \"AwsServiceEvent\" }`",
+        "Combina o tipo raiz com a exclusão de chamadas feitas por serviços e de eventos de serviço."
+      ],
+      [
+        "`{ $.eventName = \"ConsoleLogin\" && $.userIdentity.type = \"Root\" && $.responseElements.ConsoleLogin = \"Success\" }`",
+        "Só pega logins no console e ignora chamadas de API feitas com chaves do usuário raiz."
+      ],
+      [
+        "`{ $.userIdentity.userName = \"root\" && $.eventType != \"AwsServiceEvent\" }`",
+        "Eventos do usuário raiz são identificados por `userIdentity.type`, e não por um nome de usuário `root`."
+      ],
+      [
+        "`{ $.userIdentity.type = \"Root\" }`",
+        "Inclui também os eventos em que um serviço agiu em nome da conta, que deveriam ficar de fora."
+      ]
+    ],
+    "resolver": "Qualquer uso inclui console e API, e o enunciado pede a exclusão de serviços. Só um padrão tem as três condições.",
+    "executar": [
+      "Crie o filtro com `aws logs put-metric-filter --log-group-name GRUPO --filter-name raiz --filter-pattern 'PADRAO' --metric-transformations metricName=UsoRaiz,metricNamespace=Seguranca,metricValue=1`.",
+      "Crie um alarme com soma maior ou igual a 1 em 5 minutos.",
+      "Teste o padrão com `aws logs test-metric-filter --filter-pattern 'PADRAO' --log-event-messages file://eventos.json`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma empresa com cargas em `sa-east-1` criou nessa Região uma regra do EventBridge para avisar quando um usuário do IAM ou uma chave de acesso for criado. A trilha multirregional está ativa e registra os eventos, mas a regra nunca dispara. Qual é a correção?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar a regra em `us-east-1`, onde os eventos do IAM são entregues",
+        "O IAM é um serviço global, e seus eventos do CloudTrail chegam ao EventBridge dessa Região."
+      ],
+      [
+        "Mudar o estado da regra para receber também eventos de leitura",
+        "`CreateUser` e `CreateAccessKey` são eventos de escrita, já cobertos pelo estado padrão."
+      ],
+      [
+        "Ativar eventos de dados na trilha para os recursos do IAM em todas as Regiões",
+        "Criar usuários e chaves gera eventos de gerenciamento, e não de dados."
+      ],
+      [
+        "Criar uma segunda trilha, só para `sa-east-1`",
+        "A trilha existente já registra os eventos; o problema é a Região da regra."
+      ]
+    ],
+    "resolver": "A pista é o serviço ser global. A regra precisa estar na Região em que o evento é publicado.",
+    "executar": [
+      "Crie em `us-east-1` uma regra com `source` `aws.iam` e `detail-type` `AWS API Call via CloudTrail`.",
+      "Filtre `detail.eventName` por `CreateUser` e `CreateAccessKey`.",
+      "Se o tratamento ficar em outra Região, use como destino o barramento de `sa-east-1`.",
+      "Teste criando um usuário temporário."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O SOC quer receber, em um único barramento do EventBridge na conta de segurança, eventos de segurança escolhidos de 90 contas da organização. Contas novas devem poder enviar sem alteração na conta central, e contas externas não. Como autorizar o envio?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Com uma política no barramento central que permita `events:PutEvents` com a condição `aws:PrincipalOrgID`",
+        "A condição aceita qualquer conta da organização, atual ou futura, e recusa as de fora."
+      ],
+      [
+        "Com uma política no barramento central que liste o ID de cada uma das 90 contas em `Principal`",
+        "Funciona hoje, mas precisa ser editada a cada conta nova."
+      ],
+      [
+        "Com uma política no barramento central que permita `events:PutEvents` a qualquer principal",
+        "Contas externas também poderiam enviar eventos."
+      ],
+      [
+        "Com um usuário do IAM da conta de segurança cujas chaves sejam distribuídas às 90 contas",
+        "Espalha credenciais de longo prazo e aumenta o risco."
+      ]
+    ],
+    "resolver": "Escala com contas novas e bloqueio de externos: o critério certo é o ID da organização, na política do barramento.",
+    "executar": [
+      "Na conta central, crie o barramento e aplique com `aws events put-permission --event-bus-name BARRAMENTO --statement-id org --action events:PutEvents --principal \"*\" --condition Type=StringEquals,Key=aws:PrincipalOrgID,Value=ORG_ID`.",
+      "Distribua por StackSets, nas contas, uma regra com destino ao barramento central e uma função do IAM para o envio.",
+      "Confirme com um evento de teste."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma página institucional foi adulterada por um invasor, que trocou imagens e textos. O servidor continuou respondendo 200, e nenhum alarme disparou. A empresa quer detectar mudanças visuais inesperadas em minutos, sem depender de logs. O que implantar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um canary do CloudWatch Synthetics com monitoramento visual",
+        "Ele compara a captura atual com uma de referência e falha quando a diferença passa do limite."
+      ],
+      [
+        "Um health check do Route 53 com intervalo rápido para a página",
+        "Confirma que o endereço responde, e a página adulterada também responde 200."
+      ],
+      [
+        "Um canary do CloudWatch Synthetics do tipo heartbeat, a cada minuto, em três Regiões",
+        "Verifica a disponibilidade da página, sem comparar a aparência dela."
+      ],
+      [
+        "Um alarme sobre a métrica `HTTPCode_Target_5XX_Count` do balanceador",
+        "A adulteração não gerou erros 5xx."
+      ]
+    ],
+    "resolver": "O sinal está na aparência, e não na disponibilidade. Só o monitoramento visual compara o conteúdo renderizado.",
+    "executar": [
+      "No CloudWatch, abra Synthetics Canaries, Create canary e escolha o blueprint Visual monitoring.",
+      "Defina a URL, o limite de diferença e as áreas dinâmicas a ignorar.",
+      "Agende a cada cinco minutos.",
+      "Crie um alarme para `SuccessPercent` abaixo de 100."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O SOC quer painéis que cruzem, na mesma tela, métricas do CloudWatch, consultas do Athena sobre logs de segurança e dados do OpenSearch. O acesso deve usar o login único da empresa, já ligado ao IAM Identity Center, sem servidores para manter. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Amazon Managed Grafana, com as três fontes de dados configuradas",
+        "É gerenciado, integra-se ao IAM Identity Center e consulta as três fontes em um mesmo painel."
+      ],
+      [
+        "OpenSearch Dashboards, com a cópia de todos os dados para o domínio",
+        "Exige ingerir métricas e resultados do Athena no OpenSearch antes de exibi-los."
+      ],
+      [
+        "Painéis do CloudWatch, com um widget para cada uma das três fontes",
+        "Os widgets nativos atendem métricas e logs do CloudWatch, e não consultas prontas a um domínio do OpenSearch."
+      ],
+      [
+        "Grafana em instâncias do Amazon EC2, com autenticação SAML",
+        "Atende aos painéis, mas deixa servidores, atualizações e alta disponibilidade com a equipe."
+      ]
+    ],
+    "resolver": "Várias fontes em uma tela, login pelo Identity Center e nada para administrar apontam para o Amazon Managed Grafana.",
+    "executar": [
+      "Crie o workspace com `aws grafana create-workspace --account-access-type ORGANIZATION --authentication-providers AWS_SSO --permission-type SERVICE_MANAGED --workspace-data-sources CLOUDWATCH ATHENA AMAZON_OPENSEARCH_SERVICE`.",
+      "Atribua grupos do Identity Center como Viewer ou Editor.",
+      "Adicione as fontes e monte o painel."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma empresa quer um registro central das chamadas de API de todas as contas e Regiões, inclusive de contas futuras, que os administradores das contas não possam interromper. A conta de segurança deve gerenciar a configuração, e não a de gerenciamento. Quais passos fazem parte da solução? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Registrar a conta de segurança como administradora delegada do CloudTrail",
+        "Ela passa a criar e gerenciar trilhas da organização sem uso diário da conta de gerenciamento."
+      ],
+      [
+        "Criar uma trilha da organização multirregional, com entrega em um bucket central",
+        "As contas-membro recebem a trilha automaticamente e não podem alterá-la nem excluí-la."
+      ],
+      [
+        "Criar uma trilha em cada conta com um StackSet e o mesmo bucket de destino",
+        "Administradores locais poderiam parar ou apagar a trilha da própria conta."
+      ],
+      [
+        "Compartilhar uma trilha da conta de segurança com as demais pelo AWS RAM",
+        "Trilhas não são recursos compartilháveis pelo AWS RAM."
+      ],
+      [
+        "Usar o histórico de eventos do CloudTrail de cada conta como fonte central",
+        "Ele cobre 90 dias, por Região e por conta, sem centralização."
+      ]
+    ],
+    "resolver": "Cobertura automática e proteção contra alteração vêm da trilha da organização. A operação fora da conta de gerenciamento vem do administrador delegado.",
+    "executar": [
+      "Na conta de gerenciamento, rode `aws cloudtrail register-organization-delegated-admin --member-account-id CONTA_SEGURANCA`.",
+      "Na conta de segurança, crie com `aws cloudtrail create-trail --name org --s3-bucket-name BUCKET --is-organization-trail --is-multi-region-trail --enable-log-file-validation`.",
+      "Inicie com `aws cloudtrail start-logging --name TRILHA_ARN`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um bucket recebe bilhões de leituras por mês. A segurança só precisa registrar as exclusões de objetos sob o prefixo `contratos/`. Ativar todos os eventos de dados do bucket custaria caro. Como registrar apenas o necessário?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Com seletores de eventos avançados que filtrem `eventName` e `resources.ARN`",
+        "Eles limitam os eventos de dados às exclusões do prefixo e reduzem o volume cobrado."
+      ],
+      [
+        "Com seletores de eventos básicos no modo somente gravação para o bucket",
+        "Registrariam também todas as gravações do bucket, e não só exclusões do prefixo."
+      ],
+      [
+        "Com eventos de gerenciamento da trilha, filtrados depois no Athena",
+        "Exclusões de objetos são eventos de dados e não aparecem entre os de gerenciamento."
+      ],
+      [
+        "Com todos os eventos de dados e uma regra de ciclo de vida que apague os logs das leituras",
+        "O custo de registro ocorre na entrega do evento, antes de qualquer limpeza."
+      ]
+    ],
+    "resolver": "O custo dos eventos de dados é por evento registrado. O filtro precisa agir no registro, e só os seletores avançados chegam ao nome da operação e ao ARN.",
+    "executar": [
+      "Escreva o seletor com `eventCategory` igual a `Data`, `resources.type` igual a `AWS::S3::Object`, `eventName` iniciando por `DeleteObject` e `resources.ARN` iniciando por `arn:aws:s3:::BUCKET/contratos/`.",
+      "Aplique com `aws cloudtrail put-event-selectors --trail-name TRILHA --advanced-event-selectors file://seletor.json`.",
+      "Apague um objeto de teste e procure o evento."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "A política de um VPC endpoint do Amazon S3 nega acesso a buckets de fora da empresa. O time quer saber quando alguém tenta usar o endpoint com credenciais de outra organização e é barrado, inclusive com o evento da negação. O que ativar no CloudTrail?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Eventos de atividade de rede para o serviço, com filtro por `VpceAccessDenied`",
+        "O dono do endpoint registra as chamadas feitas por ele, inclusive as negadas pela política."
+      ],
+      [
+        "Eventos de gerenciamento de leitura e gravação, com filtro por `AccessDenied`",
+        "Operações em objetos não são eventos de gerenciamento."
+      ],
+      [
+        "Eventos do CloudTrail Insights de taxa de erro, na trilha já existente da conta",
+        "Apontam taxas anormais de erro em APIs de gerenciamento, e não cada negação no endpoint."
+      ],
+      [
+        "Eventos de dados do S3 para os buckets da empresa",
+        "Não cobrem tentativas em buckets de terceiros, que pertencem a outra conta."
+      ]
+    ],
+    "resolver": "O ponto de observação precisa ser o endpoint, e não o bucket. Os eventos de atividade de rede existem para isso.",
+    "executar": [
+      "Crie um seletor avançado com `eventCategory` igual a `NetworkActivity`, `eventSource` igual a `s3.amazonaws.com` e `errorCode` igual a `VpceAccessDenied`.",
+      "Aplique com `aws cloudtrail put-event-selectors --trail-name TRILHA --advanced-event-selectors file://rede.json`.",
+      "Envie a trilha ao CloudWatch Logs e crie um alarme para esses eventos."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma organização mantém logs de aplicações no CloudWatch Logs de 70 contas e três Regiões. O time de segurança quer que os novos eventos de todos os grupos, atuais e futuros, sejam copiados para uma conta dedicada, consultável pelo Logs Insights, sem criar pipelines nem código. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma regra de centralização do CloudWatch Logs para a organização",
+        "A regra replica os eventos novos das contas e Regiões de origem para a conta e a Região de destino."
+      ],
+      [
+        "Observabilidade entre contas do CloudWatch, com a conta dedicada como monitora",
+        "Permite consultar logs que continuam nas contas de origem, sem fazer cópia."
+      ],
+      [
+        "Filtros de assinatura em cada grupo, com destino a uma função Lambda na conta dedicada",
+        "Exige um filtro por grupo e código para regravar os eventos."
+      ],
+      [
+        "Tarefas de exportação diárias de cada grupo para um bucket da conta dedicada",
+        "Precisam de automação, chegam com atraso e não ficam consultáveis no Logs Insights."
+      ]
+    ],
+    "resolver": "Cópia central, para toda a organização e sem código é a função das regras de centralização. Elas só valem para eventos que chegam depois da criação da regra; o histórico não é copiado.",
+    "executar": [
+      "Ative o acesso confiável do CloudWatch na organização e, se quiser, um administrador delegado.",
+      "No CloudWatch, abra Settings, Organization, Configure rule.",
+      "Escolha contas, Regiões e grupos de origem, o destino e o tratamento de grupos com chave KMS.",
+      "Defina a retenção dos grupos na conta de destino."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma empresa precisa enviar, quase em tempo real, logs do CloudWatch Logs de 40 contas ao SIEM de um fornecedor, que recebe dados por um endpoint HTTP. Tudo deve passar pela conta de logs. Quais componentes compõem a solução? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Um stream do Amazon Data Firehose na conta de logs, com destino ao endpoint HTTP do SIEM",
+        "O Firehose entrega com novas tentativas e guarda no S3 o que falhar."
+      ],
+      [
+        "Um destino do CloudWatch Logs na conta de logs, usado por filtros de assinatura das outras contas",
+        "O destino, com política de acesso, permite assinaturas entre contas."
+      ],
+      [
+        "Uma tarefa de exportação do CloudWatch Logs para o S3 em cada conta",
+        "A exportação é em lote e não atende ao prazo de quase tempo real."
+      ],
+      [
+        "Um filtro de métrica em cada grupo, com alarmes enviados ao SIEM",
+        "Filtros de métrica contam ocorrências e não encaminham os eventos."
+      ],
+      [
+        "Uma trilha da organização com destino ao endpoint do SIEM",
+        "O CloudTrail registra chamadas de API e não entrega a endpoints HTTP."
+      ]
+    ],
+    "resolver": "O caminho é assinatura entre contas, até um destino central, e entrega gerenciada ao fornecedor. O Firehose faz a última etapa.",
+    "executar": [
+      "Crie o stream do Firehose com destino HTTP e um bucket para os registros com falha.",
+      "Crie o destino com `aws logs put-destination --destination-name siem --target-arn FIREHOSE_ARN --role-arn ROLE_ARN` e a política com `put-destination-policy`.",
+      "Nas contas, rode `aws logs put-subscription-filter --log-group-name GRUPO --filter-name siem --filter-pattern \"\" --destination-arn DESTINO_ARN`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Para detectar força bruta em SSH, o time quer que o arquivo `/var/log/secure` de instâncias Amazon Linux 2 vá para o CloudWatch Logs. O CloudWatch agent já está instalado, mas só envia métricas. O que falta? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Uma seção `logs` na configuração do agente, com o caminho do arquivo e o grupo de destino",
+        "O agente só coleta os arquivos listados em `collect_list`."
+      ],
+      [
+        "Permissões como as da política `CloudWatchAgentServerPolicy` na função da instância",
+        "Ela inclui as ações de criar streams e gravar eventos no CloudWatch Logs."
+      ],
+      [
+        "O monitoramento detalhado ativado em cada instância",
+        "Muda a frequência das métricas do EC2 para um minuto e não coleta arquivos."
+      ],
+      [
+        "Um filtro de assinatura no grupo de logs de destino",
+        "Encaminha eventos que já chegaram e não ajuda na coleta."
+      ],
+      [
+        "Uma regra de entrada na porta 443 no security group da instância",
+        "O agente inicia a conexão de saída, e o CloudWatch não acessa a instância."
+      ]
+    ],
+    "resolver": "O agente funciona, mas ninguém lhe disse qual arquivo ler, e a função precisa poder gravar logs. São as duas peças da coleta.",
+    "executar": [
+      "No JSON, em `logs.logs_collected.files.collect_list`, informe `file_path`, `log_group_name` e `log_stream_name`.",
+      "Guarde a configuração no Parameter Store.",
+      "Aplique com `sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c ssm:PARAMETRO`.",
+      "Crie um filtro de métrica para `Failed password`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma trilha passou a gravar no S3 com SSE-KMS e uma chave gerenciada pelo cliente. A entrega funciona, mas analistas com permissão de leitura no bucket recebem acesso negado ao abrir os arquivos novos. Os antigos abrem normalmente. O que falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Permissão de `kms:Decrypt` na chave para os analistas",
+        "Ler um objeto com SSE-KMS exige acesso ao objeto e também à chave que o cifrou."
+      ],
+      [
+        "Permissão de `kms:GenerateDataKey` na chave para o serviço CloudTrail",
+        "Já existe, pois sem ela os arquivos novos não seriam entregues."
+      ],
+      [
+        "Permissão de `s3:GetObjectVersion` no bucket para os analistas",
+        "A leitura da versão atual usa `s3:GetObject`, que já funciona nos arquivos antigos."
+      ],
+      [
+        "Permissão de `cloudtrail:GetTrail` para os analistas",
+        "Mostra a configuração da trilha e não interfere na leitura dos arquivos."
+      ]
+    ],
+    "resolver": "Só os arquivos novos falham, e o que mudou foi a criptografia. Quem lê precisa da permissão de decifrar.",
+    "executar": [
+      "Na política da chave, permita `kms:Decrypt` à função dos analistas, com condição de contexto `kms:EncryptionContext:aws:cloudtrail:arn`.",
+      "Confira também a política do IAM dessa função.",
+      "Teste com `aws s3 cp s3://BUCKET/CHAVE_DO_OBJETO -`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma organização quer um data lake de segurança próprio que colete eventos do CloudTrail, VPC Flow Logs, consultas do Resolver e findings do Security Hub CSPM de todas as contas, já normalizados em um esquema aberto, com o mínimo de construção. O que implantar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Amazon Security Lake, com administrador delegado e contas da organização",
+        "Coleta essas fontes de forma nativa e as converte para OCSF em arquivos Parquet no S3 do cliente."
+      ],
+      [
+        "Amazon Detective, com administrador delegado e contas da organização",
+        "Monta grafos para investigação, mas não entrega um data lake em esquema aberto."
+      ],
+      [
+        "Amazon S3 com AWS Glue, em jobs que convertam cada fonte para um esquema comum da empresa",
+        "É possível, mas a equipe teria de construir e manter coleta e conversão."
+      ],
+      [
+        "Amazon OpenSearch Service, com assinaturas dos grupos de logs de cada conta",
+        "É um mecanismo de busca e exige montar a ingestão e o mapeamento."
+      ]
+    ],
+    "resolver": "As pistas são fontes nativas, esquema aberto e pouca construção. O Security Lake entrega dados em OCSF, em buckets da própria empresa.",
+    "executar": [
+      "Na conta de gerenciamento, rode `aws securitylake register-data-lake-delegated-administrator --account-id CONTA_SEGURANCA`.",
+      "Na conta delegada, crie o data lake e escolha Regiões e fontes.",
+      "Ative a inclusão automática de contas novas.",
+      "Defina retenção e transições de armazenamento."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um fornecedor de SIEM precisa ingerir os dados do Amazon Security Lake assim que novos arquivos chegarem, lendo os objetos direto do S3 para a plataforma dele. Como dar o acesso com menor privilégio?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar um assinante com acesso a dados, só para as fontes necessárias, com notificação por SQS",
+        "O assinante é avisado de cada objeto novo e recebe leitura apenas das fontes escolhidas."
+      ],
+      [
+        "Criar um assinante com acesso a consultas, só para as fontes necessárias",
+        "Permite consultar tabelas pelo Lake Formation, e não ingerir os objetos à medida que chegam."
+      ],
+      [
+        "Criar uma bucket policy que libere todo o bucket do Security Lake à conta do fornecedor",
+        "Expõe todas as fontes e ignora o controle de assinantes."
+      ],
+      [
+        "Criar um usuário do IAM com chaves de acesso e leitura no S3 para o fornecedor",
+        "Usa credenciais de longo prazo, sem ID externo nem aviso de objetos novos."
+      ]
+    ],
+    "resolver": "Ingerir objetos novos é acesso a dados. Consultar no local seria acesso a consultas.",
+    "executar": [
+      "No Security Lake, abra Subscribers, Create subscriber.",
+      "Escolha S3 como método de acesso, as fontes e versões, o ID da conta e o ID externo do fornecedor.",
+      "Em Notification details, escolha SQS queue.",
+      "Entregue ao fornecedor o ARN da função e o da fila."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Analistas de outra conta da empresa querem usar o Athena para consultar, sem copiar dados, os logs do CloudTrail mantidos no Amazon Security Lake da conta de segurança. Qual configuração usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um assinante com acesso a consultas, e um resource link no catálogo da conta dos analistas",
+        "O Lake Formation compartilha as tabelas, e o resource link permite consultá-las no Athena local."
+      ],
+      [
+        "Um assinante com acesso a dados e um endpoint HTTPS da conta dos analistas",
+        "Esse modo avisa de objetos novos para ingestão, o que levaria a copiar os dados."
+      ],
+      [
+        "Uma replicação do bucket do Security Lake para a conta dos analistas, com uma tabela nova no Glue",
+        "Duplica os dados, o custo e o controle de acesso."
+      ],
+      [
+        "Uma Região de rollup na conta dos analistas",
+        "O rollup consolida Regiões do mesmo data lake e não compartilha com outra conta."
+      ]
+    ],
+    "resolver": "Consultar no local, sem cópia, é o acesso a consultas, feito pelo Lake Formation e pelo AWS RAM.",
+    "executar": [
+      "Crie o assinante com Lake Formation como método de acesso e o ID da conta dos analistas.",
+      "Na conta dos analistas, aceite o compartilhamento no AWS RAM.",
+      "No Lake Formation, crie um resource link para o banco compartilhado e conceda `SELECT` aos usuários.",
+      "Consulte no Athena com filtro por conta, Região e `eventday`."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O Amazon Security Lake de uma empresa coleta dados em `eu-west-1`, `eu-central-1` e `eu-north-1`. A área jurídica pede que os analistas consultem uma única cópia consolidada, mantida em `eu-central-1`. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "`eu-central-1` como Região de rollup, com as outras duas como contribuintes",
+        "O Security Lake replica os dados das contribuintes para a Região de rollup."
+      ],
+      [
+        "`eu-central-1` como Região principal do Security Hub CSPM, com as outras duas vinculadas",
+        "Agrega findings do Security Hub CSPM, e não os logs do Security Lake."
+      ],
+      [
+        "`eu-central-1` como única Região do Security Lake",
+        "Os eventos regionais das outras duas deixariam de ser coletados."
+      ],
+      [
+        "`eu-central-1` como destino de uma replicação do S3 criada pela equipe em cada bucket",
+        "Os objetos chegariam, mas sem as partições e tabelas gerenciadas pelo Security Lake."
+      ]
+    ],
+    "resolver": "Coletar em todas e consolidar em uma é a definição de Região de rollup.",
+    "executar": [
+      "No Security Lake, abra Regions, Edit e adicione `eu-central-1` como rollup.",
+      "Escolha as Regiões contribuintes e as funções de replicação.",
+      "Reduza a retenção nas contribuintes, se o jurídico permitir.",
+      "Aponte as consultas para as tabelas da Região de rollup."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Trinta VPCs de várias contas se comunicam por um transit gateway central. A equipe de detecção quer registrar o tráfego entre VPCs em um ponto só, para encontrar movimento lateral, sem ativar registros em cada VPC. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Transit Gateway Flow Logs na conta dona do transit gateway",
+        "Registram os fluxos que passam por ele, com os anexos, as VPCs e as contas de origem e destino."
+      ],
+      [
+        "Transit gateway Network Manager, com eventos no CloudWatch",
+        "Mostra topologia e mudanças de estado, sem os fluxos entre IPs."
+      ],
+      [
+        "VPC Flow Logs nas interfaces do NAT gateway da VPC de saída",
+        "Cobrem o tráfego para a internet, e não o que circula entre as VPCs."
+      ],
+      [
+        "CloudTrail com eventos de gerenciamento do Amazon EC2 em todas as contas",
+        "Registra mudanças em recursos de rede, e não o tráfego."
+      ]
+    ],
+    "resolver": "O ponto comum a todo o tráfego entre VPCs é o transit gateway. Os flow logs dele dão essa visão única, embora não vejam o tráfego interno de cada VPC.",
+    "executar": [
+      "Crie com `aws ec2 create-flow-logs --resource-type TransitGateway --resource-ids TGW_ID --log-destination-type s3 --log-destination BUCKET_ARN --max-aggregation-interval 60`.",
+      "Crie uma tabela no Athena com particionamento por data.",
+      "Procure uma origem que fale com muitos destinos em portas administrativas."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O time de segurança precisa inspecionar o conteúdo completo dos pacotes de três servidores com uma ferramenta de detecção de intrusão própria. A inspeção não pode ficar no caminho do tráfego nem exigir agentes. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "VPC Traffic Mirroring das interfaces dos servidores para um NLB na frente da ferramenta",
+        "Copia os pacotes para análise fora de banda, sem afetar o fluxo original."
+      ],
+      [
+        "VPC Flow Logs com todos os campos, enviados à ferramenta pelo Amazon Data Firehose",
+        "Trazem metadados dos fluxos, sem o conteúdo dos pacotes."
+      ],
+      [
+        "AWS Network Firewall com regras compatíveis com Suricata",
+        "Inspeciona em linha, no caminho do tráfego, o que o enunciado proíbe."
+      ],
+      [
+        "Gateway Load Balancer com a ferramenta como destino das rotas das sub-redes dos servidores",
+        "Também coloca a inspeção no caminho do tráfego."
+      ]
+    ],
+    "resolver": "Conteúdo do pacote, fora do caminho e sem agente: as três pistas juntas levam ao Traffic Mirroring.",
+    "executar": [
+      "Crie o destino com `aws ec2 create-traffic-mirror-target --network-load-balancer-arn NLB_ARN`.",
+      "Crie um filtro e suas regras para as portas de interesse.",
+      "Crie a sessão com `aws ec2 create-traffic-mirror-session --network-interface-id ENI_ID --traffic-mirror-target-id TMT_ID --traffic-mirror-filter-id TMF_ID --session-number 1`.",
+      "Libere UDP 4789 (VXLAN) no security group da ferramenta."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um invasor com acesso administrativo costuma desligar a detecção logo no início. A empresa quer ser avisada em segundos quando alguém parar uma trilha, excluir o detector do GuardDuty ou parar o gravador do AWS Config. Qual abordagem é a mais direta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Regras do EventBridge para `StopLogging`, `DeleteDetector` e `StopConfigurationRecorder`, com aviso por SNS",
+        "As chamadas de escrita chegam ao EventBridge pelo CloudTrail e disparam o aviso quase na hora."
+      ],
+      [
+        "Regras periódicas do AWS Config, a cada 24 horas, que avaliem se os três serviços estão ativos",
+        "O aviso pode demorar um dia, e a própria avaliação para se o gravador for desligado."
+      ],
+      [
+        "Uma consulta diária no Athena sobre os logs do CloudTrail",
+        "Detecta com até um dia de atraso."
+      ],
+      [
+        "Alarmes para as métricas de uso dos três serviços",
+        "Queda de uso é um sinal indireto e lento, que não identifica a chamada."
+      ]
+    ],
+    "resolver": "O requisito é reagir em segundos a chamadas de API específicas. O padrão de evento sobre o CloudTrail é o caminho mais curto.",
+    "executar": [
+      "Crie a regra com `detail-type` `AWS API Call via CloudTrail` e os três nomes em `detail.eventName`.",
+      "Envie o aviso para um tópico em outra conta, fora do alcance do invasor.",
+      "Complete com uma SCP que negue essas ações.",
+      "Teste em uma conta de laboratório."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Os logs de uma aplicação de autenticação no CloudWatch têm formato irregular. O time quer ser avisado quando surgirem mensagens nunca vistas ou picos incomuns de um tipo de mensagem, sem escrever filtros para cada caso. O que ativar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um detector de anomalias de logs no grupo",
+        "Ele aprende os padrões do grupo e sinaliza mensagens novas e variações de frequência."
+      ],
+      [
+        "Um alarme de detecção de anomalias sobre a métrica `IncomingBytes` do grupo",
+        "Observa só o volume total de dados e não distingue os tipos de mensagem."
+      ],
+      [
+        "Uma regra do Contributor Insights para o grupo",
+        "Classifica os maiores contribuintes por campo e exige definir a regra e os campos."
+      ],
+      [
+        "Uma consulta agendada do Logs Insights que procure palavras como `error` e `denied`",
+        "Só encontra o que já foi previsto na lista de palavras."
+      ]
+    ],
+    "resolver": "O desconhecido não cabe em filtros. O detector de anomalias de logs aprende os padrões e aponta os desvios.",
+    "executar": [
+      "Crie com `aws logs create-log-anomaly-detector --log-group-arn-list GRUPO_ARN --evaluation-frequency FIFTEEN_MIN --detector-name autenticacao`.",
+      "Aguarde o treinamento inicial.",
+      "Crie um alarme sobre a métrica `AnomalyCount`.",
+      "Suprima padrões esperados para reduzir o ruído."
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Logs de firewalls de três fabricantes chegam a um stream do Amazon Data Firehose e seguem para o S3. Cada fabricante usa nomes de campo e formatos de data próprios. O time quer gravar tudo já em um esquema comum, descartando linhas vazias, sem gerenciar servidores. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar a transformação de dados do Firehose com uma função Lambda",
+        "A função recebe lotes, devolve cada registro normalizado ou marcado como `Dropped`, e o Firehose entrega o resultado."
+      ],
+      [
+        "Ativar a conversão de formato do Firehose para Apache Parquet",
+        "Converte JSON para colunas segundo uma tabela, sem interpretar três formatos distintos."
+      ],
+      [
+        "Ativar o particionamento dinâmico do Firehose por nome do fabricante",
+        "Separa os arquivos em prefixos, mas mantém campos e datas diferentes."
+      ],
+      [
+        "Criar três tabelas no Athena, uma por fabricante, e uni-las em uma view a cada consulta",
+        "Os dados continuariam gravados sem padrão e com linhas vazias."
+      ]
+    ],
+    "resolver": "É preciso lógica própria por formato, antes da gravação. A transformação por Lambda é o ponto do Firehose feito para isso.",
+    "executar": [
+      "Escreva a função para devolver `recordId`, `result` (`Ok`, `Dropped` ou `ProcessingFailed`) e `data` em base64.",
+      "No stream, ative Transform source records with AWS Lambda.",
+      "Configure o prefixo de erros no S3.",
+      "Acompanhe a métrica `ExecuteProcessing.Success`."
+    ]
+  }
+]

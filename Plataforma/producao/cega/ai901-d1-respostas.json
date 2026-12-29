@@ -1,0 +1,690 @@
+{
+"1": {
+"r": "D",
+"problema": ""
+},
+"2": {
+"r": "A",
+"problema": ""
+},
+"3": {
+"r": "B",
+"problema": ""
+},
+"4": {
+"r": "B",
+"problema": ""
+},
+"5": {
+"r": "AD",
+"problema": ""
+},
+"6": {
+"r": "B",
+"problema": ""
+},
+"7": {
+"r": "B",
+"problema": ""
+},
+"8": {
+"r": "AB",
+"problema": ""
+},
+"9": {
+"r": "C",
+"problema": ""
+},
+"10": {
+"r": "A",
+"problema": ""
+},
+"11": {
+"r": "AB",
+"problema": ""
+},
+"12": {
+"r": "AB",
+"problema": ""
+},
+"13": {
+"r": "D",
+"problema": ""
+},
+"14": {
+"r": "B",
+"problema": ""
+},
+"15": {
+"r": "CD",
+"problema": ""
+},
+"16": {
+"r": "B",
+"problema": ""
+},
+"17": {
+"r": "A",
+"problema": ""
+},
+"18": {
+"r": "C",
+"problema": ""
+},
+"19": {
+"r": "C",
+"problema": ""
+},
+"20": {
+"r": "B",
+"problema": ""
+},
+"21": {
+"r": "AC",
+"problema": ""
+},
+"22": {
+"r": "AB",
+"problema": ""
+},
+"23": {
+"r": "C",
+"problema": ""
+},
+"24": {
+"r": "B",
+"problema": ""
+},
+"25": {
+"r": "A",
+"problema": ""
+},
+"26": {
+"r": "C",
+"problema": ""
+},
+"27": {
+"r": "A",
+"problema": ""
+},
+"28": {
+"r": "C",
+"problema": ""
+},
+"29": {
+"r": "B",
+"problema": ""
+},
+"30": {
+"r": "D",
+"problema": ""
+},
+"31": {
+"r": "AD",
+"problema": ""
+},
+"32": {
+"r": "C",
+"problema": ""
+},
+"33": {
+"r": "B",
+"problema": ""
+},
+"34": {
+"r": "A",
+"problema": ""
+},
+"35": {
+"r": "AE",
+"problema": ""
+},
+"36": {
+"r": "C",
+"problema": ""
+},
+"37": {
+"r": "C",
+"problema": ""
+},
+"38": {
+"r": "AE",
+"problema": ""
+},
+"39": {
+"r": "A",
+"problema": ""
+},
+"40": {
+"r": "A",
+"problema": ""
+},
+"41": {
+"r": "C",
+"problema": ""
+},
+"42": {
+"r": "B",
+"problema": ""
+},
+"43": {
+"r": "C",
+"problema": ""
+},
+"44": {
+"r": "A",
+"problema": ""
+},
+"45": {
+"r": "C",
+"problema": ""
+},
+"46": {
+"r": "A",
+"problema": ""
+},
+"47": {
+"r": "C",
+"problema": ""
+},
+"48": {
+"r": "B",
+"problema": ""
+},
+"49": {
+"r": "C",
+"problema": ""
+},
+"50": {
+"r": "B",
+"problema": ""
+},
+"51": {
+"r": "D",
+"problema": ""
+},
+"52": {
+"r": "A",
+"problema": ""
+},
+"53": {
+"r": "D",
+"problema": ""
+},
+"54": {
+"r": "B",
+"problema": ""
+},
+"55": {
+"r": "B",
+"problema": ""
+},
+"56": {
+"r": "A",
+"problema": ""
+},
+"57": {
+"r": "C",
+"problema": ""
+},
+"58": {
+"r": "B",
+"problema": ""
+},
+"59": {
+"r": "BC",
+"problema": ""
+},
+"60": {
+"r": "A",
+"problema": ""
+},
+"61": {
+"r": "D",
+"problema": ""
+},
+"62": {
+"r": "A",
+"problema": ""
+},
+"63": {
+"r": "D",
+"problema": ""
+},
+"64": {
+"r": "B",
+"problema": ""
+},
+"65": {
+"r": "A",
+"problema": ""
+},
+"66": {
+"r": "C",
+"problema": ""
+},
+"67": {
+"r": "C",
+"problema": ""
+},
+"68": {
+"r": "AD",
+"problema": ""
+},
+"69": {
+"r": "A",
+"problema": ""
+},
+"70": {
+"r": "B",
+"problema": ""
+},
+"71": {
+"r": "AD",
+"problema": ""
+},
+"72": {
+"r": "B",
+"problema": ""
+},
+"73": {
+"r": "B",
+"problema": ""
+},
+"74": {
+"r": "C",
+"problema": ""
+},
+"75": {
+"r": "D",
+"problema": ""
+},
+"76": {
+"r": "B",
+"problema": ""
+},
+"77": {
+"r": "A",
+"problema": ""
+},
+"78": {
+"r": "B",
+"problema": ""
+},
+"79": {
+"r": "B",
+"problema": ""
+},
+"80": {
+"r": "A",
+"problema": ""
+},
+"81": {
+"r": "B",
+"problema": ""
+},
+"82": {
+"r": "B",
+"problema": ""
+},
+"83": {
+"r": "B",
+"problema": ""
+},
+"84": {
+"r": "B",
+"problema": ""
+},
+"85": {
+"r": "A",
+"problema": ""
+},
+"86": {
+"r": "D",
+"problema": ""
+},
+"87": {
+"r": "BC",
+"problema": ""
+},
+"88": {
+"r": "C",
+"problema": ""
+},
+"89": {
+"r": "A",
+"problema": ""
+},
+"90": {
+"r": "D",
+"problema": ""
+},
+"91": {
+"r": "B",
+"problema": ""
+},
+"92": {
+"r": "D",
+"problema": ""
+},
+"93": {
+"r": "B",
+"problema": ""
+},
+"94": {
+"r": "A",
+"problema": ""
+},
+"95": {
+"r": "C",
+"problema": ""
+},
+"96": {
+"r": "D",
+"problema": ""
+},
+"97": {
+"r": "B",
+"problema": ""
+},
+"98": {
+"r": "B",
+"problema": ""
+},
+"99": {
+"r": "A",
+"problema": ""
+},
+"100": {
+"r": "B",
+"problema": ""
+},
+"101": {
+"r": "D",
+"problema": ""
+},
+"102": {
+"r": "AC",
+"problema": ""
+},
+"103": {
+"r": "B",
+"problema": ""
+},
+"104": {
+"r": "A",
+"problema": ""
+},
+"105": {
+"r": "B",
+"problema": ""
+},
+"106": {
+"r": "AD",
+"problema": ""
+},
+"107": {
+"r": "BD",
+"problema": ""
+},
+"108": {
+"r": "D",
+"problema": ""
+},
+"109": {
+"r": "C",
+"problema": ""
+},
+"110": {
+"r": "AD",
+"problema": ""
+},
+"111": {
+"r": "C",
+"problema": ""
+},
+"112": {
+"r": "A",
+"problema": ""
+},
+"113": {
+"r": "AB",
+"problema": ""
+},
+"114": {
+"r": "D",
+"problema": ""
+},
+"115": {
+"r": "B",
+"problema": ""
+},
+"116": {
+"r": "D",
+"problema": ""
+},
+"117": {
+"r": "BC",
+"problema": ""
+},
+"118": {
+"r": "B",
+"problema": ""
+},
+"119": {
+"r": "D",
+"problema": ""
+},
+"120": {
+"r": "B",
+"problema": ""
+},
+"121": {
+"r": "D",
+"problema": ""
+},
+"122": {
+"r": "A",
+"problema": ""
+},
+"123": {
+"r": "D",
+"problema": ""
+},
+"124": {
+"r": "D",
+"problema": ""
+},
+"125": {
+"r": "C",
+"problema": ""
+},
+"126": {
+"r": "A",
+"problema": ""
+},
+"127": {
+"r": "D",
+"problema": ""
+},
+"128": {
+"r": "A",
+"problema": ""
+},
+"129": {
+"r": "C",
+"problema": ""
+},
+"130": {
+"r": "B",
+"problema": ""
+},
+"131": {
+"r": "D",
+"problema": ""
+},
+"132": {
+"r": "A",
+"problema": ""
+},
+"133": {
+"r": "D",
+"problema": ""
+},
+"134": {
+"r": "D",
+"problema": ""
+},
+"135": {
+"r": "AB",
+"problema": ""
+},
+"136": {
+"r": "AE",
+"problema": ""
+},
+"137": {
+"r": "D",
+"problema": ""
+},
+"138": {
+"r": "A",
+"problema": ""
+},
+"139": {
+"r": "A",
+"problema": ""
+},
+"140": {
+"r": "A",
+"problema": ""
+},
+"141": {
+"r": "D",
+"problema": ""
+},
+"142": {
+"r": "D",
+"problema": ""
+},
+"143": {
+"r": "C",
+"problema": ""
+},
+"144": {
+"r": "C",
+"problema": ""
+},
+"145": {
+"r": "C",
+"problema": ""
+},
+"146": {
+"r": "C",
+"problema": ""
+},
+"147": {
+"r": "B",
+"problema": ""
+},
+"148": {
+"r": "BC",
+"problema": ""
+},
+"149": {
+"r": "D",
+"problema": ""
+},
+"150": {
+"r": "C",
+"problema": ""
+},
+"151": {
+"r": "B",
+"problema": ""
+},
+"152": {
+"r": "D",
+"problema": ""
+},
+"153": {
+"r": "C",
+"problema": ""
+},
+"154": {
+"r": "A",
+"problema": ""
+},
+"155": {
+"r": "C",
+"problema": ""
+},
+"156": {
+"r": "C",
+"problema": ""
+},
+"157": {
+"r": "C",
+"problema": ""
+},
+"158": {
+"r": "B",
+"problema": ""
+},
+"159": {
+"r": "AB",
+"problema": ""
+},
+"160": {
+"r": "C",
+"problema": ""
+},
+"161": {
+"r": "AD",
+"problema": ""
+},
+"162": {
+"r": "A",
+"problema": ""
+},
+"163": {
+"r": "A",
+"problema": ""
+},
+"164": {
+"r": "B",
+"problema": ""
+},
+"165": {
+"r": "D",
+"problema": ""
+},
+"166": {
+"r": "C",
+"problema": ""
+},
+"167": {
+"r": "D",
+"problema": ""
+},
+"168": {
+"r": "B",
+"problema": ""
+},
+"169": {
+"r": "B",
+"problema": ""
+},
+"170": {
+"r": "B",
+"problema": ""
+},
+"171": {
+"r": "BD",
+"problema": ""
+},
+"172": {
+"r": "A",
+"problema": ""
+}
+}

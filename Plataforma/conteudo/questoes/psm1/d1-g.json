@@ -1,0 +1,860 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "O que os artefatos do Scrum representam, e para que são concebidos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Representam trabalho ou valor e buscam o máximo de transparência",
+    "É a descrição do guia: todos partem da mesma base para adaptar."
+   ],
+   [
+    "Representam contratos e buscam proteger as partes envolvidas",
+    "Os artefatos não têm função contratual."
+   ],
+   [
+    "Representam a documentação do projeto e buscam facilitar auditorias",
+    "Podem ajudar em auditorias, mas não é esse o seu propósito."
+   ],
+   [
+    "Representam as horas gastas e buscam medir a produtividade do time",
+    "Os artefatos não registram esforço individual."
+   ]
+  ],
+  "resolver": "Os artefatos tornam visíveis as informações essenciais para que todos inspecionem a mesma realidade.",
+  "executar": [
+   "Verifique se qualquer pessoa interessada consegue encontrar os três artefatos do time.",
+   "Peça a alguém de fora que explique o que entendeu deles."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Qual associação entre artefato e compromisso está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Increment e Definition of Done",
+    "A Definition of Done é o compromisso do Increment."
+   ],
+   [
+    "Sprint Backlog e Product Goal",
+    "O compromisso do Sprint Backlog é o Sprint Goal."
+   ],
+   [
+    "Product Backlog e Sprint Goal",
+    "O compromisso do Product Backlog é o Product Goal."
+   ],
+   [
+    "Increment e Product Goal",
+    "O Product Goal é o compromisso do Product Backlog."
+   ]
+  ],
+  "resolver": "Memorize os pares: Product Backlog e Product Goal; Sprint Backlog e Sprint Goal; Increment e Definition of Done.",
+  "executar": [
+   "Desenhe os três pares em um quadro visível para o time.",
+   "Escreva ao lado de cada um o compromisso atual do seu produto."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um patrocinador só libera o início do trabalho quando o Product Backlog estiver completo e aprovado. O que o Scrum Master deve explicar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Product Backlog é emergente e evolui junto com o produto",
+    "Ele nunca fica completo; muda conforme se aprende."
+   ],
+   [
+    "O Product Backlog fica completo ao final da primeira Sprint",
+    "Não há um momento em que ele se torna definitivo."
+   ],
+   [
+    "O Product Backlog deve ser aprovado pelos Developers antes",
+    "O guia não prevê uma aprovação que libere o início."
+   ],
+   [
+    "O Product Backlog só é necessário depois da primeira entrega",
+    "Ele é a fonte do trabalho desde o início."
+   ]
+  ],
+  "resolver": "Basta ter itens suficientes e um rumo para começar. Os demais surgem e se ajustam com o tempo.",
+  "executar": [
+   "Mostre ao patrocinador o Product Goal e os itens que sustentam a primeira Sprint.",
+   "Combine a Sprint Review como o momento de rever o restante."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Os Developers mantêm uma planilha separada com trabalho técnico que o Product Owner desconhece e gastam parte da Sprint com ela. Qual princípio está sendo desrespeitado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Product Backlog é a única fonte do trabalho do Scrum Team",
+    "O trabalho oculto fere essa regra e reduz a transparência."
+   ],
+   [
+    "O Sprint Backlog deve ser aprovado pelos stakeholders do produto",
+    "Não existe essa aprovação."
+   ],
+   [
+    "O trabalho técnico só pode ser feito em Sprints reservadas para ele",
+    "O trabalho técnico cabe em qualquer Sprint, de forma visível."
+   ],
+   [
+    "Os Developers não podem sugerir itens para o Product Backlog",
+    "Qualquer pessoa pode sugerir itens; o Product Owner responde por ele."
+   ]
+  ],
+  "resolver": "Uma fila paralela impede que o Product Owner ordene o trabalho com base na realidade.",
+  "executar": [
+   "Leve os itens da planilha para o Product Backlog.",
+   "Explique ao Product Owner o valor e o risco de cada um."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Por que cada artefato do Scrum contém um compromisso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Para dar transparência e foco, permitindo medir o progresso",
+    "O guia aponta esse papel para os três compromissos."
+   ],
+   [
+    "Para definir quem será cobrado se o prazo não for cumprido",
+    "Os compromissos não servem para apontar culpados."
+   ],
+   [
+    "Para registrar em contrato o escopo combinado com o cliente",
+    "Eles não têm natureza contratual."
+   ],
+   [
+    "Para impedir que o conteúdo do artefato mude com o tempo",
+    "Os artefatos continuam mudando conforme se aprende."
+   ]
+  ],
+  "resolver": "Product Goal, Sprint Goal e Definition of Done são a referência contra a qual se mede o avanço.",
+  "executar": [
+   "Escolha um artefato e pergunte como o time sabe se está avançando nele.",
+   "Se a resposta não citar o compromisso, torne-o mais visível."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O que caracteriza o refinamento do Product Backlog? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma atividade contínua de dividir e detalhar itens em partes menores",
+    "O refinamento acrescenta descrição, ordem e tamanho aos itens."
+   ],
+   [
+    "Uma atividade em que os Developers definem o tamanho dos itens",
+    "Quem fará o trabalho responde pelo tamanho."
+   ],
+   [
+    "Um evento semanal, com timebox de duas horas e presença obrigatória",
+    "O refinamento não é evento e não tem timebox definido."
+   ],
+   [
+    "Uma etapa anterior à primeira Sprint, encerrada quando o trabalho começa",
+    "Ele continua por toda a vida do produto."
+   ],
+   [
+    "Uma tarefa exclusiva do Product Owner, concluída antes da Sprint Planning",
+    "Os Developers participam e, inclusive, definem o tamanho dos itens."
+   ]
+  ],
+  "resolver": "A palavra-chave é contínua. O time escolhe quando e como refinar.",
+  "executar": [
+   "Teste uma sessão curta de refinamento no meio da Sprint.",
+   "Leve só os itens com chance de entrar nas próximas Sprints."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quando um item do Product Backlog é considerado pronto para ser selecionado na Sprint Planning?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Quando o Scrum Team consegue concluí-lo em uma Sprint",
+    "É o critério do guia, em geral alcançado com o refinamento."
+   ],
+   [
+    "Quando ele traz critérios de aceite assinados pelo cliente",
+    "O guia não exige critérios assinados."
+   ],
+   [
+    "Quando todas as suas tarefas técnicas estão detalhadas",
+    "As tarefas podem ser definidas na Planning e durante a Sprint."
+   ],
+   [
+    "Quando ele permanece no backlog por uma Sprint completa",
+    "O tempo de espera não é critério."
+   ]
+  ],
+  "resolver": "Tamanho e clareza suficientes para concluir em uma Sprint bastam. Não há lista formal obrigatória.",
+  "executar": [
+   "Pergunte aos Developers: conseguimos terminar isto em uma Sprint?",
+   "Se não, divida o item mantendo valor em cada parte."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um gerente quer saber que percentual da Sprint o Scrum Guide de 2020 reserva para o refinamento do Product Backlog. O que responder?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O guia não fixa um percentual; o time refina conforme a necessidade",
+    "É uma atividade contínua, sem duração definida."
+   ],
+   [
+    "O guia fixa 10% da Sprint para todos os integrantes do Scrum Team",
+    "A versão de 2020 não traz esse número."
+   ],
+   [
+    "O guia fixa uma hora por semana, logo depois da Daily Scrum",
+    "Não há horário nem duração prevista."
+   ],
+   [
+    "O guia proíbe refinar durante a Sprint, para manter o foco do time",
+    "O Product Backlog é refinado durante a Sprint quando necessário."
+   ]
+  ],
+  "resolver": "Refinamento é atividade, não evento, e por isso não tem timebox.",
+  "executar": [
+   "Veja se a Sprint Planning está longa por falta de itens claros.",
+   "Aumente ou reduza o tempo de refinamento de acordo com isso."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Como o Scrum Guide descreve a relação entre o Increment e o Product Goal?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Increment é um passo concreto rumo ao Product Goal",
+    "É a definição de Increment usada no guia."
+   ],
+   [
+    "O Increment é o documento que detalha o Product Goal",
+    "O Increment é um resultado utilizável, não um documento."
+   ],
+   [
+    "O Increment só existe depois que o Product Goal é atingido",
+    "Vários Increments surgem ao longo do caminho."
+   ],
+   [
+    "O Increment é o compromisso que dá foco ao Product Goal",
+    "O Product Goal é que é um compromisso, o do Product Backlog."
+   ]
+  ],
+  "resolver": "O objetivo é o destino de longo prazo; cada Increment aproxima o produto dele.",
+  "executar": [
+   "Na próxima Review, explique quanto o Increment aproximou o produto do objetivo.",
+   "Se não houver ligação, questione a escolha dos itens."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em qual artefato do Scrum fica o Product Goal?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "No Product Backlog",
+    "O guia diz que ele está no Product Backlog, e os demais itens surgem para atingi-lo."
+   ],
+   [
+    "No Sprint Backlog",
+    "Ali fica o Sprint Goal."
+   ],
+   [
+    "Na Definition of Done",
+    "Ela descreve o padrão de qualidade do Increment."
+   ],
+   [
+    "No plano de projeto",
+    "O Scrum não define esse documento."
+   ]
+  ],
+  "resolver": "O restante do Product Backlog emerge para definir o que vai cumprir o Product Goal.",
+  "executar": [
+   "Escreva o Product Goal no topo do Product Backlog.",
+   "Questione cada item que não contribui para ele."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Os itens do fim do Product Backlog têm só uma linha de texto, enquanto os do topo estão bem detalhados. Um auditor vê nisso uma falha. Como avaliar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "É esperado, porque os itens ganham detalhes conforme se aproximam de uma Sprint",
+    "Detalhar cedo demais gera desperdício, já que tudo pode mudar."
+   ],
+   [
+    "É uma falha, porque todos os itens devem ter exatamente o mesmo nível de detalhe",
+    "O guia não exige detalhe uniforme."
+   ],
+   [
+    "É uma falha, porque os itens com pouco detalhe devem ficar em um artefato separado",
+    "O Product Backlog reúne todos os itens."
+   ],
+   [
+    "É esperado, porque os itens do fim do backlog não precisam ter relação com o produto",
+    "Todos os itens devem contribuir para melhorar o produto."
+   ]
+  ],
+  "resolver": "O refinamento é contínuo e se concentra no que está próximo de ser feito.",
+  "executar": [
+   "Mostre ao auditor a frequência com que itens distantes mudam ou são descartados.",
+   "Mantenha detalhados apenas os itens das próximas Sprints."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais detalhes costumam ser acrescentados aos itens do Product Backlog durante o refinamento? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Descrição e ordem",
+    "São atributos citados no guia."
+   ],
+   [
+    "Tamanho",
+    "Também é citado, e quem o define são os Developers."
+   ],
+   [
+    "Nome do Developer que vai executar o item",
+    "O item não é atribuído a uma pessoa no backlog."
+   ],
+   [
+    "Data exata de entrega acertada com o cliente",
+    "O guia não lista uma data entre os atributos."
+   ],
+   [
+    "Assinatura de aprovação do Scrum Master",
+    "Essa aprovação não existe."
+   ]
+  ],
+  "resolver": "Descrição, ordem e tamanho são os exemplos do guia. Os atributos variam conforme a área de trabalho.",
+  "executar": [
+   "Verifique se os itens do topo têm esses três atributos.",
+   "Remova campos do seu quadro que ninguém usa para decidir."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Scrum Master rejeita itens do Product Backlog que não estejam no formato de história de usuário, dizendo que é regra do Scrum. Qual é a avaliação correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Scrum não define um formato para os itens; a história de usuário é opcional",
+    "É uma prática complementar, que o guia nem menciona."
+   ],
+   [
+    "O formato é obrigatório para funcionalidades, mas não para itens que são técnicos",
+    "Não há obrigação em nenhum dos casos."
+   ],
+   [
+    "O formato só passa a ser obrigatório quando houver mais de um Scrum Team",
+    "A quantidade de times não muda essa regra."
+   ],
+   [
+    "O formato é obrigatório, mas quem deve fazer a rejeição é o Product Owner",
+    "O formato não é uma exigência do framework."
+   ]
+  ],
+  "resolver": "Separe as regras do framework das práticas que o time escolhe usar dentro dele.",
+  "executar": [
+   "Pergunte ao time qual formato ajuda mais na conversa sobre o item.",
+   "Aceite formatos diferentes para defeitos, experimentos e melhorias."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "De que é composto o Sprint Backlog?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Do Sprint Goal, dos itens selecionados e de um plano para entregar o Increment",
+    "São o porquê, o quê e o como da Sprint."
+   ],
+   [
+    "Dos itens selecionados e do nome da pessoa que é responsável por cada um deles",
+    "Falta o objetivo e o plano, e não há dono individual."
+   ],
+   [
+    "Do Product Goal, das tarefas do time e do calendário com os eventos da Sprint",
+    "O Product Goal pertence ao Product Backlog."
+   ],
+   [
+    "Dos itens que restaram da Sprint anterior e dos defeitos relatados pelos clientes",
+    "A origem dos itens não define o Sprint Backlog."
+   ]
+  ],
+  "resolver": "Pense em porquê, quê e como: objetivo, itens e plano.",
+  "executar": [
+   "Confira se o quadro do time mostra o Sprint Goal, além das tarefas.",
+   "Se faltar, escreva-o no topo do quadro."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O Scrum Guide diz que o Scrum se baseia no empirismo e no pensamento lean. O que o pensamento lean acrescenta ao empirismo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reduz o desperdício e concentra o esforço no essencial",
+    "Correta: é assim que o guia descreve o pensamento lean."
+   ],
+   [
+    "Exige medir a produtividade de cada pessoa do time",
+    "O guia não mede indivíduos; a responsabilidade é do Scrum Team."
+   ],
+   [
+    "Define que decisões partem do que foi observado",
+    "Isso descreve o empirismo, que é a outra base do Scrum."
+   ],
+   [
+    "Elimina os eventos que não geram código ou produto",
+    "Os eventos fazem parte do Scrum e criam oportunidades de inspeção."
+   ]
+  ],
+  "resolver": "O enunciado já traz o empirismo e pergunta pelo complemento. Empirismo é aprender com a experiência e decidir pelo observado; lean é cortar desperdício e focar no essencial.",
+  "executar": [
+   "Escolha um relatório ou reunião que o time mantém por hábito.",
+   "Pergunte que decisão depende dele.",
+   "Se nenhuma depender, retire-o por uma Sprint e avalie o efeito na Retrospective."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em qual evento surge o Sprint Backlog de uma nova Sprint?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Na Sprint Planning",
+    "O Sprint Goal, os itens e o plano definidos ali formam o Sprint Backlog."
+   ],
+   [
+    "Na primeira Daily Scrum",
+    "Na Daily, ele já existe e é adaptado."
+   ],
+   [
+    "Na Sprint Review anterior",
+    "A Review pode ajustar o Product Backlog, não criar o Sprint Backlog."
+   ],
+   [
+    "Na Sprint Retrospective",
+    "Ela pode gerar melhorias a incluir, mas não cria o Sprint Backlog."
+   ]
+  ],
+  "resolver": "Os três tópicos da Planning correspondem às três partes do Sprint Backlog: por quê, o quê e como.",
+  "executar": [
+   "Ao fim da Planning, confira se as três partes estão no quadro.",
+   "Comece a primeira Daily a partir delas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Que nível de detalhe o Sprint Backlog precisa ter?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O bastante para que os Developers inspecionem o progresso na Daily Scrum",
+    "É o critério do guia para o detalhe do plano."
+   ],
+   [
+    "O bastante para que a gerência calcule as horas de cada Developer",
+    "O Sprint Backlog não serve para controlar horas."
+   ],
+   [
+    "O bastante para que todas as tarefas da Sprint sejam conhecidas no início",
+    "O plano emerge ao longo da Sprint."
+   ],
+   [
+    "O bastante para que qualquer outro time assuma o trabalho sem perguntas",
+    "O plano é feito pelos Developers e para eles."
+   ]
+  ],
+  "resolver": "Se o time não consegue ver na Daily se avançou, falta detalhe. Se consegue, já é suficiente.",
+  "executar": [
+   "Na Daily, veja se há itens sem movimento por dias.",
+   "Divida-os até que o progresso diário fique visível."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma Sprint tem como objetivo: concluir os 11 itens selecionados. Por que esse é um Sprint Goal fraco?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Porque não diz por que a Sprint é valiosa nem dá flexibilidade ao trabalho",
+    "Um bom objetivo dá foco e permite variar os itens para atingi-lo."
+   ],
+   [
+    "Porque uma Sprint não pode ter mais de dez itens no seu Sprint Backlog",
+    "Não há limite de quantidade."
+   ],
+   [
+    "Porque deveria citar o nome da pessoa responsável por cada um dos itens",
+    "A responsabilidade é do time todo."
+   ],
+   [
+    "Porque o objetivo precisa ser igual ao Product Goal em todas as Sprints",
+    "O Sprint Goal é um passo rumo ao Product Goal, não uma cópia."
+   ]
+  ],
+  "resolver": "Um objetivo que só repete a lista não ajuda a decidir o que manter quando algo muda.",
+  "executar": [
+   "Pergunte: o que o usuário poderá fazer depois desta Sprint que não pode hoje?",
+   "Reescreva o objetivo com essa resposta."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Product Owner usa gráficos de tendência para prever quando o produto alcançará o Product Goal. O diretor quer tratar a previsão como data garantida. O que o Scrum Guide afirma sobre essas previsões?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Elas são úteis, mas não substituem o empirismo, pois o futuro é desconhecido",
+    "Correta: em ambientes complexos, só o que já aconteceu pode apoiar decisões sobre o futuro."
+   ],
+   [
+    "Elas são proibidas, porque o Scrum não permite projetar datas de entrega",
+    "O guia reconhece o uso de práticas de previsão."
+   ],
+   [
+    "Elas se tornam garantia quando se baseiam em pelo menos três Sprints",
+    "O guia não define quantidade de Sprints que transforme previsão em garantia."
+   ],
+   [
+    "Elas são obrigatórias e devem usar o gráfico de burn-down da Sprint",
+    "O guia cita gráficos como exemplos, sem exigir nenhum."
+   ]
+  ],
+  "resolver": "A pergunta separa previsão de garantia. Gráficos ajudam a conversar sobre progresso, mas a inspeção frequente do resultado é o que orienta a adaptação.",
+  "executar": [
+   "Apresente a previsão como uma faixa de datas, com as premissas.",
+   "Atualize-a a cada Sprint com o que foi de fato concluído.",
+   "Na Sprint Review, discuta o que mudou desde a previsão anterior."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um item da Sprint se mostra muito mais difícil do que o esperado, mas o Sprint Goal ainda pode ser atingido sem parte dele. O que os Developers fazem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Negociam o escopo com o Product Owner, sem afetar o Sprint Goal",
+    "É a conduta prevista quando o trabalho difere do esperado."
+   ],
+   [
+    "Trocam o Sprint Goal por outro mais fácil de ser cumprido no prazo",
+    "O objetivo não é alterado para acomodar a dificuldade."
+   ],
+   [
+    "Relaxam a Definition of Done apenas para o item que atrasou",
+    "O padrão de qualidade não diminui."
+   ],
+   [
+    "Pedem ao Scrum Master que decida o que será retirado da Sprint",
+    "A negociação é entre os Developers e o Product Owner."
+   ]
+  ],
+  "resolver": "Escopo é a variável de ajuste. Objetivo, qualidade e duração ficam preservados.",
+  "executar": [
+   "Identifique a parte do item essencial ao Sprint Goal.",
+   "Proponha ao Product Owner devolver o restante ao Product Backlog."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Na Sprint Planning, o time define três objetivos sem relação entre si para a mesma Sprint. Que efeito isso tende a causar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Perda de foco, porque o Sprint Goal deve ser o único objetivo da Sprint",
+    "Um só objetivo dá coerência e faz o time trabalhar junto."
+   ],
+   [
+    "Aumento de valor, porque três objetivos rendem três Increments distintos",
+    "O número de objetivos não determina o de Increments."
+   ],
+   [
+    "Nenhum efeito, porque o guia permite um objetivo para cada Developer",
+    "O Sprint Goal é único para a Sprint."
+   ],
+   [
+    "Mais previsão, porque a chance de cumprir um dos objetivos é bem maior",
+    "Diluir a atenção dificulta concluir qualquer um deles."
+   ]
+  ],
+  "resolver": "O Sprint Goal incentiva a trabalhar em conjunto, em vez de em iniciativas separadas.",
+  "executar": [
+   "Escolha o objetivo que mais aproxima o time do Product Goal.",
+   "Reordene os itens para que a maioria sirva a ele."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais características descrevem o Sprint Goal? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Incentiva o Scrum Team a trabalhar junto",
+    "O guia destaca esse efeito, em oposição a iniciativas separadas."
+   ],
+   [
+    "Dá flexibilidade quanto ao trabalho exato necessário",
+    "O caminho pode mudar enquanto o objetivo permanece."
+   ],
+   [
+    "É escrito pelo Product Owner antes do evento",
+    "Todo o Scrum Team o define durante a Sprint Planning."
+   ],
+   [
+    "É revisto e trocado em cada Daily Scrum",
+    "Na Daily se inspeciona o progresso rumo a ele."
+   ],
+   [
+    "É opcional em Sprints de uma semana",
+    "Toda Sprint tem um Sprint Goal."
+   ]
+  ],
+  "resolver": "O Sprint Goal traz foco, coerência e flexibilidade.",
+  "executar": [
+   "Teste o objetivo atual: ele permitiria trocar um item por outro?",
+   "Se não permitir, está preso demais à lista de itens."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O Product Owner acrescentou dois itens ao quadro da Sprint durante a noite, sem falar com ninguém. O que está errado nessa conduta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Sprint Backlog é o plano dos Developers, e o escopo se negocia com eles",
+    "O Product Owner não muda sozinho o trabalho da Sprint."
+   ],
+   [
+    "O Product Owner só pode acrescentar itens com o aval prévio do Scrum Master",
+    "O Scrum Master não autoriza mudanças de escopo."
+   ],
+   [
+    "O Sprint Backlog só aceita itens novos se outros dois forem retirados antes",
+    "Não há uma regra fixa de troca; o que se faz é negociar."
+   ],
+   [
+    "O Product Owner não tem permissão para ver o quadro durante a Sprint",
+    "O Sprint Backlog é visível, inclusive para ele."
+   ]
+  ],
+  "resolver": "Mudanças no escopo são possíveis, mas nascem de uma conversa entre Product Owner e Developers.",
+  "executar": [
+   "Retire os itens do quadro até que haja a conversa.",
+   "Na próxima Daily ou antes, avaliem o efeito deles no Sprint Goal."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Product Owner registra defeitos em uma ferramenta de suporte e mantém só funcionalidades no Product Backlog. Metade da capacidade do time vai para esses defeitos. Qual mudança melhora a transparência?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trazer os defeitos para o Product Backlog e ordená-los com o restante",
+    "O backlog passa a mostrar todo o trabalho necessário ao produto."
+   ],
+   [
+    "Criar um segundo Product Owner, responsável apenas pelos defeitos",
+    "Um produto tem um Product Owner e um Product Backlog."
+   ],
+   [
+    "Fazer uma Sprint por mês dedicada somente à correção de defeitos",
+    "Isso adia as correções e mantém o trabalho fora do backlog."
+   ],
+   [
+    "Pedir ao Scrum Master que controle os defeitos em uma lista própria",
+    "Continuaria havendo uma fila paralela."
+   ]
+  ],
+  "resolver": "Defeitos também são trabalho que melhora o produto. Em uma lista só, a ordem reflete as escolhas reais.",
+  "executar": [
+   "Importe os defeitos ainda relevantes para o Product Backlog.",
+   "Descarte os que ninguém pretende corrigir."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um produto está em produção há quatro anos e continua recebendo melhorias. O que se pode afirmar sobre o seu Product Backlog? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ele continua existindo e mudando enquanto o produto for mantido",
+    "O backlog é emergente e acompanha a vida do produto."
+   ],
+   [
+    "Ele segue como a única fonte do trabalho do Scrum Team",
+    "Isso vale também depois que o produto entra em produção."
+   ],
+   [
+    "Ele foi encerrado na primeira entrega e virou uma lista de suporte",
+    "A entrega não encerra o Product Backlog."
+   ],
+   [
+    "Ele deve ser refeito do zero a cada início de ano da organização",
+    "Não existe essa regra; ele é ajustado continuamente."
+   ],
+   [
+    "Ele deixa de precisar de um Product Goal após o lançamento",
+    "O Product Goal continua orientando a evolução do produto."
+   ]
+  ],
+  "resolver": "O backlog acompanha o produto, não um projeto com data de término.",
+  "executar": [
+   "Verifique quando o Product Goal foi revisto pela última vez.",
+   "Elimine itens antigos que não servem mais a ele."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O que é um produto, segundo o Scrum Guide?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um veículo para entregar valor, com fronteira clara e usuários definidos",
+    "O guia acrescenta que os stakeholders são conhecidos."
+   ],
+   [
+    "Um software entregue ao cliente, com código próprio e versão numerada",
+    "Pode ser também um serviço, um bem físico ou algo abstrato."
+   ],
+   [
+    "Um conjunto de projetos encadeados, com um orçamento anual definido",
+    "Projetos e orçamento não definem um produto."
+   ],
+   [
+    "Um pacote de funcionalidades, com escopo e preço fechados em contrato",
+    "Escopo e contrato não fazem parte da definição."
+   ]
+  ],
+  "resolver": "A definição vale além de software: serviço, produto físico ou algo mais abstrato.",
+  "executar": [
+   "Escreva quem são os usuários e os stakeholders do seu produto.",
+   "Se a fronteira não estiver clara, reveja como o backlog foi dividido."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Developer pergunta em qual artefato oficial do Scrum deve registrar a velocidade do time. O que responder?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em nenhum: velocidade é prática opcional, e não um elemento do Scrum",
+    "Os artefatos são Product Backlog, Sprint Backlog e Increment."
+   ],
+   [
+    "No Sprint Backlog, junto com o plano dos itens que foram selecionados",
+    "A velocidade não compõe o Sprint Backlog."
+   ],
+   [
+    "No Product Backlog, como atributo obrigatório de cada item estimado",
+    "O guia não exige pontos nem velocidade."
+   ],
+   [
+    "No Increment, como medida do valor que foi entregue em cada Sprint",
+    "Velocidade não mede valor nem compõe o Increment."
+   ]
+  ],
+  "resolver": "São só três artefatos. Medidas como a velocidade são escolha do time.",
+  "executar": [
+   "Pergunte ao time que decisão a velocidade ajuda a tomar.",
+   "Se não houver resposta, pare de coletá-la por duas Sprints e avalie."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quem precisa enxergar o Sprint Backlog e com que grau de atualização?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele deve ser muito visível e mostrar em tempo real o trabalho dos Developers",
+    "É assim que o guia o descreve."
+   ],
+   [
+    "Ele deve ser restrito aos Developers e atualizado só no fim de cada Sprint",
+    "Escondê-lo e atualizá-lo tarde reduz a transparência."
+   ],
+   [
+    "Ele deve ser visível só ao Product Owner e atualizado uma vez por semana",
+    "A restrição e a demora prejudicam a inspeção."
+   ],
+   [
+    "Ele deve ser enviado aos stakeholders depois de aprovado pelo Scrum Master",
+    "Não existe essa etapa de aprovação."
+   ]
+  ],
+  "resolver": "Visível e atual são as características que permitem inspecionar o plano a cada dia.",
+  "executar": [
+   "Deixe o quadro acessível a todos os interessados.",
+   "Atualize-o quando o trabalho muda, sem esperar pela Daily."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um stakeholder quer verificar o que já pode ser usado no produto hoje, sem depender de relatos. O que ele deve inspecionar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Increment",
+    "Ele reúne o trabalho concluído, verificado e utilizável."
+   ],
+   [
+    "O Sprint Backlog",
+    "Mostra o plano da Sprint, inclusive o que ainda não foi feito."
+   ],
+   [
+    "O Product Backlog",
+    "Mostra o que ainda é necessário para melhorar o produto."
+   ],
+   [
+    "O gráfico de burndown",
+    "Mostra uma tendência do trabalho restante, não o produto."
+   ]
+  ],
+  "resolver": "Cada artefato responde a uma pergunta: o que falta, o que está planejado e o que já está concluído.",
+  "executar": [
+   "Dê ao stakeholder acesso ao produto em uso ou a um ambiente de demonstração.",
+   "Mantenha nele somente o que atende à Definition of Done."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma mudança no mercado tornou inútil o Product Goal atual, ainda não atingido. O que o guia permite?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Abandonar o objetivo e assumir outro",
+    "O time cumpre ou abandona um objetivo antes de passar ao próximo."
+   ],
+   [
+    "Manter o objetivo até que ele seja cumprido",
+    "Persistir em algo inútil desperdiça trabalho."
+   ],
+   [
+    "Manter os dois objetivos em paralelo por um tempo",
+    "O time persegue um Product Goal por vez."
+   ],
+   [
+    "Trabalhar sem objetivo até o mercado se estabilizar",
+    "Sem Product Goal, o backlog perde a direção."
+   ]
+  ],
+  "resolver": "Há duas saídas para um Product Goal: cumprir ou abandonar. Aqui, ele perdeu a razão de ser.",
+  "executar": [
+   "Discuta a mudança com os stakeholders na Sprint Review.",
+   "Escreva o novo Product Goal e reveja a ordem do Product Backlog."
+  ]
+ }
+]

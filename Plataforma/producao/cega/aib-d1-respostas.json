@@ -1,0 +1,402 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "D",
+  "problema": ""
+ },
+ "6": {
+  "r": "CE",
+  "problema": ""
+ },
+ "7": {
+  "r": "C",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "C",
+  "problema": ""
+ },
+ "14": {
+  "r": "AB",
+  "problema": ""
+ },
+ "15": {
+  "r": "A",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "D",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "CE",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "D",
+  "problema": ""
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "D",
+  "problema": ""
+ },
+ "26": {
+  "r": "C",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "D",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "AD",
+  "problema": ""
+ },
+ "31": {
+  "r": "A",
+  "problema": ""
+ },
+ "32": {
+  "r": "D",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "B",
+  "problema": ""
+ },
+ "37": {
+  "r": "C",
+  "problema": "Gabarito correto, mas quase duplicata da 33: ambas cobram avaliar o modelo em dados fora do treinamento, e não a memorização. Sugestão: manter a 37 e trocar a 33 por outro ponto da Skill 1.1.5 (ex.: papel do volume/período do histórico ou retreinamento). Fonte: https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain1.html"
+ },
+ "38": {
+  "r": "B",
+  "problema": ""
+ },
+ "39": {
+  "r": "AC",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "B",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "CE",
+  "problema": ""
+ },
+ "49": {
+  "r": "A",
+  "problema": ""
+ },
+ "50": {
+  "r": "C",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "AC",
+  "problema": ""
+ },
+ "53": {
+  "r": "A",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": ""
+ },
+ "55": {
+  "r": "D",
+  "problema": ""
+ },
+ "56": {
+  "r": "D",
+  "problema": ""
+ },
+ "57": {
+  "r": "A",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "B",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "AD",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": "Gabarito correto, mas quase duplicata da 56: nas duas a resposta é a opção que recebe uma meta e escolhe/ajusta os passos. Sugestão: manter a 56 e mudar a 63 para outro aspecto da autonomia (ex.: limite de alçada ou quando exigir aprovação humana). Fonte: https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain1.html"
+ },
+ "64": {
+  "r": "A",
+  "problema": ""
+ },
+ "65": {
+  "r": "D",
+  "problema": ""
+ },
+ "66": {
+  "r": "D",
+  "problema": ""
+ },
+ "67": {
+  "r": "D",
+  "problema": ""
+ },
+ "68": {
+  "r": "B",
+  "problema": ""
+ },
+ "69": {
+  "r": "AE",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "B",
+  "problema": ""
+ },
+ "74": {
+  "r": "D",
+  "problema": ""
+ },
+ "75": {
+  "r": "A",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "BD",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "A",
+  "problema": ""
+ },
+ "80": {
+  "r": "C",
+  "problema": ""
+ },
+ "81": {
+  "r": "C",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "B",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "AD",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "C",
+  "problema": ""
+ },
+ "88": {
+  "r": "D",
+  "problema": ""
+ },
+ "89": {
+  "r": "AD",
+  "problema": ""
+ },
+ "90": {
+  "r": "D",
+  "problema": ""
+ },
+ "91": {
+  "r": "A",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "D",
+  "problema": ""
+ },
+ "94": {
+  "r": "B",
+  "problema": ""
+ },
+ "95": {
+  "r": "D",
+  "problema": ""
+ },
+ "96": {
+  "r": "C",
+  "problema": ""
+ },
+ "97": {
+  "r": "B",
+  "problema": ""
+ },
+ "98": {
+  "r": "AD",
+  "problema": ""
+ },
+ "99": {
+  "r": "DE",
+  "problema": ""
+ },
+ "100": {
+  "r": "B",
+  "problema": ""
+ }
+}

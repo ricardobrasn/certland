@@ -1,0 +1,203 @@
+[
+{"dominio":1,"enunciado":"Só a equipe de Parcerias deve convidar usuários externos. Ela não pode receber funções que permitam editar usuários internos. Hoje qualquer funcionário convida. Como configurar?","nCorretas":1,"alternativas":[
+["Limitar os convites a funções administrativas específicas e atribuir Guest Inviter à equipe","A configuração bloqueia os demais, e a função Guest Inviter só permite convidar."],
+["Limitar os convites a usuários membros e a funções específicas e atribuir Guest Inviter à equipe","Nesse nível, todos os funcionários membros continuariam podendo convidar."],
+["Impedir convites por qualquer pessoa da organização e atribuir Guest Inviter à equipe","Esse nível bloqueia todos, inclusive administradores e quem tem a função."],
+["Limitar os convites a funções administrativas específicas e atribuir User Administrator à equipe","Funcionaria, mas daria poder para editar usuários internos."]],
+"resolver":"São duas escolhas: o nível de restrição e a função. O nível certo é o que ainda respeita a função dedicada a convites.",
+"executar":["Abra Entra ID > External Identities > External collaboration settings.","Em Guest invite settings, escolha Only users assigned to specific admin roles can invite guest users.","Em Roles & admins, atribua Guest Inviter à equipe.","Tente convidar com um usuário comum e confirme o bloqueio."]},
+
+{"dominio":1,"enunciado":"Uma auditoria apontou que convidados conseguem ver os membros de grupos no diretório. A regra passa a ser: cada convidado vê apenas o próprio perfil. Qual ajuste atende?","nCorretas":1,"alternativas":[
+["Escolher o nível mais restritivo em acesso de usuários convidados","Nele, o convidado só acessa as propriedades e associações do próprio objeto."],
+["Manter o nível padrão de acesso limitado para usuários convidados","No nível padrão, ainda se vê a associação de grupos que não estão ocultos."],
+["Criar uma lista de bloqueio com os domínios dos convidados atuais","A lista controla novos convites, e não o que o convidado enxerga."],
+["Bloquear o acesso de saída nas configurações entre locatários","A saída trata dos usuários internos em outras organizações."]],
+"resolver":"Existem três níveis de acesso para convidados. O pedido de ver só o próprio perfil corresponde ao mais fechado.",
+"executar":["Abra Entra ID > External Identities > External collaboration settings.","Em Guest user access, selecione a opção restrita às propriedades do próprio objeto.","Por PowerShell: `Update-MgPolicyAuthorizationPolicy -GuestUserRoleId '2af84b1e-32c8-42b7-82bc-daa82404023b'`.","Entre como convidado e tente abrir a lista de membros de um grupo."]},
+
+{"dominio":1,"enunciado":"Um administrador incluiu `adatum.com` na lista de domínios bloqueados das configurações de colaboração externa. Convidados da Adatum que já tinham aceitado o convite continuam acessando os aplicativos. Por quê?","nCorretas":1,"alternativas":[
+["A lista vale para convites novos ou pendentes, e não para quem já os resgatou","Contas já resgatadas seguem ativas e precisam ser tratadas à parte."],
+["A lista só começa a valer 30 dias depois de ser salva pelo administrador","Não existe essa carência; novos convites já são avaliados pela lista."],
+["A lista é ignorada quando o domínio pertence a um locatário do Microsoft Entra","Ela se aplica também a domínios verificados em outros locatários."],
+["A lista bloqueia apenas o compartilhamento de arquivos no SharePoint e no OneDrive","SharePoint e OneDrive têm listas próprias, independentes desta."]],
+"resolver":"O controle age no momento do convite ou do resgate. Para cortar quem já está dentro, é preciso agir sobre as contas ou sobre o acesso entre locatários.",
+"executar":["Liste os convidados: `Get-MgUser -Filter \"userType eq 'Guest'\" -All -Property Id,Mail,ExternalUserState`.","Filtre os que têm e-mail `@adatum.com`.","Bloqueie a entrada: `Update-MgUser -UserId ID_DO_USUARIO -BodyParameter @{accountEnabled=$false}`.","Avalie bloquear a entrada da organização em Cross-tenant access settings."]},
+
+{"dominio":1,"enunciado":"A empresa mantém uma lista de bloqueio com 15 domínios nas restrições de colaboração. O novo diretor quer aceitar convites somente para 4 parceiros. O administrador deve seguir qual caminho?","nCorretas":1,"alternativas":[
+["Substituir a lista de bloqueio por uma lista de permissão com os 4 domínios","Só existe uma política por organização, e ela é de permissão ou de bloqueio."],
+["Manter a lista de bloqueio e criar também uma lista de permissão com os 4 domínios","Os dois tipos de lista não podem coexistir."],
+["Acrescentar os 4 domínios à lista de bloqueio com a marcação de exceção","A lista não tem marcação de exceção; os parceiros seriam bloqueados."],
+["Manter a lista de bloqueio e restringir quem convida à função Guest Inviter","Isso muda quem convida, mas ainda permite domínios fora dos 4 parceiros."]],
+"resolver":"Aceitar apenas alguns domínios é uma lógica de permissão. Como só cabe um tipo de lista, a atual precisa ser trocada.",
+"executar":["Copie os 15 domínios da lista atual, pois a troca descarta a configuração.","Abra External collaboration settings > Collaboration restrictions.","Selecione Allow invitations only to the specified domains.","Inclua os 4 domínios, salve e teste um convite fora da lista."]},
+
+{"dominio":1,"enunciado":"Nas configurações de acesso entre locatários, a Contoso permite a colaboração B2B de entrada com a Fabrikam. Mesmo assim, os convites para `@fabrikam.com` falham. As funções de quem convida estão corretas. O que verificar primeiro?","nCorretas":1,"alternativas":[
+["Se `fabrikam.com` está bloqueado nas restrições de colaboração externa","As duas configurações são avaliadas no convite, e vale a mais restritiva."],
+["Se a Contoso confia na MFA feita no locatário da Fabrikam","A confiança em MFA afeta o Acesso Condicional, e não o envio do convite."],
+["Se a conexão direta B2B está habilitada entre as duas empresas","A conexão direta serve a canais compartilhados do Teams e não cria convidados."],
+["Se a Fabrikam permite a sincronização de usuários para o locatário dela","A sincronização entre locatários é independente dos convites manuais."]],
+"resolver":"Dois controles precisam concordar para o convite sair. Um já está liberado, então a suspeita recai sobre a lista de domínios.",
+"executar":["Abra External Identities > External collaboration settings.","Verifique Collaboration restrictions e procure `fabrikam.com`.","Remova o domínio da lista de bloqueio, se for o caso.","Reenvie o convite e confira os logs de auditoria."]},
+
+{"dominio":1,"enunciado":"Um evento reunirá 600 parceiros de várias empresas. Você vai convidá-los pela operação Bulk invite do centro de administração. Quais valores são obrigatórios em cada linha do CSV? Escolha duas.","nCorretas":2,"alternativas":[
+["O endereço de e-mail do convidado","Identifica quem receberá o convite."],
+["A URL de redirecionamento após o aceite","Define para onde o convidado vai depois de aceitar, como o Meus Aplicativos."],
+["A senha inicial do convidado","O convidado usa as próprias credenciais, por isso não há senha a definir."],
+["O ID do locatário de origem do convidado","O Microsoft Entra descobre o provedor de identidade durante o resgate."],
+["O texto personalizado da mensagem de convite","É opcional; sem ele, o convite usa o texto padrão."]],
+"resolver":"Pense no mínimo para emitir um convite: a quem enviar e para onde levar a pessoa. O restante é opcional ou inexistente.",
+"executar":["Abra Entra ID > Users > Bulk operations > Bulk invite e baixe o modelo.","Preencha e-mail e URL, por exemplo `https://myapplications.microsoft.com`.","Envie o arquivo e selecione Submit.","Acompanhe em Bulk operation results.","Confira os criados: `Get-MgUser -Filter \"userType eq 'Guest'\" -All`."]},
+
+{"dominio":1,"enunciado":"Um portal interno deve criar convidados por automação e enviar o próprio e-mail de boas-vindas, com o link de resgate dentro dele. O convite padrão da Microsoft não deve ser enviado. Como fazer com o Microsoft Graph PowerShell?","nCorretas":1,"alternativas":[
+["`New-MgInvitation` sem `-SendInvitationMessage`, aproveitando o `InviteRedeemUrl` devolvido","O convite é criado sem e-mail, e a resposta traz o link para a mensagem própria."],
+["`New-MgInvitation` com `-SendInvitationMessage`, aproveitando o `InvitedUserEmailAddress`","Esse parâmetro faz a Microsoft enviar o e-mail padrão, e o endereço não é um link."],
+["`New-MgUser` com `-UserType Guest`, aproveitando o `UserPrincipalName` devolvido","Criaria um convidado interno com credenciais do locatário, sem convite nem link de resgate."],
+["`New-MgUserMessage` com o endereço do parceiro, aproveitando o `WebLink` devolvido","Só cria uma mensagem de e-mail, e nenhum objeto de convidado."]],
+"resolver":"O portal precisa do convite e do link, mas não da mensagem. A API devolve o endereço de resgate mesmo quando o envio está desligado.",
+"executar":["Conecte-se: `Connect-MgGraph -Scopes \"User.Invite.All\"`.","Execute `$c = New-MgInvitation -InvitedUserEmailAddress EMAIL -InviteRedirectUrl URL -SendInvitationMessage:$false`.","Leia `$c.InviteRedeemUrl` e insira o link na mensagem do portal.","Aceite o convite com uma conta de teste."]},
+
+{"dominio":1,"enunciado":"Uma consultora convidada mudou de empresa e agora usa outro e-mail e outro provedor de identidade. Ela deve manter o mesmo ID de objeto, os grupos e os aplicativos no seu locatário. O que fazer?","nCorretas":1,"alternativas":[
+["Redefinir o status de resgate dela e informar o novo endereço de entrada","A redefinição mantém o objeto e pede um novo resgate com a nova identidade."],
+["Excluir a conta de convidada e enviar outro convite para o novo endereço","Funciona para entrar, mas gera outro ID e exige refazer os acessos."],
+["Alterar o tipo de usuário dela de convidado para membro no diretório","O tipo não muda o provedor usado na autenticação."],
+["Revogar as sessões dela e exigir um novo registro de MFA no próximo acesso","A conta continuaria vinculada à identidade antiga."]],
+"resolver":"O vínculo com a identidade externa mudou, mas os acessos devem ficar. Isso pede uma redefinição do resgate, e não uma nova conta.",
+"executar":["Atualize o e-mail do objeto da convidada com o novo endereço.","Abra Entra ID > Users > convidada > Overview.","No cartão B2B collaboration, selecione Reset redemption status e confirme.","Peça que ela aceite o novo convite e valide os aplicativos."]},
+
+{"dominio":1,"enunciado":"Antes de adotar o B2B, a empresa criou contas internas com senha para 70 fornecedores. Agora quer que eles entrem com as credenciais das próprias empresas, mantendo grupos e acessos já concedidos. Qual abordagem usar?","nCorretas":1,"alternativas":[
+["Convidar as contas internas existentes para a colaboração B2B, convertendo-as em externas","O convite aponta para o objeto que já existe e preserva ID, grupos e aplicativos."],
+["Alterar o tipo de usuário das contas para convidado e exigir a troca imediata das senhas","Seriam convidados internos, ainda com credenciais do seu locatário."],
+["Convidar os fornecedores como novos usuários e copiar os acessos com um script","Cria 70 contas novas e trabalho extra que a conversão evita."],
+["Sincronizar as contas dos fornecedores a partir do Active Directory de cada empresa","A empresa não administra esses diretórios, e o B2B dispensa essa sincronização."]],
+"resolver":"O objetivo é trocar o modo de autenticação sem perder o objeto. Há uma conversão de usuário interno em externo feita para isso.",
+"executar":["Preencha o e-mail externo na propriedade Email da conta interna.","Abra o usuário e, no cartão B2B collaboration, selecione Convert to external user.","Informe o endereço externo e envie o convite.","Após o resgate, confirme que o campo Identities mostra o provedor externo."]},
+
+{"dominio":1,"enunciado":"Na lista de usuários, uma conta aparece com `Identities` igual a `ExternalAzureAD` e `userType` igual a `Member`. O que isso significa?","nCorretas":1,"alternativas":[
+["Ela entra pelo locatário de origem dela e tem acesso de membro no seu","`Identities` indica onde a pessoa se autentica; `userType` indica a relação com a organização."],
+["Ela entra com uma senha guardada no seu locatário e tem acesso de convidado","Tanto a origem da autenticação quanto o tipo estão trocados nessa leitura."],
+["Ela foi sincronizada do seu Active Directory local pelo Microsoft Entra Connect","Contas sincronizadas se autenticam no próprio locatário e não mostram esse valor."],
+["Ela está com o convite pendente e vai virar convidada quando aceitar","O estado do convite fica em outra propriedade, e o aceite não altera o tipo."]],
+"resolver":"As duas propriedades são independentes. É o caso típico de empresas com vários locatários que tratam colegas como membros externos.",
+"executar":["Abra Entra ID > Users e adicione as colunas Identities e User type.","Selecione o link em Identities para ver o emissor.","Por PowerShell: `Get-MgUser -UserId ID_DO_USUARIO -Property UserType,Identities,ExternalUserState | Format-List`.","Compare com uma conta de convidado comum."]},
+
+{"dominio":1,"enunciado":"Você convidou uma pessoa cujo e-mail não pertence a um locatário do Microsoft Entra, não é conta Microsoft nem Gmail e não tem federação. A senha de uso único por e-mail está ativada. Como será o acesso dela?","nCorretas":1,"alternativas":[
+["Receberá um código por e-mail, válido por 30 minutos, a cada nova sessão","É o método de reserva; a sessão dura até 24 horas, e depois um novo código é pedido."],
+["Terá de criar uma conta Microsoft com o mesmo endereço de e-mail","Isso só acontece quando a senha de uso único está desativada."],
+["Receberá uma senha temporária do seu locatário, que deverá trocar","Convidados B2B não recebem credenciais do locatário que os convida."],
+["Ficará sem acesso até a empresa dela criar um locatário do Microsoft Entra","A colaboração B2B não exige que o parceiro tenha um locatário."]],
+"resolver":"Nenhum provedor de identidade foi encontrado para esse endereço. Nessa situação, vale o método de reserva que estiver ativado.",
+"executar":["Abra External Identities > All identity providers.","Verifique se Email one-time passcode está em Yes.","Convide um endereço de teste sem conta em outros provedores.","Aceite o convite e observe o pedido de código."]},
+
+{"dominio":1,"enunciado":"Um parceiro usa um provedor de identidade próprio compatível com SAML 2.0 e não tem locatário do Microsoft Entra. Os usuários dele devem resgatar convites com as credenciais corporativas, sem criar outras contas. O que configurar no seu locatário?","nCorretas":1,"alternativas":[
+["A federação com o provedor de identidade SAML/WS-Fed do parceiro em External Identities","A federação direta envia os usuários daquele domínio ao provedor do parceiro no resgate."],
+["A conexão direta B2B de entrada com o domínio do parceiro no acesso entre locatários","Exige que os dois lados tenham locatário do Microsoft Entra e atende canais compartilhados do Teams."],
+["Um domínio personalizado do parceiro, federado com `Update-MgDomain` no seu locatário","O domínio é do parceiro, e federá-lo como seu transformaria os usuários em internos."],
+["Uma sincronização entre locatários com o diretório do parceiro como origem","A origem precisa ser um locatário do Microsoft Entra, que o parceiro não tem."]],
+"resolver":"O parceiro tem um provedor SAML, mas não um locatário. Isso descarta os recursos entre locatários e leva à federação de identidade externa.",
+"executar":["Obtenha a URL de metadados do provedor do parceiro.","Entre com a função External Identity Provider Administrator.","Abra External Identities > All identity providers > Custom > Add new > SAML/WS-Fed.","Informe o domínio e os metadados.","Convide um usuário de teste desse domínio."]},
+
+{"dominio":1,"enunciado":"Você vai configurar a federação SAML para o domínio `fabrikam.com`. O endereço de autenticação passiva do provedor do parceiro é `https://login.fabrikamgroup.net/saml`. O que o parceiro precisa fazer além de ajustar o provedor?","nCorretas":1,"alternativas":[
+["Publicar em `fabrikam.com` um TXT `DirectFedAuthUrl=` com o endereço de autenticação","O registro prova que o domínio autoriza um provedor hospedado em outro domínio."],
+["Publicar em `fabrikamgroup.net` um CNAME que aponte para `login.microsoftonline.com`","Esse registro não é usado para validar a federação."],
+["Verificar o domínio `fabrikam.com` como personalizado no seu locatário","O domínio continua sendo do parceiro e não deve ser adicionado ao seu diretório."],
+["Emitir para o provedor um certificado com o nome `fabrikam.com` no assunto","O nome no certificado não substitui a prova feita pelo DNS."]],
+"resolver":"O endereço de autenticação está em um domínio diferente do que será federado. Nessa condição, o dono do domínio precisa confirmá-lo no DNS.",
+"executar":["Compare o domínio alvo com o host da URL de autenticação passiva.","Peça ao parceiro o TXT: `fabrikam.com. IN TXT DirectFedAuthUrl=https://login.fabrikamgroup.net/saml`.","Verifique com `Resolve-DnsName -Name fabrikam.com -Type TXT`.","Conclua a configuração da federação."]},
+
+{"dominio":1,"enunciado":"Uma federação SAML com um parceiro foi configurada digitando todos os valores à mão. Um ano depois, todos os usuários dele deixaram de entrar no mesmo dia. Qual é a causa provável e a prevenção?","nCorretas":1,"alternativas":[
+["O certificado de assinatura venceu; informar a URL de metadados permite a renovação automática","Sem a URL de metadados, o Microsoft Entra ID não consegue obter o certificado novo."],
+["Os convites venceram após um ano; reenviá-los a cada doze meses evita a interrupção","Convites já resgatados não vencem em um ano."],
+["O domínio do parceiro perdeu a verificação; renovar o TXT todos os anos resolve o problema","A verificação do domínio não tem prazo anual que exija renovação."],
+["As licenças dos convidados venceram; vincular uma assinatura do Azure evita a parada","A falha simultânea de um único parceiro não é típica de cobrança."]],
+"resolver":"A falha atingiu todos do parceiro ao mesmo tempo, com uma configuração manual antiga. Isso aponta para o certificado.",
+"executar":["Abra External Identities > All identity providers > Custom.","Verifique a validade do certificado do provedor.","Substitua o certificado pelo atual do parceiro.","Preencha Metadata URL para as próximas renovações."]},
+
+{"dominio":1,"enunciado":"Um parceiro tem o domínio verificado no Microsoft Entra ID, mas quer que os usuários resgatem convites pelo provedor SAML dele, já federado com o seu locatário. Mesmo assim, eles são enviados à página do Microsoft Entra. O que ajustar?","nCorretas":1,"alternativas":[
+["A ordem de resgate, colocando o provedor SAML/WS-Fed antes do Microsoft Entra ID","Para domínios verificados, o Microsoft Entra ID é o provedor principal até a ordem ser alterada."],
+["A lista de domínios permitidos, incluindo o domínio do parceiro nas restrições","A lista decide quem pode ser convidado, e não qual provedor é usado."],
+["O certificado da federação, trocando-o por outro emitido por autoridade pública","Os usuários nem chegam ao provedor, então o certificado não é a causa."],
+["O tipo de usuário dos convidados, trocando de convidado para membro no diretório","O tipo não influencia a escolha do provedor no resgate."]],
+"resolver":"O domínio está verificado no Microsoft Entra, e a ordem padrão procura ali primeiro. A ordem de resgate é configurável no acesso entre locatários.",
+"executar":["Abra External Identities > Cross-tenant access settings.","Entre nas configurações de entrada, padrão ou da organização, e abra a aba Redemption order.","Mova SAML/WS-Fed identity providers para antes de Microsoft Entra ID.","Redefina o status de resgate de um usuário de teste e repita o aceite."]},
+
+{"dominio":1,"enunciado":"A Contoso bloqueou a colaboração B2B de entrada nas configurações padrão de acesso entre locatários. Depois adicionou a Litware como organização e permitiu a entrada de todos os usuários e aplicativos. Qual é o efeito para a Litware e para os demais locatários?","nCorretas":1,"alternativas":[
+["A Litware colabora, e os demais ficam bloqueados","A configuração da organização tem precedência sobre a padrão."],
+["Todos ficam bloqueados, inclusive a Litware","O bloqueio padrão não prevalece sobre a regra própria de uma organização."],
+["Todos colaboram, porque há uma permissão ativa","A permissão vale só para a organização em que foi configurada."],
+["A Litware colabora apenas se também bloquear os demais","As regras da Litware para terceiros não afetam a relação com a Contoso."]],
+"resolver":"A regra específica vence a geral. É o modelo usual de negar por padrão e liberar parceiros um a um.",
+"executar":["Abra External Identities > Cross-tenant access settings > Default settings e confira a entrada.","Em Organizational settings, selecione Add organization e informe o domínio ou o ID do locatário.","Personalize Inbound access > B2B collaboration como Allow.","Teste com um usuário da Litware e com um de outra empresa."]},
+
+{"dominio":1,"enunciado":"Parceiros reclamam de precisar registrar MFA de novo no seu locatário, embora já façam MFA na empresa deles, que usa o Microsoft Entra ID. Sua política de Acesso Condicional que exige MFA de convidados deve continuar. O que configurar?","nCorretas":1,"alternativas":[
+["Confiar na MFA do locatário do parceiro, nas configurações de confiança de entrada","Seu Acesso Condicional segue exigindo MFA, mas aceita a declaração feita na origem."],
+["Excluir os convidados do parceiro da política de Acesso Condicional que exige MFA","Reduziria a segurança, e a política precisa ser mantida para eles."],
+["Confiar na MFA do seu locatário, nas configurações de acesso de saída","A confiança em declarações é de entrada, definida por quem recebe os usuários."],
+["Ativar o resgate automático de convites para a organização do parceiro","Remove a tela de consentimento, mas não evita o segundo registro de MFA."]],
+"resolver":"A exigência fica, e muda apenas quem pode comprová-la. Quem recebe os usuários decide se aceita a MFA feita na origem.",
+"executar":["Abra Cross-tenant access settings > Organizational settings e localize o parceiro.","Em Inbound access, abra a aba Trust settings.","Selecione Customize settings e marque Trust multifactor authentication from Microsoft Entra tenants.","Confira nos logs de entrada que a MFA foi atendida pelo locatário de origem."]},
+
+{"dominio":1,"enunciado":"Seus funcionários não devem aceitar convites nem acessar aplicativos do locatário da Northwind, mas podem colaborar com as demais organizações. Convidados da Northwind continuam bem-vindos no seu locatário. Qual configuração usar para a Northwind?","nCorretas":1,"alternativas":[
+["Bloquear a colaboração B2B no acesso de saída","A saída controla o que seus usuários podem acessar em outra organização."],
+["Bloquear a colaboração B2B no acesso de entrada","Impediria os convidados da Northwind, que devem continuar aceitos."],
+["Incluir o domínio na lista de bloqueio de convites","A lista impede convidar pessoas da Northwind, e não a ida dos seus usuários."],
+["Restringir quem pode convidar usuários externos","Afeta convites feitos no seu locatário, sem relação com o acesso ao da Northwind."]],
+"resolver":"Pergunte de quem é o usuário e de quem é o recurso. Seus usuários indo a outro locatário caracterizam acesso de saída.",
+"executar":["Abra Cross-tenant access settings > Organizational settings > Add organization e informe a Northwind.","Selecione Outbound access > B2B collaboration > Customize settings.","Defina Block access para todos os usuários e todos os aplicativos externos.","Mantenha a entrada com as configurações padrão."]},
+
+{"dominio":1,"enunciado":"Contoso e Fabrikam querem usar canais compartilhados do Teams, sem criar contas de convidado. A Contoso já permitiu a conexão direta B2B de entrada e de saída com a Fabrikam, mas ninguém da Fabrikam pode ser adicionado. O que falta?","nCorretas":1,"alternativas":[
+["A Fabrikam também permitir a conexão direta B2B com a Contoso","A relação precisa ser mútua, e o recurso vem bloqueado por padrão nos dois lados."],
+["A Contoso convidar os usuários da Fabrikam como convidados B2B","A conexão direta dispensa objetos de convidado no diretório."],
+["A Contoso adicionar o domínio da Fabrikam como domínio personalizado","O domínio pertence à Fabrikam e não pode ser verificado pela Contoso."],
+["A Fabrikam sincronizar os usuários para o locatário da Contoso","A sincronização criaria contas B2B, o que não é necessário nem desejado."]],
+"resolver":"A configuração foi feita em um lado só. A conexão direta depende de confiança recíproca entre os dois locatários.",
+"executar":["Peça à Fabrikam que adicione a Contoso em Cross-tenant access settings.","Lá, permita B2B direct connect de entrada e de saída para os grupos e o aplicativo Office 365.","No Teams, crie um canal compartilhado e adicione alguém da Fabrikam.","Confira os logs de entrada dos dois locatários."]},
+
+{"dominio":1,"enunciado":"Em notebooks corporativos, funcionários entram em locatários desconhecidos com contas criadas por terceiros para enviar arquivos. A empresa quer impedir isso em qualquer sistema e navegador, sem manter proxy próprio. Qual recurso usar?","nCorretas":1,"alternativas":[
+["Restrições de locatário v2, com sinalização universal pelo Global Secure Access","A política bloqueia contas externas nos dispositivos e redes da empresa, e o Global Secure Access marca o tráfego sem proxy."],
+["Bloqueio da colaboração B2B de saída nas configurações de acesso entre locatários","Vale para as identidades da empresa; aqui a conta usada pertence a outro locatário."],
+["Restrições de locatário v1, com o cabeçalho `Restrict-Access-To-Tenants` nos notebooks","A versão 1 depende de um proxy corporativo que insira o cabeçalho."],
+["Lista de bloqueio de domínios nas configurações de colaboração externa do locatário","Controla quem pode ser convidado, e não o uso de contas externas nos notebooks."]],
+"resolver":"O risco vem de identidades externas usadas em dispositivos da empresa. O acesso de saída não as alcança, e a falta de proxy descarta a versão antiga.",
+"executar":["Abra Cross-tenant access settings > Default settings > Tenant restrictions e crie a política.","Bloqueie contas e aplicativos externos e libere as exceções por organização.","No Global Secure Access, ative a sinalização de restrições de locatário em Session management.","Tente entrar em um notebook com uma conta de outro locatário."]},
+
+{"dominio":1,"enunciado":"Um grupo empresarial vai provisionar usuários do locatário Matriz no locatário Filial com a sincronização entre locatários. Os usuários não devem ver tela de consentimento. Quais configurações são feitas no locatário Filial? Escolha duas.","nCorretas":2,"alternativas":[
+["Permitir a sincronização de usuários para este locatário, no acesso de entrada","O destino precisa autorizar a origem a criar e atualizar usuários."],
+["Ativar o resgate automático de convites no acesso de entrada","A supressão do consentimento exige a opção na entrada do destino e na saída da origem."],
+["Criar a configuração de sincronização e definir quem está no escopo","O trabalho de sincronização e o escopo ficam no locatário de origem."],
+["Definir o mapeamento de atributos dos usuários sincronizados","O mapeamento também é configurado na origem, que envia os dados."],
+["Atribuir licenças Microsoft Entra ID P1 a cada usuário recebido","A licença é exigida no locatário de origem, e não no de destino."]],
+"resolver":"A sincronização é um envio feito pela origem. Ao destino cabe só autorizar a entrada e confiar no resgate automático.",
+"executar":["Na Filial, abra Cross-tenant access settings e adicione a Matriz.","Em Inbound access > Cross-tenant sync, marque Allow user synchronization into this tenant.","Em Trust settings, marque Automatically redeem invitations.","Na Matriz, ative o resgate automático em Outbound access.","Ainda na Matriz, crie a configuração em Cross-tenant synchronization e teste a conexão."]},
+
+{"dominio":1,"enunciado":"A sincronização entre locatários está ativa e com escopo por grupo. Um funcionário foi retirado do grupo no locatário de origem, mas sua conta continua habilitada na origem. O que acontece com a conta dele no destino no próximo ciclo?","nCorretas":1,"alternativas":[
+["É excluída de forma reversível, com restauração possível em até 30 dias","Sair do escopo provoca exclusão temporária no destino; voltar ao escopo restaura a conta."],
+["Permanece ativa, porque só a exclusão na origem afeta o destino","Sair do grupo do escopo também remove a conta do destino."],
+["É convertida em convidado comum, com novo convite por e-mail","Não há conversão nem envio de convite quando o usuário sai do escopo."],
+["Fica bloqueada para entrada, mas mantém licenças e grupos no destino","O bloqueio reflete a conta desabilitada na origem, o que não é o caso aqui."]],
+"resolver":"O ciclo de vida segue o escopo definido na origem. Quem sai dele deixa de ser provisionado, e a remoção é reversível.",
+"executar":["Na origem, abra a configuração em Cross-tenant synchronization > Provisioning logs.","Filtre pelo usuário e veja a ação de exclusão.","No destino, confira Entra ID > Users > Deleted users.","Use Provision on demand para testar o retorno ao grupo."]},
+
+{"dominio":1,"enunciado":"Ao sincronizar para a Filial, 40 pessoas já existiam lá como convidados B2B. Depois do ciclo, os dados foram atualizados, mas elas continuam com `userType` igual a `Guest`. Todas devem virar `Member`. O que ajustar?","nCorretas":1,"alternativas":[
+["No mapeamento do `userType`, mudar Apply this mapping para Always","Por padrão, o tipo só é gravado na criação do objeto; com Always, ele também atualiza os existentes."],
+["No escopo da configuração, trocar os usuários atribuídos por todos os usuários","O escopo já inclui essas pessoas, tanto que os dados foram atualizados."],
+["No destino, ativar a opção que permite sincronizar grupos neste locatário","Trata de grupos de segurança e não altera o tipo dos usuários."],
+["No destino, excluir as 40 contas e convidá-las de novo por CSV","Um convite manual volta a criar convidados e desfaz os acessos."]],
+"resolver":"A correspondência funcionou, pois os dados mudaram. Só o tipo ficou igual, o que indica um mapeamento aplicado apenas na criação.",
+"executar":["Na origem, abra a configuração > Provisioning > Mappings > Provision Microsoft Entra ID Users.","Edite o atributo Member (userType).","Mude Apply this mapping de Only during object creation para Always.","Salve e valide com Provision on demand em uma das 40 pessoas."]},
+
+{"dominio":1,"enunciado":"Além dos usuários, a Matriz quer sincronizar grupos de segurança e seus membros com a Filial, na mesma nuvem. Qual requisito é específico desse caso?","nCorretas":1,"alternativas":[
+["Licenças Microsoft Entra ID Governance ou Entra Suite para os usuários, na origem","Sincronizar só usuários pede P1; sincronizar grupos exige um desses licenciamentos."],
+["Licenças Microsoft Entra ID P2 para os usuários sincronizados, no destino","O destino não precisa de licença para a sincronização, e P2 não é o requisito."],
+["Escopo definido como sincronizar todos os usuários do locatário de origem","Com grupos, só é aceito o escopo de usuários e grupos atribuídos."],
+["Grupos do Microsoft 365 com os mesmos nomes já criados na Filial","O destino recebe grupos de segurança, e os que já existiam não são atualizados."]],
+"resolver":"A pergunta isola o que muda quando grupos entram na sincronização. O licenciamento sobe de nível, sempre na origem.",
+"executar":["Confirme o licenciamento dos usuários na Matriz.","Na Filial, marque Allow group synchronization into this tenant em Cross-tenant sync.","Na Matriz, defina o escopo como Sync only assigned users and groups.","Ative o mapeamento de grupos, atribua um grupo e use Provision on demand."]},
+
+{"dominio":1,"enunciado":"Você vai bloquear por padrão a entrada e a saída de colaboração com outros locatários. Antes, precisa descobrir com quais organizações há acessos em andamento, para criar exceções. Os logs de entrada já vão para o Log Analytics. O que usar?","nCorretas":1,"alternativas":[
+["A pasta de trabalho Cross-tenant access activity","Ela resume os acessos de entrada e de saída por locatário externo a partir dos logs."],
+["O relatório de convites pendentes de usuários convidados","Mostra quem não aceitou o convite, sem dados de acesso nem de saída."],
+["A pontuação de segurança de identidade do locatário","Sugere melhorias de configuração e não lista organizações externas."],
+["A lista de aplicativos empresariais com consentimento","Aponta aplicativos autorizados, e não locatários com colaboração em uso."]],
+"resolver":"É preciso ver o uso real nas duas direções antes de bloquear. Há uma pasta de trabalho pronta para isso, baseada nos logs de entrada.",
+"executar":["Abra Entra ID > Monitoring & health > Workbooks.","Selecione Cross-tenant access activity.","Anote os locatários externos com acessos de entrada e de saída.","Crie as configurações por organização e só então altere o padrão."]}
+]

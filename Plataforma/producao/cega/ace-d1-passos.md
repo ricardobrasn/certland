@@ -1,0 +1,37 @@
+- d1-a#0: `gcloud projects get-ancestors ID_DO_PROJETO`
+- d1-a#1: `gcloud resource-manager folders add-iam-policy-binding ID_DA_PASTA --member=group:GRUPO --role=roles/resourcemanager.folderAdmin`
+- d1-a#4: `gcloud projects create loja-teste-01 --folder=ID_DA_PASTA`
+- d1-a#5: `gcloud projects list --filter='lifecycleState:DELETE_REQUESTED'` ; `gcloud projects undelete ID_DO_PROJETO`
+- d1-a#6: `gcloud alpha resource-manager liens create --project=rede-central --restrictions=resourcemanager.projects.delete --reason='Rede central'` ; `gcloud alpha resource-manager liens list --project=rede-central`
+- d1-a#8: `gcloud asset analyze-move --project=ID_DO_PROJETO --destination-folder=ID_DA_PASTA`
+- d1-a#9: `gcloud asset analyze-move --project=ID_DO_PROJETO --destination-folder=ID_DA_PASTA`
+- d1-a#11: `gcloud compute instances list --filter='networkInterfaces.accessConfigs.natIP:*'` ; `gcloud compute instances delete-access-config NOME`
+- d1-a#12: `gcloud org-policies set-policy politica.yaml --update-mask=dryRunSpec`
+- d1-a#13: `gcloud org-policies set-custom-constraint restricao.yaml` ; `gcloud org-policies set-policy`
+- d1-a#15: `gcloud organizations list`
+- d1-a#18: `gcloud compute networks list`
+- d1-b#1: `gcloud services list --enabled --project=ID --format='value(config.name)'` ; `gcloud services enable NOME`
+- d1-b#2: `gcloud projects add-iam-policy-binding ID --member=user:EMAIL --role=roles/serviceusage.serviceUsageAdmin` ; `gcloud services enable pubsub.googleapis.com`
+- d1-b#3: `gcloud services disable NOME --force`
+- d1-b#4: `gcloud compute zones list --filter='region:southamerica-east1'`
+- d1-b#8: `gcloud resource-manager folders add-iam-policy-binding ID_DA_PASTA --member=user:EMAIL --role=roles/servicemanagement.quotaAdmin`
+- d1-b#9: `gcloud compute shared-vpc enable PROJETO_HOST` ; `gcloud compute shared-vpc associated-projects add PROJETO_SERVICO --host-project=PROJETO_HOST`
+- d1-b#10: `gcloud compute networks create vpc-corp --subnet-mode=custom` ; `gcloud compute networks subnets create`
+- d1-b#11: `gcloud compute networks update NOME --switch-to-custom-subnet-mode` ; `gcloud compute networks describe NOME`
+- d1-b#12: `gcloud compute machine-types list --filter='name=n2-standard-8 AND zone~southamerica-east1'`
+- d1-b#14: `gcloud logging sinks create NOME DESTINO --organization=ID --include-children --log-filter='logName:cloudaudit.googleapis.com'`
+- d1-b#15: `gcloud logging buckets update _Default --location=global --retention-days=90` ; `gcloud logging buckets describe _Default --location=global`
+- d1-b#16: `gcloud pubsub topics create mudancas-firewall` ; `gcloud asset feeds create firewall --organization=ID --asset-types=compute.googleapis.com/Firewall --content-type=resource --pubsub-topic=projects/P/topics/mudancas-firewall`
+- d1-b#17: `gcloud asset get-history --project=ID --asset-names=NOME_COMPLETO --content-type=resource --start-time=DATA`
+- d1-b#18: `gcloud services enable geminicloudassist.googleapis.com`
+- d1-b#20: `gcloud config configurations create cliente-a` ; `gcloud config configurations activate cliente-a` ; `gcloud config list`
+- d1-b#21: `gcloud config set project ID`
+- d1-b#23: `gcloud projects describe ID --format='value(projectNumber)'`
+- d1-c#0: `gcloud billing projects link ID --billing-account=ID_DA_CONTA`
+- d1-c#1: `gcloud billing accounts list` ; `gcloud billing projects link ID_DO_PROJETO --billing-account=000000-000000-000000` ; `gcloud billing projects describe ID_DO_PROJETO`
+- d1-c#3: `gcloud compute instances stop NOME`
+- d1-c#12: `bq --location=US mk --dataset PROJETO:faturamento`
+- d1-c#14: `gcloud compute instances update NOME --update-labels=centro-custo=vendas`
+- d1-c#15: `gcloud container clusters update NOME --location=LOCAL --enable-cost-allocation`
+- d1-c#19: `gcloud billing projects link ID --billing-account=CONTA_DESTINO` ; `gcloud billing projects describe ID`
+- d1-c#22: `gcloud compute instances list --project=ID` ; `gcloud config get-value project`

@@ -1,0 +1,797 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "O que é uma especificação de produto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Documento estruturado com requisitos e características do que será construído",
+    "Pode incluir funções, necessidades técnicas, critérios de desempenho e detalhes de interface."
+   ],
+   [
+    "Versão inicial do produto, usada para testar hipóteses com um grupo de pessoas",
+    "Essa é a descrição de protótipo."
+   ],
+   [
+    "Acordo que documenta os serviços prestados e as metas de nível combinadas com o cliente",
+    "Isso é um acordo de nível de serviço."
+   ],
+   [
+    "Relatório que resume o desempenho do produto depois da entrada em operação",
+    "Registra o que ocorreu, não o que deve ser construído."
+   ]
+  ],
+  "resolver": "Especificação descreve em documento; não funciona nem mede. Ela orienta quem vai construir.",
+  "executar": [
+   "Pegue um requisito vago, como \"ser rápido\".",
+   "Reescreva-o com critério verificável.",
+   "Peça a quem constrói que diga se restou dúvida."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe mostrou a usuários uma versão simples de um aplicativo, com telas básicas e poucas funções, para descobrir se a ideia fazia sentido. O que ela usou?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um protótipo de produto",
+    "Versão inicial que mostra forma, função e comportamento básicos para testar hipóteses e refinar o projeto."
+   ],
+   [
+    "Uma especificação de produto",
+    "Seria um documento de requisitos, não algo que os usuários experimentam."
+   ],
+   [
+    "Uma liberação do produto",
+    "Liberação é a versão disponibilizada para uso efetivo."
+   ],
+   [
+    "Uma linha de base do produto",
+    "Linha de base é referência para comparações futuras."
+   ]
+  ],
+  "resolver": "\"Versão simples\" e \"descobrir se a ideia fazia sentido\" descrevem o teste de hipótese feito com um protótipo.",
+  "executar": [
+   "Escolha uma ideia de tela e desenhe-a em papel.",
+   "Peça a três pessoas que simulem o uso.",
+   "Ajuste o desenho antes de programar."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual evento caracteriza um incidente segundo o ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O sistema de pagamentos fica indisponível sem aviso às 10h",
+    "Interrupção não planejada de um serviço é um incidente."
+   ],
+   [
+    "O sistema de pagamentos para na janela de manutenção acordada",
+    "A interrupção foi planejada e combinada."
+   ],
+   [
+    "Um cliente pede acesso ao extrato de pagamentos do mês",
+    "É uma solicitação de serviço."
+   ],
+   [
+    "Uma análise revela a causa de várias quedas do sistema",
+    "A causa de incidentes é um problema."
+   ]
+  ],
+  "resolver": "Confira as duas condições: não planejado e com interrupção ou perda de qualidade.",
+  "executar": [
+   "Reveja os últimos dez registros da central.",
+   "Separe incidentes de solicitações.",
+   "Corrija a categoria dos que estiverem trocados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O sistema de reservas continua no ar, mas as consultas que levavam dois segundos agora levam quarenta, sem causa conhecida. Como classificar a situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Incidente, pois houve redução não planejada da qualidade",
+    "Não é preciso interrupção total: perda de qualidade não planejada também é incidente."
+   ],
+   [
+    "Evento sem importância, pois o sistema permanece disponível",
+    "A lentidão afeta o serviço e exige tratamento."
+   ],
+   [
+    "Desastre, pois todos os usuários percebem a lentidão",
+    "Não houve perda grave que pare funções críticas além do tolerável."
+   ],
+   [
+    "Erro conhecido, pois a lentidão já foi identificada",
+    "Erro conhecido exige análise da causa, ainda desconhecida."
+   ]
+  ],
+  "resolver": "A definição de incidente cobre interrupção e queda de qualidade. Lentidão severa se enquadra na segunda.",
+  "executar": [
+   "Defina o tempo de resposta normal de um serviço.",
+   "Combine a partir de que valor se abre um incidente.",
+   "Configure o alerta correspondente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como o ITIL define o termo evento na atividade de operar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mudança de estado relevante para a gestão de um serviço ou item de configuração",
+    "Pode ser informativo ou exigir ação; o critério é ter significado para a gestão."
+   ],
+   [
+    "Interrupção não planejada de um serviço, ou redução da qualidade dele",
+    "Essa é a definição de incidente."
+   ],
+   [
+    "Causa, ou causa potencial, de um ou mais incidentes",
+    "Essa é a definição de problema."
+   ],
+   [
+    "Adição, modificação ou remoção de algo que possa afetar os serviços",
+    "Essa é a definição de mudança."
+   ]
+  ],
+  "resolver": "Evento é mais amplo que incidente. Muitos eventos são normais, como a conclusão de uma cópia de segurança.",
+  "executar": [
+   "Abra o console de monitoramento.",
+   "Escolha cinco notificações e diga quais exigem ação.",
+   "Silencie as que nunca levam a nada."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "A ferramenta de monitoramento registra que o backup noturno terminou com sucesso. O que é esse registro, na terminologia do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um evento, mesmo sem exigir correção",
+    "É uma mudança de estado com significado para a gestão, ainda que normal."
+   ],
+   [
+    "Um incidente, por ter gerado registro",
+    "Não houve interrupção nem perda de qualidade."
+   ],
+   [
+    "Um problema, até que alguém o verifique",
+    "Não há causa de incidentes a investigar."
+   ],
+   [
+    "Uma liberação, por concluir uma atividade",
+    "Liberação trata de versões disponibilizadas para uso."
+   ]
+  ],
+  "resolver": "Nem todo evento é má notícia. O registro de sucesso informa um estado relevante.",
+  "executar": [
+   "Liste eventos normais que valem registro, como backups.",
+   "Defina por quanto tempo guardá-los.",
+   "Crie alerta para a ausência deles."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "No vocabulário do ITIL, o que é uma liberação (release)?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Versão de um serviço ou conjunto de itens disponibilizado para uso",
+    "O essencial é estar disponível para os usuários utilizarem."
+   ],
+   [
+    "Movimentação de um componente para um ambiente controlado",
+    "Isso é implantação (deployment)."
+   ],
+   [
+    "Verificação de um sistema em condições especificadas",
+    "Isso é teste."
+   ],
+   [
+    "Autorização formal para modificar um serviço em produção",
+    "Isso se refere à autorização de mudanças."
+   ]
+  ],
+  "resolver": "Implantar é mover; liberar é tornar disponível para uso. As duas ações podem ocorrer em momentos diferentes.",
+  "executar": [
+   "Verifique se seu time distingue as datas de implantar e de liberar.",
+   "Procure um caso em que foram separadas.",
+   "Anote a vantagem obtida."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um banco instalou uma nova função em produção na segunda-feira, mas ela ficou desativada. Na sexta, a função foi ativada para os clientes. O que ocorreu na sexta-feira?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A liberação da função",
+    "A função passou a estar disponível para uso naquele dia."
+   ],
+   [
+    "A implantação da função",
+    "A implantação ocorreu na segunda, quando a função foi levada ao ambiente."
+   ],
+   [
+    "A integração contínua da função",
+    "Integração contínua reúne código em um repositório central, bem antes disso."
+   ],
+   [
+    "A especificação da função",
+    "Especificar é descrever requisitos, etapa anterior à construção."
+   ]
+  ],
+  "resolver": "Segunda: código no ambiente. Sexta: disponível para uso. O segundo momento define a liberação.",
+  "executar": [
+   "Pergunte à equipe se ela consegue implantar sem ativar.",
+   "Teste com uma função pequena.",
+   "Combine quem decide a ativação."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que é um teste, no contexto da construção de produtos digitais?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Execução de um sistema ou componente em condições definidas, com registro e avaliação dos resultados",
+    "Envolve condições especificadas, observação ou registro e uma avaliação."
+   ],
+   [
+    "Confirmação de que o projeto proposto atende aos requisitos acordados com as partes interessadas, antes de construir",
+    "Isso descreve validação."
+   ],
+   [
+    "Acompanhamento permanente do comportamento do sistema já em produção",
+    "Isso é monitoramento."
+   ],
+   [
+    "Reunião em que a equipe demonstra o produto e recebe opiniões",
+    "É uma forma de obter feedback."
+   ]
+  ],
+  "resolver": "As três marcas são condições especificadas, registro e avaliação. Validação responde a outra pergunta.",
+  "executar": [
+   "Escolha uma função e escreva a condição de teste.",
+   "Defina antes o resultado esperado.",
+   "Execute, registre e compare."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que caracteriza a integração contínua?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Unir código com frequência em um repositório central, com compilação e testes automáticos",
+    "A união frequente com verificação automática revela conflitos cedo."
+   ],
+   [
+    "Levar cada alteração aprovada nos testes direto para a produção, sem intervenção humana",
+    "Isso é implantação contínua."
+   ],
+   [
+    "Reunir todas as alterações da equipe em uma única entrega no fim do projeto",
+    "É o oposto: a união é frequente."
+   ],
+   [
+    "Conectar os sistemas da organização aos sistemas dos seus fornecedores",
+    "Integração entre sistemas é outro assunto."
+   ]
+  ],
+  "resolver": "Foque no código e no repositório central. Quem chega à produção automaticamente é outra abordagem.",
+  "executar": [
+   "Verifique com que frequência a equipe une código.",
+   "Configure compilação e testes automáticos a cada envio.",
+   "Corrija falhas antes de seguir adiante."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em uma empresa, todo código aprovado nos testes fica pronto para ir à produção a qualquer momento, mas uma pessoa decide quando enviar. Que abordagem é essa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Entrega contínua",
+    "O software está sempre em condição de ser implantado, e a decisão de enviar é humana."
+   ],
+   [
+    "Implantação contínua",
+    "Nela, a alteração aprovada nos testes vai à produção automaticamente."
+   ],
+   [
+    "Integração contínua",
+    "Trata da união frequente de código e verificação, não da prontidão para produção."
+   ],
+   [
+    "Melhoria contínua",
+    "É a evolução constante de produtos, serviços e práticas."
+   ]
+  ],
+  "resolver": "A decisão humana antes da produção separa entrega contínua de implantação contínua.",
+  "executar": [
+   "Descubra quem aprova o envio à produção.",
+   "Pergunte se o software estaria pronto agora.",
+   "Liste o que falta para responder sim."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é a característica que distingue a implantação contínua da entrega contínua?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Alterações aprovadas nos testes seguem à produção automaticamente",
+    "Não há aprovação manual entre os testes bem-sucedidos e a produção."
+   ],
+   [
+    "Alterações são testadas somente depois de chegar à produção",
+    "Os testes automatizados ocorrem antes do envio."
+   ],
+   [
+    "Alterações são reunidas e enviadas uma vez por mês",
+    "O envio é frequente, não agrupado por calendário."
+   ],
+   [
+    "Alterações exigem a aprovação de um gestor antes de cada envio",
+    "A decisão humana é característica da entrega contínua."
+   ]
+  ],
+  "resolver": "Procure onde a pessoa deixa de decidir. Na implantação contínua, os testes automatizados são a barreira.",
+  "executar": [
+   "Avalie se seus testes são confiáveis o bastante para dispensar aprovação.",
+   "Escolha um componente de baixo risco.",
+   "Ative o envio automático e acompanhe."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais afirmações sobre integração, entrega e implantação contínuas estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "A integração contínua depende da união frequente de código em repositório central",
+    "A frequência e o repositório compartilhado são a base da abordagem."
+   ],
+   [
+    "A entrega contínua mantém o software em condição de ir à produção a qualquer momento",
+    "O envio depende só de uma decisão."
+   ],
+   [
+    "A implantação contínua exige aprovação manual a cada alteração",
+    "Ela dispensa essa aprovação quando os testes passam."
+   ],
+   [
+    "A entrega contínua elimina a necessidade de testes automatizados",
+    "Ela depende deles."
+   ],
+   [
+    "A integração contínua significa disponibilizar cada versão ao público",
+    "Isso seria liberação."
+   ]
+  ],
+  "resolver": "Organize em sequência: unir, deixar pronto, enviar automaticamente. Cada termo cobre uma parte.",
+  "executar": [
+   "Desenhe o caminho do seu código até a produção.",
+   "Marque onde cada abordagem começa e termina.",
+   "Aponte a etapa manual mais lenta."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como o ITIL descreve a confiabilidade de um produto ou serviço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Capacidade de um produto ou serviço cumprir sua função pelo tempo ou ciclos previstos",
+    "Mede por quanto tempo ou quantos ciclos algo funciona sem falhar."
+   ],
+   [
+    "Facilidade com que um produto ou serviço pode ser reparado, modificado ou substituído",
+    "Essa característica é a manutenibilidade."
+   ],
+   [
+    "Proteção das informações contra acesso por pessoas não autorizadas",
+    "Isso se refere à confidencialidade."
+   ],
+   [
+    "Quantidade máxima de trabalho que um produto ou serviço consegue processar",
+    "Isso se refere à capacidade."
+   ]
+  ],
+  "resolver": "A chave é funcionar conforme pretendido durante um período ou número de ciclos.",
+  "executar": [
+   "Levante as falhas de um serviço no trimestre.",
+   "Calcule o tempo médio entre elas.",
+   "Compare com o que foi combinado com o cliente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe de operações passa a escrever código para eliminar tarefas manuais e tratar falhas como questão de engenharia. Que disciplina ela está adotando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Engenharia de Confiabilidade de Sites (SRE)",
+    "Usar engenharia de software para resolver questões operacionais é a essência de SRE."
+   ],
+   [
+    "Gestão de mudança organizacional",
+    "Trata do lado humano das mudanças, como adoção e resistência."
+   ],
+   [
+    "Design centrado no ser humano",
+    "É uma abordagem de projeto baseada nas pessoas que usarão a solução."
+   ],
+   [
+    "Gestão de nível de serviço",
+    "Trata de metas de serviço acordadas com clientes."
+   ]
+  ],
+  "resolver": "\"Escrever código\" aliado a operações é a pista que identifica SRE.",
+  "executar": [
+   "Meça quanto tempo a equipe gasta com tarefas manuais.",
+   "Defina um limite aceitável.",
+   "Reserve horas semanais para automatizar o excedente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em operação de produtos digitais, o que significa observabilidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Capacidade de inferir o estado interno de um sistema a partir dos dados que ele gera",
+    "Métricas, registros e rastreamentos permitem entender o que acontece por dentro."
+   ],
+   [
+    "Capacidade de manter um sistema disponível durante todo o horário combinado com o cliente",
+    "Isso é disponibilidade."
+   ],
+   [
+    "Direito do cliente de inspecionar as instalações do provedor de serviço",
+    "Pode constar em contrato, mas não é observabilidade."
+   ],
+   [
+    "Prática de reunir a equipe diariamente diante de um quadro de tarefas",
+    "Dá visibilidade ao trabalho, não ao estado interno do sistema."
+   ]
+  ],
+  "resolver": "Associe a palavra aos dados emitidos: por fora se entende o que ocorre por dentro.",
+  "executar": [
+   "Escolha um serviço e veja que dados ele emite.",
+   "Tente responder \"por que ficou lento ontem?\".",
+   "Acrescente o dado que faltou."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais dados são sinais usados para alcançar observabilidade? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Registros (logs) gerados pela aplicação",
+    "Logs descrevem o que o sistema fez e quando."
+   ],
+   [
+    "Rastreamentos de uma requisição entre componentes",
+    "Mostram o caminho e o tempo gasto em cada parte."
+   ],
+   [
+    "Organogramas das equipes de operação",
+    "Descrevem pessoas, não o estado do sistema."
+   ],
+   [
+    "Contratos firmados com os fornecedores",
+    "Definem obrigações, não o comportamento interno."
+   ],
+   [
+    "Atas das reuniões do comitê de mudanças",
+    "Registram decisões, não sinais do sistema."
+   ]
+  ],
+  "resolver": "Sinais são dados emitidos pelo próprio sistema. Documentos administrativos não contam.",
+  "executar": [
+   "Localize logs, métricas e rastreamentos de um serviço.",
+   "Siga uma requisição lenta de ponta a ponta.",
+   "Anote onde o rastro se perde."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual situação é uma solicitação de serviço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma funcionária pede acesso a uma pasta, conforme o catálogo",
+    "É um pedido que aciona uma ação prevista como parte normal da entrega do serviço."
+   ],
+   [
+    "Um cliente avisa que não consegue concluir o pagamento",
+    "O aviso indica uma falha, portanto um incidente."
+   ],
+   [
+    "Um analista investiga por que o servidor falhou três vezes",
+    "É investigação de um problema."
+   ],
+   [
+    "Um diretor pede que se crie um serviço que ainda não é oferecido",
+    "Não faz parte da entrega normal acordada; é uma nova demanda a avaliar."
+   ]
+  ],
+  "resolver": "Dois critérios: pedido do usuário e ação já acordada como parte normal do serviço.",
+  "executar": [
+   "Abra o catálogo de solicitações.",
+   "Veja quais pedidos frequentes não constam nele.",
+   "Proponha incluir os dois mais comuns."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quem pode iniciar uma solicitação de serviço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O usuário ou um representante autorizado dele",
+    "A definição inclui os dois, como um gestor que solicita acesso para um novo colaborador."
+   ],
+   [
+    "O provedor, ao detectar uma falha no serviço",
+    "Falha detectada leva a um incidente."
+   ],
+   [
+    "O patrocinador, ao aprovar o orçamento do serviço",
+    "Aprovar orçamento não é pedir uma ação prevista na entrega."
+   ],
+   [
+    "O fornecedor, ao propor a renovação do contrato",
+    "Trata-se de relação contratual, não de solicitação de serviço."
+   ]
+  ],
+  "resolver": "A definição parte do lado do consumo. Provedor e fornecedor não fazem esse tipo de pedido.",
+  "executar": [
+   "Verifique quem pode pedir acesso em nome de outra pessoa.",
+   "Registre essa autorização.",
+   "Remova quem já mudou de função."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um incêndio destrói o centro de dados e paralisa funções críticas por tempo além do tolerável para o negócio. Como o ITIL classifica esse acontecimento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Desastre",
+    "É um evento repentino e não planejado que causa grande dano ou perda e interrompe funções críticas além do tolerável."
+   ],
+   [
+    "Evento",
+    "É mudança de estado relevante, conceito amplo que não expressa a gravidade descrita."
+   ],
+   [
+    "Problema",
+    "Problema é a causa, ou possível causa, de incidentes."
+   ],
+   [
+    "Erro conhecido",
+    "Trata-se de problema analisado e ainda não resolvido."
+   ]
+  ],
+  "resolver": "Gravidade, perda e tempo acima do tolerável são os três sinais de desastre.",
+  "executar": [
+   "Liste as funções críticas da organização.",
+   "Defina quanto tempo cada uma pode parar.",
+   "Verifique se há plano testado para esses limites."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como o ITIL define o termo problema na gestão de serviços?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Causa, ou causa potencial, de um ou mais incidentes",
+    "O conceito olha para a origem dos incidentes, já ocorridos ou possíveis."
+   ],
+   [
+    "Interrupção não planejada que afeta muitos usuários",
+    "Isso é um incidente, possivelmente grave."
+   ],
+   [
+    "Dificuldade relatada por um usuário à central de serviço",
+    "No uso cotidiano se diz \"problema\", mas costuma ser incidente ou solicitação."
+   ],
+   [
+    "Incidente que permanece aberto além do prazo acordado",
+    "Atraso não transforma um incidente em problema."
+   ]
+  ],
+  "resolver": "No ITIL, problema é causa, e incidente é efeito. O uso comum da palavra confunde os dois.",
+  "executar": [
+   "Procure três incidentes parecidos no último mês.",
+   "Abra um registro de problema para a causa comum.",
+   "Vincule os incidentes a ele."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que caracteriza um erro conhecido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um problema já analisado, mas ainda não resolvido",
+    "A causa é compreendida, e pode haver solução de contorno enquanto não há correção definitiva."
+   ],
+   [
+    "Um incidente que já ocorreu mais de uma vez",
+    "Repetição sugere um problema, mas não indica que houve análise."
+   ],
+   [
+    "Um problema registrado e à espera de análise",
+    "Sem análise, continua sendo apenas problema."
+   ],
+   [
+    "Um problema resolvido e arquivado para consulta",
+    "Depois de resolvido, deixa de ser erro conhecido pendente."
+   ]
+  ],
+  "resolver": "São dois requisitos ao mesmo tempo: analisado e não resolvido.",
+  "executar": [
+   "Liste problemas com causa já entendida.",
+   "Registre a solução de contorno de cada um.",
+   "Deixe o registro acessível à central."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "No vocabulário do ITIL (Versão 5), o que é um erro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Falha ou vulnerabilidade que pode causar incidentes",
+    "É o defeito em si, existente no produto ou serviço, mesmo que ainda não tenha causado interrupção."
+   ],
+   [
+    "Interrupção já percebida e registrada pelos usuários",
+    "A interrupção é o incidente."
+   ],
+   [
+    "Engano de um atendente ao classificar um chamado",
+    "É falha humana de registro, não o conceito definido."
+   ],
+   [
+    "Meta de serviço não atingida ao final do mês",
+    "É descumprimento de meta."
+   ]
+  ],
+  "resolver": "Erro é a imperfeição presente, que pode ou não produzir incidentes.",
+  "executar": [
+   "Veja a lista de defeitos conhecidos de um produto.",
+   "Marque os que podem afetar usuários.",
+   "Priorize-os antes que causem incidentes."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Investigando quedas repetidas, a equipe descobriu que uma falha no driver as provoca. O fabricante só terá a correção em dois meses, e a equipe reinicia o serviço quando preciso. Como classificar o problema agora?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Erro conhecido, tratado com solução de contorno",
+    "A causa foi analisada e compreendida, mas a correção ainda não existe."
+   ],
+   [
+    "Problema resolvido, pois o serviço volta a funcionar",
+    "O reinício reduz o impacto, mas a causa permanece."
+   ],
+   [
+    "Incidente grave, pois as quedas ainda se repetem",
+    "Cada queda é um incidente; o que se pede é a classificação do problema."
+   ],
+   [
+    "Problema sem análise, pois depende do fabricante",
+    "A análise já foi concluída."
+   ]
+  ],
+  "resolver": "Causa identificada, sem correção definitiva, com medida paliativa: é a descrição de erro conhecido.",
+  "executar": [
+   "Documente a causa e o reinício como contorno.",
+   "Avise a central sobre como agir.",
+   "Marque data para cobrar a correção do fabricante."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Associe os conceitos ao caso: há uma falha no código de cálculo de juros; ainda não se sabe por que alguns boletos saem errados; os clientes reclamam. O que é a falha no código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O erro",
+    "É o defeito existente no produto, capaz de provocar incidentes."
+   ],
+   [
+    "O incidente",
+    "O incidente é a perda de qualidade percebida, ou seja, os boletos errados."
+   ],
+   [
+    "O erro conhecido",
+    "A equipe ainda não analisou nem compreendeu a causa."
+   ],
+   [
+    "O evento",
+    "Evento é uma mudança de estado relevante, não um defeito no código."
+   ]
+  ],
+  "resolver": "Separe defeito (erro), efeito (incidente) e causa em investigação (problema). O código falho é o defeito.",
+  "executar": [
+   "Pegue um caso real e escreva qual foi o defeito.",
+   "Escreva qual foi o efeito para o usuário.",
+   "Verifique se os registros separam os dois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais afirmações distinguem corretamente incidente, problema e erro conhecido? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um problema pode existir antes de qualquer incidente",
+    "A definição inclui causas potenciais, que podem ser achadas de forma proativa."
+   ],
+   [
+    "Um erro conhecido já passou por análise",
+    "É a análise que o diferencia de um problema recém-registrado."
+   ],
+   [
+    "Um incidente é a causa de um ou mais problemas",
+    "A relação é inversa: problemas causam incidentes."
+   ],
+   [
+    "Um erro conhecido deixa de causar incidentes",
+    "Enquanto não for corrigido, pode continuar a causá-los."
+   ],
+   [
+    "Um problema é um incidente de grande impacto",
+    "Impacto não transforma incidente em problema."
+   ]
+  ],
+  "resolver": "Use a sequência: problema é causa, incidente é efeito, erro conhecido é causa analisada e pendente.",
+  "executar": [
+   "Escolha três registros de cada tipo.",
+   "Verifique se atendem às definições.",
+   "Corrija os classificados de forma errada."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que diferencia especificação de protótipo na etapa de projeto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A especificação descreve o que construir; o protótipo permite experimentar a ideia",
+    "Um é documento de requisitos; o outro, versão inicial para testar e refinar."
+   ],
+   [
+    "A especificação é feita pelo cliente; o protótipo é feito pelo fornecedor",
+    "A diferença não depende de quem produz."
+   ],
+   [
+    "A especificação serve a produtos digitais; o protótipo serve a produtos físicos",
+    "Ambos servem a produtos e serviços de qualquer tipo."
+   ],
+   [
+    "A especificação é usada em produção; o protótipo é usado em homologação",
+    "Nenhum dos dois é definido pelo ambiente de execução."
+   ]
+  ],
+  "resolver": "Pergunte: dá para ler ou dá para experimentar? A resposta separa os dois conceitos.",
+  "executar": [
+   "Para a próxima função, escreva meia página de especificação.",
+   "Monte um protótipo simples a partir dela.",
+   "Atualize o texto com o que descobriu no teste."
+  ]
+ }
+]

@@ -1,0 +1,402 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "A",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "BD",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "AD",
+  "problema": ""
+ },
+ "10": {
+  "r": "B",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "C",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "B",
+  "problema": ""
+ },
+ "15": {
+  "r": "A",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "A",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "A",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "DE",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "B",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "D",
+  "problema": ""
+ },
+ "31": {
+  "r": "CD",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "D",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "D",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "AE",
+  "problema": ""
+ },
+ "40": {
+  "r": "A",
+  "problema": ""
+ },
+ "41": {
+  "r": "B",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "C",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": "Praticamente a mesma questão que a 54 do lote aib-d3: assistente ligado a documentos corporativos expõe salários e a resposta é respeitar as permissões do usuário, com distratores iguais. Gabarito correto. Sugestão: reescrever uma delas com outro requisito de base tecnológica."
+ },
+ "45": {
+  "r": "D",
+  "problema": ""
+ },
+ "46": {
+  "r": "BE",
+  "problema": ""
+ },
+ "47": {
+  "r": "C",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "D",
+  "problema": ""
+ },
+ "50": {
+  "r": "D",
+  "problema": ""
+ },
+ "51": {
+  "r": "BD",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "A",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": ""
+ },
+ "55": {
+  "r": "A",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "C",
+  "problema": ""
+ },
+ "59": {
+  "r": "AD",
+  "problema": ""
+ },
+ "60": {
+  "r": "D",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "C",
+  "problema": ""
+ },
+ "63": {
+  "r": "D",
+  "problema": ""
+ },
+ "64": {
+  "r": "C",
+  "problema": ""
+ },
+ "65": {
+  "r": "D",
+  "problema": ""
+ },
+ "66": {
+  "r": "C",
+  "problema": ""
+ },
+ "67": {
+  "r": "BD",
+  "problema": ""
+ },
+ "68": {
+  "r": "D",
+  "problema": ""
+ },
+ "69": {
+  "r": "A",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "D",
+  "problema": ""
+ },
+ "72": {
+  "r": "A",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": ""
+ },
+ "75": {
+  "r": "A",
+  "problema": ""
+ },
+ "76": {
+  "r": "C",
+  "problema": ""
+ },
+ "77": {
+  "r": "D",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "AB",
+  "problema": ""
+ },
+ "81": {
+  "r": "C",
+  "problema": ""
+ },
+ "82": {
+  "r": "C",
+  "problema": ""
+ },
+ "83": {
+  "r": "B",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "A",
+  "problema": ""
+ },
+ "88": {
+  "r": "BE",
+  "problema": ""
+ },
+ "89": {
+  "r": "A",
+  "problema": ""
+ },
+ "90": {
+  "r": "D",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "C",
+  "problema": ""
+ },
+ "93": {
+  "r": "AD",
+  "problema": ""
+ },
+ "94": {
+  "r": "A",
+  "problema": ""
+ },
+ "95": {
+  "r": "A",
+  "problema": ""
+ },
+ "96": {
+  "r": "B",
+  "problema": ""
+ },
+ "97": {
+  "r": "A",
+  "problema": ""
+ },
+ "98": {
+  "r": "B",
+  "problema": "Quase repetida com a 43 do lote aib-d2: varejista, IA em novembro, pico de vendas, resposta é evitar a virada no pico. Gabarito correto. Sugestão: manter só uma ou trocar setor e fator de decisão em uma delas."
+ },
+ "99": {
+  "r": "A",
+  "problema": ""
+ },
+ "100": {
+  "r": "C",
+  "problema": ""
+ }
+}

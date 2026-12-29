@@ -1,0 +1,789 @@
+[
+ {
+  "dominio": 1,
+  "tarefa": "1.1",
+  "enunciado": "Uma fila SQS recebe pedidos de vários canais. Só os pedidos acima de R$ 5.000 devem iniciar um fluxo do Step Functions, e antes disso cada um precisa ser completado com o cadastro do cliente, obtido por uma função Lambda já existente. Hoje um serviço próprio lê a fila, filtra e chama os demais, e a equipe não quer mais mantê-lo. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um pipe do EventBridge Pipes com a fila como origem, filtro, enriquecimento pela função e o fluxo como destino",
+    "Liga origem e destino ponto a ponto, com filtro e enriquecimento embutidos, sem código de integração."
+   ],
+   [
+    "Uma regra em um barramento do EventBridge que consulta a fila SQS a cada minuto, filtra os pedidos pelo valor e inicia o fluxo",
+    "Regras reagem a eventos publicados no barramento; elas não consultam filas SQS."
+   ],
+   [
+    "Uma assinatura do SNS na fila SQS, com política de filtro pelo valor do pedido e entrega direta ao fluxo do Step Functions",
+    "O SNS entrega mensagens a filas, mas não consome de uma fila nem inicia o Step Functions diretamente."
+   ],
+   [
+    "Um serviço do ECS no Fargate que lê a fila, aplica o filtro, chama a função e inicia o fluxo pelo SDK",
+    "Funciona, mas mantém justamente o código de integração que a equipe quer eliminar."
+   ]
+  ],
+  "resolver": "Repare na sequência origem, filtro, enriquecimento e destino, sem código próprio. Ela descreve exatamente as etapas do EventBridge Pipes. O barramento serve à distribuição de eventos para muitos consumidores.",
+  "executar": [
+   "No console do EventBridge, abra Pipes e escolha a fila SQS como origem.",
+   "Defina o padrão de filtro sobre o campo do valor dentro de `body`.",
+   "Selecione a função Lambda na etapa de enriquecimento.",
+   "Escolha a máquina de estados como destino e dê ao papel do pipe só as permissões necessárias."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.1",
+  "enunciado": "Uma função Lambda consome um stream do Kinesis Data Streams em lotes de 500 registros. Um registro malformado faz a função falhar, e o shard inteiro para de avançar por horas enquanto o lote é repetido. A empresa quer que os registros bons continuem fluindo e que os ruins sejam investigados depois. Quais ações atendem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar a divisão do lote em caso de erro e limitar o número de novas tentativas no mapeamento da origem",
+    "A divisão isola o registro defeituoso, e o limite de tentativas permite que o shard avance."
+   ],
+   [
+    "Configurar um destino em caso de falha no mapeamento da origem, como uma fila SQS",
+    "Guarda os metadados do lote descartado para que a equipe localize e investigue os registros."
+   ],
+   [
+    "Configurar uma fila de mensagens mortas nas propriedades da função Lambda consumidora",
+    "Essa fila vale para invocações assíncronas; a leitura de streams usa invocação síncrona."
+   ],
+   [
+    "Dobrar a quantidade de shards do stream para distribuir melhor os registros malformados",
+    "O shard que receber o registro ruim continuará bloqueado da mesma forma."
+   ],
+   [
+    "Aumentar o tamanho do lote para 5.000 registros e o tempo limite da função para 30 minutos",
+    "Mais registros bons ficam presos junto com o defeituoso em cada tentativa."
+   ]
+  ],
+  "resolver": "Em streams, a falha bloqueia o shard até o lote ter sucesso, expirar ou esgotar as tentativas. Procure as opções do mapeamento da origem que isolam o erro e preservam a evidência.",
+  "executar": [
+   "Ative `BisectBatchOnFunctionError` e defina `MaximumRetryAttempts` no mapeamento.",
+   "Defina `DestinationConfig` com o ARN da fila em `OnFailure`.",
+   "Considere `ReportBatchItemFailures` para informar o ponto exato da falha.",
+   "Crie um alarme para a métrica `IteratorAge`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.1",
+  "enunciado": "Uma equipe tem um processo de cadastro escrito em Python que chama quatro APIs em sequência e aguarda até três dias pela confirmação do cliente. Ela quer manter a lógica no próprio código, sem adotar uma linguagem separada de definição de fluxo, retomar do ponto de falha e não pagar computação durante a espera. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Funções duráveis do Lambda, com cada chamada em uma etapa e uma espera pela confirmação",
+    "Os pontos de verificação permitem retomar o fluxo, e a espera suspende a execução sem cobrar computação."
+   ],
+   [
+    "Step Functions Standard, com o processo reescrito em Amazon States Language e uma tarefa com token",
+    "Atende tecnicamente, mas exige a linguagem de definição separada que a equipe não quer adotar."
+   ],
+   [
+    "Uma função Lambda comum, com o tempo limite no máximo e novas chamadas a si mesma até a confirmação chegar",
+    "A autoinvocação é frágil, não guarda o progresso e gera custo durante toda a espera."
+   ],
+   [
+    "Uma tarefa do ECS no Fargate que executa o código e fica em pausa até o cliente confirmar",
+    "A tarefa é cobrada durante os três dias e perde o estado se for reiniciada."
+   ]
+  ],
+  "resolver": "Tanto Step Functions quanto funções duráveis suportam esperas longas. O critério de desempate é manter a lógica em código Python comum, o que leva às funções duráveis.",
+  "executar": [
+   "Crie a função com a configuração durável e o tempo máximo de execução desejado.",
+   "Inclua o SDK de execução durável e envolva cada chamada externa em uma etapa.",
+   "Use a espera por retorno externo para a confirmação do cliente.",
+   "Mantenha determinístico o código fora das etapas, pois ele é reexecutado na retomada."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.1",
+  "enunciado": "Uma API no API Gateway aciona funções Lambda que consultam um banco Amazon RDS for PostgreSQL. Em campanhas, a concorrência chega a 3.000 execuções e o banco recusa conexões, embora a CPU fique em 35%. A equipe quer resolver sem trocar o banco e com pouca mudança no código. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Colocar um RDS Proxy entre as funções e o banco e apontar a string de conexão para ele",
+    "O proxy mantém um conjunto de conexões e as compartilha entre muitas execuções."
+   ],
+   [
+    "Criar três réplicas de leitura do banco e distribuir as conexões das funções entre elas",
+    "Não atende às gravações, e cada réplica também se esgotaria com conexões ociosas."
+   ],
+   [
+    "Dobrar a memória das funções Lambda para que cada consulta termine em menos tempo",
+    "O gargalo é o número de conexões abertas, não a velocidade da função."
+   ],
+   [
+    "Ativar concorrência provisionada de 3.000 nas funções para manter os ambientes sempre aquecidos",
+    "Reduz a inicialização a frio, mas mantém 3.000 conexões abertas com o banco."
+   ]
+  ],
+  "resolver": "CPU baixa com conexões recusadas indica esgotamento de conexões, não falta de capacidade. Lambda com banco relacional e alta concorrência pede um conjunto compartilhado, que é o papel do RDS Proxy.",
+  "executar": [
+   "Guarde as credenciais do banco no Secrets Manager.",
+   "Crie o proxy nas mesmas sub-redes do banco, em pelo menos duas zonas.",
+   "Troque o endpoint na variável de ambiente das funções.",
+   "Acompanhe `DatabaseConnections` e `ClientConnections` e evite recursos de sessão que fixem a conexão."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.1",
+  "enunciado": "Um serviço grava o pedido em um banco Aurora PostgreSQL e, em seguida, publica o evento `PedidoCriado` no EventBridge. Quando o processo cai entre as duas operações, o pedido existe, mas os demais serviços nunca ficam sabendo. Qual desenho elimina essa inconsistência?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar o pedido e o evento em uma tabela de saída na mesma transação e publicar a partir dela",
+    "O padrão outbox torna as duas gravações atômicas, e o publicador pode repetir o envio até ter sucesso."
+   ],
+   [
+    "Publicar o evento no EventBridge antes de gravar o pedido no banco de dados do serviço",
+    "Apenas inverte o problema: haverá eventos de pedidos que nunca foram gravados."
+   ],
+   [
+    "Repetir a publicação do evento em um bloco de tratamento de exceção, com espera exponencial",
+    "Se o processo cair, o bloco não chega a ser executado e o evento se perde."
+   ],
+   [
+    "Abrir uma transação distribuída de duas fases que inclua o cluster do Aurora e o barramento do EventBridge",
+    "O EventBridge não participa de transações de duas fases com um banco."
+   ]
+  ],
+  "resolver": "Gravar em dois sistemas sem uma transação comum é o problema da gravação dupla. A solução é ter uma única gravação atômica e derivar o evento dela, com consumidores idempotentes.",
+  "executar": [
+   "Crie a tabela `outbox` no mesmo banco, com identificador, tipo e conteúdo do evento.",
+   "Insira o pedido e o evento na mesma transação.",
+   "Publique os eventos pendentes com um processo agendado ou por captura de alterações.",
+   "Inclua o identificador do evento para que os consumidores descartem repetições."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.2",
+  "enunciado": "Uma varejista treinou 600 modelos XGBoost pequenos, um por loja. Cada um recebe poucas chamadas por hora, e o atraso ocasional de alguns segundos no carregamento é aceitável. Hoje há um endpoint do SageMaker AI por modelo, quase todos ociosos. Qual mudança reduz mais o custo e mantém a inferência em tempo real?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um endpoint multimodelo, com os artefatos de todos os modelos sob um mesmo prefixo do S3",
+    "Compartilha instâncias e carrega cada modelo sob demanda, o que serve a modelos do mesmo framework."
+   ],
+   [
+    "Um trabalho de transformação em lote por loja, agendado para cada noite no EventBridge Scheduler",
+    "Reduz custo, mas deixa de responder em tempo real."
+   ],
+   [
+    "Um endpoint por modelo com instâncias menores e escala automática até o mínimo de uma instância",
+    "Ainda mantém 600 instâncias ligadas, a maioria ociosa."
+   ],
+   [
+    "Um endpoint com 600 variantes de produção e o tráfego dividido igualmente entre elas",
+    "As variantes servem para comparar versões, e cada uma mantém as próprias instâncias."
+   ]
+  ],
+  "resolver": "Muitos modelos pequenos, do mesmo framework, com pouco uso e tolerância a carregamento eventual formam o perfil do endpoint multimodelo.",
+  "executar": [
+   "Empacote cada modelo em `model.tar.gz` e envie ao mesmo prefixo do S3.",
+   "Crie o modelo do SageMaker AI com `Mode` igual a `MultiModel`.",
+   "Informe `TargetModel` em cada chamada de inferência.",
+   "Observe `ModelCacheHit` e `ModelLoadingWaitTime` para dimensionar a memória."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.2",
+  "enunciado": "Uma editora vai indexar 80 milhões de vetores de um acervo histórico para uma busca semântica usada por poucos pesquisadores, algumas dezenas de vezes por dia. Respostas em menos de um segundo são suficientes. A prioridade é o menor custo, sem administrar infraestrutura, com uso pelo Knowledge Bases do Amazon Bedrock. Qual armazenamento vetorial escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon S3 Vectors, com um índice em um bucket de vetores",
+    "É cobrado pelo uso, dispensa provisionamento e foi feito para consultas pouco frequentes."
+   ],
+   [
+    "Amazon Aurora PostgreSQL com `pgvector` em instâncias provisionadas",
+    "Funciona, mas mantém instâncias pagas o dia inteiro para poucas consultas."
+   ],
+   [
+    "Amazon MemoryDB com busca vetorial e nós com memória para todo o acervo",
+    "Oferece latência muito baixa, com o custo de manter tudo em memória."
+   ],
+   [
+    "Amazon OpenSearch Service em um domínio com nós dedicados e réplicas",
+    "Atende a alto volume de consultas; aqui o cluster ficaria ocioso e caro."
+   ]
+  ],
+  "resolver": "O volume é grande, mas a frequência é mínima e o requisito de latência é folgado. Nesse perfil, o armazenamento vetorial em objetos vence os bancos com computação sempre ligada.",
+  "executar": [
+   "Crie o bucket de vetores e o índice com a dimensão do modelo de embeddings.",
+   "No Knowledge Bases, selecione S3 Vectors como banco vetorial.",
+   "Defina os metadados filtráveis, como autor e década.",
+   "Se o volume de consultas crescer muito, avalie exportar o índice para o OpenSearch Serverless."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.2",
+  "enunciado": "Diretores querem perguntar em português coisas como \"qual região vendeu mais no trimestre\" e receber a resposta calculada sobre as tabelas de vendas que já estão no Amazon Redshift. A equipe quer uma solução gerenciada, sem copiar os dados para um banco vetorial. O que propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um Knowledge Base do Amazon Bedrock ligado a dados estruturados, com o Redshift como mecanismo",
+    "Converte a pergunta em SQL, executa no Redshift e gera a resposta com o resultado."
+   ],
+   [
+    "Um Knowledge Base do Amazon Bedrock com as tabelas exportadas para arquivos CSV no S3 e indexadas",
+    "A busca por semelhança traz trechos; ela não soma nem agrega valores com precisão."
+   ],
+   [
+    "O ajuste fino de um modelo do Amazon Bedrock com o histórico de vendas de cada trimestre",
+    "O modelo não calcula com exatidão sobre dados memorizados e ficaria logo desatualizado."
+   ],
+   [
+    "Um prompt que inclui todas as linhas da tabela de vendas em cada pergunta feita ao modelo",
+    "Ultrapassa a janela de contexto, custa caro e não garante a soma correta."
+   ]
+  ],
+  "resolver": "Perguntas de agregação sobre tabelas pedem SQL, não busca vetorial. O Knowledge Bases aceita fontes estruturadas e gera a consulta a partir da linguagem natural.",
+  "executar": [
+   "Crie o Knowledge Base com fonte de dados estruturados e aponte para o workgroup ou cluster do Redshift.",
+   "Conceda à função de serviço apenas `SELECT` nas tabelas de vendas.",
+   "Sincronize os metadados e adicione descrições às colunas.",
+   "Teste com `GenerateQuery` para revisar o SQL antes de liberar aos diretores."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.2",
+  "enunciado": "Uma empresa ajustou, fora da AWS, um modelo de linguagem de pesos abertos com arquitetura compatível com o Amazon Bedrock. Ela quer usá-lo pela API do Bedrock, com uso esporádico, sem escolher nem operar instâncias com GPU. Qual opção atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Importar os pesos do S3 com o Custom Model Import do Amazon Bedrock",
+    "Disponibiliza o modelo próprio na API do Bedrock, sem servidores para administrar."
+   ],
+   [
+    "Implantar o modelo em um endpoint de tempo real do SageMaker AI com GPU",
+    "Exige escolher instâncias e pagar por elas mesmo sem uso, fora da API do Bedrock."
+   ],
+   [
+    "Repetir o ajuste fino em um modelo do Bedrock e contratar capacidade provisionada",
+    "Refaz o trabalho em outro modelo e cria custo fixo para um uso esporádico."
+   ],
+   [
+    "Executar o modelo em um cluster do Amazon EKS com nós Spot equipados com GPU",
+    "Deixa com a equipe a operação do cluster, dos drivers e da escala."
+   ]
+  ],
+  "resolver": "O modelo já existe e tem arquitetura aceita. A exigência de usar a API do Bedrock sem gerir GPU aponta para a importação dos pesos.",
+  "executar": [
+   "Confirme na documentação se a arquitetura e a Região são aceitas.",
+   "Envie os pesos no formato Hugging Face ao S3.",
+   "Crie o trabalho em Bedrock, Imported models, Import model.",
+   "Chame o modelo com `InvokeModel` pelo ARN importado e trate o atraso da primeira chamada após ociosidade."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.3",
+  "enunciado": "Uma empresa tem um Transit Gateway em `sa-east-1` e outro em `us-east-1`, cada um com 20 VPCs, e uma conexão dedicada do Direct Connect já redundante. O data center precisa alcançar todas as VPCs, e as VPCs das duas Regiões também precisam se comunicar entre si. Quais ações compõem a solução? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Associar os dois Transit Gateways a um Direct Connect gateway usando uma interface virtual de trânsito",
+    "Um único Direct Connect gateway alcança Transit Gateways de Regiões diferentes a partir do data center."
+   ],
+   [
+    "Criar um peering entre os dois Transit Gateways, com rotas estáticas para os CIDRs da outra Região",
+    "O tráfego entre VPCs de Regiões diferentes passa pelo peering na rede da AWS."
+   ],
+   [
+    "Usar o Direct Connect gateway para encaminhar o tráfego entre as VPCs das duas Regiões",
+    "O Direct Connect gateway não encaminha tráfego de um Transit Gateway associado para outro."
+   ],
+   [
+    "Criar uma interface virtual privada para cada uma das 40 VPCs, diretamente na conexão",
+    "Multiplica as interfaces, esbarra em cotas e ignora os Transit Gateways existentes."
+   ],
+   [
+    "Criar uma interface virtual pública e publicar nela os CIDRs privados de todas as VPCs",
+    "A interface pública dá acesso a endereços públicos da AWS, não a CIDRs privados de VPCs."
+   ]
+  ],
+  "resolver": "Separe os dois fluxos. Do data center para as Regiões, use Direct Connect gateway com interface de trânsito. De Região para Região, use peering entre os Transit Gateways.",
+  "executar": [
+   "Crie o Direct Connect gateway com um ASN diferente dos usados nos Transit Gateways.",
+   "Crie a interface virtual de trânsito e associe os dois Transit Gateways, informando os prefixos permitidos.",
+   "Solicite e aceite o peering entre os Transit Gateways.",
+   "Adicione as rotas estáticas do peering e valide os dois fluxos com o Reachability Analyzer."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.3",
+  "enunciado": "Uma seguradora contratou uma conexão dedicada de 10 Gbps do Direct Connect. A norma interna exige criptografar o enlace entre o roteador da empresa e o ponto do Direct Connect, com vazão próxima à da linha e sem gerenciar vários túneis. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "MACsec na conexão dedicada, com o modo de criptografia `must_encrypt`",
+    "Criptografa a camada 2 em velocidade de linha e bloqueia o tráfego se a negociação falhar."
+   ],
+   [
+    "Uma VPN site a site sobre interface virtual pública, com vários túneis em ECMP",
+    "Criptografa, mas exige gerenciar vários túneis para se aproximar dos 10 Gbps."
+   ],
+   [
+    "Uma interface virtual privada com autenticação MD5 configurada na sessão BGP",
+    "O MD5 autentica a sessão de roteamento; ele não criptografa os dados."
+   ],
+   [
+    "Uma conexão hospedada de 10 Gbps de um parceiro, com MACsec ativado pela AWS",
+    "O MACsec não é oferecido em conexões hospedadas, e a conexão dedicada já existe."
+   ]
+  ],
+  "resolver": "Enlace, velocidade de linha e poucas peças para operar indicam criptografia na camada 2. O MACsec protege o trecho ponto a ponto, não a comunicação de ponta a ponta da aplicação.",
+  "executar": [
+   "Confirme que o local do Direct Connect e o roteador aceitam MACsec.",
+   "Gere o par CKN/CAK de 256 bits e associe com `aws directconnect associate-mac-sec-key`.",
+   "Configure o mesmo par no roteador e valide a sessão em `should_encrypt`.",
+   "Mude o modo para `must_encrypt` com `aws directconnect update-connection`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.3",
+  "enunciado": "Aplicações legadas de um hospital gravam laudos em um compartilhamento NFS local que está sem espaço. A direção quer que os arquivos passem a residir no Amazon S3, para análise na nuvem, mantendo a montagem NFS e o acesso rápido aos laudos recentes no hospital. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon S3 File Gateway no hospital, com o cache dimensionado para os laudos recentes",
+    "Oferece NFS às aplicações, guarda cada arquivo como objeto no S3 e mantém os recentes em cache local."
+   ],
+   [
+    "AWS DataSync, com uma tarefa agendada que copia o compartilhamento para o S3 a cada hora",
+    "Copia os dados, mas não amplia o compartilhamento nem serve arquivos às aplicações."
+   ],
+   [
+    "Volume Gateway em modo de cache, com volumes iSCSI montados nos servidores do hospital",
+    "Entrega blocos por iSCSI, e os dados não aparecem como arquivos legíveis no S3."
+   ],
+   [
+    "Amazon EFS montado pelo Direct Connect, com ciclo de vida para acesso infrequente",
+    "Mantém NFS, mas guarda os dados no EFS e não oferece cache no hospital."
+   ]
+  ],
+  "resolver": "Três pistas: manter NFS, ter os arquivos como objetos no S3 e cache local. Só o S3 File Gateway reúne as três.",
+  "executar": [
+   "Implante a máquina virtual do gateway no hipervisor local e ative-a no console do Storage Gateway.",
+   "Reserve discos para o cache conforme o volume de laudos recentes.",
+   "Crie o compartilhamento NFS apontando para o bucket.",
+   "Copie os arquivos atuais, remonte os clientes e acompanhe `CacheHitPercent`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.4",
+  "enunciado": "Uma multinacional tem redes em sete Regiões e 90 filiais. A equipe mantém à mão tabelas de rotas de vários Transit Gateways e quer definir, em um único documento central, os segmentos Produção, Desenvolvimento e Filiais, com regras de isolamento aplicadas a todas as Regiões. Qual serviço atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Cloud WAN, com uma política da rede principal que define segmentos e anexos",
+    "A política declarativa cria a rede global e aplica a segmentação em todas as Regiões."
+   ],
+   [
+    "AWS Transit Gateway, com um peering entre cada par de Regiões e tabelas de rotas por segmento",
+    "Continua exigindo a manutenção manual de rotas em cada Região."
+   ],
+   [
+    "Amazon VPC Lattice, com uma rede de serviços por segmento associada às VPCs de todas as Regiões",
+    "Conecta serviços na camada de aplicação; não forma a rede das filiais nem é global."
+   ],
+   [
+    "AWS Global Accelerator, com um acelerador por segmento e grupos de endpoints em cada Região",
+    "Melhora a entrada de usuários em aplicações; não segmenta redes corporativas."
+   ]
+  ],
+  "resolver": "Rede global, política central e segmentos por documento definem o Cloud WAN. O Transit Gateway é regional e exige costurar as Regiões manualmente.",
+  "executar": [
+   "Crie a rede global e a rede principal no console do Network Manager.",
+   "Escreva a política com as Regiões, os segmentos e as regras de anexo por tag.",
+   "Revise o conjunto de alterações antes de executar a nova versão da política.",
+   "Migre por etapas usando peering entre o Transit Gateway atual e a rede principal."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.4",
+  "enunciado": "Uma VPC de pilha dupla tem instâncias em sub-redes privadas que precisam baixar atualizações da internet por IPv6. Nenhuma conexão pode ser iniciada da internet para elas, e a empresa quer evitar cobrança por processamento de dados. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um internet gateway somente de saída e uma rota `::/0` para ele nas sub-redes privadas",
+    "Permite apenas conexões IPv6 iniciadas de dentro, sem taxa por hora nem por GB processado."
+   ],
+   [
+    "Um NAT gateway público em cada zona e uma rota `::/0` para ele nas sub-redes privadas",
+    "O NAT gateway atende IPv6 para destinos IPv4 por NAT64 e cobra por GB processado."
+   ],
+   [
+    "Um internet gateway comum e uma rota `::/0` para ele, sem outras restrições na rede",
+    "Endereços IPv6 são públicos, então as instâncias ficariam alcançáveis no nível de roteamento."
+   ],
+   [
+    "Um endpoint de gateway para o tráfego IPv6 e uma rota `::/0` para ele nas sub-redes",
+    "Endpoints de gateway atendem somente S3 e DynamoDB, não a internet."
+   ]
+  ],
+  "resolver": "Em IPv6 não há tradução de endereços como a do IPv4. O componente que permite sair e impede entrar é o internet gateway somente de saída.",
+  "executar": [
+   "Crie o recurso com `aws ec2 create-egress-only-internet-gateway --vpc-id <vpc>`.",
+   "Adicione a rota `::/0` nas tabelas de rotas privadas.",
+   "Ajuste os security groups para saída IPv6.",
+   "Teste com `curl -6` a partir de uma instância e confirme que a entrada não funciona."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.4",
+  "enunciado": "Por exigência contratual, uma empresa deve inspecionar o tráfego de entrada de várias VPCs com o firewall virtual de um fornecedor específico, já licenciado. Ela precisa escalar os appliances horizontalmente, substituir os defeituosos de forma automática e preservar os endereços de origem e destino. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gateway Load Balancer à frente dos appliances, com endpoints nas VPCs inspecionadas",
+    "Distribui o tráfego de forma transparente, encapsulado em GENEVE, e verifica a saúde dos appliances."
+   ],
+   [
+    "Network Load Balancer à frente dos appliances, com tradução de endereços em cada um deles",
+    "Funciona como destino da conexão e não oferece inspeção transparente no caminho."
+   ],
+   [
+    "AWS Network Firewall, com as regras do fornecedor convertidas para o formato Suricata",
+    "É um firewall gerenciado da AWS; não executa o produto do fornecedor exigido em contrato."
+   ],
+   [
+    "Duas instâncias do firewall em modo ativo e passivo, com um script que troca a rota na falha",
+    "Não escala horizontalmente e depende de um script para a recuperação."
+   ]
+  ],
+  "resolver": "Appliance de terceiro, escala horizontal e inserção transparente no caminho são a definição do Gateway Load Balancer. Se o produto não fosse obrigatório, o Network Firewall seria mais simples.",
+  "executar": [
+   "Confirme que a imagem do fornecedor aceita GENEVE na porta 6081.",
+   "Crie o Gateway Load Balancer e o target group com os appliances em Auto Scaling.",
+   "Publique o serviço de endpoint e crie os endpoints nas VPCs.",
+   "Ajuste a tabela de rotas de borda do internet gateway para enviar a entrada ao endpoint."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.4",
+  "enunciado": "Um portal usa o CloudFront à frente de um ALB público. Atacantes descobriram o endereço do ALB e passaram a contornar as regras do AWS WAF aplicadas na distribuição. A empresa quer que o CloudFront seja o único caminho, com a menor manutenção possível. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mover a aplicação para um ALB interno em sub-redes privadas e usá-lo como origem de VPC",
+    "O CloudFront alcança o ALB por conexão privada, e o balanceador deixa de existir na internet."
+   ],
+   [
+    "Liberar no security group do ALB os intervalos de IP do CloudFront, copiados e atualizados por um script",
+    "Exige manutenção e ainda aceita distribuições do CloudFront de outras contas."
+   ],
+   [
+    "Trocar o endereço do ALB por outro nome de DNS difícil de adivinhar e renovar esse nome todo mês",
+    "Esconder o nome não é controle de acesso; ele pode ser descoberto novamente."
+   ],
+   [
+    "Ativar o controle de acesso de origem na distribuição e restringir o ALB à identidade do CloudFront",
+    "O controle de acesso de origem não se aplica a balanceadores de carga."
+   ]
+  ],
+  "resolver": "Tornar o CloudFront o único caminho pede remover a exposição pública da origem. As origens de VPC fazem isso sem listas de IP nem cabeçalhos secretos.",
+  "executar": [
+   "Crie o ALB interno e valide a aplicação nele.",
+   "Em CloudFront, VPC origins, crie a origem com o ARN do ALB.",
+   "Libere no security group do ALB apenas o grupo gerenciado `CloudFront-VPCOrigins-Service-SG`.",
+   "Troque a origem da distribuição por implantação contínua e exclua o ALB público."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.5",
+  "enunciado": "Uma equipe grava eventos de streaming em tabelas Apache Iceberg sobre um bucket S3 comum. As consultas ficaram lentas pelo excesso de arquivos pequenos, e a compactação e a limpeza de snapshots dependem de tarefas próprias que falham com frequência. Como manter o formato Iceberg com o menor esforço operacional?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Migrar as tabelas para o Amazon S3 Tables, que faz compactação e limpeza automáticas",
+    "Os buckets de tabelas trazem a manutenção do Iceberg ativada por padrão."
+   ],
+   [
+    "Ativar o S3 Intelligent-Tiering no bucket atual para otimizar os arquivos menos acessados",
+    "Reduz o custo de armazenamento, mas não junta arquivos nem remove snapshots."
+   ],
+   [
+    "Converter as tabelas para CSV particionado por hora e consultá-las com o Amazon Athena",
+    "Abandona o formato Iceberg e piora o desempenho das consultas."
+   ],
+   [
+    "Criar um cluster do Amazon EMR dedicado a executar as tarefas de compactação a cada hora",
+    "Continua sendo manutenção própria, agora com um cluster para operar."
+   ]
+  ],
+  "resolver": "O problema é a manutenção das tabelas, não o formato. O S3 Tables mantém o Iceberg e assume compactação, expiração de snapshots e remoção de arquivos sem referência.",
+  "executar": [
+   "Crie um bucket de tabelas e um namespace no S3 Tables.",
+   "Ative a integração com os serviços de análise para consultar pelo Athena.",
+   "Migre com `CREATE TABLE AS SELECT` e redirecione a gravação.",
+   "Ajuste a retenção com `put-table-maintenance-configuration`, se necessário."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.5",
+  "enunciado": "Uma empresa vai migrar um equipamento NetApp local. Os mesmos dados são acessados por servidores Linux via NFS e por estações Windows via SMB, e um banco usa LUNs iSCSI. A equipe depende de snapshots, clones instantâneos e replicação SnapMirror. Qual serviço preserva esse modelo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon FSx for NetApp ONTAP em implantação Multi-AZ",
+    "Atende NFS, SMB e iSCSI no mesmo sistema e mantém SnapMirror, snapshots e clones."
+   ],
+   [
+    "Amazon FSx for Windows File Server em implantação Multi-AZ",
+    "Atende SMB, mas não oferece NFS, SnapMirror nem os recursos do ONTAP."
+   ],
+   [
+    "Amazon EFS para os arquivos e Amazon EBS para as LUNs do banco",
+    "O EFS não atende SMB, e a solução perde clones e SnapMirror."
+   ],
+   [
+    "Amazon FSx for OpenZFS com replicação sob demanda entre sistemas",
+    "Atende NFS com snapshots e clones, mas não SMB, iSCSI ou SnapMirror."
+   ]
+  ],
+  "resolver": "Vários protocolos sobre os mesmos dados e a citação do SnapMirror apontam para o ONTAP gerenciado. As demais opções cobrem apenas parte dos protocolos.",
+  "executar": [
+   "Crie o sistema de arquivos e uma máquina virtual de armazenamento ligada ao Active Directory.",
+   "Estabeleça o relacionamento entre o cluster local e o FSx.",
+   "Inicie a replicação com `snapmirror initialize` e mantenha as atualizações.",
+   "No corte, interrompa a replicação e aponte os clientes para os novos endpoints."
+  ]
+ },
+ {
+  "dominio": 1,
+  "tarefa": "1.5",
+  "enunciado": "Uma fintech precisa de um banco relacional compatível com PostgreSQL que aceite leitura e gravação em duas Regiões ao mesmo tempo, com transações ACID, consistência forte e nenhuma perda de dados se uma Região falhar. Ela não quer administrar servidores nem failover. Qual opção atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Aurora DSQL em um cluster multi-Região",
+    "É ativo-ativo, com replicação síncrona e um endpoint de leitura e gravação em cada Região."
+   ],
+   [
+    "Amazon Aurora Global Database com duas Regiões",
+    "Só a Região principal grava de fato, e a replicação entre Regiões é assíncrona."
+   ],
+   [
+    "Amazon DynamoDB com tabelas globais em duas Regiões",
+    "Grava em várias Regiões, mas não é relacional nem compatível com PostgreSQL."
+   ],
+   [
+    "Amazon RDS for PostgreSQL com réplica entre Regiões",
+    "A réplica só aceita leitura, é assíncrona e exige promoção na falha."
+   ]
+  ],
+  "resolver": "Junte três exigências: relacional com PostgreSQL, gravação nas duas Regiões e consistência forte. A replicação assíncrona elimina Aurora Global Database e réplicas do RDS.",
+  "executar": [
+   "Verifique se os recursos do PostgreSQL usados pela aplicação são aceitos pelo Aurora DSQL.",
+   "Escolha as duas Regiões do cluster e a Região testemunha.",
+   "Conecte cada pilha da aplicação ao endpoint da própria Região.",
+   "Implemente nova tentativa para conflitos do controle de concorrência otimista."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Uma empresa usa o IAM Identity Center com 35 equipes. Cada projeto novo exige criar mais um conjunto de permissões, e já existem centenas. Os recursos têm a tag `projeto`, e o provedor de identidade mantém o projeto de cada pessoa. Como dar acesso só aos recursos do próprio projeto sem criar novos conjuntos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar o projeto como atributo de controle de acesso e comparar `aws:PrincipalTag` com `aws:ResourceTag`",
+    "Com ABAC, uma única política serve a todos os projetos, e a mudança ocorre só no provedor de identidade."
+   ],
+   [
+    "Criar um grupo para cada projeto e gerar os conjuntos de permissões automaticamente com o CloudFormation",
+    "Automatiza a criação, mas mantém o crescimento de um conjunto por projeto."
+   ],
+   [
+    "Conceder acesso amplo a todos e usar o CloudTrail para apontar quem acessou recursos de outro projeto",
+    "Detecta depois do fato e não limita o acesso."
+   ],
+   [
+    "Criar uma conta da AWS para cada pessoa e mover para ela os recursos do projeto em que trabalha",
+    "Impede o trabalho em equipe e multiplica contas sem necessidade."
+   ]
+  ],
+  "resolver": "O sintoma é a explosão de papéis. Quando o atributo já existe na pessoa e no recurso, o controle por atributos resolve com uma política só.",
+  "executar": [
+   "Em IAM Identity Center, Settings, ative Attributes for access control.",
+   "Mapeie o atributo `projeto` vindo do provedor de identidade.",
+   "Escreva a condição `aws:ResourceTag/projeto` igual a `${aws:PrincipalTag/projeto}`.",
+   "Impeça por SCP que as equipes alterem a tag `projeto` dos recursos."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Desenvolvedores precisam criar papéis do IAM para suas funções Lambda sem abrir chamado. A segurança teme que alguém crie um papel com mais poder do que o próprio desenvolvedor tem. Como delegar a criação com segurança?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Permitir `iam:CreateRole` somente quando a permissions boundary definida pela segurança for anexada",
+    "O papel criado nunca ultrapassa o limite da boundary, seja qual for a política que receber."
+   ],
+   [
+    "Permitir `iam:CreateRole` sem condições e revisar os papéis criados em uma reunião semanal de segurança",
+    "Entre uma revisão e outra, o desenvolvedor pode criar e usar um papel de administrador."
+   ],
+   [
+    "Permitir `iam:CreateRole` apenas para papéis cujo nome comece com o prefixo definido pela segurança",
+    "O prefixo organiza os nomes, mas não limita as permissões do papel."
+   ],
+   [
+    "Permitir `iam:PassRole` para um papel de administrador compartilhado por todas as funções da conta",
+    "Entrega às funções exatamente o excesso de privilégio que se quer evitar."
+   ]
+  ],
+  "resolver": "Delegar a criação de papéis sem escalada de privilégio é o caso clássico da permissions boundary, exigida por condição na política de quem delega.",
+  "executar": [
+   "Crie a política gerenciada que servirá como limite.",
+   "Condicione `iam:CreateRole` e `iam:PutRolePolicy` a `iam:PermissionsBoundary` com o ARN dessa política.",
+   "Negue `iam:DeleteRolePermissionsBoundary` e a edição da própria política de limite.",
+   "Teste criando um papel com `AdministratorAccess` e confirme que o limite prevalece."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Funcionários remotos acessam por VPN sistemas web internos hospedados em VPCs. A empresa quer aposentar a VPN e autorizar cada requisição com base na identidade e na postura de segurança do dispositivo, sem expor as aplicações publicamente. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Verified Access, com provedores de confiança de identidade e de dispositivo",
+    "Avalia cada requisição por política e publica a aplicação sem exigir VPN."
+   ],
+   [
+    "AWS Client VPN, com autenticação mútua e regras de autorização por grupo",
+    "Continua sendo uma VPN e libera a rede, sem avaliar cada requisição."
+   ],
+   [
+    "Amazon Cognito no ALB público, com autenticação multifator obrigatória",
+    "Autentica o usuário, mas expõe o balanceador e ignora a postura do dispositivo."
+   ],
+   [
+    "AWS Site-to-Site VPN, com um roteador configurado na casa de cada funcionário",
+    "Conecta redes inteiras e não verifica usuário nem dispositivo."
+   ]
+  ],
+  "resolver": "Sem VPN, decisão por requisição e postura do dispositivo são as marcas do acesso de confiança zero, que na AWS é o Verified Access.",
+  "executar": [
+   "Crie o provedor de confiança do usuário com o IAM Identity Center ou OIDC.",
+   "Adicione o provedor de confiança do dispositivo, integrado à ferramenta já usada.",
+   "Crie a instância, o grupo e o endpoint para cada aplicação.",
+   "Escreva a política em Cedar e envie os registros de acesso ao CloudWatch Logs."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um SaaS de documentos precisa decidir, dentro da aplicação, se um usuário pode editar um arquivo conforme o papel, o departamento e o dono do documento. As regras estão espalhadas no código de seis microsserviços, e a auditoria quer uma política central e testável. O que propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Verified Permissions, com políticas em Cedar consultadas pelos microsserviços",
+    "Centraliza a autorização da aplicação, separa as regras do código e permite testá-las."
+   ],
+   [
+    "Políticas do IAM, com um usuário do IAM criado para cada cliente do SaaS e uma tag por documento",
+    "O IAM autoriza ações em recursos da AWS; ele não foi feito para usuários finais de aplicações."
+   ],
+   [
+    "Grupos do Amazon Cognito, com um grupo para cada combinação de papel, departamento e documento",
+    "O número de grupos explode, e o serviço não avalia o dono de cada documento."
+   ],
+   [
+    "AWS WAF, com regras que examinam o token do usuário e bloqueiam a edição não autorizada",
+    "O WAF filtra tráfego malicioso; ele não conhece as regras de negócio dos documentos."
+   ]
+  ],
+  "resolver": "Diferencie autenticação de autorização. Regras finas sobre recursos da própria aplicação, em política central, são o objetivo do Verified Permissions.",
+  "executar": [
+   "Modele no esquema as entidades Usuário, Documento e Departamento.",
+   "Crie o repositório de políticas e escreva as regras em Cedar.",
+   "Valide cenários no banco de testes do console.",
+   "Chame `IsAuthorizedWithToken` nos serviços e negue o acesso em caso de erro."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um pipeline no GitHub Actions implanta em três contas da AWS com chaves de acesso de um usuário do IAM guardadas nos segredos do repositório. A segurança exige o fim das credenciais de longa duração e que só a branch principal implante em produção. Qual é a melhor solução?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cadastrar o provedor OIDC do GitHub em cada conta e condicionar o papel ao repositório e à branch",
+    "O pipeline troca o token por credenciais temporárias, e a condição sobre `sub` limita a origem."
+   ],
+   [
+    "Guardar as chaves de acesso no Secrets Manager, com rotação automática a cada trinta dias em cada conta",
+    "As chaves continuam sendo de longa duração, e o pipeline precisaria de outra credencial para lê-las."
+   ],
+   [
+    "Criar um papel que confie no provedor OIDC do GitHub e aceite qualquer repositório que apresente um token",
+    "Sem condição sobre o repositório, outros projetos do GitHub poderiam assumir o papel."
+   ],
+   [
+    "Restringir as chaves de acesso atuais aos endereços IP publicados pelo GitHub para os executores",
+    "Os endereços são compartilhados por outros clientes, e a credencial permanente continua existindo."
+   ]
+  ],
+  "resolver": "Carga externa com token OIDC pede federação. O detalhe que separa a resposta certa da perigosa é a condição sobre `sub`, que identifica repositório e branch.",
+  "executar": [
+   "Crie o provedor para `token.actions.githubusercontent.com` com o público `sts.amazonaws.com`.",
+   "Na política de confiança, exija `sub` igual a `repo:empresa/app:ref:refs/heads/main`.",
+   "No fluxo de trabalho, conceda `id-token: write` e use a ação oficial de credenciais.",
+   "Exclua o usuário do IAM e confirme no CloudTrail o uso de `AssumeRoleWithWebIdentity`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Uma equipe tenta compartilhar com outra conta um snapshot do Amazon RDS criptografado com a chave padrão `aws/rds`, e a operação falha. A conta de destino precisa restaurar o banco, sem que os dados fiquem descriptografados em nenhum momento. Quais ações resolvem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Copiar o snapshot e, na cópia, escolher uma chave do KMS gerenciada pelo cliente",
+    "A cópia é recriptografada com uma chave cuja política pode ser compartilhada."
+   ],
+   [
+    "Autorizar a conta de destino na política dessa chave e compartilhar a cópia com ela",
+    "A outra conta precisa do snapshot e também da permissão para usar a chave."
+   ],
+   [
+    "Editar a política da chave `aws/rds` para autorizar a conta de destino a usá-la",
+    "A política de chaves gerenciadas pela AWS não pode ser alterada."
+   ],
+   [
+    "Tornar público o snapshot original apenas durante o tempo da restauração",
+    "Snapshots criptografados não podem ser públicos, e isso exporia os dados."
+   ],
+   [
+    "Exportar o banco para arquivos CSV em um bucket S3 lido pela conta de destino",
+    "Deixa de ser um snapshot restaurável e tira os dados do formato do banco."
+   ]
+  ],
+  "resolver": "O obstáculo é a chave gerenciada pela AWS, que não sai da conta. Troque a chave na cópia e depois libere as duas coisas: o snapshot e a chave.",
+  "executar": [
+   "Crie a chave gerenciada pelo cliente e autorize a conta de destino na política.",
+   "Copie com `aws rds copy-db-snapshot --kms-key-id <arn>`.",
+   "Compartilhe a cópia com `modify-db-snapshot-attribute`.",
+   "Na conta de destino, copie o snapshot usando uma chave local antes de restaurar."
+  ]
+ }
+]

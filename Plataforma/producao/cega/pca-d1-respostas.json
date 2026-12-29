@@ -1,0 +1,402 @@
+{
+ "1": {
+  "r": "C",
+  "problema": ""
+ },
+ "2": {
+  "r": "DE",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": "Imprecisão menor, gabarito não muda: o Cloud Tasks limita o envio por segundo (max_dispatches_per_second / maxDispatchesPerSecond), não por minuto. Correção: na alternativa B, trocar 'um limite de envio por minuto' por 'um limite de taxa de envio' e, na explicação, citar cerca de 3,3 por segundo (200/60). Fonte: https://docs.cloud.google.com/tasks/docs/configuring-queues"
+ },
+ "7": {
+  "r": "D",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "B",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "AC",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "B",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "B",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "AE",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "B",
+  "problema": ""
+ },
+ "25": {
+  "r": "BE",
+  "problema": ""
+ },
+ "26": {
+  "r": "D",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "A",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "D",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "AE",
+  "problema": ""
+ },
+ "38": {
+  "r": "B",
+  "problema": ""
+ },
+ "39": {
+  "r": "A",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "AE",
+  "problema": ""
+ },
+ "42": {
+  "r": "D",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "A",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "A",
+  "problema": ""
+ },
+ "50": {
+  "r": "D",
+  "problema": ""
+ },
+ "51": {
+  "r": "C",
+  "problema": ""
+ },
+ "52": {
+  "r": "BC",
+  "problema": ""
+ },
+ "53": {
+  "r": "CE",
+  "problema": ""
+ },
+ "54": {
+  "r": "A",
+  "problema": ""
+ },
+ "55": {
+  "r": "AE",
+  "problema": ""
+ },
+ "56": {
+  "r": "B",
+  "problema": ""
+ },
+ "57": {
+  "r": "D",
+  "problema": ""
+ },
+ "58": {
+  "r": "B",
+  "problema": ""
+ },
+ "59": {
+  "r": "C",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": "Fato desatualizado no enunciado: ele exige hardware gerenciado pelo Google, mas a documentação atual do Google Distributed Cloud connected diz que o cliente é responsável por adquirir, manter e reparar o hardware certificado pelo Google (diretamente ou via integrador); o Google monitora e mantém o software. Com a exigência atual, nenhuma alternativa atende ao pé da letra. Correção: trocar por 'com hardware certificado pelo Google instalado no próprio local e software mantido remotamente por ele'; C segue correta. Na explicação, citar que operar sem link exige cluster com plano de controle local (modo de sobrevivência, até 7 dias). Fontes: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/overview e https://docs.cloud.google.com/distributed-cloud/edge/latest/docs/survivability"
+ },
+ "62": {
+  "r": "B",
+  "problema": ""
+ },
+ "63": {
+  "r": "B",
+  "problema": ""
+ },
+ "64": {
+  "r": "A",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "B",
+  "problema": ""
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "B",
+  "problema": ""
+ },
+ "70": {
+  "r": "B",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": ""
+ },
+ "72": {
+  "r": "D",
+  "problema": ""
+ },
+ "73": {
+  "r": "D",
+  "problema": ""
+ },
+ "74": {
+  "r": "D",
+  "problema": ""
+ },
+ "75": {
+  "r": "D",
+  "problema": ""
+ },
+ "76": {
+  "r": "AB",
+  "problema": ""
+ },
+ "77": {
+  "r": "D",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "BD",
+  "problema": ""
+ },
+ "80": {
+  "r": "AC",
+  "problema": ""
+ },
+ "81": {
+  "r": "D",
+  "problema": ""
+ },
+ "82": {
+  "r": "A",
+  "problema": ""
+ },
+ "83": {
+  "r": "C",
+  "problema": ""
+ },
+ "84": {
+  "r": "C",
+  "problema": ""
+ },
+ "85": {
+  "r": "B",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "A",
+  "problema": ""
+ },
+ "89": {
+  "r": "C",
+  "problema": ""
+ },
+ "90": {
+  "r": "A",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "BC",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "A",
+  "problema": ""
+ },
+ "96": {
+  "r": "B",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "A",
+  "problema": ""
+ },
+ "100": {
+  "r": "BE",
+  "problema": ""
+ }
+}

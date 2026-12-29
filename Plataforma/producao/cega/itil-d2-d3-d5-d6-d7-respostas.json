@@ -1,0 +1,502 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": ""
+ },
+ "12": {
+  "r": "C",
+  "problema": ""
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "A",
+  "problema": ""
+ },
+ "16": {
+  "r": "B",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "AE",
+  "problema": ""
+ },
+ "19": {
+  "r": "AB",
+  "problema": ""
+ },
+ "20": {
+  "r": "A",
+  "problema": ""
+ },
+ "21": {
+  "r": "AC",
+  "problema": ""
+ },
+ "22": {
+  "r": "BD",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "B",
+  "problema": ""
+ },
+ "25": {
+  "r": "A",
+  "problema": "Não confirmado para a versão 5: a lista (foco estratégico, custo, escassez de recursos, experiência no assunto) é a do ITIL 4 Foundation; o syllabus da v5 só cita a dimensão 2.2 de forma geral, e não encontrei a lista em fonte aberta da v5. A letra A é a única defensável; a questão pode ficar. Sugestão: não dizer na explicação que a lista é da v5, ou perguntar pelo risco de dependência de terceiros. Fonte: syllabus em https://www.vanharen.net/store/samplefile/api/downloader/getId/978940181468C"
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": "Quase repetida com a 5: as duas mostram um serviço que falha porque a relação com um terceiro crítico foi negligenciada (parceiros e fornecedores). Sem erro de fato. Sugestão: trocar o ponto cobrado, por exemplo a escolha entre fazer internamente e contratar."
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "B",
+  "problema": ""
+ },
+ "30": {
+  "r": "AC",
+  "problema": ""
+ },
+ "31": {
+  "r": "A",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "B",
+  "problema": "Quase repetida com a 17: ambas têm como resposta avaliar o efeito do fator externo nas quatro dimensões e se adaptar. Sem erro de fato. Sugestão: trocar por outro ponto, por exemplo um fato que reúne dois fatores PESTLE."
+ },
+ "37": {
+  "r": "C",
+  "problema": ""
+ },
+ "38": {
+  "r": "D",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "D",
+  "problema": ""
+ },
+ "42": {
+  "r": "C",
+  "problema": ""
+ },
+ "43": {
+  "r": "AC",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "A",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "D",
+  "problema": ""
+ },
+ "48": {
+  "r": "C",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "C",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": ""
+ },
+ "55": {
+  "r": "A",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "C",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "A",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "D",
+  "problema": ""
+ },
+ "65": {
+  "r": "B",
+  "problema": ""
+ },
+ "66": {
+  "r": "AC",
+  "problema": ""
+ },
+ "67": {
+  "r": "B",
+  "problema": ""
+ },
+ "68": {
+  "r": "A",
+  "problema": ""
+ },
+ "69": {
+  "r": "AD",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": ""
+ },
+ "72": {
+  "r": "A",
+  "problema": ""
+ },
+ "73": {
+  "r": "A",
+  "problema": ""
+ },
+ "74": {
+  "r": "C",
+  "problema": ""
+ },
+ "75": {
+  "r": "CE",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "C",
+  "problema": ""
+ },
+ "78": {
+  "r": "B",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "B",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "B",
+  "problema": ""
+ },
+ "84": {
+  "r": "CD",
+  "problema": ""
+ },
+ "85": {
+  "r": "C",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "C",
+  "problema": ""
+ },
+ "89": {
+  "r": "C",
+  "problema": ""
+ },
+ "90": {
+  "r": "C",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "D",
+  "problema": ""
+ },
+ "93": {
+  "r": "CD",
+  "problema": ""
+ },
+ "94": {
+  "r": "D",
+  "problema": ""
+ },
+ "95": {
+  "r": "B",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "AB",
+  "problema": ""
+ },
+ "99": {
+  "r": "A",
+  "problema": ""
+ },
+ "100": {
+  "r": "C",
+  "problema": ""
+ },
+ "101": {
+  "r": "B",
+  "problema": ""
+ },
+ "102": {
+  "r": "D",
+  "problema": ""
+ },
+ "103": {
+  "r": "A",
+  "problema": ""
+ },
+ "104": {
+  "r": "C",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "B",
+  "problema": ""
+ },
+ "107": {
+  "r": "B",
+  "problema": ""
+ },
+ "108": {
+  "r": "D",
+  "problema": ""
+ },
+ "109": {
+  "r": "C",
+  "problema": ""
+ },
+ "110": {
+  "r": "BD",
+  "problema": ""
+ },
+ "111": {
+  "r": "C",
+  "problema": ""
+ },
+ "112": {
+  "r": "C",
+  "problema": ""
+ },
+ "113": {
+  "r": "A",
+  "problema": ""
+ },
+ "114": {
+  "r": "A",
+  "problema": ""
+ },
+ "115": {
+  "r": "B",
+  "problema": ""
+ },
+ "116": {
+  "r": "A",
+  "problema": ""
+ },
+ "117": {
+  "r": "C",
+  "problema": ""
+ },
+ "118": {
+  "r": "BE",
+  "problema": ""
+ },
+ "119": {
+  "r": "B",
+  "problema": ""
+ },
+ "120": {
+  "r": "A",
+  "problema": ""
+ },
+ "121": {
+  "r": "A",
+  "problema": ""
+ },
+ "122": {
+  "r": "C",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "AE",
+  "problema": ""
+ },
+ "125": {
+  "r": "A",
+  "problema": ""
+ }
+}

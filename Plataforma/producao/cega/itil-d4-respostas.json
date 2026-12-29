@@ -1,0 +1,642 @@
+{
+ "1": {
+  "r": "C",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": ""
+ },
+ "7": {
+  "r": "B",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "AB",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": "Quase duplicata da 113: ambas cobram que as práticas fornecem a capacidade para as atividades da cadeia de valor. Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "A",
+  "problema": ""
+ },
+ "15": {
+  "r": "BC",
+  "problema": ""
+ },
+ "16": {
+  "r": "D",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "B",
+  "problema": ""
+ },
+ "20": {
+  "r": "A",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "C",
+  "problema": ""
+ },
+ "25": {
+  "r": "AB",
+  "problema": ""
+ },
+ "26": {
+  "r": "D",
+  "problema": ""
+ },
+ "27": {
+  "r": "C",
+  "problema": ""
+ },
+ "28": {
+  "r": "D",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "CE",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "B",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "C",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": ""
+ },
+ "41": {
+  "r": "C",
+  "problema": ""
+ },
+ "42": {
+  "r": "D",
+  "problema": ""
+ },
+ "43": {
+  "r": "BE",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "A",
+  "problema": ""
+ },
+ "48": {
+  "r": "B",
+  "problema": ""
+ },
+ "49": {
+  "r": "BC",
+  "problema": ""
+ },
+ "50": {
+  "r": "C",
+  "problema": ""
+ },
+ "51": {
+  "r": "D",
+  "problema": ""
+ },
+ "52": {
+  "r": "D",
+  "problema": ""
+ },
+ "53": {
+  "r": "B",
+  "problema": ""
+ },
+ "54": {
+  "r": "A",
+  "problema": ""
+ },
+ "55": {
+  "r": "CE",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": "Quase duplicata da 159: mesmo par de princípios (comece de onde você está + progrida iterativamente com feedback). Sugestão: trocar a combinação em uma delas."
+ },
+ "58": {
+  "r": "C",
+  "problema": ""
+ },
+ "59": {
+  "r": "D",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "B",
+  "problema": ""
+ },
+ "62": {
+  "r": "AB",
+  "problema": "Sobreposição leve com a 50: a alternativa correta A repete a ideia de simplificar/otimizar antes de automatizar. Sugestão: trocar a combinação da alternativa A."
+ },
+ "63": {
+  "r": "A",
+  "problema": ""
+ },
+ "64": {
+  "r": "D",
+  "problema": ""
+ },
+ "65": {
+  "r": "D",
+  "problema": ""
+ },
+ "66": {
+  "r": "A",
+  "problema": "[Sem fonte oficial] \"Engajar\" como quarta atividade só foi confirmado em fonte secundária (a ITIL 4 tem apenas avaliar, direcionar e monitorar). Resposta mantida; conferir no livro oficial. https://itil-v5-compass.pages.dev/en/value-system/governance Além disso, a alternativa D da 80 entrega esta resposta."
+ },
+ "67": {
+  "r": "C",
+  "problema": ""
+ },
+ "68": {
+  "r": "A",
+  "problema": ""
+ },
+ "69": {
+  "r": "A",
+  "problema": ""
+ },
+ "70": {
+  "r": "B",
+  "problema": "[Sem fonte oficial] \"Engajar\" como quarta atividade só foi confirmado em fonte secundária (a ITIL 4 tem apenas avaliar, direcionar e monitorar). Resposta mantida; conferir no livro oficial. https://itil-v5-compass.pages.dev/en/value-system/governance"
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "C",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": ""
+ },
+ "76": {
+  "r": "A",
+  "problema": ""
+ },
+ "77": {
+  "r": "AB",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "A",
+  "problema": "A alternativa D (\"quatro atividades de governança, de engajar a monitorar\") entrega a resposta da 66. Sugestão: trocar por \"As quatro dimensões da gestão de produtos e serviços\". https://itil-v5-compass.pages.dev/en/value-system/value-chain"
+ },
+ "81": {
+  "r": "B",
+  "problema": ""
+ },
+ "82": {
+  "r": "B",
+  "problema": "Quase duplicata da 129: ambas cobram que várias práticas apoiam uma mesma atividade. Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "83": {
+  "r": "A",
+  "problema": ""
+ },
+ "84": {
+  "r": "D",
+  "problema": ""
+ },
+ "85": {
+  "r": "C",
+  "problema": ""
+ },
+ "86": {
+  "r": "D",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "A",
+  "problema": ""
+ },
+ "89": {
+  "r": "D",
+  "problema": ""
+ },
+ "90": {
+  "r": "B",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "B",
+  "problema": ""
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "AB",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": "Quase duplicata da 98: definição de SRE e cenário com a mesma definição. Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "98": {
+  "r": "D",
+  "problema": "Quase duplicata da 97: cenário que repete a definição de SRE. Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "99": {
+  "r": "A",
+  "problema": ""
+ },
+ "100": {
+  "r": "CD",
+  "problema": ""
+ },
+ "101": {
+  "r": "A",
+  "problema": ""
+ },
+ "102": {
+  "r": "D",
+  "problema": ""
+ },
+ "103": {
+  "r": "D",
+  "problema": ""
+ },
+ "104": {
+  "r": "C",
+  "problema": ""
+ },
+ "105": {
+  "r": "B",
+  "problema": ""
+ },
+ "106": {
+  "r": "D",
+  "problema": ""
+ },
+ "107": {
+  "r": "C",
+  "problema": ""
+ },
+ "108": {
+  "r": "A",
+  "problema": ""
+ },
+ "109": {
+  "r": "AD",
+  "problema": ""
+ },
+ "110": {
+  "r": "C",
+  "problema": ""
+ },
+ "111": {
+  "r": "A",
+  "problema": ""
+ },
+ "112": {
+  "r": "B",
+  "problema": ""
+ },
+ "113": {
+  "r": "B",
+  "problema": "Quase duplicata da 12: ambas cobram que as práticas fornecem a capacidade para as atividades da cadeia de valor. Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "114": {
+  "r": "A",
+  "problema": ""
+ },
+ "115": {
+  "r": "A",
+  "problema": ""
+ },
+ "116": {
+  "r": "D",
+  "problema": ""
+ },
+ "117": {
+  "r": "A",
+  "problema": ""
+ },
+ "118": {
+  "r": "A",
+  "problema": ""
+ },
+ "119": {
+  "r": "A",
+  "problema": ""
+ },
+ "120": {
+  "r": "BC",
+  "problema": ""
+ },
+ "121": {
+  "r": "B",
+  "problema": ""
+ },
+ "122": {
+  "r": "D",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "B",
+  "problema": ""
+ },
+ "125": {
+  "r": "B",
+  "problema": ""
+ },
+ "126": {
+  "r": "CD",
+  "problema": ""
+ },
+ "127": {
+  "r": "B",
+  "problema": ""
+ },
+ "128": {
+  "r": "D",
+  "problema": ""
+ },
+ "129": {
+  "r": "A",
+  "problema": "Quase duplicata da 82: ambas cobram que várias práticas apoiam uma mesma atividade. Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "130": {
+  "r": "C",
+  "problema": ""
+ },
+ "131": {
+  "r": "D",
+  "problema": ""
+ },
+ "132": {
+  "r": "B",
+  "problema": "[Só confirmado na ITIL 4] A estrutura comum dos guias (fatores de sucesso da prática, métricas, papéis) vem dos guias da ITIL 4; não encontrei fonte oficial com a estrutura dos guias da versão 5, cuja atualização era prevista para o 2º semestre de 2026. Resposta mantida; validar em um guia da versão 5 ou suavizar a redação. https://itil-v5-compass.pages.dev/en/management-practices"
+ },
+ "133": {
+  "r": "AB",
+  "problema": "[Só confirmado na ITIL 4] A estrutura comum dos guias (fatores de sucesso da prática, métricas, papéis) vem dos guias da ITIL 4; não encontrei fonte oficial com a estrutura dos guias da versão 5, cuja atualização era prevista para o 2º semestre de 2026. Resposta mantida; validar em um guia da versão 5 ou suavizar a redação. https://itil-v5-compass.pages.dev/en/management-practices"
+ },
+ "134": {
+  "r": "B",
+  "problema": "[Só confirmado na ITIL 4] A estrutura comum dos guias (fatores de sucesso da prática, métricas, papéis) vem dos guias da ITIL 4; não encontrei fonte oficial com a estrutura dos guias da versão 5, cuja atualização era prevista para o 2º semestre de 2026. Resposta mantida; validar em um guia da versão 5 ou suavizar a redação. https://itil-v5-compass.pages.dev/en/management-practices"
+ },
+ "135": {
+  "r": "B",
+  "problema": ""
+ },
+ "136": {
+  "r": "D",
+  "problema": ""
+ },
+ "137": {
+  "r": "C",
+  "problema": ""
+ },
+ "138": {
+  "r": "B",
+  "problema": ""
+ },
+ "139": {
+  "r": "C",
+  "problema": "[Sem fonte oficial] Redação dos passos 6/7 na versão 5 confirmada apenas em fonte secundária; a PeopleCert só menciona uma versão refinada do modelo. Na ITIL 4 são \"Did we get there?\" e \"How do we keep the momentum going?\". Resposta mantida; conferir no livro oficial. https://itil-v5-compass.pages.dev/en/value-system/continual-improvement A alternativa C da 157 também entrega esta resposta."
+ },
+ "140": {
+  "r": "A",
+  "problema": "Quase duplicata da 155: ambas cobram a consequência de negligenciar \"Qual é a visão?\". Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "141": {
+  "r": "C",
+  "problema": ""
+ },
+ "142": {
+  "r": "C",
+  "problema": ""
+ },
+ "143": {
+  "r": "B",
+  "problema": ""
+ },
+ "144": {
+  "r": "D",
+  "problema": ""
+ },
+ "145": {
+  "r": "A",
+  "problema": ""
+ },
+ "146": {
+  "r": "A",
+  "problema": ""
+ },
+ "147": {
+  "r": "C",
+  "problema": "[Sem fonte oficial] Redação dos passos 6/7 na versão 5 confirmada apenas em fonte secundária; a PeopleCert só menciona uma versão refinada do modelo. Na ITIL 4 são \"Did we get there?\" e \"How do we keep the momentum going?\". Resposta mantida; conferir no livro oficial. https://itil-v5-compass.pages.dev/en/value-system/continual-improvement"
+ },
+ "148": {
+  "r": "B",
+  "problema": "[Sem fonte oficial] Redação dos passos 6/7 na versão 5 confirmada apenas em fonte secundária; a PeopleCert só menciona uma versão refinada do modelo. Na ITIL 4 são \"Did we get there?\" e \"How do we keep the momentum going?\". Resposta mantida; conferir no livro oficial. https://itil-v5-compass.pages.dev/en/value-system/continual-improvement"
+ },
+ "149": {
+  "r": "B",
+  "problema": ""
+ },
+ "150": {
+  "r": "A",
+  "problema": ""
+ },
+ "151": {
+  "r": "C",
+  "problema": ""
+ },
+ "152": {
+  "r": "A",
+  "problema": ""
+ },
+ "153": {
+  "r": "B",
+  "problema": ""
+ },
+ "154": {
+  "r": "DE",
+  "problema": ""
+ },
+ "155": {
+  "r": "CD",
+  "problema": "Quase duplicata da 140: ambas cobram a consequência de negligenciar \"Qual é a visão?\". Sugestão: manter uma ou mudar o foco de uma delas."
+ },
+ "156": {
+  "r": "AD",
+  "problema": ""
+ },
+ "157": {
+  "r": "CE",
+  "problema": "[Sem fonte oficial] Redação dos passos 6/7 na versão 5 confirmada apenas em fonte secundária; a PeopleCert só menciona uma versão refinada do modelo. Na ITIL 4 são \"Did we get there?\" e \"How do we keep the momentum going?\". Resposta mantida; conferir no livro oficial. https://itil-v5-compass.pages.dev/en/value-system/continual-improvement É a questão mais exposta: cobra exatamente a redação nova. A alternativa C também entrega a resposta da 139."
+ },
+ "158": {
+  "r": "C",
+  "problema": ""
+ },
+ "159": {
+  "r": "AB",
+  "problema": "Quase duplicata da 57: mesmo par de princípios (comece de onde você está + progrida iterativamente com feedback). Sugestão: trocar a combinação em uma delas."
+ },
+ "160": {
+  "r": "D",
+  "problema": ""
+ }
+}

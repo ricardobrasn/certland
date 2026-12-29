@@ -1,0 +1,14 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "CD",
+  "problema": "Ressalva menor: a cobrança por tokens vale para o ajuste fino comum, mas o ajuste fino por reforço é cobrado por hora de treinamento. C e D seguem como únicas respostas. Correção: em C, 'O treinamento do modelo, cobrado conforme o método de customização', ou citar ajuste fino supervisionado no enunciado. Fonte: https://aws.amazon.com/bedrock/pricing/"
+ }
+}

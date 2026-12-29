@@ -1,0 +1,768 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Qual é o propósito do Sistema de Valor do ITIL (ITIL VS)?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Garantir que a organização cocrie valor com as partes interessadas de forma contínua e sustentável",
+    "Esse é o propósito do sistema como um todo: valor cocriado continuamente por meio do uso e da gestão de produtos e serviços."
+   ],
+   [
+    "Garantir que todas as áreas da organização executem as mesmas atividades, na mesma ordem",
+    "O sistema é flexível: atividades e práticas se combinam de formas diferentes conforme o contexto."
+   ],
+   [
+    "Fornecer um organograma padrão para as equipes que operam produtos e serviços digitais",
+    "O ITIL VS não prescreve organograma; estrutura de equipes é decisão de cada organização."
+   ],
+   [
+    "Substituir a estratégia da organização por um conjunto de práticas de tecnologia",
+    "O sistema apoia a estratégia e os objetivos; não toma o lugar deles."
+   ]
+  ],
+  "resolver": "A pergunta é sobre o sistema inteiro, não sobre um componente. O resultado esperado é valor para todas as partes interessadas, de modo contínuo.",
+  "executar": [
+   "Escreva em uma frase o valor que sua organização entrega e para quem.",
+   "Marque quais áreas hoje contribuem para esse valor.",
+   "Aponte uma área cujo trabalho não se conecta a ele e investigue o motivo."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais são os componentes do Sistema de Valor do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Princípios orientadores, governança, cadeia de valor, práticas de gestão e melhoria contínua",
+    "São os cinco componentes que trabalham juntos para facilitar a criação de valor."
+   ],
+   [
+    "Organizações e pessoas, parceiros e fornecedores, informação e tecnologia, fluxos de valor e processos",
+    "Essas são as quatro dimensões, perspectivas a considerar em cada componente do sistema."
+   ],
+   [
+    "Descobrir, desenhar, adquirir, construir, fazer a transição, operar, entregar e suportar",
+    "São as oito atividades, que formam apenas um dos componentes: a cadeia de valor."
+   ],
+   [
+    "Visão, estado atual, estado desejado, plano, ação e verificação",
+    "Parecem os passos do modelo de melhoria contínua, que é parte de um componente."
+   ]
+  ],
+  "resolver": "Não confunda os cinco componentes do sistema com as quatro dimensões nem com as oito atividades do ciclo de vida.",
+  "executar": [
+   "Desenhe um círculo com os cinco componentes.",
+   "Escreva ao lado de cada um um exemplo real da sua empresa.",
+   "Destaque o componente com menos evidências."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais são as principais entradas do Sistema de Valor do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Oportunidade e demanda",
+    "Oportunidade é a possibilidade de agregar valor ou melhorar; demanda é a necessidade ou o desejo por produtos e serviços."
+   ],
+   [
+    "Incidentes e problemas",
+    "São tratados dentro do sistema, por atividades e práticas; não são as entradas que o acionam."
+   ],
+   [
+    "Custos e riscos",
+    "São fatores que influenciam o valor percebido, não as entradas do sistema."
+   ],
+   [
+    "Saídas e resultados",
+    "Saídas e resultados surgem do trabalho realizado, portanto estão do outro lado do sistema."
+   ]
+  ],
+  "resolver": "O sistema transforma oportunidade e demanda em valor. Procure o par que inicia o trabalho, não o que ele produz.",
+  "executar": [
+   "Liste três pedidos recentes de clientes: isso é demanda.",
+   "Liste duas melhorias que ninguém pediu, mas gerariam valor: isso é oportunidade.",
+   "Compare como cada grupo é avaliado hoje."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma rede de clínicas percebe que poderia oferecer triagem por aplicativo, algo que nenhum paciente pediu ainda, mas que abriria um novo mercado. No Sistema de Valor do ITIL, o que essa percepção representa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma oportunidade, que é uma entrada do sistema",
+    "Oportunidade é a possibilidade de agregar valor ou melhorar a organização, mesmo sem pedido de consumidores."
+   ],
+   [
+    "Uma demanda, que é uma entrada do sistema",
+    "Demanda exige necessidade ou desejo existente entre consumidores, e aqui ninguém pediu."
+   ],
+   [
+    "Um resultado, que é a saída esperada do sistema",
+    "Nenhum valor foi obtido ainda; existe apenas uma possibilidade."
+   ],
+   [
+    "Uma diretriz, emitida pela governança do sistema",
+    "Direcionar é uma atividade do corpo diretivo; o caso descreve só uma possibilidade identificada."
+   ]
+  ],
+  "resolver": "A pista é \"nenhum paciente pediu ainda\". Sem necessidade expressa, trata-se de oportunidade, não de demanda.",
+  "executar": [
+   "Crie duas colunas, demanda e oportunidade.",
+   "Classifique as dez últimas ideias do seu portfólio.",
+   "Verifique se há critério para avaliar as que ninguém solicitou."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Complete a frase. No Sistema de Valor do ITIL, [ ? ] são recomendações que orientam a organização em qualquer circunstância, mesmo que mudem objetivos, estratégias ou estrutura de gestão.",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "os princípios orientadores",
+    "Eles são universais e duradouros, e por isso valem em qualquer contexto."
+   ],
+   [
+    "as práticas de gestão",
+    "Práticas são conjuntos de recursos para realizar trabalho ou alcançar um objetivo."
+   ],
+   [
+    "as atividades da cadeia de valor",
+    "As atividades descrevem o trabalho feito; não são recomendações gerais de conduta."
+   ],
+   [
+    "as políticas de governança",
+    "Políticas são definidas para uma organização e podem mudar conforme a direção estratégica."
+   ]
+  ],
+  "resolver": "A expressão decisiva é \"em qualquer circunstância\": só os princípios foram pensados para permanecer válidos quando o resto muda.",
+  "executar": [
+   "Leia os sete princípios em voz alta com a equipe.",
+   "Escolha uma decisão recente e diga qual princípio ela seguiu.",
+   "Registre um caso em que nenhum foi considerado."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa estruturou processos, ferramentas e equipes com alta capacidade, mas ninguém verifica se o uso da tecnologia digital segue a direção definida pela alta administração. Qual componente do Sistema de Valor do ITIL está faltando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Governança",
+    "É o componente que direciona, supervisiona e garante prestação de contas sobre o uso da tecnologia digital."
+   ],
+   [
+    "Cadeia de valor",
+    "As atividades existem e são executadas com capacidade; falta supervisão sobre elas."
+   ],
+   [
+    "Práticas de gestão",
+    "Processos, ferramentas e equipes indicam práticas bem desenvolvidas."
+   ],
+   [
+    "Princípios orientadores",
+    "Eles influenciam cultura e decisões, mas não exercem supervisão nem cobram prestação de contas."
+   ]
+  ],
+  "resolver": "Direção e supervisão pela instância mais alta são o papel da governança, mesmo quando a execução é excelente.",
+  "executar": [
+   "Identifique quem responde, no nível mais alto, pelo uso de tecnologia.",
+   "Verifique com que frequência essa instância recebe informações.",
+   "Proponha uma pauta fixa de acompanhamento."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como o Sistema de Valor do ITIL ajuda a evitar silos organizacionais?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Permite combinar atividades e práticas de modos diferentes, com princípios que formam uma cultura comum",
+    "A flexibilidade de combinação e a cultura compartilhada estimulam a colaboração entre áreas."
+   ],
+   [
+    "Define uma estrutura rígida e única, na qual cada área cuida somente de uma atividade da cadeia de valor",
+    "Isso criaria silos: cada área isolada em sua atividade."
+   ],
+   [
+    "Concentra todas as decisões em um comitê, que distribui as tarefas a cada departamento separadamente",
+    "Centralizar decisões não gera colaboração, e o ITIL não exige esse arranjo."
+   ],
+   [
+    "Elimina departamentos e cargos, para que todos os colaboradores executem todas as práticas",
+    "O ITIL não pede o fim de departamentos nem de especialização."
+   ]
+  ],
+  "resolver": "O sistema foi pensado para flexibilidade. A resposta correta une combinação livre de componentes e cultura comum.",
+  "executar": [
+   "Escolha um serviço que passa por três áreas.",
+   "Marque onde o trabalho para à espera de outra equipe.",
+   "Reúna as áreas e combine um objetivo comum para o serviço."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é o resultado esperado do Sistema de Valor do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Valor para consumidores de serviço e demais partes interessadas",
+    "É o que o sistema produz a partir de oportunidade e demanda."
+   ],
+   [
+    "Conformidade certificada da organização com a norma ISO/IEC 20000",
+    "A conformidade pode ser apoiada, mas não é a finalidade do sistema."
+   ],
+   [
+    "Um catálogo com todos os serviços e seus níveis acordados",
+    "Catálogo e níveis de serviço são artefatos de práticas específicas."
+   ],
+   [
+    "Produtos digitais",
+    "Produtos são meios; o que importa é o valor que o uso deles possibilita."
+   ]
+  ],
+  "resolver": "Entradas: oportunidade e demanda. Saída: valor. Artefatos e certificações ficam no caminho, não no fim.",
+  "executar": [
+   "Pegue um relatório de desempenho atual.",
+   "Separe o que mede entrega e o que mede valor percebido.",
+   "Inclua ao menos um indicador de valor para o consumidor."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Sobre o escopo de aplicação do Sistema de Valor do ITIL, qual afirmação está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pode ser aplicado a uma parte, mas usá-lo no todo reduz silos",
+    "O escopo é flexível, e a visão da organização inteira favorece a colaboração."
+   ],
+   [
+    "Só pode ser aplicado à área de tecnologia, pois trata de serviços digitais",
+    "Produtos e serviços digitais envolvem várias áreas, e o sistema não se limita à TI."
+   ],
+   [
+    "Só tem validade quando aplicado à organização inteira desde o primeiro dia",
+    "Não há essa obrigação; a adoção pode ser parcial e gradual."
+   ],
+   [
+    "Aplica-se apenas a prestadores de serviço que atendem consumidores externos",
+    "Consumidores internos também demandam produtos e serviços."
+   ]
+  ],
+  "resolver": "Desconfie de \"só\" e \"apenas\". O ITIL é adaptável, embora recomende visão ampla.",
+  "executar": [
+   "Defina o escopo atual de uso do ITIL na sua empresa.",
+   "Liste áreas vizinhas afetadas e hoje fora do escopo.",
+   "Convide uma delas para a próxima revisão de serviço."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma gestora afirma: \"Já temos um modelo de melhoria, então só os serviços de TI precisam ser melhorados\". Qual resposta reflete o papel da melhoria contínua no Sistema de Valor do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela abrange todo o sistema, incluindo práticas, governança, relacionamentos, produtos e serviços",
+    "Nenhum componente fica de fora: tudo o que contribui para o valor pode ser melhorado."
+   ],
+   [
+    "Ela abrange apenas serviços em operação, porque os demais ainda não têm métricas para comparar",
+    "Produtos em qualquer fase, práticas e governança também são alvo de melhoria."
+   ],
+   [
+    "Ela abrange somente as práticas de gestão, já que são elas que executam o trabalho diário",
+    "Práticas são só uma parte do que pode ser melhorado."
+   ],
+   [
+    "Ela abrange produtos e serviços, enquanto a governança define um modelo próprio e separado",
+    "A governança também deve ser melhorada continuamente dentro do mesmo sistema."
+   ]
+  ],
+  "resolver": "Melhoria contínua é um componente que atravessa o sistema inteiro. Alternativas que restringem o alcance estão erradas.",
+  "executar": [
+   "Escolha um item que não seja serviço, como uma reunião de governança.",
+   "Defina o que melhorar nele e como medir.",
+   "Registre a ideia no registro de melhoria."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais afirmações descrevem corretamente o Sistema de Valor do ITIL? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Representa como componentes e atividades trabalham juntos para facilitar a criação de valor",
+    "É a ideia central do modelo: partes integradas com foco em valor."
+   ],
+   [
+    "Mostra interfaces com outras organizações, formando um ecossistema",
+    "O sistema não é isolado; ele se conecta a parceiros, clientes e fornecedores."
+   ],
+   [
+    "Descreve a sequência obrigatória de etapas para lançar um produto digital",
+    "Não há sequência obrigatória; as atividades são combinadas conforme a necessidade."
+   ],
+   [
+    "Estabelece as metas de nível de serviço que todo provedor deve cumprir",
+    "Metas são acordadas entre provedor e cliente, não fixadas pelo ITIL."
+   ],
+   [
+    "Substitui o sistema de gestão da organização por um conjunto de normas externas",
+    "O ITIL VS inclui o sistema de gestão de produtos e serviços; não o troca por normas."
+   ]
+  ],
+  "resolver": "Busque integração e ecossistema. Obrigatoriedade, metas prontas e substituição não combinam com o ITIL.",
+  "executar": [
+   "Desenhe sua organização no centro de uma folha.",
+   "Ligue-a a três organizações com as quais ela troca valor.",
+   "Anote o que cada uma ganha nessa relação."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é o papel das práticas de gestão dentro do Sistema de Valor do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Fornecer a capacidade que viabiliza as atividades da cadeia de valor",
+    "Cada atividade é viabilizada por várias práticas, que reúnem pessoas, processos, informação e parceiros."
+   ],
+   [
+    "Definir a direção da organização e cobrar prestação de contas dos gestores",
+    "Esse papel é da governança."
+   ],
+   [
+    "Orientar decisões em qualquer contexto, sem depender da estratégia adotada",
+    "Essa é a característica dos princípios orientadores."
+   ],
+   [
+    "Descrever o conjunto completo de atividades que possibilitam valor ao consumidor",
+    "Essa é a definição de cadeia de valor."
+   ]
+  ],
+  "resolver": "Associe: governança direciona, princípios orientam, cadeia de valor descreve atividades e práticas dão capacidade.",
+  "executar": [
+   "Escolha uma atividade, como suportar.",
+   "Liste as práticas que a sustentam hoje.",
+   "Verifique se há alguma sem responsável definido."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um provedor quer que equipes autônomas tomem boas decisões sem consultar um regulamento para cada caso. Qual componente do Sistema de Valor do ITIL contribui mais diretamente para isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Princípios orientadores",
+    "Eles formam uma cultura comum e orientam escolhas sem exigir regra específica para cada situação."
+   ],
+   [
+    "Cadeia de valor",
+    "Mostra quais atividades são necessárias, não como decidir em situações imprevistas."
+   ],
+   [
+    "Governança",
+    "Define direção e supervisão; sozinha, não orienta cada decisão do dia a dia."
+   ],
+   [
+    "Melhoria contínua",
+    "Ajuda a evoluir o que existe, mas não é o guia de conduta para decisões cotidianas."
+   ]
+  ],
+  "resolver": "\"Boas decisões sem regra para cada caso\" é o efeito esperado dos princípios, que valem em qualquer contexto.",
+  "executar": [
+   "Peça à equipe três decisões difíceis do último mês.",
+   "Discuta qual princípio ajudaria em cada uma.",
+   "Fixe os sete princípios no espaço de trabalho do time."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual das opções é um princípio orientador do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pense e trabalhe holisticamente",
+    "Faz parte da lista dos sete princípios orientadores."
+   ],
+   [
+    "Automatize antes de otimizar",
+    "O princípio é o contrário: otimize e só então automatize."
+   ],
+   [
+    "Padronize todos os processos",
+    "Não consta entre os princípios; o ITIL prefere simplicidade e adaptação."
+   ],
+   [
+    "Busque consenso em cada decisão",
+    "O ITIL lembra que colaboração não exige consenso."
+   ]
+  ],
+  "resolver": "Memorize os sete: foco no valor; comece de onde está; progrida iterativamente com feedback; colabore e promova visibilidade; pense holisticamente; mantenha simples e prático; otimize e automatize.",
+  "executar": [
+   "Escreva os sete princípios de memória.",
+   "Compare com a lista oficial.",
+   "Repita no dia seguinte até acertar todos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais itens são princípios orientadores do ITIL? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Comece de onde você está",
+    "É um dos sete princípios: aproveite o que já existe antes de criar algo novo."
+   ],
+   [
+    "Mantenha simples e prático",
+    "É um dos sete princípios: use o mínimo de passos necessários para o objetivo."
+   ],
+   [
+    "Avalie, direcione e monitore",
+    "São atividades ligadas à governança, não princípios."
+   ],
+   [
+    "Falhe rápido e aprenda",
+    "É um lema comum em times ágeis, mas não é um princípio do ITIL."
+   ],
+   [
+    "Priorize processos a pessoas",
+    "Não é princípio e contraria a visão das quatro dimensões."
+   ]
+  ],
+  "resolver": "Elimine o que pertence a outro componente ou a outra abordagem. Restam os dois que integram a lista dos sete.",
+  "executar": [
+   "Faça cartões com os sete princípios e outros lemas conhecidos.",
+   "Separe os do ITIL.",
+   "Explique cada um em uma frase simples."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Complete a frase. Segundo o princípio \"foco no valor\", tudo o que a organização faz deve se vincular, [ ? ], a valor para ela, seus clientes e demais partes interessadas.",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "direta ou indiretamente",
+    "Atividades internas também contam, desde que contribuam para o valor, mesmo sem contato com o cliente."
+   ],
+   [
+    "somente de forma direta",
+    "Isso excluiria atividades internas necessárias, como conformidade e gestão de pessoal."
+   ],
+   [
+    "sempre em termos financeiros",
+    "Valor assume várias formas, como menor risco, produtividade ou experiência."
+   ],
+   [
+    "no fim de cada projeto",
+    "O foco no valor é permanente, não um evento de encerramento."
+   ]
+  ],
+  "resolver": "O vínculo pode ser indireto. Uma auditoria interna, por exemplo, não chega ao cliente, mas protege valor.",
+  "executar": [
+   "Liste cinco atividades semanais da sua equipe.",
+   "Escreva a quem cada uma gera valor, direta ou indiretamente.",
+   "Questione as que ficarem sem resposta."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um time de suporte comemora o recorde de chamados fechados, mas os usuários reclamam que voltam a ligar pelo mesmo motivo. Que atitude aplica o princípio \"foco no valor\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Entender o que os usuários precisam alcançar",
+    "O princípio parte de conhecer o consumidor e o que ele considera valioso, não do volume produzido."
+   ],
+   [
+    "Definir uma meta mais alta de chamados fechados por atendente",
+    "Reforça uma saída interna que já não reflete valor para o usuário."
+   ],
+   [
+    "Documentar todos os passos do atendimento com mais detalhe",
+    "Pode ajudar em outro contexto, mas não esclarece o que é valor para o usuário."
+   ],
+   [
+    "Automatizar o fechamento dos chamados sem interação recente",
+    "Aumentaria os números e esconderia a insatisfação."
+   ]
+  ],
+  "resolver": "Há contraste entre número interno e percepção do usuário. Foco no valor começa por saber quem é servido e do que precisa.",
+  "executar": [
+   "Ligue para três usuários que reabriram chamados.",
+   "Pergunte o que tentavam fazer.",
+   "Crie um indicador que mostre se o objetivo deles foi atingido."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Ao aplicar o princípio \"foco no valor\", qual deve ser o primeiro passo de um provedor de serviço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Identificar quem está sendo servido pelo produto ou serviço",
+    "Sem saber quem é o consumidor e quem são as partes interessadas, não há como definir valor."
+   ],
+   [
+    "Calcular o custo total do produto ou serviço oferecido",
+    "Custo influencia o valor, mas só faz sentido depois de saber para quem ele é avaliado."
+   ],
+   [
+    "Escolher a ferramenta que dará suporte ao serviço",
+    "Tecnologia vem depois de entender necessidades."
+   ],
+   [
+    "Definir a meta de disponibilidade",
+    "A meta depende do que o consumidor precisa, ainda desconhecido."
+   ]
+  ],
+  "resolver": "Valor é percebido por alguém. O começo lógico é conhecer esse alguém.",
+  "executar": [
+   "Escolha um serviço e escreva quem o usa, quem o paga e quem o contrata.",
+   "Confirme com cada grupo o que espera.",
+   "Ajuste a descrição do serviço ao que ouviu."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Dois anos após o lançamento, um serviço de relatórios impressos segue cumprindo as metas, mas os clientes agora preferem painéis em tempo real. O que o princípio \"foco no valor\" ensina sobre essa situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O valor é percebido pelo consumidor e muda com o tempo e as circunstâncias",
+    "Cumprir metas antigas não basta quando a percepção de valor do consumidor mudou."
+   ],
+   [
+    "O valor é fixado no acordo e permanece igual enquanto as metas forem cumpridas",
+    "Metas registram um acordo; a percepção de valor pode evoluir antes da revisão."
+   ],
+   [
+    "O valor é definido pelo provedor, que conhece melhor os custos e limites do serviço",
+    "O valor é subjetivo e depende de quem usa o serviço."
+   ],
+   [
+    "O valor depende do volume entregue, por isso convém imprimir mais relatórios",
+    "Volume é saída, não valor."
+   ]
+  ],
+  "resolver": "A preferência mudou, as metas não. A lição é que valor é subjetivo e dinâmico.",
+  "executar": [
+   "Escolha um serviço com mais de dois anos.",
+   "Pergunte aos clientes o que mudou na rotina deles.",
+   "Reveja metas que já não refletem o que importa."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quando o \"foco no valor\" deve ser aplicado em uma iniciativa de melhoria?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em cada etapa da iniciativa e também na operação de rotina",
+    "O princípio vale o tempo todo, no trabalho diário e nas melhorias."
+   ],
+   [
+    "Só na justificativa, quando se pede aprovação do orçamento",
+    "Depois da aprovação a iniciativa pode se afastar do valor se ninguém acompanhar."
+   ],
+   [
+    "Apenas no encerramento, quando os benefícios são apurados",
+    "Descobrir no fim que não há valor é tarde para corrigir."
+   ],
+   [
+    "Somente quando clientes externos forem afetados pela mudança",
+    "Clientes internos e outras partes também percebem valor."
+   ]
+  ],
+  "resolver": "As erradas limitam o princípio a um momento ou público. Ele deve ser permanente.",
+  "executar": [
+   "Inclua a pergunta \"que valor isso gera?\" em cada ponto de controle.",
+   "Registre a resposta em uma frase.",
+   "Interrompa ou ajuste o que não tiver resposta convincente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma nova diretora quer descartar todo o processo de atendimento e contratar uma solução do zero, sem avaliar o que já funciona. Que princípio orientador ela está ignorando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Comece de onde você está",
+    "O princípio recomenda avaliar e aproveitar o que já existe antes de recomeçar."
+   ],
+   [
+    "Otimize e automatize",
+    "O caso não trata de automação nem de eliminar desperdício em um processo existente."
+   ],
+   [
+    "Mantenha simples e prático",
+    "Não há sinal de complexidade excessiva; o problema é ignorar o existente."
+   ],
+   [
+    "Colabore e promova visibilidade",
+    "Poderia ajudar, mas o ponto do caso é descartar tudo sem avaliação."
+   ]
+  ],
+  "resolver": "\"Do zero\" e \"sem avaliar o que já funciona\" apontam para o princípio de partir do estado atual.",
+  "executar": [
+   "Liste o que funciona bem no processo atual.",
+   "Observe um atendimento real do início ao fim.",
+   "Decida o que manter, adaptar e descartar com base nisso."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um relatório mostra que 98% das solicitações são atendidas no prazo, mas a gerente suspeita que os dados não contam toda a história. O que o princípio \"comece de onde você está\" recomenda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Observar diretamente o trabalho para verificar o que realmente acontece",
+    "A observação direta revela fatos que relatórios podem omitir ou distorcer."
+   ],
+   [
+    "Confiar no relatório, pois dados são sempre mais precisos que a observação",
+    "Relatórios podem ser imprecisos ou distorcidos por suposições."
+   ],
+   [
+    "Trocar a ferramenta de relatórios antes de tirar conclusões",
+    "Troca o meio sem conhecer o estado atual."
+   ],
+   [
+    "Solicitar relatórios adicionais aos gestores de cada equipe",
+    "Mais relatórios podem repetir a mesma distorção."
+   ]
+  ],
+  "resolver": "O princípio pede avaliação objetiva do estado atual, de preferência na fonte.",
+  "executar": [
+   "Acompanhe cinco solicitações do pedido ao encerramento.",
+   "Compare os tempos vistos com os registrados.",
+   "Anote as diferenças e procure a causa."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma central definiu como meta reduzir o tempo de ligação. Desde então, atendentes encerram chamadas antes de resolver. Qual alerta sobre medição, ligado ao princípio \"comece de onde você está\", o caso ilustra?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Quando vira meta, uma medida pode deixar de ser boa",
+    "As pessoas passam a agir para atingir o número, e ele perde a relação com a realidade."
+   ],
+   [
+    "Quando faltam dados, a organização deve suspender as melhorias",
+    "Não faltam dados, e o princípio não manda parar por isso."
+   ],
+   [
+    "Quando há muitas medidas, a mais antiga deve ter prioridade",
+    "O ITIL não estabelece esse critério."
+   ],
+   [
+    "Quando uma medida é automatizada, dispensa análise humana",
+    "O problema do caso é de comportamento, não de automação."
+   ]
+  ],
+  "resolver": "O tempo caiu, mas a resolução piorou: medir alterou o comportamento. É a ideia conhecida como lei de Goodhart.",
+  "executar": [
+   "Escolha uma meta da sua equipe.",
+   "Imagine como alguém a atingiria sem gerar valor.",
+   "Acrescente uma medida que equilibre o efeito."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Ao avaliar práticas existentes que poderiam ser reaproveitadas em um novo serviço, o que o princípio \"comece de onde você está\" sugere sobre riscos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Considerar os riscos tanto de reutilizar o que existe quanto de adotar algo novo",
+    "Há riscos nos dois caminhos, e a decisão deve pesá-los."
+   ],
+   [
+    "Reutilizar sempre, pois o que já existe não apresenta riscos",
+    "Práticas antigas podem trazer falhas ou não servir ao novo contexto."
+   ],
+   [
+    "Adotar algo novo sempre que houver qualquer risco no que já existe",
+    "Novidades também trazem riscos, às vezes maiores."
+   ],
+   [
+    "Deixar a análise de riscos para depois da entrada em operação",
+    "Os riscos devem ser avaliados antes da escolha."
+   ]
+  ],
+  "resolver": "O princípio não manda preservar tudo nem trocar tudo. Ele pede avaliação objetiva, com riscos dos dois lados.",
+  "executar": [
+   "Liste duas práticas candidatas ao reaproveitamento.",
+   "Anote riscos de manter e de substituir cada uma.",
+   "Leve a comparação a quem decide."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais atitudes seguem o princípio \"comece de onde você está\"? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Avaliar de forma objetiva o que já existe, tendo o cliente como referência",
+    "O estado atual deve ser visto com objetividade e à luz do que o cliente precisa."
+   ],
+   [
+    "Identificar práticas bem-sucedidas e replicá-las onde fizer sentido",
+    "Aproveitar o que dá certo evita desperdício e preserva capacidades."
+   ],
+   [
+    "Manter tudo como está até que ocorra uma falha grave",
+    "O princípio é ponto de partida para melhorar, não argumento para a inércia."
+   ],
+   [
+    "Ignorar medições e decidir apenas pela experiência da equipe",
+    "Medição e observação direta se complementam."
+   ],
+   [
+    "Eliminar processos antigos antes de estudar sua finalidade",
+    "Remover sem entender o motivo pode destruir valor."
+   ]
+  ],
+  "resolver": "Partir do estado atual é conhecer e aproveitar, sem paralisar nem descartar às cegas.",
+  "executar": [
+   "Escolha uma área com bom resultado.",
+   "Descubra o que ela faz de diferente.",
+   "Teste a mesma ideia em outra área e compare."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em qual situação é aceitável recomeçar do zero, segundo o princípio \"comece de onde você está\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Quando a avaliação mostra que nada do estado atual pode ser reutilizado",
+    "Primeiro se avalia; se nada servir, recomeçar pode ser a decisão correta."
+   ],
+   [
+    "Quando a nova liderança prefere usar suas próprias ferramentas",
+    "Preferência pessoal não substitui uma avaliação objetiva."
+   ],
+   [
+    "Quando o processo atual foi criado há mais de cinco anos",
+    "Idade não indica falta de utilidade."
+   ],
+   [
+    "Quando o fornecedor oferece desconto para a substituição completa",
+    "O preço não demonstra que o existente deixou de servir."
+   ]
+  ],
+  "resolver": "O princípio não proíbe recomeçar. Exige que a decisão venha de uma avaliação do que existe.",
+  "executar": [
+   "Defina critérios do que torna algo aproveitável.",
+   "Aplique-os ao processo atual.",
+   "Registre o motivo caso decida recomeçar."
+  ]
+ }
+]

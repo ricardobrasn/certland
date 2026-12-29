@@ -1,0 +1,834 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Uma função Lambda na conta A precisa ler uma tabela na conta B assumindo o papel `LeituraB`, que já tem permissão na tabela. A chamada `AssumeRole` devolve AccessDenied. Quais configurações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Permitir `sts:AssumeRole` sobre `LeituraB` no papel de execução da função",
+    "Entre contas, quem chama precisa da permissão na própria política de identidade."
+   ],
+   [
+    "Incluir o papel de execução da função na política de confiança de `LeituraB`",
+    "A política de confiança define quem pode assumir o papel."
+   ],
+   [
+    "Incluir o papel de execução em `iam:PassRole` na conta B",
+    "`PassRole` serve para entregar um papel a um serviço, e não para assumi-lo."
+   ],
+   [
+    "Criar na conta A uma cópia do papel `LeituraB` com o mesmo nome",
+    "Papéis pertencem a uma conta; a cópia não teria acesso à tabela da conta B."
+   ],
+   [
+    "Trocar `AssumeRole` por `GetSessionToken` com o ARN da conta B",
+    "`GetSessionToken` só gera sessão para o próprio usuário e não muda de conta."
+   ]
+  ],
+  "resolver": "Acesso entre contas precisa dos dois lados: identidade autorizada a assumir e papel que confia nela.",
+  "executar": [
+   "Na conta B, adicione o ARN do papel de execução em `Principal` da política de confiança.",
+   "Na conta A, permita `sts:AssumeRole` no ARN de `LeituraB`.",
+   "Teste com `aws sts assume-role --role-arn arn:aws:iam::CONTA_B:role/LeituraB --role-session-name teste`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Sua empresa oferece um serviço que assume papéis nas contas AWS dos clientes. Um cliente mal-intencionado poderia cadastrar no serviço o ARN do papel de outro cliente. Como evitar esse uso indevido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar um ID externo por cliente e exigi-lo na confiança do papel",
+    "A condição `sts:ExternalId` faz a chamada falhar quando o cliente do serviço não corresponde ao dono do papel."
+   ],
+   [
+    "Pedir a cada cliente que use um nome de papel difícil de adivinhar",
+    "Um ARN não é segredo; ocultá-lo não autentica ninguém."
+   ],
+   [
+    "Assumir os papéis dos clientes sempre com a duração mínima de sessão",
+    "Reduz o tempo, mas a sessão no papel errado ainda seria criada."
+   ],
+   [
+    "Exigir na confiança do papel que a chamada venha com MFA",
+    "O serviço chama sem uma pessoa presente, e a MFA não distingue os clientes."
+   ]
+  ],
+  "resolver": "É o problema do representante confuso entre terceiros. O ID externo, gerado pelo serviço e único por cliente, amarra o pedido ao dono do papel.",
+  "executar": [
+   "Na confiança do papel do cliente, use `StringEquals` com `sts:ExternalId`.",
+   "No serviço, chame `aws sts assume-role --role-arn ARN --role-session-name svc --external-id ID_DO_CLIENTE`.",
+   "Repita com o ID de outro cliente e confirme o AccessDenied."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um processo assume o papel `Central` e, com essas credenciais, assume o papel `Lote`, cuja duração máxima é de 12 horas. A segunda chamada falha ao pedir `DurationSeconds` de 4 horas. Por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O encadeamento de papéis limita a sessão a uma hora",
+    "Quando um papel assume outro, a duração máxima é de 1 hora, seja qual for a configuração do papel."
+   ],
+   [
+    "O papel `Lote` precisa de MFA para sessões acima de uma hora",
+    "Não existe essa exigência; MFA só é pedida se a política de confiança determinar."
+   ],
+   [
+    "O papel `Central` precisa da mesma duração máxima do `Lote`",
+    "Igualar as durações não remove o limite do encadeamento."
+   ],
+   [
+    "O parâmetro só aceita valores de até 3.600 em `AssumeRole`",
+    "Sem encadeamento, o valor pode ir até a duração máxima do papel, de até 12 horas."
+   ]
+  ],
+  "resolver": "A pista é um papel assumindo outro. Para sessões longas, é preciso assumir o papel final sem encadear ou renovar a sessão.",
+  "executar": [
+   "Confira a origem com `aws sts get-caller-identity`.",
+   "Peça `--duration-seconds 3600` na segunda chamada.",
+   "Use o provedor de credenciais `AssumeRole` do SDK, que renova a sessão antes de vencer."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um papel único é assumido por serviços de vários projetos. Cada sessão só deve acessar recursos cuja tag `projeto` seja igual ao projeto informado ao assumir o papel, sem criar novas políticas quando surgir um projeto. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tags de sessão comparadas com `aws:PrincipalTag` na política",
+    "A sessão leva a tag, e a política compara `aws:ResourceTag/projeto` com `aws:PrincipalTag/projeto`."
+   ],
+   [
+    "Um papel por projeto, com o ARN de cada recurso na política",
+    "Exige novos papéis e novas políticas a cada projeto."
+   ],
+   [
+    "O nome da sessão comparado com o nome do recurso no código",
+    "A checagem ficaria no código e não seria imposta pelo IAM."
+   ],
+   [
+    "Um ID externo por projeto exigido na confiança do papel",
+    "Controla quem assume o papel e não o que a sessão acessa depois."
+   ]
+  ],
+  "resolver": "Permissão que se adapta a atributos, sem política nova, é ABAC. O valor chega à sessão pelas tags.",
+  "executar": [
+   "Na confiança do papel, permita também `sts:TagSession`.",
+   "Assuma com `aws sts assume-role --role-arn ARN --role-session-name s1 --tags Key=projeto,Value=alfa`.",
+   "Tente acessar um recurso com `projeto=beta` e confirme a negação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma desenvolvedora pode criar funções Lambda, mas a criação falha com a mensagem de que ela não está autorizada a executar `iam:PassRole` no papel de execução escolhido. Qual correção segue o menor privilégio?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Permitir `iam:PassRole` só no ARN do papel, com `iam:PassedToService` do Lambda",
+    "Limita qual papel ela pode entregar e a qual serviço."
+   ],
+   [
+    "Permitir `iam:PassRole` em todos os recursos da conta, com exigência de MFA no console",
+    "Ela poderia entregar ao Lambda um papel de administrador e ampliar o próprio acesso."
+   ],
+   [
+    "Permitir `sts:AssumeRole` no papel para a desenvolvedora",
+    "Assumir o papel é outra ação; a criação da função continuaria falhando."
+   ],
+   [
+    "Adicionar a desenvolvedora à política de confiança do papel",
+    "A confiança já precisa citar o serviço Lambda; incluir a pessoa não concede `PassRole`."
+   ]
+  ],
+  "resolver": "Entregar um papel a um serviço exige `iam:PassRole`. Restringir papel e serviço evita escalada de privilégio.",
+  "executar": [
+   "Adicione a instrução com `Resource` igual ao ARN do papel.",
+   "Inclua a condição `StringEquals` com `iam:PassedToService` igual a `lambda.amazonaws.com`.",
+   "Repita `aws lambda create-function` e confirme que outro papel é recusado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um serviço assume o papel `Relatorios`, que lê um bucket inteiro, e entrega credenciais temporárias a processos de clientes. Cada credencial deve alcançar apenas o prefixo do cliente atendido, definido na hora. A equipe não quer criar papéis nem alterar a política de `Relatorios`. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Passar em `AssumeRole` uma política de sessão restrita ao prefixo do cliente",
+    "A permissão efetiva é a interseção entre a política do papel e a da sessão."
+   ],
+   [
+    "Passar em `AssumeRole` um ID externo com o prefixo do cliente atendido",
+    "O ID externo é conferido na confiança do papel e não reduz permissões."
+   ],
+   [
+    "Passar em `AssumeRole` um nome de sessão igual ao prefixo do cliente",
+    "O nome identifica a sessão nos registros, mas sozinho não limita o acesso."
+   ],
+   [
+    "Passar em `AssumeRole` a duração mínima de sessão para cada cliente",
+    "Encurta a validade, e a credencial ainda leria o bucket inteiro."
+   ]
+  ],
+  "resolver": "É preciso reduzir permissões no momento da emissão, sem mexer no papel. Essa é a função da política de sessão, que só restringe e nunca amplia.",
+  "executar": [
+   "Monte um JSON que permita `s3:GetObject` em `arn:aws:s3:::BUCKET/CLIENTE/*`.",
+   "Execute `aws sts assume-role --role-arn ARN_DO_PAPEL --role-session-name CLIENTE --policy file://sessao.json`.",
+   "Com as credenciais recebidas, confirme que outro prefixo retorna AccessDenied."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Desenvolvedores precisam criar papéis do IAM para as próprias funções Lambda, mas nenhum papel criado por eles pode passar de um conjunto definido de permissões. Qual controle usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Exigir uma permissions boundary em cada `iam:CreateRole`",
+    "A condição `iam:PermissionsBoundary` obriga a incluir o teto, que limita qualquer política anexada depois."
+   ],
+   [
+    "Permitir só `iam:AttachRolePolicy` com políticas gerenciadas pela AWS",
+    "Entre elas está `AdministratorAccess`, o que não impõe teto algum."
+   ],
+   [
+    "Definir uma duração máxima curta para as sessões dos papéis criados",
+    "Duração não reduz as permissões da sessão."
+   ],
+   [
+    "Revisar os papéis uma vez por semana com o IAM Access Analyzer",
+    "A revisão é posterior, e o papel excessivo já poderia ter sido usado."
+   ]
+  ],
+  "resolver": "Delegar criação de papéis com teto garantido é o caso de uso da permissions boundary imposta por condição.",
+  "executar": [
+   "Crie a política gerenciada `LimiteDev` com o teto permitido.",
+   "Na política dos desenvolvedores, permita `iam:CreateRole` só com `iam:PermissionsBoundary` igual ao ARN de `LimiteDev`.",
+   "Tente criar um papel sem `--permissions-boundary` e confirme a negação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela do DynamoDB usa o ID do usuário como chave de partição. Usuários federados acessam a tabela direto, com credenciais temporárias. Como garantir pelo IAM que cada um leia só os próprios itens?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Condição `dynamodb:LeadingKeys` com a variável do ID do usuário",
+    "A chave de condição restringe o acesso aos itens cuja chave de partição tem aquele valor."
+   ],
+   [
+    "Condição `dynamodb:Attributes` com o nome do atributo do usuário",
+    "Limita quais atributos são lidos, e não quais itens."
+   ],
+   [
+    "Uma `FilterExpression` obrigatória nas consultas feitas pelo aplicativo",
+    "O filtro é opcional no cliente e pode ser omitido por quem tem as credenciais."
+   ],
+   [
+    "Um índice secundário global para cada usuário com projeção própria",
+    "Há limite de índices por tabela, e o índice não separa itens por usuário."
+   ]
+  ],
+  "resolver": "Controle em nível de item, imposto pelo IAM, usa `LeadingKeys` combinado com `ForAllValues:StringEquals` e uma variável de política.",
+  "executar": [
+   "Escreva a condição com `${cognito-identity.amazonaws.com:sub}` ou a variável do seu provedor.",
+   "Permita só `GetItem`, `Query` e ações por chave; deixe `Scan` de fora.",
+   "Consulte com a chave de outro usuário e confirme o AccessDenied."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma função Lambda nova terá uma function URL com `AuthType` igual a `AWS_IAM`. Um papel da mesma conta deve chamá-la só pela URL. Quais permissões ele precisa na política de identidade? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "`lambda:InvokeFunctionUrl`",
+    "É a ação que autoriza chamar a URL da função."
+   ],
+   [
+    "`lambda:InvokeFunction`, com `lambda:InvokedViaFunctionUrl`",
+    "Function URLs novas também exigem esta ação; a condição impede outros modos de invocação."
+   ],
+   [
+    "`lambda:GetFunctionUrlConfig` no ARN da função",
+    "Só permite ler a configuração da URL, e não invocá-la."
+   ],
+   [
+    "`execute-api:Invoke` no ARN da função",
+    "É a ação de APIs do API Gateway, que não participa aqui."
+   ],
+   [
+    "`lambda:AddPermission` no ARN da função",
+    "Permite alterar a política da função; dar isso a quem só invoca é excessivo."
+   ]
+  ],
+  "resolver": "Desde outubro de 2025, function URLs novas exigem as duas ações de invocação. A condição mantém o uso restrito à URL.",
+  "executar": [
+   "Crie a URL: `aws lambda create-function-url-config --function-name FUNCAO --auth-type AWS_IAM`.",
+   "Adicione as duas ações ao papel, com `Bool` em `lambda:InvokedViaFunctionUrl` na segunda.",
+   "Chame a URL com assinatura SigV4 e depois tente `aws lambda invoke`, que deve ser negado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma chamada a `ec2:RunInstances` falha com uma longa mensagem de autorização codificada. O desenvolvedor precisa saber qual ação, recurso e condição causaram a negação. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `aws sts decode-authorization-message` com a mensagem recebida",
+    "O STS devolve o detalhe da decisão a quem tem `sts:DecodeAuthorizationMessage`."
+   ],
+   [
+    "Decodificar a mensagem de Base64 em um editor local",
+    "O conteúdo é codificado pela AWS e não é um simples Base64 legível."
+   ],
+   [
+    "Usar `aws kms decrypt` com a chave padrão do EC2",
+    "A mensagem não é um texto cifrado de uma chave do KMS da conta."
+   ],
+   [
+    "Repetir a chamada com `--dry-run` até a mensagem ficar legível",
+    "O dry run testa a permissão e devolve o mesmo tipo de mensagem codificada."
+   ]
+  ],
+  "resolver": "A mensagem vem codificada porque pode expor detalhes de políticas. O STS tem uma operação própria para lê-la.",
+  "executar": [
+   "Peça a permissão `sts:DecodeAuthorizationMessage`.",
+   "Rode `aws sts decode-authorization-message --encoded-message MENSAGEM --query DecodedMessage --output text`.",
+   "Procure `explicitDeny`, `action` e `resource` no JSON e ajuste a política."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um papel de aplicação funciona há três meses com permissões amplas. A equipe quer trocá-las por uma política com apenas as ações realmente usadas, sem levantar tudo à mão. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A geração de políticas do IAM Access Analyzer a partir do CloudTrail",
+    "Ele analisa a atividade registrada do papel e propõe uma política com as ações usadas."
+   ],
+   [
+    "O simulador de políticas do IAM com a política atual do papel da aplicação",
+    "Mostra se uma ação seria permitida, mas não descobre o que a aplicação usa."
+   ],
+   [
+    "O relatório de credenciais do IAM da conta de produção",
+    "Lista usuários, chaves e MFA; não traz ações usadas por papéis."
+   ],
+   [
+    "A análise de acesso externo do IAM Access Analyzer",
+    "Aponta recursos compartilhados fora da conta, e não uso de permissões por papel."
+   ]
+  ],
+  "resolver": "Reduzir permissões com base no uso real pede a geração de política a partir dos eventos do CloudTrail.",
+  "executar": [
+   "No IAM, abra o papel e escolha Generate policy based on CloudTrail events.",
+   "Informe a trilha e o período de análise, de até 90 dias.",
+   "Revise a proposta, complete os ARNs dos recursos e teste em homologação antes de trocar."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um código chama `AssumeRole`, copia `AccessKeyId` e `SecretAccessKey` da resposta e cria um cliente do S3 com os dois valores. As chamadas falham com credencial inválida. O que está faltando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Informar também o `SessionToken` devolvido pelo STS",
+    "Credenciais temporárias só são válidas com os três valores juntos."
+   ],
+   [
+    "Esperar a propagação da nova chave de acesso no IAM",
+    "Credenciais do STS valem de imediato; a espera se aplica a chaves recém-criadas no IAM."
+   ],
+   [
+    "Informar também o ARN do papel ao criar o cliente do S3",
+    "O cliente não usa o ARN; a identidade já está nas credenciais."
+   ],
+   [
+    "Ativar a chave com `UpdateAccessKey` antes do primeiro uso",
+    "Essa ação só vale para chaves de usuários do IAM."
+   ]
+  ],
+  "resolver": "Chaves temporárias começam com `ASIA` e exigem o token de sessão na assinatura.",
+  "executar": [
+   "Passe `aws_session_token` ao criar o cliente (boto3) ou exporte `AWS_SESSION_TOKEN`.",
+   "Melhor ainda, use o provedor de credenciais `AssumeRole` do SDK, que cuida dos três valores e da renovação.",
+   "Confira com `aws sts get-caller-identity`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um back-end em contêiner recebe tokens de acesso de um user pool do Cognito. Além de verificar a assinatura com as chaves públicas do user pool, quais verificações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Conferir o emissor e a data de expiração do token",
+    "`iss` garante que o token veio daquele user pool, e `exp`, que ainda vale."
+   ],
+   [
+    "Conferir `client_id` e se `token_use` é `access`",
+    "Evita aceitar tokens de outro aplicativo ou um ID token no lugar do access token."
+   ],
+   [
+    "Descriptografar o conteúdo do token com uma chave do KMS",
+    "O JWT do Cognito é assinado, não cifrado, e a chave privada fica com o serviço."
+   ],
+   [
+    "Consultar a senha do usuário no user pool a cada chamada",
+    "Senhas não podem ser lidas, e o token já é a prova da autenticação."
+   ],
+   [
+    "Conferir se o token veio no corpo em vez de no cabeçalho",
+    "O lugar em que o token viaja não prova autenticidade; o padrão é o cabeçalho."
+   ]
+  ],
+  "resolver": "Assinatura válida só prova a origem criptográfica. É preciso checar emissor, validade, cliente e tipo do token.",
+  "executar": [
+   "Baixe as chaves em `https://cognito-idp.REGIAO.amazonaws.com/POOL_ID/.well-known/jwks.json` e guarde em cache.",
+   "Use a biblioteca `aws-jwt-verify` com `userPoolId`, `clientId` e `tokenUse: 'access'`.",
+   "Teste com token expirado, de outro app client e um ID token: todos devem ser recusados."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação precisa cifrar arquivos de 50 MB no próprio servidor, usando uma chave do AWS KMS, antes de gravá-los em disco. Qual sequência está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Chamar `GenerateDataKey`, cifrar localmente e guardar a chave de dados cifrada junto do arquivo",
+    "É a criptografia de envelope: o arquivo não vai ao KMS, e a chave em texto claro é descartada."
+   ],
+   [
+    "Chamar `Encrypt` com o arquivo inteiro e guardar o texto cifrado que o KMS devolve",
+    "`Encrypt` aceita no máximo 4.096 bytes por chamada em chaves simétricas."
+   ],
+   [
+    "Chamar `GenerateDataKey`, cifrar localmente e guardar a chave de dados em texto claro no disco",
+    "Quem tiver acesso ao disco leria a chave e abriria todos os arquivos."
+   ],
+   [
+    "Exportar o material da chave do KMS e cifrar localmente com ele em cada servidor",
+    "O material de chaves simétricas do KMS não pode ser exportado."
+   ]
+  ],
+  "resolver": "Dado grande não vai ao KMS. O KMS protege a chave de dados, e ela protege o arquivo.",
+  "executar": [
+   "Rode `aws kms generate-data-key --key-id alias/app --key-spec AES_256`.",
+   "Cifre com `Plaintext` e apague-o da memória; grave `CiphertextBlob` com o arquivo.",
+   "Para abrir, chame `aws kms decrypt --ciphertext-blob fileb://chave.cifrada`. O AWS Encryption SDK faz todo o ciclo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um componente cria com antecedência chaves de dados cifradas, que outro componente usará depois. O primeiro nunca deve ter contato com a chave em texto claro. Qual operação do KMS ele deve chamar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`GenerateDataKeyWithoutPlaintext`",
+    "Devolve só a cópia cifrada da chave de dados, que o outro componente abre com `Decrypt`."
+   ],
+   [
+    "`GenerateDataKey`, descartando o campo `Plaintext`",
+    "A chave em texto claro chega à memória do componente, o que se quer evitar."
+   ],
+   [
+    "`CreateKey`, com uma chave nova para cada arquivo",
+    "Cria chaves do KMS, cobradas uma a uma, e não chaves de dados."
+   ],
+   [
+    "`GenerateRandom`, seguido de `Encrypt`",
+    "O valor aleatório volta em texto claro para o componente antes de ser cifrado."
+   ]
+  ],
+  "resolver": "O separador é não ver o texto claro. Só uma das operações de geração devolve apenas o valor cifrado.",
+  "executar": [
+   "Rode `aws kms generate-data-key-without-plaintext --key-id alias/app --key-spec AES_256`.",
+   "Dê ao primeiro componente só essa permissão, sem `kms:Decrypt`.",
+   "No segundo, use `kms:Decrypt` no momento de cifrar os dados."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um serviço cifra dados com `Encrypt` informando o contexto de criptografia `{\"cliente\":\"42\"}`. Outro serviço, com permissão na mesma chave, recebe `InvalidCiphertextException` ao chamar `Decrypt`. Qual é a causa provável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O contexto de criptografia não foi repetido na chamada de `Decrypt`",
+    "O contexto é dado autenticado adicional; precisa ser idêntico para decifrar."
+   ],
+   [
+    "A chave foi rotacionada depois que os dados foram cifrados",
+    "O KMS guarda o material antigo e escolhe sozinho a versão certa."
+   ],
+   [
+    "O contexto precisa ser enviado cifrado com a mesma chave",
+    "O contexto não é secreto e vai em texto claro; aparece até no CloudTrail."
+   ],
+   [
+    "O serviço que decifra precisa de `kms:Encrypt` além de `kms:Decrypt`",
+    "Falta de permissão geraria AccessDenied, e `Encrypt` não é necessário para decifrar."
+   ]
+  ],
+  "resolver": "O erro fala do texto cifrado, não de acesso. Contexto ausente ou diferente produz exatamente essa falha.",
+  "executar": [
+   "Chame `aws kms decrypt --ciphertext-blob fileb://dado --encryption-context cliente=42`.",
+   "Registre no código o contexto usado, sem dados sigilosos.",
+   "Exija o contexto na política da chave com `kms:EncryptionContext:cliente`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Objetos no S3 devem ser cifrados em repouso com uma chave cujo uso apareça no CloudTrail e cujo acesso possa ser cortado pela empresa a qualquer momento, sem mudar a aplicação que lê. Qual opção escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "SSE-KMS com chave gerenciada pelo cliente",
+    "A empresa controla a política da chave, pode desativá-la e vê cada uso no CloudTrail."
+   ],
+   [
+    "SSE-S3 com a chave gerenciada pelo Amazon S3",
+    "Cifra por padrão, mas não há política de chave nem registro de uso para auditar."
+   ],
+   [
+    "SSE-KMS com a chave gerenciada pela AWS `aws/s3`",
+    "O uso aparece no CloudTrail, mas a política da chave não pode ser alterada pela empresa."
+   ],
+   [
+    "Criptografia no cliente com uma chave guardada na aplicação",
+    "Exigiria mudar a aplicação que lê e não deixa registro de uso no CloudTrail."
+   ]
+  ],
+  "resolver": "Auditar e revogar por conta própria pede controle da política da chave: só a chave gerenciada pelo cliente oferece.",
+  "executar": [
+   "Crie a chave: `aws kms create-key --description s3-dados`.",
+   "Defina-a como padrão do bucket em Properties > Default encryption.",
+   "Dê `kms:Decrypt` ao papel da aplicação e procure eventos `Decrypt` no CloudTrail."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um bucket com SSE-KMS recebe milhões de objetos pequenos por hora. O custo de requisições ao KMS subiu e surgiram erros de limitação do serviço. A chave gerenciada pelo cliente deve ser mantida. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a S3 Bucket Key no bucket",
+    "O S3 usa uma chave de curta duração no nível do bucket e reduz muito as chamadas ao KMS."
+   ],
+   [
+    "Mudar a criptografia padrão para SSE-S3",
+    "Elimina as chamadas ao KMS, mas abandona a chave gerenciada pelo cliente."
+   ],
+   [
+    "Criar uma chave do KMS para cada prefixo",
+    "A cota de requisições é da conta na Região; mais chaves não aliviam o limite."
+   ],
+   [
+    "Aumentar o período de rotação da chave",
+    "A rotação não altera quantas chamadas são feitas por objeto."
+   ]
+  ],
+  "resolver": "Muitos objetos com SSE-KMS geram uma chamada por objeto. A Bucket Key reduz esse tráfego sem trocar a chave.",
+  "executar": [
+   "Ative em Properties > Default encryption > Bucket Key.",
+   "Ela vale para objetos novos; para os antigos, faça cópia sobre eles mesmos com S3 Batch Operations.",
+   "Acompanhe a queda de eventos do KMS no CloudTrail e no custo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um papel tem `s3:PutObject` em um bucket que usa SSE-KMS com chave gerenciada pelo cliente. Uploads simples e multipart devem funcionar para esse papel. Quais permissões na chave são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "`kms:GenerateDataKey`",
+    "O S3 pede uma chave de dados em nome de quem envia o objeto."
+   ],
+   [
+    "`kms:Decrypt`",
+    "No multipart, o S3 precisa decifrar as partes já enviadas para concluir o objeto."
+   ],
+   [
+    "`kms:CreateGrant`",
+    "Usada por serviços como o EBS para delegar acesso; o upload ao S3 não a exige."
+   ],
+   [
+    "`kms:PutKeyPolicy`",
+    "Permite alterar a política da chave, tarefa administrativa que não cabe à aplicação."
+   ],
+   [
+    "`kms:ReEncryptFrom`",
+    "Serve para trocar um texto cifrado de chave, o que não ocorre no upload."
+   ]
+  ],
+  "resolver": "Upload simples só gera chave de dados. O multipart acrescenta a leitura das partes, e por isso falha sem `Decrypt`.",
+  "executar": [
+   "Adicione as duas ações ao papel, limitadas ao ARN da chave.",
+   "Envie um arquivo de 1 MB e outro de 100 MB com `aws s3 cp`, que usa multipart nos grandes.",
+   "Se falhar só no grande, confira `kms:Decrypt`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma norma interna exige que nenhum acesso a um bucket S3 ocorra por HTTP sem criptografia, inclusive de clientes antigos fora do controle da equipe. Como impor isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Negar na política do bucket quando `aws:SecureTransport` for `false`",
+    "O S3 recusa qualquer requisição que não use TLS, venha de onde vier."
+   ],
+   [
+    "Ativar a criptografia padrão do bucket com uma chave do KMS gerenciada pelo cliente",
+    "Protege dados em repouso e não o transporte."
+   ],
+   [
+    "Configurar os SDKs da equipe para usar somente endpoints HTTPS",
+    "Não alcança os clientes que estão fora do controle da equipe."
+   ],
+   [
+    "Ativar o versionamento e o Object Lock nos objetos do bucket",
+    "Protegem contra alteração e exclusão, sem relação com o transporte."
+   ]
+  ],
+  "resolver": "Imposição do lado do servidor sobre o transporte se faz com um `Deny` na política do bucket.",
+  "executar": [
+   "Adicione `Deny` em `s3:*` no bucket e nos objetos, com `Bool` em `aws:SecureTransport` igual a `false`.",
+   "Teste com `curl http://BUCKET.s3.REGIAO.amazonaws.com/arquivo` e confirme o 403.",
+   "Repita com `https` para validar o acesso normal."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um sistema de saúde grava prontuários no DynamoDB. Alguns atributos devem ser cifrados antes de sair da aplicação, de modo que nem um administrador com leitura na tabela veja os valores. Qual abordagem usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criptografia no cliente com o AWS Database Encryption SDK",
+    "Cifra e assina atributos escolhidos na aplicação; a tabela só recebe texto cifrado."
+   ],
+   [
+    "Criptografia em repouso com chave do KMS gerenciada pelo cliente",
+    "O DynamoDB decifra na leitura para quem tem permissão, e o administrador veria os valores."
+   ],
+   [
+    "Conexão TLS por um VPC endpoint do tipo gateway",
+    "Protege o caminho de rede, e os valores ficam legíveis na tabela."
+   ],
+   [
+    "Uma projeção que esconda os atributos nas consultas da aplicação",
+    "Quem lê a tabela por outro caminho pede os atributos normalmente."
+   ]
+  ],
+  "resolver": "Cifrar antes de sair da aplicação é, por definição, criptografia no cliente. Criptografia em repouso é transparente para quem pode ler.",
+  "executar": [
+   "Adicione o AWS Database Encryption SDK for DynamoDB ao projeto e um keyring do KMS.",
+   "Marque cada atributo como cifrar e assinar, só assinar ou nenhum dos dois; chaves primárias não podem ser cifradas.",
+   "Leia o item com `aws dynamodb get-item --table-name TABELA --key file://chave.json` e confirme que os atributos estão cifrados."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação nova envia objetos com SSE-C (chaves fornecidas pelo cliente) a um bucket recém-criado. Os uploads retornam 403 AccessDenied, embora a política permita `s3:PutObject`. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Buckets novos vêm com SSE-C bloqueado, que precisa ser liberado de propósito",
+    "Desde abril de 2026, o padrão recusa gravações com SSE-C até mudar a configuração de criptografia."
+   ],
+   [
+    "O papel precisa de `kms:GenerateDataKey` na chave enviada no cabeçalho",
+    "SSE-C não usa o KMS; a chave vem na própria requisição."
+   ],
+   [
+    "O SSE-C só pode ser usado em buckets com Object Lock ativado",
+    "Não existe essa dependência entre os dois recursos."
+   ],
+   [
+    "O bucket precisa ter a chave do cliente cadastrada antes do upload",
+    "O S3 não armazena chaves de SSE-C; elas são enviadas em cada requisição."
+   ]
+  ],
+  "resolver": "Permissão correta e 403 apenas com SSE-C em bucket novo apontam para o bloqueio padrão. Antes de liberar, avalie se SSE-KMS atende.",
+  "executar": [
+   "Confira com `aws s3api get-bucket-encryption --bucket BUCKET`.",
+   "Se SSE-C for mesmo necessário, execute `aws s3api put-bucket-encryption --bucket BUCKET --server-side-encryption-configuration file://cifra.json`, com `\"BlockedEncryptionTypes\": {\"EncryptionType\": [\"NONE\"]}` na regra.",
+   "Caso contrário, altere a aplicação para `--server-side-encryption aws:kms`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma norma do setor pede que os objetos no S3 recebam duas camadas independentes de criptografia no servidor, com chaves do KMS e sem mudar o código que cifra os dados. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "DSSE-KMS como criptografia padrão do bucket",
+    "Aplica duas camadas de criptografia no lado do servidor, com chaves do KMS."
+   ],
+   [
+    "SSE-KMS com rotação automática anual da chave",
+    "A rotação troca o material da chave, mas a criptografia continua em uma camada."
+   ],
+   [
+    "SSE-S3 combinado com HTTPS obrigatório no bucket",
+    "HTTPS protege o trânsito; em repouso há só uma camada, e sem KMS."
+   ],
+   [
+    "SSE-KMS com uma chave multirregional replicada",
+    "Réplicas da chave servem a outras Regiões e não criam uma segunda camada."
+   ]
+  ],
+  "resolver": "Duas camadas no servidor é a definição do DSSE-KMS, criado para esse tipo de exigência.",
+  "executar": [
+   "Em Default encryption, escolha Dual-layer server-side encryption with AWS KMS keys.",
+   "Ou envie com `aws s3api put-object --bucket B --key K --body ARQ --server-side-encryption aws:kms:dsse --ssekms-key-id ARN`.",
+   "Confira com `aws s3api head-object --bucket B --key K`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma chave simétrica do KMS, gerenciada pelo cliente e com material gerado pelo KMS, precisa ser rotacionada a cada 180 dias. As aplicações não podem mudar, e dados antigos devem continuar legíveis. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a rotação automática com período de 180 dias",
+    "O ID e o ARN da chave não mudam, e o material antigo é mantido para decifrar."
+   ],
+   [
+    "Criar uma chave a cada 180 dias e apagar a anterior",
+    "Apagar a chave anterior torna ilegíveis os dados cifrados com ela."
+   ],
+   [
+    "Pedir uma rotação sob demanda por uma tarefa a cada 180 dias",
+    "Funciona, mas cria uma automação a manter, e há um limite de rotações sob demanda."
+   ],
+   [
+    "Cifrar de novo todos os dados com `ReEncrypt` a cada 180 dias",
+    "Não é exigido pela rotação e traria custo e risco desnecessários."
+   ]
+  ],
+  "resolver": "Período personalizado, sem mudança de código e com leitura do que é antigo: rotação automática nativa.",
+  "executar": [
+   "Rode `aws kms enable-key-rotation --key-id ID --rotation-period-in-days 180`.",
+   "Confira com `aws kms get-key-rotation-status --key-id ID`.",
+   "Decifre um dado antigo depois da rotação para validar."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação assina documentos com uma chave assimétrica do KMS e a referencia pelo alias `alias/assinatura`. É preciso trocar a chave todo ano, sem alterar o código. Como fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma nova chave e apontar o alias para ela, mantendo a anterior",
+    "Chaves assimétricas não têm rotação automática; a troca manual pelo alias não afeta o código."
+   ],
+   [
+    "Ativar a rotação automática de 365 dias na chave assimétrica",
+    "A rotação automática só existe para chaves simétricas de criptografia."
+   ],
+   [
+    "Iniciar uma rotação sob demanda na chave assimétrica todo ano",
+    "A rotação sob demanda também não é compatível com chaves assimétricas."
+   ],
+   [
+    "Importar um novo material para dentro da mesma chave assimétrica",
+    "Não se troca o material de uma chave assimétrica existente dessa forma."
+   ]
+  ],
+  "resolver": "Chave assimétrica exige rotação manual. O alias absorve a troca, e a chave antiga fica para verificar assinaturas antigas.",
+  "executar": [
+   "Crie: `aws kms create-key --key-usage SIGN_VERIFY --key-spec ECC_NIST_P256`.",
+   "Aponte: `aws kms update-alias --alias-name alias/assinatura --target-key-id NOVA_CHAVE`.",
+   "Guarde o ID da chave com cada assinatura e publique a nova chave pública."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A função na conta A precisa decifrar dados com uma chave do KMS gerenciada pelo cliente que pertence à conta B. Quais configurações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Na conta B, permitir a conta A ou o papel da função na política da chave",
+    "Sem essa permissão, nenhuma identidade externa usa a chave."
+   ],
+   [
+    "Na conta A, permitir `kms:Decrypt` no ARN da chave ao papel da função",
+    "A conta externa delega o acesso às próprias identidades pelo IAM."
+   ],
+   [
+    "Na conta A, criar um alias local que aponte para a chave da conta B",
+    "Um alias só pode apontar para chaves da mesma conta e Região."
+   ],
+   [
+    "Na conta B, compartilhar a chave gerenciada pela AWS do serviço",
+    "Chaves gerenciadas pela AWS não podem ser compartilhadas nem ter a política editada."
+   ],
+   [
+    "Na conta B, criar um usuário do IAM com o mesmo nome do papel",
+    "Nomes iguais não criam relação de confiança entre contas."
+   ]
+  ],
+  "resolver": "Uso de chave entre contas depende das duas pontas: política da chave e política do IAM de quem chama.",
+  "executar": [
+   "Edite a política da chave na conta B e inclua o ARN do papel da conta A.",
+   "Na conta A, permita `kms:Decrypt` no ARN completo da chave.",
+   "Teste com `aws kms decrypt --key-id ARN_DA_CHAVE --ciphertext-blob fileb://dado`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma chave do KMS só deve ser usada por um papel de aplicação quando a chamada vier por meio do Amazon S3, e nunca em chamadas diretas ao KMS. Como restringir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Condição `kms:ViaService` com o endereço do S3 na Região",
+    "A permissão só vale quando o S3 faz a chamada em nome do papel."
+   ],
+   [
+    "Condição `aws:SourceArn` com o ARN do bucket na política do papel",
+    "Essa chave trata de chamadas feitas por um principal de serviço, não pelo papel da aplicação."
+   ],
+   [
+    "Condição `kms:CallerAccount` com o número da conta do bucket",
+    "Restringe a conta de quem chama; chamadas diretas da mesma conta passariam."
+   ],
+   [
+    "Condição `aws:SecureTransport` igual a `true` na política da chave",
+    "Só exige TLS, que chamadas diretas ao KMS também usam."
+   ]
+  ],
+  "resolver": "Limitar o caminho pelo qual a chave é usada é a função de `kms:ViaService`.",
+  "executar": [
+   "Adicione `StringEquals` com `kms:ViaService` igual a `s3.REGIAO.amazonaws.com`.",
+   "Leia um objeto cifrado pelo S3 e confirme o sucesso.",
+   "Chame `aws kms decrypt` direto com o mesmo papel e confirme a negação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Parceiros sem conta na AWS precisam verificar, dentro dos próprios sistemas e sem acesso à rede, que um arquivo foi emitido pela sua empresa. A chave de assinatura não pode sair do KMS. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma chave assimétrica do KMS para assinar e a chave pública entregue aos parceiros",
+    "A chave privada nunca sai do KMS, e qualquer um verifica com a chave pública."
+   ],
+   [
+    "Uma chave HMAC do KMS para gerar o código e a operação `VerifyMac` aos parceiros",
+    "A verificação exigiria chamar o KMS, com credenciais da AWS e rede."
+   ],
+   [
+    "Uma chave simétrica do KMS para cifrar o arquivo e a chave enviada aos parceiros",
+    "O material não pode ser exportado, e cifrar não prova a autoria a terceiros."
+   ],
+   [
+    "Um hash SHA-256 do arquivo publicado junto dele no mesmo local de download",
+    "Quem alterar o arquivo pode trocar também o hash, que não identifica o emissor."
+   ]
+  ],
+  "resolver": "Verificação fora da AWS e sem rede exige um par de chaves: privada no KMS, pública distribuída.",
+  "executar": [
+   "Gere o resumo com `openssl dgst -sha256 -binary arquivo > hash.bin` e assine: `aws kms sign --key-id alias/assinatura --message fileb://hash.bin --message-type DIGEST --signing-algorithm ECDSA_SHA_256 --query Signature --output text | base64 --decode > assinatura.bin`.",
+   "Baixe a chave pública: `aws kms get-public-key --key-id alias/assinatura --query PublicKey --output text | base64 --decode > publica.der`.",
+   "Verifique com `openssl dgst -sha256 -verify publica.der -keyform DER -signature assinatura.bin arquivo`."
+  ]
+ }
+]

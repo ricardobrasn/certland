@@ -1,0 +1,382 @@
+{
+"1": {
+"r": "A",
+"problema": ""
+},
+"2": {
+"r": "B",
+"problema": ""
+},
+"3": {
+"r": "B",
+"problema": ""
+},
+"4": {
+"r": "A",
+"problema": ""
+},
+"5": {
+"r": "A",
+"problema": ""
+},
+"6": {
+"r": "DE",
+"problema": ""
+},
+"7": {
+"r": "C",
+"problema": ""
+},
+"8": {
+"r": "D",
+"problema": ""
+},
+"9": {
+"r": "A",
+"problema": ""
+},
+"10": {
+"r": "D",
+"problema": ""
+},
+"11": {
+"r": "C",
+"problema": ""
+},
+"12": {
+"r": "C",
+"problema": ""
+},
+"13": {
+"r": "BD",
+"problema": ""
+},
+"14": {
+"r": "D",
+"problema": ""
+},
+"15": {
+"r": "A",
+"problema": ""
+},
+"16": {
+"r": "D",
+"problema": ""
+},
+"17": {
+"r": "B",
+"problema": ""
+},
+"18": {
+"r": "BC",
+"problema": ""
+},
+"19": {
+"r": "B",
+"problema": ""
+},
+"20": {
+"r": "D",
+"problema": ""
+},
+"21": {
+"r": "D",
+"problema": ""
+},
+"22": {
+"r": "A",
+"problema": ""
+},
+"23": {
+"r": "A",
+"problema": ""
+},
+"24": {
+"r": "D",
+"problema": ""
+},
+"25": {
+"r": "B",
+"problema": ""
+},
+"26": {
+"r": "B",
+"problema": ""
+},
+"27": {
+"r": "BC",
+"problema": ""
+},
+"28": {
+"r": "C",
+"problema": ""
+},
+"29": {
+"r": "D",
+"problema": ""
+},
+"30": {
+"r": "C",
+"problema": ""
+},
+"31": {
+"r": "B",
+"problema": ""
+},
+"32": {
+"r": "B",
+"problema": ""
+},
+"33": {
+"r": "B",
+"problema": ""
+},
+"34": {
+"r": "B",
+"problema": ""
+},
+"35": {
+"r": "BE",
+"problema": ""
+},
+"36": {
+"r": "B",
+"problema": ""
+},
+"37": {
+"r": "B",
+"problema": ""
+},
+"38": {
+"r": "B",
+"problema": ""
+},
+"39": {
+"r": "D",
+"problema": ""
+},
+"40": {
+"r": "B",
+"problema": ""
+},
+"41": {
+"r": "A",
+"problema": ""
+},
+"42": {
+"r": "AB",
+"problema": ""
+},
+"43": {
+"r": "A",
+"problema": ""
+},
+"44": {
+"r": "B",
+"problema": ""
+},
+"45": {
+"r": "B",
+"problema": ""
+},
+"46": {
+"r": "B",
+"problema": ""
+},
+"47": {
+"r": "AB",
+"problema": ""
+},
+"48": {
+"r": "B",
+"problema": ""
+},
+"49": {
+"r": "C",
+"problema": ""
+},
+"50": {
+"r": "C",
+"problema": ""
+},
+"51": {
+"r": "B",
+"problema": ""
+},
+"52": {
+"r": "C",
+"problema": ""
+},
+"53": {
+"r": "D",
+"problema": ""
+},
+"54": {
+"r": "AD",
+"problema": ""
+},
+"55": {
+"r": "C",
+"problema": ""
+},
+"56": {
+"r": "AE",
+"problema": ""
+},
+"57": {
+"r": "A",
+"problema": ""
+},
+"58": {
+"r": "BD",
+"problema": ""
+},
+"59": {
+"r": "A",
+"problema": ""
+},
+"60": {
+"r": "A",
+"problema": ""
+},
+"61": {
+"r": "B",
+"problema": ""
+},
+"62": {
+"r": "C",
+"problema": ""
+},
+"63": {
+"r": "D",
+"problema": ""
+},
+"64": {
+"r": "C",
+"problema": ""
+},
+"65": {
+"r": "D",
+"problema": ""
+},
+"66": {
+"r": "A",
+"problema": ""
+},
+"67": {
+"r": "CD",
+"problema": ""
+},
+"68": {
+"r": "A",
+"problema": ""
+},
+"69": {
+"r": "C",
+"problema": ""
+},
+"70": {
+"r": "C",
+"problema": ""
+},
+"71": {
+"r": "AB",
+"problema": ""
+},
+"72": {
+"r": "D",
+"problema": ""
+},
+"73": {
+"r": "A",
+"problema": ""
+},
+"74": {
+"r": "A",
+"problema": ""
+},
+"75": {
+"r": "A",
+"problema": ""
+},
+"76": {
+"r": "C",
+"problema": ""
+},
+"77": {
+"r": "C",
+"problema": ""
+},
+"78": {
+"r": "A",
+"problema": ""
+},
+"79": {
+"r": "D",
+"problema": ""
+},
+"80": {
+"r": "B",
+"problema": ""
+},
+"81": {
+"r": "C",
+"problema": ""
+},
+"82": {
+"r": "B",
+"problema": ""
+},
+"83": {
+"r": "AE",
+"problema": ""
+},
+"84": {
+"r": "A",
+"problema": ""
+},
+"85": {
+"r": "B",
+"problema": "Gabarito defensável, mas nome desatualizado: a documentação atual chama o recurso de Observability Analytics (a flag da CLI continua --enable-analytics). Correção sugerida para B: \"Atualizar o bucket de logs para usar o Observability Analytics (antigo Log Analytics)\". Fonte: https://docs.cloud.google.com/logging/docs/log-analytics"
+},
+"86": {
+"r": "B",
+"problema": ""
+},
+"87": {
+"r": "B",
+"problema": ""
+},
+"88": {
+"r": "B",
+"problema": ""
+},
+"89": {
+"r": "A",
+"problema": ""
+},
+"90": {
+"r": "D",
+"problema": ""
+},
+"91": {
+"r": "D",
+"problema": ""
+},
+"92": {
+"r": "C",
+"problema": ""
+},
+"93": {
+"r": "D",
+"problema": ""
+},
+"94": {
+"r": "BD",
+"problema": ""
+},
+"95": {
+"r": "A",
+"problema": ""
+}
+}

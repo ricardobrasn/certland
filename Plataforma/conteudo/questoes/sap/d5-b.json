@@ -1,0 +1,793 @@
+[
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Por exigência de auditoria, uma organização precisa manter uma cópia dos novos eventos do CloudWatch Logs de 80 contas e três Regiões em uma única conta, também no CloudWatch Logs. A origem de cada evento deve ser identificável. Qual opção exige menos operação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra de centralização do CloudWatch Logs para a organização",
+    "Replica os eventos novos entre contas e Regiões e permite incluir conta e Região no nome do grupo de destino."
+   ],
+   [
+    "A observabilidade entre contas do CloudWatch, com a conta de auditoria como conta de monitoramento",
+    "Dá acesso de consulta aos dados na origem, dentro da mesma Região, sem criar uma cópia."
+   ],
+   [
+    "Tarefas diárias de exportação para o S3, importadas depois na conta de auditoria por uma função",
+    "Exige agendamento e código próprios e entrega os dados com atraso."
+   ],
+   [
+    "Um agente do CloudWatch em cada servidor, configurado para gravar os logs nas duas contas ao mesmo tempo",
+    "Não cobre serviços gerenciados, como o Lambda, e precisa ser mantido em cada servidor."
+   ]
+  ],
+  "resolver": "Diferencie 'consultar em um só lugar' de 'manter uma cópia'. A cópia entre contas e Regiões é a centralização; ela não traz os logs anteriores à regra.",
+  "executar": [
+   "Ative o acesso confiável do CloudWatch no Organizations.",
+   "No CloudWatch, abra Settings, Organization e escolha Configure rule.",
+   "Informe origem, Regiões e a conta de destino, com o padrão `/central/${source.accountId}/${source.region}${source.logGroup}`.",
+   "Crie um alarme sobre `CentralizationError`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Uma empresa precisa guardar os logs do CloudWatch de 60 contas por sete anos, em uma conta central e com o menor custo de armazenamento. Os dados devem chegar em minutos e quase nunca serão lidos. O que implementar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um destino de logs na conta central, ligado a um stream do Amazon Data Firehose que grava no S3 e recebe as assinaturas das contas",
+    "Filtros de assinatura enviam os eventos quase em tempo real entre contas, sem servidores."
+   ],
+   [
+    "Uma regra de ciclo de vida no bucket para o S3 Glacier Deep Archive, com expiração após sete anos",
+    "É a classe de menor custo para retenção longa com leitura rara."
+   ],
+   [
+    "Uma retenção de sete anos em cada grupo de logs de origem, com réplica em outra Região",
+    "Mantém os dados nas contas de origem e custa mais que o arquivamento no S3."
+   ],
+   [
+    "Um domínio do Amazon OpenSearch Service na conta central, com os índices em nós de dados do tipo hot",
+    "É voltado à busca frequente e tem custo contínuo de cluster."
+   ],
+   [
+    "Um volume do EBS na conta central, com um servidor que lê os logs pela API a cada hora",
+    "Acrescenta um servidor para operar e não cumpre o prazo de minutos."
+   ]
+  ],
+  "resolver": "Divida em transporte e armazenamento. O transporte entre contas usa assinatura e destino; a retenção rara e longa pede arquivamento no S3 por ciclo de vida.",
+  "executar": [
+   "Na conta central, crie o stream do Firehose com destino S3.",
+   "Crie o destino com `aws logs put-destination` e a política que aceite `aws:PrincipalOrgID`.",
+   "Nas contas de origem, crie a assinatura em nível de conta com `put-account-policy`, por StackSets.",
+   "Configure o ciclo de vida do bucket e reduza a retenção na origem."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Pods de um cluster do Amazon EKS reiniciam sem motivo claro. A equipe precisa de métricas por pod e contêiner, do plano de controle e painéis prontos no CloudWatch, sem operar servidores de monitoramento. O que implantar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O complemento CloudWatch Observability do EKS, com o Container Insights de observabilidade aprimorada",
+    "Instala os agentes como add-on gerenciado e entrega métricas até o nível do contêiner, com painéis."
+   ],
+   [
+    "Um servidor Prometheus com Grafana no próprio cluster, instalado por Helm e com volumes persistentes do EBS",
+    "Atende às métricas, mas a equipe teria de operar e atualizar a pilha."
+   ],
+   [
+    "O monitoramento detalhado do EC2 nos nós do cluster, com um painel do CloudWatch por grupo de nós",
+    "Mostra as instâncias, sem visão de pods e contêineres."
+   ],
+   [
+    "Os logs do plano de controle do EKS no CloudWatch Logs, com consultas salvas do Logs Insights para a equipe",
+    "Ajudam a investigar a API do Kubernetes, sem trazer uso de recursos dos contêineres."
+   ]
+  ],
+  "resolver": "A combinação de nível de contêiner, painéis prontos e nenhuma pilha própria aponta para o Container Insights, instalado pelo complemento do EKS.",
+  "executar": [
+   "Associe um papel com `CloudWatchAgentServerPolicy` por EKS Pod Identity.",
+   "Instale com `aws eks create-addon --addon-name amazon-cloudwatch-observability`.",
+   "Em CloudWatch, Container Insights, ordene os contêineres por reinícios e memória.",
+   "Compare o uso de memória com o limite definido no pod."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "O suporte recebe reclamações com o número do pedido, mas quase nunca acha o trace no X-Ray, porque a amostragem é de 5%. A empresa quer pesquisar os spans de qualquer transação por atributos de negócio, sem pagar pela indexação de todos os traces. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o CloudWatch Transaction Search, enviar 100% dos spans e indexar só uma parte deles",
+    "Todos os spans ficam pesquisáveis no CloudWatch Logs, e apenas o percentual escolhido vira resumo de trace."
+   ],
+   [
+    "Elevar a amostragem do X-Ray para 100% em todos os serviços e pesquisar com expressões de filtro por anotação",
+    "Encontraria os traces, porém com o custo de registrar e indexar todos eles no X-Ray."
+   ],
+   [
+    "Registrar o número do pedido em uma dimensão de métrica personalizada do CloudWatch para cada transação",
+    "Cria uma métrica por pedido, com custo alto e sem o caminho da requisição."
+   ],
+   [
+    "Criar uma regra de amostragem do X-Ray com reservatório maior para a rota de pedidos no horário comercial",
+    "Aumenta a chance de achar o trace, sem garantir cobertura de todas as transações."
+   ]
+  ],
+  "resolver": "O requisito separa captura de indexação: capturar tudo, indexar pouco. É assim que o Transaction Search funciona, com os spans no grupo de logs `aws/spans`.",
+  "executar": [
+   "No CloudWatch, abra Settings, X-Ray traces, Transaction Search e ative o recurso.",
+   "Defina o percentual de spans indexados.",
+   "Na aplicação, envie 100% dos spans e adicione o número do pedido como atributo.",
+   "Pesquise em Application Signals, Transaction Search pelo atributo do pedido."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Um agente de IA instrumentado com OpenTelemetry está em produção. Não há erros técnicos, mas o time suspeita que ele às vezes escolhe a ferramenta errada ou não cumpre o objetivo do usuário. Ele quer pontuar continuamente uma amostra das sessões reais e receber alarmes. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma avaliação on-line do AgentCore Evaluations, com amostragem e avaliadores de ferramenta e de objetivo",
+    "Lê os traces da produção, pontua a amostra com avaliadores e publica os resultados no CloudWatch."
+   ],
+   [
+    "Um painel do CloudWatch com latência, tokens e erros das chamadas ao modelo feitas pelo agente, com alarme em cada métrica",
+    "Essas métricas são operacionais e não medem se a decisão do agente foi correta."
+   ],
+   [
+    "Um teste manual mensal, em que especialistas repetem as mesmas vinte perguntas e anotam os resultados",
+    "Não é contínuo nem usa as sessões reais."
+   ],
+   [
+    "Um guardrail do Amazon Bedrock com temas negados e filtros de conteúdo no nível mais rigoroso disponível",
+    "Bloqueia conteúdo indesejado, sem avaliar a escolha de ferramentas ou o sucesso da tarefa."
+   ]
+  ],
+  "resolver": "O sintoma é de qualidade de decisão, não de infraestrutura. 'Continuamente' sobre sessões reais indica avaliação on-line a partir dos traces.",
+  "executar": [
+   "Confirme que os traces do agente chegam ao CloudWatch.",
+   "No AgentCore, abra Evaluations e crie uma configuração on-line com a origem dos dados.",
+   "Escolha o percentual de amostragem e avaliadores como `Builtin.ToolSelectionAccuracy` e `Builtin.GoalSuccessRate`.",
+   "Crie alarmes do CloudWatch sobre as pontuações."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Um agente de IA hospedado no AgentCore Runtime leva até 40 segundos para responder. A equipe precisa descobrir, dentro de cada sessão, quanto tempo e quantos tokens gastam as chamadas ao modelo, às ferramentas e à memória. O que oferece essa visão com menor esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AgentCore Observability, com os traces e spans de cada sessão no CloudWatch",
+    "Decompõe a sessão em etapas instrumentadas com OpenTelemetry, com duração e uso de tokens."
+   ],
+   [
+    "AWS CloudTrail, com eventos de dados e consulta dos horários de cada chamada",
+    "Registra chamadas de API para auditoria, sem ligar as etapas de uma sessão nem os tokens."
+   ],
+   [
+    "VPC Flow Logs nas interfaces do agente, com análise de duração das conexões",
+    "Mostra fluxos de rede, sem relação com as etapas do raciocínio."
+   ],
+   [
+    "AWS Cost Explorer, com filtro pelo serviço Bedrock e agrupamento por tipo de uso",
+    "Apresenta gasto agregado, não o tempo de cada etapa."
+   ]
+  ],
+  "resolver": "A pergunta 'onde o tempo foi gasto em cada sessão' é respondida por rastreamento distribuído. Para agentes, o AgentCore já fornece painéis de sessões, traces e spans.",
+  "executar": [
+   "Ative o Transaction Search do CloudWatch uma vez na conta.",
+   "Inclua `aws-opentelemetry-distro` nas dependências do agente e reimplante.",
+   "Abra CloudWatch, GenAI Observability, Bedrock AgentCore.",
+   "Ordene os spans da sessão por duração e ataque o maior."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Uma rotina noturna publica a métrica `LoteConcluido` com valor 1 quando termina. Na semana passada, a rotina nem chegou a iniciar, e o alarme ficou em `INSUFFICIENT_DATA`, sem avisar ninguém. Como fazer o alarme cobrir esse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tratar dados ausentes como violação do limite no alarme",
+    "A falta do ponto esperado passa a contar como falha e leva o alarme a `ALARM`."
+   ],
+   [
+    "Reduzir o período do alarme para um minuto, para que a falta da métrica seja percebida antes",
+    "Com uma publicação por noite, quase todos os períodos ficariam sem dados e o estado seria o mesmo."
+   ],
+   [
+    "Trocar o alarme por um de detecção de anomalias com a faixa mais estreita possível",
+    "Também depende de haver pontos para comparar com a faixa esperada."
+   ],
+   [
+    "Publicar o valor 0 na métrica dentro do bloco de tratamento de exceções da rotina",
+    "Cobre erros durante a execução, mas não a rotina que nunca começou."
+   ]
+  ],
+  "resolver": "O sinal de falha é a ausência de dados. A configuração de dados ausentes do alarme define se isso significa normalidade ou violação.",
+  "executar": [
+   "Edite o alarme com período de um dia, estatística Sum e limite menor que 1.",
+   "Defina Missing data treatment como bad, ou `--treat-missing-data breaching` na CLI.",
+   "Associe um tópico do SNS ao estado `ALARM`.",
+   "Desative a rotina por uma noite em homologação e confirme o aviso."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Um alarme de latência avalia um único período de um minuto e dispara várias vezes ao dia por picos isolados que se resolvem sozinhos. Problemas reais duram ao menos cinco minutos, às vezes com um minuto bom no meio. Qual ajuste reduz o ruído sem esconder os problemas reais?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Exigir quatro de cinco períodos de um minuto acima do limite",
+    "Pede persistência, elimina picos isolados e tolera um minuto bom na janela."
+   ],
+   [
+    "Exigir cinco períodos seguidos de um minuto acima do limite",
+    "Um único minuto bom no meio do incidente reiniciaria a contagem e esconderia o problema."
+   ],
+   [
+    "Usar a média de uma hora como período do alarme",
+    "Dilui incidentes de poucos minutos e atrasa muito o aviso."
+   ],
+   [
+    "Dobrar o limite de latência que faz o alarme disparar",
+    "Passa a ignorar degradações reais que fiquem abaixo do limite novo."
+   ]
+  ],
+  "resolver": "Observe o detalhe do minuto bom no meio do incidente. Ele descarta períodos consecutivos e aponta para o alarme do tipo M de N.",
+  "executar": [
+   "Abra o alarme e escolha Edit.",
+   "Em Additional configuration, defina Datapoints to alarm como 4 de 5.",
+   "Use um percentil, como p99, em vez da média.",
+   "Compare o histórico do alarme antes e depois por uma semana."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Uma empresa usa uma plataforma de observabilidade de terceiros, que coleta métricas do CloudWatch de 40 contas chamando `GetMetricData`. A coleta chega com atraso de vários minutos e sofre limitação de requisições. Como entregar as métricas quase em tempo real, de forma escalável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar CloudWatch metric streams que enviam as métricas pelo Amazon Data Firehose",
+    "O CloudWatch passa a enviar as métricas continuamente, sem chamadas de consulta."
+   ],
+   [
+    "Solicitar aumento da cota de `GetMetricData` em cada conta e reduzir o intervalo de coleta da plataforma",
+    "Mantém o modelo de consulta, com mais custo de API e o mesmo gargalo adiante."
+   ],
+   [
+    "Exportar os painéis do CloudWatch em JSON a cada minuto para um bucket lido pela plataforma",
+    "O JSON do painel descreve os gráficos e não contém os valores das métricas."
+   ],
+   [
+    "Ativar o monitoramento detalhado em todas as instâncias para que os dados cheguem mais rápido",
+    "Aumenta a resolução das métricas do EC2, sem mudar a forma de entrega."
+   ]
+  ],
+  "resolver": "O problema é o modelo de coleta por consulta. A solução é inverter o fluxo para envio contínuo, com metric streams.",
+  "executar": [
+   "Crie o stream do Firehose com o endpoint HTTP do fornecedor como destino.",
+   "Em CloudWatch, Metrics, Streams, crie o metric stream e filtre os namespaces necessários.",
+   "Escolha o formato OpenTelemetry ou JSON aceito pela plataforma.",
+   "Distribua às demais contas com StackSets e desligue a coleta por API."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Uma API multilocatário com 50 mil clientes grava logs em JSON no CloudWatch Logs. Quando os erros sobem, a operação quer ver na hora quais clientes mais contribuem para eles, em um ranking atualizado continuamente. Uma métrica por cliente seria cara demais. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra do CloudWatch Contributor Insights com o ID do cliente como chave",
+    "Calcula os maiores contribuidores a partir dos logs, sem criar uma métrica por cliente."
+   ],
+   [
+    "Um filtro de métrica no grupo de logs com o ID do cliente como dimensão da métrica",
+    "Cria uma métrica para cada cliente, o custo que a empresa quer evitar."
+   ],
+   [
+    "Um canário do CloudWatch Synthetics que simula chamadas dos maiores clientes à API",
+    "Testa a disponibilidade com tráfego artificial e não analisa os erros reais."
+   ],
+   [
+    "Uma exportação dos logs para o S3 com consultas do Athena agendadas a cada noite",
+    "Responde à pergunta apenas no dia seguinte."
+   ]
+  ],
+  "resolver": "Ranking dos maiores contribuidores com alta cardinalidade é o caso de uso do Contributor Insights. Dimensão por cliente em métrica é a armadilha de custo.",
+  "executar": [
+   "Em CloudWatch, abra Contributor Insights e escolha Create rule.",
+   "Selecione o grupo de logs, o formato JSON e a chave `$.clienteId`.",
+   "Adicione o filtro `$.status` maior ou igual a 500 e agregue por contagem.",
+   "Coloque o gráfico da regra no painel de operação."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Um serviço recebe milhares de requisições por minuto de dia e menos de dez por minuto de madrugada. O SLO atual conta minutos bons e ruins, e uma única falha à noite consome o mesmo orçamento de erro que uma pane no pico. Como fazer o SLO refletir o impacto real nos clientes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar um SLO baseado em requisições no Application Signals",
+    "Mede a proporção de requisições boas, então cada cliente afetado pesa o mesmo."
+   ],
+   [
+    "Encurtar o período de avaliação do SLO para dez segundos",
+    "Continua dando a cada período o mesmo peso, com ou sem tráfego."
+   ],
+   [
+    "Reduzir a meta do SLO de 99,9% para 99% das medições",
+    "Afrouxa o objetivo e mantém a distorção entre dia e noite."
+   ],
+   [
+    "Excluir a madrugada do cálculo com uma janela de exclusão",
+    "Esconde falhas reais que ocorram nesse horário."
+   ]
+  ],
+  "resolver": "A distorção vem de contar períodos em vez de requisições. Com volume muito variável, o SLO baseado em requisições pondera pelo tráfego.",
+  "executar": [
+   "Em CloudWatch, Application Signals, abra Service Level Objectives.",
+   "Crie um SLO do tipo Request based sobre a operação.",
+   "Defina a meta de 99,9% e o intervalo móvel de 28 dias.",
+   "Recrie os alarmes de consumo do orçamento e desative o SLO antigo."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Uma empresa com 70 contas perdeu uma manutenção programada da AWS porque o aviso chegou só ao e-mail de uma conta pouco usada. Ela quer receber os eventos do AWS Health de todas as contas em um único fluxo automatizado, que abra chamados na ferramenta interna. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A visão organizacional do AWS Health com administrador delegado e uma regra do EventBridge nessa conta",
+    "A conta recebe os eventos de toda a organização, e a regra aciona a integração com os chamados."
+   ],
+   [
+    "Um endereço de e-mail comum como contato de operações das 70 contas, com triagem diária feita pelo time de suporte",
+    "Centraliza a caixa de entrada, mas a abertura de chamados continua manual."
+   ],
+   [
+    "Uma função Lambda em cada conta que lê a página pública de status da AWS a cada cinco minutos e avisa o time",
+    "A página pública não mostra eventos específicos das contas, como a manutenção de um recurso."
+   ],
+   [
+    "Um alarme do CloudWatch em cada conta sobre as verificações de status das instâncias, com aviso pelo SNS",
+    "Reage à indisponibilidade depois do fato e só cobre o EC2."
+   ]
+  ],
+  "resolver": "São eventos específicos de contas, em toda a organização e com automação. O AWS Health com visão organizacional publica tudo no EventBridge de uma só conta.",
+  "executar": [
+   "Na conta de gerenciamento, ative a visão organizacional em AWS Health, Organizational view.",
+   "Registre a conta de operações com `aws organizations register-delegated-administrator --service-principal health.amazonaws.com`.",
+   "Crie a regra do EventBridge com `source` igual a `aws.health`.",
+   "Use um destino de API para abrir o chamado e filtre pela categoria `scheduledChange`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Uma função Lambda é invocada de forma assíncrona e chama um parceiro externo. Quando o parceiro fica fora por 20 minutos, os eventos somem após as novas tentativas. A equipe quer guardar cada evento perdido com o motivo do erro, para reprocessar depois, sem mudar o código. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um destino em caso de falha apontando para uma fila SQS",
+    "O registro enviado inclui o evento original e os detalhes do erro, prontos para o reprocessamento."
+   ],
+   [
+    "Concorrência provisionada na função, para que ela responda mais rápido às novas tentativas do serviço",
+    "Reduz a inicialização a frio e não afeta eventos que falham por causa do parceiro."
+   ],
+   [
+    "Um tempo limite de 15 minutos na função, para que ela espere a volta do parceiro",
+    "Uma pane de 20 minutos ainda causaria falha, com custo maior por invocação."
+   ],
+   [
+    "Um filtro de assinatura nos logs da função que recupere os eventos das mensagens de erro",
+    "Depende de o evento ter sido escrito no log e exige código de extração."
+   ]
+  ],
+  "resolver": "Na invocação assíncrona, o Lambda tenta de novo duas vezes por padrão e descarta o evento. O destino em caso de falha guarda o evento com o contexto do erro, o que a DLQ não traz completo.",
+  "executar": [
+   "Crie a fila SQS com retenção de 14 dias.",
+   "Na função, abra Configuration, Destinations e adicione On failure para invocação assíncrona.",
+   "Dê ao papel da função `sqs:SendMessage` na fila.",
+   "Prepare um reprocessamento com taxa controlada e um alarme sobre a profundidade da fila."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Um fluxo do Step Functions usa um estado `Map` para chamar a API de um fornecedor em 5.000 itens. A API responde 429, e todas as novas tentativas ocorrem no mesmo instante, o que prolonga o bloqueio. Quais ajustes no fluxo resolvem o problema? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Definir `MaxConcurrency` no estado `Map` conforme o limite aceito pelo fornecedor",
+    "Limita quantos itens chamam a API ao mesmo tempo e ataca a causa do bloqueio."
+   ],
+   [
+    "Configurar `Retry` com `BackoffRate` e `JitterStrategy` igual a `FULL`",
+    "Espaça as tentativas e as distribui no tempo, sem ondas sincronizadas."
+   ],
+   [
+    "Definir `Catch` para ignorar o erro 429 e seguir para o próximo item do conjunto",
+    "Os itens bloqueados deixariam de ser processados."
+   ],
+   [
+    "Trocar o fluxo Standard por Express para que as chamadas terminem mais depressa",
+    "Aumenta a velocidade das chamadas e piora a limitação."
+   ],
+   [
+    "Aumentar `MaxAttempts` e manter um intervalo fixo de um segundo entre as tentativas",
+    "As tentativas continuariam sincronizadas e em maior número."
+   ]
+  ],
+  "resolver": "Há duas causas: excesso de chamadas simultâneas e novas tentativas em sincronia. A primeira pede limite de concorrência; a segunda, backoff exponencial com jitter.",
+  "executar": [
+   "Confirme o limite de requisições no contrato do fornecedor.",
+   "Defina `MaxConcurrency` no `Map`.",
+   "No `Retry`, use `IntervalSeconds`, `BackoffRate` de 2, `MaxDelaySeconds` e `JitterStrategy: FULL`.",
+   "Execute com uma amostra e acompanhe as respostas 429."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Uma função Lambda consome uma fila SQS e chama um sistema legado que suporta 20 conexões. A equipe reservou concorrência de 20 para a função, mas em picos muitas mensagens vão para a DLQ sem ter sido processadas. Como respeitar o limite do legado sem esse efeito?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir concorrência máxima de 20 no mapeamento da origem do evento",
+    "O SQS só entrega o que a função consegue tratar, então as mensagens não gastam tentativas com limitação."
+   ],
+   [
+    "Elevar o `maxReceiveCount` da fila para 1.000 e manter a reserva de 20",
+    "Adia o envio à DLQ, mas mantém as limitações repetidas e retém mensagens com defeito real."
+   ],
+   [
+    "Aumentar a concorrência reservada da função para 200 durante os horários de pico",
+    "Elimina a limitação e sobrecarrega o sistema legado."
+   ],
+   [
+    "Remover a DLQ da fila, para que as mensagens permaneçam nela até a expiração",
+    "Mensagens com defeito seriam repetidas até expirar e perdidas sem análise."
+   ]
+  ],
+  "resolver": "A reserva limita a função, mas o serviço continua entregando mensagens, que são recusadas e contam como recebidas. O limite deve estar no mapeamento, antes da entrega.",
+  "executar": [
+   "Execute `aws lambda update-event-source-mapping --uuid ID --scaling-config MaximumConcurrency=20`.",
+   "Remova a concorrência reservada ou deixe-a acima de 20.",
+   "Ajuste o tempo de visibilidade da fila para pelo menos seis vezes o tempo limite da função.",
+   "Devolva as mensagens da DLQ com o redrive do SQS."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Instâncias de um grupo do Auto Scaling atrás de um ALB às vezes travam: a aplicação responde 500, mas o sistema operacional continua no ar, e elas nunca são trocadas. A aplicação leva quatro minutos para iniciar. O que configurar para a substituição automática e segura? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar no grupo as verificações de integridade do Elastic Load Balancing",
+    "O grupo passa a substituir as instâncias que o ALB considera não íntegras, e não só as que falham no EC2."
+   ],
+   [
+    "Definir um período de carência da verificação maior que quatro minutos",
+    "Evita que instâncias novas sejam encerradas enquanto a aplicação ainda está iniciando."
+   ],
+   [
+    "Reduzir a capacidade mínima do grupo para que as instâncias com defeito saiam",
+    "A redução de capacidade não escolhe as instâncias pelo estado da aplicação."
+   ],
+   [
+    "Ativar a proteção contra redução de capacidade em todas as instâncias do grupo",
+    "Protege da redução de capacidade e não ajuda a detectar a aplicação travada."
+   ],
+   [
+    "Ativar o monitoramento detalhado do EC2 com métricas de um minuto",
+    "Aumenta a frequência das métricas da instância, que continuam normais."
+   ]
+  ],
+  "resolver": "Por padrão, o grupo só olha o estado da instância no EC2. É preciso usar o sinal do balanceador e, como a inicialização é lenta, dar tempo antes da primeira avaliação.",
+  "executar": [
+   "Crie na aplicação uma rota de saúde que reflita o estado do processo.",
+   "Execute `aws autoscaling update-auto-scaling-group --health-check-type ELB --health-check-grace-period 300`.",
+   "Ajuste o intervalo e os limites no target group.",
+   "Trave a aplicação em uma instância de teste e acompanhe em Activity."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "A rota de saúde de uma aplicação consulta o banco de dados. Quando o banco ficou lento por três minutos, o ALB marcou todas as instâncias como não íntegras, e o Auto Scaling trocou a frota inteira, o que prolongou a queda. Que mudança evita a repetição?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Verificar na rota de saúde só o estado local da instância e monitorar o banco com um alarme próprio",
+    "A substituição passa a ocorrer apenas quando trocar a instância pode resolver o problema."
+   ],
+   [
+    "Aumentar a capacidade máxima do grupo para que haja mais instâncias quando o banco ficar lento",
+    "Mais instâncias aumentam a carga no banco, e todas continuariam falhando na verificação."
+   ],
+   [
+    "Diminuir o intervalo da verificação para que as instâncias voltem a ser íntegras mais cedo",
+    "As falhas também seriam detectadas mais cedo, e a troca em massa se repetiria."
+   ],
+   [
+    "Desligar a substituição de instâncias não íntegras no grupo e deixar a troca com o plantão",
+    "Evita a troca em massa, mas elimina a recuperação automática de defeitos reais."
+   ]
+  ],
+  "resolver": "Trocar a instância não conserta uma dependência compartilhada. A verificação que decide a substituição deve ser rasa, com as dependências acompanhadas à parte.",
+  "executar": [
+   "Crie `/saude` com verificações locais, como processo, disco e threads.",
+   "Aponte o target group para essa rota.",
+   "Mova o teste do banco para `/dependencias`, usado por alarmes e painéis.",
+   "Simule a lentidão do banco e confirme que nenhuma instância é encerrada."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Um serviço do ECS no Fargate processa mensagens e não usa balanceador. Às vezes o processo trava sem encerrar: a tarefa fica em `RUNNING`, mas para de trabalhar até alguém reiniciá-la. Como obter a substituição automática com menor esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir um `healthCheck` do contêiner na definição de tarefa",
+    "O ECS marca a tarefa como não íntegra quando o comando falha, e o serviço a substitui."
+   ],
+   [
+    "Criar um ALB na frente do serviço apenas para executar a verificação de integridade das tarefas",
+    "Exige expor uma porta HTTP e pagar por um balanceador que não recebe tráfego."
+   ],
+   [
+    "Agendar um `force-new-deployment` do serviço a cada hora com o EventBridge Scheduler",
+    "Reinicia também as tarefas boas e deixa a tarefa travada por até uma hora."
+   ],
+   [
+    "Definir a política de reinício do contêiner para reiniciá-lo quando o processo encerrar",
+    "A política age quando o contêiner termina, e aqui o processo continua vivo."
+   ]
+  ],
+  "resolver": "O processo vivo que não trabalha só é percebido por uma verificação ativa. Sem balanceador, ela é declarada no próprio contêiner essencial.",
+  "executar": [
+   "Faça o processo atualizar um arquivo de atividade a cada mensagem ou ciclo ocioso.",
+   "Na definição de tarefa, crie um `healthCheck` que falhe se o arquivo tiver mais de dois minutos.",
+   "Defina `startPeriod` e `retries` para evitar falsos positivos.",
+   "Atualize o serviço e simule o travamento."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "A operação precisa executar um mesmo runbook de correção em instâncias de 50 contas e três Regiões, a partir de uma conta central. A execução deve avançar em poucas contas por vez, parar após alguns erros e deixar um registro único. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Systems Manager Automation em várias contas e Regiões, com limites de concorrência e de erros",
+    "Executa o runbook por conta e Região a partir de uma conta central, com controle de ritmo e parada."
+   ],
+   [
+    "Um script em uma instância central, que assume um papel em cada conta e executa os comandos em sequência",
+    "Funciona, mas o controle de ritmo, de erros e de registro teria de ser construído e mantido."
+   ],
+   [
+    "Uma sessão do Session Manager em cada instância, iniciada por operadores com um roteiro compartilhado",
+    "É manual e não escala para 50 contas."
+   ],
+   [
+    "Uma associação do State Manager criada em cada conta, com a mesma agenda diária em todas as Regiões",
+    "Mantém um estado de forma recorrente por conta, sem parada global nem execução central única."
+   ]
+  ],
+  "resolver": "Os termos 'conta central', 'poucas por vez' e 'parar após erros' correspondem às opções de destino e de controle de taxa do Automation.",
+  "executar": [
+   "Crie `AWS-SystemsManager-AutomationAdministrationRole` na conta central e o papel de execução nas demais, por StackSets.",
+   "Em Systems Manager, Automation, escolha Execute automation e Multi-account and Region.",
+   "Informe as OUs e Regiões, a concorrência de localidades e o limite de erros.",
+   "Acompanhe as execuções filhas pelo ID da execução principal."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Uma empresa de ingressos abre vendas em datas irregulares, divulgadas com semanas de antecedência. O tráfego cresce 30 vezes em um minuto, e o target tracking do serviço no ECS não acompanha. Fora desses eventos, o ajuste automático atual funciona bem. O que acrescentar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma ação programada do Application Auto Scaling que eleve a capacidade mínima antes de cada abertura",
+    "A capacidade já está pronta no início, e o target tracking continua atuando acima do novo mínimo."
+   ],
+   [
+    "O escalonamento preditivo do serviço, treinado com o histórico de tráfego dos últimos meses de vendas",
+    "A previsão depende de padrões que se repetem, e as datas são irregulares."
+   ],
+   [
+    "Uma meta de CPU muito mais baixa no target tracking, para que o serviço reaja antes ao crescimento",
+    "A reação ainda viria depois do pico, e haveria capacidade ociosa todos os dias."
+   ],
+   [
+    "Uma política de step scaling com degraus maiores, disparada por um alarme de CPU com período de um minuto",
+    "Também só reage depois que a carga sobe, tarde para um aumento em um minuto."
+   ]
+  ],
+  "resolver": "A data é conhecida e o pico é instantâneo. Quando se sabe a hora, programa-se a capacidade; políticas reativas e preditivas não servem para esse caso.",
+  "executar": [
+   "Registre as datas em um calendário que alimente a automação.",
+   "Crie a ação com `aws application-autoscaling put-scheduled-action --schedule \"at(2027-03-10T09:30:00)\" --timezone America/Sao_Paulo`.",
+   "Crie outra ação que devolva o mínimo normal após o evento.",
+   "Confirme que as cotas do Fargate e a capacidade do banco comportam o pico."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Uma API em EC2 atrás de um ALB passa a maior parte do tempo esperando respostas de outros serviços. A CPU não passa de 25%, mas a latência sobe quando cada instância recebe mais de 800 requisições por minuto. A política atual usa CPU e não escala. Qual política adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Target tracking com a métrica `ALBRequestCountPerTarget`",
+    "A métrica reflete a carga por instância e diminui na proporção em que a capacidade aumenta."
+   ],
+   [
+    "Target tracking com meta de CPU em 20%",
+    "A CPU não acompanha a saturação; a meta baixa só mantém instâncias a mais em horários aleatórios."
+   ],
+   [
+    "Target tracking com a métrica `RequestCount` total do ALB",
+    "O total não cai quando se adicionam instâncias, então não serve como meta."
+   ],
+   [
+    "Step scaling com alarme sobre a memória livre das instâncias",
+    "O enunciado não relaciona a memória à saturação observada."
+   ]
+  ],
+  "resolver": "Procure a métrica que se relaciona com a saturação e que diminui quando entram instâncias. O enunciado entrega o limite: 800 requisições por minuto por instância.",
+  "executar": [
+   "Confirme o limite por instância com um teste de carga.",
+   "Crie a política de target tracking com `ALBRequestCountPerTarget` e meta próxima de 600.",
+   "Defina o aquecimento padrão das instâncias.",
+   "Remova a política de CPU ou mantenha-a apenas como proteção."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Uma empresa usa o Systems Manager Patch Manager. Os patches chegam a homologação e produção no mesmo dia, e um deles derrubou o sistema de produção. Ela quer que a produção receba automaticamente apenas patches lançados há pelo menos sete dias. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma linha de base de produção com atraso de sete dias na aprovação automática",
+    "A regra só aprova o patch depois do prazo contado a partir do lançamento."
+   ],
+   [
+    "Uma janela de manutenção de produção marcada para sete dias depois da janela de homologação",
+    "Patches lançados entre as duas janelas seriam instalados em produção sem ter passado por homologação."
+   ],
+   [
+    "Uma operação somente de verificação em produção, com aprovação manual de cada patch pela equipe",
+    "Deixa de ser automático e atrasa correções importantes."
+   ],
+   [
+    "Uma lista de patches rejeitados em produção, atualizada sempre que houver problema em homologação",
+    "Exige manutenção manual e só bloqueia o que já foi identificado como ruim."
+   ]
+  ],
+  "resolver": "O critério é a idade do patch, não a data da instalação. Essa regra fica na linha de base, no atraso da aprovação automática.",
+  "executar": [
+   "Em Patch Manager, Patch baselines, crie uma linha de base para produção.",
+   "Na regra de aprovação, defina `ApproveAfterDays` como 7.",
+   "Associe-a às instâncias pela tag de grupo de patches ou pela política de patches.",
+   "Defina um procedimento para incluir correções urgentes em Approved patches."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "A segurança exige um agente próprio instalado e em execução em todas as instâncias EC2 com a tag `Ambiente=prod`, inclusive nas criadas no futuro. Se alguém remover o agente, ele deve ser reinstalado sem intervenção. As instâncias já são gerenciadas pelo Systems Manager. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma associação do State Manager, com destino pela tag e execução periódica",
+    "Aplica o estado desejado às instâncias atuais e novas e o restaura a cada execução."
+   ],
+   [
+    "Um comando do Run Command, enviado uma vez a todas as instâncias com a tag",
+    "Atinge só as instâncias existentes naquele momento e não corrige remoções."
+   ],
+   [
+    "Uma AMI com o agente instalado, obrigatória para os lançamentos novos",
+    "Não alcança as instâncias atuais nem reinstala o agente removido."
+   ],
+   [
+    "Uma coleta do Inventory do Systems Manager, com relatório semanal dos agentes",
+    "Mostra onde falta o agente, sem reinstalá-lo."
+   ]
+  ],
+  "resolver": "Estado desejado, aplicado também a instâncias futuras e corrigido sozinho, é a função do State Manager. O Run Command executa uma única vez.",
+  "executar": [
+   "Empacote o agente no Distributor.",
+   "Em State Manager, crie uma associação com `AWS-ConfigureAWSPackage` e a ação Install.",
+   "Defina o destino pela tag `Ambiente=prod` e a frequência de execução.",
+   "Acompanhe a conformidade da associação em Compliance."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Um aplicativo de pagamentos repete a chamada à API quando ela passa do tempo limite. Em alguns casos, a primeira chamada tinha sido processada, e o cliente foi cobrado duas vezes. A empresa não quer abrir mão das novas tentativas. Qual mudança resolve?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Exigir uma chave de idempotência gerada pelo aplicativo e registrá-la com gravação condicional no DynamoDB",
+    "A repetição com a mesma chave é reconhecida e recebe o resultado já gravado, sem nova cobrança."
+   ],
+   [
+    "Aumentar o tempo limite do aplicativo para 60 segundos e reduzir as novas tentativas para uma por chamada",
+    "Diminui a frequência, mas uma única repetição ainda pode duplicar a cobrança."
+   ],
+   [
+    "Adicionar backoff exponencial com jitter às novas tentativas do aplicativo antes de cada chamada repetida",
+    "Alivia a carga no servidor, sem impedir que a operação seja executada de novo."
+   ],
+   [
+    "Colocar uma fila SQS padrão entre a API e o processamento, com uma DLQ para as mensagens com falha",
+    "A fila padrão pode entregar a mensagem mais de uma vez, e a chamada repetida geraria outra mensagem."
+   ]
+  ],
+  "resolver": "Repetir com segurança exige que a operação tenha o mesmo efeito uma ou várias vezes. Backoff trata de carga; idempotência trata de duplicidade.",
+  "executar": [
+   "Gere a chave uma vez por intenção de pagamento e reutilize-a nas repetições.",
+   "Grave com `attribute_not_exists` na chave de partição antes de cobrar.",
+   "Guarde o resultado e um TTL na mesma linha, ou use o módulo de idempotência do Powertools para AWS Lambda.",
+   "Teste com duas chamadas simultâneas de mesma chave."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "O GuardDuty às vezes aponta instâncias EC2 comprometidas em grupos do Auto Scaling. A segurança quer conter cada caso em minutos, sem ação humana, e preservar a instância e os discos para a perícia. Quais ações devem fazer parte da automação? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Acionar pelo EventBridge um runbook que troque o security group por um de isolamento e crie snapshots do EBS",
+    "Corta a comunicação e guarda os discos logo após o achado."
+   ],
+   [
+    "Desanexar a instância do grupo do Auto Scaling e ativar a proteção contra encerramento",
+    "O grupo repõe a capacidade, e a instância suspeita não é destruída."
+   ],
+   [
+    "Encerrar a instância imediatamente, para que o grupo lance outra a partir da AMI aprovada",
+    "Contém o risco, mas destrói a memória e possivelmente os discos."
+   ],
+   [
+    "Reiniciar a instância e aplicar os patches pendentes antes de devolvê-la ao balanceador",
+    "O reinício apaga a memória, e a instância comprometida voltaria a receber tráfego."
+   ],
+   [
+    "Suprimir os achados repetidos do GuardDuty com uma regra de supressão por tipo de instância",
+    "Esconde os alertas, sem conter nem preservar nada."
+   ]
+  ],
+  "resolver": "Dois objetivos simultâneos: conter e preservar. Isolar pela rede e retirar do Auto Scaling atende aos dois; encerrar ou reiniciar destrói evidências.",
+  "executar": [
+   "Crie um security group sem regras de entrada nem de saída.",
+   "Crie a regra do EventBridge para `GuardDuty Finding` com severidade alta, tendo o runbook do Automation como destino.",
+   "No runbook, use `detach-instances`, a proteção contra encerramento, a troca do security group e `create-snapshots`.",
+   "Copie os snapshots para a conta de perícia e teste com achados de exemplo."
+  ]
+ }
+]

@@ -1,0 +1,619 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Qual é o primeiro passo do modelo de melhoria contínua do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Qual é a visão?",
+    "O modelo começa ligando a iniciativa à visão e aos objetivos da organização."
+   ],
+   [
+    "Onde estamos agora?",
+    "É o segundo passo, que estabelece a situação atual."
+   ],
+   [
+    "Onde queremos estar?",
+    "É o terceiro passo, que define o próximo alvo."
+   ],
+   [
+    "Como chegamos lá?",
+    "É o quarto passo, em que se elabora o plano."
+   ]
+  ],
+  "resolver": "Antes de medir ou planejar, é preciso saber para onde a organização quer ir.",
+  "executar": [
+   "Escreva os sete passos em cartões.",
+   "Embaralhe e coloque em ordem.",
+   "Repita com exemplos do seu trabalho."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual sequência corresponde aos três passos seguintes a \"Qual é a visão?\" no modelo de melhoria contínua?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Onde estamos agora, onde queremos estar, como chegamos lá",
+    "Parte-se do estado atual, define-se o alvo e então se planeja o caminho."
+   ],
+   [
+    "Onde queremos estar, como chegamos lá, onde estamos agora",
+    "O estado atual precisa vir antes do alvo e do plano."
+   ],
+   [
+    "Como chegamos lá, tomar ação, onde estamos agora",
+    "Planejar e agir sem conhecer a situação atual deixa a melhoria sem referência."
+   ],
+   [
+    "Tomar ação, estamos chegando lá, onde queremos estar",
+    "Agir antes de definir o alvo impede avaliar o progresso."
+   ]
+  ],
+  "resolver": "Pense em uma viagem: ponto de partida, destino e rota, nessa ordem.",
+  "executar": [
+   "Escolha uma melhoria simples.",
+   "Responda às três perguntas em uma linha cada.",
+   "Verifique se a rota liga de fato os dois pontos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Que passo do modelo de melhoria contínua vem logo após \"Tomar ação\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Estamos chegando lá?",
+    "Depois de agir, verifica-se o progresso em relação ao alvo e o valor obtido."
+   ],
+   [
+    "Onde queremos estar?",
+    "Já foi respondido antes do plano."
+   ],
+   [
+    "Como chegamos lá?",
+    "O plano é feito antes da ação."
+   ],
+   [
+    "Como mantemos as melhorias relevantes?",
+    "É o último passo, posterior à verificação."
+   ]
+  ],
+  "resolver": "Na versão 5, a pergunta indica verificação de progresso contínuo, e não só uma conferência no final.",
+  "executar": [
+   "Depois da próxima ação de melhoria, marque uma data de verificação.",
+   "Compare com a linha de base.",
+   "Decida se continua, ajusta ou para."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe reduziu o tempo de aprovação de compras, mas a direção não apoia a continuidade, pois a empresa priorizava segurança, e não velocidade. Que passo do modelo foi negligenciado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Qual é a visão?",
+    "Faltou ligar a iniciativa à direção da organização e às partes interessadas."
+   ],
+   [
+    "Onde estamos agora?",
+    "A equipe conseguiu medir a redução, logo conhecia a situação inicial."
+   ],
+   [
+    "Tomar ação",
+    "A ação foi executada e teve efeito."
+   ],
+   [
+    "Como chegamos lá?",
+    "Houve um plano que funcionou; o erro foi de propósito."
+   ]
+  ],
+  "resolver": "A melhoria funcionou em si, mas em uma direção que não interessava. Isso é falha de visão.",
+  "executar": [
+   "Antes de iniciar uma melhoria, escreva a que objetivo ela serve.",
+   "Confirme com quem decide.",
+   "Só então meça o estado atual."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Ao final de uma iniciativa, ninguém consegue dizer se o atendimento melhorou, porque não há dados de antes da mudança. O que faltou?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir a linha de base no passo \"Onde estamos agora?\"",
+    "Sem medida inicial, não existe ponto de comparação."
+   ],
+   [
+    "Definir a visão no passo \"Qual é a visão?\"",
+    "A visão dá direção, mas não fornece dados do estado inicial."
+   ],
+   [
+    "Escolher as ferramentas no passo \"Como chegamos lá?\"",
+    "Ferramentas não substituem a medição inicial."
+   ],
+   [
+    "Divulgar o resultado no passo \"Como mantemos as melhorias relevantes?\"",
+    "Sem base de comparação, não há resultado confiável a divulgar."
+   ]
+  ],
+  "resolver": "\"Não há dados de antes\" remete ao estado atual, onde se registra a linha de base.",
+  "executar": [
+   "Meça o indicador por duas semanas antes de mudar algo.",
+   "Guarde o valor e a data.",
+   "Repita a mesma medição depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em um serviço recém-herdado, quase não há métricas disponíveis. Como conduzir o passo \"Onde estamos agora?\"",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar os dados existentes e completar com relatos das partes interessadas",
+    "Medidas objetivas são preferíveis, mas os relatos ajudam quando elas são escassas."
+   ],
+   [
+    "Pular o passo e definir logo o alvo, já que faltam dados",
+    "Sem ponto de partida não há como verificar o avanço."
+   ],
+   [
+    "Adotar as métricas de outra empresa do setor como estado atual",
+    "Os dados de terceiros não descrevem o serviço em questão."
+   ],
+   [
+    "Suspender a melhoria por um ano, até formar um histórico completo",
+    "Atrasa sem necessidade; dá para começar com o que existe."
+   ]
+  ],
+  "resolver": "A situação pede pragmatismo: poucos dados não impedem uma avaliação inicial.",
+  "executar": [
+   "Reúna os números já disponíveis.",
+   "Converse com cinco usuários e dois técnicos.",
+   "Resuma o estado atual em meia página."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe escreve: \"reduzir de 8 para 4 horas o tempo médio de restauração até junho\". Em que passo do modelo de melhoria contínua isso se encaixa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Onde queremos estar?",
+    "É um alvo específico, mensurável e com prazo, próprio da definição do estado desejado."
+   ],
+   [
+    "Onde estamos agora?",
+    "Esse passo registraria só o valor atual, de 8 horas."
+   ],
+   [
+    "Como chegamos lá?",
+    "Esse passo descreveria as ações para atingir o alvo."
+   ],
+   [
+    "Estamos chegando lá?",
+    "Esse passo compararia os resultados obtidos com o alvo."
+   ]
+  ],
+  "resolver": "Um objetivo mensurável com prazo descreve o destino, não o caminho nem a verificação.",
+  "executar": [
+   "Reescreva um objetivo vago com número e prazo.",
+   "Confira se ele é alcançável.",
+   "Associe-o à visão definida."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O ambiente é tão incerto que não é possível fixar uma meta numérica para a melhoria. O que fazer no passo \"Onde queremos estar?\"",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir uma direção e critérios para avaliar os experimentos",
+    "Na incerteza, direção e critérios de avaliação substituem a meta exata."
+   ],
+   [
+    "Inventar um número provisório e cobrar da equipe o seu cumprimento",
+    "Uma meta sem fundamento leva a decisões ruins."
+   ],
+   [
+    "Deixar o passo em branco e avaliar o resultado por intuição",
+    "Sem critérios não há como saber se houve melhora."
+   ],
+   [
+    "Encerrar a iniciativa, pois o modelo exige metas numéricas",
+    "O modelo admite outras formas de descrever o estado desejado."
+   ]
+  ],
+  "resolver": "Meta mensurável é desejável, não obrigatória. O destino pode ser uma direção com critérios.",
+  "executar": [
+   "Escreva a direção desejada em uma frase.",
+   "Liste três sinais de que está funcionando.",
+   "Faça um experimento curto e avalie por esses sinais."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que deve ocorrer no passo \"Como chegamos lá?\"",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Elaborar um plano, que pode incluir experimentos e pontos de verificação",
+    "O plano une a visão, o estado atual e o estado desejado, com iterações quando útil."
+   ],
+   [
+    "Executar as ações previstas e acompanhar os riscos de cada uma delas",
+    "Isso acontece no passo de tomar ação."
+   ],
+   [
+    "Medir o estado atual com indicadores objetivos e registrar uma linha de base",
+    "Isso acontece no segundo passo."
+   ],
+   [
+    "Comparar os resultados obtidos com o alvo e com a situação inicial",
+    "Isso acontece no sexto passo."
+   ]
+  ],
+  "resolver": "Conhecidos a partida e o destino, falta traçar a rota: é um passo de planejamento.",
+  "executar": [
+   "Liste as opções de caminho.",
+   "Escolha a de melhor relação entre esforço e aprendizado.",
+   "Marque pontos de verificação no calendário."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Durante \"Tomar ação\", a equipe percebe que o plano não funciona como previsto. Qual conduta está de acordo com o modelo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Voltar ao planejamento, ajustá-lo e seguir em frente",
+    "Os passos não são estritamente lineares, e voltar a um anterior é esperado quando se aprende algo."
+   ],
+   [
+    "Concluir o plano original e registrar a falha ao final",
+    "Insistir no que não funciona desperdiça esforço."
+   ],
+   [
+    "Reiniciar a iniciativa desde a definição da visão",
+    "Só é preciso voltar até o ponto afetado, não sempre ao começo."
+   ],
+   [
+    "Avançar ao último passo e encerrar a iniciativa",
+    "Não há melhoria a manter, e o ajuste ainda é possível."
+   ]
+  ],
+  "resolver": "O modelo orienta, mas não aprisiona. O retorno ocorre até onde for necessário.",
+  "executar": [
+   "Defina de antemão o sinal que indica plano ruim.",
+   "Quando ele surgir, reúna a equipe por meia hora.",
+   "Ajuste o plano e registre o motivo."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "No passo \"Estamos chegando lá?\", o que deve ser verificado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Se há progresso rumo aos objetivos e se eles ainda têm valor",
+    "É preciso conferir tanto o avanço quanto a relevância do que se busca."
+   ],
+   [
+    "Se o orçamento foi consumido por inteiro até a data prevista",
+    "Gastar o orçamento não indica melhoria."
+   ],
+   [
+    "Se todas as tarefas do plano foram marcadas como concluídas",
+    "Tarefa concluída não significa objetivo alcançado."
+   ],
+   [
+    "Se a equipe quer continuar trabalhando na iniciativa",
+    "A motivação é importante, mas não mostra resultado."
+   ]
+  ],
+  "resolver": "São duas perguntas: estamos avançando? E ainda vale a pena?",
+  "executar": [
+   "Compare o indicador atual com a linha de base e o alvo.",
+   "Pergunte ao cliente se o objetivo segue importante.",
+   "Registre a decisão tomada."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma melhoria deu certo, mas três meses depois as pessoas voltaram ao modo antigo de trabalhar. Que passo do modelo trata desse risco?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Como mantemos as melhorias relevantes?",
+    "Esse passo incorpora a mudança à rotina e evita o retorno ao estado anterior."
+   ],
+   [
+    "Estamos chegando lá?",
+    "Verifica progresso e valor, mas não consolida o novo modo de trabalho."
+   ],
+   [
+    "Onde queremos estar?",
+    "Define o alvo, que já havia sido alcançado."
+   ],
+   [
+    "Tomar ação",
+    "Executa o plano, o que já foi feito com sucesso."
+   ]
+  ],
+  "resolver": "O retrocesso ocorre depois do sucesso. O último passo cuida da continuidade, com apoio de práticas de mudança organizacional e conhecimento.",
+  "executar": [
+   "Defina quem cuidará do novo modo de trabalho.",
+   "Atualize instruções e treinamento.",
+   "Verifique o uso após 30 e 90 dias."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma iniciativa de melhoria não atingiu o resultado. O que o último passo do modelo recomenda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Analisar com transparência, registrar as lições e evitar culpar pessoas",
+    "O aprendizado preserva o apoio às próximas melhorias."
+   ],
+   [
+    "Arquivar a iniciativa sem comentários, para proteger a equipe",
+    "Esconder a falha elimina o aprendizado."
+   ],
+   [
+    "Identificar os responsáveis e aplicar as medidas disciplinares previstas",
+    "Procurar culpados inibe novas tentativas."
+   ],
+   [
+    "Repetir o mesmo plano, com prazo maior e a mesma abordagem",
+    "Repetir sem aprender tende a produzir o mesmo resultado."
+   ]
+  ],
+  "resolver": "Fracasso bem analisado também gera valor. O contrário é silêncio ou punição.",
+  "executar": [
+   "Reúna a equipe em uma revisão sem culpados.",
+   "Escreva três lições.",
+   "Use ao menos uma na próxima iniciativa."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é a finalidade do modelo de melhoria contínua do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Oferecer uma abordagem estruturada para aumentar a chance de êxito das melhorias",
+    "Ele mantém o foco em valor e liga o esforço à visão da organização."
+   ],
+   [
+    "Estabelecer um ciclo anual obrigatório de auditoria para todos os serviços do provedor",
+    "O modelo não define periodicidade nem auditoria."
+   ],
+   [
+    "Substituir a prática de melhoria contínua em organizações de maior porte",
+    "Modelo e prática se complementam."
+   ],
+   [
+    "Garantir que toda iniciativa de melhoria alcance o resultado previsto",
+    "O modelo aumenta a probabilidade, mas não dá garantia."
+   ]
+  ],
+  "resolver": "Cuidado com \"garantir\" e \"obrigatório\". O modelo apoia, não promete.",
+  "executar": [
+   "Pegue uma melhoria que falhou.",
+   "Percorra os sete passos e veja qual foi pulado.",
+   "Use a lista como roteiro na próxima."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como o modelo de melhoria contínua deve ser aplicado em iniciativas de tamanhos diferentes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Seguir a lógica dos passos e ajustar o nível de detalhe a cada caso",
+    "Escopo e profundidade variam; bom senso orienta a aplicação."
+   ],
+   [
+    "Usar os sete passos com a mesma documentação em qualquer iniciativa",
+    "Excesso de formalidade em algo simples não gera valor."
+   ],
+   [
+    "Reservar o modelo a grandes programas de transformação",
+    "Ele serve também para melhorias pequenas."
+   ],
+   [
+    "Escolher livremente quais passos ignorar, conforme o prazo",
+    "Pular passos traz riscos, como perder a direção ou a base de comparação."
+   ]
+  ],
+  "resolver": "Todos os passos importam, mas o esforço em cada um deve ser proporcional.",
+  "executar": [
+   "Aplique os sete passos a algo pequeno em uma única página.",
+   "Compare com um projeto maior.",
+   "Note o que muda no detalhe e o que permanece."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quem deve identificar oportunidades de melhoria em uma organização que segue o ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Todas as pessoas, em todos os níveis da organização",
+    "A melhoria ocorre do nível estratégico ao operacional, e qualquer pessoa pode contribuir."
+   ],
+   [
+    "A equipe de qualidade, responsável exclusiva pelo tema",
+    "Uma equipe pode coordenar, mas não ter exclusividade."
+   ],
+   [
+    "Os gestores, que depois repassam as tarefas às equipes",
+    "Quem executa o trabalho costuma enxergar melhorias que gestores não veem."
+   ],
+   [
+    "Os clientes, pois só eles percebem o valor dos serviços",
+    "Clientes contribuem, mas não são a única fonte."
+   ]
+  ],
+  "resolver": "Melhoria contínua é responsabilidade compartilhada. Exclusividade é sinal de alternativa errada.",
+  "executar": [
+   "Pergunte à equipe: \"o que atrapalha seu dia?\".",
+   "Registre as respostas no mesmo lugar.",
+   "Resolva uma por mês e divulgue."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Para que serve um registro de melhoria?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acompanhar e gerenciar ideias e iniciativas de melhoria",
+    "Reúne propostas com prioridade, responsável e estado, durante todo o ciclo de vida delas."
+   ],
+   [
+    "Guardar as causas analisadas de incidentes recorrentes",
+    "Isso cabe aos registros de problemas e erros conhecidos."
+   ],
+   [
+    "Documentar as metas de serviço acordadas com cada cliente",
+    "Isso cabe ao acordo de nível de serviço."
+   ],
+   [
+    "Listar os itens de configuração e os relacionamentos entre eles",
+    "Isso cabe ao banco de dados de gerenciamento de configuração."
+   ]
+  ],
+  "resolver": "O nome entrega a função: é o lugar das melhorias, da ideia à conclusão.",
+  "executar": [
+   "Crie uma tabela com descrição, valor, prioridade, responsável e estado.",
+   "Inclua as ideias soltas em e-mails.",
+   "Reveja-a todo mês com a equipe."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que o Sistema de Valor do ITIL oferece para apoiar a melhoria em todos os níveis? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O modelo de melhoria contínua",
+    "Dá uma estrutura em passos para conduzir iniciativas."
+   ],
+   [
+    "A prática de melhoria contínua",
+    "Sustenta o trabalho diário de melhorar produtos, serviços e práticas."
+   ],
+   [
+    "Um conselho de melhoria exigido por norma",
+    "O ITIL não exige um conselho específico."
+   ],
+   [
+    "Um orçamento mínimo de melhoria por serviço",
+    "Não há valor definido pelo ITIL."
+   ],
+   [
+    "Uma certificação anual das melhorias feitas",
+    "Não existe esse mecanismo no sistema."
+   ]
+  ],
+  "resolver": "Guarde a dupla: o modelo orienta a iniciativa; a prática sustenta a rotina.",
+  "executar": [
+   "Veja se sua organização tem um método de melhoria.",
+   "Veja se alguém cuida dele no dia a dia.",
+   "Fortaleça o que estiver faltando."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais ações pertencem ao passo \"Tomar ação\"? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Executar as atividades planejadas, em sequência ou em paralelo",
+    "É o momento de realizar o plano, com a abordagem mais adequada."
+   ],
+   [
+    "Manter o foco em medição, riscos e visibilidade durante a execução",
+    "Esses cuidados permitem ajustar o rumo enquanto se trabalha."
+   ],
+   [
+    "Acordar com a direção os objetivos gerais da organização",
+    "Relaciona-se à visão."
+   ],
+   [
+    "Escolher o alvo mensurável a ser alcançado",
+    "Relaciona-se a \"Onde queremos estar?\"."
+   ],
+   [
+    "Decidir como incorporar o êxito à cultura",
+    "Relaciona-se ao último passo."
+   ]
+  ],
+  "resolver": "O passo é de execução acompanhada. Decidir alvo, visão ou consolidação ocorre em outros momentos.",
+  "executar": [
+   "Para uma ação em curso, anote a métrica acompanhada.",
+   "Liste o maior risco e quem o observa.",
+   "Mostre o andamento em um quadro visível."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa manteve por dois anos uma iniciativa de reduzir o uso de papel, embora todos os processos já fossem digitais. Que ideia do último passo do modelo foi ignorada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rever o conjunto de iniciativas quando o contexto muda",
+    "O aprendizado contínuo pode levar a alterar, interromper ou repriorizar melhorias."
+   ],
+   [
+    "Encerrar toda iniciativa que passe de um ano",
+    "O critério é a relevância, não a duração."
+   ],
+   [
+    "Aumentar as metas sempre que forem alcançadas",
+    "Elevar metas de algo irrelevante não gera valor."
+   ],
+   [
+    "Transferir a iniciativa para outra equipe após a conclusão",
+    "A troca de equipe não resolve a perda de sentido."
+   ]
+  ],
+  "resolver": "O objetivo perdeu sentido, e a iniciativa continuou. É preciso rever a relevância periodicamente.",
+  "executar": [
+   "Liste as iniciativas de melhoria ativas.",
+   "Pergunte de cada uma: \"começaríamos isso hoje?\".",
+   "Encerre as que receberem um não."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é o papel da prática de melhoria contínua dentro do Sistema de Valor do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Alinhar práticas e serviços às necessidades do negócio, que mudam com o tempo",
+    "Ela promove a melhoria constante de produtos, serviços, práticas e demais elementos."
+   ],
+   [
+    "Restaurar a operação normal dos serviços o mais rápido possível após uma falha",
+    "Esse é o objetivo da gestão de incidentes."
+   ],
+   [
+    "Reduzir a probabilidade e o impacto de incidentes, por meio de suas causas",
+    "Esse é o objetivo da gestão de problemas."
+   ],
+   [
+    "Maximizar o número de mudanças bem-sucedidas, com avaliação dos riscos",
+    "Esse é o objetivo da habilitação de mudanças."
+   ]
+  ],
+  "resolver": "Palavras como \"alinhar\" e \"necessidades que mudam\" indicam a melhoria contínua; as demais têm propósitos mais específicos.",
+  "executar": [
+   "Localize o propósito da prática no material oficial.",
+   "Liste três necessidades do negócio que mudaram neste ano.",
+   "Verifique se os serviços as acompanharam."
+  ]
+ }
+]

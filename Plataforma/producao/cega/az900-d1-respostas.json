@@ -1,0 +1,450 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "AE",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": ""
+ },
+ "7": {
+  "r": "C",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": "Quase duplicada da 3: ambas cobram que, no App Service (PaaS), o sistema operacional cabe à Microsoft. A resposta está correta. Correção sugerida: trocar o serviço ou o foco de uma delas (por exemplo, o que continua com o cliente após a mudança). Fonte: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility"
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "D",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "A",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "AB",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "AE",
+  "problema": ""
+ },
+ "21": {
+  "r": "AD",
+  "problema": ""
+ },
+ "22": {
+  "r": "B",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "C",
+  "problema": ""
+ },
+ "25": {
+  "r": "A",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "D",
+  "problema": ""
+ },
+ "29": {
+  "r": "D",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "C",
+  "problema": ""
+ },
+ "35": {
+  "r": "D",
+  "problema": ""
+ },
+ "36": {
+  "r": "D",
+  "problema": ""
+ },
+ "37": {
+  "r": "AD",
+  "problema": ""
+ },
+ "38": {
+  "r": "BD",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": ""
+ },
+ "41": {
+  "r": "D",
+  "problema": ""
+ },
+ "42": {
+  "r": "AC",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": "Defeito leve de atualidade: desde 01/07/2026 não é mais possível comprar nem renovar reservas de 1 ou 3 anos para as séries Dv3, Dsv3, Ev3 e Esv3 (e de 1 ano para várias séries antigas, como Dv2 e Fsv2). O enunciado diz só 'mesma família de VM'; se for uma dessas, B não pode ser contratada e C passa a ser a resposta. Correção: 'na mesma família de VM, de geração recente e com reserva disponível'. Fonte: https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/manage-legacy-vm-reservations-after-july-1-2026"
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "D",
+  "problema": ""
+ },
+ "47": {
+  "r": "AD",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "A",
+  "problema": ""
+ },
+ "50": {
+  "r": "B",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": ""
+ },
+ "55": {
+  "r": "D",
+  "problema": ""
+ },
+ "56": {
+  "r": "BD",
+  "problema": ""
+ },
+ "57": {
+  "r": "D",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "D",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "C",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "BD",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "A",
+  "problema": ""
+ },
+ "68": {
+  "r": "D",
+  "problema": ""
+ },
+ "69": {
+  "r": "D",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": ""
+ },
+ "72": {
+  "r": "B",
+  "problema": ""
+ },
+ "73": {
+  "r": "AB",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "B",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "C",
+  "problema": ""
+ },
+ "81": {
+  "r": "B",
+  "problema": ""
+ },
+ "82": {
+  "r": "B",
+  "problema": ""
+ },
+ "83": {
+  "r": "CD",
+  "problema": ""
+ },
+ "84": {
+  "r": "BD",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "C",
+  "problema": ""
+ },
+ "89": {
+  "r": "A",
+  "problema": ""
+ },
+ "90": {
+  "r": "A",
+  "problema": ""
+ },
+ "91": {
+  "r": "A",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "A",
+  "problema": ""
+ },
+ "95": {
+  "r": "A",
+  "problema": ""
+ },
+ "96": {
+  "r": "B",
+  "problema": ""
+ },
+ "97": {
+  "r": "BC",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "B",
+  "problema": ""
+ },
+ "100": {
+  "r": "AE",
+  "problema": ""
+ },
+ "101": {
+  "r": "BC",
+  "problema": ""
+ },
+ "102": {
+  "r": "BC",
+  "problema": ""
+ },
+ "103": {
+  "r": "B",
+  "problema": ""
+ },
+ "104": {
+  "r": "B",
+  "problema": ""
+ },
+ "105": {
+  "r": "A",
+  "problema": ""
+ },
+ "106": {
+  "r": "D",
+  "problema": ""
+ },
+ "107": {
+  "r": "B",
+  "problema": ""
+ },
+ "108": {
+  "r": "D",
+  "problema": "Quase duplicada da 89: ambas pedem PaaS para hospedar site com código próprio sem cuidar de sistema operacional e servidor web. A resposta está correta. Correção sugerida: mudar o cenário de uma delas (por exemplo, banco de dados gerenciado). Fonte: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility"
+ },
+ "109": {
+  "r": "B",
+  "problema": ""
+ },
+ "110": {
+  "r": "D",
+  "problema": ""
+ },
+ "111": {
+  "r": "D",
+  "problema": ""
+ },
+ "112": {
+  "r": "B",
+  "problema": ""
+ }
+}

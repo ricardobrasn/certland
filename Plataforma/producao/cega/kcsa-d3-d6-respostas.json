@@ -1,0 +1,522 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "B",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "AC",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "D",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "C",
+  "problema": ""
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "B",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "B",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "B",
+  "problema": ""
+ },
+ "20": {
+  "r": "CD",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": ""
+ },
+ "22": {
+  "r": "D",
+  "problema": ""
+ },
+ "23": {
+  "r": "D",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "D",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "A",
+  "problema": ""
+ },
+ "29": {
+  "r": "D",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "D",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "AB",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "C",
+  "problema": ""
+ },
+ "39": {
+  "r": "A",
+  "problema": "Defeito leve, sem afetar a resposta: as alternativas B e C dizem a mesma coisa (autenticados, em grupos com permissões diferentes), o que permite eliminar as duas. Sugestão: trocar C por \"Ela não foi autenticada; ele foi autenticado, mas não tem permissão\". Fonte: https://kubernetes.io/docs/reference/access-authn-authz/authentication/"
+ },
+ "40": {
+  "r": "A",
+  "problema": ""
+ },
+ "41": {
+  "r": "C",
+  "problema": ""
+ },
+ "42": {
+  "r": "AC",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "A",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "D",
+  "problema": ""
+ },
+ "49": {
+  "r": "CD",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "C",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": ""
+ },
+ "54": {
+  "r": "A",
+  "problema": ""
+ },
+ "55": {
+  "r": "AC",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "A",
+  "problema": ""
+ },
+ "58": {
+  "r": "A",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "D",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "A",
+  "problema": ""
+ },
+ "65": {
+  "r": "B",
+  "problema": ""
+ },
+ "66": {
+  "r": "C",
+  "problema": ""
+ },
+ "67": {
+  "r": "AC",
+  "problema": ""
+ },
+ "68": {
+  "r": "B",
+  "problema": ""
+ },
+ "69": {
+  "r": "C",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "B",
+  "problema": ""
+ },
+ "73": {
+  "r": "A",
+  "problema": ""
+ },
+ "74": {
+  "r": "B",
+  "problema": ""
+ },
+ "75": {
+  "r": "A",
+  "problema": ""
+ },
+ "76": {
+  "r": "AC",
+  "problema": ""
+ },
+ "77": {
+  "r": "B",
+  "problema": ""
+ },
+ "78": {
+  "r": "C",
+  "problema": ""
+ },
+ "79": {
+  "r": "D",
+  "problema": ""
+ },
+ "80": {
+  "r": "C",
+  "problema": ""
+ },
+ "81": {
+  "r": "A",
+  "problema": ""
+ },
+ "82": {
+  "r": "B",
+  "problema": ""
+ },
+ "83": {
+  "r": "A",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "AB",
+  "problema": ""
+ },
+ "87": {
+  "r": "C",
+  "problema": ""
+ },
+ "88": {
+  "r": "AD",
+  "problema": ""
+ },
+ "89": {
+  "r": "B",
+  "problema": ""
+ },
+ "90": {
+  "r": "C",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "D",
+  "problema": ""
+ },
+ "95": {
+  "r": "D",
+  "problema": ""
+ },
+ "96": {
+  "r": "B",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "B",
+  "problema": ""
+ },
+ "99": {
+  "r": "C",
+  "problema": ""
+ },
+ "100": {
+  "r": "AB",
+  "problema": ""
+ },
+ "101": {
+  "r": "AB",
+  "problema": ""
+ },
+ "102": {
+  "r": "D",
+  "problema": ""
+ },
+ "103": {
+  "r": "D",
+  "problema": ""
+ },
+ "104": {
+  "r": "AD",
+  "problema": ""
+ },
+ "105": {
+  "r": "C",
+  "problema": ""
+ },
+ "106": {
+  "r": "B",
+  "problema": ""
+ },
+ "107": {
+  "r": "B",
+  "problema": ""
+ },
+ "108": {
+  "r": "C",
+  "problema": ""
+ },
+ "109": {
+  "r": "AE",
+  "problema": ""
+ },
+ "110": {
+  "r": "B",
+  "problema": ""
+ },
+ "111": {
+  "r": "C",
+  "problema": ""
+ },
+ "112": {
+  "r": "D",
+  "problema": ""
+ },
+ "113": {
+  "r": "A",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "C",
+  "problema": ""
+ },
+ "116": {
+  "r": "B",
+  "problema": ""
+ },
+ "117": {
+  "r": "B",
+  "problema": ""
+ },
+ "118": {
+  "r": "C",
+  "problema": ""
+ },
+ "119": {
+  "r": "D",
+  "problema": ""
+ },
+ "120": {
+  "r": "A",
+  "problema": ""
+ },
+ "121": {
+  "r": "AC",
+  "problema": ""
+ },
+ "122": {
+  "r": "C",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "D",
+  "problema": ""
+ },
+ "125": {
+  "r": "A",
+  "problema": ""
+ },
+ "126": {
+  "r": "B",
+  "problema": ""
+ },
+ "127": {
+  "r": "C",
+  "problema": ""
+ },
+ "128": {
+  "r": "B",
+  "problema": ""
+ },
+ "129": {
+  "r": "AD",
+  "problema": ""
+ },
+ "130": {
+  "r": "A",
+  "problema": ""
+ }
+}

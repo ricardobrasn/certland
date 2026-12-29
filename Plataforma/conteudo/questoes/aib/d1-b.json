@@ -1,0 +1,676 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Um modelo de previsão de estoque recomenda compras absurdas para alguns produtos. A equipe descobre que parte das lojas registra vendas em unidades e parte em caixas. Qual é a causa raiz?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Falta de consistência nos dados usados pelo modelo",
+    "A mesma coluna representa medidas diferentes, e o modelo aprende uma relação falsa."
+   ],
+   [
+    "Falta de poder de computação durante o treinamento",
+    "Mais computação processaria os mesmos dados incoerentes, só que mais rápido."
+   ],
+   [
+    "Uso de um modelo preditivo em vez de um modelo generativo",
+    "Qualquer abordagem seria prejudicada por unidades de medida misturadas."
+   ],
+   [
+    "Excesso de lojas participando do histórico de vendas",
+    "Ter mais lojas ajuda, desde que todas registrem da mesma forma."
+   ]
+  ],
+  "resolver": "O modelo reproduz o que os dados dizem. Se o significado de um campo muda de uma loja para outra, a saída fica errada sem que haja falha no algoritmo.",
+  "executar": [
+   "Publique uma definição única para cada campo crítico, com a unidade de medida.",
+   "Nomeie um responsável pelo dado em cada loja.",
+   "Peça que os registros fora do padrão sejam sinalizados na entrada."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um assistente interno responde com a política de viagens de 2021, embora exista uma versão de 2026. As duas estão na pasta que ele consulta. Qual ação trata a causa do problema?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Remover ou arquivar as versões vencidas e manter um dono para o conteúdo",
+    "O assistente usa o que encontra; sem documentos vencidos na fonte, ele deixa de citá-los."
+   ],
+   [
+    "Trocar o modelo de linguagem por outro maior e com mais idiomas disponíveis",
+    "Um modelo maior continuaria lendo as duas versões contraditórias."
+   ],
+   [
+    "Pedir aos funcionários que façam a mesma pergunta mais de uma vez por segurança",
+    "Repetir a pergunta transfere o problema para o usuário e não corrige a fonte."
+   ],
+   [
+    "Aumentar o número de pastas consultadas para diluir o documento antigo",
+    "Mais conteúdo sem curadoria aumenta a chance de contradições."
+   ]
+  ],
+  "resolver": "O sinal é a existência de duas versões na fonte. Atualidade é uma dimensão da qualidade de dados e vale também para documentos.",
+  "executar": [
+   "Liste os documentos que o assistente consulta, com data e responsável.",
+   "Arquive fora da pasta as versões substituídas.",
+   "Defina uma revisão periódica do acervo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em um cadastro de clientes, 40% dos registros estão sem o campo renda, que é importante para um modelo de crédito. Qual dimensão da qualidade de dados está comprometida?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Completude",
+    "Faltam valores que deveriam estar presentes, o que limita o que o modelo pode aprender."
+   ],
+   [
+    "Unicidade",
+    "Unicidade trata de registros duplicados, e o enunciado não fala em repetição."
+   ],
+   [
+    "Atualidade",
+    "Atualidade trata de dados desatualizados, não de campos vazios."
+   ],
+   [
+    "Consistência",
+    "Consistência trata de valores que se contradizem entre fontes ou formatos."
+   ]
+  ],
+  "resolver": "Campo vazio é problema de completude. Antes de preencher, investigue por que falta: a ausência pode se concentrar em um grupo de clientes e gerar viés.",
+  "executar": [
+   "Meça a porcentagem de campos vazios por canal de cadastro.",
+   "Verifique se a falta se concentra em algum perfil de cliente.",
+   "Ajuste o processo de coleta antes de treinar o modelo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa treinou um modelo para avaliar a satisfação de clientes só com respostas de quem usa o aplicativo. Ele será aplicado também a quem só compra em loja física. Qual é o principal risco?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As estimativas podem falhar para clientes de loja, que não estão representados nos dados",
+    "O modelo aprendeu padrões de um público e será usado em outro, com comportamento diferente."
+   ],
+   [
+    "O modelo se recusará a processar clientes que não tenham o aplicativo instalado no celular",
+    "O modelo produzirá um resultado mesmo assim, e esse resultado pode estar errado sem aviso."
+   ],
+   [
+    "O treinamento terá de ser refeito todos os dias enquanto existirem lojas físicas abertas",
+    "Não há exigência de treino diário; o que falta é incluir o público ausente."
+   ],
+   [
+    "Os dados do aplicativo deixarão de ser estruturados ao serem combinados com os da loja",
+    "Combinar fontes não altera a natureza estruturada dos dados."
+   ]
+  ],
+  "resolver": "Compare quem está nos dados com quem será afetado pela solução. Se um grupo falta na amostra, o desempenho para ele é desconhecido.",
+  "executar": [
+   "Descreva o público-alvo da solução e o público presente nos dados.",
+   "Colete respostas de clientes de loja antes de ampliar o uso.",
+   "Meça o acerto separadamente para cada grupo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Dois fornecedores oferecem dados para melhorar um modelo de demanda. O A tem 50 milhões de registros sem origem documentada e com muitas duplicatas. O B tem 3 milhões, limpos, recentes e do setor da empresa. Qual escolha tende a gerar melhores resultados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O B, porque relevância e qualidade costumam pesar mais que volume bruto",
+    "Dados recentes, limpos e do setor representam melhor o que se quer prever."
+   ],
+   [
+    "O A, porque o volume maior sempre compensa duplicatas e origem desconhecida",
+    "Duplicatas distorcem o peso dos casos, e origem desconhecida traz risco legal e técnico."
+   ],
+   [
+    "Qualquer um, porque o algoritmo corrige sozinho os problemas dos dados recebidos",
+    "Algoritmos aprendem com os defeitos dos dados em vez de corrigi-los."
+   ],
+   [
+    "Nenhum, porque dados externos não podem ser usados para treinar modelos de demanda",
+    "Dados externos podem ser usados quando há direito de uso e relevância."
+   ]
+  ],
+  "resolver": "Volume ajuda quando a qualidade é comparável. Aqui, o conjunto maior tem dois defeitos sérios, e o menor é adequado ao problema.",
+  "executar": [
+   "Peça a cada fornecedor a origem, a licença e a data de coleta dos dados.",
+   "Solicite uma amostra e meça duplicatas e campos vazios.",
+   "Faça um teste pequeno com cada amostra antes de assinar."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais são efeitos esperados de treinar um modelo de triagem com dados de baixa qualidade? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Decisões erradas repetidas em grande escala",
+    "A automação multiplica o erro, pois o mesmo padrão falho é aplicado a todos os casos."
+   ],
+   [
+    "Perda de confiança dos usuários na solução",
+    "Erros visíveis levam as pessoas a abandonar ou contornar a ferramenta."
+   ],
+   [
+    "Redução automática dos vieses históricos",
+    "Dados ruins tendem a manter ou ampliar vieses, e não a removê-los."
+   ],
+   [
+    "Aumento da capacidade de explicar cada decisão",
+    "Dados inconsistentes tornam os resultados mais difíceis de justificar."
+   ],
+   [
+    "Eliminação da necessidade de revisão humana",
+    "Quanto pior o dado, maior a necessidade de supervisão."
+   ]
+  ],
+  "resolver": "Entrada ruim gera saída ruim, com o agravante da escala. O custo aparece em erros operacionais e em baixa adoção.",
+  "executar": [
+   "Calcule o custo de uma decisão errada e multiplique pelo volume mensal.",
+   "Use esse valor para justificar o investimento em qualidade de dados."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um patrocinador quer pular a avaliação dos dados para iniciar logo um projeto de IA e \"arrumar depois\". Qual argumento de negócio é o mais forte contra isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Problemas achados depois custam mais, pois exigem refazer modelo, testes e decisões",
+    "Descobrir cedo que o dado não serve evita gastar com etapas que serão descartadas."
+   ],
+   [
+    "Projetos de IA só podem começar quando todos os dados da empresa estiverem perfeitos",
+    "Basta que os dados do caso de uso sejam adequados; esperar a perfeição paralisa a empresa."
+   ],
+   [
+    "A avaliação dos dados é a etapa que garante que o modelo nunca vai errar em produção",
+    "Bons dados reduzem erros, mas nenhum modelo está livre deles."
+   ],
+   [
+    "Fornecedores de IA se recusam a trabalhar sem um relatório formal de qualidade",
+    "Não existe essa regra geral no mercado."
+   ]
+  ],
+  "resolver": "Procure o argumento proporcional: nem ignorar a qualidade, nem exigir perfeição. Uma checagem curta e focada no caso de uso reduz o risco do investimento.",
+  "executar": [
+   "Reserve uma ou duas semanas para avaliar somente os dados do caso de uso.",
+   "Defina critérios de continuar ou parar com base em completude, atualidade e representatividade.",
+   "Leve o resultado ao patrocinador antes de liberar a próxima etapa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Três atendentes classificaram os mesmos chamados para treinar um modelo e discordaram em um terço dos casos sobre o que é \"urgente\". O que a gestão deve fazer primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir critérios claros de urgência com exemplos e rever as classificações",
+    "Sem um critério comum, o modelo aprende a opinião de cada pessoa, e não a regra da empresa."
+   ],
+   [
+    "Usar todas as classificações como estão, pois a discordância enriquece o modelo",
+    "Rótulos contraditórios para casos iguais confundem o aprendizado."
+   ],
+   [
+    "Manter apenas as classificações do atendente mais rápido da equipe",
+    "Rapidez não indica que o critério dele seja o correto."
+   ],
+   [
+    "Contratar um modelo maior, capaz de deduzir o que cada atendente quis dizer",
+    "O modelo não tem como saber qual critério a empresa considera válido."
+   ]
+  ],
+  "resolver": "Se as pessoas não concordam sobre a resposta certa, o modelo não terá uma referência confiável. A definição é uma tarefa do negócio.",
+  "executar": [
+   "Escreva uma definição de urgente com três exemplos positivos e três negativos.",
+   "Peça que duas pessoas classifiquem a mesma amostra e compare os resultados.",
+   "Só amplie a rotulagem quando a concordância for alta."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um modelo foi treinado com vendas de 2023 a 2025. Ao avaliá-lo, por que a equipe deve usar também vendas que ficaram fora do treinamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Para estimar o acerto em situações novas, e não a memória de casos já vistos",
+    "O valor do modelo está em generalizar; medir nos mesmos casos dá um resultado otimista."
+   ],
+   [
+    "Para aumentar a quantidade de dados que o modelo guarda antes de ser publicado",
+    "Os dados de avaliação ficam de fora do ajuste justamente para servirem de teste."
+   ],
+   [
+    "Para cumprir uma regra que proíbe usar dados históricos no treinamento de modelos",
+    "Treinar com histórico é a prática normal do machine learning."
+   ],
+   [
+    "Para que o modelo aprenda a corrigir sozinho os erros cometidos em cada venda",
+    "A avaliação mede o modelo e não altera o que ele aprendeu."
+   ]
+  ],
+  "resolver": "É como uma prova: se o aluno já viu as respostas, a nota não mostra o que ele sabe. Exija sempre o resultado em dados não vistos.",
+  "executar": [
+   "Pergunte à equipe qual período foi separado para teste.",
+   "Compare o erro nesse período com o erro do método usado hoje.",
+   "Use esse número, e não o do treinamento, no caso de negócio."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma rede hoteleira treinou um modelo de ocupação apenas com dados de dois anos em que viagens estavam restritas. Agora a demanda voltou ao normal. O que se deve esperar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Previsões baixas demais, porque o histórico não reflete a condição atual",
+    "O modelo projeta os padrões que viu, e eles pertencem a um período atípico."
+   ],
+   [
+    "Previsões corretas, porque dois anos são sempre um histórico suficiente",
+    "A duração importa menos que a semelhança entre o período e a realidade atual."
+   ],
+   [
+    "Previsões corretas, porque o modelo percebe sozinho as notícias do setor",
+    "O modelo só conhece os dados que recebeu; notícias não entram por conta própria."
+   ],
+   [
+    "Nenhuma previsão, porque o modelo deixa de funcionar fora do período de treino",
+    "Ele continua gerando números, e por isso o erro pode passar despercebido."
+   ]
+  ],
+  "resolver": "Treinar com histórico supõe que o futuro se pareça com o passado. Quando o passado foi excepcional, é preciso trocar ou complementar os dados.",
+  "executar": [
+   "Marque no histórico os períodos atípicos e o motivo de cada um.",
+   "Inclua anos anteriores ao evento ou meses recentes já normalizados.",
+   "Compare as duas versões com a ocupação do último mês."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma distribuidora quer prever quais entregas vão atrasar. Que condição do histórico é essencial para usar aprendizado supervisionado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Registrar, para cada entrega passada, se ela atrasou ou não",
+    "O aprendizado supervisionado precisa do resultado conhecido de cada exemplo."
+   ],
+   [
+    "Conter apenas entregas concluídas no prazo, para ensinar o ideal",
+    "Sem exemplos de atraso, o modelo não aprende o que os antecede."
+   ],
+   [
+    "Ter sido produzido por um único motorista, para evitar variações",
+    "A variação entre motoristas e rotas é parte do que o modelo deve aprender."
+   ],
+   [
+    "Estar em texto livre, porque campos fechados limitam o aprendizado",
+    "Campos estruturados são adequados e, em geral, facilitam esse tipo de previsão."
+   ]
+  ],
+  "resolver": "\"Prever se vai atrasar\" exige exemplos com a resposta. Se a empresa nunca registrou atrasos, o primeiro passo é começar a registrar.",
+  "executar": [
+   "Verifique se o sistema guarda a data prometida e a data real.",
+   "Calcule a porcentagem de entregas atrasadas no histórico.",
+   "Se o dado não existir, crie o registro agora e planeje o modelo para depois."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa de móveis lançou há duas semanas uma linha de produtos sem similares e quer um modelo de ML próprio para prever as vendas dela. Qual é a principal limitação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Quase não há histórico dessa linha com o qual o modelo possa aprender",
+    "Duas semanas não mostram sazonalidade nem o padrão de compra da nova linha."
+   ],
+   [
+    "Modelos de ML não conseguem trabalhar com produtos de alto valor unitário",
+    "O preço do produto não impede o uso de ML."
+   ],
+   [
+    "O treinamento de modelos de ML só é permitido depois de um ano de vendas",
+    "Não há prazo mínimo obrigatório; o que conta é haver exemplos suficientes."
+   ],
+   [
+    "Produtos novos exigem IA generativa, que prevê vendas sem usar nenhum dado",
+    "IA generativa não cria previsões confiáveis de venda sem dados."
+   ]
+  ],
+  "resolver": "Aprender com histórico exige histórico. Para itens novos, comece com julgamento de especialistas e testes de mercado, enquanto os dados se acumulam.",
+  "executar": [
+   "Defina uma previsão manual com a área comercial e registre as premissas.",
+   "Guarde os dados de venda desde o primeiro dia com detalhe por loja.",
+   "Marque uma data para reavaliar o uso de ML."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa de crédito treina um modelo com as aprovações feitas por analistas nos últimos dez anos. Que consequência a liderança deve considerar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O modelo pode repetir preferências e erros presentes nas decisões passadas",
+    "Decisões humanas históricas viram o padrão a imitar, com seus acertos e seus vieses."
+   ],
+   [
+    "O modelo ignora as decisões antigas e aprende apenas as regras legais vigentes",
+    "Ele aprende o que está nos exemplos; não conhece a lei por conta própria."
+   ],
+   [
+    "O modelo se torna neutro, porque um cálculo matemático não carrega julgamentos",
+    "O cálculo reproduz os julgamentos contidos nos dados."
+   ],
+   [
+    "O modelo passa a exigir a presença dos mesmos analistas em cada decisão nova",
+    "Depois de treinado, ele funciona sem quem produziu o histórico."
+   ]
+  ],
+  "resolver": "Histórico não é sinônimo de decisão correta. A pergunta é se a empresa quer reproduzir aquele comportamento em escala.",
+  "executar": [
+   "Compare as taxas de aprovação históricas entre grupos de clientes.",
+   "Defina se o alvo deve ser \"foi aprovado\" ou \"pagou em dia\".",
+   "Leve a escolha do alvo à área de risco e ao jurídico."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais mudanças em um histórico de vendas justificam cuidado especial antes de usá-lo para treinar um modelo? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma troca de sistema que alterou o significado de alguns campos",
+    "O mesmo campo passa a representar coisas diferentes antes e depois da troca."
+   ],
+   [
+    "Uma mudança de política comercial que encerrou metade dos canais",
+    "O passado inclui um cenário que não existe mais e pode induzir a erro."
+   ],
+   [
+    "O crescimento gradual do número de registros a cada mês",
+    "Crescimento gradual é normal e, em geral, positivo para o aprendizado."
+   ],
+   [
+    "A existência de vendas em diferentes dias da semana",
+    "Essa variação é informação útil, pois revela padrões semanais."
+   ],
+   [
+    "O registro de vendas em reais em todas as lojas do país",
+    "Uma moeda única facilita o uso do dado em vez de atrapalhar."
+   ]
+  ],
+  "resolver": "Procure rupturas: momentos em que o significado do dado ou o próprio negócio mudou. São eles que quebram a ligação entre passado e futuro.",
+  "executar": [
+   "Monte uma linha do tempo com trocas de sistema, política e preço.",
+   "Entregue essa linha do tempo à equipe técnica junto com os dados."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "No aprendizado de um modelo com dados históricos, qual é a contribuição que mais depende das áreas de negócio, e não da equipe técnica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir o resultado a prever e explicar o que os dados significam na prática",
+    "Só quem conhece o processo sabe qual resultado importa e como cada campo é preenchido."
+   ],
+   [
+    "Ajustar os hiperparâmetros até que o erro de treinamento fique o menor possível",
+    "É uma tarefa de cientistas de dados, fora do papel das áreas de negócio."
+   ],
+   [
+    "Escolher o tipo de processador que será usado para executar o treinamento",
+    "É uma decisão de infraestrutura tomada pela equipe técnica."
+   ],
+   [
+    "Escrever o código que divide os dados em treino, validação e teste do modelo",
+    "É implementação técnica, embora o negócio possa perguntar como foi feita."
+   ]
+  ],
+  "resolver": "O negócio traz a pergunta certa e o contexto dos dados. Sem isso, a equipe pode otimizar um alvo que não gera valor.",
+  "executar": [
+   "Escreva a decisão que o modelo vai apoiar e quem a toma.",
+   "Agende uma sessão para explicar cada campo à equipe técnica.",
+   "Valide juntos alguns casos em que a previsão parece estranha."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa quer um padrão internacional com requisitos para criar, manter e melhorar continuamente um sistema de gestão de IA. Qual norma se aplica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "ISO/IEC 42001",
+    "Especifica requisitos para um sistema de gestão de inteligência artificial na organização."
+   ],
+   [
+    "ISO/IEC 23053",
+    "Oferece uma estrutura para descrever sistemas de IA que usam ML, não requisitos de gestão."
+   ],
+   [
+    "ISO/IEC 22989",
+    "Estabelece conceitos e terminologia de IA, sem requisitos de sistema de gestão."
+   ],
+   [
+    "ISO/IEC 27001",
+    "Trata de gestão de segurança da informação em geral, e não de gestão de IA."
+   ]
+  ],
+  "resolver": "A expressão \"sistema de gestão\" aponta para a ISO/IEC 42001, que segue a mesma lógica de melhoria contínua de outras normas de gestão.",
+  "executar": [
+   "Leia o resumo da norma em iso.org/standard/42001.",
+   "Liste quais processos de gestão a empresa já tem por causa da ISO/IEC 27001 ou da ISO 9001 e que podem ser aproveitados."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Equipes de TI, produto e fornecedores descrevem de formas diferentes os componentes de seus sistemas de machine learning. Qual norma oferece uma estrutura comum para descrever sistemas de IA que usam ML?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "ISO/IEC 23053",
+    "Define uma estrutura e uma terminologia para os componentes e as funções de sistemas de IA com ML."
+   ],
+   [
+    "ISO/IEC 42001",
+    "Trata de como a organização gerencia a IA, não de como descrever os componentes de um sistema."
+   ],
+   [
+    "ISO 9001",
+    "Trata de gestão da qualidade em geral, sem um modelo específico para sistemas de ML."
+   ],
+   [
+    "ISO/IEC 42006",
+    "Trata de requisitos para organismos que auditam e certificam sistemas de gestão de IA."
+   ]
+  ],
+  "resolver": "A necessidade é descrever sistemas de ML com uma linguagem comum. Esse é o papel da ISO/IEC 23053.",
+  "executar": [
+   "Leia o resumo em iso.org/standard/74438.html.",
+   "Peça que TI e fornecedores descrevam uma solução usando os mesmos componentes.",
+   "Registre os termos em que houve divergência."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um programa global de IA sofre com mal-entendidos: cada país usa \"agente\", \"modelo\" e \"sistema de IA\" com sentidos distintos. Qual ação resolve melhor esse ponto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adotar um glossário único, apoiado em normas como a ISO/IEC 22989",
+    "Essa norma trata de conceitos e terminologia de IA e serve de base neutra entre países."
+   ],
+   [
+    "Permitir que cada país mantenha seus termos e traduza os contratos quando preciso",
+    "Traduzir não resolve termos iguais usados com significados diferentes."
+   ],
+   [
+    "Exigir que todos os países contratem o mesmo fornecedor de modelos de linguagem",
+    "Um fornecedor comum não garante que as pessoas usem as palavras do mesmo modo."
+   ],
+   [
+    "Proibir termos técnicos em documentos, trocando-os por exemplos de cada mercado",
+    "Sem termos definidos, políticas e contratos ficam ainda mais ambíguos."
+   ]
+  ],
+  "resolver": "O problema é de vocabulário, não de tecnologia. Uma referência internacional evita discutir cada definição do zero.",
+  "executar": [
+   "Escolha os 20 termos mais usados em políticas e contratos.",
+   "Escreva uma definição curta para cada um, com a fonte.",
+   "Publique o glossário e cite-o nos modelos de contrato."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa usa serviços da AWS que constam no certificado ISO/IEC 42001 da AWS. Um diretor afirma que, por isso, a empresa também está certificada. O que responder?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A certificação da AWS não se estende ao cliente, que precisa buscar a sua",
+    "A própria AWS informa que o cliente não fica certificado por associação, embora isso possa ajudar no processo."
+   ],
+   [
+    "O diretor está certo, desde que a empresa use exclusivamente serviços listados no certificado",
+    "Usar serviços certificados não avalia como a empresa gerencia sua própria IA."
+   ],
+   [
+    "O diretor está certo, desde que o contrato com a AWS tenha pelo menos um ano",
+    "Tempo de contrato não gera certificação."
+   ],
+   [
+    "A certificação não tem relação com IA, pois cobre apenas os centros de dados",
+    "A ISO/IEC 42001 trata justamente do sistema de gestão de IA."
+   ]
+  ],
+  "resolver": "A norma avalia o sistema de gestão de cada organização. O certificado do fornecedor é uma evidência útil, mas não substitui os processos do cliente.",
+  "executar": [
+   "No console da AWS, abra o AWS Artifact e baixe o certificado ISO/IEC 42001.",
+   "Confira quais serviços estão no escopo.",
+   "Liste os controles que continuam sob responsabilidade da empresa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma consultoria de 30 pessoas apenas usa ferramentas de IA de terceiros, sem criar modelos. A sócia acredita que a ISO/IEC 42001 não serve para ela. Qual afirmação está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A norma se aplica a organizações de qualquer porte que usem, forneçam ou desenvolvam IA",
+    "O escopo inclui quem usa produtos e serviços de IA, e não só quem os cria."
+   ],
+   [
+    "A norma se aplica somente a empresas que treinam modelos próprios em larga escala",
+    "Treinar modelos não é condição para adotar um sistema de gestão de IA."
+   ],
+   [
+    "A norma se aplica somente a órgãos públicos e a empresas com ações em bolsa",
+    "Não há essa restrição; ela vale para todos os setores."
+   ],
+   [
+    "A norma se aplica somente a produtos, e por isso serviços de consultoria ficam de fora",
+    "Ela trata do sistema de gestão da organização, não da certificação de um produto."
+   ]
+  ],
+  "resolver": "Usar IA também gera riscos a gerenciar. O porte influencia a profundidade dos processos, e não a possibilidade de aplicar a norma.",
+  "executar": [
+   "Liste as ferramentas de IA de terceiros usadas nos projetos.",
+   "Compare os processos atuais com o resumo oficial da norma.",
+   "Decida se o objetivo é certificar ou só usar a norma como guia."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Por que uma empresa que atua em vários países se beneficia de usar normas internacionais como base do seu programa de IA?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Elas dão uma linguagem e práticas comuns, que facilitam conversar com parceiros e auditores",
+    "Uma referência reconhecida reduz ambiguidade e retrabalho entre regiões."
+   ],
+   [
+    "Elas substituem as leis locais de cada país, o que dispensa a análise do departamento jurídico",
+    "Normas ISO não revogam nem substituem a legislação."
+   ],
+   [
+    "Elas garantem que os modelos utilizados não terão viés nem apresentarão respostas incorretas",
+    "Normas orientam processos e não garantem o comportamento de um modelo."
+   ],
+   [
+    "Elas definem qual fornecedor de nuvem e qual modelo de IA devem ser contratados em cada país",
+    "As normas não indicam fornecedores nem produtos."
+   ]
+  ],
+  "resolver": "Normas são um ponto de partida comum, e não um atalho legal ou uma garantia técnica. Desconfie de alternativas que prometem substituir a lei ou eliminar erros.",
+  "executar": [
+   "Escolha uma norma como espinha dorsal do programa.",
+   "Peça ao jurídico de cada país a lista de exigências adicionais.",
+   "Mantenha uma tabela que ligue cada exigência a um controle interno."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa já adotou uma norma de gestão de IA e agora quer uma orientação internacional específica sobre gestão de riscos de IA. Qual documento foi feito para isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "ISO/IEC 23894",
+    "Traz orientações para gerenciar riscos específicos de IA e foi pensada para uso com a ISO 31000."
+   ],
+   [
+    "ISO/IEC 22989",
+    "Trata de conceitos e terminologia, e não do processo de gestão de riscos."
+   ],
+   [
+    "ISO/IEC 23053",
+    "Descreve uma estrutura para sistemas de IA com ML, sem foco em gestão de riscos."
+   ],
+   [
+    "ISO/IEC 42006",
+    "É dirigida a organismos de certificação, não a quem gerencia riscos em uma empresa."
+   ]
+  ],
+  "resolver": "Associe cada número a um papel: 22989 é vocabulário, 23053 é estrutura de sistemas com ML, 42001 é sistema de gestão e 23894 é gestão de riscos.",
+  "executar": [
+   "Monte um cartão de estudo com o número e o papel de cada norma.",
+   "Compare o registro de riscos atual da empresa com os riscos próprios de IA, como viés e mudança nos dados."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais afirmações sobre normas de IA estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "A ISO/IEC 42001 trata do sistema de gestão da organização, e não dos detalhes de cada modelo",
+    "O foco é gerenciar riscos e oportunidades de IA em toda a organização."
+   ],
+   [
+    "A ISO/IEC 23053 ajuda equipes a descrever sistemas de ML com termos e componentes comuns",
+    "É uma estrutura conceitual para sistemas de IA que usam machine learning."
+   ],
+   [
+    "A ISO/IEC 42001 define a acurácia mínima que cada modelo precisa atingir antes de ser usado",
+    "A norma não fixa metas de acurácia; elas dependem do caso de uso."
+   ],
+   [
+    "A ISO/IEC 23053 é uma lei europeia que classifica os sistemas de IA em níveis de risco",
+    "É uma norma técnica internacional; leis são criadas por governos."
+   ],
+   [
+    "As duas normas valem somente para IA generativa e deixam de fora o ML tradicional",
+    "A 23053 trata justamente de sistemas com ML, e a 42001 cobre IA em geral."
+   ]
+  ],
+  "resolver": "Separe três coisas: norma de gestão, norma de estrutura e termos, e lei. Metas de desempenho de um modelo são definidas pela empresa.",
+  "executar": [
+   "Leia os resumos oficiais em iso.org/standard/42001 e iso.org/standard/74438.html.",
+   "Escreva, em uma frase, a pergunta que cada norma ajuda a responder."
+  ]
+ }
+]

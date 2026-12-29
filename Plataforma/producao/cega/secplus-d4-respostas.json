@@ -1,0 +1,506 @@
+{
+"1": {
+"r": "B",
+"problema": ""
+},
+"2": {
+"r": "A",
+"problema": ""
+},
+"3": {
+"r": "C",
+"problema": ""
+},
+"4": {
+"r": "A",
+"problema": ""
+},
+"5": {
+"r": "AE",
+"problema": ""
+},
+"6": {
+"r": "B",
+"problema": ""
+},
+"7": {
+"r": "AC",
+"problema": ""
+},
+"8": {
+"r": "D",
+"problema": ""
+},
+"9": {
+"r": "AB",
+"problema": ""
+},
+"10": {
+"r": "B",
+"problema": ""
+},
+"11": {
+"r": "B",
+"problema": ""
+},
+"12": {
+"r": "D",
+"problema": ""
+},
+"13": {
+"r": "B",
+"problema": ""
+},
+"14": {
+"r": "B",
+"problema": ""
+},
+"15": {
+"r": "B",
+"problema": ""
+},
+"16": {
+"r": "A",
+"problema": ""
+},
+"17": {
+"r": "AD",
+"problema": ""
+},
+"18": {
+"r": "C",
+"problema": "A causa da injeção de SQL é a consulta montada por concatenação; a defesa principal é a consulta parametrizada, e a validação de entrada é só complementar (OWASP). A letra C continua sendo a única defensável e segue o objetivo 4.1, mas 'trata a causa' está impreciso. Correção: trocar o final por 'Entre as opções, qual técnica reduz esse risco?' e citar consultas parametrizadas no comentário. Fonte: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+},
+"19": {
+"r": "BC",
+"problema": ""
+},
+"20": {
+"r": "A",
+"problema": ""
+},
+"21": {
+"r": "C",
+"problema": ""
+},
+"22": {
+"r": "C",
+"problema": ""
+},
+"23": {
+"r": "B",
+"problema": ""
+},
+"24": {
+"r": "B",
+"problema": ""
+},
+"25": {
+"r": "C",
+"problema": ""
+},
+"26": {
+"r": "C",
+"problema": ""
+},
+"27": {
+"r": "B",
+"problema": ""
+},
+"28": {
+"r": "B",
+"problema": ""
+},
+"29": {
+"r": "A",
+"problema": ""
+},
+"30": {
+"r": "A",
+"problema": ""
+},
+"31": {
+"r": "BE",
+"problema": "Conflita com a NIST SP 800-88 Rev. 2 (set/2025): trituração e pulverização devem ser evitadas, salvo para a categoria de segurança mais baixa, e a desmagnetização é técnica de purge, não de destroy, e só funciona com campo compatível com a coercividade do disco. Logo, 'maior garantia possível' para dados 'altamente sigilosos' não combina com trituração. Correção: trocar B por 'Incinerar os discos em instalação autorizada' e E por 'Desmagnetizar os discos com equipamento aprovado e compatível', e trocar 'a maior garantia possível' por 'alta garantia'. Fontes: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf (seção 3.1.3) e https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf (Q8 e Q10)"
+},
+"32": {
+"r": "C",
+"problema": ""
+},
+"33": {
+"r": "C",
+"problema": ""
+},
+"34": {
+"r": "A",
+"problema": ""
+},
+"35": {
+"r": "A",
+"problema": ""
+},
+"36": {
+"r": "B",
+"problema": ""
+},
+"37": {
+"r": "A",
+"problema": ""
+},
+"38": {
+"r": "B",
+"problema": ""
+},
+"39": {
+"r": "C",
+"problema": ""
+},
+"40": {
+"r": "D",
+"problema": ""
+},
+"41": {
+"r": "C",
+"problema": ""
+},
+"42": {
+"r": "D",
+"problema": ""
+},
+"43": {
+"r": "A",
+"problema": ""
+},
+"44": {
+"r": "D",
+"problema": ""
+},
+"45": {
+"r": "AD",
+"problema": ""
+},
+"46": {
+"r": "D",
+"problema": ""
+},
+"47": {
+"r": "C",
+"problema": ""
+},
+"48": {
+"r": "CE",
+"problema": ""
+},
+"49": {
+"r": "C",
+"problema": ""
+},
+"50": {
+"r": "CD",
+"problema": ""
+},
+"51": {
+"r": "A",
+"problema": ""
+},
+"52": {
+"r": "C",
+"problema": ""
+},
+"53": {
+"r": "AD",
+"problema": ""
+},
+"54": {
+"r": "A",
+"problema": ""
+},
+"55": {
+"r": "B",
+"problema": ""
+},
+"56": {
+"r": "B",
+"problema": ""
+},
+"57": {
+"r": "C",
+"problema": ""
+},
+"58": {
+"r": "D",
+"problema": ""
+},
+"59": {
+"r": "A",
+"problema": ""
+},
+"60": {
+"r": "C",
+"problema": ""
+},
+"61": {
+"r": "BD",
+"problema": ""
+},
+"62": {
+"r": "B",
+"problema": ""
+},
+"63": {
+"r": "D",
+"problema": ""
+},
+"64": {
+"r": "C",
+"problema": ""
+},
+"65": {
+"r": "D",
+"problema": ""
+},
+"66": {
+"r": "B",
+"problema": ""
+},
+"67": {
+"r": "B",
+"problema": ""
+},
+"68": {
+"r": "B",
+"problema": ""
+},
+"69": {
+"r": "B",
+"problema": ""
+},
+"70": {
+"r": "C",
+"problema": ""
+},
+"71": {
+"r": "C",
+"problema": ""
+},
+"72": {
+"r": "C",
+"problema": ""
+},
+"73": {
+"r": "BE",
+"problema": ""
+},
+"74": {
+"r": "C",
+"problema": ""
+},
+"75": {
+"r": "B",
+"problema": ""
+},
+"76": {
+"r": "B",
+"problema": ""
+},
+"77": {
+"r": "C",
+"problema": ""
+},
+"78": {
+"r": "B",
+"problema": ""
+},
+"79": {
+"r": "C",
+"problema": ""
+},
+"80": {
+"r": "B",
+"problema": ""
+},
+"81": {
+"r": "D",
+"problema": ""
+},
+"82": {
+"r": "A",
+"problema": ""
+},
+"83": {
+"r": "A",
+"problema": ""
+},
+"84": {
+"r": "D",
+"problema": ""
+},
+"85": {
+"r": "CE",
+"problema": ""
+},
+"86": {
+"r": "A",
+"problema": ""
+},
+"87": {
+"r": "C",
+"problema": ""
+},
+"88": {
+"r": "D",
+"problema": ""
+},
+"89": {
+"r": "C",
+"problema": ""
+},
+"90": {
+"r": "A",
+"problema": ""
+},
+"91": {
+"r": "B",
+"problema": ""
+},
+"92": {
+"r": "B",
+"problema": ""
+},
+"93": {
+"r": "A",
+"problema": ""
+},
+"94": {
+"r": "AC",
+"problema": ""
+},
+"95": {
+"r": "AC",
+"problema": ""
+},
+"96": {
+"r": "C",
+"problema": ""
+},
+"97": {
+"r": "C",
+"problema": ""
+},
+"98": {
+"r": "B",
+"problema": ""
+},
+"99": {
+"r": "C",
+"problema": ""
+},
+"100": {
+"r": "D",
+"problema": ""
+},
+"101": {
+"r": "A",
+"problema": ""
+},
+"102": {
+"r": "AB",
+"problema": ""
+},
+"103": {
+"r": "D",
+"problema": ""
+},
+"104": {
+"r": "A",
+"problema": ""
+},
+"105": {
+"r": "A",
+"problema": ""
+},
+"106": {
+"r": "A",
+"problema": ""
+},
+"107": {
+"r": "CE",
+"problema": ""
+},
+"108": {
+"r": "D",
+"problema": ""
+},
+"109": {
+"r": "BC",
+"problema": ""
+},
+"110": {
+"r": "C",
+"problema": ""
+},
+"111": {
+"r": "C",
+"problema": ""
+},
+"112": {
+"r": "D",
+"problema": ""
+},
+"113": {
+"r": "D",
+"problema": ""
+},
+"114": {
+"r": "D",
+"problema": ""
+},
+"115": {
+"r": "A",
+"problema": ""
+},
+"116": {
+"r": "C",
+"problema": ""
+},
+"117": {
+"r": "B",
+"problema": ""
+},
+"118": {
+"r": "B",
+"problema": ""
+},
+"119": {
+"r": "AB",
+"problema": ""
+},
+"120": {
+"r": "C",
+"problema": ""
+},
+"121": {
+"r": "B",
+"problema": ""
+},
+"122": {
+"r": "B",
+"problema": ""
+},
+"123": {
+"r": "A",
+"problema": ""
+},
+"124": {
+"r": "B",
+"problema": ""
+},
+"125": {
+"r": "C",
+"problema": "Ajuste menor: o log de acesso padrão registra a URL com a query string, mas não os parâmetros enviados no corpo de um POST. Correção: trocar 'os parâmetros enviados' por 'os parâmetros da URL'. Fonte: https://httpd.apache.org/docs/2.4/logs.html"
+},
+"126": {
+"r": "A",
+"problema": ""
+}
+}

@@ -1,0 +1,888 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Quais são duas características que o Scrum Guide atribui ao Scrum Team? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Multifuncional",
+    "O time reúne as habilidades necessárias para criar valor a cada Sprint."
+   ],
+   [
+    "Autogerenciado",
+    "O time decide internamente quem faz o quê, quando e como."
+   ],
+   [
+    "Matricial",
+    "É um modelo de estrutura organizacional, ausente do guia."
+   ],
+   [
+    "Temporário",
+    "O guia não limita a existência do time à duração de um projeto."
+   ],
+   [
+    "Hierárquico",
+    "O guia afirma o contrário: não há hierarquias no time."
+   ]
+  ],
+  "resolver": "O guia usa dois adjetivos para o time: multifuncional e autogerenciado. Os demais descrevem estruturas organizacionais.",
+  "executar": [
+   "Anote uma evidência de cada característica no seu time.",
+   "Se faltar evidência, descubra o que a impede.",
+   "Leve o achado à próxima Retrospective."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Scrum Team criou um grupo interno de analistas de negócio, com coordenador próprio, que repassa itens detalhados aos demais. O que isso contraria no Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Scrum Team é uma unidade coesa, sem subtimes nem hierarquias",
+    "O grupo com chefia própria divide o time e cria uma passagem de trabalho."
+   ],
+   [
+    "O Scrum Team não pode ter pessoas com experiência em análise de negócio",
+    "A habilidade é bem-vinda; o problema é a divisão em grupo separado."
+   ],
+   [
+    "O coordenador dos analistas deveria ser o Product Owner do time",
+    "Trocar o nome da chefia preservaria o subtime."
+   ],
+   [
+    "O grupo só poderia existir se fosse aprovado pelo Scrum Master",
+    "O Scrum Master não autoriza exceções à definição do Scrum Team."
+   ]
+  ],
+  "resolver": "Observe a estrutura: grupo interno com coordenador. O guia define o time como unidade coesa de profissionais voltada a um objetivo.",
+  "executar": [
+   "Desenhe o caminho de um item dentro do time.",
+   "Marque onde ele muda de mãos entre grupos.",
+   "Experimente trabalhar em conjunto nesse ponto na próxima Sprint."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Scrum Team depende de quatro comitês para organizar o próprio trabalho. O que o guia espera da organização?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que estruture o time e lhe dê poder para gerir o próprio trabalho",
+    "O guia diz que o time é estruturado e empoderado pela organização para isso."
+   ],
+   [
+    "Que substitua os quatro comitês por um comitê único, dedicado ao Scrum",
+    "A dependência continuaria, só que concentrada."
+   ],
+   [
+    "Que indique um gerente para representar o time diante dos comitês",
+    "Um intermediário não dá ao time o poder de decidir sobre seu trabalho."
+   ],
+   [
+    "Que dispense o time de qualquer regra, padrão ou política interna",
+    "Autonomia sobre o trabalho não significa ausência de padrões organizacionais."
+   ]
+  ],
+  "resolver": "O que falta é poder de decisão sobre o próprio trabalho. A organização tem de criar essa condição, sem abolir todas as regras.",
+  "executar": [
+   "Registre quanto tempo cada comitê demora para responder.",
+   "Classifique as decisões que dizem respeito só ao time.",
+   "Negocie com a organização a transferência dessas decisões."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A diretoria quer que um Scrum Team persiga três Product Goals ao mesmo tempo. O que o guia diz sobre o foco do time?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O time se concentra em um objetivo por vez, o Product Goal",
+    "O guia descreve o time como focado em um objetivo de cada vez."
+   ],
+   [
+    "O time pode ter um Product Goal para cada Developer disponível",
+    "Metas individuais desfazem a coesão do time."
+   ],
+   [
+    "O time pode ter vários, desde que cada Sprint trate de todos eles",
+    "Dividir cada Sprint entre várias metas dispersa o esforço."
+   ],
+   [
+    "O time escolhe um Product Goal novo no começo de cada Sprint",
+    "Isso descreve o Sprint Goal; a meta do produto tem prazo mais longo."
+   ]
+  ],
+  "resolver": "Um objetivo de cada vez. Antes de assumir a próxima meta de produto, o time cumpre ou abandona a atual.",
+  "executar": [
+   "Escreva os três objetivos pedidos em uma frase cada.",
+   "Peça ao Product Owner que defina qual vem primeiro.",
+   "Comunique à diretoria a ordem e seus motivos."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais duas atividades fazem parte da responsabilidade do Scrum Team pelo produto? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Colaborar com os stakeholders",
+    "O guia inclui essa colaboração entre as atividades ligadas ao produto."
+   ],
+   [
+    "Fazer manutenção e operação",
+    "O guia cita ambas, além de verificação, experimentação, pesquisa e desenvolvimento."
+   ],
+   [
+    "Definir os salários dos integrantes",
+    "É assunto da organização e não uma atividade do produto."
+   ],
+   [
+    "Avaliar o desempenho dos stakeholders",
+    "O time colabora com eles, não os avalia."
+   ],
+   [
+    "Aprovar o orçamento anual da empresa",
+    "Decisão corporativa que o guia não atribui ao time."
+   ]
+  ],
+  "resolver": "O Scrum Team responde por todas as atividades relacionadas ao produto. Assuntos administrativos da empresa ficam de fora.",
+  "executar": [
+   "Liste o que o produto exige além do desenvolvimento.",
+   "Indique o que hoje é feito por outras áreas.",
+   "Avalie o que o time poderia assumir."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Por que o guia prefere Scrum Teams pequenos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Porque times menores se comunicam melhor e são mais produtivos",
+    "É a justificativa dada no guia, com base na experiência observada."
+   ],
+   [
+    "Porque times menores dispensam o Scrum Master e reduzem o custo",
+    "O Scrum Master faz parte do time, qualquer que seja o tamanho."
+   ],
+   [
+    "Porque times menores conseguem trabalhar sem um Product Owner dedicado",
+    "Todo Scrum Team tem um Product Owner."
+   ],
+   [
+    "Porque times menores são mais fáceis de supervisionar pela gerência",
+    "A supervisão externa não é o critério; o time é autogerenciado."
+   ]
+  ],
+  "resolver": "O motivo é a comunicação e a produtividade do próprio time. Opções que cortam responsabilidades contrariam a definição.",
+  "executar": [
+   "Calcule quantos pares de comunicação existem no time: n × (n - 1) / 2.",
+   "Compare com um time de metade do tamanho.",
+   "Use os números ao discutir a divisão de um time grande."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um profissional com cargo de arquiteto de software entra em um Scrum Team e trabalha em cada Sprint na criação do Increment. Como o Scrum o reconhece?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Como Developer, seja qual for seu cargo na empresa",
+    "Quem trabalha em criar aspectos do Increment utilizável é Developer no Scrum."
+   ],
+   [
+    "Como Architect, responsabilidade opcional prevista no guia",
+    "O guia não prevê essa responsabilidade, nem como opção."
+   ],
+   [
+    "Como stakeholder, pois arquitetura é uma área de apoio",
+    "Ele participa da criação do Increment, portanto integra o time."
+   ],
+   [
+    "Como Scrum Master técnico, pois orienta os demais",
+    "Orientar tecnicamente não é a responsabilidade do Scrum Master."
+   ]
+  ],
+  "resolver": "Olhe para o que a pessoa faz no time, não para o crachá. Cargos podem existir na empresa, mas o Scrum conhece três responsabilidades.",
+  "executar": [
+   "Liste os cargos das pessoas do time.",
+   "Ao lado, escreva a responsabilidade de cada uma no Scrum.",
+   "Explique a diferença ao setor de pessoas, se houver confusão."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em um time de cinco pessoas, a Scrum Master também trabalha em itens do Sprint Backlog. Isso é permitido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sim, ela atua também como Developer, com atenção ao equilíbrio entre as duas",
+    "O guia prevê que o Scrum Master ou o Product Owner trabalhe em itens como Developer."
+   ],
+   [
+    "Sim, mas só quando algum Developer estiver ausente por mais de uma Sprint",
+    "O guia não impõe essa condição."
+   ],
+   [
+    "Não, porque o Scrum Master é proibido de criar partes do Increment",
+    "Não existe tal proibição no guia."
+   ],
+   [
+    "Não, porque o time precisaria ter pelo menos dez pessoas para isso",
+    "Dez é a referência de tamanho típico máximo, sem relação com o acúmulo."
+   ]
+  ],
+  "resolver": "O guia admite que Scrum Master e Product Owner também atuem como Developers. O cuidado é não abandonar nenhuma das responsabilidades.",
+  "executar": [
+   "Verifique quanto tempo a pessoa dedica a cada responsabilidade.",
+   "Observe se impedimentos estão ficando sem tratamento.",
+   "Reveja o acúmulo com o time na Retrospective."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um time precisa de conhecimento em acessibilidade para concluir seus itens, e ninguém o tem. Qual solução é mais coerente com a multifuncionalidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O time adquirir a habilidade, aprendendo ou trazendo alguém que a tenha",
+    "O time deve reunir ou adquirir as habilidades necessárias ao trabalho."
+   ],
+   [
+    "O time entregar os itens sem acessibilidade e abrir um chamado para outra área",
+    "O item sai incompleto e o valor depende de quem está fora do time."
+   ],
+   [
+    "O time exigir que todos se tornem especialistas em acessibilidade antes de continuar",
+    "Basta que a habilidade exista no conjunto; parar tudo desperdiça tempo."
+   ],
+   [
+    "O Scrum Master fazer sozinho a parte de acessibilidade até o fim do produto",
+    "Isso não desenvolve o time nem é a responsabilidade do Scrum Master."
+   ]
+  ],
+  "resolver": "Falta uma habilidade ao grupo. A saída é incorporá-la ao time, sem exigir que todos saibam tudo.",
+  "executar": [
+   "Descreva a habilidade que falta e onde ela é necessária.",
+   "Escolha entre treinar alguém e incluir um especialista.",
+   "Combine como o conhecimento será compartilhado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa forma um time com um Product Owner, um Scrum Master e apenas um Developer. Qual é a preocupação mais relevante?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O time pode não ter habilidades e interação suficientes para um trabalho significativo",
+    "O time deve ser grande o bastante para concluir trabalho significativo em uma Sprint."
+   ],
+   [
+    "O time viola o mínimo de cinco pessoas definido no Scrum Guide de 2020",
+    "O guia atual não define um número mínimo."
+   ],
+   [
+    "O time precisa de um segundo Scrum Master para equilibrar as responsabilidades",
+    "Há um Scrum Master por time; o segundo não ajudaria a criar o Increment."
+   ],
+   [
+    "O time precisa eliminar a Daily Scrum, que exige no mínimo três Developers",
+    "O guia não estabelece essa exigência."
+   ]
+  ],
+  "resolver": "Não há piso numérico no guia. O critério é ser pequeno para ter agilidade e grande para realizar trabalho significativo na Sprint.",
+  "executar": [
+   "Liste as habilidades necessárias ao produto.",
+   "Compare com as do único Developer.",
+   "Leve à organização o risco de concentrar tudo em uma pessoa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa que adota o Scrum pergunta onde encaixar a responsabilidade de gerente de projeto dentro do Scrum Team. Qual é a resposta correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela não existe no Scrum; a gestão do trabalho é repartida entre as três responsabilidades",
+    "Product Owner, Scrum Master e Developers cobrem o que é preciso, sem gerente de projeto."
+   ],
+   [
+    "Ela é assumida pelo Scrum Master, que passa a cobrar prazos e a distribuir as tarefas da Sprint",
+    "O Scrum Master não distribui tarefas nem é o gerente do time."
+   ],
+   [
+    "Ela é assumida pelo Product Owner, que passa a gerir as pessoas do time",
+    "O Product Owner responde pelo valor do produto, não pela gestão das pessoas."
+   ],
+   [
+    "Ela é mantida como quarta responsabilidade, necessária em produtos grandes",
+    "O guia define três responsabilidades, sem exceção por porte."
+   ]
+  ],
+  "resolver": "Não procure um equivalente direto. As atividades de gestão são distribuídas, e nenhuma responsabilidade do Scrum corresponde ao cargo.",
+  "executar": [
+   "Liste o que o gerente de projeto faz hoje.",
+   "Associe cada atividade a uma das três responsabilidades.",
+   "Converse com a pessoa sobre onde ela pode contribuir melhor."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Ao fim de cada Sprint, o trabalho vai para um departamento de testes, que leva três semanas para validá-lo. O que isso revela sobre o Scrum Team?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele não tem todas as habilidades para criar valor dentro da Sprint",
+    "A verificação faz parte do trabalho no produto e está fora do time."
+   ],
+   [
+    "Ele está correto, pois quem desenvolve não deve verificar o próprio trabalho",
+    "O guia inclui a verificação entre as atividades do Scrum Team."
+   ],
+   [
+    "Ele deveria ter Sprints com três semanas a mais, para incluir a espera",
+    "Alongar a Sprint esconde a dependência em vez de resolvê-la."
+   ],
+   [
+    "Ele deveria contar o departamento de testes como um dos stakeholders",
+    "Mudar o nome da relação não elimina a passagem de trabalho."
+   ]
+  ],
+  "resolver": "Sem verificação dentro da Sprint, não há Increment utilizável ao fim dela. Falta multifuncionalidade.",
+  "executar": [
+   "Meça o tempo entre o fim do desenvolvimento e o da validação.",
+   "Convide uma pessoa de testes a trabalhar com o time.",
+   "Automatize a verificação mais repetitiva."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O Scrum Guide de 2020 fala em 'accountabilities' ao descrever Product Owner, Scrum Master e Developers. Qual é a leitura adequada para uma empresa que os trata como cargos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "São responsabilidades dentro do Scrum Team, não descrições de cargo",
+    "Uma pessoa pode ter qualquer cargo e assumir uma dessas responsabilidades."
+   ],
+   [
+    "São cargos que a empresa deve criar formalmente antes de iniciar a primeira Sprint",
+    "O guia não exige mudança em planos de cargos."
+   ],
+   [
+    "São níveis de carreira, do Developer iniciante ao Product Owner experiente",
+    "Não há progressão nem hierarquia entre elas."
+   ],
+   [
+    "São títulos honorários, sem efeito sobre decisões ou resultados do time",
+    "Cada uma responde por resultados bem definidos."
+   ]
+  ],
+  "resolver": "O foco é pelo que cada um responde. Cargo e hierarquia pertencem à empresa, não ao framework.",
+  "executar": [
+   "Escreva em uma linha pelo que cada responsabilidade responde.",
+   "Compare com os cargos existentes.",
+   "Desfaça os casos em que o cargo contradiz a responsabilidade."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma stakeholder influente envia tarefas diretamente a um Developer e define prazos para ele. Qual orientação corresponde ao Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela colabora com o time, e o que ela precisa passa pelo Product Owner",
+    "As necessidades são representadas no Product Backlog, sob responsabilidade do Product Owner."
+   ],
+   [
+    "Ela pode atribuir tarefas, desde que avise o Scrum Master no mesmo dia",
+    "O Scrum Master não autoriza pessoas de fora a dirigir o trabalho."
+   ],
+   [
+    "Ela deve ser incluída no Scrum Team para que os pedidos sejam válidos",
+    "Stakeholders não precisam integrar o time para serem ouvidos."
+   ],
+   [
+    "Ela só pode falar com o time durante a Sprint Review, por meio de formulário",
+    "A colaboração não se limita a um evento nem exige formalidade."
+   ]
+  ],
+  "resolver": "Colaborar é diferente de comandar. A necessidade da stakeholder é bem-vinda, e a ordem do trabalho é decidida pelo Product Owner.",
+  "executar": [
+   "Agradeça o pedido e registre a necessidade, não a tarefa.",
+   "Conecte a stakeholder ao Product Owner.",
+   "Mostre a ela onde acompanhar o Product Backlog."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Para economizar, uma empresa quer que a mesma pessoa seja Product Owner e Scrum Master do time. Qual avaliação é mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O guia não proíbe, mas o acúmulo pode criar conflito entre as responsabilidades",
+    "Pressionar por valor e zelar pela eficácia do time podem puxar em sentidos opostos."
+   ],
+   [
+    "O guia proíbe de forma expressa que alguém acumule duas responsabilidades",
+    "Não há essa proibição; ele até prevê quem atue também como Developer."
+   ],
+   [
+    "O guia recomenda o acúmulo em times com menos de dez pessoas",
+    "Não existe tal recomendação."
+   ],
+   [
+    "O guia permite o acúmulo se os Developers elegerem a pessoa por votação",
+    "O texto não prevê eleição para essas responsabilidades."
+   ]
+  ],
+  "resolver": "Ausência de proibição não torna a ideia boa. Avalie o conflito de interesses e a falta de tempo para as duas.",
+  "executar": [
+   "Liste as decisões em que as duas responsabilidades divergiriam.",
+   "Estime o tempo que cada uma exige por semana.",
+   "Apresente o risco e uma alternativa à empresa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa contrata por projetos e pergunta como encaixar o Scrum nesse modelo. Segundo o Scrum Guide, como cada Sprint pode ser considerada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Como um projeto curto, que termina com ao menos um Increment útil",
+    "Correta: o guia diz que cada Sprint pode ser considerada um projeto curto."
+   ],
+   [
+    "Como a fase de execução, antecedida por fases de análise e desenho",
+    "O Scrum não separa análise, desenho e execução em fases."
+   ],
+   [
+    "Como um marco de controle, em que a gerência autoriza a continuidade",
+    "O guia não prevê autorização da gerência entre Sprints."
+   ],
+   [
+    "Como uma etapa sem objetivo próprio, dentro do plano geral do projeto",
+    "Cada Sprint tem um Sprint Goal, que diz por que ela é valiosa."
+   ]
+  ],
+  "resolver": "A pista é a comparação com projetos. Como o projeto, a Sprint tem objetivo, prazo e resultado; a diferença é ser curta e seguida imediatamente por outra.",
+  "executar": [
+   "Escreva o Sprint Goal como o objetivo do projeto curto.",
+   "Verifique se ao menos um item atenderá à Definition of Done.",
+   "Ao final, use o resultado para decidir a próxima Sprint."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma consultoria desenvolve um produto, e o Product Owner do time é funcionário da empresa cliente. Isso é compatível com o Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sim, desde que ele exerça de fato a responsabilidade dentro do Scrum Team",
+    "O guia trata da responsabilidade exercida, não do empregador da pessoa."
+   ],
+   [
+    "Sim, desde que a consultoria indique outro Product Owner para decidir com ele",
+    "Um Scrum Team tem um só Product Owner; dois dividiriam a decisão."
+   ],
+   [
+    "Não, porque todos do Scrum Team devem ter vínculo com a mesma empresa",
+    "O guia não trata de vínculo contratual."
+   ],
+   [
+    "Não, porque o cliente é sempre stakeholder e não pode integrar o time",
+    "Uma pessoa do cliente pode assumir a responsabilidade."
+   ]
+  ],
+  "resolver": "O vínculo empregatício é irrelevante para o Scrum. Importa que haja uma única pessoa, presente e com poder de decisão.",
+  "executar": [
+   "Confirme se o Product Owner tem autoridade para ordenar o backlog.",
+   "Combine a disponibilidade dele com o time.",
+   "Reveja no contrato pontos que impeçam a colaboração."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quem são os Developers em um Scrum Team?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As pessoas comprometidas em criar qualquer aspecto de um Increment utilizável a cada Sprint",
+    "É a definição do guia, que não depende de profissão."
+   ],
+   [
+    "As pessoas que escrevem código, sem incluir quem testa, desenha ou documenta o produto",
+    "Testar, desenhar e documentar também podem ser parte do Increment."
+   ],
+   [
+    "As pessoas que executam as tarefas designadas pelo Product Owner",
+    "Os Developers planejam o próprio trabalho; ninguém lhes designa tarefas."
+   ],
+   [
+    "As pessoas contratadas em tempo integral para um projeto específico",
+    "O tipo de contrato não define a responsabilidade."
+   ]
+  ],
+  "resolver": "Note a expressão 'qualquer aspecto'. A definição abrange todos os que contribuem para o Increment.",
+  "executar": [
+   "Liste os aspectos que compõem um Increment do seu produto.",
+   "Identifique quem trabalha em cada um.",
+   "Verifique se todas essas pessoas estão no time."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Por quais dois pontos os Developers sempre respondem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Criar um plano para a Sprint, o Sprint Backlog",
+    "É a primeira das responsabilidades que o guia atribui a eles."
+   ],
+   [
+    "Assegurar a qualidade ao seguir a Definition of Done",
+    "O guia usa a ideia de incutir qualidade por meio dessa definição."
+   ],
+   [
+    "Ordenar os itens do Product Backlog por valor",
+    "A ordenação é responsabilidade do Product Owner."
+   ],
+   [
+    "Garantir que os eventos fiquem dentro do timebox",
+    "É uma das formas de o Scrum Master servir ao time."
+   ],
+   [
+    "Desenvolver e comunicar o Product Goal",
+    "Também pertence ao Product Owner."
+   ]
+  ],
+  "resolver": "Associe cada item ao seu responsável. Plano da Sprint e qualidade são dos Developers, junto com adaptar o plano e cobrar-se como profissionais.",
+  "executar": [
+   "Monte uma tabela com as três responsabilidades.",
+   "Distribua nela os cinco itens desta questão.",
+   "Compare com o texto do guia."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Scrum Team cria campanhas de marketing com redatores, designers e analistas de mídia. Como essas pessoas são chamadas no Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Developers, pois criam partes do Increment",
+    "O termo simplifica a linguagem e não exclui áreas fora de tecnologia."
+   ],
+   [
+    "Stakeholders, pois não produzem software",
+    "Stakeholders são externos ao time; essas pessoas fazem o trabalho."
+   ],
+   [
+    "Creators, termo do guia para equipes criativas",
+    "O guia não tem esse termo."
+   ],
+   [
+    "Team Members, pois Developer é exclusivo de TI",
+    "Developer vale para qualquer domínio de trabalho."
+   ]
+  ],
+  "resolver": "O guia usa Developers para simplificar, não para excluir. O critério é criar o Increment, seja ele qual for.",
+  "executar": [
+   "Explique ao time de onde vem o termo Developers.",
+   "Defina com ele o que é um Increment de campanha.",
+   "Combine o critério de qualidade aplicável."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Scrum Team não tem ninguém com o cargo de testador. Quem responde pela qualidade do Increment no dia a dia?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os Developers, em conjunto",
+    "Eles respondem por incutir qualidade ao seguir a Definition of Done."
+   ],
+   [
+    "O Scrum Master, ao revisar cada item",
+    "Ele ajuda o time a focar em Increments prontos, mas não inspeciona cada item."
+   ],
+   [
+    "O Product Owner, ao aprovar cada entrega",
+    "A aprovação dele não substitui o trabalho de qualidade dos Developers."
+   ],
+   [
+    "Ninguém, até a contratação de um testador",
+    "A ausência do cargo não suspende a responsabilidade."
+   ]
+  ],
+  "resolver": "Qualidade não depende de cargo. É uma responsabilidade permanente de quem cria o Increment.",
+  "executar": [
+   "Verifique quais tipos de teste a Definition of Done exige.",
+   "Distribua entre os Developers o aprendizado que faltar.",
+   "Faça os testes junto com o desenvolvimento, não no fim."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma Developer nota que um colega vem marcando itens como prontos sem cumprir a Definition of Done. De acordo com as responsabilidades dos Developers, o que ela deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tratar o assunto com o colega e com os Developers, pois eles se cobram mutuamente",
+    "Cobrar-se como profissionais é uma das responsabilidades dos Developers."
+   ],
+   [
+    "Esperar que o Scrum Master perceba, pois só ele pode cobrar o cumprimento de regras",
+    "A cobrança entre os próprios Developers está prevista no guia."
+   ],
+   [
+    "Informar o gerente do colega, a quem cabe avaliar a conduta dele no time",
+    "Recorrer à chefia pula a responsabilidade que é dos próprios profissionais."
+   ],
+   [
+    "Corrigir os itens sem comentar, para evitar conflito dentro do time",
+    "O problema fica oculto e tende a se repetir."
+   ]
+  ],
+  "resolver": "O guia diz que os Developers se responsabilizam mutuamente como profissionais. A primeira ação é entre eles e às claras.",
+  "executar": [
+   "Mostre um exemplo concreto do critério não cumprido.",
+   "Devolva o item ao estado real no quadro.",
+   "Combinem uma verificação em dupla antes de marcar como pronto."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "No terceiro dia da Sprint, os Developers descobrem trabalho que não havia sido previsto. Quem deve ajustar o plano da Sprint?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os próprios Developers, que adaptam o plano a cada dia rumo ao Sprint Goal",
+    "A adaptação diária do plano é uma de suas responsabilidades."
+   ],
+   [
+    "O Product Owner, que autoriza cada mudança no Sprint Backlog",
+    "Ele negocia escopo, mas o plano pertence aos Developers."
+   ],
+   [
+    "O Scrum Master, que recalcula o plano e comunica as novas tarefas",
+    "Ele não planeja o trabalho do time."
+   ],
+   [
+    "Ninguém, pois o plano só pode mudar na próxima Sprint Planning",
+    "O plano é atualizado ao longo da Sprint conforme se aprende."
+   ]
+  ],
+  "resolver": "O plano é deles e é vivo. Se a descoberta afetar o escopo, conversam com o Product Owner, mas não precisam de licença para replanejar.",
+  "executar": [
+   "Acrescente o trabalho descoberto ao Sprint Backlog.",
+   "Avalie o efeito no Sprint Goal.",
+   "Chame o Product Owner se for preciso renegociar o escopo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A Product Owner acha que a estimativa de um item está alta e quer registrar um valor menor. Quem responde pelo dimensionamento dos itens?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os Developers que farão o trabalho",
+    "O guia atribui a eles o dimensionamento; ela pode ajudá-los a entender as opções."
+   ],
+   [
+    "A Product Owner, que gerencia o backlog",
+    "Ela gerencia o Product Backlog, mas não define o tamanho dos itens."
+   ],
+   [
+    "O Scrum Master, como parte neutra",
+    "Neutralidade não o torna responsável por estimar."
+   ],
+   [
+    "O gerente da área, que conhece os custos",
+    "Ele não faz parte da decisão prevista pelo Scrum."
+   ]
+  ],
+  "resolver": "Quem fará o trabalho o dimensiona. A Product Owner influencia ao esclarecer o item e discutir alternativas mais simples.",
+  "executar": [
+   "Peça aos Developers que expliquem o que torna o item grande.",
+   "Procure uma versão menor que preserve o valor.",
+   "Refaça a estimativa depois da conversa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Developer tem uma dúvida sobre como um cliente usa certa tela. O Scrum Master diz que ele não pode falar com o cliente. O que o Scrum estabelece?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os Developers podem conversar com stakeholders sempre que isso ajudar o trabalho",
+    "A colaboração com stakeholders é atividade de todo o Scrum Team."
+   ],
+   [
+    "Os Developers só podem enviar dúvidas ao cliente por meio do Scrum Master, que as traduz",
+    "O Scrum Master remove barreiras entre as partes; não deve se tornar uma."
+   ],
+   [
+    "Os Developers só falam com clientes durante a Sprint Review de cada Sprint",
+    "A Review é um momento formal, mas não o único contato possível."
+   ],
+   [
+    "Os Developers devem tratar o assunto com o Product Owner, único autorizado a falar com clientes",
+    "Ele representa necessidades no backlog, sem monopólio da conversa."
+   ]
+  ],
+  "resolver": "Procure a opção que não cria barreira. O guia não restringe o contato direto e ainda pede que barreiras sejam removidas.",
+  "executar": [
+   "Combine com o Product Owner como manter todos informados.",
+   "Converse direto com o cliente sobre a dúvida.",
+   "Registre no item o que foi aprendido."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Developer conclui sua parte de um item e diz que não tem mais relação com ele, embora o item ainda não esteja utilizável. Qual resposta reflete a responsabilidade no Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A responsabilidade pelo Increment é coletiva, mesmo com especialidades individuais",
+    "Ter área de especialidade não limita o dever ao pedaço de cada um."
+   ],
+   [
+    "A responsabilidade é de quem iniciou o item, que deve terminá-lo sozinho",
+    "O guia não vincula a responsabilidade a um dono individual."
+   ],
+   [
+    "A responsabilidade passa ao Scrum Master quando um item fica parado",
+    "Ele ajuda a remover impedimentos, mas não assume o trabalho."
+   ],
+   [
+    "A responsabilidade termina quando cada especialista faz a sua etapa",
+    "A soma de etapas não garante um resultado utilizável."
+   ]
+  ],
+  "resolver": "O que conta é o Increment utilizável. Partes concluídas por especialistas não encerram a responsabilidade do grupo.",
+  "executar": [
+   "Olhe para o item inteiro, não para a etapa.",
+   "Pergunte o que falta para ele estar utilizável.",
+   "Ofereça ajuda no que falta, mesmo fora da sua especialidade."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O Scrum Master de um time monta sozinho o plano detalhado da Sprint em uma ferramenta e o entrega pronto. Que responsabilidade está sendo ocupada indevidamente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A dos Developers, que criam o plano da Sprint",
+    "Criar o Sprint Backlog é uma das responsabilidades dos Developers."
+   ],
+   [
+    "A do Product Owner, que detalha as tarefas",
+    "O Product Owner não define as tarefas do plano."
+   ],
+   [
+    "A dos stakeholders, que aprovam o plano",
+    "O plano da Sprint não depende de aprovação deles."
+   ],
+   [
+    "Nenhuma, pois planejar é tarefa do Scrum Master",
+    "Ele cuida para que o evento ocorra e seja produtivo, mas não faz o plano."
+   ]
+  ],
+  "resolver": "Pergunte de quem é o plano. O Sprint Backlog é feito por e para os Developers, que executarão o trabalho.",
+  "executar": [
+   "Entregue a ferramenta aos Developers na próxima Sprint Planning.",
+   "Ajude com perguntas, sem preencher por eles.",
+   "Observe se o plano passa a ser atualizado diariamente."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Metade dos Developers é da empresa e metade é de um fornecedor. A empresa quer que só os funcionários respondam pela qualidade. O que é correto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Todos os Developers têm as mesmas responsabilidades, seja qual for o contrato",
+    "O guia não separa Developers por vínculo; o time é uma unidade coesa."
+   ],
+   [
+    "Os Developers do fornecedor respondem só pelas tarefas previstas em contrato",
+    "A divisão quebraria a responsabilidade comum pelo Increment."
+   ],
+   [
+    "Os Developers da empresa devem formar outro time para revisar o do fornecedor",
+    "Cria uma passagem de trabalho e dois grupos com metas diferentes."
+   ],
+   [
+    "Os Developers do fornecedor são stakeholders e não respondem pelo Increment",
+    "Quem cria o Increment é Developer, não stakeholder."
+   ]
+  ],
+  "resolver": "O vínculo é questão contratual. No time, quem cria o Increment compartilha as mesmas responsabilidades.",
+  "executar": [
+   "Verifique se todos têm os mesmos acessos e informações.",
+   "Reúna o time para rever a Definition of Done.",
+   "Aponte cláusulas que incentivem a separação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um novo gerente pergunta quem responde por quê. Quais duas associações estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Product Owner: valor do produto",
+    "Ele responde por maximizar o valor resultante do trabalho do Scrum Team."
+   ],
+   [
+    "Scrum Master: eficácia do time",
+    "Ele responde pela eficácia do Scrum Team e por estabelecer o Scrum."
+   ],
+   [
+    "Scrum Master: ordem do backlog",
+    "A ordenação é do Product Owner."
+   ],
+   [
+    "Product Owner: plano da Sprint",
+    "O plano da Sprint é criado pelos Developers."
+   ],
+   [
+    "Developers: adoção na empresa",
+    "Liderar e orientar a adoção é serviço do Scrum Master à organização."
+   ]
+  ],
+  "resolver": "Fixe três pares: Product Owner e valor, Scrum Master e eficácia, Developers e plano com qualidade.",
+  "executar": [
+   "Escreva os três pares em um quadro visível.",
+   "Traga uma dúvida real de responsabilidade do seu time.",
+   "Resolva-a com base nos pares."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um cliente ligou relatando lentidão no produto já em uso. Os Developers dizem que operação não é assunto do Scrum Team. Como avaliar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Operar e manter o produto está entre as atividades do Scrum Team",
+    "O time responde por todas as atividades ligadas ao produto, inclusive essas."
+   ],
+   [
+    "Operar o produto cabe ao Scrum Master, que cuida dos impedimentos",
+    "Lentidão é trabalho do produto, não um serviço do Scrum Master."
+   ],
+   [
+    "Operar o produto é vedado ao time, que deve se dedicar a novidades",
+    "O guia não restringe o time a novas funcionalidades."
+   ],
+   [
+    "Operar o produto cabe aos stakeholders que solicitaram a funcionalidade",
+    "Eles colaboram com o time, mas não mantêm o produto."
+   ]
+  ],
+  "resolver": "O ciclo do produto não acaba na entrega. A necessidade entra no fluxo de trabalho do time, conforme sua importância.",
+  "executar": [
+   "Registre o problema no Product Backlog com dados de desempenho.",
+   "Discuta com o Product Owner a urgência.",
+   "Inclua medições de desempenho no que o time acompanha."
+  ]
+ }
+]

@@ -1,0 +1,386 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "A",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "C",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "B",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "A",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "B",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "CE",
+  "problema": ""
+ },
+ "20": {
+  "r": "BE",
+  "problema": ""
+ },
+ "21": {
+  "r": "A",
+  "problema": ""
+ },
+ "22": {
+  "r": "B",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "B",
+  "problema": ""
+ },
+ "25": {
+  "r": "C",
+  "problema": ""
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "AD",
+  "problema": ""
+ },
+ "29": {
+  "r": "B",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "D",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "D",
+  "problema": ""
+ },
+ "35": {
+  "r": "B",
+  "problema": ""
+ },
+ "36": {
+  "r": "B",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "CD",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "D",
+  "problema": ""
+ },
+ "41": {
+  "r": "C",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "D",
+  "problema": ""
+ },
+ "46": {
+  "r": "A",
+  "problema": ""
+ },
+ "47": {
+  "r": "A",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "B",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": "Resposta A correta, mas incompleta: a cota padrão por tabela sob demanda é de 40.000 unidades de gravação por segundo, e o pré-aquecimento só vai até a cota. Para 100.000 é preciso aumentá-la antes. Correção sugerida: acrescentar ao enunciado 'As cotas da conta já foram ajustadas para o pico'. Fontes: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html e https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/warm-throughput.html"
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "B",
+  "problema": ""
+ },
+ "54": {
+  "r": "AD",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "B",
+  "problema": ""
+ },
+ "57": {
+  "r": "D",
+  "problema": ""
+ },
+ "58": {
+  "r": "BC",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "B",
+  "problema": ""
+ },
+ "61": {
+  "r": "B",
+  "problema": ""
+ },
+ "62": {
+  "r": "B",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "D",
+  "problema": ""
+ },
+ "65": {
+  "r": "B",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "D",
+  "problema": ""
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "AB",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "AB",
+  "problema": ""
+ },
+ "73": {
+  "r": "A",
+  "problema": ""
+ },
+ "74": {
+  "r": "C",
+  "problema": ""
+ },
+ "75": {
+  "r": "C",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "B",
+  "problema": ""
+ },
+ "78": {
+  "r": "CE",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "C",
+  "problema": ""
+ },
+ "81": {
+  "r": "D",
+  "problema": ""
+ },
+ "82": {
+  "r": "B",
+  "problema": ""
+ },
+ "83": {
+  "r": "A",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "D",
+  "problema": ""
+ },
+ "86": {
+  "r": "AB",
+  "problema": ""
+ },
+ "87": {
+  "r": "A",
+  "problema": ""
+ },
+ "88": {
+  "r": "B",
+  "problema": ""
+ },
+ "89": {
+  "r": "A",
+  "problema": ""
+ },
+ "90": {
+  "r": "BC",
+  "problema": ""
+ },
+ "91": {
+  "r": "D",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "AC",
+  "problema": ""
+ },
+ "94": {
+  "r": "B",
+  "problema": ""
+ },
+ "95": {
+  "r": "B",
+  "problema": ""
+ },
+ "96": {
+  "r": "BC",
+  "problema": ""
+ }
+}

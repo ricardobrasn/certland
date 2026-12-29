@@ -1,0 +1,722 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "BE",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "BE",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": ""
+ },
+ "12": {
+  "r": "AB",
+  "problema": ""
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "B",
+  "problema": ""
+ },
+ "15": {
+  "r": "B",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "A",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "D",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "C",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "AE",
+  "problema": ""
+ },
+ "27": {
+  "r": "C",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "D",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "B",
+  "problema": ""
+ },
+ "39": {
+  "r": "D",
+  "problema": ""
+ },
+ "40": {
+  "r": "D",
+  "problema": ""
+ },
+ "41": {
+  "r": "B",
+  "problema": "Só redação: as alternativas começam com 'Ele' (o ReplicaSet), mas o último sujeito do enunciado é 'esse Pod'. Correção: terminar com 'O que o ReplicaSet faz?'. A resposta B está correta. Fonte: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/"
+ },
+ "42": {
+  "r": "C",
+  "problema": ""
+ },
+ "43": {
+  "r": "C",
+  "problema": ""
+ },
+ "44": {
+  "r": "C",
+  "problema": ""
+ },
+ "45": {
+  "r": "A",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "D",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "BC",
+  "problema": ""
+ },
+ "50": {
+  "r": "CD",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": ""
+ },
+ "55": {
+  "r": "D",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "D",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "B",
+  "problema": "O kubectl usa por padrão o gerenciador `kubectl` em todo `apply --server-side`. Como o enunciado não informa outro, pipeline e administrador seriam o mesmo gerenciador e não haveria conflito entre eles, o que contradiz a resposta B. Correção: dizer que cada um usa um `--field-manager` próprio (ex.: `--field-manager=pipeline` e `--field-manager=admin`) e que informam valores diferentes em `replicas`. Fonte: https://kubernetes.io/docs/reference/using-api/server-side-apply/"
+ },
+ "60": {
+  "r": "D",
+  "problema": ""
+ },
+ "61": {
+  "r": "B",
+  "problema": ""
+ },
+ "62": {
+  "r": "BC",
+  "problema": ""
+ },
+ "63": {
+  "r": "B",
+  "problema": ""
+ },
+ "64": {
+  "r": "D",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "A",
+  "problema": ""
+ },
+ "67": {
+  "r": "D",
+  "problema": ""
+ },
+ "68": {
+  "r": "A",
+  "problema": ""
+ },
+ "69": {
+  "r": "AD",
+  "problema": ""
+ },
+ "70": {
+  "r": "D",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": ""
+ },
+ "72": {
+  "r": "D",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": ""
+ },
+ "75": {
+  "r": "A",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "C",
+  "problema": ""
+ },
+ "78": {
+  "r": "BE",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "B",
+  "problema": ""
+ },
+ "82": {
+  "r": "BD",
+  "problema": ""
+ },
+ "83": {
+  "r": "B",
+  "problema": ""
+ },
+ "84": {
+  "r": "D",
+  "problema": ""
+ },
+ "85": {
+  "r": "B",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "A",
+  "problema": ""
+ },
+ "89": {
+  "r": "AE",
+  "problema": ""
+ },
+ "90": {
+  "r": "C",
+  "problema": ""
+ },
+ "91": {
+  "r": "C",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "D",
+  "problema": ""
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "B",
+  "problema": ""
+ },
+ "96": {
+  "r": "D",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "D",
+  "problema": ""
+ },
+ "100": {
+  "r": "B",
+  "problema": ""
+ },
+ "101": {
+  "r": "AE",
+  "problema": ""
+ },
+ "102": {
+  "r": "C",
+  "problema": ""
+ },
+ "103": {
+  "r": "D",
+  "problema": ""
+ },
+ "104": {
+  "r": "A",
+  "problema": ""
+ },
+ "105": {
+  "r": "A",
+  "problema": ""
+ },
+ "106": {
+  "r": "B",
+  "problema": ""
+ },
+ "107": {
+  "r": "A",
+  "problema": ""
+ },
+ "108": {
+  "r": "B",
+  "problema": ""
+ },
+ "109": {
+  "r": "C",
+  "problema": ""
+ },
+ "110": {
+  "r": "A",
+  "problema": ""
+ },
+ "111": {
+  "r": "A",
+  "problema": ""
+ },
+ "112": {
+  "r": "A",
+  "problema": ""
+ },
+ "113": {
+  "r": "C",
+  "problema": ""
+ },
+ "114": {
+  "r": "A",
+  "problema": ""
+ },
+ "115": {
+  "r": "C",
+  "problema": ""
+ },
+ "116": {
+  "r": "C",
+  "problema": ""
+ },
+ "117": {
+  "r": "AB",
+  "problema": ""
+ },
+ "118": {
+  "r": "C",
+  "problema": ""
+ },
+ "119": {
+  "r": "A",
+  "problema": ""
+ },
+ "120": {
+  "r": "A",
+  "problema": ""
+ },
+ "121": {
+  "r": "B",
+  "problema": ""
+ },
+ "122": {
+  "r": "AE",
+  "problema": ""
+ },
+ "123": {
+  "r": "D",
+  "problema": ""
+ },
+ "124": {
+  "r": "A",
+  "problema": ""
+ },
+ "125": {
+  "r": "A",
+  "problema": ""
+ },
+ "126": {
+  "r": "AB",
+  "problema": ""
+ },
+ "127": {
+  "r": "A",
+  "problema": ""
+ },
+ "128": {
+  "r": "A",
+  "problema": ""
+ },
+ "129": {
+  "r": "A",
+  "problema": ""
+ },
+ "130": {
+  "r": "D",
+  "problema": "Mensagem desatualizada: no código atual (conferido nos ramos 1.34, 1.35 e master) o evento do scheduler é só `node(s) had untolerated taint(s)`, sem chave nem valor. Além disso, o efeito do taint não é informado e só se deduz pelas alternativas. Correção: 'O `kubectl describe node no1` mostra o taint `dedicado=lab:NoSchedule`, que impede novos Pods. O nó não é mais dedicado. Qual comando corrige a causa?'. A resposta D continua válida. Fonte: https://github.com/kubernetes/kubernetes/blob/release-1.35/pkg/scheduler/framework/plugins/tainttoleration/taint_toleration.go"
+ },
+ "131": {
+  "r": "D",
+  "problema": ""
+ },
+ "132": {
+  "r": "D",
+  "problema": ""
+ },
+ "133": {
+  "r": "AB",
+  "problema": ""
+ },
+ "134": {
+  "r": "B",
+  "problema": ""
+ },
+ "135": {
+  "r": "D",
+  "problema": ""
+ },
+ "136": {
+  "r": "A",
+  "problema": ""
+ },
+ "137": {
+  "r": "D",
+  "problema": ""
+ },
+ "138": {
+  "r": "A",
+  "problema": ""
+ },
+ "139": {
+  "r": "A",
+  "problema": ""
+ },
+ "140": {
+  "r": "C",
+  "problema": ""
+ },
+ "141": {
+  "r": "B",
+  "problema": ""
+ },
+ "142": {
+  "r": "BE",
+  "problema": ""
+ },
+ "143": {
+  "r": "A",
+  "problema": ""
+ },
+ "144": {
+  "r": "A",
+  "problema": ""
+ },
+ "145": {
+  "r": "C",
+  "problema": ""
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "A",
+  "problema": ""
+ },
+ "148": {
+  "r": "BC",
+  "problema": ""
+ },
+ "149": {
+  "r": "B",
+  "problema": ""
+ },
+ "150": {
+  "r": "B",
+  "problema": ""
+ },
+ "151": {
+  "r": "A",
+  "problema": ""
+ },
+ "152": {
+  "r": "BC",
+  "problema": ""
+ },
+ "153": {
+  "r": "B",
+  "problema": ""
+ },
+ "154": {
+  "r": "A",
+  "problema": ""
+ },
+ "155": {
+  "r": "D",
+  "problema": ""
+ },
+ "156": {
+  "r": "A",
+  "problema": ""
+ },
+ "157": {
+  "r": "B",
+  "problema": ""
+ },
+ "158": {
+  "r": "A",
+  "problema": ""
+ },
+ "159": {
+  "r": "C",
+  "problema": ""
+ },
+ "160": {
+  "r": "C",
+  "problema": ""
+ },
+ "161": {
+  "r": "C",
+  "problema": ""
+ },
+ "162": {
+  "r": "C",
+  "problema": ""
+ },
+ "163": {
+  "r": "C",
+  "problema": ""
+ },
+ "164": {
+  "r": "A",
+  "problema": ""
+ },
+ "165": {
+  "r": "AD",
+  "problema": ""
+ },
+ "166": {
+  "r": "AE",
+  "problema": ""
+ },
+ "167": {
+  "r": "A",
+  "problema": ""
+ },
+ "168": {
+  "r": "A",
+  "problema": ""
+ },
+ "169": {
+  "r": "B",
+  "problema": ""
+ },
+ "170": {
+  "r": "B",
+  "problema": ""
+ },
+ "171": {
+  "r": "D",
+  "problema": ""
+ },
+ "172": {
+  "r": "A",
+  "problema": ""
+ },
+ "173": {
+  "r": "B",
+  "problema": ""
+ },
+ "174": {
+  "r": "D",
+  "problema": ""
+ },
+ "175": {
+  "r": "BE",
+  "problema": ""
+ },
+ "176": {
+  "r": "CD",
+  "problema": ""
+ },
+ "177": {
+  "r": "A",
+  "problema": ""
+ },
+ "178": {
+  "r": "B",
+  "problema": ""
+ },
+ "179": {
+  "r": "A",
+  "problema": ""
+ },
+ "180": {
+  "r": "C",
+  "problema": ""
+ }
+}

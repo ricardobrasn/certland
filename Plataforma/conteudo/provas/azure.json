@@ -1,0 +1,498 @@
+[
+ {
+  "id": "az900",
+  "codigo": "AZ-900",
+  "nome": "Azure Fundamentals",
+  "fornecedor": "azure",
+  "nivel": "Fundamentos",
+  "questoes": 50,
+  "minutos": 45,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Descrever conceitos de nuvem",
+    "peso": 28
+   },
+   {
+    "nome": "Descrever a arquitetura e os serviços do Azure",
+    "peso": 39
+   },
+   {
+    "nome": "Descrever o gerenciamento e a governança do Azure",
+    "peso": 33
+   }
+  ]
+ },
+ {
+  "id": "ai901",
+  "codigo": "AI-901",
+  "nome": "Azure AI Fundamentals",
+  "fornecedor": "azure",
+  "nivel": "Fundamentos",
+  "questoes": 50,
+  "minutos": 45,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). Substitui o AI-900, aposentado em 30/06/2026. Duração obtida da página oficial de duração dos exames (Fundamentos: 45 min).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Identificar conceitos e recursos de IA",
+    "peso": 43
+   },
+   {
+    "nome": "Implementar soluções de IA usando o Microsoft Foundry",
+    "peso": 57
+   }
+  ]
+ },
+ {
+  "id": "dp900",
+  "codigo": "DP-900",
+  "nome": "Azure Data Fundamentals",
+  "fornecedor": "azure",
+  "nivel": "Fundamentos",
+  "questoes": 50,
+  "minutos": 45,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). O guia atualizado vale a partir de 15/01/2027; os pesos são iguais aos da versão anterior (conferida em cópia arquivada da página oficial).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Descrever os principais conceitos de dados",
+    "peso": 29
+   },
+   {
+    "nome": "Identificar considerações sobre dados relacionais no Azure",
+    "peso": 24
+   },
+   {
+    "nome": "Descrever considerações sobre dados não relacionais no Azure",
+    "peso": 18
+   },
+   {
+    "nome": "Descrever uma carga de trabalho de análise",
+    "peso": 29
+   }
+  ]
+ },
+ {
+  "id": "sc900",
+  "codigo": "SC-900",
+  "nome": "Security, Compliance, and Identity Fundamentals",
+  "fornecedor": "azure",
+  "nivel": "Fundamentos",
+  "questoes": 50,
+  "minutos": 45,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Descrever os conceitos de segurança, conformidade e identidade",
+    "peso": 13
+   },
+   {
+    "nome": "Descrever os recursos do Microsoft Entra",
+    "peso": 28
+   },
+   {
+    "nome": "Descrever os recursos das soluções de segurança da Microsoft",
+    "peso": 37
+   },
+   {
+    "nome": "Descrever os recursos das soluções de conformidade da Microsoft",
+    "peso": 22
+   }
+  ]
+ },
+ {
+  "id": "az104",
+  "codigo": "AZ-104",
+  "nome": "Azure Administrator",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Gerenciar identidades e governança do Azure",
+    "peso": 24
+   },
+   {
+    "nome": "Implementar e gerenciar o armazenamento",
+    "peso": 19
+   },
+   {
+    "nome": "Implantar e gerenciar recursos de computação do Azure",
+    "peso": 24
+   },
+   {
+    "nome": "Implementar e gerenciar a rede virtual",
+    "peso": 19
+   },
+   {
+    "nome": "Monitorar e manter recursos do Azure",
+    "peso": 14
+   }
+  ]
+ },
+ {
+  "id": "ai200",
+  "codigo": "AI-200",
+  "nome": "Azure AI Cloud Developer",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 120,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). Sucessor do AZ-204, aposentado em 31/07/2026.",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Desenvolver soluções em contêineres no Azure",
+    "peso": 24
+   },
+   {
+    "nome": "Desenvolver soluções de IA com os serviços de gerenciamento de dados do Azure",
+    "peso": 29
+   },
+   {
+    "nome": "Conectar e consumir serviços do Azure",
+    "peso": 24
+   },
+   {
+    "nome": "Proteger, monitorar e solucionar problemas de soluções do Azure",
+    "peso": 23
+   }
+  ]
+ },
+ {
+  "id": "az305",
+  "codigo": "AZ-305",
+  "nome": "Azure Solutions Architect Expert",
+  "fornecedor": "azure",
+  "nivel": "Especialista",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). Duração obtida da página oficial de duração dos exames (associado/especialista sem laboratórios: 100 min; com laboratórios: 120 min).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Projetar soluções de identidade, governança e monitoramento",
+    "peso": 28
+   },
+   {
+    "nome": "Projetar soluções de armazenamento de dados",
+    "peso": 23
+   },
+   {
+    "nome": "Projetar soluções de continuidade dos negócios",
+    "peso": 17
+   },
+   {
+    "nome": "Projetar soluções de infraestrutura",
+    "peso": 32
+   }
+  ]
+ },
+ {
+  "id": "sc500",
+  "codigo": "SC-500",
+  "nome": "Cloud and AI Security Engineer",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 120,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). Sucessor do AZ-500, aposentado em 31/08/2026.",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-500",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Gerenciar identidade, acesso e governança",
+    "peso": 24
+   },
+   {
+    "nome": "Proteger armazenamento, bancos de dados e rede",
+    "peso": 29
+   },
+   {
+    "nome": "Proteger a computação",
+    "peso": 24
+   },
+   {
+    "nome": "Gerenciar e monitorar a postura de segurança",
+    "peso": 23
+   }
+  ]
+ },
+ {
+  "id": "az700",
+  "codigo": "AZ-700",
+  "nome": "Azure Network Engineer",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Projetar e implementar a infraestrutura de rede principal",
+    "peso": 28
+   },
+   {
+    "nome": "Projetar, implementar e gerenciar serviços de conectividade",
+    "peso": 23
+   },
+   {
+    "nome": "Projetar e implementar serviços de entrega de aplicativos",
+    "peso": 18
+   },
+   {
+    "nome": "Projetar e implementar acesso privado a serviços do Azure",
+    "peso": 13
+   },
+   {
+    "nome": "Projetar e implementar serviços de segurança de rede do Azure",
+    "peso": 18
+   }
+  ]
+ },
+ {
+  "id": "sc200",
+  "codigo": "SC-200",
+  "nome": "Security Operations Analyst",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). O guia atualizado vale a partir de 19/01/2027; os pesos são iguais aos da versão de 21/10/2026 (conferida em cópia arquivada da página oficial).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Gerenciar um ambiente de operações de segurança",
+    "peso": 41
+   },
+   {
+    "nome": "Responder a incidentes de segurança",
+    "peso": 37
+   },
+   {
+    "nome": "Realizar busca proativa de ameaças",
+    "peso": 22
+   }
+  ]
+ },
+ {
+  "id": "sc300",
+  "codigo": "SC-300",
+  "nome": "Identity and Access Administrator",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). O guia oficial é inconsistente no domínio de autenticação (25–30% no resumo e 20–25% no título da seção); usado o resumo. O guia atualizado vale a partir de 26/01/2027, com os mesmos percentuais do resumo.",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-300",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Implementar e gerenciar identidades de usuários",
+    "peso": 24
+   },
+   {
+    "nome": "Implementar autenticação e gerenciamento de acesso",
+    "peso": 29
+   },
+   {
+    "nome": "Planejar e implementar identidades de carga de trabalho",
+    "peso": 24
+   },
+   {
+    "nome": "Planejar e automatizar a governança de identidade",
+    "peso": 23
+   }
+  ]
+ },
+ {
+  "id": "dp600",
+  "codigo": "DP-600",
+  "nome": "Fabric Analytics Engineer",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Manter uma solução de análise de dados",
+    "peso": 27
+   },
+   {
+    "nome": "Preparar dados",
+    "peso": 46
+   },
+   {
+    "nome": "Implementar e gerenciar modelos semânticos",
+    "peso": 27
+   }
+  ]
+ },
+ {
+  "id": "dp700",
+  "codigo": "DP-700",
+  "nome": "Fabric Data Engineer",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Implementar e gerenciar uma solução de análise",
+    "peso": 34
+   },
+   {
+    "nome": "Ingerir e transformar dados",
+    "peso": 33
+   },
+   {
+    "nome": "Monitorar e otimizar uma solução de análise",
+    "peso": 33
+   }
+  ]
+ },
+ {
+  "id": "pl300",
+  "codigo": "PL-300",
+  "nome": "Power BI Data Analyst",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50).",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Preparar os dados",
+    "peso": 28
+   },
+   {
+    "nome": "Modelar os dados",
+    "peso": 28
+   },
+   {
+    "nome": "Visualizar e analisar os dados",
+    "peso": 27
+   },
+   {
+    "nome": "Gerenciar e proteger o Power BI",
+    "peso": 17
+   }
+  ]
+ },
+ {
+  "id": "ai103",
+  "codigo": "AI-103",
+  "nome": "Azure AI Apps and Agents Developer",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). Sucessor do AI-102, aposentado em 30/06/2026.",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Planejar e gerenciar uma solução de IA do Azure",
+    "peso": 28
+   },
+   {
+    "nome": "Implementar soluções de IA generativa e agentes",
+    "peso": 33
+   },
+   {
+    "nome": "Implementar soluções de visão computacional",
+    "peso": 13
+   },
+   {
+    "nome": "Implementar soluções de análise de texto",
+    "peso": 13
+   },
+   {
+    "nome": "Implementar soluções de extração de informações",
+    "peso": 13
+   }
+  ]
+ },
+ {
+  "id": "ab650",
+  "codigo": "AB-650",
+  "nome": "Microsoft 365 and AI Services Administrator",
+  "fornecedor": "azure",
+  "nivel": "Associado",
+  "questoes": 50,
+  "minutos": 100,
+  "corte": "700 de 1000",
+  "questoes_nota": "A Microsoft não publica um número exato; informa que a maioria dos exames tem de 40 a 60 questões (usado o ponto médio, 50). Sucessor do MS-102, aposentado em 30/11/2026. Exame recente, possivelmente ainda em beta, e oferecido apenas em inglês.",
+  "fonte": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-650",
+  "fonte_secundaria": "https://learn.microsoft.com/en-us/credentials/certifications/ai-services-administrator-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Configurar e gerenciar locatários e cargas de trabalho do Microsoft 365",
+    "peso": 22
+   },
+   {
+    "nome": "Governar e proteger locatários e cargas de trabalho do Microsoft 365",
+    "peso": 41
+   },
+   {
+    "nome": "Gerenciar e proteger serviços de IA no Microsoft 365",
+    "peso": 37
+   }
+  ]
+ }
+]

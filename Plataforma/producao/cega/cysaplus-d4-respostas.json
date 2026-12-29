@@ -1,0 +1,262 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": ""
+ },
+ "4": {
+  "r": "CE",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "B",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "B",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": "Quase duplicada da 5: ambas pedem normalizar a contagem de falhas pelo número de ativos. Gabarito único. Sugestão: manter uma e trocar a outra por outro erro de scorecard (ex.: mudança de escala do eixo ou média que esconde um ativo crítico)."
+ },
+ "11": {
+  "r": "CD",
+  "problema": ""
+ },
+ "12": {
+  "r": "D",
+  "problema": ""
+ },
+ "13": {
+  "r": "C",
+  "problema": ""
+ },
+ "14": {
+  "r": "A",
+  "problema": ""
+ },
+ "15": {
+  "r": "B",
+  "problema": ""
+ },
+ "16": {
+  "r": "D",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "CE",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "A",
+  "problema": ""
+ },
+ "21": {
+  "r": "D",
+  "problema": ""
+ },
+ "22": {
+  "r": "D",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "C",
+  "problema": ""
+ },
+ "25": {
+  "r": "A",
+  "problema": ""
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "C",
+  "problema": ""
+ },
+ "28": {
+  "r": "A",
+  "problema": ""
+ },
+ "29": {
+  "r": "B",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": "Muito próxima da 13: ambas se resolvem acionando o próximo nível da matriz de escalada quando o responsável não responde. Gabarito único. Sugestão: manter uma, ou mudar a 32 para outro ponto (ex.: critério de severidade que aciona a matriz)."
+ },
+ "33": {
+  "r": "BE",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "C",
+  "problema": ""
+ },
+ "36": {
+  "r": "B",
+  "problema": ""
+ },
+ "37": {
+  "r": "C",
+  "problema": ""
+ },
+ "38": {
+  "r": "AC",
+  "problema": ""
+ },
+ "39": {
+  "r": "D",
+  "problema": ""
+ },
+ "40": {
+  "r": "D",
+  "problema": ""
+ },
+ "41": {
+  "r": "D",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "AD",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "AB",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "BE",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": ""
+ },
+ "55": {
+  "r": "A",
+  "problema": ""
+ },
+ "56": {
+  "r": "B",
+  "problema": ""
+ },
+ "57": {
+  "r": "B",
+  "problema": ""
+ },
+ "58": {
+  "r": "A",
+  "problema": ""
+ },
+ "59": {
+  "r": "D",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "A",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "AB",
+  "problema": ""
+ },
+ "65": {
+  "r": "C",
+  "problema": ""
+ }
+}

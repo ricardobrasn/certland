@@ -1,0 +1,900 @@
+[
+  {
+    "dominio": 3,
+    "enunciado": "Um administrador explica a um colega os planos do VCF Networking. Qual componente recebe as configurações do usuário pela interface e pela API e guarda o estado desejado da rede?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "NSX Manager",
+        "Certa: concentra a interface, a API e as políticas, e distribui a configuração aos nós de transporte."
+      ],
+      [
+        "NSX Edge node",
+        "Executa serviços centralizados e a saída para a rede física, sem guardar o estado desejado."
+      ],
+      [
+        "Host transport node",
+        "Encaminha o tráfego das VMs conforme o que recebeu do gerenciador."
+      ],
+      [
+        "Virtual Distributed Switch",
+        "É o switch dos hosts, criado e administrado no vCenter."
+      ]
+    ],
+    "resolver": "Pergunte quem decide e quem encaminha. Interface, API e estado desejado ficam no plano de gerenciamento.",
+    "executar": [
+      "Acesse `https://FQDN_DO_NSX_MANAGER` com uma conta de leitura",
+      "Abra System > Appliances e veja o estado do cluster",
+      "No appliance, rode `get cluster status`"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Duas VMs estão em hosts diferentes, ligados por uma rede física de camada 3, e precisam ficar na mesma sub-rede sem criar VLANs no fabric. O que o administrador deve criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um segmento de overlay",
+        "Certa: o Geneve encapsula os quadros entre os TEPs, e o fabric só precisa rotear IP."
+      ],
+      [
+        "Um segmento de VLAN",
+        "Exigiria a mesma VLAN estendida até os dois hosts na rede física."
+      ],
+      [
+        "Um port group padrão em cada host",
+        "Port groups padrão são locais e dependem da VLAN física."
+      ],
+      [
+        "Um segmento de VLAN em modo trunk",
+        "O trunk entrega várias VLANs à VM, mas elas ainda precisam existir no fabric."
+      ]
+    ],
+    "resolver": "Rede física roteada mais camada 2 comum entre VMs é o motivo de existir do overlay.",
+    "executar": [
+      "No NSX Manager, abra Networking > Segments > Add Segment",
+      "Escolha a transport zone de overlay e defina o gateway da sub-rede",
+      "Conecte as duas VMs ao segmento no vCenter",
+      "Teste o ping entre elas"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "A equipe de rede pergunta qual MTU configurar no caminho físico entre os TEPs dos hosts. As VMs usam MTU de 1.500. Qual é o mínimo exigido pelo overlay do NSX 9.0?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "1.600",
+        "Certa: o encapsulamento Geneve acrescenta bytes, e 1.600 é o piso técnico. Os guias de desenho do VCF recomendam ao menos 1.700."
+      ],
+      [
+        "1.500",
+        "Não sobra espaço para o cabeçalho Geneve, e os pacotes grandes seriam descartados."
+      ],
+      [
+        "1.550",
+        "Fica abaixo do mínimo documentado para o tráfego de overlay."
+      ],
+      [
+        "9.000",
+        "Quadros jumbo melhoram o desempenho, mas não são o mínimo."
+      ]
+    ],
+    "resolver": "Não confunda mínimo, recomendado e ideal: 1.600, 1.700 e 9.000. O valor precisa valer em todo o caminho.",
+    "executar": [
+      "Configure o MTU nas portas dos switches e nas interfaces roteadas",
+      "Ajuste o MTU do VDS no vCenter",
+      "Teste entre hosts com `vmkping ++netstack=vxlan -d -s 1572 IP_DO_TEP_REMOTO`"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um segmento foi criado na transport zone A. As VMs de um cluster não conseguem usá-lo, embora os hosts estejam preparados para o NSX. O que verificar primeiro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Se os hosts do cluster pertencem à transport zone A",
+        "Certa: a transport zone delimita quais hosts enxergam o segmento."
+      ],
+      [
+        "Se o segmento tem um gateway tier-1 conectado",
+        "Sem gateway, o segmento ainda aparece nos hosts e funciona em camada 2."
+      ],
+      [
+        "Se há um Edge cluster na mesma transport zone",
+        "Segmentos funcionam entre hosts sem depender de Edge."
+      ],
+      [
+        "Se o DHCP foi ativado no segmento",
+        "A falta de DHCP afeta endereços, e não a visibilidade do segmento."
+      ]
+    ],
+    "resolver": "Alcance de segmento se define por transport zone. Antes de olhar roteamento ou DHCP, confirme que os hosts participam dela.",
+    "executar": [
+      "Veja a transport zone do segmento em Networking > Segments",
+      "Abra System > Fabric > Hosts > Transport Node Profile e confira as zonas do perfil",
+      "Acrescente a zona ao perfil e aguarde a aplicação nos hosts"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um cluster vSphere cresce com frequência, e cada host novo precisa ser preparado para o NSX com a mesma configuração, sem trabalho manual. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um Transport Node Profile aplicado ao cluster",
+        "Certa: hosts acrescentados ao cluster recebem a configuração automaticamente."
+      ],
+      [
+        "Um Segment Profile aplicado a cada host novo",
+        "Segment Profiles ajustam segmentos, como QoS e SpoofGuard, e não preparam hosts."
+      ],
+      [
+        "Um Uplink Profile atribuído ao vCenter",
+        "Define uplinks e teaming, mas sozinho não prepara os hosts."
+      ],
+      [
+        "Um Edge cluster com um nó por host",
+        "Nós Edge prestam serviços centralizados e não preparam hosts ESX."
+      ]
+    ],
+    "resolver": "O perfil que se aplica ao cluster inteiro é o de transport node. Os demais são peças usadas dentro dele ou em outros objetos.",
+    "executar": [
+      "Abra System > Fabric > Hosts > Transport Node Profile > Add",
+      "Defina VDS, transport zones, uplink profile e endereçamento de TEP",
+      "Em Clusters, selecione o cluster e clique em Configure NSX",
+      "Acrescente um host e veja o estado Success"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um workload domain novo do VCF 9.0 é criado com as opções padrão. Em que modo opera o host switch dos nós de transporte ESX?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "EDP Standard",
+        "Certa: o Enhanced Data Path Standard passou a ser o padrão nos novos domínios do VCF 9.0."
+      ],
+      [
+        "EDP Dedicated",
+        "Reserva núcleos de CPU e é voltado a cargas de telecomunicações."
+      ],
+      [
+        "Standard",
+        "É o modo legado, mantido em ambientes atualizados ou importados até que sejam alterados."
+      ],
+      [
+        "SR-IOV",
+        "É um recurso de acesso direto da VM à placa, e não um modo do host switch."
+      ]
+    ],
+    "resolver": "O ponto decisivo é ser um domínio novo. Domínios trazidos de versões anteriores continuam no modo que usavam.",
+    "executar": [
+      "Confira a placa de rede no Broadcom Compatibility Guide, com suporte a Enhanced Data Path",
+      "Veja o modo em System > Fabric > Hosts > Transport Node Profile",
+      "Em domínios atualizados, planeje a troca do modo cluster a cluster"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um host tem dois uplinks e dois TEPs. Um dos TEPs perde conectividade, embora o link físico continue ativo. Qual recurso move as VMs para o outro TEP?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Multi-TEP HA",
+        "Certa: detecta a falha do TEP e reassocia as interfaces das VMs a um TEP saudável."
+      ],
+      [
+        "vSphere HA",
+        "Reage a falhas de host ou de VM, e não a um TEP isolado."
+      ],
+      [
+        "Edge failover",
+        "Trata de nós Edge, e não dos TEPs dos hosts ESX."
+      ],
+      [
+        "LACP no switch físico",
+        "Vê o estado do link, que segue ativo neste caso."
+      ]
+    ],
+    "resolver": "O link está de pé, então mecanismos baseados em link não percebem. A detecção precisa ocorrer no próprio TEP.",
+    "executar": [
+      "Crie um perfil de Multi-TEP HA e associe-o aos transport nodes",
+      "Veja o estado dos túneis em System > Fabric > Hosts",
+      "No host, liste os TEPs com `esxcli network ip interface ipv4 get --netstack=vxlan`"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Uma empresa precisa levar quatro VLANs até uma VM que atua como firewall virtual e trata as marcações 802.1Q ela mesma. Como configurar o segmento?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Segmento de VLAN com a faixa das quatro VLANs",
+        "Certa: a faixa de IDs entrega os quadros marcados à VM, que faz a separação."
+      ],
+      [
+        "Segmento de overlay com quatro sub-redes",
+        "Não apresenta as VLANs físicas à VM."
+      ],
+      [
+        "Quatro transport zones de overlay no mesmo host switch",
+        "Só pode haver uma transport zone de overlay por host switch."
+      ],
+      [
+        "Segmento de VLAN com o ID 0",
+        "O ID 0 entrega tráfego sem marcação, e não as quatro VLANs."
+      ]
+    ],
+    "resolver": "Quando a própria VM lida com as marcações, o segmento precisa funcionar como trunk.",
+    "executar": [
+      "Crie o segmento na transport zone de VLAN",
+      "No campo VLAN, informe a faixa, por exemplo `10-13`",
+      "Conecte a interface da VM e crie as subinterfaces no sistema convidado"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Uma VM comprometida passou a usar o endereço IP de outra VM do mesmo segmento. Qual perfil de segmento impede o envio de tráfego com endereço diferente do autorizado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "SpoofGuard",
+        "Certa: compara os endereços de origem com os associados à porta e bloqueia os demais."
+      ],
+      [
+        "QoS",
+        "Trata de prioridade e largura de banda."
+      ],
+      [
+        "MAC Discovery",
+        "Controla o aprendizado e a mudança de MAC, e não a autorização de IP."
+      ],
+      [
+        "IP Discovery",
+        "Descobre os endereços em uso, mas sozinho não bloqueia a falsificação."
+      ]
+    ],
+    "resolver": "Descobrir é diferente de impor. O enunciado pede o bloqueio.",
+    "executar": [
+      "Abra Networking > Segments > Profiles e crie um perfil SpoofGuard",
+      "Ative Port Bindings e associe o perfil ao segmento",
+      "Teste mudando o IP de uma VM de laboratório e confirme o bloqueio"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "No NSX, qual papel cabe ao gateway tier-0 e qual cabe ao tier-1 em uma topologia de dois níveis?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O tier-0 fala com a rede física, e o tier-1 atende os segmentos",
+        "Certa: a saída norte-sul fica no tier-0, e os segmentos se ligam ao tier-1."
+      ],
+      [
+        "O tier-0 atende os segmentos, e o tier-1 fala com a rede física",
+        "Os papéis estão invertidos: o tier-1 fica abaixo do tier-0."
+      ],
+      [
+        "Os dois falam com a rede física, para dividir a carga dos uplinks",
+        "O tier-1 chega à rede física por meio do tier-0."
+      ],
+      [
+        "O tier-0 atende VLANs, e o tier-1 atende apenas overlay",
+        "A divisão é por posição na topologia, e não por tipo de segmento."
+      ]
+    ],
+    "resolver": "Desenhe de cima para baixo: rede física, tier-0, tier-1, segmentos.",
+    "executar": [
+      "Abra Networking > Network Topology no NSX Manager",
+      "Siga o caminho de uma VM até a rede externa",
+      "Identifique o tier-1 e o tier-0 no trajeto"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um tier-0 vai usar NAT de origem com estado para toda a saída. Só há dois nós Edge, e a equipe aceita que um deles fique em espera. Qual modo de alta disponibilidade configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Active-standby",
+        "Certa: um único nó trata o tráfego e mantém coerente o estado das conexões."
+      ],
+      [
+        "Active-active, com ECMP",
+        "No modo comum, o retorno pode chegar por outro nó, que não conhece a conexão."
+      ],
+      [
+        "Distributed-only",
+        "Sem componente nos nós Edge, não há serviços centralizados nem uplinks."
+      ],
+      [
+        "Active-active, com NAT reflexivo",
+        "O NAT reflexivo não guarda estado, ao contrário do que foi pedido."
+      ]
+    ],
+    "resolver": "Serviço com estado e aceitação de um nó parado apontam para active-standby.",
+    "executar": [
+      "Abra Networking > Tier-0 Gateways > Add Gateway",
+      "Em HA Mode, escolha Active Standby e selecione o Edge cluster",
+      "Crie a regra em Networking > NAT",
+      "Teste a troca de nó colocando o Edge ativo em modo de manutenção"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um tier-0 deve usar vários nós Edge ao mesmo tempo para somar banda norte-sul. Ele não executa serviços com estado. Quais dois elementos compõem o desenho? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Modo active-active no tier-0",
+        "Certa: todos os nós encaminham tráfego ao mesmo tempo."
+      ],
+      [
+        "ECMP com BGP para os roteadores físicos",
+        "Certa: as rotas de mesmo custo distribuem os fluxos entre os nós."
+      ],
+      [
+        "HA VIP como único próximo salto",
+        "O HA VIP serve ao modo active-standby e concentra o tráfego em um nó."
+      ],
+      [
+        "Um tier-0 distinto em cada segmento",
+        "Segmentos se ligam a um gateway comum, e multiplicar tier-0 não soma banda."
+      ],
+      [
+        "Standby Relocation no tier-0",
+        "A opção recria o nó em espera de um tier-1, sem somar banda."
+      ]
+    ],
+    "resolver": "Somar banda exige vários nós ativos e um meio de a rede física usá-los em paralelo.",
+    "executar": [
+      "Crie o tier-0 em Active Active com um uplink por nó Edge",
+      "Configure os vizinhos BGP em BGP > BGP Neighbors e mantenha ECMP ligado",
+      "No Edge, ache a VRF do SR com `get logical-routers`, entre com `vrf NUMERO` e confira com `get bgp neighbor summary` e `get route`"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um segmento novo foi ligado a um tier-1, que já está conectado ao tier-0. As VMs se falam entre si, mas nenhuma rota do segmento aparece no tier-0. O que falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar o anúncio de segmentos conectados no tier-1",
+        "Certa: o tier-1 só envia ao tier-0 as rotas marcadas em Route Advertisement."
+      ],
+      [
+        "Ativar o BGP entre o tier-1 e o tier-0",
+        "A ligação entre eles é automática e não usa BGP configurado pelo usuário."
+      ],
+      [
+        "Criar uma rota estática no segmento",
+        "Segmentos não têm tabela de rotas própria configurável."
+      ],
+      [
+        "Associar um Edge cluster ao tier-1",
+        "Só é necessário para serviços com estado no tier-1."
+      ]
+    ],
+    "resolver": "O tier-0 não conhece o que o tier-1 não anuncia. Comece pelo Route Advertisement e depois veja a redistribuição no tier-0.",
+    "executar": [
+      "Edite o tier-1 em Networking > Tier-1 Gateways",
+      "Em Route Advertisement, ative All Connected Segments & Service Ports",
+      "No tier-0, confira também a Route Re-distribution",
+      "No nó Edge, entre no contexto do gateway com `vrf NUMERO` e verifique com `get route`"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um tier-1 só roteia tráfego entre segmentos e o tier-0, sem NAT, firewall com estado ou balanceamento. O administrador pergunta se deve associar um Edge cluster a ele. O que responder?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Não, pois o roteamento distribuído nos hosts já atende",
+        "Certa: o Edge cluster só é necessário para serviços centralizados, e associá-lo cria um service router."
+      ],
+      [
+        "Sim, pois nenhum tier-1 roteia sem um Edge cluster",
+        "O componente distribuído roteia em cada host, sem depender de Edge."
+      ],
+      [
+        "Sim, pois o Edge cluster é o que liga o tier-1 ao tier-0",
+        "A ligação entre os dois é criada automaticamente, mesmo sem ele."
+      ],
+      [
+        "Não, pois o Edge cluster só pode ser usado por gateways tier-0",
+        "O tier-1 também pode usá-lo, quando oferece serviços com estado."
+      ]
+    ],
+    "resolver": "Associar sem precisar desvia tráfego para os nós Edge. Deixe o campo vazio até que surja um serviço que exija isso.",
+    "executar": [
+      "Edite o tier-1 e deixe o campo Edge Cluster vazio",
+      "Use Plan & Troubleshoot > Traceflow entre duas VMs de segmentos distintos",
+      "Confirme que o caminho não passa por um nó Edge"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um provedor interno atende duas subsidiárias que usam a mesma faixa de IP. Ambas devem sair pelo mesmo Edge cluster, com tabelas de rotas isoladas. Qual recurso do NSX usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "VRF gateways ligados a um tier-0 pai",
+        "Certa: cada VRF tem sua tabela, aceita endereços repetidos e compartilha os nós Edge."
+      ],
+      [
+        "Dois gateways tier-0 completos nos mesmos nós Edge",
+        "Um nó Edge aceita um único tier-0, e por isso exigiria mais nós."
+      ],
+      [
+        "Dois segmentos ligados ao mesmo tier-1",
+        "Usariam uma única tabela de rotas, com conflito de endereços."
+      ],
+      [
+        "Uma Edge bridge para cada subsidiária",
+        "A bridge estende camada 2 a uma VLAN, sem isolar rotas."
+      ]
+    ],
+    "resolver": "Endereços sobrepostos pedem tabelas separadas; economizar nós Edge pede compartilhar o tier-0. O VRF junta as duas coisas.",
+    "executar": [
+      "Crie o tier-0 pai e seu Edge cluster",
+      "Em Add Gateway > VRF, crie um VRF por subsidiária",
+      "Defina interfaces com Access VLAN distinta para cada VRF",
+      "Ligue o tier-1 de cada subsidiária ao seu VRF"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "O enlace entre um nó Edge e o roteador físico passa por um switch intermediário. Quando o caminho falha, o BGP demora a perceber. O que acelera a detecção?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar o BFD nos vizinhos BGP",
+        "Certa: o BFD troca mensagens rápidas e avisa o BGP logo que o caminho cai."
+      ],
+      [
+        "Aumentar o temporizador de hold do BGP",
+        "Um hold maior atrasa ainda mais a percepção da falha."
+      ],
+      [
+        "Trocar o EBGP por rotas estáticas simples",
+        "Rotas estáticas, sozinhas, não detectam falha atrás do switch."
+      ],
+      [
+        "Aumentar o MTU dos uplinks para 9.000",
+        "O MTU afeta o tamanho dos pacotes, e não a detecção."
+      ]
+    ],
+    "resolver": "Como o switch intermediário mantém o link ativo, a falha não aparece na porta. É preciso um protocolo próprio de detecção.",
+    "executar": [
+      "No tier-0, abra BGP > BGP Neighbors e edite o vizinho",
+      "Ative BFD com os mesmos valores do roteador físico",
+      "No nó Edge, entre na VRF do service router com `vrf NUMERO` e confira com `get bfd-sessions`"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Durante uma migração, servidores físicos em uma VLAN e VMs em um segmento de overlay precisam ficar na mesma sub-rede por algumas semanas. Qual recurso atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Edge bridge entre a VLAN e o segmento",
+        "Certa: estende a camada 2 entre os dois, com nós Edge em ativo e espera."
+      ],
+      [
+        "Tier-0 com rota estática para a VLAN",
+        "Roteia entre sub-redes diferentes, e não estende a mesma."
+      ],
+      [
+        "DHCP Relay apontando para a VLAN",
+        "Só encaminha pedidos de endereço."
+      ],
+      [
+        "VRF gateway dedicado aos servidores físicos",
+        "Separa tabelas de rotas, sem unir domínios de camada 2."
+      ]
+    ],
+    "resolver": "Mesma sub-rede dos dois lados é extensão de camada 2. Gateways tratam de camada 3.",
+    "executar": [
+      "Crie um Edge Bridge Profile em Networking > Segments > Profiles",
+      "Edite o segmento e acrescente a bridge com o perfil, a transport zone de VLAN e o ID",
+      "Teste o ping de uma VM para um servidor físico",
+      "Remova a bridge ao fim da migração"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "A empresa já tem um servidor DHCP corporativo e quer que as VMs de vários segmentos recebam endereços dele. O que configurar no NSX?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um perfil de DHCP Relay com o IP do servidor",
+        "Certa: o NSX encaminha os pedidos das VMs ao servidor externo."
+      ],
+      [
+        "Um Segment DHCP Server em cada segmento",
+        "Usaria o DHCP do próprio NSX, e não o corporativo."
+      ],
+      [
+        "Um Gateway DHCP Server no tier-1",
+        "Também é um servidor interno do NSX, agora centralizado."
+      ],
+      [
+        "Uma associação estática de IP por VM",
+        "Dispensa o servidor corporativo e exige trabalho manual."
+      ]
+    ],
+    "resolver": "Servidor próprio do NSX e servidor externo são caminhos diferentes. Usar o que já existe pede relay.",
+    "executar": [
+      "Em Networking > DHCP, crie um perfil do tipo DHCP Relay",
+      "Informe o IP do servidor corporativo e associe o perfil",
+      "No segmento, escolha DHCP Relay em Set DHCP Config",
+      "Crie os escopos no servidor e teste com uma VM"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Duas equipes usam o mesmo NSX Manager. Cada uma deve administrar apenas seus próprios objetos de rede, com usuários e cotas próprios. Qual construção do NSX oferece essa separação?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Projects",
+        "Certa: um projeto isola objetos, usuários e cotas de cada locatário no mesmo NSX."
+      ],
+      [
+        "Transport zones",
+        "Delimitam o alcance dos segmentos entre hosts, e não a administração."
+      ],
+      [
+        "Edge clusters",
+        "Agrupam nós para serviços e disponibilidade."
+      ],
+      [
+        "Segment profiles",
+        "Definem o comportamento dos segmentos, como QoS."
+      ]
+    ],
+    "resolver": "O pedido é de multilocação administrativa. Transport zones parecem isolar, mas só tratam de alcance de rede.",
+    "executar": [
+      "No seletor de projetos do NSX Manager, abra Manage > Add Project",
+      "Associe o tier-0 e o Edge cluster permitidos",
+      "Atribua a função Project Admin ao grupo da equipe",
+      "Entre com essa conta e confira a visão restrita"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um desenvolvedor precisa de uma sub-rede em uma VPC cujas VMs sejam alcançadas por seus endereços reais, a partir da rede corporativa, sem NAT. Qual modo de acesso escolher para a sub-rede?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Public",
+        "Certa: a sub-rede usa endereços de um bloco externo, roteáveis fora da VPC."
+      ],
+      [
+        "Private - VPC",
+        "Só é alcançada dentro da própria VPC, e a saída depende de NAT."
+      ],
+      [
+        "Private - Transit Gateway",
+        "Fica acessível às VPCs do mesmo transit gateway, e não à rede corporativa."
+      ],
+      [
+        "Distributed",
+        "É um tipo de conexão do transit gateway, e não um modo de acesso de sub-rede."
+      ]
+    ],
+    "resolver": "Ordene pelo alcance: dentro da VPC, entre VPCs do mesmo transit gateway, fora do ambiente. O pedido é o último.",
+    "executar": [
+      "Na VPC, abra Subnets > Add Subnet",
+      "Em Access Mode, escolha Public e defina o tamanho",
+      "Conecte uma VM e teste o acesso a partir da rede corporativa"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Uma VM em sub-rede Private - VPC precisa receber conexões da rede externa, mas a sub-rede não pode ser trocada. O que o administrador da VPC pode fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Atribuir um External IP à VM",
+        "Certa: cria um NAT de um para um entre um endereço externo e o da VM."
+      ],
+      [
+        "Ativar o Default Outbound NAT no perfil",
+        "Ele cobre conexões que saem da VPC, e não as que chegam."
+      ],
+      [
+        "Ampliar o CIDR privado da VPC",
+        "Aumenta os endereços internos, que continuam sem alcance externo."
+      ],
+      [
+        "Criar um segmento de VLAN na VPC",
+        "Contorna o modelo da VPC e muda a VM de rede."
+      ]
+    ],
+    "resolver": "Repare no sentido da conexão. O NAT de saída padrão não publica ninguém; o External IP publica uma VM específica.",
+    "executar": [
+      "Abra a VPC no vCenter ou no NSX Manager e localize a interface da VM",
+      "Atribua um External IP do bloco disponível",
+      "Crie a regra de firewall norte-sul necessária",
+      "Teste o acesso ao endereço externo"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Duas VPCs do mesmo NSX Project precisam conversar sem NAT, com sub-redes que não sejam visíveis fora do ambiente. Quais dois elementos tornam isso possível? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Sub-redes do tipo Private - Transit Gateway",
+        "Certa: esse tipo é roteado entre as VPCs ligadas ao mesmo transit gateway."
+      ],
+      [
+        "O transit gateway do projeto",
+        "Certa: ele interliga as VPCs do projeto e as conexões externas."
+      ],
+      [
+        "Sub-redes do tipo Private - VPC",
+        "Ficam restritas à própria VPC e precisam de NAT para sair."
+      ],
+      [
+        "Um External IP para cada VM",
+        "Usaria endereços externos e NAT, contrariando o pedido."
+      ],
+      [
+        "Uma VPN IPsec entre as duas VPCs",
+        "É desnecessária: o transit gateway já faz a ligação."
+      ]
+    ],
+    "resolver": "Falta um caminho e um tipo de sub-rede que possa usá-lo. Os outros itens saem do ambiente ou usam NAT.",
+    "executar": [
+      "Confira se as duas VPCs usam o mesmo VPC Connectivity Profile",
+      "Verifique se há Private - Transit Gateway IP Blocks no perfil",
+      "Crie em cada VPC uma sub-rede Private - Transit Gateway",
+      "Teste o ping entre VMs das duas VPCs"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "As VMs em sub-redes privadas de uma VPC, com conectividade centralizada, não conseguem iniciar conexões para a internet. A equipe quer que todas usem um único endereço de saída. O que ativar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Default Outbound NAT, no VPC Connectivity Profile",
+        "Certa: cria um SNAT por VPC para as conexões que saem das sub-redes privadas."
+      ],
+      [
+        "DHCP Relay, no VPC Service Profile",
+        "Encaminha pedidos de endereço, sem dar saída à internet."
+      ],
+      [
+        "Um External IP em cada VM da VPC",
+        "Funciona por VM e usa um endereço para cada uma, e não um único."
+      ],
+      [
+        "SpoofGuard, no perfil de segmento",
+        "Protege contra falsificação de endereços."
+      ]
+    ],
+    "resolver": "Muitas VMs saindo por um só endereço é SNAT. Lembre que ele depende dos N-S Services no mesmo perfil.",
+    "executar": [
+      "Abra o projeto e vá a VPCs > Profiles > VPC Connectivity Profile",
+      "Ative N-S Services e escolha o Edge cluster",
+      "Ative Default Outbound NAT",
+      "Teste a saída com `curl -I https://ENDERECO_EXTERNO` em uma VM"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Ao criar VPCs, a equipe quer que todas recebam os mesmos servidores DNS, NTP e a mesma configuração de DHCP. Onde isso é definido?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "No VPC Service Profile",
+        "Certa: ele reúne DHCP, DNS, NTP e perfis de segmento aplicados às VPCs."
+      ],
+      [
+        "No VPC Connectivity Profile",
+        "Trata de transit gateway, blocos de IP e serviços norte-sul."
+      ],
+      [
+        "No Transport Node Profile",
+        "Prepara os hosts ESX, sem relação com as VPCs."
+      ],
+      [
+        "No Edge cluster profile",
+        "Ajusta a detecção de falhas entre nós Edge."
+      ]
+    ],
+    "resolver": "São dois perfis: um diz por onde a VPC se conecta, e o outro, quais serviços básicos ela entrega às VMs.",
+    "executar": [
+      "Abra o projeto e vá a VPCs > Profiles > VPC Service Profile",
+      "Defina o modo de DHCP, os servidores DNS e os NTP",
+      "Associe o perfil às VPCs",
+      "Renove o endereço em uma VM e confira o DNS recebido"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um requisito pede bloquear o tráfego entre duas VMs do mesmo segmento e do mesmo host, sem desviá-lo por um appliance. Qual serviço atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vDefend Distributed Firewall",
+        "Certa: a regra é aplicada na interface de cada VM, dentro do próprio host."
+      ],
+      [
+        "vDefend Gateway Firewall no tier-1",
+        "Só vê o tráfego que atravessa o gateway, e as VMs estão no mesmo segmento."
+      ],
+      [
+        "Firewall do host ESX",
+        "Protege os serviços do próprio ESX, e não o tráfego entre VMs."
+      ],
+      [
+        "Lista de acesso no switch físico",
+        "O tráfego entre VMs do mesmo host nem chega ao switch."
+      ]
+    ],
+    "resolver": "Mesmo segmento e mesmo host: nada passa por gateway nem por switch físico. O controle tem de estar junto da VM.",
+    "executar": [
+      "Confirme a licença vDefend em System > Licenses",
+      "Crie os grupos em Inventory > Groups",
+      "Em Security > Distributed Firewall, crie a regra na categoria Application",
+      "Teste a conexão e confira o contador da regra"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um cliente comprou apenas a assinatura básica do VCF 9.0 e quer usar o firewall distribuído para microssegmentação. O que ele precisa saber?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "É preciso ter também uma licença do VMware vDefend",
+        "Certa: o firewall distribuído é um complemento, e não faz parte do direito básico do VCF."
+      ],
+      [
+        "O recurso já está incluído e basta criar as regras",
+        "A assinatura básica cobre a rede virtual, mas não esse firewall."
+      ],
+      [
+        "É preciso implantar um nó Edge em cada host do cluster",
+        "O firewall distribuído roda nos hosts e não depende de Edge."
+      ],
+      [
+        "Ele funciona somente em segmentos de overlay do NSX",
+        "Também se aplica a VMs em segmentos de VLAN e em port groups distribuídos preparados."
+      ]
+    ],
+    "resolver": "Separe rede de segurança: comutação e roteamento vêm com o VCF, e a segurança avançada fica na família vDefend.",
+    "executar": [
+      "Verifique as licenças em System > Licenses no NSX Manager",
+      "Liste os fluxos que precisam de controle antes de escrever regras",
+      "Comece com regras permissivas com registro e endureça por aplicação"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um administrador criou um tier-1 novo no NSX 9.0 e notou que as regras do Gateway Firewall não estão sendo aplicadas. Qual é a causa mais provável?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O Gateway Firewall vem desativado em gateways novos",
+        "Certa: na versão 9.0, ele precisa ser ligado nos gateways recém-criados."
+      ],
+      [
+        "O Gateway Firewall só existe em gateways tier-0",
+        "O tier-1 também oferece esse serviço."
+      ],
+      [
+        "As regras só passam a valer após reiniciar o NSX Manager",
+        "Regras publicadas valem sem reiniciar o gerenciador."
+      ],
+      [
+        "O tier-1 está em uma transport zone de overlay",
+        "Isso é normal e não impede o firewall."
+      ]
+    ],
+    "resolver": "Mudança de padrão da versão 9.0: antes, o serviço já nascia ativo. Vale conferir antes de revisar regra por regra.",
+    "executar": [
+      "Abra Security > Gateway Firewall > Settings",
+      "Ative o firewall para o tier-1 desejado",
+      "Verifique se o gateway tem Edge cluster associado",
+      "Gere tráfego e confira o contador de acertos da regra"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Um laboratório implanta um tier-1 com nós Edge e quer que, se um nó falhar de vez, o componente em espera seja recriado em outro nó do cluster. O que ativar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Standby Relocation no tier-1",
+        "Certa: recria o componente em espera em outro nó Edge disponível após a falha."
+      ],
+      [
+        "Failover preemptivo no tier-1",
+        "Define se o nó preferido reassume ao voltar, sem recriar nada em outro nó."
+      ],
+      [
+        "ECMP no tier-0",
+        "Distribui rotas de mesmo custo entre uplinks."
+      ],
+      [
+        "vMotion automático do nó Edge",
+        "Move a VM do Edge entre hosts, sem tratar da perda do nó."
+      ]
+    ],
+    "resolver": "Depois da falha, o serviço fica sem reserva. A opção pedida devolve essa redundância usando outro nó.",
+    "executar": [
+      "Garanta pelo menos três nós no Edge cluster",
+      "Edite o tier-1 e ative Enable Standby Relocation",
+      "Desligue um nó em laboratório e acompanhe a recriação",
+      "Confira com `get high-availability status`, no contexto do service router"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Duas interfaces de um tier-0 active-standby chegam ao roteador por dois nós Edge. O nó preferido falha e volta depois de uma hora. O failover foi deixado no padrão. O que ocorre no retorno?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O nó que assumiu continua ativo",
+        "Certa: o padrão é non-preemptive, que evita uma segunda interrupção."
+      ],
+      [
+        "O nó preferido reassume de imediato",
+        "Isso só acontece com a opção preemptive."
+      ],
+      [
+        "Os dois nós ficam ativos ao mesmo tempo",
+        "O modo active-standby mantém um só nó ativo."
+      ],
+      [
+        "O tier-0 para até alguém escolher o nó",
+        "A alta disponibilidade é automática e não espera decisão manual."
+      ]
+    ],
+    "resolver": "Padrão non-preemptive significa que voltar não é motivo para nova troca.",
+    "executar": [
+      "Confira o campo Failover em Networking > Tier-0 Gateways",
+      "Veja o papel de cada nó com `get logical-routers` no Edge",
+      "Se quiser um nó preferido fixo, mude para Preemptive em janela de manutenção"
+    ]
+  },
+  {
+    "dominio": 3,
+    "enunciado": "Uma equipe planeja os endereços IP dos TEPs de um cluster de hosts ESX. Quais duas formas de atribuição podem ser usadas no Transport Node Profile? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Servidor DHCP na VLAN dos TEPs",
+        "Certa: cada host pede um endereço para seus TEPs."
+      ],
+      [
+        "IP Pool criado no NSX",
+        "Certa: o NSX distribui endereços de uma faixa definida por ele."
+      ],
+      [
+        "Bloco externo de uma VPC",
+        "Blocos externos atendem sub-redes e NAT das VPCs."
+      ],
+      [
+        "Faixa de Service CIDR do Supervisor",
+        "Essa faixa é usada pelos serviços do Kubernetes."
+      ],
+      [
+        "Endereço herdado do gateway tier-1",
+        "Gateways não fornecem endereços aos TEPs dos hosts."
+      ]
+    ],
+    "resolver": "TEPs são interfaces dos hosts na rede física. Elimine tudo o que pertence às redes das cargas.",
+    "executar": [
+      "Em Networking > IP Management > IP Address Pools, crie a faixa dos TEPs",
+      "No Transport Node Profile, escolha IP Pool ou DHCP",
+      "Reserve endereços para expansão: um por TEP de cada host",
+      "Confira os túneis em System > Fabric > Hosts"
+    ]
+  }
+]

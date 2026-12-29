@@ -1,0 +1,482 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "D",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "B",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "D",
+  "problema": ""
+ },
+ "12": {
+  "r": "C",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "D",
+  "problema": ""
+ },
+ "15": {
+  "r": "D",
+  "problema": ""
+ },
+ "16": {
+  "r": "D",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "AE",
+  "problema": ""
+ },
+ "19": {
+  "r": "D",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "D",
+  "problema": ""
+ },
+ "22": {
+  "r": "B",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "BE",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "BD",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "AC",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "C",
+  "problema": ""
+ },
+ "33": {
+  "r": "AE",
+  "problema": ""
+ },
+ "34": {
+  "r": "C",
+  "problema": ""
+ },
+ "35": {
+  "r": "D",
+  "problema": ""
+ },
+ "36": {
+  "r": "A",
+  "problema": ""
+ },
+ "37": {
+  "r": "D",
+  "problema": ""
+ },
+ "38": {
+  "r": "D",
+  "problema": ""
+ },
+ "39": {
+  "r": "A",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "D",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "D",
+  "problema": ""
+ },
+ "47": {
+  "r": "AE",
+  "problema": ""
+ },
+ "48": {
+  "r": "B",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "B",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": ""
+ },
+ "55": {
+  "r": "D",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "B",
+  "problema": ""
+ },
+ "59": {
+  "r": "D",
+  "problema": ""
+ },
+ "60": {
+  "r": "CD",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "B",
+  "problema": ""
+ },
+ "63": {
+  "r": "A",
+  "problema": ""
+ },
+ "64": {
+  "r": "BD",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "D",
+  "problema": ""
+ },
+ "68": {
+  "r": "A",
+  "problema": ""
+ },
+ "69": {
+  "r": "D",
+  "problema": ""
+ },
+ "70": {
+  "r": "C",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "D",
+  "problema": ""
+ },
+ "73": {
+  "r": "D",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": ""
+ },
+ "75": {
+  "r": "A",
+  "problema": "Nome desatualizado, sem afetar o gabarito: padrões, pontuação de aderencia e achados em ASFF hoje pertencem ao AWS Security Hub CSPM; 'AWS Security Hub' passou a designar outro produto. Correção sugerida: escrever 'AWS Security Hub CSPM' na alternativa A. Fonte: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+ },
+ "76": {
+  "r": "D",
+  "problema": ""
+ },
+ "77": {
+  "r": "BE",
+  "problema": ""
+ },
+ "78": {
+  "r": "C",
+  "problema": ""
+ },
+ "79": {
+  "r": "A",
+  "problema": ""
+ },
+ "80": {
+  "r": "AB",
+  "problema": ""
+ },
+ "81": {
+  "r": "C",
+  "problema": ""
+ },
+ "82": {
+  "r": "B",
+  "problema": ""
+ },
+ "83": {
+  "r": "B",
+  "problema": ""
+ },
+ "84": {
+  "r": "BE",
+  "problema": ""
+ },
+ "85": {
+  "r": "C",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "AB",
+  "problema": ""
+ },
+ "88": {
+  "r": "B",
+  "problema": ""
+ },
+ "89": {
+  "r": "C",
+  "problema": ""
+ },
+ "90": {
+  "r": "BC",
+  "problema": ""
+ },
+ "91": {
+  "r": "C",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "B",
+  "problema": ""
+ },
+ "94": {
+  "r": "A",
+  "problema": ""
+ },
+ "95": {
+  "r": "BD",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "A",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "D",
+  "problema": ""
+ },
+ "100": {
+  "r": "AC",
+  "problema": ""
+ },
+ "101": {
+  "r": "C",
+  "problema": ""
+ },
+ "102": {
+  "r": "A",
+  "problema": ""
+ },
+ "103": {
+  "r": "A",
+  "problema": ""
+ },
+ "104": {
+  "r": "A",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "B",
+  "problema": ""
+ },
+ "107": {
+  "r": "D",
+  "problema": ""
+ },
+ "108": {
+  "r": "A",
+  "problema": ""
+ },
+ "109": {
+  "r": "C",
+  "problema": ""
+ },
+ "110": {
+  "r": "D",
+  "problema": ""
+ },
+ "111": {
+  "r": "D",
+  "problema": ""
+ },
+ "112": {
+  "r": "D",
+  "problema": ""
+ },
+ "113": {
+  "r": "AB",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "BD",
+  "problema": ""
+ },
+ "116": {
+  "r": "C",
+  "problema": ""
+ },
+ "117": {
+  "r": "C",
+  "problema": ""
+ },
+ "118": {
+  "r": "BD",
+  "problema": ""
+ },
+ "119": {
+  "r": "A",
+  "problema": ""
+ },
+ "120": {
+  "r": "C",
+  "problema": ""
+ }
+}

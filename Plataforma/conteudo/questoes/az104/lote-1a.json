@@ -1,0 +1,245 @@
+[
+{"dominio":1,"enunciado":"Uma empresa sincroniza usuários do Active Directory local com o Microsoft Entra ID por meio do Entra Connect. O SSPR já funciona para contas de nuvem. Agora, a senha redefinida por um usuário sincronizado no portal também precisa valer para o logon nos computadores do domínio local. O que configurar?","nCorretas":1,"alternativas":[
+["A gravação de senhas (password writeback) no Entra Connect e no SSPR","Ela devolve ao AD local, em tempo real, a senha redefinida na nuvem."],
+["A sincronização de hash de senha com ciclo de sincronização mais curto","O hash vai do AD local para a nuvem; não leva a nova senha no sentido contrário."],
+["A autenticação de passagem com dois agentes instalados na rede local","Valida o logon contra o AD local, mas sozinha não grava nele senhas redefinidas na nuvem."],
+["Uma política de Acesso Condicional que exija a troca da senha no logon","Impõe condições de acesso; não transporta senhas para o AD local."]],
+"resolver":"O sentido é a pista: a mudança nasce na nuvem e precisa chegar ao AD local. Só o writeback faz esse caminho, e ele exige licença Entra ID P1 ou equivalente.",
+"executar":["Confirme que os usuários têm licença Entra ID P1 ou P2.","No assistente do Entra Connect, em Optional features, marque Password writeback.","No centro de administração do Entra, abra Password reset > On-premises integration e ative a gravação.","Redefina a senha de um usuário de teste e faça logon em um computador do domínio."]},
+
+{"dominio":1,"enunciado":"O RH atualiza o atributo department de cada funcionário no Microsoft Entra ID. Quem entra no departamento Fiscal deve ganhar acesso aos recursos do setor, e quem sai deve perdê-lo, sem ação da equipe de TI. A empresa tem licenças Entra ID P1. O que criar?","nCorretas":1,"alternativas":[
+["Um grupo de segurança com associação dinâmica baseada no atributo department","A regra sobre `user.department` inclui e remove membros conforme o atributo muda."],
+["Um grupo de segurança com associação atribuída e dois proprietários","Os proprietários teriam de incluir e remover cada pessoa manualmente."],
+["Uma unidade administrativa que reúna os usuários do setor Fiscal","Delimita quem administra os usuários; não serve para conceder acesso a recursos."],
+["Um grupo do Microsoft 365 com associação atribuída e expiração anual","A expiração trata do ciclo de vida do grupo, e os membros continuam manuais."]],
+"resolver":"Entrada e saída automáticas a partir de um atributo indicam associação dinâmica, recurso disponível a partir do Entra ID P1.",
+"executar":["No centro de administração do Entra, abra Groups > New group.","Escolha o tipo Security e a associação Dynamic User.","Defina a regra `(user.department -eq \"Fiscal\")`.","Use Validate Rules com um usuário de teste e atribua o acesso ao grupo."]},
+
+{"dominio":1,"enunciado":"Você atribuiu licenças do Microsoft 365 a um grupo. Alguns membros recém-criados aparecem com erro de atribuição, embora haja licenças sobrando e nenhum plano conflitante. A mensagem indica que a licença não é permitida no local do usuário. O que corrigir?","nCorretas":1,"alternativas":[
+["O local de uso (usage location) no cadastro dos usuários afetados","Sem um local de uso válido, serviços restritos por país não podem ser licenciados."],
+["O tipo de associação do grupo, que deve ser dinâmica","Licenças por grupo funcionam tanto com associação atribuída quanto dinâmica."],
+["A função dos usuários, que devem ser License Administrator","Essa função administra licenças; quem apenas as recebe não precisa dela."],
+["O domínio do UPN, que deve ser o `onmicrosoft.com` do locatário","O sufixo do UPN não define o país usado na verificação da licença."]],
+"resolver":"O erro fala em local. Com licenças disponíveis e sem conflito, resta o atributo de local de uso vazio ou não suportado.",
+"executar":["Abra o usuário no centro de administração do Entra e edite Properties.","Preencha Usage location com o país correto.","Volte ao grupo, abra Licenses e reprocesse a atribuição.","Inclua o atributo no processo de criação de novos usuários."]},
+
+{"dominio":1,"enunciado":"No seu locatário, usuários comuns não podem convidar convidados externos. Uma analista precisa enviar convites B2B para fornecedores, e o princípio do menor privilégio deve ser respeitado. Qual função do Microsoft Entra atribuir a ela?","nCorretas":1,"alternativas":[
+["Guest Inviter","Permite convidar usuários externos mesmo quando os membros não podem, sem outros poderes."],
+["User Administrator","Também convida, mas permite criar, alterar e excluir usuários e grupos, além do necessário."],
+["External Identity Provider Administrator","Configura provedores de identidade para federação; não é a função voltada a convites."],
+["Global Administrator","Dá controle total do locatário, muito acima do que a tarefa pede."]],
+"resolver":"Quando mais de uma função resolve, o menor privilégio decide. Guest Inviter existe só para enviar convites.",
+"executar":["No centro de administração do Entra, abra Roles & admins.","Selecione Guest Inviter e adicione a analista.","Peça que ela convide um fornecedor em Users > Invite external user.","Confirme que ela não consegue editar outros usuários."]},
+
+{"dominio":1,"enunciado":"A empresa colabora por B2B com dois parceiros. A segurança exige que convites só possam ser enviados a endereços dos domínios desses parceiros e que qualquer outro domínio seja recusado no momento do convite. Onde configurar isso?","nCorretas":1,"alternativas":[
+["Nas restrições de colaboração, com uma lista de domínios permitidos","A lista de permissão, nas configurações de colaboração externa, recusa convites a outros domínios."],
+["Nas regras de proteção contra riscos, bloqueando logons de risco médio ou alto","Avaliam o risco do logon; não verificam o domínio de quem é convidado."],
+["Em uma atribuição do Azure Policy aplicada ao grupo de gerenciamento raiz","O Azure Policy avalia recursos do Azure, não convites do Microsoft Entra."],
+["Nos nomes de domínio personalizados, incluindo e verificando os domínios parceiros","Isso serve a domínios da própria empresa e exige provar que ela é a dona deles."]],
+"resolver":"O bloqueio deve ocorrer no convite e por domínio: é o papel das restrições de colaboração, que aceitam uma lista de permissão ou uma de negação.",
+"executar":["Abra External Identities > External collaboration settings.","Em Collaboration restrictions, escolha permitir convites somente aos domínios especificados.","Informe os dois domínios e salve.","Teste um convite para um domínio fora da lista."]},
+
+{"dominio":1,"enunciado":"Um líder de equipe precisa conceder e remover a função Leitor a colegas em um grupo de recursos. Ele não pode criar nem alterar recursos, e deve ser impedido de atribuir qualquer outra função. O que fazer?","nCorretas":1,"alternativas":[
+["Atribuir Role Based Access Control Administrator com condição que limita as funções","A função gerencia atribuições, e a condição restringe quais podem ser delegadas."],
+["Atribuir Proprietário no grupo de recursos e registrar as mudanças no log de atividades","Ele poderia alterar recursos e conceder qualquer função; o log só mostraria depois."],
+["Atribuir Colaborador no grupo de recursos e uma trava de somente leitura nos recursos","Colaborador não gerencia atribuições de função, então a tarefa principal falharia."],
+["Atribuir User Access Administrator na assinatura sem condição e revisar mensalmente","Permitiria conceder qualquer função e em um escopo maior que o necessário."]],
+"resolver":"São duas exigências: delegar atribuições e limitar quais. As condições nas atribuições de função atendem à segunda.",
+"executar":["No grupo de recursos, abra Access control (IAM) > Add role assignment.","Na aba de funções privilegiadas, escolha Role Based Access Control Administrator.","Em Conditions, limite a atribuição à função Reader.","Entre como o líder e tente conceder Contributor para confirmar a recusa."]},
+
+{"dominio":1,"enunciado":"Ana tem a função Leitor na assinatura e a função Colaborador no grupo de recursos rg-app. Ela também pertence a um grupo com a função Storage Blob Data Reader em rg-app. Não há travas, políticas nem atribuições de negação. O que Ana consegue fazer? Escolha duas.","nCorretas":2,"alternativas":[
+["Criar uma máquina virtual em rg-app usando uma rede que já existe em rg-app","A função Colaborador nesse escopo permite criar recursos."],
+["Ler blobs das contas de rg-app autenticando-se com o Microsoft Entra ID","A função de dados herdada do grupo dá leitura dos blobs."],
+["Conceder a função Leitor a um colega no escopo do grupo rg-app","Colaborador não inclui permissão para gravar atribuições de função."],
+["Criar uma conta de armazenamento em outro grupo de recursos da assinatura","Fora de rg-app ela só tem Leitor, que não permite criar."],
+["Alterar as marcas aplicadas diretamente na assinatura em que trabalha","No escopo da assinatura ela só tem leitura."]],
+"resolver":"As permissões do RBAC se somam, incluindo as recebidas por grupos, e são herdadas de cima para baixo. O que vale em rg-app não sobe para a assinatura.",
+"executar":["Em rg-app, abra Access control (IAM) > Check access e pesquise por Ana.","Rode `az role assignment list --assignee <id> --all --include-groups -o table`.","Compare o escopo de cada atribuição com a ação desejada."]},
+
+{"dominio":1,"enunciado":"As políticas corporativas estão atribuídas ao grupo de gerenciamento mg-corp. Assinaturas novas, criadas por vários times, têm aparecido sem essas políticas até alguém movê-las. É preciso que toda assinatura nova já nasça sob mg-corp, sem automação própria. O que fazer?","nCorretas":1,"alternativas":[
+["Definir mg-corp como grupo de gerenciamento padrão da hierarquia","Novas assinaturas passam a entrar nele, e não mais no grupo raiz."],
+["Mover o grupo raiz do locatário para dentro do grupo mg-corp","O grupo raiz fica no topo da hierarquia e não pode ser movido."],
+["Associar cada nova assinatura a mg-corp e também ao grupo raiz","Uma assinatura só pode ter um grupo de gerenciamento pai."],
+["Aplicar uma trava de exclusão em mg-corp para fixar as assinaturas","Uma trava não define onde as assinaturas novas são colocadas."]],
+"resolver":"Por padrão, assinaturas novas caem no grupo raiz. Mudar o grupo padrão corrige a origem do problema sem script.",
+"executar":["No portal, abra Management groups > Settings.","Escolha mudar o grupo de gerenciamento padrão.","Selecione mg-corp e salve.","Crie uma assinatura de teste e verifique a posição dela na hierarquia."]},
+
+{"dominio":1,"enunciado":"Você atribuiu a uma assinatura a política integrada que faz os recursos herdarem a marca CentroCusto do grupo de recursos, com efeito Modify. Recursos novos recebem a marca, mas centenas de recursos antigos continuam sem ela. Como corrigi-los com o menor esforço?","nCorretas":1,"alternativas":[
+["Criar uma tarefa de correção (remediation task) para a atribuição da política","A tarefa aplica a operação Modify aos recursos já existentes e não conformes."],
+["Aplicar a marca CentroCusto novamente em cada grupo de recursos","Recursos não herdam sozinhos as marcas do grupo, então nada mudaria neles."],
+["Trocar o efeito da política de Modify para Audit e reavaliar a assinatura","Audit só relata a não conformidade; não altera nenhum recurso."],
+["Excluir os grupos de recursos da atribuição e incluí-los no dia seguinte","A exclusão apenas retira o escopo da avaliação; não grava marcas."]],
+"resolver":"Modify age na criação e na atualização. Para o que já existia, é preciso uma tarefa de correção, executada pela identidade gerenciada da atribuição.",
+"executar":["Abra Policy > Remediation e selecione a atribuição.","Confira se a identidade gerenciada tem as funções exigidas pela definição da política.","Crie a tarefa de correção e acompanhe o progresso.","Revise a conformidade em Policy > Compliance."]},
+
+{"dominio":1,"enunciado":"Depois que uma trava ReadOnly foi aplicada a uma conta de armazenamento, um operador com a função Colaborador deixou de conseguir abrir as chaves de acesso da conta no portal. As permissões dele não mudaram. Qual é a causa?","nCorretas":1,"alternativas":[
+["Listar chaves é uma operação POST do plano de controle, e a trava ReadOnly a bloqueia","A trava permite só leituras do plano de controle, e listar chaves não é um GET."],
+["A trava ReadOnly retira temporariamente as funções de RBAC dos usuários","Travas não alteram atribuições de função; elas restringem operações."],
+["A trava ReadOnly regenera as chaves e invalida a sessão aberta no portal","Nenhuma trava regenera chaves de uma conta de armazenamento."],
+["A trava ReadOnly ativa o firewall da conta e bloqueia o IP do operador","O firewall da conta é uma configuração separada e não depende de travas."]],
+"resolver":"ReadOnly afeta mais do que parece: ações que devolvem dados, mas usam POST no plano de controle, também falham.",
+"executar":["Abra a conta e verifique Locks, inclusive as herdadas do grupo de recursos.","Se o objetivo for só evitar exclusão, troque para uma trava Delete.","Teste com `az storage account keys list -n <conta> -g <grupo>`.","Prefira o acesso por Microsoft Entra ID, que dispensa as chaves."]},
+
+{"dominio":1,"enunciado":"Um grupo de recursos de laboratório tem limite mensal de gasto. Quando o custo real chegar a 90% do valor, as VMs do laboratório devem ser desligadas automaticamente, sem intervenção humana. O que configurar?","nCorretas":1,"alternativas":[
+["Um orçamento cujo alerta aciona um grupo de ações com um runbook que desaloca as VMs","O orçamento dispara o grupo de ações, e o runbook executa o desligamento."],
+["Um orçamento com valor igual a 90% do limite, pois o Azure interrompe o uso ao atingi-lo","Orçamentos apenas notificam; eles não param recursos nem bloqueiam o consumo."],
+["Um alerta de anomalia de custo enviado por e-mail aos administradores responsáveis pelo laboratório","Ele aponta gastos incomuns por e-mail e depende de alguém agir."],
+["Uma reserva de um ano para as VMs, limitando o valor cobrado no laboratório a cada mês","A reserva dá desconto em troca de compromisso; não desliga máquinas."]],
+"resolver":"O orçamento sozinho só avisa. Para agir, é preciso ligá-lo a um grupo de ações com automação.",
+"executar":["Crie um runbook na Azure Automation que execute `Stop-AzVM` nas VMs do laboratório.","Crie um grupo de ações que chame o runbook.","Em Cost Management > Budgets, crie o orçamento no escopo do grupo de recursos.","Adicione a condição Actual de 90% e associe o grupo de ações."]},
+
+{"dominio":1,"enunciado":"Uma conta de armazenamento em Brazil South está no grupo rg-a, criado em Brazil South. Você a move para rg-b, criado em East US, na mesma assinatura. O que acontece com a conta?","nCorretas":1,"alternativas":[
+["Continua em Brazil South, e só o grupo e o ID do recurso passam a ser outros","A região do grupo guarda só metadados; o recurso não muda de local."],
+["Passa a residir em East US depois que a cópia dos dados é concluída","Mover entre grupos de recursos não transfere dados entre regiões."],
+["A operação falha, pois um grupo só aceita recursos da sua própria região","Um grupo pode conter recursos de várias regiões."],
+["Permanece em Brazil South e ganha uma réplica de leitura em East US","A replicação depende da redundância da conta, não do grupo de recursos."]],
+"resolver":"O local do grupo de recursos define onde ficam os metadados dele. Mover entre grupos é uma mudança lógica.",
+"executar":["Valide a movimentação em Move > Move to another resource group.","Verifique travas nos dois grupos, pois elas podem impedir a operação.","Mova com `az resource move --destination-group rg-b --ids <id>`.","Atualize scripts que usam o ID antigo do recurso."]},
+
+{"dominio":1,"enunciado":"Após uma aquisição, uma assinatura será transferida para outro locatário do Microsoft Entra. As VMs devem continuar funcionando. Que providência relacionada a acesso precisa estar no plano?","nCorretas":1,"alternativas":[
+["Exportar as atribuições de função e recriá-las no locatário de destino","Na transferência, as atribuições e as funções personalizadas são excluídas em definitivo."],
+["Aguardar a replicação das atribuições de função entre os dois locatários","Não existe essa replicação; as atribuições são removidas."],
+["Recriar somente as funções internas, pois as personalizadas são mantidas","As internas existem em todo locatário; as personalizadas é que precisam ser recriadas."],
+["Converter as atribuições de função em travas antes de iniciar a mudança","Travas não representam permissões e não substituem o RBAC."]],
+"resolver":"As atribuições apontam para identidades do locatário antigo, que não existem no novo. Por isso precisam ser inventariadas e refeitas.",
+"executar":["Rode `az role assignment list --all --include-inherited -o json` e guarde o resultado.","Exporte as funções personalizadas com `az role definition list --custom-role-only true`.","Mapeie usuários, grupos e identidades gerenciadas para o destino.","Depois da transferência, recrie funções e atribuições e reative as identidades gerenciadas."]},
+
+{"dominio":1,"enunciado":"Um Administrador Global do Microsoft Entra não enxerga uma assinatura cujo único Proprietário saiu da empresa. Ele precisa recuperar o acesso para nomear um novo Proprietário. Qual é o primeiro passo?","nCorretas":1,"alternativas":[
+["Ativar o gerenciamento de acesso para recursos do Azure nas propriedades do locatário","Isso concede a ele User Access Administrator no escopo raiz, e ele pode atribuir funções."],
+["Ativar para a própria conta a função Privileged Role Administrator do Microsoft Entra","Essa função trata de funções do Entra e não dá acesso a assinaturas."],
+["Criar um novo grupo de gerenciamento e adicionar a própria conta como membro dele","Grupos de gerenciamento contêm assinaturas, não usuários, e a assinatura segue inacessível."],
+["Redefinir a senha do antigo Proprietário e usar a conta dele para fazer a nomeação","É uma prática insegura, que quebra a rastreabilidade e falha se a conta já foi excluída."]],
+"resolver":"Funções do Entra e do Azure são sistemas separados. O Administrador Global tem uma chave própria para elevar o acesso no lado do Azure.",
+"executar":["No portal, abra Microsoft Entra ID > Properties.","Em Access management for Azure resources, escolha Yes e salve.","Saia, entre de novo e atribua Owner ao novo responsável na assinatura.","Volte a opção para No, para remover o acesso elevado."]},
+
+{"dominio":1,"enunciado":"A diretoria quer uma lista de VMs com baixa utilização, com sugestão de redimensionar ou desligar e estimativa de economia, sem instalar ferramentas nem escrever consultas. Onde obter isso?","nCorretas":1,"alternativas":[
+["Nas recomendações da categoria Custo do Azure Advisor, por assinatura","Ele analisa o uso das VMs e sugere ajustes com a economia estimada."],
+["Na análise de custos do Cost Management agrupada por recurso","Mostra quanto cada recurso custou, sem avaliar se a VM está ociosa."],
+["Na calculadora de preços, comparando os tamanhos disponíveis","Estima preços de configurações novas; não conhece o uso atual das VMs."],
+["No Azure Service Health, na lista de eventos de cada assinatura","Informa incidentes e manutenções da plataforma, não oportunidades de economia."]],
+"resolver":"Sugestão pronta, baseada em uso e com economia estimada, é a descrição do Advisor na categoria Custo.",
+"executar":["No portal, abra Advisor > Cost.","Abra a recomendação sobre VMs subutilizadas.","Confira a utilização e a janela de análise antes de agir.","Redimensione ou desaloque, ou adie a recomendação com uma justificativa."]},
+
+{"dominio":2,"enunciado":"Você restringiu uma conta de armazenamento a redes virtuais selecionadas. Desde então, os logs de recursos que o Azure Monitor gravava nela pararam de chegar. A conta deve continuar fechada à internet. O que ajustar?","nCorretas":1,"alternativas":[
+["Ativar a exceção que permite serviços confiáveis da Microsoft","O Azure Monitor está na lista de serviços confiáveis e volta a gravar com a conta restrita."],
+["Liberar o acesso de todas as redes e exigir somente conexões HTTPS","HTTPS cifra o tráfego, mas a conta voltaria a ficar aberta à internet."],
+["Incluir o IP público da estação do administrador nas regras do firewall","Libera a estação dele, e não o serviço que grava os logs."],
+["Trocar a redundância da conta para GRS e recriar as configurações de diagnóstico","A redundância não influencia as regras de rede da conta."]],
+"resolver":"O serviço da plataforma não parte da sua VNet. A exceção para serviços confiáveis cobre esse caso sem abrir a conta.",
+"executar":["Abra a conta em Networking.","Mantenha o acesso limitado a redes selecionadas.","Em Exceptions, marque a permissão para serviços confiáveis da Microsoft.","Gere um evento e confirme a chegada de novos blobs de log."]},
+
+{"dominio":2,"enunciado":"Várias equipes usarão SAS de serviço para acessar um contêiner. A segurança quer poder revogar de uma vez as SAS já distribuídas a uma equipe, sem regenerar as chaves da conta nem afetar as demais equipes. Como emitir as SAS?","nCorretas":1,"alternativas":[
+["Vinculadas a uma política de acesso armazenada no contêiner, uma por equipe","Excluir ou alterar a política invalida só as SAS associadas a ela."],
+["Assinadas com a segunda chave da conta e com validade longa","Para revogar seria preciso regenerar a chave, afetando todas as equipes."],
+["Como SAS de conta, com uma faixa de IP diferente por equipe","A faixa de IP limita a origem, mas não cria um ponto de revogação."],
+["Sem política, anotando a assinatura de cada uma em uma planilha","O registro não revoga nada; a SAS vale até expirar."]],
+"resolver":"Revogação seletiva pede um ponto de controle no servidor. A política de acesso armazenada cumpre esse papel, com até cinco por contêiner.",
+"executar":["No contêiner, abra Access policy > Add policy.","Crie uma política por equipe, com permissões e validade.","Gere cada SAS de serviço selecionando a política correspondente.","Exclua a política de uma equipe e confirme que só as SAS dela falham."]},
+
+{"dominio":2,"enunciado":"Uma aplicação em produção usa a key1 de uma conta de armazenamento. A política interna exige trocar a chave em uso a cada 90 dias sem interromper a aplicação. Qual sequência seguir?","nCorretas":1,"alternativas":[
+["Apontar a aplicação para a key2, validar o acesso e então regenerar a key1","A aplicação sempre usa uma chave válida, e a antiga deixa de valer depois."],
+["Regenerar a key1, copiar o novo valor e então atualizar a aplicação em produção","Entre a regeneração e a atualização, a aplicação perde o acesso."],
+["Regenerar a key1 e a key2 ao mesmo tempo e depois reiniciar a aplicação","As duas chaves mudam juntas, e nenhuma credencial antiga funciona."],
+["Criar uma terceira chave, atualizar a aplicação e então excluir a key1 da conta","A conta tem exatamente duas chaves; não se criam nem se excluem chaves."]],
+"resolver":"As duas chaves existem para isto: uma fica em uso enquanto a outra é renovada.",
+"executar":["Confirme que ninguém usa a key2 e, se ela for antiga, regenere-a.","Atualize a configuração da aplicação para a key2 e teste.","Rode `az storage account keys renew -g <grupo> -n <conta> --key primary`.","No próximo ciclo, inverta os papéis das chaves."]},
+
+{"dominio":2,"enunciado":"Um compartilhamento do Azure Files substituirá um servidor de arquivos. A conta de armazenamento já ingressou no domínio AD DS local, e os usuários estão sincronizados com o Entra ID. O grupo Vendas deve gravar somente na pasta Vendas, usando logon do domínio por SMB. Quais configurações são necessárias? Escolha duas.","nCorretas":2,"alternativas":[
+["Função Storage File Data SMB Share Contributor para o grupo no compartilhamento","Concede a permissão no nível do compartilhamento, a primeira das duas verificações."],
+["Permissões NTFS para o grupo na pasta Vendas, com `icacls` ou Explorador","As ACLs do Windows controlam o acesso a cada pasta e arquivo."],
+["Função Colaborador para o grupo no escopo da conta de armazenamento inteira","Dá gestão do recurso, inclusive das chaves, e não é a permissão de dados por SMB."],
+["Uma SAS de serviço do compartilhamento distribuída aos integrantes do grupo Vendas","A SAS não é usada na montagem SMB com identidade do domínio."],
+["Montagem da unidade com a chave da conta no script de logon dos usuários de Vendas","A chave dá acesso total e ignora a identidade de cada usuário."]],
+"resolver":"O acesso por identidade ao Azure Files tem duas camadas: função RBAC no compartilhamento e ACL do Windows nas pastas. Vale a combinação mais restritiva.",
+"executar":["No compartilhamento, abra Access Control (IAM) e atribua a função ao grupo Vendas.","Monte o compartilhamento com uma identidade autorizada a editar ACLs.","Ajuste a pasta com `icacls Z:\\Vendas /grant \"DOMINIO\\Vendas:(OI)(CI)M\"`.","Entre como um usuário de Vendas e tente gravar dentro e fora da pasta."]},
+
+{"dominio":2,"enunciado":"Você vai configurar replicação de objetos para copiar blobs de blocos de uma conta em Brazil South para outra em East US. Quais recursos precisam estar ativados antes de criar a política? Escolha duas.","nCorretas":2,"alternativas":[
+["Controle de versão de blobs nas duas contas","A replicação depende de versões tanto na origem quanto no destino."],
+["Feed de alterações na conta de origem","O serviço lê o feed da origem para descobrir o que replicar."],
+["Redundância GRS ou RA-GRS nas duas contas","A replicação de objetos é independente da redundância da conta."],
+["Namespace hierárquico na conta de destino","Não é requisito; a replicação trabalha com blobs de blocos em contas comuns."],
+["Exclusão reversível de contêineres na origem","É uma proteção útil, mas não é pré-requisito da replicação."]],
+"resolver":"Pense no mecanismo: o feed diz o que mudou na origem e o versionamento mantém os estados nos dois lados.",
+"executar":["Ative Versioning em Data protection nas duas contas.","Ative Change feed na conta de origem.","Na origem, abra Object replication > Create replication rules.","Escolha a conta e os contêineres de destino e confira o status de um blob."]},
+
+{"dominio":2,"enunciado":"Por conformidade, uma conta de armazenamento deve usar uma chave de criptografia controlada pela empresa, guardada em um Azure Key Vault do mesmo locatário. Quais requisitos devem ser atendidos? Escolha duas.","nCorretas":2,"alternativas":[
+["Proteção contra limpeza (purge protection) ativada no cofre","É exigida para evitar a perda definitiva da chave que protege os dados."],
+["Identidade gerenciada autorizada a usar a chave do cofre","A conta usa essa identidade para encapsular e desencapsular a chave de dados."],
+["Conta recriada, pois a chave só pode ser definida na criação","É possível trocar para chave gerenciada pelo cliente em uma conta existente."],
+["Chave de acesso da conta guardada como segredo no mesmo cofre","A chave de acesso autentica clientes; não é a chave de criptografia em repouso."],
+["Azure Disk Encryption ativado nas VMs que acessam a conta","Trata dos discos das VMs e não afeta a criptografia da conta."]],
+"resolver":"A conta precisa conseguir usar a chave, por meio de uma identidade, e a chave não pode sumir, o que a proteção contra limpeza garante.",
+"executar":["Ative a proteção contra limpeza no Key Vault e crie uma chave RSA.","Dê à identidade gerenciada a função Key Vault Crypto Service Encryption User.","Na conta, abra Encryption e escolha Customer-managed keys.","Selecione o cofre, a chave e a identidade e salve."]},
+
+{"dominio":2,"enunciado":"Toda noite, uma pasta local deve ser espelhada em um contêiner de blobs: só arquivos novos ou alterados são enviados, e o que foi apagado localmente deve ser apagado no contêiner. Qual comando do AzCopy atende?","nCorretas":1,"alternativas":[
+["`azcopy sync` com `--delete-destination=true`","Compara origem e destino, envia só as diferenças e remove o que sobrou no destino."],
+["`azcopy copy` com `--recursive` e `--overwrite=true`","Envia todos os arquivos de novo e nunca apaga itens no destino."],
+["`azcopy copy` com `--overwrite=ifSourceNewer`","Evita sobrescrever o que não mudou, mas não apaga o que saiu da origem."],
+["`azcopy remove` com `--recursive` seguido de `azcopy copy`","Esvazia o destino e reenvia tudo, contrariando o envio só das diferenças."]],
+"resolver":"Espelhar inclui apagar. Só o `sync` compara os dois lados, e a exclusão no destino precisa ser ativada de forma explícita.",
+"executar":["Autentique-se com `azcopy login`, usando uma identidade com função de dados de blob.","Simule com `azcopy sync <pasta> <url> --delete-destination=true --dry-run`.","Execute sem `--dry-run` e revise o resumo.","Agende a execução noturna com uma identidade gerenciada ou entidade de serviço."]},
+
+{"dominio":2,"enunciado":"Relatórios em blobs são gravados uma vez e consultados de forma imprevisível. A empresa quer mover para a camada fria apenas os que ninguém lê há 60 dias, sem escrever código. O que fazer?","nCorretas":1,"alternativas":[
+["Ativar o rastreamento de último acesso e criar uma regra de ciclo de vida","Com o rastreamento, a regra pode usar os dias desde o último acesso."],
+["Criar uma regra de ciclo de vida baseada em dias desde a modificação","Moveria também relatórios antigos que ainda são lidos com frequência."],
+["Mudar a camada padrão da conta para fria e deixar os blobs como estão","Afetaria todos os blobs sem camada explícita, sem olhar o uso de cada um."],
+["Criar uma política de imutabilidade de 60 dias no contêiner de relatórios","Impede alterar e excluir os blobs; não muda a camada deles."]],
+"resolver":"O critério é leitura, não modificação. Esse dado só existe se o rastreamento de último acesso estiver ativo.",
+"executar":["Na conta, abra Lifecycle management e ative o access tracking.","Crie uma regra para blobs de blocos com a condição Last accessed maior que 60 dias.","Escolha a ação de mover para a camada Cool.","Limite a regra ao prefixo dos relatórios e acompanhe os efeitos nos dias seguintes."]},
+
+{"dominio":2,"enunciado":"Um auditor precisa ler ainda hoje, se possível em cerca de uma hora, um blob de 2 GB que está na camada de arquivo morto. O custo extra é aceitável. O que fazer?","nCorretas":1,"alternativas":[
+["Reidratar o blob para a camada quente com prioridade alta","Para objetos abaixo de 10 GB, a prioridade alta pode concluir em menos de uma hora."],
+["Reidratar o blob para a camada fria com prioridade padrão","A prioridade padrão pode levar até 15 horas."],
+["Baixar o blob direto da camada de arquivo com o AzCopy","Um blob arquivado está offline e não pode ser lido antes da reidratação."],
+["Criar uma SAS de leitura do blob e enviá-la ao auditor hoje","A SAS dá permissão, mas o conteúdo continua offline."]],
+"resolver":"Arquivo morto é offline: primeiro se reidrata, depois se lê. Com pressa e orçamento, a prioridade alta decide.",
+"executar":["No blob, escolha Change tier e selecione Hot.","Em Rehydrate priority, escolha High.","Ou use `az storage blob set-tier --tier Hot --rehydrate-priority High` com os dados do blob.","Acompanhe a propriedade Archive status até a conclusão e só então libere a leitura."]},
+
+{"dominio":2,"enunciado":"Um administrador apagou por engano um compartilhamento inteiro do Azure Files, com todos os instantâneos dele. A empresa quer que, em casos futuros, seja possível recuperar o compartilhamento por 14 dias, com o menor esforço. O que configurar?","nCorretas":1,"alternativas":[
+["Exclusão reversível para compartilhamentos, com retenção de 14 dias","O compartilhamento apagado pode ser restaurado, com os instantâneos, dentro do prazo."],
+["Instantâneos diários do compartilhamento, mantendo os últimos 14","Eles pertencem ao compartilhamento e desaparecem quando ele é apagado."],
+["Exclusão reversível para blobs e contêineres, com retenção de 14 dias","Protege o Blob Storage, e não os compartilhamentos do Azure Files."],
+["Redundância geográfica da conta, com failover em até 14 dias","A exclusão é replicada para a outra região; não há volta no tempo."]],
+"resolver":"O que se perdeu foi o compartilhamento todo, e não um arquivo. Instantâneos cobrem arquivos; a exclusão reversível cobre o compartilhamento.",
+"executar":["Na conta, abra File shares e localize a configuração Soft delete.","Ative e defina 14 dias de retenção.","Apague um compartilhamento de teste.","Mostre os compartilhamentos excluídos e use Undelete."]},
+
+{"dominio":2,"enunciado":"Uma aplicação sobrescreve com frequência os mesmos blobs. Após um defeito, conteúdos bons foram substituídos por arquivos corrompidos. A equipe quer que cada gravação preserve automaticamente o estado anterior, restaurável por blob. O que ativar?","nCorretas":1,"alternativas":[
+["Controle de versão de blobs na conta","Cada sobrescrita guarda o estado anterior como uma versão que pode ser promovida."],
+["Exclusão reversível de contêineres","Recupera contêineres apagados; não guarda o conteúdo anterior de um blob."],
+["Feed de alterações do Blob Storage","Registra que houve mudança, mas não armazena o conteúdo antigo."],
+["Instantâneos manuais dos blobs","Dependem de alguém ou de um código criá-los antes de cada gravação."]],
+"resolver":"As palavras decisivas são automaticamente e a cada gravação. É o que o versionamento faz, sem mudar a aplicação.",
+"executar":["Abra Data protection na conta e ative Versioning for blobs.","Sobrescreva um blob de teste e abra a aba Versions.","Escolha a versão anterior e use Make current version.","Crie uma regra de ciclo de vida para apagar versões antigas e conter o custo."]},
+
+{"dominio":3,"enunciado":"Você herdou um modelo ARM e vai implantá-lo em um grupo de recursos de produção. Antes, precisa ver o que seria criado, alterado ou excluído, sem modificar nada. Qual comando usar?","nCorretas":1,"alternativas":[
+["`az deployment group what-if`","Compara o modelo com o estado atual e lista as mudanças previstas."],
+["`az deployment group validate`","Verifica se o modelo é aceito, sem mostrar a diferença em relação ao ambiente."],
+["`az group export`","Gera um modelo a partir dos recursos existentes, sem avaliar o modelo recebido."],
+["`az deployment group create --mode Complete`","Executa a implantação e ainda apaga recursos ausentes do modelo."]],
+"resolver":"Prever mudanças é diferente de validar a sintaxe. A operação what-if responde o que mudaria.",
+"executar":["Rode `az deployment group what-if -g rg-prod -f main.json -p @prod.json`.","Leia os símbolos de criação, modificação e exclusão.","Repita com `--mode Complete` se esse for o modo planejado.","Implante com `az deployment group create` depois da revisão."]},
+
+{"dominio":3,"enunciado":"Um modelo ARM define um recurso de máquina virtual com o elemento `copy`, cujo `count` é 3, e com o nome `[format('vm-{0}', copyIndex(1))]`. Quais VMs a implantação cria?","nCorretas":1,"alternativas":[
+["vm-1, vm-2 e vm-3","O índice começa em zero, e o argumento 1 desloca a contagem."],
+["vm-0, vm-1 e vm-2","Seria o resultado de `copyIndex()` sem deslocamento."],
+["vm-1, vm-2, vm-3 e vm-4","O deslocamento não altera a quantidade, que continua sendo 3."],
+["vm-1, com três discos de dados","O `copy` no nível do recurso repete o recurso, não uma propriedade dele."]],
+"resolver":"`count` define quantas cópias; o argumento de `copyIndex` define só o número inicial.",
+"executar":["Localize o elemento `copy` do recurso e leia `count`.","Verifique se `copyIndex` recebe um deslocamento.","Confirme os nomes com `az deployment group what-if`.","Para repetir discos, use `copy` dentro de `properties`."]},
+
+{"dominio":3,"enunciado":"Um arquivo Bicep começa com `targetScope = 'subscription'` e declara um grupo de recursos e um módulo implantado dentro dele. Qual comando da CLI do Azure implanta esse arquivo?","nCorretas":1,"alternativas":[
+["`az deployment sub create --location brazilsouth --template-file main.bicep`","Implanta no escopo da assinatura, e o local guarda os dados da implantação."],
+["`az deployment group create --resource-group rg-app --template-file main.bicep`","O escopo seria o de um grupo de recursos, diferente do declarado no arquivo."],
+["`az deployment mg create --management-group-id mg1 --location brazilsouth --template-file main.bicep`","Esse comando serve a arquivos com escopo de grupo de gerenciamento."],
+["`az bicep build --file main.bicep --outfile main.json`","Apenas compila o Bicep para um modelo JSON; não implanta nada."]],
+"resolver":"O comando precisa combinar com o `targetScope`. Grupos de recursos são criados no escopo da assinatura.",
+"executar":["Confira o `targetScope` no início do arquivo.","Simule com `az deployment sub what-if -l brazilsouth -f main.bicep`.","Execute `az deployment sub create`.","Verifique o resultado em Subscriptions > Deployments."]},
+
+{"dominio":3,"enunciado":"A equipe padronizou o Bicep e precisa converter um modelo ARM em JSON já existente para um arquivo `.bicep` editável, revisando depois os avisos da conversão. Qual comando usar?","nCorretas":1,"alternativas":[
+["`az bicep decompile --file modelo.json`","Converte JSON em Bicep, com possíveis avisos a corrigir."],
+["`az bicep build --file modelo.json`","Faz o sentido inverso: gera JSON a partir de Bicep."],
+["`az bicep publish --file modelo.json`","Publica um módulo Bicep em um registro; não converte modelos."],
+["`az deployment group export --name modelo`","Obtém o JSON de uma implantação anterior, sem gerar Bicep."]],
+"resolver":"Build vai de Bicep para JSON; decompile volta de JSON para Bicep.",
+"executar":["Rode `az bicep decompile --file modelo.json`.","Abra o `.bicep` gerado e corrija os avisos e os nomes simbólicos.","Compile com `az bicep build` para checar erros.","Compare com o ambiente usando `what-if` antes de implantar."]}
+]

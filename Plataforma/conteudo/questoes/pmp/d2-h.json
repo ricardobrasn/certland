@@ -1,0 +1,776 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "O relatório semanal de um projeto de rotina toma duas horas do comitê, que revê até os itens sem problema. O comitê quer tratar só do que exige atenção. Que tipo de relatório propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Relatório por exceção, com os itens fora dos limites acordados",
+    "Mostra só o que ultrapassou a tolerância e pede atenção."
+   ],
+   [
+    "Relatório de tendência, com a evolução de todos os índices",
+    "É útil para análise, mas continua cobrindo todos os itens."
+   ],
+   [
+    "Relatório de progresso, com tudo o que foi feito na semana",
+    "É o que já acontece e consome o tempo do comitê."
+   ],
+   [
+    "Relatório de encerramento, com o balanço final das entregas",
+    "Serve ao fim do projeto ou da fase, não ao acompanhamento."
+   ]
+  ],
+  "resolver": "O comitê quer apenas os desvios. Isso exige tolerâncias definidas antes, para saber o que é exceção.",
+  "executar": [
+   "Combine com o comitê as faixas de tolerância.",
+   "Informe os itens fora da faixa, com causa e ação.",
+   "Mantenha o restante disponível para consulta."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Todos os indicadores de um projeto de aplicativo estão no verde: prazo, custo e escopo. Porém, metade dos usuários do piloto desistiu na primeira semana. O que a avaliação do projeto está deixando de medir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O resultado para o usuário, além da execução do plano",
+    "Cumprir o plano não prova que o produto serve a quem vai usá-lo."
+   ],
+   [
+    "A velocidade do time, que explicaria a desistência",
+    "A velocidade mostra quanto o time entrega, não por que as pessoas saem."
+   ],
+   [
+    "O número de defeitos, que é a única causa possível",
+    "Pode haver outras causas, como falta de utilidade ou uso difícil."
+   ],
+   [
+    "O total de horas gastas no piloto, por funcionalidade",
+    "Horas mostram esforço e não a reação dos usuários."
+   ]
+  ],
+  "resolver": "Medidas de execução e medidas de resultado são complementares. Aqui faltam as segundas.",
+  "executar": [
+   "Inclua no painel retenção e satisfação dos usuários.",
+   "Entreviste alguns que desistiram.",
+   "Leve o resultado à próxima priorização e ao comitê."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O quadro de um time mostra 11 cartões na coluna em execução há mais de três semanas, sem movimento. O patrocinador os conta como trabalho em progresso. O que o gerente deve fazer para avaliar a situação real?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Verificar a idade de cada item e com o time o que o impede de avançar",
+    "O tempo parado distingue trabalho ativo de trabalho esquecido ou bloqueado."
+   ],
+   [
+    "Contar os 11 cartões como metade concluídos no próximo relatório",
+    "Atribui um avanço que ninguém verificou."
+   ],
+   [
+    "Mover os 11 cartões para concluído e abrir outros para o que falta",
+    "Registra como pronto o que não está."
+   ],
+   [
+    "Apagar os 11 cartões, para que o quadro volte a ficar atualizado",
+    "Perde a informação sobre trabalho que pode ser necessário."
+   ]
+  ],
+  "resolver": "Estar na coluna não significa estar andando. A idade do item revela o que está parado.",
+  "executar": [
+   "Mostre no cartão a data em que ele entrou na coluna.",
+   "Marque os bloqueados e o motivo.",
+   "Decida item a item: concluir, devolver à fila ou cancelar."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Dois meses após o início, ninguém sabe dizer se o tempo de resposta do sistema melhorou, porque cada analista o mede de um jeito. O que falta ao projeto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma definição operacional da métrica, com fonte e método",
+    "Sem o mesmo método, os números não podem ser comparados."
+   ],
+   [
+    "Uma meta mais ambiciosa, que motive os analistas a medir melhor",
+    "A meta não resolve a diferença entre as formas de medir."
+   ],
+   [
+    "Um número maior de métricas, para compensar a diferença entre elas",
+    "Multiplica dados que continuam sem comparação."
+   ],
+   [
+    "Uma ferramenta de gráficos, que mostre as medidas em um só painel",
+    "O painel exibiria lado a lado números incompatíveis."
+   ]
+  ],
+  "resolver": "Comparar no tempo exige medir sempre do mesmo jeito. A regra da medida vem antes do gráfico.",
+  "executar": [
+   "Escreva o que é medido, onde, como e quando.",
+   "Peça a dois analistas que meçam o mesmo caso e comparem.",
+   "Recolha uma nova referência com o método único."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Os fornecedores informaram 60% de avanço em cada um dos três módulos. O módulo A vale R$ 100 mil; o B, R$ 100 mil; e o C, R$ 300 mil. Uma visita comprova que A e B estão em 60%, mas C está em 20%. Qual é o avanço real do conjunto, ponderado por valor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "36%",
+    "(60 + 60 + 60) / 500: 60 mil de cada módulo, inclusive 20% de 300 mil."
+   ],
+   [
+    "47%",
+    "É a média simples de 60, 60 e 20, sem considerar o valor."
+   ],
+   [
+    "60%",
+    "Repete o informado pelos fornecedores, desmentido pela visita."
+   ],
+   [
+    "20%",
+    "Usa apenas o módulo C e ignora o que foi feito nos outros."
+   ]
+  ],
+  "resolver": "Pondere cada percentual pelo valor do módulo: 180 mil de 500 mil. E confirme no local o que é informado.",
+  "executar": [
+   "Exija evidência para cada avanço declarado.",
+   "Pondere pelo valor orçado de cada módulo.",
+   "Corrija o relatório e trate com o fornecedor de C a diferença."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um gerente está escolhendo as métricas de um novo projeto e já reuniu 35 sugestões. Quais dois critérios ajudam a decidir quais manter? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Se a medida apoia uma decisão ou um objetivo do projeto",
+    "Medida sem uso é só esforço de coleta."
+   ],
+   [
+    "Se os dados podem ser obtidos com custo e esforço razoáveis",
+    "Uma boa medida que ninguém consegue coletar não ajuda."
+   ],
+   [
+    "Se a medida costuma apresentar resultados favoráveis à equipe",
+    "Escolher pelo resultado positivo distorce a avaliação."
+   ],
+   [
+    "Se a medida foi usada em todos os projetos já feitos pela empresa",
+    "O histórico não garante que ela sirva a este projeto."
+   ],
+   [
+    "Se a medida exige cálculos que só especialistas conseguem entender",
+    "Complexidade dificulta o uso por quem decide."
+   ]
+  ],
+  "resolver": "Métrica boa é útil e viável. O restante gera ruído ou uma visão enviesada.",
+  "executar": [
+   "Escreva ao lado de cada sugestão a decisão que ela apoia.",
+   "Descarte as que não têm resposta.",
+   "Teste a coleta das restantes e fique com um conjunto pequeno."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O patrocinador recebe hoje o relatório mensal. Ontem a equipe confirmou que um componente crítico falhou no teste e que o atraso será de duas a quatro semanas. A solução ainda está em estudo. O que o relatório deve trazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A falha, a faixa de atraso, o que está em estudo e quando haverá resposta",
+    "Informa com franqueza o que se sabe e o que falta saber."
+   ],
+   [
+    "Somente a falha, para tratar do atraso quando a solução estiver pronta",
+    "Oculta um impacto que já é conhecido."
+   ],
+   [
+    "O atraso de quatro semanas como certo, para evitar outra má notícia",
+    "Apresenta como fato o que é apenas o pior caso."
+   ],
+   [
+    "Os resultados do mês, com a falha reservada para o próximo relatório",
+    "Omite a informação mais importante para quem decide."
+   ]
+  ],
+  "resolver": "Situação confirmada deve constar do relatório, com a incerteza declarada. Não é preciso esperar a solução.",
+  "executar": [
+   "Escreva fato, impacto, próximos passos e data da próxima informação.",
+   "Avise o patrocinador antes de circular o relatório.",
+   "Atualize a previsão assim que o estudo terminar."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O cliente já usa o novo sistema há dois meses e está satisfeito, mas nunca assinou o aceite. A equipe quer encerrar o projeto. O que o gerente deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Obter o aceite formal, com base nos critérios acordados",
+    "O uso e a satisfação não substituem a confirmação formal da conclusão."
+   ],
+   [
+    "Encerrar o projeto, pois o uso equivale a um aceite",
+    "Sem formalização, restam dúvidas sobre obrigações e pagamentos."
+   ],
+   [
+    "Manter o projeto aberto até que o cliente decida assinar",
+    "Esperar sem agir prolonga custos e incerteza."
+   ],
+   [
+    "Pedir à equipe que assine o aceite em nome do cliente",
+    "A equipe não tem autoridade para aceitar pelo cliente."
+   ]
+  ],
+  "resolver": "Aceite tácito deixa pendências. O encerramento precisa do registro de quem tem autoridade para aprovar.",
+  "executar": [
+   "Reúna os critérios de aceitação e as evidências.",
+   "Faça uma reunião curta para confirmar o atendimento.",
+   "Registre o aceite e arquive-o com os documentos do projeto."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A diretoria cancelou um projeto na metade, por mudança de estratégia. A equipe já está sendo chamada para outros trabalhos. O que o gerente deve garantir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O encerramento formal, com o motivo, a situação das entregas e as lições",
+    "Projeto cancelado também precisa ser encerrado de forma organizada."
+   ],
+   [
+    "A liberação imediata de todos, já que não houve entrega final a aceitar",
+    "Contratos, entregas parciais e registros ficariam sem tratamento."
+   ],
+   [
+    "A continuidade das atividades críticas até que alguém peça para parar",
+    "A decisão de cancelar já foi tomada; continuar gasta recursos."
+   ],
+   [
+    "A eliminação dos documentos parciais, para evitar o uso indevido deles",
+    "Esses documentos têm valor histórico, contratual e de auditoria."
+   ]
+  ],
+  "resolver": "Cancelar encerra o projeto antes do fim, mas não dispensa o processo de encerramento.",
+  "executar": [
+   "Registre a data, o motivo e quem decidiu.",
+   "Documente o estado de cada entrega e o destino dela.",
+   "Encerre contratos e contas e recolha as lições antes da saída da equipe."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um sistema será entregue à operação na sexta-feira. Os testes passaram, mas a equipe de suporte ainda não recebeu os procedimentos nem os acessos. O que o gerente deve recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adiar a passagem até que o suporte cumpra os critérios de prontidão",
+    "Produto testado sem quem o sustente ainda não está pronto para a transição."
+   ],
+   [
+    "Entregar na sexta e deixar que o suporte aprenda com os chamados",
+    "Transfere o risco aos usuários e à operação."
+   ],
+   [
+    "Entregar na sexta e manter o projeto no suporte por tempo indefinido",
+    "Cria uma obrigação sem fim e adia o problema."
+   ],
+   [
+    "Encerrar o projeto na sexta, pois o suporte não fazia parte do escopo",
+    "A prontidão da operação é condição para uma transição segura."
+   ]
+  ],
+  "resolver": "Prontidão envolve produto e quem vai recebê-lo. Falta a segunda parte.",
+  "executar": [
+   "Confira a lista de prontidão com o líder do suporte.",
+   "Combine datas para acessos, procedimentos e ensaio.",
+   "Remarque a passagem quando os itens estiverem comprovados."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Na revisão de fim de fase, a fábrica piloto cumpre sete dos oito critérios de saída. O oitavo, sobre segurança elétrica, falhou. O patrocinador tem pressa em iniciar a próxima fase. O que o gerente deve apresentar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O critério não atendido, seu risco e as opções, para decisão",
+    "Quem tem autoridade decide com a informação completa sobre a falha."
+   ],
+   [
+    "O resultado de sete em oito, como indicação de que a fase pode ser encerrada",
+    "A maioria não basta quando o critério que falta é de segurança."
+   ],
+   [
+    "O pedido para retirar o oitavo critério, uma vez que os demais foram atendidos",
+    "Eliminar o critério depois da falha anula o propósito dele."
+   ],
+   [
+    "O início da próxima fase como fato, com a correção elétrica feita em paralelo",
+    "Avança sem decisão e expõe pessoas a risco."
+   ]
+  ],
+  "resolver": "Critérios de saída existem para sustentar a decisão de avançar. O gerente mostra a lacuna, e a governança decide.",
+  "executar": [
+   "Junte o resultado do teste e a causa da falha.",
+   "Estime prazo e custo para corrigir.",
+   "Leve ao ponto de controle as opções de corrigir antes, avançar em parte ou aguardar."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A obra terminou e o cliente assinou o aceite. O contrato com a empresa de elétrica tem uma reclamação de pagamento em aberto. Como tratar o encerramento desse contrato?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Resolver a reclamação pelos meios do contrato e documentar o acordo",
+    "O contrato só é encerrado de forma limpa com as pendências resolvidas ou formalizadas."
+   ],
+   [
+    "Encerrar o contrato, uma vez que o cliente já aceitou formalmente toda a obra",
+    "O aceite do cliente não resolve obrigações com o fornecedor."
+   ],
+   [
+    "Pagar o valor pedido, para que o projeto possa ser encerrado sem mais demora",
+    "Paga sem verificar se a cobrança é devida."
+   ],
+   [
+    "Deixar a reclamação para a operação, que passará a usar a instalação elétrica",
+    "A operação não participou do acordo e não deve herdar a disputa."
+   ]
+  ],
+  "resolver": "São dois encerramentos: o da entrega com o cliente e o da aquisição com o fornecedor. Cada um tem suas pendências.",
+  "executar": [
+   "Reúna medições, contrato e correspondência.",
+   "Negocie e, se preciso, use o meio de solução previsto.",
+   "Emita o termo de encerramento e arquive o processo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Dois meses após o encerramento, continuam chegando cobranças de licenças e horas lançadas no código do projeto. Que atividade de encerramento foi esquecida?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conciliar as contas e bloquear os códigos de custo",
+    "Encerrar as finanças impede novos lançamentos e resolve compromissos abertos."
+   ],
+   [
+    "Reunir as lições aprendidas com a equipe do projeto",
+    "É importante, mas não impede lançamentos."
+   ],
+   [
+    "Obter do cliente o aceite formal da última entrega",
+    "O aceite trata da entrega, não das contas internas."
+   ],
+   [
+    "Comunicar às partes interessadas o fim do projeto",
+    "O aviso ajuda, mas sem bloqueio os lançamentos continuam."
+   ]
+  ],
+  "resolver": "Lançamentos tardios mostram contas abertas. O encerramento financeiro cancela assinaturas, concilia e bloqueia.",
+  "executar": [
+   "Liste compromissos e assinaturas ainda ativos.",
+   "Cancele ou transfira cada um a um novo responsável.",
+   "Peça ao financeiro a conciliação final e o bloqueio dos códigos."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Todas as entregas foram aceitas. Falta decidir a sequência do que resta: liberar a equipe, reunir as lições finais e arquivar os documentos. Qual orientação faz mais sentido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reunir as lições e concluir os registros antes de liberar a equipe",
+    "Quem viveu o projeto ainda está disponível para contribuir e completar os documentos."
+   ],
+   [
+    "Liberar a equipe e pedir as lições por mensagem no mês seguinte",
+    "A participação cai, e os detalhes se perdem."
+   ],
+   [
+    "Arquivar os documentos e reunir as lições só se houver um novo projeto",
+    "O aprendizado não estaria pronto quando fosse necessário."
+   ],
+   [
+    "Liberar a equipe e deixar que o gerente escreva as lições sozinho",
+    "Perde-se a visão de quem executou o trabalho."
+   ]
+  ],
+  "resolver": "Faça primeiro o que depende das pessoas. A liberação vem depois que elas entregaram conhecimento e pendências.",
+  "executar": [
+   "Agende a sessão final ainda com todos alocados.",
+   "Distribua os registros a completar, com prazo.",
+   "Combine com os gerentes funcionais a data de liberação e agradeça à equipe."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um projeto ágil atingiu o objetivo combinado com o patrocinador. O time entregou a última versão, e o produto passará a outra área. Que atividade própria do encerramento o time ainda deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma retrospectiva do projeto inteiro, com registro para outros times",
+    "Olha além da última iteração e deixa o aprendizado para a organização."
+   ],
+   [
+    "Um planejamento de iteração, para manter o ritmo até a saída do time",
+    "Não há trabalho do projeto que justifique uma nova iteração."
+   ],
+   [
+    "Um refinamento completo, para detalhar todos os itens que sobraram",
+    "Os itens podem ser entregues à nova área sem detalhamento total."
+   ],
+   [
+    "Uma reunião diária, para acompanhar a adaptação da área que recebe",
+    "A reunião diária serve ao trabalho do time, não ao encerramento."
+   ]
+  ],
+  "resolver": "Encerrar em ambiente ágil também inclui aprender com o todo. A retrospectiva final cobre o projeto, não só a iteração.",
+  "executar": [
+   "Monte uma linha do tempo com os momentos mais importantes.",
+   "Escolha o que repetir e o que evitar em novos projetos.",
+   "Publique o resultado onde outros times o encontrem."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Na reunião final, o cliente aponta oito pequenos acabamentos pendentes, que não impedem o uso do prédio. Ele quer ocupar o local na segunda-feira. Qual é a saída mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Formalizar um aceite com lista de pendências, responsáveis e prazos",
+    "Permite o uso e mantém o compromisso de concluir os itens."
+   ],
+   [
+    "Recusar a ocupação até que os oito acabamentos fiquem prontos",
+    "As pendências não impedem o uso, e a recusa prejudica o cliente."
+   ],
+   [
+    "Permitir a ocupação e confiar que os itens serão lembrados",
+    "Sem registro, as pendências viram disputa."
+   ],
+   [
+    "Pedir o aceite integral e tratar os itens como novo projeto",
+    "Os acabamentos fazem parte do que foi contratado."
+   ]
+  ],
+  "resolver": "Pendências menores não precisam travar a entrega, desde que fiquem registradas e com dono.",
+  "executar": [
+   "Percorra o prédio com o cliente e anote cada item.",
+   "Defina prazo e responsável e inclua a lista no termo de aceite.",
+   "Verifique a conclusão e assine a baixa das pendências."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um gerente vai reunir os documentos do encerramento de um projeto que poderá ser auditado. Quais dois itens devem constar do arquivo final? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Os termos de aceite das entregas",
+    "Comprovam que as entregas foram aprovadas por quem tinha autoridade."
+   ],
+   [
+    "O relatório final de desempenho",
+    "Compara o previsto com o realizado e explica as variações."
+   ],
+   [
+    "As senhas de acesso usadas pela equipe",
+    "Senhas não devem ser arquivadas em documentos, e sim revogadas."
+   ],
+   [
+    "As conversas pessoais trocadas no período",
+    "Não são registros do projeto e podem ferir a privacidade."
+   ],
+   [
+    "Os rascunhos já substituídos sem valor legal",
+    "Confundem a consulta e não têm utilidade como prova."
+   ]
+  ],
+  "resolver": "Guarde o que prova o que foi feito e aprovado. O arquivo final serve à auditoria e aos próximos projetos.",
+  "executar": [
+   "Use a política de retenção da empresa para montar a lista.",
+   "Confira assinaturas e versões finais.",
+   "Arquive com índice e controle de acesso."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma central de atendimento assumirá um novo canal digital. O gerente quer confirmar se a área está preparada para operar sem o projeto. Quais duas evidências são mais convincentes? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "A central resolveu casos reais ou simulados sem ajuda do projeto",
+    "Mostra capacidade na prática."
+   ],
+   [
+    "O líder da central aceitou formalmente a responsabilidade pelo canal",
+    "Define quem responde pela operação a partir dali."
+   ],
+   [
+    "O projeto enviou à central todos os manuais por mensagem",
+    "Enviar não comprova que foram lidos ou entendidos."
+   ],
+   [
+    "O projeto usou toda a verba que estava reservada para a transição",
+    "Gastar a verba não mede o preparo da área."
+   ],
+   [
+    "O canal foi anunciado aos clientes com a data de lançamento",
+    "O anúncio cria pressão, mas não prontidão."
+   ]
+  ],
+  "resolver": "Prontidão se comprova por desempenho e por responsabilidade assumida, não por tarefas do projeto.",
+  "executar": [
+   "Faça um ensaio com os casos mais comuns e alguns difíceis.",
+   "Corrija as lacunas e repita.",
+   "Registre o aceite do líder e a data em que ele assume."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um projeto acompanhará a operação logo depois da entrada de um sistema em produção. Em experiências anteriores, esse apoio durou meses, sem fim definido. Como evitar isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir critérios de saída, como uma semana sem falhas graves",
+    "O apoio termina quando uma condição objetiva é cumprida, e não por cansaço ou acaso."
+   ],
+   [
+    "Eliminar o apoio, para que a operação aprenda a resolver os problemas mais rápido",
+    "Aumenta o risco no período mais instável."
+   ],
+   [
+    "Manter o apoio até que nenhum usuário tenha qualquer dúvida sobre o sistema",
+    "A condição nunca será atingida."
+   ],
+   [
+    "Deixar que cada membro da equipe decida quando pode parar de ajudar a operação",
+    "Gera saídas descoordenadas e falta de cobertura."
+   ]
+  ],
+  "resolver": "Apoio pós-implantação é temporário por natureza. Precisa de critério de término e passagem definida.",
+  "executar": [
+   "Combine com a operação os indicadores e limites de estabilidade.",
+   "Publique a escala de apoio e a data prevista de término.",
+   "Avalie os critérios toda semana e formalize a saída."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um projeto de pesquisa chega ao fim e o cliente alega que ele não terminou, porque imaginava um relatório por região. O plano dizia apenas entregar os resultados. O que teria evitado o impasse?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acordar no planejamento os critérios que definem a conclusão do projeto",
+    "Com critérios verificáveis, as duas partes saberiam o que significa terminar."
+   ],
+   [
+    "Entregar os resultados antes da data prevista e com mais páginas",
+    "Antecipar ou ampliar não esclarece o que era esperado."
+   ],
+   [
+    "Pedir ao cliente uma avaliação de satisfação no encerramento",
+    "A pesquisa mede a opinião depois de surgido o impasse."
+   ],
+   [
+    "Encerrar o projeto pela data do contrato, qualquer que fosse a entrega",
+    "A data não prova que o combinado foi cumprido."
+   ]
+  ],
+  "resolver": "A disputa nasce de uma definição vaga do fim. Critério de encerramento é decisão de planejamento.",
+  "executar": [
+   "Escreva o que precisa estar entregue, em que formato e quem aprova.",
+   "Valide a lista com o cliente no início.",
+   "Reveja-a em cada fase e use-a na reunião final."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um projeto vai devolver um prédio alugado, 40 computadores e veículos usados pela equipe. Quais duas ações fazem parte do encerramento desses recursos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Conferir o inventário e registrar o destino de cada bem",
+    "Evita perdas e comprova a devolução ou transferência."
+   ],
+   [
+    "Apagar com segurança os dados dos computadores devolvidos",
+    "Protege informações do projeto antes da mudança de mãos."
+   ],
+   [
+    "Distribuir os computadores à equipe como reconhecimento",
+    "O destino dos bens segue a política da empresa, não a vontade do gerente."
+   ],
+   [
+    "Manter o aluguel do prédio até surgir um projeto parecido",
+    "Gera custo sem finalidade aprovada."
+   ],
+   [
+    "Vender os veículos e usar o dinheiro na festa da equipe",
+    "A venda e o uso do dinheiro exigem autorização e regras próprias."
+   ]
+  ],
+  "resolver": "Recursos físicos também são encerrados: conferir, proteger dados e dar destino autorizado.",
+  "executar": [
+   "Compare o inventário com os bens encontrados.",
+   "Solicite à área de tecnologia a limpeza dos equipamentos.",
+   "Colha a assinatura de quem recebe cada bem e encerre os aluguéis."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um projeto de três fases usa as lições aprendidas só no encerramento final. Ao terminar a fase 1, a equipe quer passar direto à fase 2 para ganhar tempo. O que o gerente deve orientar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Encerrar a fase 1, com aceite e lições que sirvam já à fase 2",
+    "O fim de cada fase confirma o que foi entregue e melhora a seguinte."
+   ],
+   [
+    "Seguir para a fase 2 e encerrar as três fases juntas no final",
+    "Pendências e erros da fase 1 seriam levados adiante."
+   ],
+   [
+    "Encerrar a fase 1 apenas se ela tiver terminado com atraso",
+    "O encerramento de fase não depende de haver problema."
+   ],
+   [
+    "Refazer o termo de abertura antes de começar a fase 2",
+    "Pode ser revisto se necessário, mas não substitui o encerramento da fase."
+   ]
+  ],
+  "resolver": "Encerramento vale para a fase e para o projeto. Uma parada curta evita carregar pendências.",
+  "executar": [
+   "Confira as entregas da fase com os critérios de saída.",
+   "Faça uma sessão breve de lições e escolha o que aplicar.",
+   "Atualize planos e riscos antes de autorizar a fase 2."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Terminado o projeto, uma patrocinadora pergunta se ele foi um sucesso. Prazo e custo ficaram levemente acima do plano, mas os usuários adotaram a solução e o retorno superou a previsão. O que o relatório final deve mostrar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As variações do plano e o valor obtido, comparados aos critérios de sucesso",
+    "Uma visão completa junta eficiência da execução e resultado percebido."
+   ],
+   [
+    "Somente as variações de prazo e custo, que são as medidas objetivas do projeto",
+    "Omite o valor entregue, que faz parte da avaliação de sucesso."
+   ],
+   [
+    "Somente a adoção e o retorno, já que as variações do plano foram pequenas",
+    "Esconde desvios que interessam à organização e aos próximos projetos."
+   ],
+   [
+    "As variações do plano, com a conclusão de que o projeto fracassou",
+    "Pequenos desvios não anulam o valor que compensou o investimento."
+   ]
+  ],
+  "resolver": "O PMI trata sucesso como valor que compensou o esforço e o gasto. O relatório mostra os dois lados com transparência.",
+  "executar": [
+   "Recupere os critérios de sucesso definidos no início.",
+   "Compare cada um com o resultado e explique as variações.",
+   "Inclua o que ainda será medido e quem fará essa medição."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O contrato de um fornecedor acabou de ser concluído. A equipe de compras pede que o gerente registre o desempenho dele. O gerente acha desnecessário, porque o serviço já foi pago. Qual é a utilidade desse registro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Orientar a escolha de fornecedores em contratações futuras",
+    "A avaliação passa a integrar o conhecimento da organização."
+   ],
+   [
+    "Permitir a renegociação do preço do serviço que já foi pago e aceito",
+    "O contrato concluído não é reaberto por uma avaliação."
+   ],
+   [
+    "Substituir o termo de encerramento assinado pelas duas partes",
+    "A avaliação interna não formaliza o fim do contrato."
+   ],
+   [
+    "Dispensar a concorrência em todas as próximas compras do setor",
+    "O histórico ajuda na escolha, mas não elimina as regras de compra."
+   ]
+  ],
+  "resolver": "No encerramento, o desempenho do fornecedor vira informação reutilizável. O benefício é dos próximos projetos.",
+  "executar": [
+   "Avalie prazo, qualidade, comunicação e solução de problemas.",
+   "Baseie cada nota em fatos registrados durante o contrato.",
+   "Envie a avaliação ao cadastro de fornecedores."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "No fim de um projeto híbrido, restam no backlog 25 ideias que não fazem parte do escopo aceito. O produto será mantido por uma área permanente. O que fazer com elas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Entregá-las à área permanente, com contexto e sem compromisso de execução",
+    "A nova responsável decide o que vale a pena, com a informação preservada."
+   ],
+   [
+    "Executá-las antes de encerrar, para que o backlog seja entregue vazio",
+    "Amplia o escopo e adia o fim sem aprovação."
+   ],
+   [
+    "Apagá-las, pois só o que foi aceito importa depois do encerramento",
+    "Perde ideias que podem ter valor para o produto."
+   ],
+   [
+    "Manter o projeto aberto, até que cada ideia receba uma decisão final",
+    "Prolonga o projeto por trabalho que não é dele."
+   ]
+  ],
+  "resolver": "O escopo foi aceito, então o projeto pode terminar. Ideias futuras pertencem a quem cuidará do produto.",
+  "executar": [
+   "Confirme que nenhum item é pendência do escopo aceito.",
+   "Acrescente origem, motivo e estimativa existente a cada ideia.",
+   "Transfira a lista e registre a passagem no termo de encerramento."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa vai trocar o gerente logo após a fase de construção. A nova gerente conduzirá a fase de operação assistida. Quais duas informações a passagem entre as fases precisa conter? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "As pendências abertas, com dono e data de cada uma",
+    "Sem isso, problemas da fase anterior ficam sem tratamento."
+   ],
+   [
+    "Os compromissos assumidos com o cliente para a nova fase",
+    "A nova gerente precisa honrar o que foi combinado antes dela."
+   ],
+   [
+    "As avaliações pessoais sobre os membros da equipe",
+    "Impressões pessoais não fazem parte da passagem e podem prejudicar pessoas."
+   ],
+   [
+    "As mensagens trocadas durante toda a construção",
+    "O volume esconde o que importa; basta o registro das decisões."
+   ],
+   [
+    "Os motivos particulares que levaram à troca do gerente",
+    "Não são necessários para conduzir a fase seguinte."
+   ]
+  ],
+  "resolver": "A passagem deve permitir continuidade: o que falta resolver e o que foi prometido.",
+  "executar": [
+   "Prepare um termo de passagem com pendências, decisões e compromissos.",
+   "Faça uma reunião com os dois gerentes e o cliente.",
+   "Registre a data em que a nova gerente assume."
+  ]
+ }
+]

@@ -1,0 +1,602 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "A",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "B",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "BE",
+  "problema": ""
+ },
+ "10": {
+  "r": "CD",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": ""
+ },
+ "12": {
+  "r": "CD",
+  "problema": ""
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "B",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "D",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "A",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "AD",
+  "problema": ""
+ },
+ "25": {
+  "r": "BE",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "A",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "A",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "AE",
+  "problema": ""
+ },
+ "36": {
+  "r": "B",
+  "problema": ""
+ },
+ "37": {
+  "r": "C",
+  "problema": ""
+ },
+ "38": {
+  "r": "C",
+  "problema": ""
+ },
+ "39": {
+  "r": "C",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "D",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": ""
+ },
+ "45": {
+  "r": "A",
+  "problema": ""
+ },
+ "46": {
+  "r": "A",
+  "problema": "O serviço dado como resposta foi descontinuado: segundo o aviso oficial indexado (visto na busca; a leitura direta da página não exibiu o aviso, convém conferir no navegador), a Video Intelligence API está obsoleta desde 14/09/2026 e será desligada em 14/09/2027, com recomendação de migrar para os modelos Gemini. Correção sugerida: trocar a alternativa A por 'Gemini, com compreensão de vídeo' e ajustar o enunciado (retirar 'API pré-treinada específica'), ou substituir a questão. Fonte: https://docs.cloud.google.com/video-intelligence/docs/deprecations"
+ },
+ "47": {
+  "r": "A",
+  "problema": ""
+ },
+ "48": {
+  "r": "D",
+  "problema": ""
+ },
+ "49": {
+  "r": "B",
+  "problema": ""
+ },
+ "50": {
+  "r": "AC",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "D",
+  "problema": ""
+ },
+ "53": {
+  "r": "A",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "BE",
+  "problema": ""
+ },
+ "58": {
+  "r": "B",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "C",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "AB",
+  "problema": ""
+ },
+ "66": {
+  "r": "C",
+  "problema": ""
+ },
+ "67": {
+  "r": "C",
+  "problema": ""
+ },
+ "68": {
+  "r": "D",
+  "problema": ""
+ },
+ "69": {
+  "r": "B",
+  "problema": ""
+ },
+ "70": {
+  "r": "B",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "AD",
+  "problema": "'Classificar chamados' sugere classificação de texto, e o AutoML para texto foi encerrado: sem novos treinamentos desde 15/09/2024 e modelos existentes só até 15/06/2025; a orientação é usar prompts e ajuste do Gemini. Só restam AutoML tabular e de imagem. O gabarito conceitual (A, D) se mantém. Correção sugerida: trocar o cenário por 'classificar fotos de peças' ou 'prever, a partir de uma tabela, quais clientes vão cancelar'. Fonte: https://docs.cloud.google.com/vertex-ai/docs/deprecations"
+ },
+ "75": {
+  "r": "BD",
+  "problema": ""
+ },
+ "76": {
+  "r": "D",
+  "problema": ""
+ },
+ "77": {
+  "r": "A",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "D",
+  "problema": ""
+ },
+ "81": {
+  "r": "B",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "A",
+  "problema": ""
+ },
+ "84": {
+  "r": "AE",
+  "problema": ""
+ },
+ "85": {
+  "r": "B",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "A",
+  "problema": ""
+ },
+ "89": {
+  "r": "B",
+  "problema": ""
+ },
+ "90": {
+  "r": "A",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "C",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "B",
+  "problema": ""
+ },
+ "96": {
+  "r": "BC",
+  "problema": ""
+ },
+ "97": {
+  "r": "CD",
+  "problema": ""
+ },
+ "98": {
+  "r": "B",
+  "problema": ""
+ },
+ "99": {
+  "r": "C",
+  "problema": ""
+ },
+ "100": {
+  "r": "AD",
+  "problema": ""
+ },
+ "101": {
+  "r": "C",
+  "problema": ""
+ },
+ "102": {
+  "r": "A",
+  "problema": ""
+ },
+ "103": {
+  "r": "C",
+  "problema": ""
+ },
+ "104": {
+  "r": "A",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "AC",
+  "problema": ""
+ },
+ "107": {
+  "r": "C",
+  "problema": ""
+ },
+ "108": {
+  "r": "B",
+  "problema": ""
+ },
+ "109": {
+  "r": "C",
+  "problema": ""
+ },
+ "110": {
+  "r": "AE",
+  "problema": ""
+ },
+ "111": {
+  "r": "BC",
+  "problema": ""
+ },
+ "112": {
+  "r": "C",
+  "problema": ""
+ },
+ "113": {
+  "r": "C",
+  "problema": ""
+ },
+ "114": {
+  "r": "A",
+  "problema": ""
+ },
+ "115": {
+  "r": "D",
+  "problema": ""
+ },
+ "116": {
+  "r": "B",
+  "problema": ""
+ },
+ "117": {
+  "r": "A",
+  "problema": ""
+ },
+ "118": {
+  "r": "A",
+  "problema": ""
+ },
+ "119": {
+  "r": "C",
+  "problema": ""
+ },
+ "120": {
+  "r": "A",
+  "problema": ""
+ },
+ "121": {
+  "r": "AB",
+  "problema": ""
+ },
+ "122": {
+  "r": "D",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "C",
+  "problema": ""
+ },
+ "125": {
+  "r": "C",
+  "problema": "Quase duplicata da questão 94: o mesmo cenário (portal de inscrições com pico de acesso) e a mesma resposta (escalonamento automático). Correção sugerida: mudar o cenário e o foco de uma delas, por exemplo transformando a 94 em definição de termo com outro contexto."
+ },
+ "126": {
+  "r": "C",
+  "problema": ""
+ },
+ "127": {
+  "r": "B",
+  "problema": ""
+ },
+ "128": {
+  "r": "C",
+  "problema": "Nome desatualizado: o GKE não tem mais edições; os recursos do GKE Enterprise passaram a fazer parte do GKE padrão ou são produtos separados (mudança de setembro de 2025). O guia do exame de 12/08/2026 ainda cita 'GKE Enterprise', e a resposta C continua correta. Correção sugerida: 'O que oferece a gestão de frotas (fleets) do GKE, recurso antes vendido como GKE Enterprise?'. Fonte: https://docs.cloud.google.com/kubernetes-engine/enterprise/docs/concepts/gke-editions"
+ },
+ "129": {
+  "r": "B",
+  "problema": ""
+ },
+ "130": {
+  "r": "C",
+  "problema": ""
+ },
+ "131": {
+  "r": "C",
+  "problema": ""
+ },
+ "132": {
+  "r": "AB",
+  "problema": "Redundante com as questões 126 e 127: a resposta apenas junta AlloyDB Omni e BigQuery Omni, já cobrados nelas, e o sufixo 'Omni' entrega as duas alternativas. Correção sugerida: usar uma associação entre necessidade e produto, incluindo Looker ou a gestão de frotas do GKE, ou retirar a questão."
+ },
+ "133": {
+  "r": "AC",
+  "problema": ""
+ },
+ "134": {
+  "r": "D",
+  "problema": ""
+ },
+ "135": {
+  "r": "D",
+  "problema": ""
+ },
+ "136": {
+  "r": "A",
+  "problema": ""
+ },
+ "137": {
+  "r": "B",
+  "problema": ""
+ },
+ "138": {
+  "r": "B",
+  "problema": ""
+ },
+ "139": {
+  "r": "A",
+  "problema": ""
+ },
+ "140": {
+  "r": "B",
+  "problema": ""
+ },
+ "141": {
+  "r": "A",
+  "problema": ""
+ },
+ "142": {
+  "r": "D",
+  "problema": ""
+ },
+ "143": {
+  "r": "A",
+  "problema": ""
+ },
+ "144": {
+  "r": "B",
+  "problema": ""
+ },
+ "145": {
+  "r": "B",
+  "problema": ""
+ },
+ "146": {
+  "r": "C",
+  "problema": ""
+ },
+ "147": {
+  "r": "A",
+  "problema": ""
+ },
+ "148": {
+  "r": "CD",
+  "problema": ""
+ },
+ "149": {
+  "r": "A",
+  "problema": ""
+ },
+ "150": {
+  "r": "C",
+  "problema": ""
+ }
+}

@@ -1,0 +1,859 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "Um time entregou 40 funções no ano, mais do que em qualquer outro, mas a satisfação dos clientes caiu. O que o Scrum Master deve ajudar a organização a perceber?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Volume de entregas não é valor; é preciso avaliar os resultados",
+    "Correta: produção é o que se faz; resultado é o que muda para o cliente."
+   ],
+   [
+    "A satisfação costuma cair no início e volta ao normal com mais funções",
+    "Supõe uma recuperação sem evidência e insiste no mesmo caminho."
+   ],
+   [
+    "O time deve entregar ainda mais, até a satisfação voltar a crescer",
+    "Aumenta aquilo que já se mostrou ineficaz."
+   ],
+   [
+    "A satisfação dos clientes não diz respeito ao Scrum Team, só ao comercial",
+    "O Scrum Team todo é responsável por criar um Increment valioso."
+   ]
+  ],
+  "resolver": "Os dois indicadores andam em direções opostas. Isso mostra que produzir mais não significa gerar mais valor.",
+  "executar": [
+   "Escolha três funções entregues e verifique o uso delas.",
+   "Pergunte aos clientes o que mudou para eles.",
+   "Leve os dados à próxima Sprint Review."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Qual das medidas abaixo é a melhor evidência de que uma nova tela de cadastro gerou valor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mais pessoas concluem o cadastro sem pedir ajuda",
+    "Correta: mostra uma mudança concreta para o usuário e para a empresa."
+   ],
+   [
+    "A tela foi concluída dois dias antes do previsto pelo time",
+    "Fala do prazo, não do efeito da mudança."
+   ],
+   [
+    "A tela foi estimada em oito pontos e aceita na Sprint Review",
+    "Tamanho e aceitação não mostram resultado."
+   ],
+   [
+    "A tela tem todos os campos pedidos pelos departamentos",
+    "Atender ao pedido não garante melhoria para quem usa."
+   ]
+  ],
+  "resolver": "Pergunte: o que mudou no comportamento de quem usa? Só uma opção responde a isso.",
+  "executar": [
+   "Meça a taxa de conclusão antes da mudança.",
+   "Meça de novo após a liberação.",
+   "Decida se vale continuar investindo na tela."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quando o Scrum Team pode confirmar se a suposição de valor de um item estava certa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Depois que os clientes usam o que foi liberado",
+    "Correta: antes disso, o valor é apenas uma hipótese."
+   ],
+   [
+    "Quando o Product Owner coloca o item no topo do Product Backlog",
+    "A ordem expressa uma expectativa de valor, não a sua comprovação."
+   ],
+   [
+    "Quando os Developers terminam a estimativa do item",
+    "A estimativa trata do tamanho, e não do valor obtido."
+   ],
+   [
+    "Quando o item atende à Definition of Done",
+    "Confirma a qualidade exigida, mas não que o item seja útil no mercado."
+   ]
+  ],
+  "resolver": "Valor se comprova no uso. Ordem, estimativa e conclusão são etapas anteriores.",
+  "executar": [
+   "Registre a expectativa de valor antes de desenvolver.",
+   "Defina como o uso será observado.",
+   "Compare a expectativa com o resultado depois da liberação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Dados de uso mostram que uma função cara é usada por 1% dos clientes, mas custa muito para manter. O que o Product Owner deve considerar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Remover a função, avaliando antes o efeito sobre quem a usa",
+    "Correta: retirar o que custa mais do que vale também aumenta o valor do produto."
+   ],
+   [
+    "Manter a função, porque aquilo que foi entregue não pode ser retirado",
+    "Não existe essa regra; manter tem custo permanente."
+   ],
+   [
+    "Ampliar a função com mais opções, para que o investimento seja recuperado",
+    "Aumenta o gasto sem evidência de interesse."
+   ],
+   [
+    "Ocultar os dados de uso, para evitar perguntas dos stakeholders",
+    "Fere a transparência e impede uma boa decisão."
+   ]
+  ],
+  "resolver": "Um produto não precisa só crescer. Compare o valor gerado com o custo contínuo de manutenção.",
+  "executar": [
+   "Converse com alguns dos clientes que usam a função.",
+   "Estime o custo anual de mantê-la.",
+   "Planeje a retirada com aviso e alternativa."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Na Gestão Baseada em Evidências (EBM) da Scrum.org, uma empresa mede quanto valor o produto poderia gerar se atendesse a todas as necessidades dos clientes. Que área é essa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Valor não realizado",
+    "Correta: trata do valor potencial que ainda não foi alcançado."
+   ],
+   [
+    "Valor atual",
+    "Mede o valor que o produto entrega hoje."
+   ],
+   [
+    "Tempo de lançamento no mercado",
+    "Mede a rapidez para entregar e aprender."
+   ],
+   [
+    "Capacidade de inovar",
+    "Mede a eficácia em entregar novas capacidades."
+   ]
+  ],
+  "resolver": "A pista é a palavra poderia: fala de potencial, não do presente. É a diferença entre o que há e o que seria possível.",
+  "executar": [
+   "Liste necessidades de clientes que o produto ainda não atende.",
+   "Estime quantas pessoas são afetadas.",
+   "Compare com o valor já entregue para decidir se vale investir."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um produto tem clientes muito satisfeitos e quase nenhuma necessidade por atender. O que isso sugere ao Product Owner sobre novos investimentos nele?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar se vale investir em outra oportunidade, pois resta pouco valor a conquistar",
+    "Correta: valor atual alto e pouco potencial restante indicam menor retorno para novos gastos."
+   ],
+   [
+    "Dobrar o investimento, porque clientes satisfeitos sempre querem receber mais funções",
+    "Satisfação atual não prova que haja mais valor a criar."
+   ],
+   [
+    "Mudar o produto por completo, porque a satisfação alta indica acomodação do time",
+    "Coloca em risco o valor que já existe, sem motivo."
+   ],
+   [
+    "Ignorar os dados, porque só a velocidade do time deve orientar o investimento",
+    "A velocidade não informa sobre oportunidades de valor."
+   ]
+  ],
+  "resolver": "Observe os dois lados: o valor de hoje e o que ainda falta conquistar. Pouco espaço restante pede cautela.",
+  "executar": [
+   "Confirme os dados com clientes atuais e potenciais.",
+   "Compare o retorno esperado com o de outras iniciativas.",
+   "Discuta com os stakeholders um novo Product Goal."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas medidas mostram a rapidez com que uma organização entrega e aprende? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Tempo entre o início do trabalho e a chegada ao cliente",
+    "Correta: mostra quanto demora para o cliente receber algo."
+   ],
+   [
+    "Frequência com que novas versões são liberadas",
+    "Correta: mais liberações trazem mais chances de aprender."
+   ],
+   [
+    "Receita obtida por funcionário no último ano",
+    "Descreve o valor atual do negócio, não a rapidez."
+   ],
+   [
+    "Número de defeitos abertos no Product Backlog",
+    "Indica qualidade, não o tempo até o cliente."
+   ],
+   [
+    "Grau de satisfação dos clientes com o suporte",
+    "É percepção de valor, não velocidade de entrega."
+   ]
+  ],
+  "resolver": "Separe tempo de valor e de qualidade. As corretas medem o intervalo ou a frequência até o cliente.",
+  "executar": [
+   "Registre a data de início e a de liberação de cada item.",
+   "Calcule o tempo típico, e não só a média.",
+   "Procure as maiores esperas no caminho."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Os Developers gastam 70% do tempo corrigindo defeitos e mantendo versões antigas. O que isso diz sobre o valor futuro do produto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A capacidade de criar algo novo está reduzida e merece investimento",
+    "Correta: pouco tempo para inovar limita a resposta a novas necessidades."
+   ],
+   [
+    "O produto está maduro, e a proporção é desejável em qualquer mercado",
+    "Manutenção excessiva consome a capacidade de evoluir."
+   ],
+   [
+    "O time precisa de metas individuais de correção de defeitos",
+    "Metas individuais não removem a origem dos defeitos."
+   ],
+   [
+    "O Product Owner deve retirar os defeitos do Product Backlog",
+    "Esconder o trabalho não diminui o tempo gasto com ele."
+   ]
+  ],
+  "resolver": "Se quase tudo é manutenção, sobra pouco para inovar. É um sinal sobre o futuro, não só sobre o presente.",
+  "executar": [
+   "Classifique o trabalho das últimas Sprints: novo, correção ou manutenção.",
+   "Encontre as áreas que geram mais defeitos.",
+   "Leve ao Product Owner o ganho esperado de tratá-las."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Como a visão do produto se relaciona com o Product Goal?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A visão descreve o propósito maior; o Product Goal é um passo rumo a ela",
+    "Correta: a visão orienta no longo prazo, e o objetivo dá um alvo ao planejamento."
+   ],
+   [
+    "A visão e o Product Goal são dois nomes para o mesmo artefato do Scrum",
+    "A visão nem sequer é um artefato do Scrum."
+   ],
+   [
+    "A visão é escrita pelos Developers, e o Product Goal, pelo Scrum Master",
+    "Nenhuma das duas atribuições corresponde ao Scrum."
+   ],
+   [
+    "A visão muda a cada Sprint, enquanto o Product Goal permanece para sempre",
+    "A visão tende a ser mais estável, e o Product Goal é cumprido ou abandonado."
+   ]
+  ],
+  "resolver": "Pense em alcance: propósito amplo, depois objetivo do produto e, por fim, Sprint Goal.",
+  "executar": [
+   "Escreva a visão em uma ou duas frases.",
+   "Verifique se o Product Goal aproxima o produto dela.",
+   "Verifique se os últimos Sprint Goals serviram ao Product Goal."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um stakeholder descreve a solução que deseja: um botão para exportar planilhas. Qual pergunta do Product Owner mais ajuda a descobrir o valor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O que você faz com a planilha depois de exportá-la?",
+    "Correta: revela a necessidade real, que pode ter solução melhor."
+   ],
+   [
+    "De que cor e tamanho você prefere que o botão seja?",
+    "Detalha a solução antes de entender o problema."
+   ],
+   [
+    "Até que dia você precisa que o botão esteja pronto?",
+    "A data importa, mas não mostra por que a função é útil."
+   ],
+   [
+    "Quantos Developers você acha que o trabalho vai exigir?",
+    "O stakeholder não define como o trabalho é feito."
+   ]
+  ],
+  "resolver": "O pedido já veio em forma de solução. É preciso voltar ao problema para encontrar o valor.",
+  "executar": [
+   "Peça que mostre como trabalha hoje.",
+   "Escreva a necessidade sem citar a solução.",
+   "Avalie com os Developers mais de uma opção."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O Scrum Team tem uma hipótese: lembretes por mensagem reduzirão as faltas às consultas. Qual é a melhor forma de trabalhar com ela?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir a redução esperada, testar com um grupo e comparar os resultados",
+    "Correta: transforma a ideia em experimento com evidência."
+   ],
+   [
+    "Desenvolver o sistema completo de mensagens e, no fim do ano, perguntar se deu certo",
+    "Investe tudo antes de saber se a hipótese é verdadeira."
+   ],
+   [
+    "Pedir que os stakeholders votem se a hipótese é verdadeira ou falsa",
+    "Opinião não comprova o efeito sobre as faltas."
+   ],
+   [
+    "Adiar o tema até que outra clínica publique um estudo definitivo",
+    "Deixa de aprender com um teste simples e barato."
+   ]
+  ],
+  "resolver": "Uma hipótese pede previsão, teste pequeno e comparação. O resultado orienta o próximo investimento.",
+  "executar": [
+   "Registre a taxa atual de faltas.",
+   "Envie lembretes a uma parte dos pacientes.",
+   "Compare os grupos e decida o próximo passo."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma instituição sem fins lucrativos diz que não pode maximizar valor, porque não busca lucro. O que o Scrum Master deve esclarecer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Valor pode ser social, como mais pessoas atendidas, e não só receita",
+    "Correta: valor é o benefício para clientes e organização, conforme seu propósito."
+   ],
+   [
+    "Valor exige receita, e por isso o Scrum não serve a essa instituição",
+    "O Scrum não restringe valor a dinheiro."
+   ],
+   [
+    "Valor deve ser medido, nesse caso, pelos pontos concluídos na Sprint",
+    "Pontos medem tamanho de trabalho, em qualquer organização."
+   ],
+   [
+    "Valor é irrelevante nesse caso; basta cumprir os prazos combinados",
+    "Cumprir prazos sem benefício não atende ao propósito."
+   ]
+  ],
+  "resolver": "Comece pelo propósito da organização. O benefício que ela busca é o valor a maximizar.",
+  "executar": [
+   "Pergunte quem a instituição quer beneficiar.",
+   "Escolha um indicador do benefício gerado.",
+   "Ordene o Product Backlog com base nele."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Para aumentar a receita do mês, um executivo pede uma cobrança difícil de cancelar. O Product Owner teme perder clientes. Qual análise reflete melhor a responsabilidade dele?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pesar o ganho imediato contra o dano à confiança e à permanência dos clientes",
+    "Correta: maximizar valor considera efeitos além do curto prazo."
+   ],
+   [
+    "Aceitar, porque receita é a única medida de valor reconhecida pelo Scrum",
+    "O Scrum não define uma única medida de valor."
+   ],
+   [
+    "Recusar sem análise, porque o Scrum proíbe decisões com objetivo financeiro",
+    "Não existe essa proibição; retorno financeiro pode fazer parte do valor."
+   ],
+   [
+    "Transferir a decisão aos Developers, que conhecem melhor a implementação",
+    "A decisão sobre o valor do produto é do Product Owner."
+   ]
+  ],
+  "resolver": "O conflito é entre curto e longo prazo. O Product Owner responde pelo valor do produto como um todo.",
+  "executar": [
+   "Reúna dados sobre cancelamentos e reclamações.",
+   "Projete o efeito em seis e doze meses.",
+   "Proponha ao executivo uma alternativa que não prejudique o cliente."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O Product Owner avalia o sucesso somente pela receita trimestral, que só muda meses depois de cada liberação. O que ele deve acrescentar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sinais mais rápidos, como adoção e uso das funções liberadas",
+    "Correta: indicadores antecipados permitem adaptar antes que o resultado final apareça."
+   ],
+   [
+    "A receita calculada por dia, para acompanhar o mesmo dado mais de perto",
+    "A receita continua demorando a refletir a mudança."
+   ],
+   [
+    "O número de itens concluídos, que varia a cada Sprint",
+    "É rápido de medir, mas fala de produção, e não de valor."
+   ],
+   [
+    "O total de horas trabalhadas, que mostra o empenho dos Developers",
+    "Esforço não antecipa resultado para o cliente."
+   ]
+  ],
+  "resolver": "A pista é o atraso do indicador. Procure algo que mude logo e tenha relação com o valor.",
+  "executar": [
+   "Escolha um comportamento do cliente que antecede a receita.",
+   "Meça-o antes e depois de cada liberação.",
+   "Verifique depois se a receita confirmou o sinal."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas informações trazidas à Sprint Review ajudam a decidir o que é mais valioso fazer a seguir? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Dados de uso do que foi liberado recentemente",
+    "Correta: mostram o que de fato gerou resultado."
+   ],
+   [
+    "Mudanças no mercado e no orçamento disponível",
+    "Correta: alteram as oportunidades e as restrições do produto."
+   ],
+   [
+    "Horas registradas por Developer em cada tarefa",
+    "Falam de esforço individual, e não de valor."
+   ],
+   [
+    "Lista de quem se atrasou para a Daily Scrum",
+    "É assunto interno do time, sem relação com o produto."
+   ],
+   [
+    "Comparação da velocidade com a de outros times",
+    "Não informa sobre as necessidades dos clientes."
+   ]
+  ],
+  "resolver": "A pergunta é sobre o produto e o contexto. Esforço, pontualidade e rankings não ajudam nessa decisão.",
+  "executar": [
+   "Prepare um resumo curto do uso do produto.",
+   "Convide alguém que conheça as mudanças do mercado.",
+   "Termine com ajustes no Product Backlog."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O Product Owner atribui a cada item um número de valor de negócio, e os stakeholders passam a disputar notas maiores. O que o Scrum Master deve lembrar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O número é só uma estimativa; o que importa é a conversa e o resultado obtido",
+    "Correta: a nota apoia a decisão, mas não é valor real."
+   ],
+   [
+    "O número é definitivo, e a ordem do Product Backlog deve segui-lo sem exceção",
+    "A ordem considera outros fatores e é decisão do Product Owner."
+   ],
+   [
+    "O número deve ser definido pelo Scrum Master, que é neutro na disputa",
+    "O Scrum Master não avalia o valor dos itens."
+   ],
+   [
+    "O número deve ser secreto, para que os stakeholders deixem de discutir",
+    "Segredo reduz a transparência e não resolve a disputa."
+   ]
+  ],
+  "resolver": "Notas de valor são hipóteses. Quando viram troféu, perdem a utilidade que tinham.",
+  "executar": [
+   "Peça que cada nota venha com o resultado esperado.",
+   "Depois da liberação, compare o esperado com o real.",
+   "Ajuste a técnica ou abandone-a, se não ajudar."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um usuário pede uma função, e a equipe de vendas garante que todos a querem. Entrevistas mostram que só dois clientes têm esse problema. Como o Product Owner deve agir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar a evidência para decidir a posição do item",
+    "Correta: a decisão se apoia em dados, não na força da afirmação."
+   ],
+   [
+    "Dar prioridade máxima, porque vendas conhece bem o mercado",
+    "A afirmação foi contrariada pelas entrevistas."
+   ],
+   [
+    "Dividir a diferença e desenvolver metade da função",
+    "Meia função pode não servir a ninguém."
+   ],
+   [
+    "Encerrar as entrevistas, já que contradizem a equipe de vendas",
+    "Descarta a fonte de aprendizado mais confiável."
+   ]
+  ],
+  "resolver": "Há opinião de um lado e evidência do outro. O empirismo orienta a ordenar com base no que se observou.",
+  "executar": [
+   "Mostre os resultados das entrevistas a vendas.",
+   "Pergunte que dados sustentam a visão deles.",
+   "Reavalie o item se surgir nova evidência."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um fabricante mede o sucesso do seu aplicativo pelo número de downloads, que cresce. Quase ninguém o abre depois da primeira semana. O que se pode concluir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A medida não reflete o valor; a retenção diria mais",
+    "Correta: downloads crescem mesmo que o produto não seja útil."
+   ],
+   [
+    "O aplicativo é um sucesso, já que os downloads continuam crescendo",
+    "Ignora que as pessoas deixam de usá-lo."
+   ],
+   [
+    "O time deve investir em propaganda, para elevar ainda mais os downloads",
+    "Atrai mais pessoas para um produto que elas abandonam."
+   ],
+   [
+    "Os dados se contradizem e, por isso, devem ser descartados",
+    "Não há contradição: atrair e reter são coisas diferentes."
+   ]
+  ],
+  "resolver": "É uma métrica que impressiona, mas não orienta. Pergunte se ela mudaria uma decisão.",
+  "executar": [
+   "Meça quantas pessoas voltam após uma e quatro semanas.",
+   "Entreviste quem parou de usar.",
+   "Escolha um item que ataque o motivo principal."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Os Developers pensam em uma forma mais simples de atender à necessidade de um item, com 80% do benefício e 20% do esforço. O que devem fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Apresentar a opção ao Product Owner e discutir o que se ganha e se perde",
+    "Correta: quem faz o trabalho traz opções, e o Product Owner avalia o valor."
+   ],
+   [
+    "Desenvolver a versão simples e avisar o Product Owner na Sprint Review",
+    "Tira dele a chance de avaliar a troca no momento certo."
+   ],
+   [
+    "Desenvolver a versão completa, porque o item já foi escrito dessa forma",
+    "Ignora uma oportunidade de gerar valor mais cedo."
+   ],
+   [
+    "Pedir ao Scrum Master que escolha entre as duas versões do item",
+    "A escolha sobre o valor não é do Scrum Master."
+   ]
+  ],
+  "resolver": "A melhor solução nasce da conversa entre quem conhece o valor e quem conhece o esforço.",
+  "executar": [
+   "Descreva as duas opções em termos do que o usuário consegue fazer.",
+   "Estime a diferença de esforço.",
+   "Registre a decisão no item."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa premia o Product Owner por entregar 100% do escopo planejado no início do ano. Qual é o efeito mais provável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Desestimular mudanças que aumentariam o valor do produto",
+    "Correta: adaptar-se passa a custar o bônus."
+   ],
+   [
+    "Melhorar o valor, porque o plano anual é cumprido com disciplina",
+    "Cumprir um plano antigo não garante valor."
+   ],
+   [
+    "Aumentar a colaboração com os clientes ao longo do ano",
+    "Novas necessidades dos clientes ameaçariam o prêmio."
+   ],
+   [
+    "Tornar o Product Backlog mais transparente para os stakeholders",
+    "O incentivo não tem relação com a transparência."
+   ]
+  ],
+  "resolver": "Observe o que é premiado: seguir o plano. Aprender e mudar de rumo passam a ser punidos.",
+  "executar": [
+   "Mostre um caso em que mudar o plano gerou mais valor.",
+   "Sugira indicadores ligados a resultados para o cliente.",
+   "Ofereça ajuda à liderança para testar a mudança."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O produto já está em uso, e o custo de suporte cresce a cada nova função. O Product Owner só considera o custo de desenvolver. O que falta na análise?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O custo de manter e operar o que é criado",
+    "Correta: o valor líquido depende de todo o custo ao longo da vida do produto."
+   ],
+   [
+    "O custo das Sprints em que não houve entregas",
+    "Gastos passados não orientam a decisão sobre novas funções."
+   ],
+   [
+    "O salário do Scrum Master, dividido por função",
+    "Não ajuda a comparar o valor das funções."
+   ],
+   [
+    "O número de linhas de código de cada função",
+    "Não representa custo nem benefício de forma confiável."
+   ]
+  ],
+  "resolver": "Cada função traz uma conta que continua chegando. Sem ela, o benefício parece maior do que é.",
+  "executar": [
+   "Levante o custo de suporte das funções atuais.",
+   "Inclua essa estimativa ao avaliar itens novos.",
+   "Considere retirar funções que custam mais do que geram."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Duas opções têm o mesmo benefício esperado. A primeira só dará resultado ao final de oito Sprints; a segunda libera parte do benefício a cada duas. Qual é preferível e por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A segunda, porque antecipa valor e permite corrigir o rumo",
+    "Correta: benefício mais cedo e aprendizado reduzem o risco."
+   ],
+   [
+    "A primeira, porque uma única liberação evita incomodar os clientes",
+    "Concentra todo o risco no final do período."
+   ],
+   [
+    "A primeira, porque reduz o número de Sprint Reviews necessárias",
+    "Toda Sprint tem sua Sprint Review nas duas opções."
+   ],
+   [
+    "São equivalentes, já que o benefício total esperado é o mesmo",
+    "O momento do benefício e o risco também contam."
+   ]
+  ],
+  "resolver": "O total é igual, mas o tempo e o risco não. Valor antecipado vale mais e ensina antes.",
+  "executar": [
+   "Desenhe quando cada opção entrega benefício.",
+   "Marque onde seria possível mudar de rumo.",
+   "Escolha a que permite aprender mais cedo."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Depois de três Sprints, a hipótese central do produto se mostra falsa. O Product Owner se sente fracassado. Como o Scrum Master pode ajudá-lo a ver a situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mostrar que descobrir isso cedo evitou um gasto maior e abre novas escolhas",
+    "Correta: invalidar uma hipótese é aprendizado que protege o investimento."
+   ],
+   [
+    "Sugerir que mantenha o rumo, para não admitir o erro diante dos stakeholders",
+    "Ignora a evidência e esconde a informação."
+   ],
+   [
+    "Sugerir que culpe os Developers pela execução insatisfatória do trabalho",
+    "A hipótese era falsa, seja qual for a execução, e culpar destrói a confiança."
+   ],
+   [
+    "Propor que o time refaça as três Sprints com a mesma hipótese original",
+    "Repete o gasto sem motivo para esperar outro resultado."
+   ]
+  ],
+  "resolver": "Três Sprints para descobrir é barato perto de um ano. O próximo passo é adaptar.",
+  "executar": [
+   "Registre o que foi aprendido e como.",
+   "Apresente o resultado na Sprint Review.",
+   "Decida: mudar a hipótese, o público ou o produto."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Os stakeholders pedem que o Product Owner mostre como o trabalho atual contribui para a estratégia da empresa. O que ele deve apresentar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A ligação entre a estratégia, o Product Goal e os itens do topo",
+    "Correta: evidencia por que o trabalho atual importa para a organização."
+   ],
+   [
+    "A lista de tarefas que cada Developer executou na semana anterior",
+    "Detalha a execução, sem explicar o propósito."
+   ],
+   [
+    "O gráfico com a velocidade de cada uma das últimas dez Sprints",
+    "Mostra ritmo, e não contribuição para a estratégia."
+   ],
+   [
+    "A ata das Sprint Retrospectives realizadas ao longo do trimestre",
+    "Trata do funcionamento interno do time."
+   ]
+  ],
+  "resolver": "A pergunta é sobre propósito. Só a cadeia que vai da estratégia aos itens responde a ela.",
+  "executar": [
+   "Escreva qual objetivo da empresa o Product Goal apoia.",
+   "Ligue os primeiros itens a esse objetivo.",
+   "Questione os itens que não conseguir ligar."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas práticas ajudam a evitar a construção de funções que ninguém vai usar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Observar como as pessoas resolvem o problema hoje",
+    "Correta: confirma que o problema existe e qual é a sua importância."
+   ],
+   [
+    "Testar uma versão simples antes de investir na completa",
+    "Correta: revela o interesse real com pouco gasto."
+   ],
+   [
+    "Obter a assinatura dos gerentes na especificação da função",
+    "Assinatura não comprova que alguém usará."
+   ],
+   [
+    "Desenvolver a função mais depressa, com mais Developers",
+    "Constrói o item errado em menos tempo."
+   ],
+   [
+    "Copiar o que todos os concorrentes já oferecem",
+    "Os clientes do produto podem ter necessidades diferentes."
+   ]
+  ],
+  "resolver": "Desperdício se evita aprendendo com usuários antes de investir muito. Velocidade e assinaturas não trazem essa informação.",
+  "executar": [
+   "Visite dois usuários antes de detalhar o item.",
+   "Crie um protótipo simples e observe a reação.",
+   "Só avance se houver sinais claros de interesse."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um especialista em segurança pede que um risco crítico seja corrigido, mas os outros stakeholders só enxergam funções visíveis. Como o Product Owner pode explicar o valor da correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mostrando o prejuízo provável que ela evita para clientes e empresa",
+    "Correta: reduzir riscos relevantes também protege e gera valor."
+   ],
+   [
+    "Dizendo que o assunto é técnico demais para ser discutido com eles",
+    "Afasta os stakeholders e reduz a transparência."
+   ],
+   [
+    "Incluindo a correção em segredo dentro de um item de interface",
+    "Esconde o trabalho e distorce as previsões."
+   ],
+   [
+    "Prometendo que a correção não consumirá nenhuma capacidade",
+    "É uma afirmação falsa, que prejudica a confiança."
+   ]
+  ],
+  "resolver": "Nem todo valor é visível na tela. Traduza o risco em consequências que os stakeholders reconheçam.",
+  "executar": [
+   "Peça ao especialista um cenário realista do problema.",
+   "Estime o impacto em clientes, multas e reputação.",
+   "Apresente a ordem revisada com essa explicação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Dois Product Owners de produtos diferentes disputam os mesmos Developers, e cada um diz que seu produto é mais valioso. De que informação a organização mais precisa para decidir onde investir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Evidências do valor atual e do potencial de cada produto",
+    "Correta: permitem comparar retorno e oportunidade com transparência."
+   ],
+   [
+    "A quantidade de itens no Product Backlog de cada produto",
+    "Uma lista maior não indica mais valor."
+   ],
+   [
+    "O tempo de empresa de cada um dos dois Product Owners",
+    "Antiguidade não tem relação com o valor do produto."
+   ],
+   [
+    "A velocidade média dos times que atendem cada produto",
+    "Velocidades não são comparáveis nem indicam valor."
+   ]
+  ],
+  "resolver": "A decisão é de investimento entre produtos. Compare resultados e oportunidades, não atividade.",
+  "executar": [
+   "Peça a cada um os resultados recentes e as necessidades não atendidas.",
+   "Leve os dados à liderança em formato comum.",
+   "Reveja a decisão em intervalos curtos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma Product Owner com pouco tempo pede a uma analista que escreva os itens do Product Backlog. Os itens ficam confusos, e um diretor pergunta quem responde por isso. Qual é a resposta correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A Product Owner, que pode delegar o trabalho, mas continua responsável por ele",
+    "Correta: o guia permite que outros façam o trabalho, sem transferir a responsabilidade."
+   ],
+   [
+    "A analista, que passou a responder pelos itens ao aceitar escrevê-los",
+    "Executar a tarefa não transfere a responsabilidade pela gestão do Product Backlog."
+   ],
+   [
+    "O Scrum Master, que deveria ter impedido a delegação dessa atividade",
+    "A delegação é permitida, e ele não responde pelo conteúdo do Product Backlog."
+   ],
+   [
+    "Os Developers, que refinam os itens e por isso respondem pela clareza",
+    "Eles participam do refinamento e dimensionam os itens, mas não respondem pela gestão do Product Backlog."
+   ]
+  ],
+  "resolver": "A pergunta distingue quem faz de quem responde. Criar e comunicar os itens pode ser delegado; a responsabilidade pela gestão eficaz do Product Backlog não.",
+  "executar": [
+   "Combine com a analista o que torna um item claro.",
+   "Reserve um momento curto para revisar os itens antes do refinamento.",
+   "Pergunte aos Developers quais itens ainda geram dúvida."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um Scrum Team recebe elogios na Sprint Review, mas as funções nunca são liberadas, à espera de um grande lançamento. Quais são duas consequências? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O valor fica parado, sem chegar aos clientes",
+    "Correta: o que não é usado ainda não gera benefício."
+   ],
+   [
+    "As suposições sobre o uso continuam sem comprovação",
+    "Correta: elogio em demonstração não equivale a uso real."
+   ],
+   [
+    "As Sprints deixam de ser válidas segundo o Scrum",
+    "O Scrum exige Increment utilizável, não liberação a cada Sprint."
+   ],
+   [
+    "Os Increments deixam de atender à Definition of Done",
+    "A espera para liberar não altera a qualidade já verificada."
+   ],
+   [
+    "O Product Owner perde o direito de ordenar os itens",
+    "A responsabilidade dele não muda."
+   ]
+  ],
+  "resolver": "Não há violação do Scrum, mas há perda de valor e de aprendizado. Separe a regra da consequência.",
+  "executar": [
+   "Liste o que está concluído e ainda não foi liberado.",
+   "Pergunte o que impede uma liberação parcial.",
+   "Proponha liberar primeiro para um grupo pequeno."
+  ]
+ }
+]

@@ -1,0 +1,908 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "Um desenvolvedor quer executar em sua máquina uma função definida em um template do AWS SAM, com um evento salvo em `eventos/pedido.json`, e depurar o código antes de implantar qualquer recurso. Qual comando atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`sam local invoke ProcessaPedido --event eventos/pedido.json`",
+    "Executa a função uma vez em um contêiner local e passa o arquivo como evento."
+   ],
+   [
+    "`sam remote invoke ProcessaPedido --event-file eventos/pedido.json`",
+    "Invoca a função já implantada na nuvem, e ainda não há recursos criados."
+   ],
+   [
+    "`sam local start-lambda ProcessaPedido --event eventos/pedido.json`",
+    "Sobe um endpoint local que emula o serviço Lambda; não faz uma invocação única com o arquivo."
+   ],
+   [
+    "`sam validate --template eventos/pedido.json --lint`",
+    "Verifica templates, e o arquivo informado é um evento."
+   ]
+  ],
+  "resolver": "A execução é local, única e com evento em arquivo. Isso corresponde a `sam local invoke`.",
+  "executar": [
+   "Execute `sam build`.",
+   "Execute `sam local invoke ProcessaPedido --event eventos/pedido.json`.",
+   "Para depurar, acrescente `--debug-port 5858` e conecte o depurador da IDE."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe vai testar uma função acionada por uploads no Amazon S3 e precisa de um JSON com a mesma estrutura da notificação real, mas com o nome do bucket e da chave de teste. Ainda não há bucket criado. Qual é o caminho mais rápido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar o evento com `sam local generate-event s3 put`, informando `--bucket` e `--key`",
+    "O comando produz um evento de exemplo do serviço, com os campos personalizados."
+   ],
+   [
+    "Escrever o JSON à mão só com os campos `bucket` e `key` na raiz",
+    "A notificação real aninha esses dados em `Records`, e o teste não representaria a produção."
+   ],
+   [
+    "Criar um bucket, enviar um arquivo e copiar o evento registrado nos logs da função",
+    "Produz um evento fiel, mas exige criar recursos e implantar antes de testar."
+   ],
+   [
+    "Exportar o esquema da função com `aws lambda get-function-configuration`",
+    "Devolve a configuração da função, que não descreve o formato do evento."
+   ]
+  ],
+  "resolver": "O SAM CLI gera eventos de exemplo para vários serviços sem usar recursos da conta.",
+  "executar": [
+   "Liste as opções com `sam local generate-event s3 put --help`.",
+   "Execute `sam local generate-event s3 put --bucket BUCKET --key CHAVE > evento.json`.",
+   "Invoque com `sam local invoke FUNCAO --event evento.json`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma desenvolvedora de front-end precisa chamar por HTTP, na própria máquina, várias rotas de uma API definida em um template do AWS SAM. As alterações no código das funções devem aparecer sem implantar na AWS. O que ela deve executar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`sam local start-api`",
+    "Sobe um servidor HTTP local que encaminha as rotas do template às funções em contêineres."
+   ],
+   [
+    "`sam local invoke`",
+    "Invoca uma função por vez com um evento, sem oferecer rotas HTTP."
+   ],
+   [
+    "`sam deploy --guided`",
+    "Cria os recursos na conta da AWS, o que ela quer evitar."
+   ],
+   [
+    "`sam logs --tail`",
+    "Acompanha os logs de funções que já estão implantadas."
+   ]
+  ],
+  "resolver": "As pistas são HTTP e várias rotas em ambiente local. Só `start-api` emula o endpoint da API.",
+  "executar": [
+   "Execute `sam build`.",
+   "Execute `sam local start-api --port 3000`.",
+   "Chame `http://127.0.0.1:3000/ROTA` com o navegador ou `curl`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Cinco desenvolvedores da mesma conta testam uma função no console do Lambda e recriam o mesmo evento de teste, pois cada um só vê os seus. Eles querem um evento comum, editável por todos com permissão. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Salvar o evento de teste como compartilhável",
+    "O Lambda o guarda em um registro de esquemas do EventBridge, acessível a quem tem permissão na conta."
+   ],
+   [
+    "Salvar o evento como privado e informar o ARN dele aos colegas",
+    "Eventos privados só ficam disponíveis para quem os criou."
+   ],
+   [
+    "Anexar o evento à função como uma camada do Lambda",
+    "Camadas levam código e dependências; o console não lê eventos de teste delas."
+   ],
+   [
+    "Publicar uma versão da função com o evento na descrição",
+    "A descrição é só texto e não fornece um evento para o teste."
+   ]
+  ],
+  "resolver": "O console oferece eventos privados e compartilháveis. O segundo tipo atende a usuários da mesma conta.",
+  "executar": [
+   "Na aba Test da função, crie um evento com o JSON desejado.",
+   "Em Event sharing settings, escolha Shareable e salve.",
+   "Conceda aos colegas as permissões de `schemas` descritas na documentação.",
+   "Use o evento na CLI com `sam remote invoke FUNCAO --stack-name STACK --test-event-name EVENTO`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Depois de implantar uma stack do AWS SAM em homologação, uma equipe quer que o pipeline invoque a função real com um evento em arquivo. O objetivo é validar as permissões do papel do IAM e o acesso às tabelas do DynamoDB. Qual comando usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`sam remote invoke` com `--stack-name` e `--event-file`",
+    "Invoca a função implantada, que roda com o papel e a rede reais."
+   ],
+   [
+    "`sam local invoke` com `--event` e `--env-vars`",
+    "A execução é local e usa as credenciais da máquina, não o papel da função."
+   ],
+   [
+    "`sam local start-lambda` com `--warm-containers`",
+    "Emula o serviço localmente e não testa o ambiente implantado."
+   ],
+   [
+    "`sam validate` com `--lint` e `--template-file`",
+    "Avalia o template sem executar a função."
+   ]
+  ],
+  "resolver": "Permissões e integrações só são comprovadas no ambiente real. A palavra decisiva é `remote`.",
+  "executar": [
+   "Implante com `sam deploy --stack-name STACK_HML --capabilities CAPABILITY_IAM --resolve-s3 --no-confirm-changeset`.",
+   "Execute `sam remote invoke FUNCAO --stack-name STACK_HML --event-file eventos/pedido.json`.",
+   "Falhe o build se a resposta não for a esperada."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O back-end de uma API ficará pronto em um mês, mas a equipe de aplicativo precisa começar agora com respostas no formato acordado. A API REST já está modelada no API Gateway. Qual é a opção com menor custo e sem código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Integração do tipo `MOCK` com modelos de mapeamento na resposta",
+    "O próprio API Gateway devolve o conteúdo definido, sem chamar um back-end."
+   ],
+   [
+    "Integração com uma função Lambda que devolve respostas fixas",
+    "Funciona, mas exige escrever, implantar e pagar pelas funções."
+   ],
+   [
+    "Integração HTTP com um servidor de testes em uma instância do EC2",
+    "Acrescenta uma instância para operar e pagar durante o mês."
+   ],
+   [
+    "Cache do estágio pré-carregado com as respostas acordadas",
+    "O cache só é preenchido por respostas de um back-end; não há carga manual."
+   ]
+  ],
+  "resolver": "A equipe precisa de respostas simuladas sem back-end. A integração simulada existe para isso nas APIs REST.",
+  "executar": [
+   "No método da API, escolha Mock como tipo de integração.",
+   "No modelo da requisição, devolva `{\"statusCode\": 200}`.",
+   "Na resposta da integração 200, escreva o JSON acordado no modelo de mapeamento.",
+   "Implante a API em um estágio de testes."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma API REST usa integração `MOCK` para simular um parceiro. Os testes precisam receber sucesso ou erro 500 conforme o parâmetro de consulta `cenario`, sem adicionar um back-end. Como fazer isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Escolher o `statusCode` com uma condição no modelo de mapeamento da requisição",
+    "O modelo lê o parâmetro e define o código, que seleciona a resposta de integração correspondente."
+   ],
+   [
+    "Criar um validador de requisição que recuse `cenario=erro`",
+    "O validador verifica presença e formato, e uma recusa geraria erro 400."
+   ],
+   [
+    "Criar um estágio por cenário, cada um com um limite de requisições",
+    "Limites geram erro 429 e não simulam uma falha interna escolhida por parâmetro."
+   ],
+   [
+    "Definir uma resposta de gateway padrão 5XX com o corpo de erro",
+    "Personaliza erros gerados pelo gateway, mas não os provoca conforme o parâmetro."
+   ]
+  ],
+  "resolver": "Na integração simulada, o `statusCode` produzido pelo modelo da requisição decide a resposta. Basta torná-lo condicional.",
+  "executar": [
+   "No modelo da requisição, use `#if($input.params('cenario') == 'erro') {\"statusCode\": 500} #else {\"statusCode\": 200} #end`.",
+   "Crie as respostas de método 200 e 500.",
+   "Crie uma resposta de integração para cada código, com o corpo desejado.",
+   "Implante e chame a URL com `?cenario=erro`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto do AWS CDK precisa de um teste rápido, sem acesso à conta, que garanta que toda alteração mantenha a fila SQS com criptografia e com uma política de redirecionamento para a DLQ. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Asserções do módulo `aws-cdk-lib/assertions` sobre o template sintetizado",
+    "`Template.fromStack` e `hasResourceProperties` conferem propriedades específicas em um teste unitário."
+   ],
+   [
+    "Um teste com `integ-runner`, que implanta a stack e verifica a fila",
+    "Valida recursos reais, mas é mais lento e precisa de acesso à conta."
+   ],
+   [
+    "O comando `cdk diff` comparando o código com a stack de produção",
+    "Mostra diferenças para leitura humana e consulta a conta."
+   ],
+   [
+    "Um teste de `cdk bootstrap` executado antes da síntese do template",
+    "O bootstrap prepara a conta para receber implantações e não testa propriedades."
+   ]
+  ],
+  "resolver": "Rapidez, ausência de conta e propriedades específicas indicam asserções detalhadas sobre o template.",
+  "executar": [
+   "No teste, crie a stack e chame `Template.fromStack(stack)`.",
+   "Use `template.hasResourceProperties('AWS::SQS::Queue', {...})` com `Match.objectLike` para a DLQ.",
+   "Execute `npm test`.",
+   "Inclua o comando no buildspec."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um template do CloudFormation passou em `aws cloudformation validate-template`, mas a criação da stack falhou por um valor inválido em uma propriedade de um recurso. A equipe quer detectar esse tipo de erro no commit, sem criar recursos. O que adicionar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O `cfn-lint` no pre-commit e no build",
+    "Ele compara propriedades e valores com as especificações dos recursos, sem usar a conta."
+   ],
+   [
+    "Uma segunda chamada a `validate-template`",
+    "O comando verifica a sintaxe do template, e não os valores das propriedades."
+   ],
+   [
+    "Uma detecção de drift logo após o commit",
+    "O drift compara recursos existentes com o template de uma stack já criada."
+   ],
+   [
+    "Uma política de stack que negue atualizações",
+    "A política protege recursos em atualizações e não valida o template."
+   ]
+  ],
+  "resolver": "`validate-template` é uma verificação superficial. Para propriedades e valores, é preciso um linter que conheça os tipos de recurso.",
+  "executar": [
+   "Instale com `pip install cfn-lint`.",
+   "Execute `cfn-lint template.yaml`.",
+   "Em projetos SAM, use `sam validate --lint`.",
+   "Configure o build para falhar quando houver erros."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Antes de atualizar uma stack de produção do CloudFormation, a equipe precisa saber quais recursos serão modificados ou substituídos e aprovar isso. Nada pode ser alterado antes da aprovação. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um conjunto de alterações, revisado e depois executado",
+    "O change set lista as ações e indica as substituições antes de qualquer mudança."
+   ],
+   [
+    "Uma atualização direta com reversão automática ativa",
+    "As mudanças são aplicadas de imediato; a reversão só ocorre se houver falha."
+   ],
+   [
+    "Uma detecção de drift feita com o template novo",
+    "Compara os recursos com o template atual da stack, e não com o novo."
+   ],
+   [
+    "Uma stack temporária idêntica, criada com o template novo",
+    "Mostra se o template funciona, mas não quais recursos de produção seriam substituídos."
+   ]
+  ],
+  "resolver": "A equipe quer uma prévia do impacto na stack existente, com um ponto de aprovação. É a função do change set.",
+  "executar": [
+   "Execute `aws cloudformation create-change-set --stack-name STACK --change-set-name NOME --template-body file://template.yaml`.",
+   "Veja as ações com `aws cloudformation describe-change-set --stack-name STACK --change-set-name NOME`.",
+   "Procure itens com `Replacement` igual a `True`.",
+   "Após a aprovação, use `aws cloudformation execute-change-set --stack-name STACK --change-set-name NOME`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma função Lambda é usada por clientes que guardam o ARN nas configurações. A equipe quer que produção use sempre uma versão testada, enquanto `dev` acompanha o código mais recente, sem que os clientes mudem o ARN. Qual desenho atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um alias `prod` para uma versão publicada e um alias `dev` para `$LATEST`",
+    "O ARN do alias é estável; promover é só apontar `prod` para outra versão."
+   ],
+   [
+    "Uma versão publicada por ambiente, com os clientes usando o ARN da versão",
+    "A cada promoção o ARN muda, e os clientes teriam de ser atualizados."
+   ],
+   [
+    "O ARN sem qualificador em produção e uma cópia da função para `dev`",
+    "Sem qualificador, a produção receberia toda alteração feita em `$LATEST`."
+   ],
+   [
+    "Um alias `prod` para `$LATEST`, com um alias `dev` para a versão anterior",
+    "Inverte o objetivo, pois a produção ficaria exposta ao código não testado."
+   ]
+  ],
+  "resolver": "Versões são imutáveis e aliases são ponteiros móveis. Combinar os dois mantém o ARN fixo e a produção controlada.",
+  "executar": [
+   "Execute `aws lambda publish-version --function-name FUNCAO`.",
+   "Crie o alias com `aws lambda create-alias --function-name FUNCAO --name prod --function-version NUMERO`.",
+   "Promova com `aws lambda update-alias --function-name FUNCAO --name prod --function-version NOVO_NUMERO`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um desenvolvedor monta um evento de teste para uma função com integração proxy do API Gateway. A função executa `JSON.parse(event.body)` e falha no teste, mas funciona com chamadas reais. O evento contém `\"body\": {\"id\": 7}`. Qual é o ajuste?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar o corpo como texto JSON escapado no evento",
+    "Na integração proxy, o API Gateway entrega `body` como string, e não como objeto."
+   ],
+   [
+    "Trocar no código `JSON.parse(event.body)` por `event.body`",
+    "O teste passaria, mas o código deixaria de funcionar com as chamadas reais."
+   ],
+   [
+    "Acrescentar ao evento o cabeçalho `Content-Type: application/json`",
+    "O cabeçalho não transforma o objeto do evento em string."
+   ],
+   [
+    "Definir `isBase64Encoded` como verdadeiro no evento de teste",
+    "O campo indicaria conteúdo em Base64, o que não é o caso."
+   ]
+  ],
+  "resolver": "O código está certo com eventos reais; o evento de teste é que não reproduz o formato da integração proxy.",
+  "executar": [
+   "Gere um modelo com `sam local generate-event apigateway aws-proxy`.",
+   "Ajuste o campo para `\"body\": \"{\\\"id\\\": 7}\"`.",
+   "Salve o evento e repita o teste no console ou com `sam local invoke`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um método de uma API REST transforma a requisição com um modelo de mapeamento, e o back-end recebe um campo vazio. O desenvolvedor quer enviar um corpo de exemplo e ver o conteúdo após a transformação, sem implantar a API. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O teste de método do API Gateway, no console ou com `test-invoke-method`",
+    "Executa o método em edição e mostra no log o corpo antes e depois do mapeamento."
+   ],
+   [
+    "O cache do estágio, com a chave formada pelo corpo da requisição",
+    "O cache guarda respostas do estágio implantado e não mostra transformações."
+   ],
+   [
+    "O rastreamento do AWS X-Ray ativado no estágio de desenvolvimento da API REST",
+    "Exige um estágio implantado e mostra tempos, sem o corpo transformado."
+   ],
+   [
+    "A exportação da API em OpenAPI com as extensões do API Gateway",
+    "Permite ler o modelo de mapeamento, mas não o executa com dados."
+   ]
+  ],
+  "resolver": "O recurso de teste do API Gateway roda sobre a configuração atual e detalha cada etapa da integração.",
+  "executar": [
+   "No método, abra a aba Test e informe o corpo.",
+   "Pela CLI, use `aws apigateway test-invoke-method --rest-api-id ID_DA_API --resource-id ID_DO_RECURSO --http-method POST --body file://corpo.json`.",
+   "No log, compare o corpo antes e depois das transformações.",
+   "Corrija o modelo e repita o teste."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um site no AWS Amplify Hosting usa o GitHub como origem. O time quer que cada pull request gere uma URL temporária para revisão, removida quando o pull request é fechado. O que habilitar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As pré-visualizações web para pull requests na branch de destino",
+    "O Amplify publica cada pull request em uma URL própria e a remove ao fechá-lo."
+   ],
+   [
+    "A conexão manual de uma branch do Amplify para cada pull request",
+    "Gera URLs, mas exige conectar e remover as branches uma a uma."
+   ],
+   [
+    "Uma regra de redirecionamento de URLs com o número do pull request",
+    "Redirecionamentos tratam rotas e não publicam versões do site."
+   ],
+   [
+    "Uma variável de ambiente por branch com o endereço da revisão",
+    "Variáveis alteram valores do build, sem criar um ambiente de revisão."
+   ]
+  ],
+  "resolver": "Ambiente temporário por pull request, com limpeza automática, é o recurso de previews do Amplify.",
+  "executar": [
+   "Abra o aplicativo no console do Amplify e acesse Hosting, Previews.",
+   "Instale o aplicativo do Amplify no GitHub, se for solicitado.",
+   "Ative as pré-visualizações na branch `main`.",
+   "Abra um pull request e acesse a URL indicada na verificação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um aplicativo no AWS Amplify Hosting publica a branch `main` em produção. O time quer que toda branch `feature/*` vire um ambiente automaticamente e que só pessoas autorizadas vejam esses ambientes. O que configurar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Detecção automática de branches com o padrão `feature/*`",
+    "O Amplify conecta e publica sozinho as branches que correspondem ao padrão."
+   ],
+   [
+    "Controle de acesso com usuário e senha nas branches de funcionalidade",
+    "A proteção por branch exige credenciais sem afetar o acesso à produção."
+   ],
+   [
+    "Um segundo aplicativo do Amplify para cada branch de funcionalidade",
+    "Isola os ambientes, mas exige criar cada aplicativo manualmente."
+   ],
+   [
+    "Uma regra de reescrita que devolva erro 404 para `feature/*`",
+    "Bloquearia todos, inclusive as pessoas autorizadas."
+   ],
+   [
+    "Um domínio personalizado associado só à branch `main`",
+    "Não impede o acesso às URLs padrão geradas para as outras branches."
+   ]
+  ],
+  "resolver": "São dois pedidos: criar ambientes por padrão de nome e restringir quem os acessa. Cada um tem um recurso próprio no Amplify.",
+  "executar": [
+   "No console do Amplify, abra App settings, Branch settings.",
+   "Ative a detecção automática de branches e informe `feature/*`.",
+   "Em Access control, defina usuário e senha para essas branches.",
+   "Crie uma branch no padrão e confira a publicação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa criava os ambientes `teste` e `producao` de um serviço em contêineres com o AWS Copilot CLI, cujo suporte já terminou. Um serviço novo precisa dos mesmos ambientes isolados, com infraestrutura como código mantida pela AWS. O que recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma stack do AWS CDK por ambiente, com construtos do Amazon ECS",
+    "O CDK continua com suporte, e a mesma definição gera ambientes separados por parâmetro."
+   ],
+   [
+    "Os comandos `copilot env init` com versões fixas da ferramenta",
+    "Funciona por enquanto, mas não recebe correções nem suporte."
+   ],
+   [
+    "Um só cluster e um só serviço do ECS, com a tag `producao` ou `teste`",
+    "Tags não isolam ambientes, e os dois compartilhariam a mesma implantação."
+   ],
+   [
+    "Tarefas do ECS criadas no console, uma por ambiente, com registro em planilha",
+    "Não há infraestrutura como código, e os ambientes tendem a divergir."
+   ]
+  ],
+  "resolver": "O Copilot chegou ao fim do suporte em junho de 2026. Para um serviço novo, a escolha deve ser uma ferramenta mantida que reproduza ambientes.",
+  "executar": [
+   "Crie o projeto com `cdk init app --language typescript`.",
+   "Defina uma stack com o construto `ApplicationLoadBalancedFargateService`.",
+   "Instancie a stack duas vezes, com nome, VPC e tamanho de cada ambiente.",
+   "Implante com `cdk deploy NOME_DA_STACK`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Durante o desenvolvimento de um projeto SAM, cada teste na nuvem exige um `sam deploy` completo, que leva minutos mesmo quando só mudou uma linha de uma função. A stack é pessoal, de desenvolvimento. O que acelera esse ciclo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Deixar em execução `sam sync --watch` na stack de desenvolvimento",
+    "As mudanças de código são enviadas direto pelas APIs dos serviços, sem uma implantação completa."
+   ],
+   [
+    "Executar `sam deploy` com a opção `--no-execute-changeset` a cada alteração",
+    "Cria o conjunto de alterações sem aplicá-lo, então o código novo não chega à nuvem."
+   ],
+   [
+    "Executar `sam package` a cada alteração salva no editor",
+    "Envia os artefatos ao S3, mas não atualiza a função implantada."
+   ],
+   [
+    "Reduzir o tempo limite da função para apressar a atualização",
+    "O tempo limite rege a execução da função, e não a implantação."
+   ]
+  ],
+  "resolver": "O gargalo é passar pelo CloudFormation a cada mudança de código. Em desenvolvimento, `sam sync` evita esse caminho.",
+  "executar": [
+   "Execute `sam sync --stack-name STACK_DEV --watch`.",
+   "Altere o código de uma função e acompanhe o envio no terminal.",
+   "Teste com `sam remote invoke FUNCAO --stack-name STACK_DEV`.",
+   "Em homologação e produção, mantenha `sam deploy` no pipeline."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto SAM é implantado em `dev` e `prod` com nomes de stack, Regiões e parâmetros diferentes. As pessoas erram ao digitar as opções na linha de comando. Como padronizar os valores no repositório?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir uma seção por ambiente no `samconfig.toml` e usar `--config-env`",
+    "Os valores de cada ambiente ficam versionados e são escolhidos por uma única opção."
+   ],
+   [
+    "Criar dois templates iguais, com os valores de cada ambiente gravados neles",
+    "Duplica a infraestrutura, e as cópias tendem a divergir."
+   ],
+   [
+    "Exportar as opções como variáveis de ambiente no terminal de cada pessoa",
+    "Os valores ficariam fora do repositório e sujeitos a novos erros."
+   ],
+   [
+    "Guardar as opções em `Outputs` da stack para uso na próxima implantação",
+    "As saídas expõem dados dos recursos e não configuram a linha de comando."
+   ]
+  ],
+  "resolver": "O SAM CLI tem um arquivo de configuração com suporte a ambientes. Isso substitui a digitação repetida.",
+  "executar": [
+   "Gere o arquivo inicial com `sam deploy --guided --config-env dev`.",
+   "Repita com `--config-env prod`.",
+   "Revise as seções `[dev.deploy.parameters]` e `[prod.deploy.parameters]`.",
+   "Implante com `sam deploy --config-env prod`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Os testes unitários de um projeto rodam no AWS CodeBuild, mas para saber qual caso falhou é preciso ler o log inteiro. A equipe quer ver casos, falhas e tendências no console do CodeBuild. Quais passos são necessários? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Configurar o executor de testes para gravar os resultados em JUnit XML",
+    "É um dos formatos que o CodeBuild interpreta para montar o relatório."
+   ],
+   [
+    "Declarar os arquivos de resultado na seção `reports` do buildspec",
+    "A seção indica ao CodeBuild quais arquivos ler e em qual grupo de relatórios publicar."
+   ],
+   [
+    "Declarar os arquivos de resultado na seção `artifacts` do buildspec",
+    "Os arquivos seriam apenas guardados no S3, sem análise pelo CodeBuild."
+   ],
+   [
+    "Enviar os logs ao CloudWatch e criar um filtro de métrica para as falhas",
+    "Conta ocorrências no texto, mas não apresenta os casos de teste."
+   ],
+   [
+    "Aumentar o nível de detalhe do executor de testes no comando do build",
+    "O log ficaria ainda maior, sem uma visão estruturada."
+   ]
+  ],
+  "resolver": "O CodeBuild tem relatórios de teste nativos, alimentados por formatos conhecidos como JUnit XML.",
+  "executar": [
+   "Configure o executor de testes para gravar `junit.xml`.",
+   "No buildspec, crie `reports` com o nome do grupo, `files` e `file-format: JUNITXML`.",
+   "Garanta ao papel do projeto as permissões de relatórios do CodeBuild.",
+   "Execute o build e abra a aba Reports."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma suíte com 1.200 arquivos de teste leva 50 minutos em um único build do CodeBuild. Os testes são independentes entre si. A equipe quer reduzir o tempo dividindo os arquivos, sem manter listas manuais. Qual é a melhor opção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Build em lote com `build-fanout` e o comando `codebuild-tests-run`",
+    "O CodeBuild inicia builds paralelos, e o comando distribui os arquivos entre eles."
+   ],
+   [
+    "Vários projetos do CodeBuild, cada um com uma pasta fixa de testes",
+    "Paraleliza, mas obriga a manter a divisão e o equilíbrio à mão."
+   ],
+   [
+    "Cache no Amazon S3 com os resultados dos testes da execução anterior",
+    "O cache guarda arquivos, mas a suíte continua sendo executada inteira."
+   ],
+   [
+    "Um tempo limite de 15 minutos no projeto, com nova tentativa ao falhar",
+    "Interrompe a suíte antes do fim e não a torna mais rápida."
+   ]
+  ],
+  "resolver": "Testes independentes podem ser fragmentados. O CodeBuild oferece a divisão automática dentro de um build em lote.",
+  "executar": [
+   "No buildspec, defina `batch: build-fanout: parallelism: 5`.",
+   "Na fase `build`, use `codebuild-tests-run` com `--test-command`, `--files-search` e `--sharding-strategy equal-distribution`.",
+   "Configure no projeto o papel de serviço para builds em lote.",
+   "Inicie com `aws codebuild start-build-batch --project-name PROJETO`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma imagem com a tag `git-3f9c2a1` foi aprovada em homologação. O serviço de produção no Amazon ECS usa a tag `prod`, e a equipe quer promover a mesma imagem no mesmo repositório do Amazon ECR, sem reconstruí-la. O serviço deve passar a usá-la de imediato. Quais ações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Adicionar a tag `prod` ao manifesto da imagem já aprovada",
+    "As duas tags passam a apontar para o mesmo digest, sem novo build."
+   ],
+   [
+    "Forçar uma nova implantação do serviço no Amazon ECS",
+    "Mover a tag não troca as tarefas em execução; a implantação resolve a tag de novo."
+   ],
+   [
+    "Refazer o build do commit `3f9c2a1` usando a tag `prod`",
+    "Um novo build pode trazer dependências ou camadas diferentes das aprovadas."
+   ],
+   [
+    "Renomear o repositório de homologação para o nome de produção",
+    "Repositórios do ECR não são renomeados, e a ação afetaria todas as imagens."
+   ],
+   [
+    "Exportar a imagem para o Amazon S3 e importá-la com outra tag",
+    "Etapas desnecessárias, já que uma imagem pode ter várias tags no mesmo repositório."
+   ]
+  ],
+  "resolver": "Promover é reutilizar o artefato aprovado: basta associar outra tag ao mesmo manifesto. Como a definição de tarefa não muda, é preciso forçar a troca das tarefas.",
+  "executar": [
+   "Leia o manifesto com `aws ecr batch-get-image --repository-name REPOSITORIO --image-ids imageTag=git-3f9c2a1 --query 'images[].imageManifest' --output text`.",
+   "Grave a tag com `aws ecr put-image --repository-name REPOSITORIO --image-tag prod --image-manifest MANIFESTO`.",
+   "Force a troca das tarefas com `aws ecs update-service --cluster CLUSTER --service SERVICO --force-new-deployment`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma função de cálculo de descontos passa em todos os testes de exemplo, mas falha em produção com combinações que ninguém previu. A equipe usa specs no Kiro e quer testar regras gerais dos requisitos, como `o total nunca fica negativo`, com muitas entradas geradas. Qual abordagem adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Testes baseados em propriedades, gerados a partir dos requisitos da spec",
+    "Cada regra vira uma propriedade, verificada com muitas entradas aleatórias."
+   ],
+   [
+    "Testes de snapshot, gerados a partir das respostas atuais da função",
+    "Fixam o comportamento atual, inclusive os defeitos que ele já contém."
+   ],
+   [
+    "Testes de exemplo, gerados a partir dos casos que já falharam antes",
+    "Cobrem apenas situações conhecidas, e o problema está nas imprevistas."
+   ],
+   [
+    "Testes de carga, gerados a partir do volume de acessos em produção",
+    "Medem capacidade e latência, e não a correção dos cálculos."
+   ]
+  ],
+  "resolver": "Regra geral mais entradas geradas é a definição de teste baseado em propriedades. O Kiro deriva propriedades de correção dos requisitos da spec.",
+  "executar": [
+   "Escreva os requisitos da spec de forma verificável.",
+   "Revise as propriedades de correção propostas em `design.md`.",
+   "Execute as tarefas de teste geradas para a spec.",
+   "Diante de um contraexemplo, decida se o erro está no código, no teste ou no requisito."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe quer testar consultas e expressões de condição do DynamoDB sem rede e sem custo de tabela. Dublês do SDK não servem, porque não avaliam as expressões. O que usar nos testes automatizados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O DynamoDB local em um contêiner, com o endpoint do cliente apontado para ele",
+    "Executa a API do DynamoDB na máquina e avalia as expressões de verdade."
+   ],
+   [
+    "Uma tabela sob demanda na conta de testes, apagada ao final de cada execução",
+    "Avalia as expressões, mas exige rede e gera cobrança."
+   ],
+   [
+    "Um cluster do DAX na conta de testes, com o cliente do DAX nos testes",
+    "É um cache gerenciado na nuvem e depende de uma tabela real."
+   ],
+   [
+    "O NoSQL Workbench, aberto por um desenvolvedor antes de cada execução",
+    "É uma ferramenta visual e não se encaixa em testes automatizados."
+   ]
+  ],
+  "resolver": "É preciso um mecanismo que entenda as expressões e rode sem rede. O DynamoDB local atende, embora não reproduza limites e permissões da nuvem.",
+  "executar": [
+   "Inicie com `docker run -p 8000:8000 amazon/dynamodb-local`.",
+   "Crie as tabelas com `aws dynamodb create-table --cli-input-json file://tabela.json --endpoint-url http://localhost:8000`.",
+   "Nos testes, crie o cliente com o mesmo endpoint.",
+   "Mantenha alguns testes de integração na nuvem para IAM e limites."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe quer usar o Kiro CLI no CodeBuild para analisar relatórios de testes com falha e escrever um resumo. O build não tem terminal interativo, e a ferramenta deve apenas ler arquivos. Quais configurações são adequadas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Executar com `--no-interactive`, permitindo só ferramentas de leitura em `--trust-tools`",
+    "O modo sem interação roda no build, e a lista restringe o que o agente pode fazer."
+   ],
+   [
+    "Guardar a `KIRO_API_KEY` no Secrets Manager e referenciá-la no buildspec",
+    "A chave autentica o Kiro CLI sem ficar exposta no repositório ou no projeto."
+   ],
+   [
+    "Executar com `--trust-all-tools` para que o agente não peça confirmações",
+    "Autoriza todas as ferramentas, inclusive escrita e comandos, além do necessário."
+   ],
+   [
+    "Gravar a `KIRO_API_KEY` em `env/variables` no arquivo `buildspec.yml`",
+    "A credencial ficaria em texto claro no controle de versão."
+   ],
+   [
+    "Abrir uma sessão do Session Manager em cada build para fazer o login",
+    "Exige uma pessoa por execução, o que elimina a automação."
+   ]
+  ],
+  "resolver": "São dois cuidados: rodar sem pessoa, com permissão mínima, e autenticar sem expor a chave.",
+  "executar": [
+   "Crie um segredo com a chave da API do Kiro.",
+   "No buildspec, use `env: secrets-manager: KIRO_API_KEY: SEGREDO:CHAVE_JSON`.",
+   "Execute `kiro-cli chat --no-interactive --trust-tools=read_file,grep_search \"Resuma as falhas em reports/\"`.",
+   "Publique o resumo como artefato e mantenha a decisão com uma pessoa."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa quer que um agente da AWS construa o código de cada pull request do GitHub em um ambiente isolado, crie um plano de testes, execute-o e aponte riscos antes do merge. Ela não quer manter essa infraestrutura. O que habilitar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Análise de risco do AWS Ops Agent com teste de verificação automático",
+    "O agente, antes chamado DevOps Agent, compila e testa a mudança em um ambiente gerenciado e comenta no pull request."
+   ],
+   [
+    "Amazon Inspector com verificação contínua das imagens no Amazon ECR",
+    "Procura vulnerabilidades em imagens, sem gerar ou executar testes funcionais."
+   ],
+   [
+    "AWS CodeBuild com um projeto por repositório e testes escritos pela equipe",
+    "Executa testes existentes, mas não cria planos nem avalia riscos sozinho."
+   ],
+   [
+    "Amazon CloudWatch Synthetics com um canário para cada pull request aberto",
+    "Os canários verificam endpoints já publicados e exigem scripts próprios."
+   ]
+  ],
+  "resolver": "O agente deve compilar, planejar e executar testes sem infraestrutura do cliente. Isso descreve o teste de verificação da análise de risco.",
+  "executar": [
+   "No console do AWS Ops Agent, abra o Agent Space e conecte o GitHub.",
+   "Em Code Review and Automated Testing, ative a revisão e o teste de verificação no repositório.",
+   "Abra um pull request e leia os comentários e o relatório de testes.",
+   "Se quiser bloquear merges, torne o status uma verificação obrigatória no GitHub."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Testes de integração de várias pessoas usam a mesma stack de homologação e falham quando dois pull requests rodam ao mesmo tempo, pois um altera os dados do outro. Como eliminar a interferência com custo baixo em uma aplicação serverless?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma stack temporária por pull request e excluí-la após os testes",
+    "Cada execução tem recursos próprios, e o modelo sob demanda custa pouco quando ocioso."
+   ],
+   [
+    "Executar os testes de integração só uma vez por dia, sempre durante a madrugada",
+    "Reduz a concorrência, mas atrasa o retorno e ainda mistura as mudanças do dia."
+   ],
+   [
+    "Repetir automaticamente os testes que falharem até três vezes",
+    "Esconde o sintoma e mantém o ambiente compartilhado."
+   ],
+   [
+    "Aumentar a capacidade provisionada das tabelas de homologação",
+    "A falha é por dados compartilhados, e não por falta de capacidade."
+   ]
+  ],
+  "resolver": "A causa é o estado compartilhado. Em serverless, uma stack efêmera por mudança isola os dados com custo reduzido.",
+  "executar": [
+   "No build do pull request, execute `sam deploy --stack-name app-pr-NUMERO --resolve-s3 --capabilities CAPABILITY_IAM --no-confirm-changeset`.",
+   "Rode os testes contra as saídas dessa stack.",
+   "Exclua com `sam delete --stack-name app-pr-NUMERO --no-prompts`, mesmo se os testes falharem."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Os testes unitários de uma função Lambda chamam o DynamoDB real, ficam lentos e falham sem rede. O cliente do SDK é criado dentro da regra de negócio. Qual mudança resolve mantendo os testes focados na lógica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Receber o cliente como dependência e substituí-lo por um dublê nos testes",
+    "A lógica é testada com respostas controladas, sem rede nem conta da AWS."
+   ],
+   [
+    "Criar uma tabela do DynamoDB exclusiva para cada desenvolvedor",
+    "Evita conflitos de dados, mas os testes continuam dependentes da rede."
+   ],
+   [
+    "Aumentar o tempo limite dos testes e o número de novas tentativas do SDK da AWS",
+    "Tolera a lentidão, sem remover a dependência externa."
+   ],
+   [
+    "Mover os testes unitários para depois da implantação em homologação",
+    "Eles passariam a testar o ambiente e dariam retorno mais tarde."
+   ]
+  ],
+  "resolver": "Teste unitário deve isolar a regra de negócio das dependências. A injeção do cliente permite simulá-lo.",
+  "executar": [
+   "Extraia a regra de negócio do handler para uma função que receba o cliente.",
+   "Nos testes, passe um dublê, como `aws-sdk-client-mock` em Node.js ou o `Stubber` do botocore.",
+   "Simule também erros, como `ConditionalCheckFailedException`.",
+   "Mantenha alguns testes de integração contra uma tabela real."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um desenvolvedor corrigiu um único estado de uma máquina do AWS Step Functions. Ele quer conferir o processamento de entrada e saída desse estado com um JSON de exemplo, sem criar nem executar a máquina inteira. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A API `TestState`, com a definição do estado e a entrada",
+    "Executa só aquele estado e devolve a saída e, se solicitado, o detalhe das transformações."
+   ],
+   [
+    "Uma execução da máquina com `StartExecution` e a entrada de exemplo",
+    "Percorre os estados anteriores e exige que a máquina já esteja criada."
+   ],
+   [
+    "O comando `validate-state-machine-definition` com a entrada",
+    "Verifica a definição da máquina e não processa uma entrada."
+   ],
+   [
+    "O recurso de redrive a partir do estado que foi corrigido",
+    "Retoma execuções que falharam; não serve para testar um estado avulso."
+   ]
+  ],
+  "resolver": "O foco é um só estado, com entrada controlada. A API de teste de estado foi criada para isso.",
+  "executar": [
+   "Salve a definição do estado em `estado.json`.",
+   "Execute `aws stepfunctions test-state --definition file://estado.json --role-arn ARN_DO_PAPEL --input file://entrada.json --inspection-level DEBUG`.",
+   "Compare a saída com o esperado.",
+   "No console, use Test state no Workflow Studio."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma função de um template do AWS SAM lê a variável `TABELA`, cujo valor aponta para a tabela do ambiente na nuvem. Ao testar com `sam local invoke`, um desenvolvedor quer usar outro nome de tabela, sem alterar o template. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Passar um arquivo JSON com o novo valor na opção `--env-vars`",
+    "O SAM CLI substitui na execução local as variáveis já declaradas no template."
+   ],
+   [
+    "Passar um arquivo JSON com o novo valor na opção `--event`",
+    "Essa opção define a entrada do handler, e não o ambiente da função."
+   ],
+   [
+    "Exportar `TABELA` no terminal com um nome não declarado no template",
+    "A função roda em um contêiner e não herda variáveis arbitrárias do terminal."
+   ],
+   [
+    "Alterar a variável na função implantada antes de invocar localmente",
+    "A execução local usa o template, e não a configuração da nuvem."
+   ]
+  ],
+  "resolver": "O que muda é o ambiente da função, e só na execução local. O arquivo de variáveis do SAM CLI faz isso sem tocar no template.",
+  "executar": [
+   "Crie `env.json` com `{\"NomeDaFuncao\":{\"TABELA\":\"pedidos-teste\"}}`.",
+   "Execute `sam build`.",
+   "Execute `sam local invoke NomeDaFuncao --event evento.json --env-vars env.json`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe publicou uma correção em uma camada do Lambda com `publish-layer-version`. Horas depois, as funções que usam a camada ainda executam o código antigo, mesmo em ambientes de execução novos. Qual é o motivo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As funções apontam para uma versão específica da camada e precisam ser atualizadas",
+    "Cada publicação cria uma versão imutável; a função só muda quando sua configuração aponta para a nova."
+   ],
+   [
+    "As camadas ficam em cache por 24 horas em cada Região",
+    "Não há um período de cache que substitua a versão da camada configurada na função."
+   ],
+   [
+    "As camadas só são recarregadas quando o alias da função é recriado",
+    "O alias aponta para uma versão da função e não recarrega camadas."
+   ],
+   [
+    "A nova versão da camada precisa ser marcada como padrão",
+    "Camadas não têm versão padrão; o ARN usado sempre inclui o número da versão."
+   ]
+  ],
+  "resolver": "O ARN da camada inclui o número da versão. Publicar outra não altera as funções que usam a anterior.",
+  "executar": [
+   "Veja a versão em uso com `aws lambda get-function-configuration --function-name FUNCAO --query Layers`.",
+   "Atualize com `aws lambda update-function-configuration --function-name FUNCAO --layers ARN_COM_A_NOVA_VERSAO`.",
+   "Se houver alias, publique uma versão da função e atualize o alias."
+  ]
+ }
+]

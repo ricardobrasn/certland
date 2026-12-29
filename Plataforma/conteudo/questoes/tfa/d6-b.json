@@ -1,0 +1,590 @@
+[
+ {
+  "dominio": 6,
+  "enunciado": "Um recurso foi apagado diretamente no console da nuvem, mas continua no código e no estado. O que o próximo `terraform plan` mostra?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A proposta de criar o recurso outra vez",
+    "A atualização percebe que o objeto sumiu, e o código ainda o pede."
+   ],
+   [
+    "Um erro, até que o recurso seja retirado do estado",
+    "O Terraform trata a ausência normalmente, sem exigir ação manual."
+   ],
+   [
+    "Nenhuma mudança, porque o estado ainda o registra",
+    "O plano consulta os objetos reais antes de comparar, e não confia só no estado."
+   ],
+   [
+    "A proposta de remover o recurso do código",
+    "O Terraform não propõe edições nos arquivos `.tf`."
+   ]
+  ],
+  "resolver": "O plano primeiro atualiza o que sabe do mundo real e depois compara com o código. Falta um objeto que o código pede, então ele será criado.",
+  "executar": [
+   "Apague um recurso de teste pelo console.",
+   "Rode `terraform plan` e veja `1 to add`.",
+   "Se a exclusão foi proposital, remova também o bloco do código."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um engenheiro quer renomear `aws_instance.web` para `aws_instance.site` no código sem recriar a máquina, com a mudança revisada no pull request e no plano. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um bloco `moved` com o endereço antigo e o novo",
+    "O Terraform renomeia o objeto no estado durante o plano e o apply."
+   ],
+   [
+    "Um bloco `removed` apontando para o endereço antigo",
+    "Isso tiraria a máquina do estado, e outra seria criada com o nome novo."
+   ],
+   [
+    "Um bloco `lifecycle` com `create_before_destroy`",
+    "A máquina seria recriada, só que em outra ordem."
+   ],
+   [
+    "Só trocar o nome, pois o Terraform reconhece a máquina",
+    "Sem indicação, o nome novo é visto como outro recurso, e o antigo como removido."
+   ]
+  ],
+  "resolver": "O endereço muda, o objeto não. O bloco `moved` registra essa troca no código, e o plano mostra o resultado antes.",
+  "executar": [
+   "Renomeie o bloco do recurso.",
+   "Acrescente `moved { from = aws_instance.web to = aws_instance.site }`, com um argumento por linha.",
+   "Rode `terraform plan` e confira que não há destruição."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "O recurso `aws_sqs_queue.pedidos`, da raiz, foi levado para dentro do módulo `fila`, com o mesmo nome. Qual bloco `moved` preserva a fila existente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`from = aws_sqs_queue.pedidos` e `to = module.fila.aws_sqs_queue.pedidos`",
+    "O destino é o endereço completo do recurso, com o prefixo do módulo."
+   ],
+   [
+    "`from = module.fila.aws_sqs_queue.pedidos` e `to = aws_sqs_queue.pedidos`",
+    "Os argumentos estão trocados; `from` é sempre o endereço antigo."
+   ],
+   [
+    "`from = aws_sqs_queue.pedidos` e `to = module.fila`",
+    "Um recurso não pode virar um módulo; os dois lados precisam ser do mesmo tipo de objeto."
+   ],
+   [
+    "`from = \"./main.tf\"` e `to = \"./modules/fila/main.tf\"`",
+    "O bloco trabalha com endereços de objetos, e não com arquivos."
+   ]
+  ],
+  "resolver": "Dentro de um módulo, o endereço ganha o prefixo `module.<NOME>`. O bloco fica na raiz, que enxerga a origem e o destino.",
+  "executar": [
+   "Mova o recurso para o módulo e chame-o na raiz.",
+   "Acrescente o bloco `moved` na raiz.",
+   "Rode `terraform init` e `terraform plan` e procure a indicação `has moved to`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Três buckets criados com `count` passarão a usar `for_each`, com as chaves `logs`, `fotos` e `notas`. Como evitar que sejam recriados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um bloco `moved` por instância, do índice para a chave",
+    "Cada objeto precisa de uma correspondência própria, como `[0]` para `[\"logs\"]`."
+   ],
+   [
+    "Um bloco `moved` único, do recurso para ele mesmo",
+    "O Terraform não teria como saber qual índice corresponde a qual chave."
+   ],
+   [
+    "Nenhum bloco, porque o Terraform associa pela ordem",
+    "Índices e chaves são endereços diferentes, e nada é associado por ordem."
+   ],
+   [
+    "Um bloco `import` por chave, mantendo o estado atual",
+    "Os objetos já estão no estado com outro endereço, e o import criaria duplicidade."
+   ]
+  ],
+  "resolver": "`count` identifica por número e `for_each` por chave. A ligação entre os dois só pode ser dita por você, item a item.",
+  "executar": [
+   "Troque `count` por `for_each` no recurso.",
+   "Escreva três blocos `moved`, como de `aws_s3_bucket.b[0]` para `aws_s3_bucket.b[\"logs\"]`.",
+   "Rode `terraform plan` e confirme zero destruições."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "O autor de um módulo público quer apagar os blocos `moved` antigos para limpar o código. Qual é o risco?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Quem ainda não atualizou verá os objetos destruídos e recriados",
+    "Sem o bloco, um estado com o endereço antigo perde a ligação com o novo."
+   ],
+   [
+    "Quem já atualizou terá os objetos devolvidos ao endereço antigo",
+    "Depois de movido, o objeto permanece no endereço novo."
+   ],
+   [
+    "O módulo deixa de poder ser baixado do registro público",
+    "O registro não verifica a presença de blocos `moved`."
+   ],
+   [
+    "O estado de todos os usuários passa a ser considerado inválido",
+    "O estado continua legível; o que muda é a proposta do plano."
+   ]
+  ],
+  "resolver": "Remover um `moved` é uma mudança incompatível, porque você não sabe quem ainda está em versões antigas. Em módulos compartilhados, mantenha o histórico.",
+  "executar": [
+   "Guarde os blocos em um arquivo `moved.tf`.",
+   "Em renomeações seguidas, encadeie: de A para B e de B para C.",
+   "Só remova em módulos privados, após confirmar que todos aplicaram."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um banco de dados passará a ser administrado por outra ferramenta. Ele deve continuar no ar, mas sair do controle do Terraform, com revisão no plano. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trocar o `resource` por um bloco `removed` com `destroy = false`",
+    "O Terraform esquece o banco e deixa o objeto real intacto."
+   ],
+   [
+    "Trocar o `resource` por um bloco `removed` com `destroy = true`",
+    "Esse valor manda destruir o banco de verdade."
+   ],
+   [
+    "Apagar o bloco `resource` e aplicar o plano gerado",
+    "Recurso no estado e fora do código significa destruição."
+   ],
+   [
+    "Acrescentar `prevent_destroy = true` ao bloco `resource`",
+    "O banco ficaria protegido, mas continuaria gerenciado pelo Terraform."
+   ]
+  ],
+  "resolver": "Dois requisitos: manter o objeto e parar de gerenciá-lo. O bloco `removed` com `destroy = false` atende aos dois, com plano para revisar.",
+  "executar": [
+   "Apague o bloco `resource` do banco.",
+   "Escreva `removed { from = aws_db_instance.app lifecycle { destroy = false } }`, com um item por linha.",
+   "Rode `terraform plan` e leia que o objeto não será destruído."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um bloco `removed` traz só o argumento `from`, sem `lifecycle`. O que acontece com o objeto real ao aplicar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele é destruído e sai do estado",
+    "Destruir é o comportamento padrão quando `destroy = false` não é informado."
+   ],
+   [
+    "Ele é mantido e sai do estado",
+    "Isso só acontece com `destroy = false` no bloco `lifecycle`."
+   ],
+   [
+    "Ele é mantido e continua no estado",
+    "O bloco existe para retirar o objeto do estado."
+   ],
+   [
+    "Ele é recriado com outro endereço",
+    "Mudar de endereço é papel do bloco `moved`."
+   ]
+  ],
+  "resolver": "O nome do bloco sugere apenas esquecer o objeto, mas o padrão é destruir. Para só esquecer, é preciso dizer.",
+  "executar": [
+   "Escreva o bloco `removed` em um ambiente de teste.",
+   "Rode `terraform plan` sem `lifecycle` e veja a destruição.",
+   "Acrescente `lifecycle { destroy = false }` e compare os planos."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma configuração enorme será dividida em duas, cada uma com o próprio estado. As sub-redes precisam passar para a nova sem ser recriadas. Que abordagem a documentação recomenda, a partir da versão 1.7? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Usar `removed` com `destroy = false` na configuração antiga",
+    "As sub-redes saem do estado antigo e continuam existindo na nuvem."
+   ],
+   [
+    "Usar blocos `import` para as sub-redes na configuração nova",
+    "O novo estado assume os objetos pelo identificador de cada um."
+   ],
+   [
+    "Usar um bloco `moved` com o caminho do outro estado",
+    "O bloco `moved` só atua dentro de um mesmo estado."
+   ],
+   [
+    "Usar `terraform_remote_state` para transferir a posse",
+    "Esse data source apenas lê outputs; não transfere recursos."
+   ],
+   [
+    "Usar o mesmo `key` de backend nas duas configurações",
+    "Cada configuração tentaria destruir o que só existe na outra."
+   ]
+  ],
+  "resolver": "São dois estados, então `moved` não alcança. Um lado esquece e o outro adota, ambos com plano para revisar.",
+  "executar": [
+   "Faça cópias com `terraform state pull > backup.tfstate`.",
+   "Aplique os blocos `removed` na origem.",
+   "Aplique os blocos `import` no destino e confirme que nenhum plano mostra mudanças."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "A configuração `app` usa `terraform_remote_state` para ler a configuração `rede`. O módulo `vpc`, chamado em `rede`, tem o output `vpc_id`, mas `app` não consegue lê-lo. O que falta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um output na raiz de `rede` que repasse `module.vpc.vpc_id`",
+    "O data source só expõe os outputs do módulo raiz do outro estado."
+   ],
+   [
+    "Um `depends_on` em `app` apontando para o módulo `vpc`",
+    "Dependências não atravessam configurações com estados separados."
+   ],
+   [
+    "Um bloco `moved` que leve o output do módulo para a raiz",
+    "Blocos `moved` tratam de recursos e módulos, não de outputs."
+   ],
+   [
+    "Um segundo backend em `app`, com o mesmo estado de `rede`",
+    "Uma configuração aceita um único backend, e o data source já lê o estado."
+   ]
+  ],
+  "resolver": "O valor existe, mas em um módulo filho. Outputs só ficam visíveis para fora quando chegam à raiz.",
+  "executar": [
+   "Em `rede`, declare `output \"vpc_id\" { value = module.vpc.vpc_id }` e aplique.",
+   "Em `app`, use `data.terraform_remote_state.rede.outputs.vpc_id`.",
+   "Rode `terraform plan` em `app`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Outra equipe só precisa do ID da VPC, e a proposta é dar a ela acesso de leitura ao bucket para usar `terraform_remote_state`. O estado contém senhas. Qual é a ressalva?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Quem lê os outputs precisa de acesso ao estado inteiro, com as senhas",
+    "O data source mostra só outputs, mas a credencial abre o arquivo completo."
+   ],
+   [
+    "Quem lê os outputs também consegue alterar os recursos da outra equipe",
+    "O data source só lê, e o acesso proposto é apenas de leitura."
+   ],
+   [
+    "Quem lê os outputs bloqueia o estado e atrasa a equipe que é a dona",
+    "A leitura por esse data source não é o problema; a exposição do arquivo é."
+   ],
+   [
+    "Quem lê os outputs recebe as senhas como valores comuns do data source",
+    "O data source só expõe outputs da raiz; o risco está no acesso ao arquivo."
+   ]
+  ],
+  "resolver": "A permissão é sobre o arquivo, não sobre o output. Publicar o ID em um repositório de parâmetros evita expor o resto.",
+  "executar": [
+   "Na origem, grave o ID com um recurso `aws_ssm_parameter`.",
+   "No consumidor, leia com o data source `aws_ssm_parameter`.",
+   "Restrinja a leitura do bucket de estado à equipe dona."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "No backend `s3`, com `key = \"app/terraform.tfstate\"` e o prefixo padrão, onde fica o estado do workspace `homolog`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`env:/homolog/app/terraform.tfstate`",
+    "O padrão é o prefixo `env:`, seguido do nome do workspace e da chave."
+   ],
+   [
+    "`app/homolog/terraform.tfstate`",
+    "O nome do workspace não é inserido no meio da chave."
+   ],
+   [
+    "`terraform.tfstate.d/homolog/app`",
+    "Essa pasta é a convenção do backend local."
+   ],
+   [
+    "`app/terraform.tfstate#homolog`",
+    "O S3 recebe um objeto diferente para cada workspace, sem esse sufixo."
+   ]
+  ],
+  "resolver": "O caminho no S3 segue `<workspace_key_prefix>/<workspace>/<key>`, e o prefixo padrão é `env:`. O workspace `default` usa a chave pura.",
+  "executar": [
+   "Rode `terraform workspace new homolog` e aplique.",
+   "Liste: `aws s3 ls s3://BUCKET --recursive`.",
+   "Para mudar o prefixo, defina `workspace_key_prefix`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma empresa quer separar produção e desenvolvimento, com credenciais e permissões de acesso ao estado diferentes. Por que os workspaces da CLI não bastam?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Todos usam o mesmo backend e as mesmas credenciais de acesso",
+    "A separação é só de estados, e a documentação não os indica para isolar acessos."
+   ],
+   [
+    "Todos compartilham um único arquivo de estado, com seções por nome",
+    "Cada workspace tem o próprio estado dentro do backend."
+   ],
+   [
+    "Todos precisam ter a mesma quantidade de recursos em cada estado",
+    "A configuração pode variar conforme `terraform.workspace`."
+   ],
+   [
+    "Todos são apagados quando o workspace `default` é removido",
+    "O workspace `default` não pode ser apagado."
+   ]
+  ],
+  "resolver": "O requisito é controle de acesso distinto. Isso pede configurações raiz separadas, cada uma com o próprio backend, com o código comum em módulos.",
+  "executar": [
+   "Crie as pastas `prod` e `dev`, cada uma com seu `backend.tf`.",
+   "Chame nas duas os mesmos módulos.",
+   "Conceda a cada equipe acesso só ao bucket do ambiente dela."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Que verificações o `terraform state push` faz antes de sobrescrever o estado remoto, quando não se usa `-force`? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Se os dois estados têm a mesma `lineage`",
+    "Esse identificador nasce com o estado; se for outro, trata-se de um estado sem relação."
+   ],
+   [
+    "Se o `serial` do destino não é maior que o do arquivo",
+    "Um serial maior no destino indica mudanças feitas depois da sua cópia."
+   ],
+   [
+    "Se os recursos do arquivo ainda existem na nuvem",
+    "O comando não consulta provedores; quem compara com a nuvem é o plano."
+   ],
+   [
+    "Se o código da pasta descreve os mesmos recursos",
+    "O envio não confronta o estado com os arquivos `.tf`."
+   ],
+   [
+    "Se os provedores do arquivo estão na última versão",
+    "As versões dos provedores não são avaliadas nesse comando."
+   ]
+  ],
+  "resolver": "São duas perguntas: é o mesmo estado (`lineage`) e há algo mais novo no destino (`serial`)? O `-force` ignora ambas e pode apagar mudanças recentes.",
+  "executar": [
+   "Rode `terraform state pull > atual.tfstate`.",
+   "Compare os campos `serial` e `lineage` dos dois arquivos.",
+   "Refaça a correção sobre a cópia atual, em vez de usar `-force`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "A rede caiu no fim de um apply, e o Terraform avisou que não conseguiu gravar o estado remoto, mas salvou `errored.tfstate` na pasta. O que fazer quando a rede voltar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar o arquivo com `terraform state push errored.tfstate`",
+    "O arquivo tem o estado mais recente, que precisa chegar ao backend."
+   ],
+   [
+    "Apagar o arquivo e rodar `terraform apply` mais uma vez",
+    "O estado remoto não conhece os recursos novos, e eles seriam criados em dobro."
+   ],
+   [
+    "Renomear o arquivo para `terraform.tfstate` e seguir o trabalho",
+    "Com backend remoto configurado, o arquivo local seria ignorado."
+   ],
+   [
+    "Rodar `terraform init -upgrade` para reenviar o arquivo",
+    "Essa opção atualiza plugins e módulos e não envia estados."
+   ]
+  ],
+  "resolver": "Os recursos foram criados, mas o backend não sabe deles. O arquivo local é a única cópia atual, então deve ser enviado antes de qualquer outra coisa.",
+  "executar": [
+   "Guarde uma cópia do `errored.tfstate`.",
+   "Rode `terraform state push errored.tfstate`.",
+   "Rode `terraform plan` e verifique que não há mudanças."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "O bloco `provider \"aws\"` usa `assume_role` e consegue criar recursos, mas o `terraform init` falha com acesso negado ao bucket do backend `s3`. A mesma função tem acesso ao bucket. O que explica o erro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O backend não usa a configuração do bloco `provider`",
+    "O acesso ao estado tem configuração própria; a função precisa ser informada também ao backend."
+   ],
+   [
+    "O backend só aceita credenciais do usuário raiz da conta",
+    "Ele aceita perfis, variáveis de ambiente e funções, com permissões mínimas."
+   ],
+   [
+    "O `terraform init` roda sempre sem nenhuma credencial",
+    "Ele usa as credenciais disponíveis para o backend, como as do ambiente."
+   ],
+   [
+    "O bloco `provider` precisa vir antes do bloco `backend`",
+    "A ordem dos blocos nos arquivos não tem efeito."
+   ]
+  ],
+  "resolver": "O mesmo código tem dois acessos distintos à AWS: o do backend, para o estado, e o do provedor, para os recursos.",
+  "executar": [
+   "No bloco `backend \"s3\"`, acrescente `assume_role = { role_arn = \"ARN_DA_FUNCAO\" }`",
+   "Rode `terraform init -reconfigure`",
+   "Rode `terraform state list` e confirme a leitura do estado"
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Para criar a configuração `banco`, um colega copiou a pasta `rede`, trocou os recursos e manteve o bloco `backend` igual, com o mesmo bucket e a mesma `key`. O que o `terraform plan` em `banco` vai propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar o banco e destruir os recursos de rede",
+    "A pasta nova lê o estado da rede, cujos recursos não aparecem no código do banco."
+   ],
+   [
+    "Criar o banco e deixar a rede como está",
+    "Isso ocorreria se `banco` tivesse uma `key` própria e, portanto, um estado vazio."
+   ],
+   [
+    "Nada, pois o estado já pertence à outra pasta",
+    "O estado não registra a que pasta pertence; vale o endereço no backend."
+   ],
+   [
+    "Nada, pois o bucket recusa uma segunda pasta",
+    "O bucket não distingue pastas de trabalho; ele só guarda o objeto da `key`."
+   ]
+  ],
+  "resolver": "O estado é escolhido pelo backend, e não pelo nome da pasta. Recursos que estão no estado e faltam no código são propostos para destruição.",
+  "executar": [
+   "Não aplique o plano",
+   "Defina uma `key` exclusiva em `banco`, como `banco/terraform.tfstate`",
+   "Rode `terraform init -reconfigure` e confirme que o plano só cria o banco"
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um plano foi salvo com `-out=tfplan`. Que cuidado a documentação do backend pede com esse arquivo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tratá-lo como sensível, pois guarda a configuração do backend",
+    "As definições combinadas do backend, inclusive segredos passados no init, ficam no arquivo."
+   ],
+   [
+    "Enviá-lo ao repositório, para que outras pessoas possam aplicá-lo",
+    "O arquivo pode expor credenciais e valores sensíveis no histórico."
+   ],
+   [
+    "Convertê-lo para JSON, já que o formato binário perde validade",
+    "Não há exigência de conversão; o apply usa o arquivo original."
+   ],
+   [
+    "Guardá-lo na pasta `.terraform`, para o apply poder localizá-lo",
+    "O caminho do arquivo é informado ao apply e pode ser qualquer um."
+   ]
+  ],
+  "resolver": "O plano salvo leva junto os dados do backend para aplicar no mesmo estado. Por isso, merece a mesma proteção que o estado.",
+  "executar": [
+   "Acrescente `tfplan` ao `.gitignore`.",
+   "No CI, guarde o plano como artefato restrito e de curta duração.",
+   "Forneça credenciais do backend por variáveis de ambiente."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma equipe escolhe entre backends remotos e supõe que qualquer um deles bloqueia o estado. Qual orientação está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conferir a documentação de cada backend, pois o suporte varia",
+    "O bloqueio é opcional para um backend, e a página de cada tipo informa se há suporte."
+   ],
+   [
+    "Usar qualquer um, pois o Terraform recusa backends sem bloqueio",
+    "O Terraform funciona com backends sem bloqueio, só que sem essa proteção."
+   ],
+   [
+    "Usar somente o `local`, o único tipo com bloqueio garantido",
+    "Vários backends remotos bloqueiam, como `azurerm`, `gcs`, `consul` e `s3`."
+   ],
+   [
+    "Declarar `lock = true` no bloco, opção comum a todos os tipos",
+    "Não existe um argumento de bloqueio comum a todos os backends."
+   ]
+  ],
+  "resolver": "O recurso depende do armazenamento por trás. Em alguns tipos vem ligado; no `s3`, precisa ser ativado.",
+  "executar": [
+   "Abra a página do backend na documentação da sua versão.",
+   "Procure as menções a state locking.",
+   "Teste com dois comandos simultâneos em um estado descartável."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma empresa usa Azure e quer estado remoto com bloqueio, sem configurar nada além do armazenamento. Qual backend atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`azurerm`, que usa o bloqueio nativo do Blob Storage",
+    "O estado fica em um blob, e o bloqueio já vem do próprio serviço."
+   ],
+   [
+    "`azurerm`, com uma tabela do Cosmos DB para o bloqueio",
+    "Não é preciso serviço adicional para bloquear nesse backend."
+   ],
+   [
+    "`local`, com o arquivo em um disco gerenciado do Azure",
+    "O arquivo ficaria preso a uma máquina, sem acesso compartilhado seguro."
+   ],
+   [
+    "`remote`, com o endereço da conta de armazenamento",
+    "O backend `remote` conversa com o HCP Terraform ou o Terraform Enterprise."
+   ]
+  ],
+  "resolver": "O tipo do backend acompanha o armazenamento: Blob Storage é `azurerm`, com bloqueio e verificação de consistência nativos.",
+  "executar": [
+   "Crie a conta de armazenamento e o contêiner.",
+   "Declare `backend \"azurerm\"` com `resource_group_name`, `storage_account_name`, `container_name` e `key`.",
+   "Rode `terraform init`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Ao rodar `terraform plan`, aparece \"Backend initialization required\". Ninguém mexeu nos recursos, mas um colega alterou o `bucket` no bloco `backend`. O que explica a mensagem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O bloco difere da configuração de backend gravada em `.terraform`",
+    "A pasta ainda aponta para o bucket anterior e precisa de um novo init."
+   ],
+   [
+    "O bucket novo está vazio e precisa receber um primeiro apply",
+    "Um destino vazio é aceito; a mensagem vem da pasta que não foi reinicializada."
+   ],
+   [
+    "O estado foi alterado por outra pessoa e está desatualizado",
+    "O estado remoto é lido a cada comando e não gera essa mensagem."
+   ],
+   [
+    "O provedor AWS precisa ser atualizado para acessar o bucket",
+    "O backend não depende do plugin do provedor."
+   ]
+  ],
+  "resolver": "O Terraform compara o bloco `backend` com a cópia gravada no último init. Qualquer diferença exige inicializar de novo antes de seguir.",
+  "executar": [
+   "Veja a alteração com `git diff`.",
+   "Pergunte ao colega se o estado já foi copiado para o bucket novo.",
+   "Rode `terraform init -migrate-state` ou `-reconfigure`, conforme a resposta."
+  ]
+ }
+]

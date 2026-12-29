@@ -1,0 +1,888 @@
+[
+ {
+  "dominio": 6,
+  "enunciado": "Uma configuração não tem bloco `backend` nem `cloud`. Onde o Terraform guarda o estado depois do primeiro `terraform apply`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "No arquivo `terraform.tfstate`, na pasta da configuração raiz",
+    "Sem configuração explícita, vale o backend `local`, que grava nesse arquivo."
+   ],
+   [
+    "No arquivo `.terraform.lock.hcl`, junto com os provedores",
+    "Esse arquivo registra as versões dos provedores, e não os recursos."
+   ],
+   [
+    "Em uma área temporária da memória, descartada no fim do comando",
+    "O estado precisa persistir entre execuções e por isso é gravado em disco."
+   ],
+   [
+    "Em um workspace gratuito do HCP Terraform, criado no init",
+    "Nada é enviado ao HCP Terraform sem um bloco `cloud` ou backend `remote`."
+   ]
+  ],
+  "resolver": "A ausência de backend não significa ausência de estado: o padrão é o backend `local`.",
+  "executar": [
+   "Em uma pasta vazia, crie um recurso `terraform_data`.",
+   "Rode `terraform init` e `terraform apply`.",
+   "Abra `terraform.tfstate` e veja o JSON gerado."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma pessoa trabalha sozinha com o backend local e quer que o arquivo de estado fique em `estado/rede.tfstate`, e não no nome padrão. Qual configuração atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`backend \"local\" { path = \"estado/rede.tfstate\" }`",
+    "O argumento `path` define o local do arquivo de estado do workspace padrão."
+   ],
+   [
+    "`backend \"local\" { key = \"estado/rede.tfstate\" }`",
+    "`key` é usado em backends como `s3` e `azurerm`, não no `local`."
+   ],
+   [
+    "`backend \"file\" { path = \"estado/rede.tfstate\" }`",
+    "Não existe backend do tipo `file`; o que grava em disco é o `local`."
+   ],
+   [
+    "`backend \"local\" { workspace_dir = \"estado/rede.tfstate\" }`",
+    "`workspace_dir` indica a pasta dos workspaces que não são o padrão."
+   ]
+  ],
+  "resolver": "O backend continua sendo o local, só muda o caminho. No tipo `local`, esse ajuste se chama `path`.",
+  "executar": [
+   "Coloque o bloco `backend \"local\"` dentro de `terraform { }`.",
+   "Rode `terraform init -migrate-state` para levar o estado atual ao novo caminho.",
+   "Rode `terraform state list` e confirme os recursos."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Com o backend local padrão, alguém cria o workspace `teste` pela CLI e aplica a configuração. Onde fica o estado desse workspace?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em `terraform.tfstate.d/teste/terraform.tfstate`",
+    "No backend local, cada workspace que não é o padrão ganha uma subpasta própria."
+   ],
+   [
+    "Em `terraform.tfstate`, numa seção chamada `teste`",
+    "Cada workspace tem um arquivo próprio; os estados não dividem o mesmo arquivo."
+   ],
+   [
+    "Em `.terraform/teste/terraform.tfstate`",
+    "A pasta `.terraform` guarda provedores, módulos e a configuração do backend."
+   ],
+   [
+    "Em `env:/teste/terraform.tfstate`",
+    "O prefixo `env:` é o padrão do backend S3, não do local."
+   ]
+  ],
+  "resolver": "O workspace `default` usa `terraform.tfstate`. Os demais ficam na pasta `terraform.tfstate.d`, separados por nome.",
+  "executar": [
+   "Rode `terraform workspace new teste`.",
+   "Rode `terraform apply`.",
+   "Liste a pasta `terraform.tfstate.d`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Duas pessoas abrem dois terminais na mesma máquina e na mesma pasta, com backend local, e rodam `terraform apply` ao mesmo tempo. O que o Terraform faz?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trava o estado pelo sistema operacional e recusa a segunda operação",
+    "O backend local usa APIs do sistema para bloquear o arquivo durante a escrita."
+   ],
+   [
+    "Executa as duas, porque só backends remotos oferecem bloqueio",
+    "O backend local também bloqueia, embora só proteja quem usa o mesmo arquivo."
+   ],
+   [
+    "Executa as duas e junta os dois estados quando terminam",
+    "O Terraform não mescla estados; por isso precisa do bloqueio."
+   ],
+   [
+    "Cria um segundo arquivo de estado para a segunda operação",
+    "Os dois processos usam o mesmo arquivo, e só um pode bloqueá-lo por vez."
+   ]
+  ],
+  "resolver": "O backend `local` guarda o estado em disco, bloqueia por APIs do sistema e executa as operações na própria máquina.",
+  "executar": [
+   "Rode `terraform apply` e deixe a confirmação em espera.",
+   "Em outro terminal, rode `terraform plan` na mesma pasta.",
+   "Leia o erro de aquisição do bloqueio e as informações mostradas."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Quatro engenheiros mantêm a mesma infraestrutura, cada um com o backend local no próprio notebook. Que problemas esse arranjo causa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Cada um tem uma cópia do estado, que logo diverge das demais",
+    "Sem um local compartilhado, o Terraform de um não sabe o que o outro criou."
+   ],
+   [
+    "O bloqueio não protege execuções feitas em máquinas diferentes",
+    "O bloqueio local vale só para aquele arquivo, naquele computador."
+   ],
+   [
+    "O backend local impede o uso de módulos do registro público",
+    "A origem dos módulos não depende do backend."
+   ],
+   [
+    "O backend local não aceita mais de um workspace por configuração",
+    "O tipo `local` aceita vários workspaces."
+   ],
+   [
+    "O backend local deixa de gravar os atributos marcados como sensíveis",
+    "Valores sensíveis comuns são gravados no estado, em texto claro."
+   ]
+  ],
+  "resolver": "Os problemas de equipe são compartilhamento e concorrência. Um backend remoto com bloqueio resolve os dois.",
+  "executar": [
+   "Escolha um backend remoto com suporte a bloqueio.",
+   "Acrescente o bloco `backend` e rode `terraform init -migrate-state`.",
+   "Peça aos colegas que atualizem o código e rodem `terraform init`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um colega sugere compartilhar o `terraform.tfstate` pelo repositório Git, já que todos têm acesso a ele. Quais são os principais motivos para não fazer isso? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O arquivo pode conter senhas e chaves em texto claro",
+    "Atributos sensíveis são gravados no estado e ficariam no histórico do repositório."
+   ],
+   [
+    "O Git não bloqueia o estado durante uma operação",
+    "Duas pessoas podem aplicar a partir de versões diferentes e perder alterações."
+   ],
+   [
+    "O Git altera o formato JSON do arquivo a cada commit",
+    "O Git guarda o conteúdo como foi gravado, sem reescrever o JSON."
+   ],
+   [
+    "O Terraform se recusa a ler um estado versionado",
+    "Ele leria o arquivo normalmente; o problema é de segurança e de concorrência."
+   ],
+   [
+    "O arquivo só pode ser aberto na máquina que o criou",
+    "O estado é um JSON portátil, sem vínculo com a máquina."
+   ]
+  ],
+  "resolver": "Repositório de código não é armazenamento de estado: expõe segredos e não coordena escritas.",
+  "executar": [
+   "Acrescente `*.tfstate` e `*.tfstate.*` ao `.gitignore`.",
+   "Migre para um backend remoto com criptografia e bloqueio.",
+   "Se o estado já foi versionado, troque os segredos expostos."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Quando o Terraform bloqueia o estado, em um backend com suporte a bloqueio?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Automaticamente, em toda operação que possa gravar o estado",
+    "O bloqueio não precisa ser pedido e, em geral, nem aparece na saída."
+   ],
+   [
+    "Só quando o comando é executado com a opção `-lock=true`",
+    "Esse já é o valor padrão da opção; não é preciso informá-la."
+   ],
+   [
+    "Só no `terraform destroy`, por ser uma operação irreversível",
+    "O apply e outros comandos que podem gravar o estado também bloqueiam."
+   ],
+   [
+    "Automaticamente, mas apenas durante o `terraform init`",
+    "O bloqueio acompanha a operação que lê e grava o estado, não a inicialização."
+   ]
+  ],
+  "resolver": "O bloqueio existe para impedir duas escritas simultâneas, então acompanha qualquer operação capaz de escrever.",
+  "executar": [
+   "Configure um backend com bloqueio.",
+   "Rode `terraform apply` e não confirme.",
+   "Em outra máquina, rode o mesmo comando e veja quem detém o bloqueio."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "O `terraform apply` não consegue adquirir o bloqueio do estado, que está com o pipeline. O que ele faz por padrão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Interrompe com erro e não altera nada",
+    "Sem o bloqueio, o Terraform não continua a operação."
+   ],
+   [
+    "Continua em modo somente leitura até o fim",
+    "Não há esse modo alternativo; a operação é encerrada."
+   ],
+   [
+    "Continua e grava o estado em um arquivo separado",
+    "Isso criaria estados divergentes, o que o bloqueio existe para evitar."
+   ],
+   [
+    "Toma o bloqueio para si depois de avisar o usuário",
+    "Só o `force-unlock`, executado de propósito, remove o bloqueio de outro processo."
+   ]
+  ],
+  "resolver": "Falha no bloqueio é parada, não aviso. A mensagem informa o ID do bloqueio, quem o criou e quando.",
+  "executar": [
+   "Leia na mensagem os campos `ID`, `Who` e `Created`.",
+   "Verifique se a outra execução ainda está ativa.",
+   "Espere o término e rode o comando de novo."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "O notebook de Ana desligou no meio de um apply, e o bloqueio ficou preso no backend remoto. Ela confirmou que nenhuma outra execução está ativa. O que deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rodar `terraform force-unlock` com o ID mostrado no erro",
+    "O ID garante que será removido exatamente aquele bloqueio."
+   ],
+   [
+    "Rodar `terraform apply -lock=false` a partir de agora",
+    "Isso ignora o bloqueio sem removê-lo e deixa o estado sem proteção."
+   ],
+   [
+    "Rodar `terraform init -reconfigure` na pasta do projeto",
+    "A reconfiguração refaz o vínculo com o backend, mas não libera o bloqueio."
+   ],
+   [
+    "Apagar o estado remoto e recriá-lo com um novo apply",
+    "Sem o estado, o Terraform tentaria criar de novo tudo o que já existe."
+   ]
+  ],
+  "resolver": "É o próprio bloqueio dela, o desbloqueio automático falhou e ninguém mais está usando: as condições para o `force-unlock`.",
+  "executar": [
+   "Rode `terraform plan` e copie o `ID` da mensagem de erro.",
+   "Rode `terraform force-unlock ID_DO_BLOQUEIO` e confirme.",
+   "Rode `terraform plan` e verifique o que ficou pendente do apply interrompido."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Bruno vê o estado bloqueado há 20 minutos por um apply de outra pessoa, que ainda está criando um banco de dados. Ele pensa em usar `terraform force-unlock`. Qual é o risco?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dois processos podem gravar o estado e corrompê-lo",
+    "O desbloqueio à força abre caminho para várias escritas simultâneas."
+   ],
+   [
+    "A criação do banco é cancelada e desfeita na nuvem",
+    "O comando só remove o bloqueio e não toca na infraestrutura."
+   ],
+   [
+    "O estado é apagado junto com o registro do bloqueio",
+    "O estado permanece; só o bloqueio é removido."
+   ],
+   [
+    "O backend deixa de aceitar novos bloqueios depois disso",
+    "Os próximos comandos voltam a bloquear normalmente."
+   ]
+  ],
+  "resolver": "O bloqueio é legítimo, porque o apply está em andamento. O `force-unlock` serve só para o seu próprio bloqueio, quando a liberação automática falhou.",
+  "executar": [
+   "Veja no erro quem detém o bloqueio.",
+   "Confirme com a pessoa ou no pipeline se a execução está ativa.",
+   "Aguarde o fim e só então rode o seu plano."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um script de CI usa `terraform apply -lock=false` para nunca parar em erro de bloqueio. Qual é a avaliação correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "É arriscado: outra execução pode gravar o estado ao mesmo tempo",
+    "A opção desliga a proteção contra escritas concorrentes naquela operação."
+   ],
+   [
+    "É seguro: o backend remoto continua a bloquear por conta própria",
+    "Com a opção, o Terraform não pede o bloqueio ao backend."
+   ],
+   [
+    "É seguro: a opção só esconde as mensagens de bloqueio",
+    "Ela elimina o bloqueio em si, e não apenas a mensagem."
+   ],
+   [
+    "É inútil: o `apply` ignora a opção e sempre bloqueia o estado",
+    "O apply aceita a opção e deixa mesmo de bloquear."
+   ]
+  ],
+  "resolver": "O erro de bloqueio é um sintoma de concorrência. Desligar o bloqueio esconde o sintoma e libera o dano.",
+  "executar": [
+   "Remova `-lock=false` do script.",
+   "Limite o pipeline a uma execução por estado.",
+   "Se preciso, use `-lock-timeout=DURACAO` para aguardar."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma equipe nova vai usar o backend `s3` com o Terraform 1.12 e quer bloqueio de estado sem criar outro serviço na AWS. O que deve configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`use_lockfile = true`",
+    "O bloqueio passa a ser um arquivo `.tflock`, no mesmo bucket do estado."
+   ],
+   [
+    "`dynamodb_table = \"locks\"`",
+    "Funciona, mas exige uma tabela do DynamoDB e está obsoleto."
+   ],
+   [
+    "`encrypt = true`",
+    "Isso ativa a criptografia no servidor e não o bloqueio."
+   ],
+   [
+    "Nada, pois o bloqueio já vem ativado",
+    "No backend `s3`, o `use_lockfile` tem o valor padrão `false`."
+   ]
+  ],
+  "resolver": "A restrição é não ter outro serviço. O bloqueio nativo do S3 atende, mas precisa ser ligado de propósito.",
+  "executar": [
+   "Acrescente `use_lockfile = true` ao bloco `backend \"s3\"`.",
+   "Rode `terraform init -reconfigure`.",
+   "Durante um apply, liste o bucket e veja o arquivo `.tflock`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um projeto antigo usa `dynamodb_table` para bloquear o estado no backend `s3`. Como passar ao bloqueio nativo do S3 com uma fase de transição segura?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir `use_lockfile` junto com `dynamodb_table` e depois tirar a tabela",
+    "Os dois podem ficar ativos ao mesmo tempo, justamente para facilitar a migração."
+   ],
+   [
+    "Copiar os itens da tabela do DynamoDB para dentro do bucket do estado",
+    "Os itens são registros de bloqueio passageiros, e não há nada a copiar."
+   ],
+   [
+    "Trocar `dynamodb_table` por `s3_table`, mantendo o mesmo nome",
+    "Não existe o argumento `s3_table` nesse backend."
+   ],
+   [
+    "Criar outro bucket e recriar ali toda a infraestrutura gerenciada",
+    "O estado atual continua válido; muda apenas a forma de bloquear."
+   ]
+  ],
+  "resolver": "O bloqueio por DynamoDB está obsoleto. Com os dois ativos, quem ainda usa a configuração antiga continua protegido durante a troca.",
+  "executar": [
+   "Acrescente `use_lockfile = true` e mantenha `dynamodb_table`.",
+   "Rode `terraform init -reconfigure` em todos os ambientes.",
+   "Quando todos tiverem migrado, remova `dynamodb_table` e reinicialize."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Com `use_lockfile = true`, o pipeline cria o arquivo de bloqueio no S3, mas falha com acesso negado ao liberá-lo. O estado está em `app/terraform.tfstate`. Que permissão falta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`s3:DeleteObject` sobre `app/terraform.tfstate.tflock`",
+    "Liberar o bloqueio é apagar o arquivo `.tflock`."
+   ],
+   [
+    "`s3:DeleteObject` sobre `app/terraform.tfstate`",
+    "O arquivo de estado é regravado, não apagado, para liberar o bloqueio."
+   ],
+   [
+    "`dynamodb:DeleteItem` sobre a tabela de bloqueio",
+    "O bloqueio nativo do S3 não usa o DynamoDB."
+   ],
+   [
+    "`s3:PutBucketVersioning` sobre o bucket do estado",
+    "O versionamento é recomendado, mas não participa da liberação do bloqueio."
+   ]
+  ],
+  "resolver": "O bloqueio foi criado, então leitura e gravação funcionam. O que falta é apagar o arquivo de bloqueio, que leva o nome do estado mais `.tflock`.",
+  "executar": [
+   "Na política do IAM, conceda `s3:GetObject`, `s3:PutObject` e `s3:DeleteObject` em `CHAVE.tflock`.",
+   "Remova o bloqueio preso com `terraform force-unlock ID`.",
+   "Rode o pipeline outra vez."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um estado guardado no S3 foi sobrescrito por engano. Que recurso do bucket, recomendado na documentação do backend, permite voltar ao arquivo anterior?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Versionamento de objetos",
+    "Cada gravação do estado gera uma versão que pode ser restaurada."
+   ],
+   [
+    "Criptografia com chave do KMS",
+    "Ela protege o conteúdo, mas não guarda versões antigas."
+   ],
+   [
+    "Bloqueio com `use_lockfile`",
+    "Evita escritas simultâneas, mas não desfaz uma gravação concluída."
+   ],
+   [
+    "Bloqueio de acesso público",
+    "Impede a exposição do bucket e não recupera dados."
+   ]
+  ],
+  "resolver": "Recuperar um conteúdo anterior exige histórico. No S3, isso é papel do versionamento do bucket.",
+  "executar": [
+   "Ative: `aws s3api put-bucket-versioning --bucket BUCKET --versioning-configuration Status=Enabled`.",
+   "Liste as versões: `aws s3api list-object-versions --bucket BUCKET --prefix CHAVE`.",
+   "Teste a restauração em um estado sem importância."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Em que lugar da configuração se declara o backend que vai guardar o estado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em um bloco `backend`, dentro do bloco `terraform` da raiz",
+    "O backend é um ajuste do próprio Terraform e só vale no módulo raiz."
+   ],
+   [
+    "Em um bloco `backend`, dentro do bloco `provider` da nuvem",
+    "O provedor gerencia recursos e não define onde fica o estado."
+   ],
+   [
+    "Em um bloco `resource` do tipo `terraform_backend`",
+    "O backend não é um recurso criado pela configuração."
+   ],
+   [
+    "Em um bloco `backend` próprio dentro de cada módulo filho",
+    "Os módulos filhos compartilham o estado e o backend da raiz."
+   ]
+  ],
+  "resolver": "Há um estado por configuração, então há um só backend, declarado em `terraform { backend \"TIPO\" { } }`.",
+  "executar": [
+   "Crie o arquivo `backend.tf` na raiz.",
+   "Declare `terraform { backend \"s3\" { } }` com bucket, chave e região.",
+   "Rode `terraform init`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Alguém escreveu `bucket = var.bucket_estado` no bloco `backend \"s3\"`, e o `terraform init` falhou. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O bloco `backend` não aceita referências a variáveis",
+    "O backend é lido antes de as variáveis, os locals e os data sources serem avaliados."
+   ],
+   [
+    "A variável precisava ter um valor `default` definido",
+    "Mesmo com valor padrão, a referência continuaria proibida."
+   ],
+   [
+    "O bucket precisava ser criado antes na mesma configuração",
+    "A existência do bucket importa, mas a falha ocorreu antes de qualquer acesso."
+   ],
+   [
+    "O argumento correto do backend seria `bucket_name`",
+    "O argumento do backend `s3` é mesmo `bucket`."
+   ]
+  ],
+  "resolver": "A pista é `var.` dentro do bloco. Valores do backend são literais ou vêm da linha de comando na inicialização.",
+  "executar": [
+   "Remova `bucket` do bloco `backend`.",
+   "Rode `terraform init -backend-config=\"bucket=NOME_DO_BUCKET\"`.",
+   "Confira com `terraform state list`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma auditoria exige que o estado gravado pelo backend `s3` seja criptografado no bucket com uma chave KMS da própria empresa. O que configurar no bloco `backend`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`encrypt = true` e `kms_key_id` com o ARN da chave",
+    "O primeiro liga a criptografia no servidor, e o segundo indica a chave usada no estado e no arquivo de bloqueio."
+   ],
+   [
+    "`sensitive = true` e `kms_key_id` com o ARN da chave",
+    "`sensitive` é de variáveis e outputs; ele oculta valores na tela e não existe no bloco `backend`."
+   ],
+   [
+    "`use_lockfile = true` e `key` com o ARN da chave KMS",
+    "`use_lockfile` trata do bloqueio, e `key` é o caminho do objeto no bucket."
+   ],
+   [
+    "`encrypt = true` e `profile` com o nome da chave KMS",
+    "`profile` escolhe o perfil de credenciais da AWS, e não a chave de criptografia."
+   ]
+  ],
+  "resolver": "São duas exigências: criptografar e usar uma chave específica. Cada uma corresponde a um argumento do backend.",
+  "executar": [
+   "Acrescente `encrypt = true` e `kms_key_id = \"ARN_DA_CHAVE\"` ao bloco `backend \"s3\"`",
+   "Conceda `kms:Encrypt`, `kms:Decrypt` e `kms:GenerateDataKey` à identidade que roda o Terraform",
+   "Rode `terraform init -reconfigure` e, após um apply, confira com `aws s3api head-object --bucket BUCKET --key CHAVE`"
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "O bloco `backend` traz `key = \"base.tfstate\"`. O pipeline roda `terraform init -backend-config=\"key=a.tfstate\" -backend-config=\"key=b.tfstate\"`. Que chave é usada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`b.tfstate`, a última opção da linha de comando",
+    "A linha de comando vence o arquivo, e a opção mais à direita vence as anteriores."
+   ],
+   [
+    "`a.tfstate`, a primeira opção da linha de comando",
+    "As opções são processadas em ordem, e as últimas substituem as primeiras."
+   ],
+   [
+    "`base.tfstate`, o valor escrito na configuração",
+    "Os valores do código servem de base e são substituídos pelos do comando."
+   ],
+   [
+    "Nenhuma, pois a chave repetida gera um erro no init",
+    "Repetir a opção é permitido; os valores são combinados em ordem."
+   ]
+  ],
+  "resolver": "Duas regras: o comando vence o código e, entre as opções do comando, vale a última.",
+  "executar": [
+   "Rode o init com as duas opções em uma pasta de teste.",
+   "Abra `.terraform/terraform.tfstate` e procure `key`.",
+   "Mantenha só uma opção no pipeline para evitar dúvida."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Para não gravar no código as credenciais do backend `s3`, um engenheiro pensa em passá-las com `-backend-config`. O que a documentação recomenda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar variáveis de ambiente ou arquivos de credenciais da nuvem",
+    "Assim os segredos não são copiados para a pasta `.terraform` nem para o plano."
+   ],
+   [
+    "Usar `-backend-config`, porque o Terraform criptografa o valor",
+    "Os valores são gravados em texto claro em `.terraform` e nos planos salvos."
+   ],
+   [
+    "Usar um `local` marcado como sensível no bloco `backend`",
+    "O bloco `backend` não aceita referências a valores locais."
+   ],
+   [
+    "Usar o `.terraform.lock.hcl`, que é lido na inicialização",
+    "Esse arquivo trata das versões de provedores, não de credenciais."
+   ]
+  ],
+  "resolver": "O que entra por `-backend-config` vai parar em disco em texto claro. Para segredos, use os meios padrão da própria nuvem.",
+  "executar": [
+   "Defina `AWS_PROFILE` ou use a função do executor do pipeline.",
+   "Rode `terraform init` sem credenciais na linha de comando.",
+   "Procure por segredos em `.terraform/terraform.tfstate`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma equipe adicionou `backend \"s3\"` a um projeto que já tem estado local com 80 recursos. Qual comando leva esse estado ao S3?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform init -migrate-state`",
+    "O init detecta a troca de backend e copia o estado existente para o destino."
+   ],
+   [
+    "`terraform init -reconfigure`",
+    "A opção ignora o backend anterior e não migra o estado."
+   ],
+   [
+    "`terraform apply -refresh-only`",
+    "Esse modo atualiza o estado a partir da nuvem, sem trocar o lugar dele."
+   ],
+   [
+    "`terraform import -config=s3`",
+    "O import associa recursos existentes a endereços, um a um, e não move estados."
+   ]
+  ],
+  "resolver": "Mudou o backend e há estado a preservar, então a palavra-chave é migrar.",
+  "executar": [
+   "Copie `terraform.tfstate` para um lugar seguro.",
+   "Rode `terraform init -migrate-state` e confirme a cópia.",
+   "Rode `terraform plan` e espere ver nenhuma mudança."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um projeto deixará de usar o backend remoto e voltará a guardar o estado em disco. Quais são os passos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Remover o bloco `backend` e rodar o init, aceitando a migração",
+    "O Terraform percebe a remoção e oferece copiar o estado para o backend local."
+   ],
+   [
+    "Remover o bloco `backend` e rodar o apply com a mesma pasta",
+    "O apply se recusa a seguir até que a pasta seja reinicializada."
+   ],
+   [
+    "Apagar a pasta `.terraform` e o bloco `backend` antes do init",
+    "Sem o registro do backend anterior, o Terraform não teria de onde migrar o estado."
+   ],
+   [
+    "Rodar `terraform destroy` e recriar tudo com o estado em disco",
+    "Não é preciso destruir a infraestrutura para mudar o lugar do estado."
+   ]
+  ],
+  "resolver": "Remover um backend é só mais uma troca: o destino passa a ser o `local`. O init precisa ver o backend antigo para copiar o estado.",
+  "executar": [
+   "Apague o bloco `backend`.",
+   "Rode `terraform init -migrate-state` e confirme.",
+   "Verifique `terraform.tfstate` com `terraform state list`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Um pipeline precisa migrar o estado entre dois backends sem ninguém para responder às perguntas do `terraform init`. Que opção responde \"sim\" à migração?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`-force-copy`",
+    "Ela confirma as perguntas de migração e já ativa `-migrate-state`."
+   ],
+   [
+    "`-auto-approve`",
+    "Essa opção é do apply e do destroy, não do init."
+   ],
+   [
+    "`-reconfigure`",
+    "Ela abandona a configuração anterior, sem migrar o estado."
+   ],
+   [
+    "`-input=false`",
+    "Ela desativa as perguntas, mas não as responde; o comando falha se precisar de resposta."
+   ]
+  ],
+  "resolver": "A exigência é migrar e confirmar sem interação. Só `-force-copy` faz as duas coisas.",
+  "executar": [
+   "Faça uma cópia com `terraform state pull > backup.tfstate`.",
+   "Rode `terraform init -force-copy`.",
+   "Rode `terraform plan -detailed-exitcode` e espere o código 0."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Quais são bons motivos para não versionar a pasta `.terraform`? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ela guarda a configuração do backend, que pode incluir credenciais",
+    "Os valores combinados do backend ficam ali em texto claro, além de plugins e módulos."
+   ],
+   [
+    "Ela pode ser refeita em qualquer máquina com `terraform init`",
+    "Plugins, módulos e vínculo com o backend são baixados ou gerados de novo no init."
+   ],
+   [
+    "Ela guarda o estado completo da infraestrutura no backend remoto",
+    "O estado fica no backend; a pasta tem só os dados de conexão com ele."
+   ],
+   [
+    "Ela é apagada e recriada pelo Terraform a cada `terraform plan`",
+    "A pasta permanece entre execuções e é criada pelo init."
+   ],
+   [
+    "Ela só pode ser lida pela versão do Terraform que a criou na máquina",
+    "O motivo não é a versão, e sim o conteúdo local e possivelmente sensível."
+   ]
+  ],
+  "resolver": "Tudo na pasta pode ser refeito com o init. O que não se desfaz é um segredo do backend publicado no repositório.",
+  "executar": [
+   "Acrescente `.terraform/` ao `.gitignore`.",
+   "Mantenha `.terraform.lock.hcl` versionado.",
+   "Se a pasta já foi enviada, remova-a com `git rm -r --cached .terraform`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma empresa usa o Terraform 1.12, tem um armazenamento próprio e quer instalar, pelo Terraform Registry, um plugin que acrescente um novo tipo de backend. Isso é possível?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não: só existem os tipos de backend embutidos no Terraform",
+    "Backends não são plugins; a lista depende da versão do Terraform."
+   ],
+   [
+    "Sim: basta declarar o plugin em `required_providers`",
+    "Esse bloco instala provedores, que gerenciam recursos e não backends."
+   ],
+   [
+    "Sim: basta apontar `source` no bloco `backend`",
+    "O bloco `backend` não tem o argumento `source`."
+   ],
+   [
+    "Não: só o HCP Terraform guarda estado fora do disco",
+    "Há vários backends remotos embutidos, como `s3`, `azurerm`, `gcs` e `http`."
+   ]
+  ],
+  "resolver": "Provedores são extensíveis, backends não. Se o armazenamento tiver uma API HTTP adequada, o backend embutido `http` pode servir.",
+  "executar": [
+   "Abra a lista de backends na documentação da sua versão.",
+   "Verifique se algum fala o protocolo do armazenamento, como `s3` ou `http`.",
+   "Teste com um estado descartável."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Alguém mudou as tags de um servidor pelo console da nuvem. Qual comando mostra essa diferença em relação ao estado, sem propor desfazê-la?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform plan -refresh-only`",
+    "O modo compara o estado com os objetos reais e só propõe atualizar o estado."
+   ],
+   [
+    "`terraform plan`",
+    "O plano comum também detecta a mudança, mas propõe voltar ao que está no código."
+   ],
+   [
+    "`terraform state list`",
+    "O comando lista endereços do estado, sem consultar a nuvem."
+   ],
+   [
+    "`terraform validate`",
+    "Ele verifica a sintaxe e a coerência do código, sem olhar a infraestrutura."
+   ]
+  ],
+  "resolver": "Ver o desvio sem propor correção é o papel do modo somente atualização.",
+  "executar": [
+   "Mude uma tag no console.",
+   "Rode `terraform plan -refresh-only` e leia a seção de mudanças fora do Terraform.",
+   "Rode `terraform plan` e compare as propostas."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Depois de uma mudança manual em um balanceador, a equipe roda `terraform apply -refresh-only` e confirma. Quais afirmações descrevem o resultado? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O estado passa a refletir o balanceador real",
+    "Atualizar o estado é a única alteração que esse modo faz."
+   ],
+   [
+    "O código segue pedindo a configuração anterior",
+    "Os arquivos `.tf` não mudam, então um plano comum ainda proporia reverter."
+   ],
+   [
+    "O balanceador volta à configuração do código",
+    "Desfazer a mudança é o que faz um apply comum."
+   ],
+   [
+    "Os arquivos `.tf` recebem os valores do balanceador",
+    "O Terraform nunca edita a configuração; isso cabe à equipe."
+   ],
+   [
+    "O balanceador sai do estado e deixa de ser gerenciado",
+    "Ele continua no estado, com os atributos atualizados."
+   ]
+  ],
+  "resolver": "O nome do modo entrega a resposta: ele só atualiza o que o Terraform sabe, sem agir na nuvem.",
+  "executar": [
+   "Rode `terraform apply -refresh-only` e leia a proposta antes de confirmar.",
+   "Veja o atributo com `terraform state show ENDERECO`.",
+   "Atualize o código para o próximo plano não reverter a mudança."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Durante um incidente, alguém aumentou o tamanho de uma instância pelo console, e a equipe decidiu manter a mudança. O que evita que o próximo apply a desfaça?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Atualizar o tamanho da instância também no código",
+    "O apply compara a infraestrutura com o código, então é ele que precisa mudar."
+   ],
+   [
+    "Rodar `terraform apply -refresh-only` e parar por aí",
+    "O estado fica atualizado, mas o código ainda pede o tamanho antigo."
+   ],
+   [
+    "Retirar a instância do estado com `terraform state rm`",
+    "O Terraform esqueceria a instância e proporia criar outra."
+   ],
+   [
+    "Rodar `terraform init -upgrade` antes do próximo apply",
+    "Isso atualiza provedores e módulos e não trata do desvio."
+   ]
+  ],
+  "resolver": "Aceitar um desvio exige que o código passe a descrever a nova realidade. Atualizar só o estado não basta.",
+  "executar": [
+   "Altere `instance_type` no arquivo `.tf`.",
+   "Rode `terraform plan` e confirme que não há mudanças.",
+   "Registre a alteração em um pull request."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Uma regra de firewall foi aberta à mão, contra a política da empresa. O código do Terraform continua correto. Como voltar ao estado desejado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rodar o plano comum, revisar e aplicar",
+    "O apply detecta o desvio e devolve a regra ao que o código define."
+   ],
+   [
+    "Rodar um apply no modo `-refresh-only`",
+    "Isso aceitaria a regra aberta no estado, sem corrigi-la."
+   ],
+   [
+    "Editar o arquivo de estado e apagar a regra",
+    "Mexer no estado não altera o firewall real."
+   ],
+   [
+    "Importar a regra aberta com `terraform import`",
+    "O import colocaria a regra indevida sob gestão, em vez de removê-la."
+   ]
+  ],
+  "resolver": "O código é a fonte da verdade e está certo. Basta deixar o Terraform reconciliar a infraestrutura com ele.",
+  "executar": [
+   "Rode `terraform plan -out=tfplan` e veja a regra a corrigir.",
+   "Rode `terraform apply tfplan`.",
+   "Investigue quem alterou a regra e restrinja o acesso ao console."
+  ]
+ },
+ {
+  "dominio": 6,
+  "enunciado": "Por que `terraform refresh` está obsoleto e dá lugar a `terraform apply -refresh-only`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele grava o estado sem mostrar as mudanças para aprovação",
+    "O comando equivale ao modo novo com aprovação automática, o que é arriscado."
+   ],
+   [
+    "Ele altera a infraestrutura real para igualar ao estado",
+    "Nenhum dos dois comandos modifica os objetos reais."
+   ],
+   [
+    "Ele só funciona com o backend local e com um workspace",
+    "O comando também opera com backends remotos."
+   ],
+   [
+    "Ele baixa de novo os provedores a cada vez que é executado",
+    "Baixar provedores é tarefa do init."
+   ]
+  ],
+  "resolver": "Se uma credencial errada fizer os recursos parecerem apagados, o `refresh` os tira do estado sem perguntar. O modo novo mostra a proposta e espera confirmação.",
+  "executar": [
+   "Troque `terraform refresh` por `terraform apply -refresh-only` nos scripts.",
+   "Leia a proposta antes de digitar `yes`.",
+   "No plano de rotina, deixe a atualização automática agir."
+  ]
+ }
+]

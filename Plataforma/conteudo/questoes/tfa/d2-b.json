@@ -1,0 +1,796 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Com o provider AWS na versão 5, uma configuração precisa criar buckets em `us-east-1` e em `sa-east-1`, na mesma conta da AWS. Como declarar o provider?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dois blocos `provider \"aws\"`, um deles com `alias`",
+    "Cada região ganha uma configuração, e o `alias` permite distinguir a adicional."
+   ],
+   [
+    "Um bloco `provider \"aws\"` com as duas regiões em uma lista",
+    "O argumento `region` do provider recebe um só valor."
+   ],
+   [
+    "Dois blocos `required_providers`, um para cada região",
+    "Esse bloco declara origem e versão, e não regiões."
+   ],
+   [
+    "Um bloco `provider` com o nome `aws-us` e outro com `aws-sa`",
+    "O rótulo precisa ser o nome local do provider; nomes inventados indicariam outros providers."
+   ]
+  ],
+  "resolver": "Mesmo provider com configurações diferentes é o caso do `alias`. Um bloco sem `alias` fica como padrão. Na versão 6 do provider AWS, muitos recursos também aceitam o argumento `region`.",
+  "executar": [
+   "Declare `provider \"aws\"` com `region = \"us-east-1\"`",
+   "Declare outro com `alias = \"saopaulo\"` e `region = \"sa-east-1\"`",
+   "No segundo bucket, use `provider = aws.saopaulo`",
+   "Rode `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Existe um bloco `provider \"aws\"` com `alias = \"oeste\"`. Qual linha, dentro de um `resource`, seleciona essa configuração?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`provider = aws.oeste`",
+    "A referência usa nome local e alias, sem aspas."
+   ],
+   [
+    "`alias = aws.oeste`",
+    "`alias` só é usado no bloco `provider`, para dar o nome."
+   ],
+   [
+    "`provider = var.oeste`",
+    "A seleção não pode vir de uma variável; é uma referência estática."
+   ],
+   [
+    "`providers = [\"oeste\"]`",
+    "`providers` é um mapa usado em blocos `module`, e não em recursos."
+   ]
+  ],
+  "resolver": "O meta-argumento é `provider`, no singular, seguido de `NOME.ALIAS`. O plural existe só na chamada de módulos.",
+  "executar": [
+   "Acrescente `provider = aws.oeste` ao recurso",
+   "Rode `terraform validate`",
+   "Rode `terraform plan` e confira a região nos atributos previstos"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Há dois blocos `provider \"aws\"`: um sem alias, para `us-east-1`, e outro com `alias = \"europa\"`. Um recurso não tem o meta-argumento `provider`. Onde ele será criado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em `us-east-1`, pela configuração sem alias",
+    "O bloco sem `alias` é o padrão para recursos que não escolhem uma configuração."
+   ],
+   [
+    "Nas duas regiões, uma cópia em cada",
+    "Um recurso usa uma única configuração de provider."
+   ],
+   [
+    "Na região do último bloco escrito no arquivo",
+    "A posição dos blocos não influencia a escolha."
+   ],
+   [
+    "Em nenhuma, pois a escolha passa a ser obrigatória",
+    "A escolha só é necessária para usar a configuração com alias."
+   ]
+  ],
+  "resolver": "Sem indicação, vale a configuração padrão, que é a que não tem `alias`.",
+  "executar": [
+   "Escreva um recurso sem `provider` e outro com `provider = aws.europa`",
+   "Rode `terraform plan`",
+   "Compare o ARN ou a região de cada um depois do apply"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Todos os blocos de um provider têm `alias`, e a região é informada somente neles. Um recurso é escrito sem `provider`. O que o Terraform faz?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usa uma configuração padrão vazia, criada implicitamente",
+    "Se o provider exigir argumentos que faltam nela, ocorre um erro."
+   ],
+   [
+    "Usa o primeiro alias em ordem alfabética, com um aviso",
+    "Um alias nunca é escolhido sem ser indicado."
+   ],
+   [
+    "Usa o primeiro alias declarado no arquivo, sem aviso",
+    "A ordem de declaração não transforma um alias em padrão."
+   ],
+   [
+    "Cria o recurso uma vez para cada alias que foi declarado",
+    "Não há multiplicação por alias; cada recurso usa uma configuração."
+   ]
+  ],
+  "resolver": "Alias só vale quando citado. Sem bloco padrão, o Terraform supõe um vazio, o que costuma gerar erro de argumento ausente.",
+  "executar": [
+   "Declare um bloco padrão, sem `alias`, com a região principal",
+   "Ou acrescente `provider = NOME.ALIAS` ao recurso",
+   "Rode `terraform plan` e confirme que o erro sumiu"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma pessoa copia o bloco `provider \"google\"` para usar um segundo projeto, muda só o argumento `project` e roda `terraform validate`. O que ocorre?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Erro de configuração duplicada, pois falta um `alias` no segundo",
+    "Só pode haver uma configuração padrão de cada provider por módulo."
+   ],
+   [
+    "Sucesso, e os recursos são divididos entre os dois projetos",
+    "Não há divisão automática de recursos entre configurações."
+   ],
+   [
+    "Sucesso, e o segundo bloco substitui os valores do primeiro",
+    "Blocos repetidos não se mesclam nem se substituem no mesmo módulo."
+   ],
+   [
+    "Erro de versão, pois cada bloco exige um provider próprio",
+    "O problema é a repetição do padrão, e não a versão do plugin."
+   ]
+  ],
+  "resolver": "Dois blocos sem `alias` disputam o papel de padrão. O adicional precisa de um nome para ser referenciado.",
+  "executar": [
+   "Acrescente `alias = \"projeto2\"` ao segundo bloco",
+   "Nos recursos do segundo projeto, use `provider = google.projeto2`",
+   "Rode `terraform validate` novamente"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma única configuração vai criar recursos na AWS e no Azure. O que é necessário na configuração? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma entrada para cada provider em `required_providers`",
+    "Cada um tem origem e versão próprias, declaradas no mesmo bloco."
+   ],
+   [
+    "Um bloco `provider` com as configurações de cada nuvem",
+    "Região, assinatura e afins são definidos por provider; o `azurerm`, por exemplo, exige o bloco `features`."
+   ],
+   [
+    "Um `alias` em pelo menos um dos dois blocos `provider`",
+    "Alias distingue configurações do mesmo provider; aqui são providers diferentes."
+   ],
+   [
+    "Um arquivo de estado separado para cada um dos providers",
+    "Um só estado guarda recursos de vários providers."
+   ],
+   [
+    "Um diretório de trabalho separado para cada nuvem usada",
+    "Providers diferentes convivem no mesmo diretório."
+   ]
+  ],
+  "resolver": "São dois providers distintos, então bastam a declaração e a configuração de cada um. Alias seria para dois da mesma origem.",
+  "executar": [
+   "Declare `aws` e `azurerm` em `required_providers`",
+   "Configure `provider \"aws\"` com `region` e `provider \"azurerm\"` com `features {}`",
+   "Rode `terraform init` e veja os dois serem instalados"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um módulo precisa de `hashicorp/http` e de `mycorp/http` ao mesmo tempo. Os dois têm o mesmo nome preferido. Como resolver?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dar um nome local diferente a um deles em `required_providers`",
+    "O nome local é a chave do mapa e pode ser algo como `mycorp-http`."
+   ],
+   [
+    "Dar um `alias` a um deles no bloco `provider`, com o mesmo nome",
+    "Alias cria outra configuração do mesmo provider, e não um segundo provider."
+   ],
+   [
+    "Repetir a chave `http` com os dois valores de `source` no bloco",
+    "Cada nome local precisa ser único dentro do módulo."
+   ],
+   [
+    "Declarar só um deles, pois o Terraform localiza o outro pelo tipo",
+    "Sem declaração, o segundo provider não seria identificado nem instalado."
+   ]
+  ],
+  "resolver": "O conflito é de nome, e não de configuração. Com nomes locais distintos, os recursos do provider renomeado indicam qual usar.",
+  "executar": [
+   "Declare `http = { source = \"hashicorp/http\" }`",
+   "Declare `mycorp-http = { source = \"mycorp/http\" }`",
+   "Nos blocos do segundo, use `provider = mycorp-http`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um recurso do Google Cloud tem um argumento disponível só no provider `google-beta`. O restante da configuração usa `google`. Qual é a forma adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Declarar os dois providers e usar `provider = google-beta` nesse recurso",
+    "O tipo continua com o prefixo `google_`, e o meta-argumento escolhe o provider beta."
+   ],
+   [
+    "Trocar a `source` do provider `google` para `google-beta` em toda parte",
+    "Funcionaria, mas levaria todos os recursos ao beta sem necessidade."
+   ],
+   [
+    "Declarar os dois e renomear o tipo do recurso com o prefixo `google-beta_`",
+    "O tipo não muda; os dois providers usam o mesmo prefixo `google_`."
+   ],
+   [
+    "Adicionar `alias = \"beta\"` ao provider `google`, para liberar o argumento",
+    "Um alias mantém o mesmo provider, que não tem o recurso beta."
+   ]
+  ],
+  "resolver": "São dois providers separados com os mesmos tipos. O meta-argumento `provider` limita o beta a quem precisa dele.",
+  "executar": [
+   "Declare `hashicorp/google` e `hashicorp/google-beta` em `required_providers`",
+   "Configure projeto e região nos dois blocos `provider`",
+   "Adicione `provider = google-beta` ao recurso",
+   "Rode `terraform init` e `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma configuração deve criar uma zona DNS na conta de rede e servidores na conta de produção, ambas da AWS. As credenciais iniciais podem assumir funções nas duas contas. Como fazer isso em uma só execução?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Duas configurações do provider, cada uma com seu `assume_role`",
+    "Com alias, cada recurso é criado com a identidade da conta certa."
+   ],
+   [
+    "Uma configuração do provider, com as duas funções no `assume_role`",
+    "Funções listadas em sequência seriam encadeadas, e não usadas em paralelo por conta."
+   ],
+   [
+    "Um `source` diferente em `required_providers` para cada conta",
+    "A origem identifica o plugin, que é o mesmo nas duas contas."
+   ],
+   [
+    "Um argumento `account_id` em cada recurso, com o número da conta",
+    "A conta vem das credenciais do provider, e não de um argumento comum dos recursos."
+   ]
+  ],
+  "resolver": "Conta e identidade fazem parte da configuração do provider. Duas contas pedem duas configurações, uma delas com `alias`.",
+  "executar": [
+   "No provider padrão, configure `assume_role` com o ARN da função de produção",
+   "Crie outro com `alias = \"rede\"` e a função da conta de rede",
+   "Na zona DNS, use `provider = aws.rede`",
+   "Rode `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Como o Terraform decide qual provider trata um bloco `resource \"azurerm_resource_group\" \"principal\"` sem o meta-argumento `provider`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pela primeira palavra do tipo, `azurerm`, usada como nome local",
+    "O trecho antes do primeiro sublinhado indica o nome local do provider."
+   ],
+   [
+    "Pelo nome do recurso, `principal`, procurado no arquivo de estado",
+    "O nome só identifica o recurso dentro da configuração."
+   ],
+   [
+    "Pelas credenciais de nuvem encontradas no ambiente de execução",
+    "Credenciais são lidas pelo provider depois de ele ter sido escolhido."
+   ],
+   [
+    "Pela primeira entrada escrita no bloco `required_providers`",
+    "A ordem das entradas não define um provider preferencial."
+   ]
+  ],
+  "resolver": "O prefixo do tipo é a pista. Por isso convém manter o nome local preferido, como `aws`, `azurerm` ou `google`.",
+  "executar": [
+   "Escreva o recurso com o provider declarado como `azurerm`",
+   "Rode `terraform providers` e veja o provider associado",
+   "Leia Provider Requirements em developer.hashicorp.com/terraform/language/providers/requirements"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma equipe quer usar a versão 5 de um provider em uma região e a versão 6 em outra, com dois aliases na mesma configuração. Isso é possível?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não, pois a configuração usa uma só versão de cada provider",
+    "Os aliases compartilham o mesmo plugin; versões distintas pedem configurações separadas."
+   ],
+   [
+    "Sim, definindo o argumento `version` no bloco de cada alias",
+    "`version` no bloco `provider` está obsoleto e não permite duas versões ao mesmo tempo."
+   ],
+   [
+    "Sim, repetindo o provider em `required_providers` com versões diferentes",
+    "Todas as restrições se somam e precisam ser atendidas por uma única versão."
+   ],
+   [
+    "Não, pois aliases só podem ser usados entre contas, e não entre regiões",
+    "Regiões diferentes são um dos usos mais comuns de alias."
+   ]
+  ],
+  "resolver": "Alias muda parâmetros, e não o plugin. Para versões diferentes, separe em dois módulos raiz, cada um com seu estado.",
+  "executar": [
+   "Separe as regiões em dois diretórios raiz",
+   "Defina a restrição de versão de cada um em `required_providers`",
+   "Rode `terraform init` em cada diretório"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Alguém removeu, no mesmo commit, os recursos da região oeste e o bloco `provider` com `alias = \"oeste\"` que eles usavam. O plano falha dizendo que a configuração do provider não está presente. Por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os recursos seguem no estado, e destruí-los exige esse provider",
+    "O estado lembra a configuração usada; ela precisa existir até a remoção terminar."
+   ],
+   [
+    "Um bloco `provider` não pode ser removido depois do primeiro apply",
+    "Ele pode ser removido, desde que nenhum recurso no estado dependa dele."
+   ],
+   [
+    "O arquivo de bloqueio ainda cita o alias e precisa ser regravado",
+    "O arquivo de bloqueio registra providers e versões, e não aliases."
+   ],
+   [
+    "O alias removido precisa ser substituído por outro na mesma região",
+    "Não é preciso outro alias; basta manter o atual até a destruição."
+   ]
+  ],
+  "resolver": "Apagar o bloco do recurso é um pedido de destruição, e quem destrói é o provider. A ordem certa é recursos primeiro, provider depois.",
+  "executar": [
+   "Restaure o bloco `provider` com `alias = \"oeste\"`",
+   "Rode `terraform apply` para destruir os recursos removidos",
+   "Em outro commit, remova o bloco `provider`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Como o Terraform sabe que `aws_instance.web` corresponde à máquina `i-0abc123` na conta, e não a outra parecida?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pelo estado, que associa o endereço do recurso ao ID real",
+    "Esse mapeamento entre configuração e objeto remoto é a função principal do estado."
+   ],
+   [
+    "Por uma etiqueta oculta que ele grava em cada recurso",
+    "Nem todo recurso aceita etiquetas, e o Terraform não depende delas."
+   ],
+   [
+    "Pelo nome `web`, que passa a ser o nome da máquina",
+    "O nome é um rótulo local da configuração e não é enviado ao provedor."
+   ],
+   [
+    "Pela busca de uma máquina com os mesmos argumentos",
+    "Poderia haver várias iguais; o Terraform não faz essa adivinhação."
+   ]
+  ],
+  "resolver": "Configuração e nuvem não têm uma ligação natural. O estado é o banco de dados que guarda essa correspondência.",
+  "executar": [
+   "Rode `terraform state show aws_instance.web`",
+   "Localize o atributo `id`",
+   "Compare com o ID exibido no console da nuvem"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Os blocos de um servidor e do disco ligado a ele foram apagados da configuração. Como o Terraform ainda sabe em que ordem destruí-los?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As dependências ficam gravadas como metadados no estado",
+    "O estado mantém a última relação conhecida, mesmo sem os blocos na configuração."
+   ],
+   [
+    "Os tipos de recurso têm uma ordem fixa dentro do Terraform",
+    "Uma ordem fixa seria inviável com tantos providers e tipos."
+   ],
+   [
+    "O provedor da nuvem informa a ordem ao receber o pedido",
+    "As APIs não devolvem uma ordem de remoção para o Terraform seguir."
+   ],
+   [
+    "O histórico do Git é consultado para recuperar os blocos",
+    "O Terraform não lê o histórico do repositório."
+   ]
+  ],
+  "resolver": "Sem os blocos, as referências sumiram da configuração. O que resta é o metadado de dependência guardado no estado.",
+  "executar": [
+   "Rode `terraform state pull` e procure o campo `dependencies`",
+   "Remova os blocos em um ambiente de teste",
+   "Rode `terraform apply` e observe a ordem de destruição"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Dois blocos `resource` de uma configuração acabaram associados no estado ao mesmo bucket real. Qual é a consequência?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Comportamento imprevisível, pois cada objeto deve ter um só dono",
+    "O Terraform espera relação de um para um entre instância de recurso e objeto remoto."
+   ],
+   [
+    "Maior segurança, pois um bloco funciona como reserva do outro",
+    "Não há redundância; os blocos podem disputar as configurações do mesmo objeto."
+   ],
+   [
+    "Nenhuma, pois o Terraform reúne os dois blocos em um só no plano",
+    "Os blocos não são mesclados e continuam sendo tratados à parte."
+   ],
+   [
+    "A criação de um segundo bucket, para que cada bloco tenha o seu",
+    "Como os dois já apontam para um objeto existente, nada novo é criado para separá-los."
+   ]
+  ],
+  "resolver": "Se um bloco muda ou apaga o bucket, o outro é afetado sem saber. A regra é um objeto para uma instância.",
+  "executar": [
+   "Compare os IDs com `terraform state show ENDERECO` para cada bloco",
+   "Faça uma cópia com `terraform state pull > copia.tfstate`",
+   "Remova o vínculo duplicado com `terraform state rm ENDERECO`, apague o bloco extra e rode `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um arquivo de estado local foi apagado por engano, sem cópia. Os recursos continuam na nuvem, e a configuração não mudou. O que `terraform plan` mostrará?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A criação de todos os recursos, como se nenhum existisse",
+    "Sem o estado, o Terraform não tem vínculo com os objetos já criados."
+   ],
+   [
+    "Nenhuma mudança, pois ele encontra os recursos pela API",
+    "O Terraform só consulta objetos que conhece pelo estado."
+   ],
+   [
+    "A destruição de todos os recursos, por estarem sem dono",
+    "Ele não destrói o que desconhece."
+   ],
+   [
+    "A reconstrução do estado a partir do arquivo de bloqueio",
+    "O arquivo de bloqueio só tem versões e somas de providers."
+   ]
+  ],
+  "resolver": "Perder o estado não apaga a infraestrutura, só a memória do Terraform. Aplicar esse plano causaria duplicações ou conflitos de nome.",
+  "executar": [
+   "Não execute o apply",
+   "Procure o arquivo `terraform.tfstate.backup` ou uma versão no armazenamento",
+   "Se não houver, traga os recursos de volta com blocos `import` e confira com `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Com as opções padrão e sem cache configurado, onde `terraform init` coloca os providers que baixa do registry?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em `.terraform/providers`, no diretório de trabalho",
+    "Cada diretório de trabalho recebe a própria cópia, usada pelos comandos seguintes."
+   ],
+   [
+    "Em `.terraform.lock.hcl`, junto com as versões",
+    "O arquivo de bloqueio guarda versões e somas, e não os binários."
+   ],
+   [
+    "Na mesma pasta em que o binário do Terraform está",
+    "Os plugins baixados não são gravados ao lado do executável."
+   ],
+   [
+    "Em `terraform.tfstate`, no diretório de trabalho",
+    "O estado descreve recursos gerenciados, e não contém plugins."
+   ]
+  ],
+  "resolver": "Providers são executáveis separados, instalados por projeto. Por isso clonar o repositório não basta: é preciso rodar o `init`.",
+  "executar": [
+   "Rode `terraform init` em um projeto de teste",
+   "Liste os arquivos com `find .terraform/providers -type f`",
+   "Observe no caminho o host, o namespace, o tipo, a versão e a plataforma"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um programa interno precisa ler valores produzidos pelo Terraform. O autor pensou em interpretar diretamente o arquivo `terraform.tfstate`. O que recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `terraform output -json` ou `terraform show -json`",
+    "São interfaces feitas para integração, enquanto o formato interno do estado pode mudar."
+   ],
+   [
+    "Ler o arquivo mesmo, pois o formato do estado nunca muda",
+    "O formato pode mudar entre versões, e o programa quebraria."
+   ],
+   [
+    "Ler `.terraform.lock.hcl`, que traz os mesmos valores",
+    "Esse arquivo só contém seleções de providers."
+   ],
+   [
+    "Converter o estado em HCL com o comando `terraform fmt`",
+    "O comando formata arquivos de configuração e não converte o estado."
+   ]
+  ],
+  "resolver": "O estado é JSON, mas é um detalhe interno. Para consumo externo, use as saídas em JSON da CLI.",
+  "executar": [
+   "Declare um `output` para cada valor necessário",
+   "Rode `terraform output -json > saidas.json` após o apply",
+   "Faça o programa ler `saidas.json`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Cem executores de CI devem baixar os providers de um servidor HTTPS interno, sem mudar o `source` de nenhuma configuração. O que definir no arquivo de configuração da CLI?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um `network_mirror` no bloco `provider_installation`",
+    "A CLI passa a buscar os pacotes no espelho de rede, qualquer que seja o registry de origem do provider."
+   ],
+   [
+    "Um `filesystem_mirror` com o endereço HTTPS em `path`",
+    "Esse método lê uma pasta local, e não um servidor web."
+   ],
+   [
+    "Um `plugin_cache_dir` com o endereço HTTPS do servidor",
+    "Esse argumento indica uma pasta local de cache e não muda a origem dos pacotes."
+   ],
+   [
+    "Um bloco `credentials` com o nome do servidor interno",
+    "Ele guarda o token de acesso a um host, mas não define de onde vêm os providers."
+   ]
+  ],
+  "resolver": "São duas pistas: servidor HTTPS e nenhuma mudança no código. O espelho de rede é configurado na CLI e preserva os endereços dos providers.",
+  "executar": [
+   "Gere os arquivos com `terraform providers mirror -platform=linux_amd64 ./espelho` e publique a pasta no servidor HTTPS",
+   "No `~/.terraformrc`, declare `provider_installation { network_mirror { url = \"https://ENDERECO/providers/\" } }`, com uma quebra de linha por bloco ou argumento",
+   "Rode `terraform init` em um executor e confira a origem"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Além dos IDs, o estado guarda os valores de todos os atributos de cada recurso. Segundo a documentação, para que serve esse armazenamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Como cache, para melhorar o desempenho em infraestruturas grandes",
+    "Com os valores guardados, é possível reduzir consultas às APIs quando necessário."
+   ],
+   [
+    "Como cópia de segurança, para restaurar recursos apagados na nuvem",
+    "O estado não restaura objetos; eles seriam recriados pela configuração."
+   ],
+   [
+    "Como fila, para enviar as mudanças ao provedor em outro momento",
+    "As mudanças são enviadas durante o apply, sem fila no estado."
+   ],
+   [
+    "Como contrato, para impedir que alguém altere recursos no console",
+    "O estado não bloqueia alterações externas; apenas permite detectá-las."
+   ]
+  ],
+  "resolver": "Consultar centenas de recursos pela API é lento e sujeito a limites. O cache de atributos existe por desempenho.",
+  "executar": [
+   "Rode `terraform state show ENDERECO` e veja os atributos guardados",
+   "Compare o tempo de `terraform plan` em um projeto pequeno e em um grande",
+   "Avalie dividir configurações muito grandes em estados menores"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um colega criou um bucket pelo console na mesma conta usada pelo Terraform. A configuração não menciona esse bucket. O que o próximo `terraform plan` faz com ele?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Nada, porque ele não está no estado nem na configuração",
+    "O Terraform só gerencia o que conhece; não varre a conta em busca de outros objetos."
+   ],
+   [
+    "Propõe destruí-lo, porque ele não está na configuração",
+    "A destruição só é proposta para o que está no estado e saiu da configuração."
+   ],
+   [
+    "Propõe incluí-lo na configuração, com um bloco `resource`",
+    "O plano não escreve blocos para objetos que descobre por conta própria."
+   ],
+   [
+    "Falha, porque a conta tem um recurso não gerenciado",
+    "Recursos gerenciados e não gerenciados convivem na mesma conta."
+   ]
+  ],
+  "resolver": "Compare as duas listas: configuração e estado. O bucket não está em nenhuma, portanto é invisível ao Terraform.",
+  "executar": [
+   "Rode `terraform state list` e confirme que o bucket não aparece",
+   "Rode `terraform plan` e veja que nada é proposto",
+   "Se quiser gerenciá-lo, escreva o recurso e um bloco `import`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Para montar um plano com as opções padrão, quais informações o Terraform confronta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configuração, estado e a situação real lida pelos providers",
+    "O estado diz o que consultar; a leitura atualiza os valores, que são comparados à configuração."
+   ],
+   [
+    "Configuração e estado, sem nenhuma consulta à nuvem",
+    "Por padrão, há uma atualização dos objetos conhecidos antes de comparar."
+   ],
+   [
+    "Configuração e todos os recursos existentes na conta",
+    "Só são consultados os objetos registrados no estado, e não a conta inteira."
+   ],
+   [
+    "Estado atual e estado anterior, sem usar a configuração",
+    "A configuração é o desejado; sem ela não haveria com o que comparar."
+   ]
+  ],
+  "resolver": "São três fontes: o desejado, o lembrado e o real. O estado é a ponte que permite ligar as outras duas.",
+  "executar": [
+   "Mude uma etiqueta de um recurso pelo console, em um ambiente de teste",
+   "Rode `terraform plan` e veja as mensagens `Refreshing state...`",
+   "Observe a proposta de voltar ao valor da configuração"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Depois de um apply com recursos, fontes de dados e outputs, o que fica registrado no estado? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Os resultados lidos pelas fontes de dados",
+    "As fontes de dados aparecem no estado com o modo `data`."
+   ],
+   [
+    "Os valores dos outputs do módulo raiz",
+    "É por isso que `terraform output` consegue exibi-los sem um novo plano."
+   ],
+   [
+    "O texto dos comentários dos arquivos `.tf`",
+    "Comentários existem só na configuração e não são gravados."
+   ],
+   [
+    "As versões anteriores dos arquivos `.tf`",
+    "O histórico da configuração pertence ao controle de versão."
+   ],
+   [
+    "A lista de usuários com acesso ao projeto",
+    "O estado não traz informações sobre pessoas nem permissões."
+   ]
+  ],
+  "resolver": "O estado descreve objetos e valores, e não o código-fonte nem quem o usa. Outputs e dados lidos entram nele.",
+  "executar": [
+   "Aplique uma configuração com um bloco `data` e um `output`",
+   "Rode `terraform state list` e veja o endereço que começa com `data.`",
+   "Rode `terraform output` para ler o valor registrado"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma equipe atualizou um provider da versão 5 para a 6 e aplicou. Depois, voltou a restrição para a 5, e o plano falha dizendo que um recurso é gerenciado por uma versão mais nova do provider. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O estado foi gravado em um esquema que a versão 5 não lê",
+    "O provider novo converteu os dados do recurso para um esquema mais recente, e não há conversão no sentido inverso."
+   ],
+   [
+    "O arquivo de bloqueio impede instalar uma versão menor",
+    "Nesse caso o erro surgiria no `terraform init`, e não na leitura do recurso."
+   ],
+   [
+    "O recurso foi recriado na nuvem com uma API mais recente",
+    "A mensagem trata do que está gravado no estado, e não da API usada na nuvem."
+   ],
+   [
+    "O Terraform exige sempre a versão mais nova do provider",
+    "A versão usada é a que atende às restrições, e pode ser uma antiga."
+   ]
+  ],
+  "resolver": "A mensagem compara a versão do esquema guardada no estado com a do provider em uso. A conversão só acontece para frente.",
+  "executar": [
+   "Volte a restrição para a versão 6 e rode `terraform init -upgrade`",
+   "Rode `terraform plan` e confirme que o erro sumiu",
+   "Antes da próxima troca de versão principal, guarde uma cópia com `terraform state pull > backup.tfstate`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma desenvolvedora muda apenas o rótulo de `aws_s3_bucket.logs` para `aws_s3_bucket.registros`, sem mais ajustes. Por que o plano propõe destruir um bucket e criar outro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O estado liga o objeto ao endereço antigo, que sumiu da configuração",
+    "Para o Terraform, um endereço deixou de existir e outro, sem objeto, apareceu."
+   ],
+   [
+    "O rótulo é enviado à AWS como nome do bucket, que não pode mudar",
+    "O rótulo é local; o nome real vem do argumento `bucket`."
+   ],
+   [
+    "O provider recria os recursos sempre que o arquivo `.tf` é editado",
+    "Editar o arquivo não recria nada; o que importa é a diferença calculada."
+   ],
+   [
+    "O arquivo de bloqueio guarda o rótulo e recusa qualquer outro nome",
+    "Esse arquivo só registra providers."
+   ]
+  ],
+  "resolver": "A chave do mapeamento é o endereço `TIPO.NOME`. Mudar o endereço sem avisar o Terraform quebra o vínculo com o objeto.",
+  "executar": [
+   "Crie um bloco `moved` com `from = aws_s3_bucket.logs` e `to = aws_s3_bucket.registros`, um por linha",
+   "Rode `terraform plan` e confira que nada será destruído",
+   "Rode `terraform apply` para gravar o novo endereço"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma configuração usa a fonte de dados `terraform_remote_state`, sem nenhuma entrada relacionada em `required_providers`. Por que funciona?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela pertence ao provider embutido no próprio Terraform",
+    "O endereço é `terraform.io/builtin/terraform`, e ele não precisa ser declarado."
+   ],
+   [
+    "Ela pertence ao provider `hashicorp/aws`, sempre instalado",
+    "Nenhum provider de nuvem é instalado sem ser exigido."
+   ],
+   [
+    "Ela é uma função da linguagem, escrita como um bloco",
+    "É uma fonte de dados, e não uma função."
+   ],
+   [
+    "Ela é resolvida pelo backend, sem usar nenhum provider",
+    "Toda fonte de dados pertence a um provider, inclusive essa."
+   ]
+  ],
+  "resolver": "Quase todos os providers são baixados à parte. A exceção é o embutido, que acompanha o binário.",
+  "executar": [
+   "Escreva um bloco `data \"terraform_remote_state\" \"rede\"` apontando para um estado de teste",
+   "Rode `terraform init` e veja que nada é baixado para ele",
+   "Rode `terraform providers` e localize `terraform.io/builtin/terraform`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Na saída do `terraform init`, um provider baixado do Registry público aparece como `self-signed`, com o ID de uma chave. O que isso indica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele foi assinado por um terceiro que a HashiCorp não verificou",
+    "A assinatura existe, mas a conferência da chave do autor fica por conta de quem usa o provider."
+   ],
+   [
+    "Ele foi alterado durante o download e deve ser descartado",
+    "Um pacote que não confere com as somas ou com a assinatura faz o `init` falhar."
+   ],
+   [
+    "Ele foi compilado na sua máquina, com uma chave local",
+    "O pacote veio pronto do Registry, com a assinatura de quem o publicou."
+   ],
+   [
+    "Ele foi assinado pela HashiCorp com uma chave própria",
+    "Para esses, a saída informa que o pacote é assinado pela HashiCorp."
+   ]
+  ],
+  "resolver": "Há três situações: assinado pela HashiCorp, por um parceiro verificado ou pelo próprio autor. Só na última não há cadeia de confiança da HashiCorp.",
+  "executar": [
+   "Rode `terraform init` e leia a linha `Installed` de cada provider",
+   "Compare o ID da chave com o divulgado pelo autor do provider",
+   "Versione `.terraform.lock.hcl` para fixar as somas do pacote avaliado"
+  ]
+ }
+]

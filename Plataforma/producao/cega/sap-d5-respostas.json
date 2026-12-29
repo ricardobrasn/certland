@@ -1,0 +1,202 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": "A opção D também é parcialmente defensável: a proteção contra encerramento faz a exclusão falhar, então stacks e buckets permaneceriam, embora a operação do StackSet termine com falha. Correção sugerida: acrescentar ao enunciado que a operação de remoção deve terminar sem falhas e que as contas devem sair do StackSet, ou trocar a opção D. Fonte: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-troubleshooting.html"
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "CD",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "BD",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": "Imprecisão menor no enunciado: atualizar a stack só busca o novo valor do segredo se a atualização modificar o recurso que contém a referência dinâmica. Correção sugerida: trocar por 'até alguém alterar a função no template e atualizar a stack'. A resposta D não muda. Fonte: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html"
+ },
+ "10": {
+  "r": "D",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "D",
+  "problema": ""
+ },
+ "15": {
+  "r": "AD",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "B",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "D",
+  "problema": ""
+ },
+ "21": {
+  "r": "D",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "D",
+  "problema": "O Inspector Code Security documenta integração com GitLab Self-Managed (15.0+), não com GitLab.com. Além disso, com gatilho apenas de merge request os achados aparecem só no GitLab, não no Inspector, e novas revisões de um MR aberto não disparam varredura. Correção sugerida: escrever 'GitLab Self-Managed' no enunciado e na opção D e trocar 'a cada mudança' por 'a cada merge ou push na branch padrão'. Fontes: https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments-connect-gitlab.html e https://docs.aws.amazon.com/inspector/latest/user/code-security-assessments-create-configuration.html"
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "CE",
+  "problema": ""
+ },
+ "28": {
+  "r": "A",
+  "problema": ""
+ },
+ "29": {
+  "r": "B",
+  "problema": "A opção B fica incompleta: o Transaction Search só ingere os spans enviados. Se a amostragem na origem continuar em 5%, a maioria dos pedidos seguirá sem spans; para cobrir qualquer transação é preciso elevá-la a 100%. Correção sugerida para B: 'Ativar o CloudWatch Transaction Search, enviar 100% dos spans e indexar só uma parte deles'. Fonte: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search-ingesting-spans.html"
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "D",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "C",
+  "problema": ""
+ },
+ "35": {
+  "r": "D",
+  "problema": ""
+ },
+ "36": {
+  "r": "B",
+  "problema": ""
+ },
+ "37": {
+  "r": "D",
+  "problema": ""
+ },
+ "38": {
+  "r": "C",
+  "problema": ""
+ },
+ "39": {
+  "r": "AC",
+  "problema": ""
+ },
+ "40": {
+  "r": "A",
+  "problema": ""
+ },
+ "41": {
+  "r": "AB",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "A",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "AB",
+  "problema": ""
+ }
+}

@@ -1,0 +1,536 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Quais DUAS perguntas devem ser feitas ao analisar um novo serviço pela dimensão informação e tecnologia? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Que dados e conhecimentos o serviço precisa gerenciar?",
+    "Informação e conhecimento são parte desta dimensão."
+   ],
+   [
+    "A tecnologia é compatível com a arquitetura existente?",
+    "A compatibilidade tecnológica é uma avaliação típica desta dimensão."
+   ],
+   [
+    "Quais gerentes terão autoridade para aprovar gastos?",
+    "Autoridade e papéis são de organizações e pessoas."
+   ],
+   [
+    "Quanto do serviço será entregue por outras empresas?",
+    "A participação de terceiros é de parceiros e fornecedores."
+   ],
+   [
+    "Que sequência de atividades leva da demanda ao valor?",
+    "A sequência de atividades é de fluxos de valor e processos."
+   ]
+  ],
+  "resolver": "A dimensão une dois lados: a informação que o serviço gerencia e a tecnologia que o sustenta.",
+  "executar": [
+   "Aplique as duas perguntas a um serviço da sua empresa.",
+   "Registre as respostas em uma página.",
+   "Valide o texto com arquitetura e segurança da informação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais DUAS perguntas pertencem à dimensão fluxos de valor e processos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Como as atividades são coordenadas da demanda até o valor?",
+    "A coordenação das atividades é o foco desta dimensão."
+   ],
+   [
+    "Que entradas cada processo transforma em quais saídas?",
+    "Processos transformam entradas em saídas e fazem parte desta dimensão."
+   ],
+   [
+    "Que cláusulas de saída constam no contrato do provedor?",
+    "Contratos são tema de parceiros e fornecedores."
+   ],
+   [
+    "Que habilidades faltam para a equipe do novo produto?",
+    "Habilidades são tema de organizações e pessoas."
+   ],
+   [
+    "Que nível de proteção exigem os dados armazenados?",
+    "A proteção da informação é tema de informação e tecnologia."
+   ]
+  ],
+  "resolver": "Procure o que descreve como o trabalho acontece: coordenação das atividades e transformação de entradas em saídas.",
+  "executar": [
+   "Escolha um processo e escreva seu gatilho e seu resultado.",
+   "Liste entradas, atividades e saídas.",
+   "Confira se a última saída atende a alguém."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma startup de quatro pessoas acredita que as quatro dimensões só servem a grandes corporações. Qual resposta está de acordo com o ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As dimensões são relevantes para qualquer produto ou serviço, com esforço proporcional ao contexto",
+    "As perspectivas valem para todos os casos; o que varia é a profundidade."
+   ],
+   [
+    "As dimensões passam a valer quando a empresa contrata seu primeiro fornecedor externo",
+    "As demais dimensões já existem antes de haver fornecedores."
+   ],
+   [
+    "Uma empresa pequena deve aplicar só a dimensão informação e tecnologia até formar seus departamentos",
+    "Ignorar as outras dimensões cria pontos cegos em qualquer porte."
+   ],
+   [
+    "As dimensões exigem uma área dedicada a cada uma, o que inviabiliza empresas pequenas",
+    "São perspectivas de análise, não áreas do organograma."
+   ]
+  ],
+  "resolver": "Dimensões são formas de olhar, não estruturas. Uma equipe pequena também tem pessoas, terceiros, tecnologia e fluxo de trabalho.",
+  "executar": [
+   "Reserve 30 minutos com toda a equipe.",
+   "Responda uma pergunta por dimensão sobre o produto.",
+   "Escolha uma ação para a dimensão mais frágil."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um analista propõe trabalhar a dimensão organizações e pessoas em janeiro, concluir, e só então iniciar parceiros e fornecedores, e assim por diante. Qual é o problema dessa proposta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela trata as dimensões como fases, quando são perspectivas inter-relacionadas",
+    "As dimensões devem ser consideradas juntas, pois mudanças em uma afetam as outras."
+   ],
+   [
+    "Ela começa pela dimensão errada, pois a tecnologia deve sempre ser tratada primeiro",
+    "Não há ordem obrigatória entre as dimensões."
+   ],
+   [
+    "Ela inclui parceiros e fornecedores, que são um fator externo de PESTLE",
+    "Parceiros e fornecedores formam uma das quatro dimensões."
+   ],
+   [
+    "Ela dispensa a aprovação de um auditor externo ao fim de cada dimensão",
+    "O ITIL não exige auditoria para trabalhar as dimensões."
+   ]
+  ],
+  "resolver": "Os termos 'concluir' e 'só então' indicam sequência. As dimensões não são etapas; são visões simultâneas do mesmo produto ou serviço.",
+  "executar": [
+   "Troque o cronograma por dimensão por entregas pequenas.",
+   "Avalie em cada entrega o efeito nas quatro dimensões.",
+   "Revise a avaliação ao fim de cada entrega."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Ao decidir quanto recorrer a fornecedores, qual conjunto de aspectos uma organização costuma considerar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Foco estratégico, custo, escassez de recursos e experiência no assunto",
+    "São fatores que influenciam a estratégia de uso de fornecedores."
+   ],
+   [
+    "Número de chamados, cor da marca, idioma do site e idade do sistema",
+    "São dados soltos que não sustentam a decisão de terceirizar."
+   ],
+   [
+    "Quantidade de princípios orientadores já adotados por cada fornecedor",
+    "Os princípios orientam a própria organização; não medem fornecedores."
+   ],
+   [
+    "Ordem das atividades do ciclo de vida e duração fixa de cada uma delas",
+    "O ciclo de vida não é linear nem define uso de fornecedores."
+   ]
+  ],
+  "resolver": "A decisão de usar terceiros depende de estratégia, custo, capacidade própria e especialização, não de características acessórias.",
+  "executar": [
+   "Escolha uma atividade candidata à terceirização.",
+   "Dê nota a foco estratégico, custo, recursos e experiência.",
+   "Registre a decisão e o motivo para revisão futura."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa avalia uma ferramenta de IA para resumir chamados. Pela dimensão informação e tecnologia, qual verificação é a mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Se a qualidade dos dados e as regras de confidencialidade permitem o uso pretendido",
+    "Qualidade, segurança e adequação da informação são avaliadas nesta dimensão."
+   ],
+   [
+    "Se os supervisores aceitarão mudar a forma de distribuir as tarefas entre os turnos",
+    "É tema de cultura e organização do trabalho, em organizações e pessoas."
+   ],
+   [
+    "Se o contrato permite encerrar a relação com o fabricante sem multa excessiva",
+    "É tema contratual, em parceiros e fornecedores."
+   ],
+   [
+    "Se a etapa de revisão deve ocorrer antes ou depois do encerramento do chamado",
+    "É tema de sequência de trabalho, em fluxos de valor e processos."
+   ]
+  ],
+  "resolver": "Todas as perguntas são úteis, mas a questão pede uma dimensão específica. Dados e confidencialidade pertencem a informação e tecnologia.",
+  "executar": [
+   "Selecione uma amostra de chamados e avalie a qualidade do texto.",
+   "Identifique dados pessoais presentes nos registros.",
+   "Defina o que a ferramenta pode ou não receber."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Duas empresas se fundiram. Os sistemas foram unificados e os contratos revistos, mas as equipes evitam colaborar e escondem informações umas das outras. Qual ação trata a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trabalhar cultura, comunicação e objetivos comuns com apoio da liderança",
+    "Cultura e colaboração pertencem a organizações e pessoas, a dimensão com problema."
+   ],
+   [
+    "Instalar uma plataforma de mensagens com mais recursos de compartilhamento",
+    "Uma ferramenta não muda por si a falta de confiança entre equipes."
+   ],
+   [
+    "Contratar uma consultoria para assumir as tarefas das duas equipes",
+    "Transferir o trabalho evita a causa e cria uma dependência nova."
+   ],
+   [
+    "Acrescentar uma etapa de aprovação sempre que uma equipe pedir dados",
+    "Mais controle aumentaria a barreira entre as equipes."
+   ]
+  ],
+  "resolver": "Sistemas e contratos já foram tratados. O que resta é comportamento coletivo: cultura, confiança e liderança.",
+  "executar": [
+   "Reúna as lideranças e definam um objetivo comum mensurável.",
+   "Forme um grupo misto para entregar algo pequeno.",
+   "Divulgue o resultado e repita com outro grupo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Por que as quatro dimensões são descritas como fatores internos em relação aos fatores PESTLE?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Porque a organização consegue moldá-las, enquanto os fatores PESTLE vêm do ambiente",
+    "A organização age sobre suas dimensões e se adapta ao que vem de fora."
+   ],
+   [
+    "Porque elas são confidenciais, enquanto os fatores PESTLE são publicados pelo governo",
+    "O critério não é sigilo nem fonte de publicação."
+   ],
+   [
+    "Porque elas se aplicam só a funcionários, enquanto PESTLE se aplica só a clientes",
+    "Dimensões incluem parceiros e tecnologia; PESTLE não trata só de clientes."
+   ],
+   [
+    "Porque elas mudam uma vez por ano, enquanto os fatores PESTLE são permanentes",
+    "Ambos podem mudar a qualquer momento."
+   ]
+  ],
+  "resolver": "A diferença está no controle: a organização estrutura equipes, relações, tecnologia e fluxos, mas não determina leis, clima ou economia.",
+  "executar": [
+   "Escolha um fator PESTLE atual do seu setor.",
+   "Escreva o que a organização não controla nele.",
+   "Liste as mudanças internas possíveis em cada dimensão."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais DUAS alternativas associam corretamente o fato à categoria de PESTLE? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Alta da inflação no país: fator econômico",
+    "Inflação é condição econômica do ambiente."
+   ],
+   [
+    "Mais famílias optando pelo ensino a distância: fator social",
+    "Mudança de hábitos da população é fator social."
+   ],
+   [
+    "Nova lei trabalhista em vigor: fator tecnológico",
+    "Uma lei em vigor é fator legal."
+   ],
+   [
+    "Enchentes mais frequentes: fator político",
+    "Eventos climáticos são fator ambiental."
+   ],
+   [
+    "Surgimento de redes móveis mais rápidas: fator legal",
+    "Avanço técnico do mercado é fator tecnológico."
+   ]
+  ],
+  "resolver": "Ligue a causa à categoria: preços à economia, hábitos à sociedade, lei ao legal, clima ao ambiental e inovação ao tecnológico.",
+  "executar": [
+   "Recolha cinco notícias da semana sobre seu setor.",
+   "Classifique cada uma em PESTLE.",
+   "Compare sua classificação com a de um colega."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Qual destes itens NÃO corresponde a uma categoria da análise PESTLE?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Fornecedores contratados",
+    "Fornecedores são tratados na dimensão parceiros e fornecedores."
+   ],
+   [
+    "Fatores ambientais e climáticos",
+    "Correspondem à letra E final (environmental)."
+   ],
+   [
+    "Fatores econômicos",
+    "Correspondem à primeira letra E (economic)."
+   ],
+   [
+    "Fatores políticos",
+    "Correspondem à letra P (political)."
+   ]
+  ],
+  "resolver": "PESTLE reúne fatores políticos, econômicos, sociais, tecnológicos, legais e ambientais. Fornecedor contratado é relação da própria organização.",
+  "executar": [
+   "Escreva as seis letras e o significado em português.",
+   "Acrescente um exemplo próprio a cada uma.",
+   "Refaça a lista de memória no dia seguinte."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um serviço financeiro foi lançado com apoio de bons parceiros, tecnologia adequada e fluxo simples. Um mês depois, as filas crescem porque há poucos atendentes para a demanda. Qual aspecto foi subestimado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Capacidade da força de trabalho, em organizações e pessoas",
+    "Quantidade e competência das pessoas fazem parte desta dimensão."
+   ],
+   [
+    "Desenho e ordem das atividades, em fluxos de valor e processos",
+    "O enunciado diz que o fluxo é simples; faltam pessoas para executá-lo."
+   ],
+   [
+    "Acordos com terceiros, em parceiros e fornecedores",
+    "O enunciado afirma que os parceiros atendem bem."
+   ],
+   [
+    "Desempenho da plataforma, em informação e tecnologia",
+    "O enunciado afirma que a tecnologia é adequada."
+   ]
+  ],
+  "resolver": "Ter pessoas em número suficiente e com a competência certa é parte de organizações e pessoas. As outras dimensões foram descartadas pelo texto.",
+  "executar": [
+   "Estime a demanda por hora e o tempo médio de atendimento.",
+   "Calcule quantas pessoas são necessárias nos picos.",
+   "Compare com a escala atual e ajuste."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um gerente pergunta se deve dedicar 25% do orçamento a cada dimensão para ficar 'equilibrado'. Qual é a melhor resposta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não; todas devem ser consideradas, mas o investimento depende das necessidades do caso",
+    "Equilíbrio significa não negligenciar nenhuma, e não gastar igualmente."
+   ],
+   [
+    "Sim; a divisão igual impede que uma dimensão influencie o desempenho das outras",
+    "As dimensões sempre se influenciam, qualquer que seja o gasto."
+   ],
+   [
+    "Não; o orçamento deve ir todo para a dimensão que apresentar o maior custo mensal",
+    "Concentrar tudo em uma dimensão contraria a visão holística."
+   ],
+   [
+    "Sim; o ITIL fixa percentuais mínimos de investimento para cada uma das dimensões",
+    "O ITIL não define percentuais de investimento."
+   ]
+  ],
+  "resolver": "A abordagem holística exige avaliar todas as dimensões, mas o esforço em cada uma varia conforme o produto, o serviço e o contexto.",
+  "executar": [
+   "Avalie a situação de cada dimensão em uma escala simples.",
+   "Invista primeiro no que mais limita o resultado.",
+   "Reavalie depois de cada melhoria."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Em uma reunião, quatro propostas foram feitas para melhorar um serviço. Qual delas atua diretamente na dimensão informação e tecnologia?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Automatizar a coleta de métricas e centralizá-las em um painel",
+    "Ferramentas e informação para gerenciar o serviço são desta dimensão."
+   ],
+   [
+    "Criar um programa de mentoria entre analistas novos e antigos",
+    "Desenvolver pessoas é de organizações e pessoas."
+   ],
+   [
+    "Rever a política de seleção de empresas prestadoras de suporte",
+    "Escolher terceiros é de parceiros e fornecedores."
+   ],
+   [
+    "Reduzir de cinco para duas as etapas de aprovação do pedido",
+    "Mudar etapas é de fluxos de valor e processos."
+   ]
+  ],
+  "resolver": "Painel, coleta automática e métricas envolvem tecnologia e informação usadas para gerenciar o serviço.",
+  "executar": [
+   "Liste as métricas que hoje são copiadas à mão.",
+   "Escolha a que consome mais tempo.",
+   "Automatize a coleta e confira os valores por uma semana."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O que a dimensão informação e tecnologia abrange no ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As tecnologias dos serviços e as que apoiam sua gestão, além de informação e conhecimento",
+    "Abrange tanto o que compõe os serviços quanto o que ajuda a gerenciá-los."
+   ],
+   [
+    "Somente os servidores e redes que ficam nas instalações físicas da própria organização",
+    "Inclui aplicações, nuvem, dados e conhecimento, sem limite de local."
+   ],
+   [
+    "Somente os dados pessoais de clientes e as obrigações legais ligadas à sua proteção",
+    "Dados pessoais são só uma parte da informação tratada."
+   ],
+   [
+    "As empresas de tecnologia contratadas e os acordos comerciais firmados com cada uma delas",
+    "Empresas contratadas e acordos são de parceiros e fornecedores."
+   ]
+  ],
+  "resolver": "A dimensão tem dois lados, informação e tecnologia, e dois usos: dentro dos serviços e no apoio à gestão deles.",
+  "executar": [
+   "Liste tecnologias que o cliente usa no seu serviço.",
+   "Liste as que só a equipe usa para gerenciar o serviço.",
+   "Acrescente as bases de conhecimento envolvidas."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Qual é o principal risco de projetar um serviço olhando apenas para fluxos de valor e processos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ter etapas eficientes no papel sem pessoas, tecnologia ou parceiros que as sustentem",
+    "As dimensões não consideradas podem inviabilizar um fluxo bem desenhado."
+   ],
+   [
+    "Perder o direito de usar as práticas de gestão do ITIL nas demais áreas da empresa",
+    "O ITIL não prevê perda de direito de uso das práticas."
+   ],
+   [
+    "Transformar automaticamente os fatores externos em responsabilidade do fornecedor",
+    "Fatores externos continuam sendo tratados pela organização."
+   ],
+   [
+    "Ficar impedido de melhorar o serviço até que termine o ciclo de vida do produto atual",
+    "A melhoria pode ocorrer a qualquer momento."
+   ]
+  ],
+  "resolver": "Um fluxo depende de quem o executa, das ferramentas e dos terceiros. Ignorá-los gera um serviço inadequado ao propósito.",
+  "executar": [
+   "Pegue um fluxo já desenhado.",
+   "Anote, em cada etapa, pessoa, sistema e terceiro necessários.",
+   "Marque as etapas em que algum deles não está garantido."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma clínica passa de atendimento presencial para teleconsulta. Qual plano demonstra melhor a abordagem holística das quatro dimensões?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Treinar médicos, rever contratos, escolher a plataforma e redesenhar o fluxo de consulta",
+    "Cobre pessoas, parceiros, tecnologia e fluxo de trabalho de forma coordenada."
+   ],
+   [
+    "Escolher a plataforma, testar a plataforma, atualizar a plataforma e medir seus acessos",
+    "Todas as ações ficam na dimensão informação e tecnologia."
+   ],
+   [
+    "Consultar a lei, estudar a economia, observar a concorrência e acompanhar o clima",
+    "São análises do ambiente externo, sem ação nas dimensões."
+   ],
+   [
+    "Contratar um provedor, negociar multa, definir prazos e delegar a ele todo o restante",
+    "Concentra tudo em parceiros e fornecedores e abandona as demais."
+   ]
+  ],
+  "resolver": "Verifique se o plano contém uma ação para cada dimensão. Só um deles cobre pessoas, contratos, plataforma e fluxo.",
+  "executar": [
+   "Escreva as quatro dimensões como títulos do plano.",
+   "Preencha ao menos uma ação em cada título.",
+   "Aponte as dependências entre as ações."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma estatal mantém estrutura rígida, com muitas camadas de decisão. Os produtos digitais exigem respostas em horas, mas cada escolha sobe cinco níveis hierárquicos. Que ajuste é coerente com a dimensão organizações e pessoas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rever estrutura e autoridade para decidir mais perto do trabalho",
+    "Estrutura formal e sistema de autoridade fazem parte desta dimensão."
+   ],
+   [
+    "Comprar computadores mais rápidos para os cinco níveis de chefia",
+    "Equipamento não reduz as camadas de decisão."
+   ],
+   [
+    "Pedir ao fornecedor que assuma as decisões sobre o produto",
+    "Transfere a responsabilidade em vez de ajustar a estrutura."
+   ],
+   [
+    "Publicar os prazos de resposta no site para informar clientes",
+    "Comunicar o prazo não muda a forma de decidir."
+   ]
+  ],
+  "resolver": "O obstáculo é a estrutura de autoridade. A dimensão organizações e pessoas trata justamente de estruturas alinhadas ao modo de operar.",
+  "executar": [
+   "Liste as decisões mais frequentes sobre o produto.",
+   "Defina quais podem ser tomadas pela equipe e com que limite.",
+   "Acompanhe tempo de decisão e problemas ocorridos."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Complete a frase: 'A dimensão ______ trata das relações com outras organizações envolvidas no desenvolvimento, na entrega, no suporte ou na melhoria de produtos e serviços.'",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "parceiros e fornecedores",
+    "Trata das relações e dos acordos com outras organizações."
+   ],
+   [
+    "organizações e pessoas",
+    "Trata da própria organização, com estrutura, papéis e cultura."
+   ],
+   [
+    "informação e tecnologia",
+    "Trata de informação, conhecimento e tecnologias."
+   ],
+   [
+    "fluxos de valor e processos",
+    "Trata de como as atividades são organizadas e coordenadas."
+   ]
+  ],
+  "resolver": "Cuidado com a palavra 'organizações': a frase fala de OUTRAS organizações, o que remete a parceiros e fornecedores.",
+  "executar": [
+   "Desenhe sua organização no centro de uma folha.",
+   "Ligue a ela as demais organizações que participam do serviço.",
+   "Escreva em cada ligação o tipo de relação: compra pontual, contrato ou parceria."
+  ]
+ }
+]

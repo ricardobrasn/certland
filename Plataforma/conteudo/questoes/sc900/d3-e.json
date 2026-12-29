@@ -1,0 +1,864 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "A equipe de TI suspeita que funcionários usam aplicativos de nuvem sem aprovação. Qual produto ajuda a descobrir essa TI invisível (shadow IT)?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Defender para Aplicativos de Nuvem",
+    "Certa: identifica os aplicativos em uso e atribui uma avaliação de risco."
+   ],
+   [
+    "Defender para Identidade",
+    "Monitora sinais de identidade, não o catálogo de aplicativos usados."
+   ],
+   [
+    "Azure Key Vault",
+    "Guarda segredos e não analisa o uso de aplicativos."
+   ],
+   [
+    "Azure DDoS Protection",
+    "Mitiga ataques de negação de serviço."
+   ]
+  ],
+  "resolver": "Descobrir aplicativos SaaS não aprovados é a função clássica de um CASB.",
+  "executar": [
+   "No portal do Defender, abra Aplicativos de nuvem > Cloud Discovery.",
+   "Carregue um log de firewall de exemplo e veja o relatório."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O Defender para Aplicativos de Nuvem inclui funções de um CASB. O que faz um CASB?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Intermedeia e controla o uso de serviços de nuvem",
+    "Certa: atua entre usuários e provedores, com visibilidade e políticas."
+   ],
+   [
+    "Distribui requisições entre servidores web",
+    "Isso é um balanceador de carga."
+   ],
+   [
+    "Gera chaves criptográficas em hardware dedicado",
+    "Isso é um módulo de segurança de hardware."
+   ],
+   [
+    "Converte nomes de domínio em endereços IP",
+    "Isso é o serviço DNS."
+   ]
+  ],
+  "resolver": "CASB é o agente de segurança de acesso à nuvem, um ponto de controle entre pessoas e aplicativos.",
+  "executar": [
+   "Leia learn.microsoft.com/defender-cloud-apps/what-is-defender-for-cloud-apps.",
+   "Identifique os pilares além das funções de CASB."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Usuários em computadores pessoais podem abrir documentos em um aplicativo SaaS, mas não baixá-los. Qual recurso do Defender para Aplicativos de Nuvem aplica isso durante a sessão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Controle de aplicativos por acesso condicional",
+    "Certa: monitora e restringe ações da sessão em tempo real."
+   ],
+   [
+    "Descoberta de aplicativos por logs de firewall",
+    "Mostra o que é usado, sem controlar downloads."
+   ],
+   [
+    "Catálogo de aplicativos com avaliação de risco",
+    "Informa sobre aplicativos, mas não age na sessão."
+   ],
+   [
+    "Recomendações de postura de SaaS",
+    "Tratam da configuração do aplicativo, não da sessão do usuário."
+   ]
+  ],
+  "resolver": "Permitir ver e bloquear download é controle de sessão, integrado ao Acesso Condicional do Microsoft Entra.",
+  "executar": [
+   "No Microsoft Entra, crie uma política de Acesso Condicional com controle de sessão.",
+   "No portal do Defender, crie uma política de sessão que bloqueie downloads."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Como o Defender para Aplicativos de Nuvem obtém visibilidade direta de arquivos e atividades em um serviço como Salesforce ou Google Workspace?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Por conectores que usam as APIs do aplicativo",
+    "Certa: o conector dá visibilidade e controle por meio das APIs do provedor."
+   ],
+   [
+    "Por sensores instalados em controladores de domínio",
+    "Esses sensores pertencem ao Defender para Identidade."
+   ],
+   [
+    "Por um Azure Bastion na rede do provedor",
+    "O Bastion só dá acesso a VMs do Azure."
+   ],
+   [
+    "Por cópias diárias enviadas em mídia física",
+    "A integração é feita em nuvem, por API."
+   ]
+  ],
+  "resolver": "Conector de aplicativo é igual a integração por API com o provedor SaaS.",
+  "executar": [
+   "No portal do Defender, abra Configurações > Aplicativos de nuvem > Conectores de aplicativos.",
+   "Veja a lista de aplicativos que podem ser conectados."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um aplicativo OAuth criado por terceiros recebeu permissão para ler todas as caixas de correio. Qual recurso do Defender para Aplicativos de Nuvem ajuda a monitorar esse risco?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Governança de aplicativos",
+    "Certa: monitora aplicativos OAuth, suas permissões e seu comportamento."
+   ],
+   [
+    "Descoberta de dispositivos",
+    "Localiza dispositivos na rede e pertence à proteção de pontos de extremidade."
+   ],
+   [
+    "Anexos Seguros",
+    "Analisa arquivos em e-mail e colaboração."
+   ],
+   [
+    "Acesso just-in-time à VM",
+    "Controla portas de gerenciamento de máquinas."
+   ]
+  ],
+  "resolver": "Aplicativo com permissão para acessar dados de outro aplicativo é proteção entre aplicativos, tratada pela governança de aplicativos.",
+  "executar": [
+   "No portal do Defender, abra Aplicativos de nuvem > Governança de aplicativos.",
+   "Filtre por aplicativos com privilégios altos ou sem uso."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas capacidades pertencem ao Defender para Aplicativos de Nuvem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Avaliar o risco dos aplicativos descobertos",
+    "Certa: o catálogo classifica aplicativos por vários indicadores de risco."
+   ],
+   [
+    "Recomendar melhorias na configuração de aplicativos SaaS",
+    "Certa: é a gestão da postura de segurança de SaaS (SSPM)."
+   ],
+   [
+    "Distribuir correções do Windows para os computadores",
+    "Isso é feito por ferramentas de atualização, como o Intune."
+   ],
+   [
+    "Filtrar portas TCP entre sub-redes do Azure",
+    "Isso é feito por NSGs."
+   ],
+   [
+    "Hospedar máquinas virtuais em rede isolada",
+    "O produto não hospeda cargas de trabalho."
+   ]
+  ],
+  "resolver": "O produto reúne CASB, postura de SaaS, proteção contra ameaças e proteção entre aplicativos.",
+  "executar": [
+   "Abra o catálogo de aplicativos de nuvem no portal do Defender.",
+   "Escolha um aplicativo e veja os indicadores de risco."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A organização decide que um aplicativo descoberto não deve mais ser usado. Qual ação do Defender para Aplicativos de Nuvem marca essa decisão e, integrada ao Defender para Ponto de Extremidade, permite bloquear o acesso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Marcar o aplicativo como não sancionado",
+    "Certa: a marca sinaliza a proibição e pode levar ao bloqueio nos dispositivos."
+   ],
+   [
+    "Marcar o aplicativo como sancionado",
+    "Indica justamente que o uso foi aprovado."
+   ],
+   [
+    "Atribuir uma marca de serviço ao aplicativo",
+    "Marcas de serviço são usadas em regras de rede do Azure."
+   ],
+   [
+    "Criar uma lista de observação no Sentinel",
+    "Ajuda em consultas, mas não proíbe o aplicativo."
+   ]
+  ],
+  "resolver": "Sancionado é aprovado; não sancionado é proibido.",
+  "executar": [
+   "Em Cloud Discovery, abra a lista de aplicativos descobertos.",
+   "No menu do aplicativo, escolha a marca Não sancionado."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa mantém o Active Directory local e quer detectar técnicas como Pass-the-Ticket e Golden Ticket. Qual produto usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Defender para Identidade",
+    "Certa: usa sinais do Active Directory para detectar ataques a identidades."
+   ],
+   [
+    "Defender para Office 365",
+    "Trata de e-mail e colaboração."
+   ],
+   [
+    "Azure Web Application Firewall",
+    "Protege aplicações web contra explorações HTTP."
+   ],
+   [
+    "Defender para Armazenamento",
+    "Protege contas de armazenamento do Azure."
+   ]
+  ],
+  "resolver": "Ataques a tíquetes Kerberos acontecem no Active Directory, o foco do Defender para Identidade.",
+  "executar": [
+   "Leia a lista de alertas do Defender for Identity no Microsoft Learn.",
+   "Localize os alertas de movimento lateral e de domínio do AD."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Como o Defender para Identidade coleta sinais do Active Directory local?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Com sensores leves em servidores como controladores de domínio",
+    "Certa: os sensores capturam tráfego e eventos e enviam só o necessário à nuvem."
+   ],
+   [
+    "Com um agente em cada celular dos funcionários",
+    "Dispositivos móveis são protegidos pelo Defender para Ponto de Extremidade."
+   ],
+   [
+    "Com a cópia manual dos logs em uma pasta compartilhada",
+    "A coleta é automática."
+   ],
+   [
+    "Com a troca do Active Directory local pelo Microsoft Entra ID em nuvem",
+    "O diretório local é mantido e monitorado."
+   ]
+  ],
+  "resolver": "Sensor na infraestrutura de identidade, análise na nuvem.",
+  "executar": [
+   "No portal do Defender, abra Configurações > Identidades > Sensores.",
+   "Veja os requisitos para instalar um sensor em um controlador de domínio."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe criou no Active Directory uma conta-isca, que ninguém deveria usar, e quer um alerta se alguém tentar entrar com ela. O que deve configurar no Defender para Identidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A marca Honeytoken na conta",
+    "Certa: qualquer entrada com uma conta marcada como honeytoken gera um alerta."
+   ],
+   [
+    "A marca Exchange Server na conta",
+    "Identifica servidores Exchange, e não contas usadas como armadilha."
+   ],
+   [
+    "Uma exclusão de detecção para a conta",
+    "Teria o efeito contrário: reduziria os alertas sobre ela."
+   ],
+   [
+    "Uma política de Anexos Seguros para a conta",
+    "É recurso do Defender para Office 365 e trata de arquivos."
+   ]
+  ],
+  "resolver": "Conta-isca que dispara alerta ao ser usada é a definição de honeytoken.",
+  "executar": [
+   "Leia learn.microsoft.com/defender-for-identity/entity-tags.",
+   "No portal do Defender, abra Configurações > Identidades > Marcas de entidade > Honeytoken.",
+   "Em laboratório, marque uma conta inativa e tente entrar com ela."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Em que o Defender para Identidade difere do Microsoft Entra ID Protection?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usa sinais do AD local; o Entra ID Protection avalia risco no Entra ID",
+    "Certa: um se destaca no ambiente local e o outro nos logons em nuvem."
+   ],
+   [
+    "Protege caixas de correio; o Entra ID Protection protege contêineres",
+    "Nenhuma das descrições está correta."
+   ],
+   [
+    "Substitui o Entra ID; o Entra ID Protection substitui o AD local",
+    "Nenhum deles substitui um serviço de diretório."
+   ],
+   [
+    "É só outro nome comercial para o mesmo produto de identidade",
+    "São produtos distintos, que se complementam."
+   ]
+  ],
+  "resolver": "Guarde a origem do sinal: Active Directory local para um, logons e usuários do Entra ID para o outro.",
+  "executar": [
+   "Compare as visões gerais dos dois produtos no Microsoft Learn.",
+   "Liste uma detecção típica de cada um."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas situações o Defender para Identidade pode detectar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Reconhecimento de usuários e grupos do domínio",
+    "Certa: a enumeração de contas é uma fase inicial típica."
+   ],
+   [
+    "Tentativas de força bruta contra credenciais",
+    "Certa: falhas repetidas de autenticação indicam credencial sob ataque."
+   ],
+   [
+    "Injeção de SQL em um site público",
+    "É tratada pelo Web Application Firewall."
+   ],
+   [
+    "Imagem de contêiner com falha conhecida",
+    "É tratada pelo Defender para Contêineres."
+   ],
+   [
+    "Documento sem rótulo de confidencialidade",
+    "É assunto do Microsoft Purview."
+   ]
+  ],
+  "resolver": "As detecções seguem as fases do ataque a identidades: reconhecimento, credenciais, movimento lateral e domínio.",
+  "executar": [
+   "Leia a tabela de estágios de ataque na visão geral do Defender for Identity.",
+   "Associe cada alerta a um estágio."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Além de alertas, o Defender para Identidade aponta configurações fracas do Active Directory. Onde essas avaliações de postura aparecem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Na Classificação de Segurança da Microsoft (Secure Score)",
+    "Certa: as avaliações de identidade aparecem ali como ações recomendadas."
+   ],
+   [
+    "No Portal de Confiança do Serviço",
+    "Publica relatórios de auditoria da Microsoft."
+   ],
+   [
+    "No painel de custos da assinatura",
+    "Mostra gastos, não postura de identidade."
+   ],
+   [
+    "Na lista de regras do Azure Firewall",
+    "Contém regras de tráfego de rede."
+   ]
+  ],
+  "resolver": "Postura de identidade é medida e recomendada na classificação de segurança.",
+  "executar": [
+   "No portal do Defender, abra Gerenciamento de exposição > Classificação de segurança.",
+   "Filtre as ações recomendadas pela categoria Identidade."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe precisa saber quais dispositivos têm software com falhas conhecidas e o que corrigir primeiro. Qual produto é focado nisso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerenciamento de Vulnerabilidades do Microsoft Defender",
+    "Certa: faz inventário, avalia falhas e prioriza a correção por risco."
+   ],
+   [
+    "Treinamento de simulação de ataque",
+    "Trata do comportamento das pessoas diante de phishing."
+   ],
+   [
+    "Microsoft Defender para Identidade",
+    "Concentra-se em ataques contra identidades."
+   ],
+   [
+    "Azure Web Application Firewall",
+    "Bloqueia explorações HTTP, sem inventariar dispositivos."
+   ]
+  ],
+  "resolver": "Descobrir, priorizar e corrigir falhas em dispositivos é gestão de vulnerabilidades.",
+  "executar": [
+   "No portal do Defender, abra a área de gerenciamento de vulnerabilidades.",
+   "Veja as recomendações ordenadas por impacto na exposição."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Como o Gerenciamento de Vulnerabilidades do Microsoft Defender decide o que corrigir primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Combina ameaças ativas, chance de violação e valor do ativo",
+    "Certa: a priorização é baseada em risco, não só na nota técnica da falha."
+   ],
+   [
+    "Segue a ordem alfabética do nome do software afetado em cada dispositivo",
+    "A ordem alfabética não reflete risco."
+   ],
+   [
+    "Escolhe sempre a falha publicada há mais tempo",
+    "A idade da falha não é o critério principal."
+   ],
+   [
+    "Usa apenas a quantidade de usuários do dispositivo",
+    "Um único fator não representa o risco real."
+   ]
+  ],
+  "resolver": "Priorização por risco considera contexto: a falha está sendo explorada? O ativo é importante?",
+  "executar": [
+   "Abra uma recomendação de segurança no portal do Defender.",
+   "Veja os indicadores de ameaça e os dispositivos expostos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Ao encontrar um programa vulnerável em 200 computadores, como o Gerenciamento de Vulnerabilidades do Defender aproxima a segurança da equipe de TI?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Permite pedir a correção à TI e acompanhar o andamento",
+    "Certa: a solicitação de correção pode gerar uma tarefa no Intune."
+   ],
+   [
+    "Desliga todos os computadores até que sejam atualizados",
+    "O produto não desliga dispositivos em massa."
+   ],
+   [
+    "Reescreve o código do programa para eliminar a falha",
+    "A correção vem do fabricante do software."
+   ],
+   [
+    "Transfere os dados dos computadores para outra região",
+    "Mover dados não elimina a vulnerabilidade."
+   ]
+  ],
+  "resolver": "O ciclo só se fecha com a correção feita e acompanhada, em geral por outra equipe.",
+  "executar": [
+   "Em uma recomendação, escolha Solicitar correção.",
+   "Defina prazo e acompanhe na página Correção."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas capacidades fazem parte do Gerenciamento de Vulnerabilidades do Microsoft Defender? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Inventário de software dos dispositivos",
+    "Certa: lista os programas e as fraquezas associadas."
+   ],
+   [
+    "Avaliação da configuração de segurança",
+    "Certa: aponta configurações inseguras, além de falhas de software."
+   ],
+   [
+    "Mitigação de ataques volumétricos de rede",
+    "É função do Azure DDoS Protection."
+   ],
+   [
+    "Criação de contas de usuário no diretório",
+    "É função do Microsoft Entra ID."
+   ],
+   [
+    "Descoberta de documentos para litígio",
+    "É função do eDiscovery do Purview."
+   ]
+  ],
+  "resolver": "Vulnerabilidade aqui inclui software desatualizado e configuração incorreta.",
+  "executar": [
+   "Abra Inventários e escolha a guia Software.",
+   "Selecione um programa e veja as fraquezas e os dispositivos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um analista precisa ler um relatório de especialistas da Microsoft sobre um grupo de ataque em atividade e saber se a organização foi afetada. O que abrir no portal do Defender?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Análise de ameaças (threat analytics)",
+    "Certa: traz relatórios de pesquisadores e mostra o impacto no próprio ambiente."
+   ],
+   [
+    "Página de envios",
+    "Serve para mandar itens à Microsoft para análise."
+   ],
+   [
+    "Configuração de grupos de dispositivos",
+    "Organiza dispositivos e permissões."
+   ],
+   [
+    "Quarentena de e-mails",
+    "Guarda mensagens retidas para revisão."
+   ]
+  ],
+  "resolver": "Relatório de especialistas ligado aos ativos da organização é a análise de ameaças.",
+  "executar": [
+   "No portal do Defender, abra Inteligência contra ameaças > Análise de ameaças.",
+   "Escolha um relatório e veja as guias de incidentes e ativos afetados."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais dois tipos de informação a inteligência contra ameaças da Microsoft oferece às equipes de segurança? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Perfis de grupos de ataque e suas técnicas",
+    "Certa: ajudam a entender quem ataca e como age."
+   ],
+   [
+    "Indicadores, como IPs e domínios maliciosos",
+    "Certa: podem ser comparados com os eventos do ambiente."
+   ],
+   [
+    "Senhas temporárias para acesso de emergência",
+    "É assunto de gestão de identidades."
+   ],
+   [
+    "Cópias de segurança dos dados em outra região",
+    "É assunto de continuidade de negócios."
+   ],
+   [
+    "Garantia contratual de que nenhum ataque terá sucesso",
+    "Nenhuma inteligência oferece essa garantia."
+   ]
+  ],
+  "resolver": "Inteligência é informação com contexto para decidir melhor em detecção, investigação e prevenção.",
+  "executar": [
+   "Abra um relatório de agente de ameaça no portal do Defender.",
+   "Anote as técnicas usadas e as recomendações de mitigação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um endereço IP suspeito aparece em um log. Em que tipo de informação ele se transforma quando é associado a uma campanha maliciosa conhecida?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Indicador de comprometimento",
+    "Certa: é uma evidência observável ligada a atividade maliciosa."
+   ],
+   [
+    "Rótulo de confidencialidade",
+    "Classifica a sensibilidade de um documento."
+   ],
+   [
+    "Controle de segurança",
+    "É uma medida de proteção, não uma evidência de ataque."
+   ],
+   [
+    "Política de retenção",
+    "Define por quanto tempo guardar dados."
+   ]
+  ],
+  "resolver": "IPs, domínios e hashes ligados a ataques são indicadores (IOCs) e alimentam detecções.",
+  "executar": [
+   "No portal do Defender, pesquise um IP na busca global.",
+   "Veja a página da entidade com alertas e reputação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Onde a Microsoft passou a disponibilizar os recursos do antigo Defender Threat Intelligence, cujas páginas independentes foram retiradas em agosto de 2026?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "No portal do Defender, junto à análise de ameaças",
+    "Certa: os recursos foram incorporados ao Defender e ao Sentinel."
+   ],
+   [
+    "No portal do Purview, junto ao Compliance Manager",
+    "O Purview trata de dados e conformidade."
+   ],
+   [
+    "No centro de administração do Exchange Online",
+    "Esse centro administra o e-mail."
+   ],
+   [
+    "Em um aplicativo local para controladores de domínio",
+    "A oferta continua sendo em nuvem."
+   ]
+  ],
+  "resolver": "A tendência é unificar tudo no portal do Defender, inclusive a inteligência contra ameaças.",
+  "executar": [
+   "Abra security.microsoft.com e localize Análise de ameaças.",
+   "Leia o anúncio da convergência no blog do Microsoft Defender XDR."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Qual endereço reúne incidentes, busca avançada e gestão de dispositivos, e-mail e identidades dos produtos Defender?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "security.microsoft.com",
+    "Certa: é o endereço do portal do Microsoft Defender."
+   ],
+   [
+    "purview.microsoft.com",
+    "É o portal do Microsoft Purview."
+   ],
+   [
+    "entra.microsoft.com",
+    "É o centro de administração do Microsoft Entra."
+   ],
+   [
+    "intune.microsoft.com",
+    "É o centro de administração do Intune."
+   ]
+  ],
+  "resolver": "Segurança fica em security, conformidade em purview e identidade em entra.",
+  "executar": [
+   "Acesse security.microsoft.com com uma conta de laboratório.",
+   "Percorra o menu e anote a função de cada seção."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um analista não vê a seção de dispositivos no portal do Microsoft Defender, mas vê a de e-mail. Qual é uma explicação provável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A assinatura não inclui o Defender para Ponto de Extremidade",
+    "Certa: o portal exibe apenas os recursos licenciados e permitidos."
+   ],
+   [
+    "O portal exibe um único produto por dia, em rodízio",
+    "Não existe rodízio de produtos."
+   ],
+   [
+    "A seção de dispositivos existe apenas no portal do Azure",
+    "Os dispositivos do Defender são geridos no portal do Defender."
+   ],
+   [
+    "O navegador bloqueia seções com muitos alertas",
+    "O volume de alertas não oculta seções."
+   ]
+  ],
+  "resolver": "O que aparece no portal depende da licença e da função do usuário.",
+  "executar": [
+   "Verifique as licenças no centro de administração do Microsoft 365.",
+   "Confira as funções em Sistema > Permissões no portal do Defender."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O que mede a Classificação de Segurança da Microsoft (Microsoft Secure Score) no portal do Defender?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A postura de segurança, com ações de melhoria sugeridas",
+    "Certa: pontua a adoção de controles e indica o que melhorar."
+   ],
+   [
+    "A quantidade de licenças ainda não atribuídas",
+    "Isso é visto no centro de administração do Microsoft 365."
+   ],
+   [
+    "O atendimento legal a cada artigo da LGPD",
+    "A conformidade com normas é avaliada no Compliance Manager."
+   ],
+   [
+    "A velocidade de resposta do suporte da Microsoft",
+    "Não tem relação com atendimento."
+   ]
+  ],
+  "resolver": "Secure Score é segurança; a pontuação de conformidade do Purview é outra métrica.",
+  "executar": [
+   "Abra a classificação de segurança no portal do Defender.",
+   "Escolha uma ação recomendada e veja o ganho de pontos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um gestor quer revisar em um só lugar as ações de correção pendentes e concluídas em dispositivos, e-mails e identidades. Qual página do portal do Defender usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Central de Ações",
+    "Certa: lista ações pendentes de aprovação e o histórico das executadas."
+   ],
+   [
+    "Análise de ameaças",
+    "Traz relatórios sobre ameaças."
+   ],
+   [
+    "Catálogo de aplicativos de nuvem",
+    "Descreve aplicativos SaaS e seus riscos."
+   ],
+   [
+    "Busca avançada",
+    "Executa consultas em dados brutos."
+   ]
+  ],
+  "resolver": "Aprovar, rejeitar ou desfazer ações é o papel da Central de Ações.",
+  "executar": [
+   "No portal do Defender, abra Ações e envios > Central de Ações.",
+   "Compare as guias Pendente e Histórico."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um usuário recebeu um arquivo que a equipe considera malicioso, mas o Defender não detectou. Como pedir a análise da Microsoft pelo portal?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviando o item pela página Envios",
+    "Certa: aceita arquivos, e-mails e URLs para análise."
+   ],
+   [
+    "Criando um novo grupo de segurança de rede",
+    "Não envia arquivos para análise."
+   ],
+   [
+    "Desativando a proteção em tempo real do computador",
+    "Aumentaria o risco sem gerar análise."
+   ],
+   [
+    "Publicando o arquivo em um site aberto da empresa",
+    "Exporia outras pessoas ao possível malware."
+   ]
+  ],
+  "resolver": "Falsos negativos e falsos positivos são reportados em Envios (Submissions).",
+  "executar": [
+   "Abra Ações e envios > Envios.",
+   "Escolha o tipo de item, informe o motivo e envie.",
+   "Acompanhe o resultado na mesma página."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas afirmações sobre incidentes no portal do Microsoft Defender estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um incidente pode reunir alertas de vários produtos",
+    "Certa: a correlação junta sinais de e-mail, dispositivos, identidades e aplicativos."
+   ],
+   [
+    "Um incidente mostra os ativos afetados pelo ataque",
+    "Certa: usuários, dispositivos e caixas de correio aparecem no contexto do caso."
+   ],
+   [
+    "Um incidente contém sempre exatamente um alerta",
+    "O número de alertas varia."
+   ],
+   [
+    "Um incidente só pode ser criado manualmente por um analista",
+    "A correlação cria incidentes de forma automática."
+   ],
+   [
+    "Um incidente desaparece quando o dispositivo é reiniciado",
+    "O registro é mantido no serviço."
+   ]
+  ],
+  "resolver": "Incidente é a visão completa do ataque: alertas correlacionados, ativos e evidências.",
+  "executar": [
+   "Abra um incidente e leia a história do ataque.",
+   "Percorra as guias de ativos, investigações e evidências."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa quer conceder a analistas júnior acesso só de leitura aos dados de segurança, em vários produtos Defender, a partir de um modelo único. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "RBAC unificado do Microsoft Defender",
+    "Certa: centraliza funções e permissões dos produtos no portal."
+   ],
+   [
+    "Função de Administrador Global para todos",
+    "Concede acesso excessivo e contraria o privilégio mínimo."
+   ],
+   [
+    "Uma conta compartilhada entre os analistas",
+    "Impede a rastreabilidade das ações."
+   ],
+   [
+    "Regras de NSG para o portal do Defender",
+    "NSGs filtram tráfego de rede no Azure, não permissões."
+   ]
+  ],
+  "resolver": "Um modelo único de funções entre produtos é o controle de acesso unificado do Defender.",
+  "executar": [
+   "No portal do Defender, abra Sistema > Permissões.",
+   "Crie uma função personalizada só com leitura e atribua ao grupo de analistas."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um analista iniciante quer um resumo em linguagem natural de um incidente complexo, dentro do portal do Defender. Qual solução integrada oferece isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Security Copilot",
+    "Certa: usa IA generativa para resumir incidentes e orientar a resposta."
+   ],
+   [
+    "Azure Bastion",
+    "Só fornece acesso remoto a máquinas virtuais."
+   ],
+   [
+    "Compliance Manager",
+    "Avalia a conformidade com normas e regulamentos."
+   ],
+   [
+    "Azure Firewall Manager",
+    "Centraliza políticas de firewall."
+   ]
+  ],
+  "resolver": "Resumo em linguagem natural é tarefa de IA generativa, incorporada ao portal como Security Copilot.",
+  "executar": [
+   "Leia learn.microsoft.com/defender-xdr/security-copilot-in-microsoft-365-defender.",
+   "Em um ambiente com o recurso, abra um incidente e veja o painel do Copilot."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um e-mail trouxe um arquivo malicioso, detectado primeiro em um computador. Que vantagem o Defender XDR traz sobre produtos isolados nesse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O sinal do dispositivo ajuda a remover o arquivo de outras caixas",
+    "Certa: os produtos compartilham sinais e coordenam a resposta."
+   ],
+   [
+    "O antivírus de cada computador deixa de ser necessário",
+    "A proteção do dispositivo continua essencial."
+   ],
+   [
+    "O remetente perde automaticamente a conta de e-mail dele",
+    "A solução age no ambiente da organização, não no do invasor."
+   ],
+   [
+    "Os e-mails da empresa passam a ser guardados sem limite",
+    "Retenção de e-mail é tema do Purview e do Exchange."
+   ]
+  ],
+  "resolver": "O valor do XDR está no compartilhamento de sinais: o que um produto descobre protege os demais.",
+  "executar": [
+   "Leia o exemplo de resposta coordenada na visão geral do Defender XDR.",
+   "Identifique quais produtos participam da ação."
+  ]
+ }
+]

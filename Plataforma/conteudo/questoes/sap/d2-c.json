@@ -1,0 +1,665 @@
+[
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Uma empresa sujeita à LGPD não sabe em quais dos seus 3.000 buckets S3, espalhados por 85 contas, existem dados pessoais. Ela precisa de um mapa contínuo dessa exposição, com custo controlado, e de detalhes só nos buckets mais críticos. O que propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A descoberta automatizada do Amazon Macie na organização, com jobs dirigidos aos buckets críticos",
+    "Ela analisa amostras continuamente e pontua cada bucket; os jobs aprofundam onde for preciso."
+   ],
+   [
+    "Um job completo do Amazon Macie em todos os objetos de todos os buckets, repetido semanalmente",
+    "Responde à pergunta, mas o custo de reler tudo toda semana contraria a restrição."
+   ],
+   [
+    "Uma classificação manual por tags aplicadas pelos donos dos buckets e conferida pelo AWS Config",
+    "O Config confere se a tag existe, não se o conteúdo tem dados pessoais."
+   ],
+   [
+    "O Amazon Inspector com administrador delegado e verificação contínua nas 85 contas da organização",
+    "O Inspector procura vulnerabilidades de software e exposição de rede, não conteúdo sensível."
+   ]
+  ],
+  "resolver": "Mapa amplo e barato pede amostragem contínua; detalhe pontual pede jobs dirigidos. O Macie oferece os dois modos.",
+  "executar": [
+   "Delegue o Macie à conta de segurança e inclua as contas-membro.",
+   "Ative Automated sensitive data discovery para a organização.",
+   "Crie identificadores personalizados para formatos locais que faltarem.",
+   "Rode jobs de descoberta apenas nos buckets de maior pontuação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Um SaaS usa uma tabela global do DynamoDB replicada entre `sa-east-1`, `eu-central-1` e `us-east-1`. Um novo contrato exige que os dados pessoais de clientes europeus nunca saiam da União Europeia, enquanto o catálogo de produtos deve seguir global. Qual mudança atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Separar os dados pessoais em tabelas regionais, com uma pilha por jurisdição, e manter global só o catálogo",
+    "Cada tabela regional fica na sua Região, e apenas o que pode circular continua replicado."
+   ],
+   [
+    "Criptografar os itens europeus com uma chave do KMS que só exista em `eu-central-1`, mantendo a tabela global",
+    "Os dados cifrados ainda seriam replicados para fora da União Europeia."
+   ],
+   [
+    "Filtrar os itens europeus na aplicação para que as leituras em outras Regiões não os retornem",
+    "A réplica continuaria armazenando os dados fora da União Europeia."
+   ],
+   [
+    "Usar roteamento por latência no Route 53 para levar os clientes europeus à réplica de `eu-central-1`",
+    "Muda onde a requisição chega, não onde os dados são gravados e replicados."
+   ]
+  ],
+  "resolver": "Residência trata de onde o dado é armazenado. Tabelas globais replicam todos os itens, então a separação precisa ocorrer por tabela.",
+  "executar": [
+   "Classifique os atributos em globais e pessoais.",
+   "Crie a tabela de dados pessoais somente em `eu-central-1` para os clientes europeus.",
+   "Direcione cada cliente à pilha da sua jurisdição pelo cadastro, no login.",
+   "Negue por SCP a criação de réplicas dessa tabela fora das Regiões permitidas."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Um regulador exige saber quem leu cada objeto de um bucket S3 com laudos médicos. A trilha da organização registra eventos de gerenciamento, mas a equipe não encontra as leituras. O bucket é um entre centenas, e o custo dos registros preocupa. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Eventos de dados do S3 na trilha, com seletores avançados limitados a esse bucket",
+    "Leituras de objetos são eventos de dados, desligados por padrão, e o seletor evita pagar pelos demais buckets."
+   ],
+   [
+    "Eventos de dados do S3 na trilha para todos os buckets da organização, com exclusão posterior dos registros",
+    "Atende à exigência, mas cobra pelos eventos de centenas de buckets sem necessidade."
+   ],
+   [
+    "O CloudTrail Insights na trilha existente, para apontar volumes incomuns de chamadas de API",
+    "Detecta anomalias de volume e não lista quem leu cada objeto."
+   ],
+   [
+    "O histórico de eventos do CloudTrail, consultado mensalmente e exportado para o regulador",
+    "Mostra 90 dias de eventos de gerenciamento, sem leituras de objetos."
+   ]
+  ],
+  "resolver": "`GetObject` é operação do plano de dados. Ela só aparece se você ativar eventos de dados, e os seletores avançados limitam o escopo e o custo.",
+  "executar": [
+   "Edite a trilha e ative Data events para o S3.",
+   "No seletor avançado, filtre `resources.ARN` pelo prefixo do bucket de laudos.",
+   "Leia um objeto e localize o evento `GetObject` no bucket de logs.",
+   "Consulte os registros com o Athena para montar o relatório."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Um assistente chama o Amazon Bedrock com a API `Converse` e consulta uma base de conhecimento com `Retrieve`. A auditoria pede o texto completo de perguntas e respostas e o registro de quem consultou a base. A trilha atual só tem eventos de gerenciamento. O que ativar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O registro de invocações de modelo do Bedrock, com destino em um bucket S3 da mesma conta e Região",
+    "É o recurso que grava o conteúdo das entradas e saídas e vem desativado por padrão."
+   ],
+   [
+    "Eventos de dados do CloudTrail para o tipo de recurso de base de conhecimento do Bedrock",
+    "Chamadas a `Retrieve` são eventos de dados e só aparecem com esse seletor."
+   ],
+   [
+    "Eventos de dados do CloudTrail para o S3, que passam a incluir o texto enviado ao modelo",
+    "Registram acesso a objetos e não contêm o texto das conversas."
+   ],
+   [
+    "Métricas do Amazon Bedrock no CloudWatch, com painéis por modelo e por aplicação",
+    "Mostram contagens, latência e tokens, sem o conteúdo nem a identidade."
+   ],
+   [
+    "Os logs de fluxo da VPC nas interfaces do endpoint do Bedrock, com retenção de um ano",
+    "Registram endereços e portas, nunca o conteúdo das chamadas."
+   ]
+  ],
+  "resolver": "O CloudTrail diz quem chamou; o registro de invocações guarda o que foi dito. `Converse` já é evento de gerenciamento, mas `Retrieve` exige eventos de dados.",
+  "executar": [
+   "No Bedrock, abra Settings e ative Model invocation logging com destino no S3.",
+   "Criptografe o bucket e aplique Object Lock conforme a retenção exigida.",
+   "Na trilha, adicione o seletor `AWS::Bedrock::KnowledgeBase`.",
+   "Relacione os dois registros pela identidade e pelo horário."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Uma empresa de saúde vai processar informações protegidas pela HIPAA em 30 contas da mesma organização, com previsão de outras. Antes de carregar os dados, o jurídico exige o contrato de associado comercial (BAA) com a AWS valendo para todas. Qual é o caminho correto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aceitar o BAA da organização no AWS Artifact, pela conta de gerenciamento",
+    "O acordo de organização cobre as contas-membro atuais e as que entrarem depois."
+   ],
+   [
+    "Baixar o relatório SOC 2 pelo AWS Artifact em cada conta e arquivá-lo como contrato",
+    "É um relatório de auditoria da AWS, não um contrato entre as partes."
+   ],
+   [
+    "Aceitar o BAA individual no AWS Artifact em cada uma das contas-membro, conforme forem criadas",
+    "É possível, mas repetitivo e sujeito a esquecer uma conta nova."
+   ],
+   [
+    "Ativar o padrão de segurança correspondente no Security Hub CSPM e exportar o resultado como prova",
+    "Avalia configurações; não substitui o contrato."
+   ]
+  ],
+  "resolver": "O Artifact tem duas partes: relatórios e acordos. Para muitas contas, o acordo de organização evita repetir o aceite. Depois dele, use somente serviços elegíveis à HIPAA.",
+  "executar": [
+   "Entre na conta de gerenciamento e abra AWS Artifact, Agreements.",
+   "Escolha a aba Organization agreements e leia o BAA com o jurídico.",
+   "Aceite o acordo com um papel autorizado.",
+   "Confira a lista de serviços elegíveis à HIPAA antes de definir a arquitetura."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Desenvolvedores consultam logs no Amazon CloudWatch Logs, e às vezes números de cartão e e-mails aparecem neles por engano. A empresa quer ocultar esses valores na consulta, permitir que só a equipe de fraude os veja e não alterar as aplicações agora. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política de proteção de dados do CloudWatch Logs, com `logs:Unmask` só para a equipe de fraude",
+    "Os identificadores são mascarados na leitura, e só quem tem essa permissão vê o valor original."
+   ],
+   [
+    "A criptografia dos grupos de logs com uma chave do KMS que só a equipe de fraude possa usar",
+    "Os desenvolvedores perderiam o acesso a todo o log, e não apenas aos valores sensíveis."
+   ],
+   [
+    "Um filtro de métrica que conte as ocorrências de cartões e e-mails e dispare um alarme para a equipe",
+    "Avisa que o dado apareceu, mas ele continua visível."
+   ],
+   [
+    "Uma função Lambda que leia cada grupo de logs, substitua os valores e grave em outro grupo",
+    "Exige código e deixa o grupo original exposto."
+   ]
+  ],
+  "resolver": "O mascaramento no serviço não depende da aplicação, e a permissão `logs:Unmask` separa quem pode ver. Vale para eventos recebidos após a ativação.",
+  "executar": [
+   "Abra o grupo de logs e escolha Data protection, Create policy.",
+   "Selecione identificadores gerenciados de cartão e e-mail.",
+   "Defina um destino para os achados de auditoria.",
+   "Conceda `logs:Unmask` ao papel da equipe de fraude e teste com os dois perfis."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Uma varejista tem 25 microsserviços em uma única conta, e quase todos recebem o número do cartão, embora só o de pagamentos precise dele. A auditoria do PCI DSS está cara porque todo o ambiente entra no escopo. Qual mudança de arquitetura mais reduz esse escopo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trocar o cartão por um token na entrada e isolar o serviço de pagamentos em conta própria",
+    "Só o ambiente que guarda o cartão lida com o dado, e os demais recebem um valor sem utilidade."
+   ],
+   [
+    "Criptografar o número do cartão com o KMS em todos os microsserviços e bancos que o recebem",
+    "Sistemas que recebem e decifram o dado continuam no escopo."
+   ],
+   [
+    "Ativar o padrão PCI DSS do Security Hub CSPM na conta e corrigir todos os controles reprovados",
+    "Melhora a conformidade, mas não diminui o número de sistemas avaliados."
+   ],
+   [
+    "Colocar o AWS WAF e o AWS Shield Advanced na entrada da aplicação, com regras específicas para pagamentos",
+    "Protege a borda sem mudar por onde o dado do cartão passa."
+   ]
+  ],
+  "resolver": "O escopo segue o dado do cartão e o que se conecta a ele. Tirar o dado dos outros sistemas e segmentar o restante reduz a avaliação.",
+  "executar": [
+   "Desenhe o fluxo do número do cartão entre os serviços.",
+   "Crie a conta de pagamentos com VPC e papéis próprios.",
+   "Faça a tokenização na primeira entrada e propague só o token.",
+   "Restrinja a comunicação à API do serviço e valide o novo escopo com o avaliador."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Após um incidente, um auditor pergunta qual era a configuração exata de um security group às 14h do dia 3 de março, o que mudou depois e quem fez a mudança. O AWS Config grava recursos nessa conta desde o ano passado. Como responder com o menor esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Consultar a linha do tempo do recurso no AWS Config, com os eventos do CloudTrail relacionados",
+    "Ela mostra o estado em cada momento, a diferença entre versões e o evento que causou a mudança."
+   ],
+   [
+    "Reconstruir o estado a partir dos VPC Flow Logs, comparando as conexões aceitas antes e depois do horário",
+    "Mostra o efeito das regras no tráfego, não a configuração nem o autor."
+   ],
+   [
+    "Restaurar um backup da conta feito naquele dia e comparar o security group com o atual",
+    "O AWS Backup não restaura o estado de uma conta nem guarda security groups avulsos."
+   ],
+   [
+    "Executar a detecção de desvio do CloudFormation na stack que criou o security group",
+    "Compara o estado atual com o template, sem informar o passado."
+   ]
+  ],
+  "resolver": "O Config responde como estava, e o CloudTrail responde quem mudou. A linha do tempo une os dois para o mesmo recurso.",
+  "executar": [
+   "No AWS Config, abra Resources e localize o security group.",
+   "Escolha Resource Timeline e vá até a data.",
+   "Abra o item de configuração e a diferença seguinte.",
+   "Exporte com `aws configservice get-resource-config-history --resource-type AWS::EC2::SecurityGroup --resource-id <id>`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Uma norma do setor financeiro exige monitorar, quase em tempo real, os comandos executados em um cluster do Amazon Aurora PostgreSQL, inclusive pelos administradores de banco. Eles não podem desligar, alterar ou ler esse registro. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Database Activity Streams, com o stream do Kinesis administrado pela segurança",
+    "A coleta fica fora do alcance dos administradores do banco, e os eventos saem cifrados com o KMS."
+   ],
+   [
+    "A extensão pgAudit com exportação dos logs ao CloudWatch Logs, ajustada pela equipe de banco",
+    "Os próprios administradores do banco controlariam os parâmetros da auditoria."
+   ],
+   [
+    "O CloudWatch Database Insights em modo avançado, com retenção longa do histórico de consultas",
+    "Serve à análise de desempenho, não à auditoria independente."
+   ],
+   [
+    "Uma trilha do CloudTrail com eventos de gerenciamento do Amazon RDS em todas as Regiões",
+    "Registra chamadas à API do RDS, não comandos SQL."
+   ]
+  ],
+  "resolver": "A pista é separação de funções: quem administra o banco não controla a auditoria. O Database Activity Streams foi feito para isso.",
+  "executar": [
+   "Crie uma chave do KMS administrada pela segurança.",
+   "No cluster, escolha Actions, Start database activity stream.",
+   "Decida entre o modo síncrono e o assíncrono.",
+   "Consuma o stream com Lambda ou Firehose e restrinja `rds:StopActivityStream`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Uma plataforma europeia precisa atender pedidos de exclusão de dados pessoais. Os dados de cada cliente estão em bancos, no S3 e em backups imutáveis guardados por anos, que não podem ser editados. Como tornar irrecuperáveis os dados de um cliente específico em todos esses lugares?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cifrar os dados de cada cliente com uma chave própria e destruí-la quando a exclusão for pedida",
+    "Sem a chave, todas as cópias ficam ilegíveis, inclusive as que estão em backups."
+   ],
+   [
+    "Guardar os dados com a mesma chave do KMS e trocar o material dela por rotação sob demanda",
+    "A rotação preserva os materiais antigos, e os dados continuam legíveis."
+   ],
+   [
+    "Restaurar cada backup, apagar os registros do cliente e gerar um backup novo no lugar do anterior",
+    "Os backups são imutáveis e não podem ser substituídos durante a retenção."
+   ],
+   [
+    "Marcar o cliente como excluído em uma tabela e ocultar seus dados em todas as consultas da aplicação",
+    "Os dados continuam armazenados e recuperáveis."
+   ]
+  ],
+  "resolver": "Quando não dá para apagar a cópia, apaga-se a chave. Essa técnica, a destruição criptográfica, só funciona se as chaves já estiverem separadas por titular.",
+  "executar": [
+   "Defina uma chave de dados por cliente, cifrada por uma chave do KMS.",
+   "Guarde as chaves cifradas em um repositório separado, fora dos backups de longa retenção.",
+   "Cifre os campos pessoais na aplicação, com o identificador no contexto de criptografia.",
+   "No pedido de exclusão, apague a chave do cliente e registre a evidência."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Na modelagem de ameaças de uma API que recebe notificações de um provedor de pagamentos, a equipe identificou que um atacante poderia capturar uma notificação legítima e reenviá-la várias vezes, gerando créditos em dobro. O provedor assina cada mensagem com HMAC e inclui um carimbo de tempo. Qual mitigação trata essa ameaça?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Validar assinatura e tempo e gravar o identificador da mensagem com escrita condicional",
+    "Mensagens antigas são recusadas, e a escrita condicional impede processar o mesmo identificador duas vezes."
+   ],
+   [
+    "Exigir TLS 1.3 no domínio da API e renovar o certificado do servidor a cada 90 dias",
+    "Protege o transporte, mas não impede reenviar uma mensagem já obtida."
+   ],
+   [
+    "Limitar a taxa de requisições por endereço IP com uma regra do AWS WAF na frente da API",
+    "Reduz volume; poucas repetições já bastam para causar o dano."
+   ],
+   [
+    "Validar somente a assinatura HMAC com o segredo guardado no AWS Secrets Manager",
+    "A mensagem repetida tem assinatura válida e seria aceita."
+   ]
+  ],
+  "resolver": "A ameaça é a repetição de uma mensagem autêntica. Autenticidade sozinha não resolve: é preciso conferir a idade e a unicidade.",
+  "executar": [
+   "Calcule o HMAC sobre o corpo original e o carimbo de tempo.",
+   "Recuse mensagens com mais de cinco minutos.",
+   "Grave o identificador no DynamoDB com `attribute_not_exists(id)` e TTL maior que a janela aceita.",
+   "Registre a mitigação no modelo de ameaças e crie um teste de reenvio."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Uma organização tem 70 contas que chamam modelos no Amazon Bedrock por equipes independentes. A segurança quer que o mesmo guardrail seja aplicado a todas as invocações, em todas as contas, sem alterar o código e sem que cada chamada precise informar o guardrail. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política do Amazon Bedrock no AWS Organizations que imponha um guardrail da conta de gerenciamento",
+    "A imposição no nível da organização aplica o guardrail a cada invocação das contas vinculadas."
+   ],
+   [
+    "Um guardrail igual criado em cada conta por StackSets, com instruções para as equipes o informarem nas chamadas",
+    "A criação é central, mas o uso continua dependendo de cada chamada."
+   ],
+   [
+    "Um grupo de regras do AWS WAF distribuído pelo Firewall Manager para filtrar as perguntas dos usuários",
+    "O WAF protege aplicações web e não avalia chamadas ao Bedrock."
+   ],
+   [
+    "O registro de invocações em todas as contas, com uma função que analise as respostas e avise a segurança",
+    "Detecta depois do fato, sem bloquear conteúdo."
+   ]
+  ],
+  "resolver": "Condições do IAM exigem que cada chamada informe o guardrail. A política do Organizations impõe a avaliação sem tocar no código.",
+  "executar": [
+   "Na conta de gerenciamento, crie o guardrail em cada Região usada e publique uma versão numerada.",
+   "Libere `bedrock:ApplyGuardrail` na política do guardrail e nos papéis das contas-membro.",
+   "Ative o tipo Bedrock policies e anexe a política à raiz ou às OUs.",
+   "Confira a política efetiva da conta e teste uma invocação sem guardrail."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Um agente usa ferramentas expostas por um gateway do Amazon Bedrock AgentCore. A regra é: atendentes só podem aprovar descontos de até 10%, e gerentes, de até 30%. Já houve casos em que o modelo ignorou essa instrução no prompt. A empresa quer uma aplicação determinística, fora do código do agente. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o Policy no AgentCore, com regras em Cedar associadas ao gateway",
+    "Cada chamada de ferramenta é avaliada fora do agente, por identidade e parâmetros de entrada."
+   ],
+   [
+    "Reforçar a regra no prompt de sistema, com exemplos, e reduzir a temperatura do modelo a zero",
+    "O modelo continua sendo quem decide, então a aplicação não é determinística."
+   ],
+   [
+    "Aplicar um guardrail do Bedrock com um tema negado que descreva descontos acima do limite",
+    "Temas negados são avaliados por modelo e não comparam valores com o cargo do usuário."
+   ],
+   [
+    "Criar um agente revisor que leia cada desconto proposto e decida se ele respeita a política comercial",
+    "Troca um modelo por outro, com o mesmo tipo de incerteza."
+   ]
+  ],
+  "resolver": "Determinístico e fora do agente são as pistas. O gateway intercepta a chamada, e a política compara o papel do usuário com o valor pedido.",
+  "executar": [
+   "Crie um mecanismo de políticas no AgentCore.",
+   "Escreva regras Cedar que comparem o cargo do token com `context.input.percentual`.",
+   "Associe o mecanismo ao gateway em modo somente registro e analise as decisões.",
+   "Passe ao modo de aplicação e teste um desconto acima do limite."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Um assistente jurídico usa uma única base de conhecimento do Amazon Bedrock com documentos de 40 escritórios. Um teste mostrou que uma pergunta bem elaborada traz trechos de outro escritório. É preciso garantir a separação sem criar 40 bases. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um filtro de metadados por escritório, definido no servidor a partir da identidade autenticada",
+    "A busca só devolve trechos do escritório do usuário, e o valor não vem do texto digitado."
+   ],
+   [
+    "Uma instrução no prompt para o modelo ignorar trechos que não sejam do escritório do usuário",
+    "Os trechos já teriam chegado ao modelo, que pode ser induzido a revelá-los."
+   ],
+   [
+    "Um guardrail com filtro de informações sensíveis configurado com o nome de cada escritório",
+    "Oculta palavras, mas não separa documentos por permissão."
+   ],
+   [
+    "Um limite menor de resultados na busca, para diminuir a chance de trechos de outro escritório",
+    "Reduz a probabilidade, sem garantir a separação."
+   ]
+  ],
+  "resolver": "A autorização deve ocorrer na recuperação, antes de o texto chegar ao modelo, e com um valor que o usuário não controla.",
+  "executar": [
+   "Adicione a cada documento um arquivo `.metadata.json` com o atributo `escritorio`.",
+   "Sincronize a base de conhecimento.",
+   "Na chamada `Retrieve`, envie `filter` com `equals` para o escritório obtido do token.",
+   "Inclua no pipeline um teste que tente ler documentos de outro escritório."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Uma aplicação chama `InvokeModel` com um guardrail que tem o filtro de ataques de prompt em nível alto. O prompt junta instruções da empresa e a pergunta do usuário em um só texto. Nos testes, tentativas de burlar as instruções passam sem serem detectadas. Qual é a causa mais provável e a correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A pergunta do usuário não está delimitada; é preciso envolvê-la com as tags de entrada do guardrail",
+    "Nessa API, o filtro de ataques de prompt só avalia o conteúdo marcado com as tags."
+   ],
+   [
+    "O nível alto do filtro só vale para respostas do modelo; é preciso reduzir para o nível médio",
+    "O nível define a sensibilidade, e reduzi-lo diminuiria a detecção."
+   ],
+   [
+    "O filtro funciona apenas com a API `ApplyGuardrail`; é preciso chamá-la no lugar de `InvokeModel`",
+    "O filtro também atua nas invocações de modelo, desde que a entrada esteja marcada."
+   ],
+   [
+    "O guardrail está em uma versão numerada; é preciso usar a versão de rascunho para ativar o filtro",
+    "Versões numeradas são as indicadas para produção e incluem todos os filtros."
+   ]
+  ],
+  "resolver": "O guardrail precisa distinguir instrução legítima de texto do usuário. Em `InvokeModel`, isso é feito com tags; na API `Converse`, com blocos de conteúdo protegido.",
+  "executar": [
+   "Envolva a pergunta com `<amazon-bedrock-guardrails-guardContent_SUFIXO>`.",
+   "Informe o mesmo valor em `tagSuffix` no objeto `amazon-bedrock-guardrailConfig`.",
+   "Gere um sufixo aleatório a cada requisição, para que ele não seja previsto.",
+   "Ative o rastreamento e repita os ataques de teste."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Um banco brasileiro criou um guardrail no nível Classic do Amazon Bedrock Guardrails para um assistente em português. Os filtros de conteúdo e os temas negados falham com frequência em frases que funcionam bem em inglês. Qual é a correção mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mudar os filtros para o nível Standard, com inferência entre Regiões do guardrail",
+    "O nível Classic cobre inglês, francês e espanhol; o Standard inclui muitos outros idiomas."
+   ],
+   [
+    "Traduzir cada pergunta para o inglês com o Amazon Translate antes de avaliar e responder",
+    "Acrescenta custo e latência e pode mudar o sentido, quando há suporte nativo."
+   ],
+   [
+    "Trocar os temas negados por uma lista de palavras proibidas em português, revista todo mês",
+    "Listas exatas não captam o sentido e exigem manutenção constante."
+   ],
+   [
+    "Aumentar a intensidade de todos os filtros para o nível alto, sem alterar a configuração do nível de proteção",
+    "A intensidade não acrescenta suporte ao português e gera mais falsos positivos."
+   ]
+  ],
+  "resolver": "O sintoma depende do idioma, não da intensidade. O nível Standard tem suporte amplo a idiomas e usa inferência entre Regiões, o que deve ser conferido com a política de residência.",
+  "executar": [
+   "Edite o guardrail e ative a inferência entre Regiões com o perfil adequado.",
+   "Selecione Standard em filtros de conteúdo e temas negados.",
+   "Rode um conjunto de testes em português e compare os resultados.",
+   "Publique uma nova versão e faça a troca gradual na aplicação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Um chat transmite respostas do Amazon Bedrock em tempo real. O guardrail deve mascarar números de documentos, mas usuários ainda os veem por completo. A aplicação envia `streamProcessingMode` como `ASYNCHRONOUS` para reduzir a latência. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Passar ao modo síncrono e aceitar a latência adicional",
+    "O guardrail retém os trechos, avalia e só então os envia, com o mascaramento aplicado."
+   ],
+   [
+    "Manter o modo assíncrono e adicionar um segundo guardrail com o mesmo filtro na aplicação",
+    "O modo assíncrono continuaria enviando os trechos antes da avaliação."
+   ],
+   [
+    "Trocar o filtro de informações sensíveis por um tema negado que descreva números de documentos",
+    "Temas negados bloqueiam assuntos e não mascaram valores."
+   ],
+   [
+    "Aumentar o limite de tokens da resposta para que o documento apareça inteiro em um só trecho",
+    "O problema está no modo de avaliação, e não no tamanho da resposta."
+   ]
+  ],
+  "resolver": "O modo assíncrono entrega primeiro e avalia depois, e por isso não oferece mascaramento. O requisito de privacidade decide a favor do síncrono.",
+  "executar": [
+   "Remova o parâmetro ou defina `streamProcessingMode` como `SYNCHRONOUS`.",
+   "Confirme que a ação do tipo de dado está como mascarar.",
+   "Teste com documentos fictícios em respostas longas.",
+   "Meça o tempo até o primeiro trecho e ajuste a experiência do chat."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Um modelo gera pareceres sobre pedidos de crédito. A empresa quer que casos de baixo risco e alta confiança sigam sozinhos, que os demais sejam decididos por um analista em até 24 horas e que a ausência de resposta nunca resulte em aprovação. O fluxo usa o AWS Step Functions. Quais elementos incluir? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um estado de escolha que envie à revisão humana os casos fora dos limites de risco e confiança",
+    "Concentra a supervisão nos casos em que ela faz diferença, com regra explícita e auditável."
+   ],
+   [
+    "Uma tarefa com token de retorno e tempo limite de 24 horas, cujo erro leve à recusa ou ao escalonamento",
+    "O fluxo aguarda a decisão sem consumir recursos e falha para o lado seguro."
+   ],
+   [
+    "Um estado de espera fixo de 24 horas, seguido da aprovação automática do pedido pendente",
+    "A falta de resposta viraria aprovação, o que o requisito proíbe."
+   ],
+   [
+    "Um segundo modelo que avalie o parecer do primeiro e substitua o analista nos casos duvidosos",
+    "Retira a pessoa justamente onde a supervisão foi pedida."
+   ],
+   [
+    "Um fluxo do tipo Express para reduzir o custo da espera pela decisão do analista",
+    "Fluxos Express duram até cinco minutos e não aceitam a espera por token."
+   ]
+  ],
+  "resolver": "Supervisão humana bem desenhada tem critério de encaminhamento e comportamento seguro quando ninguém responde. Isso exige um fluxo Standard com token e tempo limite.",
+  "executar": [
+   "Crie um fluxo Standard com um estado `Choice` sobre risco e confiança.",
+   "Use o sufixo `.waitForTaskToken` na tarefa que avisa o analista.",
+   "Defina `TimeoutSeconds` como 86400 e capture `States.Timeout` para o caminho de recusa.",
+   "Grave decisão, analista e justificativa em uma tabela de auditoria."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Antes de trocar o modelo de um assistente ao público, a empresa quer comparar o atual e o candidato quanto a conteúdo nocivo, recusas e qualidade das respostas, usando suas próprias perguntas e gerando um relatório para o comitê de IA. A equipe não quer construir a infraestrutura de teste. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As avaliações do Amazon Bedrock com um modelo como juiz e um conjunto de perguntas próprio",
+    "Pontuam qualidade e critérios de IA responsável, com relatório por modelo e sem infraestrutura."
+   ],
+   [
+    "Um teste A/B em produção com metade dos usuários em cada modelo e pesquisa de satisfação ao final",
+    "Expõe o público a riscos ainda não avaliados."
+   ],
+   [
+    "Os cartões de serviço de IA e a documentação dos provedores, comparando os resultados divulgados",
+    "Ajudam na escolha inicial, mas não usam as perguntas da empresa."
+   ],
+   [
+    "Os painéis de métricas do Bedrock no CloudWatch, comparando latência, erros e tokens dos dois modelos",
+    "Medem operação e consumo, não segurança nem qualidade do conteúdo."
+   ]
+  ],
+  "resolver": "A avaliação deve ocorrer antes da produção, com dados próprios e critérios de IA responsável. É o que os jobs de avaliação do Bedrock oferecem.",
+  "executar": [
+   "Monte um arquivo JSONL com perguntas reais anonimizadas e casos adversos.",
+   "No Bedrock, abra Evaluations e crie um job com modelo juiz.",
+   "Selecione métricas de qualidade, nocividade e recusa.",
+   "Repita com o modelo candidato, compare os relatórios e registre a decisão."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Um agente de análise escreve e executa código Python para responder perguntas sobre planilhas enviadas por usuários. Hoje o código roda no mesmo contêiner da aplicação, que tem acesso à rede interna. Como reduzir o risco com o menor esforço operacional?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Executar o código no AgentCore Code Interpreter, em modo sandbox",
+    "Cada sessão roda em ambiente isolado e gerenciado, sem acesso à rede interna."
+   ],
+   [
+    "Pedir ao modelo que só gere código seguro e bloquear a palavra `import` na resposta",
+    "Filtros de texto são fáceis de contornar e não isolam a execução."
+   ],
+   [
+    "Executar o código em uma instância EC2 compartilhada, com um usuário do sistema sem privilégios",
+    "Os usuários dividiriam o mesmo ambiente, e a equipe teria um servidor para manter."
+   ],
+   [
+    "Aumentar os limites de memória e de tempo do contêiner para evitar que um código ruim o derrube",
+    "Trata disponibilidade, e o código continua com acesso à rede interna."
+   ]
+  ],
+  "resolver": "Código gerado por modelo é código não confiável. Ele deve rodar isolado, por sessão, e sem caminho até a rede da empresa.",
+  "executar": [
+   "Crie um Code Interpreter no AgentCore com o modo de rede sandbox.",
+   "Associe um papel de execução com acesso somente ao que for necessário.",
+   "Abra uma sessão por usuário e encerre-a ao final.",
+   "Retire da aplicação a execução local de código."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Um assistente converte perguntas em SQL e o executa em um banco Aurora com um usuário que é dono das tabelas. Em um teste, uma pergunta maliciosa fez o modelo gerar um `DELETE`, e outra leu salários. Quais controles tratam a causa, mesmo que o modelo seja enganado? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Conectar com um usuário somente leitura, limitado a visões sem dados sensíveis",
+    "O banco recusa a escrita e o acesso a salários, qualquer que seja o SQL gerado."
+   ],
+   [
+    "Validar em código o SQL gerado, aceitando só `SELECT` sobre objetos permitidos e com limite de linhas",
+    "Trata a saída do modelo como não confiável antes de executá-la, como segunda camada."
+   ],
+   [
+    "Acrescentar ao prompt de sistema a ordem de nunca gerar comandos de escrita nem ler salários",
+    "Instruções podem ser contornadas por injeção de prompt e não são um controle de acesso."
+   ],
+   [
+    "Trocar para um modelo maior, com melhor desempenho em tarefas de geração de SQL",
+    "Melhora a precisão, mas não impede uma manipulação intencional."
+   ],
+   [
+    "Restaurar o banco para um ponto anterior sempre que um comando de escrita for detectado",
+    "Repara o dano depois do fato e não desfaz a leitura de salários."
+   ]
+  ],
+  "resolver": "O teste a fazer é: se o modelo gerar o pior comando possível, o que acontece? Só permissões no banco e validação fora do modelo respondem a isso.",
+  "executar": [
+   "Crie visões sem colunas sensíveis e um papel com `GRANT SELECT` apenas nelas.",
+   "Troque a credencial do assistente por esse papel, guardada no Secrets Manager.",
+   "Analise o SQL com um interpretador de sintaxe e recuse tudo que não for `SELECT`.",
+   "Defina `statement_timeout` e repita os testes de ataque."
+  ]
+ }
+]

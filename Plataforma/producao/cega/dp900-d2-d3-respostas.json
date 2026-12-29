@@ -1,0 +1,702 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "B",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "BD",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "A",
+  "problema": ""
+ },
+ "15": {
+  "r": "A",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "D",
+  "problema": ""
+ },
+ "19": {
+  "r": "D",
+  "problema": ""
+ },
+ "20": {
+  "r": "D",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "BC",
+  "problema": ""
+ },
+ "25": {
+  "r": "C",
+  "problema": ""
+ },
+ "26": {
+  "r": "C",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "AB",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "AC",
+  "problema": ""
+ },
+ "31": {
+  "r": "B",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "A",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": ""
+ },
+ "38": {
+  "r": "D",
+  "problema": ""
+ },
+ "39": {
+  "r": "D",
+  "problema": ""
+ },
+ "40": {
+  "r": "D",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "D",
+  "problema": ""
+ },
+ "47": {
+  "r": "BD",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "A",
+  "problema": ""
+ },
+ "50": {
+  "r": "D",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": ""
+ },
+ "54": {
+  "r": "AE",
+  "problema": ""
+ },
+ "55": {
+  "r": "C",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "D",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "B",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "D",
+  "problema": ""
+ },
+ "63": {
+  "r": "BC",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "B",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "AB",
+  "problema": "Quase duplicata (menor): só combina as questões 55 (exibição para consulta repetida) e 58 (índice para busca lenta), com os mesmos cenários e respostas. Sugestão: trocar por outro objetivo ou manter só uma versão."
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "C",
+  "problema": ""
+ },
+ "70": {
+  "r": "BD",
+  "problema": ""
+ },
+ "71": {
+  "r": "D",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "B",
+  "problema": ""
+ },
+ "74": {
+  "r": "C",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "AB",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "D",
+  "problema": ""
+ },
+ "80": {
+  "r": "A",
+  "problema": ""
+ },
+ "81": {
+  "r": "A",
+  "problema": ""
+ },
+ "82": {
+  "r": "A",
+  "problema": ""
+ },
+ "83": {
+  "r": "B",
+  "problema": ""
+ },
+ "84": {
+  "r": "D",
+  "problema": ""
+ },
+ "85": {
+  "r": "B",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "AE",
+  "problema": ""
+ },
+ "88": {
+  "r": "C",
+  "problema": "Quase duplicata (menor) da questão 78: mesmo cenário (exclusão acidental) e mesma resposta (restauração pontual), mudando só o serviço. Sugestão: mudar o foco, por exemplo para o período de retenção de curto prazo (7 dias por padrão, até 35). Fonte: https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison"
+ },
+ "89": {
+  "r": "B",
+  "problema": ""
+ },
+ "90": {
+  "r": "C",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "AC",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "AB",
+  "problema": ""
+ },
+ "100": {
+  "r": "B",
+  "problema": ""
+ },
+ "101": {
+  "r": "A",
+  "problema": ""
+ },
+ "102": {
+  "r": "B",
+  "problema": ""
+ },
+ "103": {
+  "r": "B",
+  "problema": ""
+ },
+ "104": {
+  "r": "C",
+  "problema": ""
+ },
+ "105": {
+  "r": "A",
+  "problema": ""
+ },
+ "106": {
+  "r": "C",
+  "problema": ""
+ },
+ "107": {
+  "r": "A",
+  "problema": ""
+ },
+ "108": {
+  "r": "D",
+  "problema": ""
+ },
+ "109": {
+  "r": "D",
+  "problema": ""
+ },
+ "110": {
+  "r": "A",
+  "problema": ""
+ },
+ "111": {
+  "r": "DE",
+  "problema": ""
+ },
+ "112": {
+  "r": "C",
+  "problema": ""
+ },
+ "113": {
+  "r": "B",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "D",
+  "problema": ""
+ },
+ "116": {
+  "r": "B",
+  "problema": ""
+ },
+ "117": {
+  "r": "AD",
+  "problema": ""
+ },
+ "118": {
+  "r": "C",
+  "problema": ""
+ },
+ "119": {
+  "r": "D",
+  "problema": ""
+ },
+ "120": {
+  "r": "A",
+  "problema": ""
+ },
+ "121": {
+  "r": "A",
+  "problema": ""
+ },
+ "122": {
+  "r": "A",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "AD",
+  "problema": ""
+ },
+ "125": {
+  "r": "A",
+  "problema": ""
+ },
+ "126": {
+  "r": "B",
+  "problema": ""
+ },
+ "127": {
+  "r": "AE",
+  "problema": ""
+ },
+ "128": {
+  "r": "B",
+  "problema": ""
+ },
+ "129": {
+  "r": "A",
+  "problema": ""
+ },
+ "130": {
+  "r": "A",
+  "problema": ""
+ },
+ "131": {
+  "r": "A",
+  "problema": ""
+ },
+ "132": {
+  "r": "B",
+  "problema": ""
+ },
+ "133": {
+  "r": "B",
+  "problema": ""
+ },
+ "134": {
+  "r": "D",
+  "problema": ""
+ },
+ "135": {
+  "r": "D",
+  "problema": ""
+ },
+ "136": {
+  "r": "B",
+  "problema": ""
+ },
+ "137": {
+  "r": "A",
+  "problema": ""
+ },
+ "138": {
+  "r": "DE",
+  "problema": ""
+ },
+ "139": {
+  "r": "C",
+  "problema": ""
+ },
+ "140": {
+  "r": "C",
+  "problema": ""
+ },
+ "141": {
+  "r": "BE",
+  "problema": ""
+ },
+ "142": {
+  "r": "C",
+  "problema": ""
+ },
+ "143": {
+  "r": "B",
+  "problema": ""
+ },
+ "144": {
+  "r": "A",
+  "problema": ""
+ },
+ "145": {
+  "r": "CD",
+  "problema": ""
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "C",
+  "problema": ""
+ },
+ "148": {
+  "r": "AB",
+  "problema": ""
+ },
+ "149": {
+  "r": "B",
+  "problema": ""
+ },
+ "150": {
+  "r": "A",
+  "problema": ""
+ },
+ "151": {
+  "r": "D",
+  "problema": ""
+ },
+ "152": {
+  "r": "AD",
+  "problema": ""
+ },
+ "153": {
+  "r": "C",
+  "problema": ""
+ },
+ "154": {
+  "r": "A",
+  "problema": ""
+ },
+ "155": {
+  "r": "D",
+  "problema": ""
+ },
+ "156": {
+  "r": "B",
+  "problema": "Gabarito único entre as opções, mas a orientação está datada (menor): para migrar aplicativos MongoDB existentes, a Microsoft hoje indica primeiro o Azure DocumentDB, serviço separado (antigo Cosmos DB for MongoDB vCore). Sugestão: manter a pergunta restrita ao Cosmos DB, escrever 'API para MongoDB (RU)' e citar o Azure DocumentDB na explicação. Fonte: https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/overview"
+ },
+ "157": {
+  "r": "D",
+  "problema": ""
+ },
+ "158": {
+  "r": "B",
+  "problema": ""
+ },
+ "159": {
+  "r": "BD",
+  "problema": ""
+ },
+ "160": {
+  "r": "B",
+  "problema": "Sobreposição (menor) com a questão 148: mesmo cenário de migração do Armazenamento de Tabelas, e o enunciado da 148 já entrega a resposta (Cosmos DB para Tabela). Sugestão: trocar o cenário de uma das duas ou não usá-las no mesmo simulado."
+ },
+ "161": {
+  "r": "CE",
+  "problema": ""
+ },
+ "162": {
+  "r": "C",
+  "problema": ""
+ },
+ "163": {
+  "r": "B",
+  "problema": ""
+ },
+ "164": {
+  "r": "C",
+  "problema": ""
+ },
+ "165": {
+  "r": "B",
+  "problema": ""
+ },
+ "166": {
+  "r": "D",
+  "problema": ""
+ },
+ "167": {
+  "r": "A",
+  "problema": ""
+ },
+ "168": {
+  "r": "A",
+  "problema": ""
+ },
+ "169": {
+  "r": "AB",
+  "problema": ""
+ },
+ "170": {
+  "r": "D",
+  "problema": ""
+ },
+ "171": {
+  "r": "A",
+  "problema": ""
+ },
+ "172": {
+  "r": "B",
+  "problema": ""
+ },
+ "173": {
+  "r": "D",
+  "problema": ""
+ },
+ "174": {
+  "r": "A",
+  "problema": ""
+ },
+ "175": {
+  "r": "C",
+  "problema": ""
+ }
+}

@@ -1,0 +1,326 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "AE",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "B",
+  "problema": ""
+ },
+ "5": {
+  "r": "AD",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "D",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "DE",
+  "problema": ""
+ },
+ "13": {
+  "r": "AD",
+  "problema": ""
+ },
+ "14": {
+  "r": "B",
+  "problema": ""
+ },
+ "15": {
+  "r": "A",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "A",
+  "problema": ""
+ },
+ "22": {
+  "r": "D",
+  "problema": ""
+ },
+ "23": {
+  "r": "B",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "C",
+  "problema": ""
+ },
+ "27": {
+  "r": "AC",
+  "problema": ""
+ },
+ "28": {
+  "r": "B",
+  "problema": ""
+ },
+ "29": {
+  "r": "D",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "D",
+  "problema": ""
+ },
+ "39": {
+  "r": "CE",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "B",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "AC",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "D",
+  "problema": ""
+ },
+ "48": {
+  "r": "C",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "C",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": ""
+ },
+ "54": {
+  "r": "AE",
+  "problema": ""
+ },
+ "55": {
+  "r": "C",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "B",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "D",
+  "problema": ""
+ },
+ "60": {
+  "r": "D",
+  "problema": ""
+ },
+ "61": {
+  "r": "AD",
+  "problema": ""
+ },
+ "62": {
+  "r": "C",
+  "problema": ""
+ },
+ "63": {
+  "r": "B",
+  "problema": "Enunciado contraditório: diz que a empresa aceita ficar semanas \"sem o sistema secundário\", mas o que define a escolha do site é o tempo tolerado sem o sistema PRINCIPAL. A resposta pretendida (cold site) continua clara. Correção: \"Uma empresa aceita ficar semanas sem seus sistemas após um desastre e quer o menor custo para um local alternativo. Qual site deve escolher?\" Fonte: https://csrc.nist.gov/glossary/term/cold_site"
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "A",
+  "problema": ""
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "BC",
+  "problema": ""
+ },
+ "70": {
+  "r": "C",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "B",
+  "problema": ""
+ },
+ "73": {
+  "r": "B",
+  "problema": ""
+ },
+ "74": {
+  "r": "C",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": ""
+ },
+ "76": {
+  "r": "D",
+  "problema": ""
+ },
+ "77": {
+  "r": "A",
+  "problema": ""
+ },
+ "78": {
+  "r": "C",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "CD",
+  "problema": ""
+ },
+ "81": {
+  "r": "CE",
+  "problema": ""
+ }
+}

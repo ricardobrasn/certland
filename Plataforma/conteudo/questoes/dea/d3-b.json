@@ -1,0 +1,639 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "Um painel do Amazon QuickSight consulta o Amazon Athena diretamente. Com 400 leitores pela manhã, os gráficos demoram e o custo por dados lidos sobe. Os dados mudam uma vez por noite. Qual ajuste melhora desempenho e custo com menos esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Importar o conjunto de dados para o SPICE",
+    "Os leitores passam a usar o mecanismo em memória do QuickSight, sem consultar o Athena a cada visual."
+   ],
+   [
+    "Manter a consulta direta e criar um painel por equipe",
+    "Cada painel ainda consultaria o Athena, e haveria mais objetos para manter."
+   ],
+   [
+    "Trocar o Athena por um cluster do Amazon Redshift",
+    "Exige carregar dados e operar outro serviço para um dado que muda uma vez por dia."
+   ],
+   [
+    "Converter as tabelas do Athena para CSV sem compactação",
+    "O CSV aumentaria os dados lidos e, com isso, o custo e o tempo."
+   ]
+  ],
+  "resolver": "Muitos leitores e atualização diária favorecem uma cópia em memória. A consulta direta só compensa quando o dado precisa ser do momento.",
+  "executar": [
+   "No QuickSight, edite o conjunto de dados e mude Query mode para SPICE.",
+   "Verifique a capacidade do SPICE disponível na região.",
+   "Crie a atualização diária em Refresh, após o fim da carga noturna.",
+   "Compare o tempo de abertura do painel."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um conjunto de dados do Amazon QuickSight no SPICE tem 300 milhões de linhas vindas do Amazon Redshift. A atualização completa leva horas, mas só os últimos três dias sofrem mudanças. O negócio quer dados atualizados de hora em hora. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma atualização incremental baseada na coluna de data, com janela de três dias",
+    "Só as linhas dentro da janela são buscadas e substituídas no SPICE."
+   ],
+   [
+    "Uma atualização completa a cada hora, com mais capacidade do SPICE contratada",
+    "A capacidade amplia o armazenamento e não encurta a carga de centenas de milhões de linhas."
+   ],
+   [
+    "Um filtro de três dias no conjunto de dados, com atualização completa a cada hora",
+    "O histórico sairia do SPICE e deixaria de aparecer nos painéis."
+   ],
+   [
+    "Uma troca para consulta direta, com o filtro de data aplicado em cada painel",
+    "Dispensa a atualização, mas leva a carga e a latência de todos os leitores ao Redshift."
+   ]
+  ],
+  "resolver": "A pista é que só uma janela recente muda. A atualização incremental existe para fontes SQL e trabalha exatamente com essa janela.",
+  "executar": [
+   "No conjunto de dados, abra Refresh e escolha Incremental refresh.",
+   "Em Configure, selecione a coluna de data e a janela de 3 dias.",
+   "Crie a agenda de hora em hora.",
+   "Agende também uma atualização completa semanal para corrigir mudanças antigas."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um pipeline termina entre 3h e 6h, conforme o volume. O painel do Amazon QuickSight usa o SPICE com atualização agendada às 4h e às vezes mostra dados incompletos. Como garantir que a atualização ocorra só depois do fim do pipeline?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Chamar a API `CreateIngestion` como última etapa do pipeline",
+    "A ingestão do SPICE começa por evento, logo após os dados estarem prontos."
+   ],
+   [
+    "Mudar a atualização agendada do conjunto de dados para as 6h30",
+    "Ainda falha em dias de atraso e deixa o painel defasado quando o pipeline acaba cedo."
+   ],
+   [
+    "Agendar cinco atualizações do conjunto de dados entre 3h e 7h",
+    "Várias rodariam com dados incompletos, gastando tempo de ingestão."
+   ],
+   [
+    "Publicar o painel de novo a cada execução com `UpdateDashboard`",
+    "Publicar altera a versão do painel e não recarrega os dados do SPICE."
+   ]
+  ],
+  "resolver": "O horário final varia, então agenda fixa não serve. O próprio pipeline deve disparar a ingestão.",
+  "executar": [
+   "Dê ao pipeline a permissão `quicksight:CreateIngestion` sobre o conjunto de dados.",
+   "Execute `aws quicksight create-ingestion --aws-account-id CONTA --data-set-id CONJUNTO --ingestion-id ID_UNICO`.",
+   "Acompanhe com `aws quicksight describe-ingestion --aws-account-id CONTA --data-set-id CONJUNTO --ingestion-id ID_UNICO`.",
+   "Remova a agenda fixa das 4h."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma analista consulta uma tabela no Amazon Athena sem problemas. Ao criar um conjunto de dados do Amazon QuickSight sobre a mesma tabela, recebe erro de acesso negado ao Amazon S3. O Lake Formation não é usado. Qual é a causa mais provável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O QuickSight não foi autorizado a ler o bucket dos dados",
+    "O serviço acessa o S3 com a própria função, e os buckets precisam ser liberados nas configurações dele."
+   ],
+   [
+    "O SPICE não aceita fontes de dados baseadas no Athena",
+    "O Athena é uma fonte aceita, tanto no SPICE quanto em consulta direta."
+   ],
+   [
+    "O bucket dos dados precisa ter leitura pública para o QuickSight",
+    "O acesso é feito com permissões do IAM, e abrir o bucket ao público seria um risco."
+   ],
+   [
+    "O grupo de trabalho do Athena não permite clientes externos",
+    "Um bloqueio no grupo de trabalho geraria erro do Athena, e não de acesso ao S3."
+   ]
+  ],
+  "resolver": "A identidade muda: no Athena valem as permissões da analista; no QuickSight, as da função do serviço.",
+  "executar": [
+   "No QuickSight, abra Manage QuickSight e a seção Security & permissions.",
+   "Em acesso a serviços da AWS, edite o Amazon S3 e marque o bucket dos dados e o de resultados do Athena.",
+   "Se a chave do bucket for do KMS, libere a função do QuickSight nela.",
+   "Crie o conjunto de dados novamente."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Todo mês, gerentes de 200 filiais precisam receber por e-mail um PDF com páginas em formato A4, cabeçalho fixo e tabelas que se estendem por várias páginas sem cortar linhas. A empresa já usa o Amazon QuickSight. Qual recurso atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Relatórios paginados do QuickSight com envio agendado",
+    "São formatados para tamanho de papel, mostram a tabela completa em várias páginas e podem ser enviados por agenda."
+   ],
+   [
+    "Painel interativo do QuickSight exportado em PDF por cada gerente",
+    "O PDF do painel é um retrato da tela e não traz todas as linhas de tabelas longas."
+   ],
+   [
+    "Alertas de limiar do QuickSight configurados sobre a tabela de cada filial",
+    "Alertas avisam quando um valor cruza um limite e não geram documentos."
+   ],
+   [
+    "Exportação CSV do conjunto de dados, anexada por uma função Lambda",
+    "O CSV traz os dados sem layout e ainda exige código para o envio."
+   ]
+  ],
+  "resolver": "Tamanho de papel, tabela completa e distribuição periódica descrevem relatórios paginados, também chamados de pixel-perfect na documentação.",
+  "executar": [
+   "Crie uma análise e escolha a folha do tipo relatório paginado.",
+   "Defina tamanho A4, cabeçalho e seção com a tabela.",
+   "Publique e crie a agenda em Scheduling, com destinatários por grupo.",
+   "Gere uma prévia e confira se todas as linhas aparecem."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um analista quer comparar no Amazon QuickSight a distribuição do tempo de entrega entre 12 transportadoras, vendo mediana, quartis e valores atípicos de cada uma. Qual visual é o mais indicado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Diagrama de caixa (box plot)",
+    "Mostra mediana, quartis e valores atípicos lado a lado para cada categoria."
+   ],
+   [
+    "Gráfico de pizza por transportadora",
+    "Mostra a participação em um total e não a distribuição dos valores."
+   ],
+   [
+    "Gráfico de barras com a média",
+    "A média esconde a dispersão e os valores atípicos."
+   ],
+   [
+    "Mapa de árvore (tree map)",
+    "Compara tamanhos de categorias por área, sem mostrar quartis."
+   ]
+  ],
+  "resolver": "Mediana, quartis e atípicos por categoria são exatamente os elementos de um box plot.",
+  "executar": [
+   "Na análise, adicione um visual do tipo Box plot.",
+   "Coloque a transportadora em Group by e o tempo de entrega em Value.",
+   "Ative a exibição dos valores atípicos nas opções de formato.",
+   "Ordene pela mediana."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Antes de planejar a limpeza de um arquivo novo no Amazon S3, uma equipe sem programadores quer ver, em gráficos, valores ausentes, distribuição, atípicos e correlação entre colunas. Qual é o caminho mais direto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Executar um job de perfil no AWS Glue DataBrew",
+    "O perfil calcula as estatísticas por coluna e as apresenta em gráficos no console, sem código."
+   ],
+   [
+    "Executar um crawler do AWS Glue sobre o prefixo do arquivo",
+    "O crawler infere esquema e partições e não calcula ausências nem correlação."
+   ],
+   [
+    "Escrever consultas de agregação no Amazon Athena para cada coluna",
+    "Exige SQL por coluna e devolve tabelas, e não gráficos."
+   ],
+   [
+    "Criar um job de receita no DataBrew com todas as transformações",
+    "A receita altera os dados; a equipe ainda quer entender o que precisa ser corrigido."
+   ]
+  ],
+  "resolver": "Sem código, com estatísticas e gráficos por coluna: é a definição de um perfil de dados.",
+  "executar": [
+   "No DataBrew, crie um conjunto de dados apontando para o arquivo no S3.",
+   "Escolha Run data profile e ative a matriz de correlação.",
+   "Defina se o perfil lê o conjunto completo ou uma amostra.",
+   "Analise as abas Data profile overview e Column statistics."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma cientista de dados precisa verificar a qualidade de um conjunto, tratar ausências e gerar atributos para um modelo, com interface visual e possibilidade de incluir trechos em Python. O resultado seguirá para o Amazon SageMaker. O que ela deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Data Wrangler, dentro do Amazon SageMaker Canvas",
+    "Oferece relatório de qualidade, transformações visuais e passos personalizados em Python no fluxo de ML."
+   ],
+   [
+    "Amazon QuickSight com campos calculados no conjunto",
+    "Campos calculados servem a painéis e não produzem um fluxo de preparação para ML."
+   ],
+   [
+    "Crawler do AWS Glue com um classificador personalizado",
+    "O classificador define o esquema e não trata ausências nem gera atributos."
+   ],
+   [
+    "Editor de consultas do Amazon Athena com consultas salvas",
+    "Permite limpar com SQL, mas não tem relatório de qualidade nem passos visuais."
+   ]
+  ],
+  "resolver": "Preparação visual voltada a ML, com código opcional e relatório de qualidade, aponta para o Data Wrangler, hoje acessado pelo Canvas.",
+  "executar": [
+   "Abra o SageMaker Canvas e a área Data Wrangler.",
+   "Importe os dados do S3, do Athena ou do Redshift.",
+   "Gere o Data Quality and Insights Report.",
+   "Adicione transformações e exporte o fluxo como job de processamento."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um processo do Amazon Redshift apaga e recria a tabela `vendas` toda noite. O `DROP TABLE` falha porque uma visão depende dela, e usar `CASCADE` elimina a visão. Como manter a visão sem recriá-la todos os dias?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar a visão com `WITH NO SCHEMA BINDING`",
+    "A visão de vinculação tardia não fica presa à tabela e volta a funcionar quando ela é recriada."
+   ],
+   [
+    "Transformar a visão em visão materializada",
+    "A visão materializada também depende da tabela base e bloquearia o `DROP`."
+   ],
+   [
+    "Conceder `DROP` ao dono da visão sobre a tabela",
+    "O bloqueio vem da dependência entre objetos, e não de permissão."
+   ],
+   [
+    "Criar a visão em outro esquema do mesmo banco",
+    "A dependência existe mesmo entre esquemas diferentes."
+   ]
+  ],
+  "resolver": "O obstáculo é a vinculação entre visão e tabela. A visão de vinculação tardia só resolve os objetos quando é consultada.",
+  "executar": [
+   "Execute `CREATE OR REPLACE VIEW rel.v_vendas AS SELECT * FROM public.vendas WITH NO SCHEMA BINDING;`.",
+   "Use sempre o nome do esquema nas tabelas citadas.",
+   "Recrie a tabela e consulte a visão para validar.",
+   "Avalie trocar o `DROP` por `TRUNCATE` com nova carga."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Depois que o tipo de uma coluna foi alterado em uma tabela do AWS Glue Data Catalog, uma visão do Amazon Athena passou a falhar com a mensagem `View is stale; it must be re-created`. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recriar a visão com `CREATE OR REPLACE VIEW`",
+    "A visão guarda o esquema que tinha ao ser criada, e a recriação o alinha ao da tabela."
+   ],
+   [
+    "Executar `MSCK REPAIR TABLE` na tabela base",
+    "O comando acrescenta partições ao catálogo e não atualiza o esquema de visões."
+   ],
+   [
+    "Apagar os resultados antigos da consulta no S3",
+    "O erro vem da definição da visão, e não de resultados guardados."
+   ],
+   [
+    "Desativar a reutilização de resultados no Athena",
+    "A reutilização não interfere na validação do esquema da visão."
+   ]
+  ],
+  "resolver": "A mensagem já indica a ação: o esquema registrado na visão ficou diferente do esquema da tabela.",
+  "executar": [
+   "Obtenha a definição com `SHOW CREATE VIEW NOME_DA_VISAO`.",
+   "Ajuste as conversões de tipo que forem necessárias.",
+   "Execute `CREATE OR REPLACE VIEW NOME_DA_VISAO AS SELECT ...`.",
+   "Teste com `SELECT * FROM NOME_DA_VISAO LIMIT 10`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um data warehouse no Amazon Redshift atende consultas em volume estável, 24 horas por dia, e o padrão deve se manter por três anos. A empresa quer o menor custo de computação e aceita administrar o dimensionamento. O que escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cluster provisionado com nós reservados",
+    "Uso contínuo e previsível aproveita bem o desconto do compromisso de longo prazo."
+   ],
+   [
+    "Cluster provisionado sob demanda, com pausa à noite",
+    "A carga roda 24 horas, então não há período para pausar, e o preço sob demanda é maior."
+   ],
+   [
+    "Consultas no Amazon Athena com cobrança por dados lidos",
+    "Varreduras contínuas o dia inteiro tendem a custar mais, e a troca exigiria migrar o warehouse."
+   ],
+   [
+    "Cluster provisionado com escalonamento de simultaneidade sempre ativo",
+    "Esse recurso cobre picos, e aqui o volume é estável."
+   ]
+  ],
+  "resolver": "Serviços sem servidor compensam em uso variável. Com uso constante por anos, o provisionado com reserva costuma ser o mais barato.",
+  "executar": [
+   "Meça o uso em CPU e consultas no CloudWatch por algumas semanas.",
+   "Compare as opções no AWS Pricing Calculator.",
+   "Ajuste o tamanho do cluster antes de reservar.",
+   "Compre os nós reservados no console do Redshift, em Reserved nodes."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Consultas críticas do Amazon Athena às vezes ficam na fila porque dividem a capacidade da conta com análises exploratórias. A empresa quer processamento garantido só para as críticas, sem adotar outro serviço. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma reserva de capacidade e associar a ela o grupo de trabalho das consultas críticas",
+    "A reserva dedica DPUs aos grupos associados, isolados do restante da conta."
+   ],
+   [
+    "Definir um limite de dados lidos por consulta no grupo de trabalho das análises exploratórias",
+    "Cancela consultas grandes, mas não garante capacidade para as críticas."
+   ],
+   [
+    "Separar as consultas em dois grupos de trabalho, ambos com a cobrança por dados lidos",
+    "Grupos separam custo e configuração, mas seguem dividindo a cota de simultaneidade da conta."
+   ],
+   [
+    "Agendar as consultas críticas para começar alguns minutos antes das exploratórias",
+    "Reduz a coincidência, porém não garante recursos."
+   ]
+  ],
+  "resolver": "A palavra-chave é garantido. No Athena, isso é feito com DPUs dedicadas por reserva de capacidade.",
+  "executar": [
+   "Crie um grupo de trabalho só para as consultas críticas.",
+   "Execute `aws athena create-capacity-reservation --name critica --target-dpus QUANTIDADE`.",
+   "Associe com `aws athena put-capacity-assignment-configuration --capacity-reservation-name critica --capacity-assignments WorkGroupNames=GRUPO`.",
+   "Acompanhe a métrica `DPUConsumed`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa compara o Amazon EMR em EC2 com o EMR Serverless. Quais necessidades justificam escolher o EMR em EC2? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Executar o Apache HBase junto com o Spark no mesmo cluster",
+    "O EMR Serverless executa Spark e Hive; o HBase exige um cluster."
+   ],
+   [
+    "Acessar os nós por SSH e escolher tipos de instância com Spot",
+    "Esse controle da infraestrutura só existe quando os nós são instâncias EC2 da conta."
+   ],
+   [
+    "Pagar só pelos recursos usados por jobs Spark esporádicos",
+    "Uso esporádico com cobrança pelo consumo é justamente o ponto forte do EMR Serverless."
+   ],
+   [
+    "Evitar o dimensionamento manual de um job Hive diário",
+    "O EMR Serverless ajusta os workers sozinho, sem escolha de instâncias."
+   ],
+   [
+    "Ler tabelas do AWS Glue Data Catalog a partir do Spark",
+    "As duas opções acessam o catálogo."
+   ]
+  ],
+  "resolver": "O EC2 se justifica por controle ou por aplicações fora de Spark e Hive. Os outros itens favorecem o serverless ou são indiferentes.",
+  "executar": [
+   "Liste as aplicações necessárias e compare com as aceitas pelo EMR Serverless.",
+   "Verifique se há ações de bootstrap ou acesso a nós no processo atual.",
+   "Teste um job representativo com `aws emr-serverless start-job-run --application-id APP --execution-role-arn ARN --job-driver file://job.json`.",
+   "Compare custo e duração com o cluster."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma tabela no Amazon Redshift tem exatamente uma linha por loja e por dia, sem falhas. É preciso calcular, para cada linha, a média das vendas do dia e dos seis dias anteriores da mesma loja. Qual expressão está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`AVG(v) OVER (PARTITION BY loja ORDER BY dia ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`",
+    "A moldura abrange a linha atual e as seis anteriores de cada loja, ou seja, sete dias."
+   ],
+   [
+    "`AVG(v) OVER (PARTITION BY loja ORDER BY dia ROWS UNBOUNDED PRECEDING)`",
+    "Calcula a média acumulada desde o primeiro dia da loja, e não a média de sete dias."
+   ],
+   [
+    "`AVG(v) OVER (PARTITION BY loja, dia ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`",
+    "Cada partição teria um único dia, e a média seria o próprio valor."
+   ],
+   [
+    "`AVG(v) OVER (ORDER BY dia ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`",
+    "Sem separar por loja, a janela mistura linhas de lojas diferentes."
+   ]
+  ],
+  "resolver": "São três decisões: separar por loja, ordenar por dia e limitar a moldura a sete linhas.",
+  "executar": [
+   "Monte uma tabela de teste com duas lojas e dez dias.",
+   "Execute a expressão e confira à mão a média do sétimo dia.",
+   "Lembre que as seis primeiras linhas usam menos de sete valores.",
+   "Se precisar ocultá-las, filtre com `COUNT(*) OVER` na mesma janela."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "No Amazon Athena, uma média móvel usa `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` sobre vendas diárias. Lojas que fecham aos domingos não têm linha nesse dia, e o cálculo acaba incluindo datas de mais de uma semana atrás. Como considerar só os últimos sete dias corridos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `RANGE BETWEEN INTERVAL '6' DAY PRECEDING AND CURRENT ROW` com ordenação pela data",
+    "A moldura passa a ser definida pelo valor da data, e não pela quantidade de linhas."
+   ],
+   [
+    "Reduzir a moldura para `ROWS BETWEEN 5 PRECEDING AND CURRENT ROW` em todas as lojas",
+    "Acerta só quem fecha um dia por semana e erra nas lojas que abrem todos os dias."
+   ],
+   [
+    "Acrescentar `WHERE dia_da_semana <> 'domingo'` antes do cálculo da média",
+    "As linhas de domingo já não existem nessas lojas, então nada mudaria."
+   ],
+   [
+    "Trocar `AVG` por `SUM` dividido por sete, mantendo a mesma moldura por linhas",
+    "A moldura ainda buscaria sete linhas, incluindo datas antigas."
+   ]
+  ],
+  "resolver": "`ROWS` conta linhas e `RANGE` compara valores. Com dias ausentes, só a segunda forma respeita o calendário.",
+  "executar": [
+   "Garanta que a coluna de ordenação seja do tipo `date` ou `timestamp`.",
+   "Aplique a moldura `RANGE` e inclua `COUNT(*) OVER` na mesma janela para conferir quantos dias entraram.",
+   "Compare uma loja com domingo e outra sem.",
+   "Se o dia sem venda valer zero, junte antes com uma tabela calendário."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma tabela no Amazon Athena tem as colunas `loja`, `trimestre` e `valor`. O relatório precisa de uma linha por loja, com uma coluna para cada um dos quatro trimestres. Como fazer isso em SQL no Athena?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Agrupar por `loja` e somar `valor` com um `CASE` por trimestre",
+    "Cada expressão condicional soma só o próprio trimestre, formando as quatro colunas."
+   ],
+   [
+    "Agrupar por `loja` e `trimestre`, ordenando pelo trimestre",
+    "O resultado teria até quatro linhas por loja, e não quatro colunas."
+   ],
+   [
+    "Aplicar `UNNEST` na coluna `trimestre` e agrupar por `loja`",
+    "`UNNEST` expande arrays e mapas em linhas, o movimento contrário ao pedido."
+   ],
+   [
+    "Usar `CROSS JOIN` da tabela com a lista dos quatro trimestres",
+    "A junção multiplica as linhas e não gera colunas."
+   ]
+  ],
+  "resolver": "Transformar linhas em colunas é pivotar. No Athena, o caminho usual é a agregação condicional.",
+  "executar": [
+   "Escreva `SUM(CASE WHEN trimestre = 'T1' THEN valor END) AS t1` e repita para os demais.",
+   "Finalize com `GROUP BY loja`.",
+   "Confira se a soma das quatro colunas é igual ao total por loja.",
+   "Salve como visão se o painel for reutilizá-la."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma planilha carregada no Amazon Redshift tem uma linha por produto e doze colunas, de `jan` a `dez`. Para montar uma série temporal, o analista precisa de uma linha por produto e mês. Qual recurso exige menos SQL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`UNPIVOT` na cláusula `FROM`",
+    "Converte as doze colunas em linhas com o nome do mês e o valor em uma única operação."
+   ],
+   [
+    "`PIVOT` na cláusula `FROM`",
+    "Faz o contrário: transforma valores de linhas em colunas."
+   ],
+   [
+    "`UNION ALL` de doze consultas, uma por mês",
+    "O resultado é correto, mas são doze blocos de SQL para escrever e manter."
+   ],
+   [
+    "`LISTAGG` com agrupamento por produto",
+    "Junta valores em um só texto por produto, sem criar linhas."
+   ]
+  ],
+  "resolver": "O dado está largo e deve ficar longo. O Redshift tem um operador próprio para isso.",
+  "executar": [
+   "Execute `SELECT produto, mes, valor FROM vendas_largas UNPIVOT (valor FOR mes IN (jan, fev, mar));` com os doze meses.",
+   "Confirme que o total de linhas é produtos vezes doze, descontados os nulos.",
+   "Para manter os nulos, use `UNPIVOT INCLUDE NULLS`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um relatório no Amazon Redshift deve trazer, em uma única consulta, vendas por região e cidade, o subtotal de cada região e o total geral. Hoje são três consultas unidas com `UNION ALL`. Como simplificar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `GROUP BY ROLLUP (regiao, cidade)`",
+    "Gera o detalhe, os subtotais por região e o total geral, seguindo a hierarquia."
+   ],
+   [
+    "Usar `GROUP BY CUBE (regiao, cidade)`",
+    "Acrescentaria o subtotal por cidade sem região, que não foi pedido."
+   ],
+   [
+    "Usar `GROUP BY regiao, cidade` com `HAVING`",
+    "`HAVING` filtra grupos e não cria linhas de subtotal."
+   ],
+   [
+    "Usar `SUM` com `OVER (PARTITION BY regiao)`",
+    "Repete o subtotal em cada linha, sem criar a linha de total geral."
+   ]
+  ],
+  "resolver": "Detalhe, subtotal e total seguem uma hierarquia. É o caso de `ROLLUP`, que elimina as três leituras da tabela.",
+  "executar": [
+   "Reescreva a consulta com `GROUP BY ROLLUP (regiao, cidade)`.",
+   "Use `GROUPING(cidade)` para distinguir subtotais de cidades nulas.",
+   "Compare os números com a versão em `UNION ALL`.",
+   "Verifique no `EXPLAIN` a redução de leituras."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um analista junta `pedidos` com `itens` e `pagamentos` no Amazon Redshift e soma o valor pago. O total sai maior que o do financeiro. Um pedido pode ter vários itens e vários pagamentos. Quais correções dão o total certo? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Agregar itens e pagamentos por pedido, em subconsultas separadas, antes da junção",
+    "Com uma única linha por pedido em cada lado, a junção deixa de multiplicar valores."
+   ],
+   [
+    "Retirar `itens` da junção quando nenhuma coluna dela for usada",
+    "Sem os itens, cada pagamento aparece uma única vez no resultado."
+   ],
+   [
+    "Usar `SUM(DISTINCT valor_pago)` na consulta atual",
+    "Pagamentos legítimos de mesmo valor seriam contados uma vez só, e o total ficaria menor."
+   ],
+   [
+    "Trocar as junções internas por `LEFT JOIN`",
+    "A multiplicação de linhas continua, e podem entrar pedidos sem pagamento."
+   ],
+   [
+    "Acrescentar `LIMIT` com o número de pedidos",
+    "Corta linhas arbitrárias e não corrige a duplicação."
+   ]
+  ],
+  "resolver": "Duas relações de um para muitos na mesma junção multiplicam linhas. A correção é agregar antes de juntar ou não juntar o que não se usa.",
+  "executar": [
+   "Escolha um pedido e compare `COUNT(*)` antes e depois da junção.",
+   "Crie uma CTE com `SUM(valor_pago)` agrupado por `pedido_id`.",
+   "Se precisar dos itens, agregue-os em outra CTE.",
+   "Reconcilie o total com o do financeiro."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um painel exibe visitantes únicos calculados com `COUNT(DISTINCT id)` no Amazon Athena sobre bilhões de linhas. A consulta demora e às vezes esgota recursos. O negócio aceita erro de cerca de 2%. Qual é a melhor alternativa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `approx_distinct(id)`",
+    "Estima a contagem distinta com pouca memória e erro padrão próximo de 2,3%."
+   ],
+   [
+    "Usar `COUNT(id)` sem o `DISTINCT`",
+    "Conta visitas, e não visitantes únicos; o erro não teria limite."
+   ],
+   [
+    "Usar `SELECT DISTINCT id` em uma subconsulta e contar",
+    "O trabalho de eliminar duplicidades é o mesmo, com o mesmo consumo de memória."
+   ],
+   [
+    "Usar `COUNT(DISTINCT id)` com `ORDER BY` no final",
+    "A ordenação só acrescenta custo à consulta."
+   ]
+  ],
+  "resolver": "A tolerância a um erro pequeno é a pista para funções aproximadas, que trocam exatidão por velocidade.",
+  "executar": [
+   "Execute `SELECT approx_distinct(id) FROM TABELA WHERE dia = DATE 'AAAA-MM-DD'`.",
+   "Compare com a contagem exata em um dia de menor volume.",
+   "Informe no painel que o valor é estimado.",
+   "Se precisar de erro menor, passe o segundo parâmetro com o erro padrão desejado."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um analista precisa mostrar a variação percentual das vendas de cada loja em relação ao mês anterior, em uma tabela mensal do Amazon Redshift com uma linha por loja e mês. Hoje, faz uma junção da tabela com ela mesma. Qual função simplifica a consulta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`LAG`, com partição por loja e ordem por mês",
+    "Traz para a linha atual o valor do mês anterior da mesma loja, sem junção."
+   ],
+   [
+    "`LEAD`, com partição por loja e ordem por mês",
+    "Traz o valor do mês seguinte, e a variação sairia invertida no tempo."
+   ],
+   [
+    "`FIRST_VALUE`, com partição por loja e ordem por mês",
+    "Traz sempre o primeiro mês da loja, e não o mês imediatamente anterior."
+   ],
+   [
+    "`RANK`, com partição por loja e ordem por vendas",
+    "Dá a posição de cada mês por valor vendido e não traz outro valor da série."
+   ]
+  ],
+  "resolver": "Comparar com a linha anterior de uma série é a finalidade de `LAG`. A partição impede misturar lojas.",
+  "executar": [
+   "Calcule `LAG(vendas) OVER (PARTITION BY loja ORDER BY mes) AS anterior`.",
+   "Em uma consulta externa, calcule `(vendas - anterior) * 100.0 / NULLIF(anterior, 0)`.",
+   "Confira que o primeiro mês de cada loja fica nulo.",
+   "Valide uma loja manualmente."
+  ]
+ }
+]

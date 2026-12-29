@@ -1,0 +1,884 @@
+[
+  {
+    "dominio": 6,
+    "enunciado": "O time quer ser alertado quando os logs de um host registrarem falhas de vMotion nas últimas 6 horas. O VCF Operations 9.0 está integrado ao VCF Operations for logs. O que usar na definição de alerta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma condição de log com a consulta e o período de 6 horas",
+        "Alertas baseados em log são novidade do VCF 9.0 e usam uma consulta de eventos como condição."
+      ],
+      [
+        "Um super metric que conte as linhas de log de cada host",
+        "Um super metric trabalha com métricas e propriedades, e não com mensagens de log."
+      ],
+      [
+        "Um sintoma de propriedade sobre a versão do VMware Tools",
+        "A versão do VMware Tools é configuração da VM e não indica falhas registradas em log."
+      ],
+      [
+        "Um limite dinâmico recalculado a cada 6 horas para o host",
+        "Limites dinâmicos valem para métricas e não analisam o conteúdo de mensagens."
+      ]
+    ],
+    "resolver": "O gatilho está no texto dos logs, dentro de um período. Isso leva à condição de log na definição de alerta.",
+    "executar": [
+      "Em `Infrastructure Operations > Configurations > Alert Definitions`, clique em `Add`",
+      "Escolha `Host System` e, em `Symptoms/Conditions`, arraste `Add Log Condition`",
+      "Selecione a consulta de falhas de vMotion, ajuste o período para 6 horas e escolha a política"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma ferramenta de chamados recebe alertas do VCF Operations por HTTP, mas exige um corpo JSON com nomes de campos próprios. Quais dois itens devem ser configurados? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Uma instância do Webhook Notification Plugin",
+        "O plug-in de webhook envia alertas por HTTP para o endereço da ferramenta externa."
+      ],
+      [
+        "Um payload template com os campos exigidos",
+        "O modelo define o conteúdo enviado, e o do webhook pode ser personalizado."
+      ],
+      [
+        "Uma instância do Network Share Plug-In",
+        "Esse plug-in serve para gravar relatórios gerados em um compartilhamento de rede."
+      ],
+      [
+        "Um relatório em CSV com os alertas do dia",
+        "O CSV sai em horários agendados e não avisa a ferramenta a cada alerta."
+      ],
+      [
+        "Uma visão compartilhada com token de acesso",
+        "A visão compartilhada precisa ser consultada pela ferramenta; ela não envia alertas."
+      ]
+    ],
+    "resolver": "Separe o transporte do conteúdo: o plug-in leva a mensagem por HTTP, e o payload template define os campos.",
+    "executar": [
+      "Em `Infrastructure Operations > Configurations > Outbound Settings`, adicione o plug-in de webhook",
+      "Em `Payload Templates`, crie o modelo com os campos da ferramenta",
+      "Em `Notifications`, crie a regra que une plug-in, filtros e modelo"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Na página Analyze, um operador pesquisa pela palavra `err` esperando achar mensagens que contêm `error`, mas nada aparece. O período está certo. O que explica o resultado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A busca considera termos completos, então é preciso usar `err*`",
+        "A pesquisa trabalha com termos inteiros; o curinga `*` cobre os caracteres restantes."
+      ],
+      [
+        "A busca exige aspas, então é preciso digitar o termo entre elas",
+        "Aspas procuram a frase exata, o que continuaria sem encontrar `error`."
+      ],
+      [
+        "A busca só lê campos extraídos, então é preciso criar um antes",
+        "O texto da mensagem pode ser pesquisado diretamente, sem extrair campo."
+      ],
+      [
+        "A busca ignora palavras curtas, então é preciso usar mais letras",
+        "Não é o tamanho que impede o resultado, e sim o termo estar incompleto."
+      ]
+    ],
+    "resolver": "Pesquisa de log por termo completo não casa trechos de palavras. Use curingas: `*` para vários caracteres e `?` para um só.",
+    "executar": [
+      "Abra `Infrastructure Operations > Analyze`",
+      "Pesquise por `err*` no período da falha",
+      "Salve a consulta para reutilizá-la em um widget ou alerta"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Em um filtro de log, um operador escolhe `hostname` `contains`, digita `esx01`, tecla Enter, digita `esx02` e tecla Enter, tudo na mesma linha. Quais eventos são devolvidos?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Os eventos em que o nome contém esx01 ou esx02",
+        "Valores múltiplos dentro da mesma linha de filtro são combinados com OR."
+      ],
+      [
+        "Os eventos em que o nome contém os dois valores juntos",
+        "Isso seria um AND, que não é aplicado entre valores da mesma linha."
+      ],
+      [
+        "Os eventos do host esx02, o último valor digitado",
+        "O segundo valor é acrescentado ao filtro e não substitui o primeiro."
+      ],
+      [
+        "Os eventos de todos os hosts, exceto esx01 e esx02",
+        "O operador `contains` inclui resultados; a exclusão pediria um operador de negação."
+      ]
+    ],
+    "resolver": "Dentro de uma linha de filtro, os valores funcionam como alternativas entre si, ou seja, OR.",
+    "executar": [
+      "Em `Infrastructure Operations > Analyze`, clique em `Add Filter`",
+      "Escolha o campo `hostname`, o operador `contains` e digite cada valor seguido de Enter",
+      "Adicione outra linha de filtro para combinar com mais um campo"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O NOC quer ver, no mesmo dashboard, as métricas dos hosts e um gráfico de erros vindos dos logs, com atualização automática. O que o administrador deve adicionar ao dashboard?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O widget Log Analysis, com uma consulta salva e Refresh Content ativo",
+        "O widget mostra logs no dashboard, aceita consultas salvas e tem intervalo de atualização próprio."
+      ],
+      [
+        "O widget View, com uma visão de texto e as mensagens de erro coladas",
+        "Uma visão de texto traz conteúdo estático, que não acompanha a chegada de novos logs."
+      ],
+      [
+        "O widget Object List, com os hosts ordenados pelo número de alertas",
+        "A lista mostra objetos e seus dados, e não um gráfico a partir de eventos de log."
+      ],
+      [
+        "O widget Metric Chart, com o nome do arquivo de log como métrica",
+        "O gráfico de métricas usa dados numéricos coletados e não lê arquivos de log."
+      ]
+    ],
+    "resolver": "Para juntar logs e métricas em um dashboard existe um widget próprio, que exige a integração com o VCF Operations for logs.",
+    "executar": [
+      "Em `Infrastructure Operations > Analyze`, crie e salve a consulta de erros",
+      "Edite o dashboard e arraste o widget `Log Analysis`",
+      "Selecione a consulta, ative `Refresh Content` e defina o intervalo"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Ao configurar a coleta em Log Collection, no VCF Operations 9.0, a equipe nota que o vCenter oferece mais do que o texto dos logs. O que mais pode ser coletado dele?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Eventos, tarefas e alarmes",
+        "Para o vCenter, a coleta pode incluir eventos, tarefas e alarmes do inventário."
+      ],
+      [
+        "Fluxos de rede e rotas BGP",
+        "Fluxos e vizinhanças BGP são vistos no VCF Operations for networks."
+      ],
+      [
+        "Imagens de VM e modelos OVF",
+        "Imagens e modelos ficam em bibliotecas de conteúdo e não são dados de log."
+      ],
+      [
+        "Senhas e chaves dos hosts",
+        "Credenciais não são coletadas como log; a gestão delas é feita em outra área."
+      ]
+    ],
+    "resolver": "Nos demais componentes a coleta é de logs. No vCenter, ela abrange também o que aconteceu no inventário: eventos, tarefas e alarmes.",
+    "executar": [
+      "Abra `Infrastructure Operations > Configurations > Log Collection`",
+      "Edite as fontes de log do vCenter",
+      "Ative eventos, tarefas e alarmes e confira a chegada em `Analyze`"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um administrador quer saber, em uma só tela, se há certificados perto de vencer, desvio de NTP e falhas de DNS na plataforma VCF. Qual recurso do VCF Operations é o ponto de partida?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "VCF Health",
+        "Ele acompanha o estado operacional dos componentes e destaca certificados, NTP e DNS."
+      ],
+      [
+        "Log Assist",
+        "Ele gera e envia pacotes de log para um chamado de suporte aberto."
+      ],
+      [
+        "Storage Operations",
+        "Essa página trata de datastores e clusters vSAN, sem visão de NTP ou DNS."
+      ],
+      [
+        "Configuration Drifts",
+        "Esse recurso compara configurações com um modelo e não verifica a saúde de NTP ou DNS."
+      ]
+    ],
+    "resolver": "Certificados, NTP e DNS são os exemplos clássicos de estado operacional acompanhado pelo VCF Health.",
+    "executar": [
+      "No VCF Operations, abra a área de diagnóstico e entre em `VCF Health`",
+      "Use `Component View` para o panorama e `VCF View` para descer até um host",
+      "Siga `View Details` no cartão com problema"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um boletim da Broadcom descreve um defeito conhecido em um build do ESX. O time quer saber se os seus hosts estão sujeitos a ele e qual artigo seguir. Onde verificar no VCF Operations?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Em Diagnostics Findings, nos achados ativos",
+        "Ali o ambiente é comparado com assinaturas de problemas conhecidos, com objetos afetados e correção."
+      ],
+      [
+        "Em VCF Health, no cartão de vSphere vMotion",
+        "O VCF Health mostra o estado operacional das funções, e não a lista de defeitos por build."
+      ],
+      [
+        "Em Compliance, no benchmark de vSphere ativado",
+        "O benchmark mede a aderência a regras de segurança, e não a presença de defeitos conhecidos."
+      ],
+      [
+        "Em Reports, no modelo de inventário dos hosts",
+        "O relatório listaria versões, mas o cruzamento com o defeito ficaria por conta do time."
+      ]
+    ],
+    "resolver": "Problema conhecido, objetos afetados e link para a correção: é o que os achados de diagnóstico entregam.",
+    "executar": [
+      "Abra `Diagnostics Findings` e filtre `Active Findings` por componente ESX",
+      "Expanda o achado e veja os objetos afetados e o artigo recomendado",
+      "Use `Findings Catalog` para conferir se a assinatura é verificada"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Em Diagnostics Findings, os achados por propriedade aparecem, mas a opção de executar uma verificação sob demanda nos logs não funciona. O que é necessário?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Instalar e integrar o VCF Operations for logs",
+        "As verificações baseadas em log, feitas por Refresh Findings, dependem desse componente."
+      ],
+      [
+        "Instalar e integrar o VCF Operations for networks",
+        "Ele fornece dados de rede e fluxos, que não são a fonte dessas verificações."
+      ],
+      [
+        "Aguardar 4 horas até a próxima varredura agendada",
+        "Esse é o ciclo das verificações por propriedade, que já estão funcionando."
+      ],
+      [
+        "Abrir um chamado e enviar os dados pelo Log Assist",
+        "O envio ao suporte não habilita a verificação de logs dentro do ambiente."
+      ]
+    ],
+    "resolver": "Há dois tipos de assinatura: por propriedade, em varredura automática, e por log, que precisa dos logs centralizados.",
+    "executar": [
+      "Implante o componente operations-logs em `Fleet Management > Lifecycle`",
+      "Ative a coleta em `Infrastructure Operations > Configurations > Log Collection`",
+      "Volte a `Diagnostics Findings` e use `Refresh Findings` com o escopo desejado"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Há um chamado aberto na Broadcom, e o suporte pediu os pacotes de log do vCenter e do NSX. O administrador não quer gerar cada um à mão nem usar cliente FTP. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O Log Assist, que gera e envia os pacotes ao chamado",
+        "Ele testa a conectividade, gera os pacotes dos componentes e os envia ao portal de suporte."
+      ],
+      [
+        "O Refresh Findings, que envia a análise ao chamado",
+        "Ele procura problemas conhecidos nos logs, mas não gera pacotes de suporte."
+      ],
+      [
+        "O Log Data Transfer, que copia os logs ao portal",
+        "Ele migra logs do Aria Operations for Logs para o componente do VCF 9."
+      ],
+      [
+        "O agendamento de relatório, que manda e-mail ao suporte",
+        "O relatório contém visões e dashboards, e não pacotes de log dos componentes."
+      ]
+    ],
+    "resolver": "Gerar e enviar pacotes de suporte para um chamado existente é a finalidade do Log Assist.",
+    "executar": [
+      "Confirme que há um cloud proxy unificado associado aos componentes",
+      "Abra o `Log Assist` pelo link em `Diagnostics Findings` e escolha os objetos",
+      "Informe o número do chamado e acompanhe o envio"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Usuários dizem que uma VM está lenta e que o motivo pode ser a rede. O analista quer, no VCF Operations for networks, um grafo com as entidades relacionadas à VM e as anomalias destacadas. O que ele deve iniciar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um incidente no Guided Network Troubleshooting",
+        "O recurso monta o grafo de dependências da entidade e destaca métricas, alertas e possíveis anomalias."
+      ],
+      [
+        "Uma descoberta de aplicações por nome de VM",
+        "A descoberta agrupa VMs em aplicações e camadas, sem apontar a causa da lentidão."
+      ],
+      [
+        "Uma exportação de regras de firewall em YAML",
+        "A exportação leva regras recomendadas para outra ferramenta e não investiga lentidão."
+      ],
+      [
+        "Uma coleta de fluxos IPFIX no switch distribuído",
+        "A coleta alimenta o produto com fluxos, mas a investigação guiada é outro recurso."
+      ]
+    ],
+    "resolver": "Grafo de dependências com anomalias em torno de uma entidade é a descrição da solução guiada de problemas de rede.",
+    "executar": [
+      "No VCF Operations for networks, pesquise a VM",
+      "Inicie um incidente de `Guided Network Troubleshooting` para ela",
+      "Ajuste o intervalo, dentro dos últimos 30 dias, e percorra o grafo"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O VCF Operations for networks já tem o vCenter como fonte de dados, mas não exibe fluxos entre as VMs do switch distribuído. O que habilitar para que os fluxos sejam exportados?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "IPFIX no switch distribuído ou no NSX",
+        "IPFIX é o protocolo que exporta as informações de fluxo para os coletores."
+      ],
+      [
+        "SNMP Trap no VCF Operations",
+        "SNMP Trap envia alertas a um servidor externo e não exporta fluxos de VMs."
+      ],
+      [
+        "Syslog nos hosts ESX do cluster",
+        "O syslog transmite mensagens de log, sem os dados de cada fluxo de rede."
+      ],
+      [
+        "Telegraf dentro de cada uma das VMs",
+        "O Telegraf coleta métricas do sistema operacional e das aplicações, e não fluxos do switch."
+      ]
+    ],
+    "resolver": "Fluxo é o conjunto de pacotes com a mesma quíntupla de origem, destino, portas e protocolo. O padrão que o exporta é o IPFIX.",
+    "executar": [
+      "No VCF Operations for networks, edite a fonte de dados do vCenter",
+      "Ative o IPFIX nos switches distribuídos e nos grupos de portas desejados",
+      "Aguarde a coleta e pesquise por fluxos entre duas VMs"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa tem centenas de VMs nomeadas no padrão aplicação, camada e servidor. Ela quer registrar as aplicações e as camadas no VCF Operations for networks com pouco trabalho manual. Qual caminho seguir?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Descoberta de aplicações por atributos de VM, com regex no nome",
+        "A descoberta por nomes usa expressões regulares para separar aplicação e camada."
+      ],
+      [
+        "Criação de cada aplicação pela interface, com uma camada por vez",
+        "O resultado seria correto, mas o esforço manual é justamente o que se quer evitar."
+      ],
+      [
+        "Criação de um local tag em cada VM, com o nome da aplicação nele",
+        "Marcar centenas de VMs é trabalhoso, e o nome delas já traz a informação."
+      ],
+      [
+        "Descoberta de serviços no VCF Operations, com senha de cada VM",
+        "Ela identifica serviços dentro do sistema operacional e não cria aplicações neste componente."
+      ]
+    ],
+    "resolver": "O nome padronizado já contém os dados. A descoberta por atributos com regex aproveita isso em escala.",
+    "executar": [
+      "Abra a área de aplicações e inicie a descoberta por `VM Names`",
+      "Informe uma regex para a aplicação e outra para a camada",
+      "Revise o resultado e salve as aplicações encontradas"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um cluster vSAN novo, ainda sem cargas, precisa ter o desempenho avaliado antes de entrar em produção. Em Storage Operations, como executar o diagnóstico?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Executar um novo diagnóstico com objetivo de benchmark",
+        "Benchmark e otimização são indicados para clusters novos, antes de receberem cargas."
+      ],
+      [
+        "Executar um novo diagnóstico com objetivo de troubleshooting",
+        "Esse objetivo é para clusters em uso, com carga real em execução no período analisado."
+      ],
+      [
+        "Consultar um relatório de diagnóstico de 30 dias atrás",
+        "Um cluster novo não tem esse histórico, e os relatórios só cobrem sete dias."
+      ],
+      [
+        "Consultar a pontuação de saúde do cluster no mapa",
+        "A pontuação indica o estado do cluster e não mede quanto ele entrega sob teste."
+      ]
+    ],
+    "resolver": "Sem carga significa benchmark. Com carga e queixa de lentidão, o objetivo seria troubleshooting.",
+    "executar": [
+      "Abra `Infrastructure Operations > Storage Operations`",
+      "No bloco de desempenho do vSAN, clique em `View Diagnostics > Run New Diagnostics`",
+      "Escolha o objetivo de benchmark, o cluster e o intervalo de tempo"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A página Storage Operations lista datastores VMFS, mas nenhum dado do cluster vSAN. O vCenter desse cluster já está cadastrado no VCF Operations. O que verificar primeiro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Se o vSAN está habilitado na conta do vCenter e se ela está coletando",
+        "Os dados de vSAN dependem de uma conta de vCenter com vSAN habilitado e em coleta."
+      ],
+      [
+        "Se o VCF Operations for networks está implantado e integrado ao vCenter",
+        "Esse componente cuida de rede e fluxos; os dados do vSAN não passam por ele."
+      ],
+      [
+        "Se existe um datastore VMFS com espaço livre no mesmo cluster vSAN",
+        "O vSAN aparece na página sem depender de datastores VMFS."
+      ],
+      [
+        "Se um relatório de armazenamento foi agendado para o cluster vSAN",
+        "O relatório usa dados já coletados e não inicia a coleta de um cluster."
+      ]
+    ],
+    "resolver": "O vCenter aparece, então a conexão existe. Falta a parte do vSAN dentro da conta ou a coleta está parada.",
+    "executar": [
+      "Abra `Administration > Integrations` e edite a conta do vCenter",
+      "Na configuração de vSAN, ative a coleta e valide a conexão",
+      "Confirme o estado de coleta e volte a `Storage Operations`"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Ao passar o mouse sobre um cluster vSAN no mapa da página Storage Operations, o operador vê um resumo de desempenho. Quais dois indicadores fazem parte dele? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "IOPS",
+        "O resumo de cada cluster vSAN mostra IOPS, latência e vazão."
+      ],
+      [
+        "Latência",
+        "A latência é um dos três indicadores básicos exibidos ao apontar para o cluster."
+      ],
+      [
+        "Contenção de CPU",
+        "É métrica de computação, vista nos hosts e VMs, e não nesse resumo de armazenamento."
+      ],
+      [
+        "Pacotes descartados",
+        "É indicador de rede, acompanhado nas métricas de rede dos objetos."
+      ],
+      [
+        "Compliance score",
+        "A pontuação de conformidade aparece na página de Compliance."
+      ]
+    ],
+    "resolver": "Os três indicadores básicos de armazenamento são IOPS, latência e vazão. Os demais pertencem a outras áreas.",
+    "executar": [
+      "Abra `Infrastructure Operations > Storage Operations`",
+      "Filtre por datastores vSAN e aponte para o cluster no mapa",
+      "Veja a tabela `vSAN Clusters` para comparar os clusters"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma VM pertence a um grupo com a política Produção, de prioridade 1. O administrador atribui a política Testes, de prioridade 5, diretamente a essa VM. Qual política vale para ela?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Testes, porque a atribuição direta ao objeto prevalece",
+        "A atribuição direta é a exceção à regra de que vale a política de maior prioridade."
+      ],
+      [
+        "Produção, porque a política de maior prioridade prevalece",
+        "Essa é a regra geral, mas a atribuição direta ao objeto a supera."
+      ],
+      [
+        "As duas, com a soma das configurações ativadas em cada uma",
+        "O objeto segue uma política efetiva; as duas não são somadas."
+      ],
+      [
+        "A política padrão, porque há conflito entre as outras duas",
+        "A padrão é usada quando nenhuma outra se aplica, e não para resolver conflitos."
+      ]
+    ],
+    "resolver": "Entre políticas de grupo vence a prioridade. Quando há atribuição direta ao objeto, ela vence mesmo com prioridade menor.",
+    "executar": [
+      "Abra `Infrastructure Operations > Configurations > Policy Definition`",
+      "Arraste a VM para a política desejada e escolha `Only this object`",
+      "Confira a política ativa no resumo da VM"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um grupo de objetos recém-criado não recebeu nenhuma política no VCF Operations. O que acontece com o monitoramento desses objetos?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Eles seguem a política definida como padrão",
+        "Quando um grupo não tem política aplicada, a política padrão é associada a ele."
+      ],
+      [
+        "Eles ficam sem coleta até receber uma política",
+        "A coleta ocorre, pois a política padrão cobre os grupos sem atribuição."
+      ],
+      [
+        "Eles seguem a política de maior prioridade",
+        "A prioridade é comparada entre políticas aplicáveis; as não atribuídas não entram."
+      ],
+      [
+        "Eles geram um alerta de política ausente",
+        "Não há falta de política, porque a padrão é usada automaticamente."
+      ]
+    ],
+    "resolver": "A política padrão tem a menor prioridade e serve como rede de proteção para o que não tem atribuição própria.",
+    "executar": [
+      "Abra `Infrastructure Operations > Configurations > Policy Definition`",
+      "Localize a política marcada com a letra `D` na coluna de prioridade",
+      "Crie uma política própria e atribua-a ao grupo, se necessário"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Toda terça-feira, da meia-noite às 3h, alguns servidores são atualizados e geram alertas falsos. O administrador criou um maintenance schedule com esse horário, mas os alertas continuam. O que faltou?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Incluir o agendamento na política dos servidores",
+        "Criar o agendamento não o ativa; ele precisa fazer parte de uma política para valer."
+      ],
+      [
+        "Reiniciar os coletores depois de criar o agendamento",
+        "O agendamento passa a valer pela política, sem reinício de coletores."
+      ],
+      [
+        "Desativar os limites dinâmicos dos servidores",
+        "Os limites dinâmicos não impedem o modo de manutenção, que suspende coleta e alertas."
+      ],
+      [
+        "Criar uma regra de notificação para o horário",
+        "A regra controla o envio para fora, e os alertas continuariam sendo gerados."
+      ]
+    ],
+    "resolver": "O agendamento é apenas a definição do horário. Quem o aplica aos objetos é a política.",
+    "executar": [
+      "Confira o agendamento em `Infrastructure Operations > Configurations > Maintenance Schedules`",
+      "Edite a política dos servidores e selecione o agendamento",
+      "Na terça-feira seguinte, verifique se os objetos entraram em manutenção"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um alerta é útil em produção, mas só atrapalha nos objetos de desenvolvimento, que têm política própria. Como parar o alerta apenas para desenvolvimento?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Desativá-lo somente na política de desenvolvimento",
+        "A opção de políticas selecionadas afeta apenas os objetos cobertos por elas."
+      ],
+      [
+        "Desativá-lo em todas as políticas do ambiente",
+        "Isso silenciaria o alerta também em produção, onde ele é necessário."
+      ],
+      [
+        "Excluir a definição de alerta e criar outra depois",
+        "A exclusão retira o alerta de todos os objetos, inclusive os de produção."
+      ],
+      [
+        "Baixar a criticidade da definição para Info",
+        "A mudança valeria para produção também, e o alerta continuaria sendo gerado."
+      ]
+    ],
+    "resolver": "Alertas são ligados ou desligados por política. Com políticas separadas, basta agir na do grupo certo.",
+    "executar": [
+      "Em `Alerts`, agrupe por `Definition` e selecione o alerta",
+      "Clique em `Actions > Deactivate`",
+      "Escolha `Deactivate Alert in Selected Policies` e marque a política de desenvolvimento"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um banco de dados roda em um servidor físico, fora do vCenter. O time quer acompanhar as métricas da aplicação no VCF Operations com o Telegraf gerenciado pelo produto. Como instalar o agente?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Executar no servidor o script auxiliar de instalação",
+        "Máquinas físicas ou fora do vCenter usam o script e são registradas como Endpoint."
+      ],
+      [
+        "Selecionar o servidor na lista de VMs e clicar em instalar",
+        "A instalação pela lista de VMs vale para máquinas gerenciadas por um vCenter cadastrado."
+      ],
+      [
+        "Instalar o VMware Tools e aguardar a descoberta de serviços",
+        "O VMware Tools é para máquinas virtuais, e este é um servidor físico."
+      ],
+      [
+        "Cadastrar o servidor como host ESX em uma conta de vCenter",
+        "O servidor roda outro sistema operacional e não pode ser adicionado como host ESX."
+      ]
+    ],
+    "resolver": "O Telegraf gerenciado aceita servidores físicos e VMs não gerenciadas, que viram objetos do tipo Endpoint, por meio do script.",
+    "executar": [
+      "Confirme a comunicação do servidor com o cloud proxy",
+      "Baixe e execute o script de instalação para Linux ou Windows",
+      "Gerencie o agente na página de agentes Telegraf e ative o serviço de banco de dados"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A segurança não permite fornecer credenciais do sistema operacional das VMs, mas a operação quer descobrir quais serviços rodam em cada uma e como se relacionam. O que configurar no VCF Operations?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A descoberta de serviços sem credenciais",
+        "O método sem credenciais dispensa usuário do sistema convidado e usa privilégios no vCenter."
+      ],
+      [
+        "A descoberta de serviços com credencial única",
+        "Uma credencial comum ainda seria uma conta do sistema convidado, vetada pela segurança."
+      ],
+      [
+        "O agente Telegraf de código aberto em cada VM",
+        "Ele coleta métricas, não monta as relações entre serviços e exige acesso às VMs."
+      ],
+      [
+        "O ping adapter apontado para o endereço das VMs",
+        "O ping mostra disponibilidade e tempo de resposta, sem identificar serviços."
+      ]
+    ],
+    "resolver": "Relação entre serviços é a descoberta de serviços; o veto a contas do convidado leva ao método sem credenciais.",
+    "executar": [
+      "Dê ao usuário do vCenter os privilégios de `Service Configuration`",
+      "Edite a conta do vCenter e ative a descoberta de serviços",
+      "Veja o resultado em `Discovered Services` e nos dashboards de descoberta"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um Business Application foi montado manualmente com as camadas web, aplicação e banco. Um mês depois, três servidores web novos não aparecem nele. Por quê?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "As camadas criadas à mão são estáticas e precisam ser editadas",
+        "Em aplicações definidas manualmente, os objetos da camada só mudam por edição."
+      ],
+      [
+        "As camadas aceitam um número fixo de objetos definido na criação",
+        "A documentação não limita a camada ao total inicial; objetos podem ser acrescentados."
+      ],
+      [
+        "Os servidores novos precisam do agente Telegraf para serem incluídos",
+        "O agente traz métricas de aplicação e não é requisito para incluir uma VM na camada."
+      ],
+      [
+        "O Business Application só recebe objetos depois de ser recriado",
+        "Basta editar a aplicação existente, sem recriá-la."
+      ]
+    ],
+    "resolver": "Definição manual gera camadas estáticas. Quando a aplicação é criada pelo próprio VCF Operations, as mudanças são refletidas.",
+    "executar": [
+      "Abra a página de `Business Applications` e edite a aplicação",
+      "Arraste os três servidores para a camada web e salve",
+      "Se as mudanças forem frequentes, use um custom group como membro"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O time monitora serviços com Telegraf e não quer perder métricas quando um cloud proxy ficar fora do ar. O que deve ser usado como destino dos agentes?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um collector group com HA para monitoramento de aplicações",
+        "Em modo failover, o grupo mantém o monitoramento mesmo com um cloud proxy parado."
+      ],
+      [
+        "Um collector group comum, sem ativar a opção de aplicações",
+        "O grupo comum redistribui contas de nuvem, mas o HA de aplicações é uma opção à parte."
+      ],
+      [
+        "Um cloud proxy único, com o dobro de CPU e de memória",
+        "Mais recursos não eliminam o ponto único de falha do proxy."
+      ],
+      [
+        "Um nó de dados do cluster, com um endereço IP estático",
+        "Os agentes se comunicam com o cloud proxy, e não com um nó de dados."
+      ]
+    ],
+    "resolver": "Alta disponibilidade para agentes de aplicação é uma opção específica do grupo de coletores.",
+    "executar": [
+      "Em `Administration > Cloud Proxies > Collector Groups`, crie um grupo com dois ou mais proxies",
+      "Ative a alta disponibilidade para monitoramento de aplicações",
+      "Instale ou reconfigure os agentes Telegraf apontando para o grupo"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma equipe criou alertas próprios de segurança e quer que eles contem na pontuação de um benchmark personalizado. Como a definição de alerta precisa ser classificada?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Com o subtipo Compliance",
+        "As pontuações de conformidade são baseadas em alertas desse subtipo."
+      ],
+      [
+        "Com o impacto Efficiency",
+        "Esse impacto trata do uso dos recursos e não inclui o alerta na conformidade."
+      ],
+      [
+        "Com o subtipo Capacity",
+        "Esse subtipo classifica alertas de capacidade, que não entram na conformidade."
+      ],
+      [
+        "Com a criticidade Immediate",
+        "A criticidade indica a gravidade, mas não define a categoria do alerta."
+      ]
+    ],
+    "resolver": "Todo benchmark de conformidade é um conjunto de definições de alerta, e o que as identifica é o subtipo Compliance.",
+    "executar": [
+      "Em `Alert Definitions`, edite o alerta e ajuste o tipo para o subtipo `Compliance`",
+      "Em `Security > Compliance`, clique em `Add Custom Compliance`",
+      "Selecione os alertas e as políticas em que o benchmark será ativado"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa de pagamentos precisa medir, no VCF Operations 9.0, a aderência das VMs e dos hosts ao PCI DSS. Qual é o caminho com menor esforço?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar o pacote de conformidade do PCI DSS em Regulatory Benchmarks",
+        "Há pacotes prontos para normas do setor, com os alertas que medem a aderência."
+      ],
+      [
+        "Criar um benchmark personalizado com cada requisito do PCI DSS",
+        "Funciona, mas exige escrever à mão o que o pacote pronto já traz."
+      ],
+      [
+        "Criar um modelo de configuração do PCI DSS em Configuration Drifts",
+        "Esse recurso acompanha a configuração de vCenter e clusters, e não mede normas do setor."
+      ],
+      [
+        "Agendar um relatório de inventário e comparar com a norma",
+        "A comparação manual não gera pontuação nem alertas contínuos."
+      ]
+    ],
+    "resolver": "Norma conhecida e menor esforço indicam o benchmark regulatório pronto, e não a construção de um próprio.",
+    "executar": [
+      "Abra `Security > Compliance` e localize `Regulatory Benchmarks`",
+      "Instale ou ative o pacote do PCI DSS e escolha a política",
+      "Veja a pontuação e abra os objetos fora de conformidade"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O time de segurança quer ver, em Security Operations, o total de logins e as tentativas que falharam nos vCenters. Os painéis de usuário estão vazios. Quais dois requisitos conferir? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "A integração com o VCF Operations for logs",
+        "Os eventos de autenticação e de permissão vêm dos logs centralizados."
+      ],
+      [
+        "A coleta de logs ativada na conta do vCenter",
+        "Sem a coleta habilitada na instância do vCenter, os eventos não chegam."
+      ],
+      [
+        "A coleta de fluxos IPFIX no switch distribuído",
+        "Fluxos de rede não registram quem fez login no vCenter."
+      ],
+      [
+        "Os pacotes de conformidade regulatória instalados",
+        "Eles medem aderência a normas e não alimentam os painéis de login."
+      ],
+      [
+        "O agente Telegraf instalado no vCenter Server",
+        "O Telegraf coleta métricas de sistemas e aplicações, e não eventos de autenticação."
+      ]
+    ],
+    "resolver": "Login é evento registrado em log. São necessários o destino dos logs, já integrado, e a coleta ativa na origem.",
+    "executar": [
+      "Confirme o componente operations-logs em `Fleet Management > Lifecycle`",
+      "Ative a coleta de logs na conta do vCenter",
+      "Abra `Security > Security Operations` e confira o widget `Authentication`"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O VCF Operations 9.0 mostra que um vCenter está em Drift Detected em relação ao modelo de configuração. A mudança não era desejada. Como voltar ao estado correto?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Entrar no vCenter e reverter à mão os valores alterados",
+        "No VCF 9.0 o console aponta o desvio, mas a correção é feita no próprio vCenter."
+      ],
+      [
+        "Clicar em corrigir na página Configuration Drifts",
+        "A página mostra e compara os desvios; no 9.0 ela não aplica a correção."
+      ],
+      [
+        "Editar o modelo para que fique igual ao vCenter atual",
+        "Isso só é indicado quando a mudança é desejada e passa a ser o novo padrão."
+      ],
+      [
+        "Excluir o modelo e aguardar a próxima verificação",
+        "Sem modelo não há comparação, e o vCenter segue com a configuração indevida."
+      ]
+    ],
+    "resolver": "Decida primeiro se a mudança é desejada. Se não for, corrija o vCenter; se for, atualize o modelo.",
+    "executar": [
+      "Em `Fleet Management > Configuration Drifts`, abra o vCenter e veja os valores alterados",
+      "No vSphere Client, restaure cada valor previsto no modelo",
+      "Execute `Detect Drift` de novo e confirme o estado `Not Drifted`"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um administrador quer acompanhar o desvio de configuração dos clusters vSphere no VCF Operations 9.0, mas alguns não aparecem como habilitados. O que esses clusters precisam ter?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vSphere Configuration Profiles ativado no cluster",
+        "O estado de desvio dos clusters vem dos perfis de configuração do vSphere."
+      ],
+      [
+        "vSAN ESA configurado como armazenamento principal",
+        "O tipo de armazenamento não define se o cluster entra no controle de desvio."
+      ],
+      [
+        "Um agente Telegraf instalado em cada um dos hosts",
+        "O agente monitora sistemas e aplicações, sem ligação com o desvio de configuração."
+      ],
+      [
+        "Um benchmark regulatório ativo na política do cluster",
+        "Conformidade e desvio de configuração são recursos separados."
+      ]
+    ],
+    "resolver": "Para vCenters, o requisito é a versão 9.0 com um modelo associado. Para clusters, é o uso de vSphere Configuration Profiles.",
+    "executar": [
+      "No vSphere Client, abra o cluster e entre em `Configure > Configuration`",
+      "Faça a transição do cluster para o gerenciamento por perfil de configuração",
+      "Volte a `Fleet Management > Configuration Drifts` e confira o estado"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Ao baixar o relatório de desvio em PDF, o administrador recebe a mensagem de que não há detalhes disponíveis para os recursos escolhidos. O modelo já está associado aos vCenters. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Executar Detect Drift nos recursos e baixar o relatório de novo",
+        "A mensagem pode surgir quando a detecção nunca foi executada para aqueles recursos."
+      ],
+      [
+        "Aumentar a retenção do histórico e baixar o relatório de novo",
+        "Mais retenção não cria resultados se nenhuma verificação foi feita."
+      ],
+      [
+        "Reduzir o modelo para menos de 9 MB e refazer a associação",
+        "O limite de tamanho afeta a criação do modelo, que aqui já existe e está associado."
+      ],
+      [
+        "Trocar o repositório Git do modelo e sincronizar outra vez",
+        "O controle de versão guarda os modelos e não produz os resultados de desvio."
+      ]
+    ],
+    "resolver": "O relatório mostra resultados de uma verificação. Sem nenhuma execução, não há o que mostrar.",
+    "executar": [
+      "Abra `Fleet Management > Configuration Drifts` e selecione os vCenters",
+      "Execute `Detect Drift` e aguarde o fim da tarefa",
+      "Baixe o PDF e crie um agendamento para as próximas verificações"
+    ]
+  }
+]

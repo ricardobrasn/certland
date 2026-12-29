@@ -1,0 +1,662 @@
+{
+ "1": {
+  "r": "C",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "C",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "B",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "B",
+  "problema": ""
+ },
+ "10": {
+  "r": "BC",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "C",
+  "problema": ""
+ },
+ "14": {
+  "r": "D",
+  "problema": ""
+ },
+ "15": {
+  "r": "A",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "B",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "A",
+  "problema": ""
+ },
+ "21": {
+  "r": "D",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "D",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "AE",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "C",
+  "problema": ""
+ },
+ "28": {
+  "r": "D",
+  "problema": ""
+ },
+ "29": {
+  "r": "B",
+  "problema": ""
+ },
+ "30": {
+  "r": "BC",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "C",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "C",
+  "problema": ""
+ },
+ "36": {
+  "r": "A",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "C",
+  "problema": ""
+ },
+ "39": {
+  "r": "D",
+  "problema": ""
+ },
+ "40": {
+  "r": "BD",
+  "problema": ""
+ },
+ "41": {
+  "r": "B",
+  "problema": ""
+ },
+ "42": {
+  "r": "D",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "D",
+  "problema": ""
+ },
+ "45": {
+  "r": "A",
+  "problema": ""
+ },
+ "46": {
+  "r": "D",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "BC",
+  "problema": ""
+ },
+ "49": {
+  "r": "A",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "A",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "B",
+  "problema": ""
+ },
+ "57": {
+  "r": "A",
+  "problema": ""
+ },
+ "58": {
+  "r": "D",
+  "problema": ""
+ },
+ "59": {
+  "r": "D",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "A",
+  "problema": ""
+ },
+ "63": {
+  "r": "A",
+  "problema": ""
+ },
+ "64": {
+  "r": "AB",
+  "problema": ""
+ },
+ "65": {
+  "r": "B",
+  "problema": ""
+ },
+ "66": {
+  "r": "A",
+  "problema": ""
+ },
+ "67": {
+  "r": "B",
+  "problema": ""
+ },
+ "68": {
+  "r": "D",
+  "problema": ""
+ },
+ "69": {
+  "r": "D",
+  "problema": ""
+ },
+ "70": {
+  "r": "C",
+  "problema": ""
+ },
+ "71": {
+  "r": "BD",
+  "problema": ""
+ },
+ "72": {
+  "r": "B",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "D",
+  "problema": ""
+ },
+ "75": {
+  "r": "BC",
+  "problema": ""
+ },
+ "76": {
+  "r": "D",
+  "problema": ""
+ },
+ "77": {
+  "r": "C",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "A",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "C",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": "Premissa em parte desatualizada: desde 15/11/2026, clientes elegíveis (Defender Suite, M365 E5/E7) no ISOC têm 90 dias incluídos para DeviceProcessEvents, sem ajustar retenção. B segue correta só para quem não migrou ao ISOC. Correção: dizer no enunciado que a empresa usa o Sentinel tradicional e não tem o benefício de retenção do ISOC. https://learn.microsoft.com/en-us/defender-xdr/integrated-security-operations-data-billing-retention"
+ },
+ "88": {
+  "r": "AD",
+  "problema": ""
+ },
+ "89": {
+  "r": "C",
+  "problema": ""
+ },
+ "90": {
+  "r": "A",
+  "problema": ""
+ },
+ "91": {
+  "r": "C",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "D",
+  "problema": ""
+ },
+ "95": {
+  "r": "B",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": "Correta hoje, mas com prazo curto: o Sentinel deixa o portal do Azure após 31/03/2027 e 'Abrir no Azure' perde o sentido. Correção: substituir a questão ou marcar para revisão em março de 2027. https://learn.microsoft.com/en-us/azure/sentinel/monitor-your-data"
+ },
+ "97": {
+  "r": "A",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "A",
+  "problema": ""
+ },
+ "100": {
+  "r": "D",
+  "problema": ""
+ },
+ "101": {
+  "r": "AB",
+  "problema": ""
+ },
+ "102": {
+  "r": "B",
+  "problema": ""
+ },
+ "103": {
+  "r": "C",
+  "problema": ""
+ },
+ "104": {
+  "r": "A",
+  "problema": ""
+ },
+ "105": {
+  "r": "B",
+  "problema": ""
+ },
+ "106": {
+  "r": "C",
+  "problema": ""
+ },
+ "107": {
+  "r": "B",
+  "problema": ""
+ },
+ "108": {
+  "r": "AE",
+  "problema": ""
+ },
+ "109": {
+  "r": "D",
+  "problema": ""
+ },
+ "110": {
+  "r": "B",
+  "problema": ""
+ },
+ "111": {
+  "r": "B",
+  "problema": ""
+ },
+ "112": {
+  "r": "CD",
+  "problema": ""
+ },
+ "113": {
+  "r": "D",
+  "problema": ""
+ },
+ "114": {
+  "r": "D",
+  "problema": ""
+ },
+ "115": {
+  "r": "D",
+  "problema": ""
+ },
+ "116": {
+  "r": "A",
+  "problema": ""
+ },
+ "117": {
+  "r": "B",
+  "problema": ""
+ },
+ "118": {
+  "r": "AE",
+  "problema": ""
+ },
+ "119": {
+  "r": "D",
+  "problema": ""
+ },
+ "120": {
+  "r": "A",
+  "problema": ""
+ },
+ "121": {
+  "r": "C",
+  "problema": ""
+ },
+ "122": {
+  "r": "C",
+  "problema": ""
+ },
+ "123": {
+  "r": "B",
+  "problema": ""
+ },
+ "124": {
+  "r": "AE",
+  "problema": ""
+ },
+ "125": {
+  "r": "A",
+  "problema": "Enunciado desatualizado: a documentação informava que o conector Threat Intelligence Platforms deixaria de coletar dados em junho de 2026, então não pode estar 'usado hoje'. Resposta A continua certa. Correção: 'O conector Threat Intelligence Platforms, usado até ser descontinuado, só levava indicadores'. https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-tip"
+ },
+ "126": {
+  "r": "B",
+  "problema": ""
+ },
+ "127": {
+  "r": "C",
+  "problema": ""
+ },
+ "128": {
+  "r": "B",
+  "problema": ""
+ },
+ "129": {
+  "r": "C",
+  "problema": ""
+ },
+ "130": {
+  "r": "DE",
+  "problema": ""
+ },
+ "131": {
+  "r": "B",
+  "problema": ""
+ },
+ "132": {
+  "r": "A",
+  "problema": ""
+ },
+ "133": {
+  "r": "C",
+  "problema": ""
+ },
+ "134": {
+  "r": "A",
+  "problema": ""
+ },
+ "135": {
+  "r": "AB",
+  "problema": ""
+ },
+ "136": {
+  "r": "D",
+  "problema": "Premissa desatualizada: a documentação atual trata Timestamp, DeviceId e ReportId como colunas recomendadas, não obrigatórias; não há base para dizer que o assistente recusa a consulta. D continua a melhor resposta. Correção: 'os alertas saem sem o escopo do grupo de dispositivos e sem a árvore de processos, porque faltam colunas recomendadas'. https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules"
+ },
+ "137": {
+  "r": "C",
+  "problema": ""
+ },
+ "138": {
+  "r": "BC",
+  "problema": ""
+ },
+ "139": {
+  "r": "A",
+  "problema": ""
+ },
+ "140": {
+  "r": "B",
+  "problema": ""
+ },
+ "141": {
+  "r": "A",
+  "problema": ""
+ },
+ "142": {
+  "r": "BD",
+  "problema": ""
+ },
+ "143": {
+  "r": "A",
+  "problema": ""
+ },
+ "144": {
+  "r": "D",
+  "problema": ""
+ },
+ "145": {
+  "r": "D",
+  "problema": ""
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "B",
+  "problema": ""
+ },
+ "148": {
+  "r": "C",
+  "problema": ""
+ },
+ "149": {
+  "r": "A",
+  "problema": ""
+ },
+ "150": {
+  "r": "C",
+  "problema": ""
+ },
+ "151": {
+  "r": "B",
+  "problema": ""
+ },
+ "152": {
+  "r": "A",
+  "problema": ""
+ },
+ "153": {
+  "r": "A",
+  "problema": ""
+ },
+ "154": {
+  "r": "C",
+  "problema": ""
+ },
+ "155": {
+  "r": "A",
+  "problema": ""
+ },
+ "156": {
+  "r": "B",
+  "problema": ""
+ },
+ "157": {
+  "r": "BC",
+  "problema": ""
+ },
+ "158": {
+  "r": "B",
+  "problema": ""
+ },
+ "159": {
+  "r": "B",
+  "problema": ""
+ },
+ "160": {
+  "r": "C",
+  "problema": ""
+ },
+ "161": {
+  "r": "D",
+  "problema": ""
+ },
+ "162": {
+  "r": "B",
+  "problema": ""
+ },
+ "163": {
+  "r": "AD",
+  "problema": ""
+ },
+ "164": {
+  "r": "C",
+  "problema": ""
+ },
+ "165": {
+  "r": "CD",
+  "problema": ""
+ }
+}

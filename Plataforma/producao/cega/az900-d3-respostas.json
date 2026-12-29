@@ -1,0 +1,530 @@
+{
+"1": {
+"r": "D",
+"problema": ""
+},
+"2": {
+"r": "A",
+"problema": ""
+},
+"3": {
+"r": "C",
+"problema": ""
+},
+"4": {
+"r": "BD",
+"problema": ""
+},
+"5": {
+"r": "B",
+"problema": ""
+},
+"6": {
+"r": "A",
+"problema": ""
+},
+"7": {
+"r": "D",
+"problema": ""
+},
+"8": {
+"r": "B",
+"problema": ""
+},
+"9": {
+"r": "C",
+"problema": ""
+},
+"10": {
+"r": "A",
+"problema": ""
+},
+"11": {
+"r": "C",
+"problema": ""
+},
+"12": {
+"r": "A",
+"problema": ""
+},
+"13": {
+"r": "AB",
+"problema": ""
+},
+"14": {
+"r": "D",
+"problema": ""
+},
+"15": {
+"r": "C",
+"problema": ""
+},
+"16": {
+"r": "A",
+"problema": ""
+},
+"17": {
+"r": "D",
+"problema": ""
+},
+"18": {
+"r": "A",
+"problema": ""
+},
+"19": {
+"r": "B",
+"problema": ""
+},
+"20": {
+"r": "D",
+"problema": ""
+},
+"21": {
+"r": "C",
+"problema": ""
+},
+"22": {
+"r": "AB",
+"problema": ""
+},
+"23": {
+"r": "C",
+"problema": ""
+},
+"24": {
+"r": "D",
+"problema": ""
+},
+"25": {
+"r": "B",
+"problema": ""
+},
+"26": {
+"r": "C",
+"problema": ""
+},
+"27": {
+"r": "CE",
+"problema": ""
+},
+"28": {
+"r": "C",
+"problema": ""
+},
+"29": {
+"r": "A",
+"problema": ""
+},
+"30": {
+"r": "C",
+"problema": ""
+},
+"31": {
+"r": "C",
+"problema": ""
+},
+"32": {
+"r": "B",
+"problema": ""
+},
+"33": {
+"r": "A",
+"problema": ""
+},
+"34": {
+"r": "C",
+"problema": ""
+},
+"35": {
+"r": "C",
+"problema": "O escopo de grupo de gerenciamento na análise de custos não é suportado para assinaturas em Contrato de Cliente da Microsoft (MCA) nem CSP; o enunciado não informa o contrato. C segue sendo a única alternativa defensável. Correção sugerida: iniciar com 'Uma empresa com Contrato Enterprise tem 12 assinaturas...'. Fonte: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/understand-work-scopes"
+},
+"36": {
+"r": "CD",
+"problema": ""
+},
+"37": {
+"r": "B",
+"problema": ""
+},
+"38": {
+"r": "B",
+"problema": ""
+},
+"39": {
+"r": "D",
+"problema": ""
+},
+"40": {
+"r": "B",
+"problema": ""
+},
+"41": {
+"r": "C",
+"problema": ""
+},
+"42": {
+"r": "D",
+"problema": ""
+},
+"43": {
+"r": "C",
+"problema": ""
+},
+"44": {
+"r": "D",
+"problema": ""
+},
+"45": {
+"r": "A",
+"problema": ""
+},
+"46": {
+"r": "A",
+"problema": ""
+},
+"47": {
+"r": "C",
+"problema": ""
+},
+"48": {
+"r": "BE",
+"problema": ""
+},
+"49": {
+"r": "B",
+"problema": ""
+},
+"50": {
+"r": "D",
+"problema": ""
+},
+"51": {
+"r": "C",
+"problema": ""
+},
+"52": {
+"r": "D",
+"problema": ""
+},
+"53": {
+"r": "C",
+"problema": ""
+},
+"54": {
+"r": "C",
+"problema": ""
+},
+"55": {
+"r": "A",
+"problema": ""
+},
+"56": {
+"r": "B",
+"problema": ""
+},
+"57": {
+"r": "B",
+"problema": ""
+},
+"58": {
+"r": "C",
+"problema": ""
+},
+"59": {
+"r": "A",
+"problema": ""
+},
+"60": {
+"r": "AC",
+"problema": ""
+},
+"61": {
+"r": "B",
+"problema": ""
+},
+"62": {
+"r": "D",
+"problema": ""
+},
+"63": {
+"r": "C",
+"problema": ""
+},
+"64": {
+"r": "B",
+"problema": ""
+},
+"65": {
+"r": "C",
+"problema": ""
+},
+"66": {
+"r": "B",
+"problema": ""
+},
+"67": {
+"r": "A",
+"problema": ""
+},
+"68": {
+"r": "B",
+"problema": ""
+},
+"69": {
+"r": "D",
+"problema": ""
+},
+"70": {
+"r": "A",
+"problema": ""
+},
+"71": {
+"r": "DE",
+"problema": ""
+},
+"72": {
+"r": "B",
+"problema": ""
+},
+"73": {
+"r": "CE",
+"problema": ""
+},
+"74": {
+"r": "C",
+"problema": ""
+},
+"75": {
+"r": "B",
+"problema": ""
+},
+"76": {
+"r": "B",
+"problema": ""
+},
+"77": {
+"r": "B",
+"problema": ""
+},
+"78": {
+"r": "B",
+"problema": ""
+},
+"79": {
+"r": "BD",
+"problema": ""
+},
+"80": {
+"r": "B",
+"problema": ""
+},
+"81": {
+"r": "BE",
+"problema": ""
+},
+"82": {
+"r": "D",
+"problema": ""
+},
+"83": {
+"r": "B",
+"problema": ""
+},
+"84": {
+"r": "AB",
+"problema": ""
+},
+"85": {
+"r": "C",
+"problema": ""
+},
+"86": {
+"r": "A",
+"problema": ""
+},
+"87": {
+"r": "A",
+"problema": ""
+},
+"88": {
+"r": "B",
+"problema": ""
+},
+"89": {
+"r": "C",
+"problema": ""
+},
+"90": {
+"r": "A",
+"problema": ""
+},
+"91": {
+"r": "AB",
+"problema": ""
+},
+"92": {
+"r": "C",
+"problema": ""
+},
+"93": {
+"r": "B",
+"problema": ""
+},
+"94": {
+"r": "D",
+"problema": ""
+},
+"95": {
+"r": "D",
+"problema": ""
+},
+"96": {
+"r": "D",
+"problema": ""
+},
+"97": {
+"r": "B",
+"problema": ""
+},
+"98": {
+"r": "B",
+"problema": ""
+},
+"99": {
+"r": "AD",
+"problema": ""
+},
+"100": {
+"r": "C",
+"problema": ""
+},
+"101": {
+"r": "AE",
+"problema": ""
+},
+"102": {
+"r": "A",
+"problema": ""
+},
+"103": {
+"r": "B",
+"problema": ""
+},
+"104": {
+"r": "C",
+"problema": ""
+},
+"105": {
+"r": "D",
+"problema": ""
+},
+"106": {
+"r": "C",
+"problema": ""
+},
+"107": {
+"r": "A",
+"problema": ""
+},
+"108": {
+"r": "AC",
+"problema": ""
+},
+"109": {
+"r": "D",
+"problema": ""
+},
+"110": {
+"r": "D",
+"problema": ""
+},
+"111": {
+"r": "A",
+"problema": ""
+},
+"112": {
+"r": "A",
+"problema": ""
+},
+"113": {
+"r": "B",
+"problema": ""
+},
+"114": {
+"r": "C",
+"problema": ""
+},
+"115": {
+"r": "C",
+"problema": ""
+},
+"116": {
+"r": "D",
+"problema": ""
+},
+"117": {
+"r": "D",
+"problema": ""
+},
+"118": {
+"r": "D",
+"problema": ""
+},
+"119": {
+"r": "A",
+"problema": ""
+},
+"120": {
+"r": "AB",
+"problema": ""
+},
+"121": {
+"r": "A",
+"problema": ""
+},
+"122": {
+"r": "C",
+"problema": ""
+},
+"123": {
+"r": "DE",
+"problema": ""
+},
+"124": {
+"r": "A",
+"problema": ""
+},
+"125": {
+"r": "BE",
+"problema": ""
+},
+"126": {
+"r": "B",
+"problema": ""
+},
+"127": {
+"r": "D",
+"problema": ""
+},
+"128": {
+"r": "B",
+"problema": ""
+},
+"129": {
+"r": "D",
+"problema": ""
+},
+"130": {
+"r": "A",
+"problema": ""
+},
+"131": {
+"r": "B",
+"problema": ""
+},
+"132": {
+"r": "A",
+"problema": ""
+}
+}

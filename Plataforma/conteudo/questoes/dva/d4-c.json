@@ -1,0 +1,919 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda em Node.js atende o checkout e precisa responder sempre em dezenas de milissegundos. Inicializações a frio de 2 segundos violam o contrato nos horários de pico, que são previsíveis. Qual solução garante a latência com custo controlado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Simultaneidade provisionada em um alias, com escalonamento agendado para o pico",
+    "Mantém ambientes já inicializados e reduz a quantidade fora do horário de pico."
+   ],
+   [
+    "Simultaneidade reservada na função, com valor igual ao tráfego máximo esperado",
+    "Reserva capacidade da conta, mas não inicializa ambientes com antecedência."
+   ],
+   [
+    "Lambda SnapStart na função, com uma nova versão publicada antes de cada pico",
+    "O SnapStart não oferece suporte aos runtimes gerenciados do Node.js."
+   ],
+   [
+    "Timeout maior na função, com novas tentativas do cliente durante os picos",
+    "Evita falhas por tempo, mas não encurta a inicialização a frio."
+   ]
+  ],
+  "resolver": "Latência estrita e pico previsível pedem ambientes prontos antes da chegada do tráfego. O agendamento evita pagar por eles o dia todo.",
+  "executar": [
+   "Publique uma versão e crie o alias.",
+   "Registre o alvo com `aws application-autoscaling register-scalable-target --service-namespace lambda --resource-id function:NOME_FUNCAO:ALIAS --scalable-dimension lambda:function:ProvisionedConcurrency --min-capacity 1 --max-capacity 100`.",
+   "Crie a ação com `aws application-autoscaling put-scheduled-action --service-namespace lambda --resource-id function:NOME_FUNCAO:ALIAS --scalable-dimension lambda:function:ProvisionedConcurrency --scheduled-action-name pico --schedule 'cron(45 17 * * ? *)' --timezone America/Sao_Paulo --scalable-target-action MinCapacity=50,MaxCapacity=100`.",
+   "Acompanhe `ProvisionedConcurrencyUtilization`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe configurou simultaneidade provisionada no alias `prod` de uma função Lambda, mas os clientes ainda sofrem inicialização a frio. A métrica `ProvisionedConcurrencyInvocations` fica em zero, embora haja tráfego. Qual é a causa mais provável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A integração chama a função sem qualificador, e não pelo ARN do alias",
+    "Sem o alias, a chamada vai para `$LATEST`, que não usa os ambientes provisionados."
+   ],
+   [
+    "A quantidade provisionada é menor do que o número de chamadas simultâneas",
+    "Haveria invocações provisionadas e também excedentes, e não um valor zerado."
+   ],
+   [
+    "A função tem memória insuficiente para manter os ambientes inicializados",
+    "A memória influencia a velocidade, mas não o roteamento das invocações."
+   ],
+   [
+    "A função não tem uma política de escalonamento automático no alias",
+    "O escalonamento é opcional; a quantidade fixa já deveria ser usada."
+   ]
+  ],
+  "resolver": "Zero invocações provisionadas com tráfego indica que as chamadas passam por outro caminho. A configuração vale apenas para a versão ou o alias escolhido.",
+  "executar": [
+   "Veja o ARN usado na integração do API Gateway ou no gatilho.",
+   "Troque para `arn:aws:lambda:REGIAO:CONTA:function:NOME_FUNCAO:prod`.",
+   "Conceda permissão de invocação ao alias com `aws lambda add-permission --function-name NOME_FUNCAO --qualifier prod --statement-id ID --action lambda:InvokeFunction --principal apigateway.amazonaws.com --source-arn ARN_DO_METODO`.",
+   "Confirme que a métrica passou a crescer."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda em Node.js com pacote de 60 MB tem inicialização a frio de 1,8 segundo. A análise mostra que quase todo o tempo é gasto carregando módulos, e o código usa só dois clientes do SDK. A equipe quer reduzir esse tempo sem pagar por ambientes prontos. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Empacotar com um bundler que elimine código não usado e importar só os clientes necessários",
+    "Menos módulos para ler e avaliar encurtam a fase de inicialização."
+   ],
+   [
+    "Mover todos os `import` para dentro do handler, mantendo o mesmo pacote da função",
+    "O carregamento só muda de lugar, e a primeira requisição continua lenta."
+   ],
+   [
+    "Colocar todas as dependências em uma camada, mantendo as mesmas importações",
+    "A camada também é extraída e carregada, e os mesmos módulos seriam avaliados."
+   ],
+   [
+    "Aumentar o armazenamento efêmero da função, mantendo o mesmo pacote e o código",
+    "O espaço em `/tmp` não acelera a leitura nem a avaliação dos módulos."
+   ]
+  ],
+  "resolver": "O gargalo é a quantidade de código carregado na inicialização. Reduzir o que é importado ataca a causa sem custo adicional.",
+  "executar": [
+   "Meça com `filter @type = \"REPORT\" | stats avg(@initDuration)` no Logs Insights.",
+   "No template do SAM, use `Metadata` com `BuildMethod: esbuild`, `Minify: true` e os `EntryPoints`.",
+   "Importe apenas `@aws-sdk/client-NOME` de cada serviço usado.",
+   "Implante e compare a duração da inicialização."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda recebe em média 200 requisições por segundo, e cada uma dura 250 ms. A equipe quer reservar simultaneidade suficiente para a média, com 20% de folga. Qual valor deve configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "60 execuções simultâneas",
+    "200 × 0,25 = 50 execuções simultâneas; com 20% de folga, 60."
+   ],
+   [
+    "50 execuções simultâneas",
+    "É a média exata, sem os 20% de folga pedidos."
+   ],
+   [
+    "240 execuções simultâneas",
+    "Aplica a folga às requisições por segundo e ignora a duração."
+   ],
+   [
+    "960 execuções simultâneas",
+    "Divide pela duração em vez de multiplicar e superestima o valor."
+   ]
+  ],
+  "resolver": "Simultaneidade é a taxa de requisições multiplicada pela duração média em segundos. Depois se aplica a folga de 20%.",
+  "executar": [
+   "Obtenha `Invocations` e a média de `Duration` no CloudWatch.",
+   "Calcule requisições por segundo × segundos.",
+   "Execute `aws lambda put-function-concurrency --function-name NOME_FUNCAO --reserved-concurrent-executions 60`.",
+   "Acompanhe o máximo de `ConcurrentExecutions` e `Throttles`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um grupo do Auto Scaling atende picos súbitos, mas cada instância EC2 leva 9 minutos para instalar e aquecer a aplicação. Quando ela fica pronta, o pico já causou erros. Manter instâncias extras em execução o dia todo é caro. Qual recurso reduz esse atraso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um warm pool com instâncias já inicializadas e mantidas paradas",
+    "Elas entram em serviço bem mais rápido, e paradas geram custo só de itens como volumes."
+   ],
+   [
+    "Um cooldown maior entre as atividades de escalonamento do grupo",
+    "Retardaria novas ações e pioraria a resposta ao pico."
+   ],
+   [
+    "Um período de tolerância menor na verificação de integridade",
+    "Instâncias ainda em preparo poderiam ser substituídas antes de ficar prontas."
+   ],
+   [
+    "Um mínimo maior de instâncias em execução durante o dia inteiro",
+    "Atenderia ao pico, com o custo permanente que a equipe quer evitar."
+   ]
+  ],
+  "resolver": "O tempo é gasto preparando a instância. O warm pool faz esse preparo com antecedência, sem pagar por computação ociosa.",
+  "executar": [
+   "Crie com `aws autoscaling put-warm-pool --auto-scaling-group-name GRUPO --pool-state Stopped --min-size 2`.",
+   "Use um lifecycle hook para só liberar a instância após o preparo.",
+   "Provoque o escalonamento e meça o tempo até `InService`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um serviço Java em contêineres de longa duração no Amazon ECS abre e fecha uma conexão TLS com o PostgreSQL a cada requisição. O rastreamento mostra 60 ms para conectar e 4 ms para a consulta. A equipe não quer incluir novos componentes na infraestrutura. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar um pool de conexões na aplicação, com tamanho limitado por tarefa",
+    "As conexões abertas são reutilizadas, e o custo de abertura deixa de se repetir."
+   ],
+   [
+    "Usar uma réplica de leitura para as consultas e manter a conexão por requisição",
+    "Adiciona infraestrutura, e cada requisição ainda pagaria pela abertura."
+   ],
+   [
+    "Usar mais tarefas do serviço e manter a abertura de conexão por requisição",
+    "Aumenta a capacidade total, mas não a latência de cada requisição."
+   ],
+   [
+    "Usar um índice adicional nas tabelas e manter a conexão por requisição",
+    "A consulta já é rápida; o tempo está na abertura da conexão."
+   ]
+  ],
+  "resolver": "Processos de longa duração podem manter conexões abertas. Um pool na aplicação elimina os 60 ms sem acrescentar serviços.",
+  "executar": [
+   "Configure o pool, por exemplo o HikariCP, com `maximumPoolSize`.",
+   "Verifique que tarefas vezes tamanho do pool caiba em `max_connections`, com folga para o deploy.",
+   "Defina `maxLifetime` menor que o tempo limite do banco ou da rede.",
+   "Compare o p99 antes e depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Depois de adotar o Amazon RDS Proxy, a equipe vê poucas conexões reaproveitadas e a métrica `DatabaseConnectionsCurrentlySessionPinned` alta. O código executa os mesmos comandos `SET` no início de cada sessão. O que deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Retirar do código o estado de sessão, movendo os `SET` iniciais para o proxy",
+    "Mudanças de estado fixam a conexão ao cliente; a consulta de inicialização evita repeti-las."
+   ],
+   [
+    "Aumentar o percentual máximo de conexões do proxy e manter os `SET` no código",
+    "Permite mais conexões, mas cada uma continuará fixada a um cliente."
+   ],
+   [
+    "Reduzir o tempo limite de conexão ociosa do cliente e manter os `SET` no código",
+    "Encerra sessões paradas mais cedo sem eliminar o que provoca a fixação."
+   ],
+   [
+    "Criar um segundo proxy para o mesmo banco e dividir as sessões entre os dois",
+    "Duplica a estrutura, e as sessões seguem fixadas em ambos."
+   ]
+  ],
+  "resolver": "A fixação ocorre quando a sessão altera estado que o proxy não pode compartilhar com segurança. Reduzir esse estado devolve a multiplexação.",
+  "executar": [
+   "Procure nos logs do proxy os motivos de fixação.",
+   "Defina a consulta de inicialização no target group do proxy.",
+   "Remova os comandos `SET` do código.",
+   "Acompanhe a queda da métrica de sessões fixadas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda consulta cinco serviços externos independentes, um após o outro, e cada resposta leva cerca de 300 ms. A CPU quase não é usada, e todos os serviços suportam mais carga. Como reduzir a duração e o custo de cada invocação com menos mudanças?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Fazer as cinco chamadas de forma concorrente e aguardar todas as respostas",
+    "O tempo passa a ser próximo ao da chamada mais lenta, e não à soma."
+   ],
+   [
+    "Aumentar a memória da função para receber uma fração maior de vCPU",
+    "O tempo é de espera por rede, então mais CPU quase não ajuda e custa mais."
+   ],
+   [
+    "Configurar simultaneidade reservada igual a cinco para a função",
+    "Limita execuções paralelas da função e não altera o que ocorre dentro delas."
+   ],
+   [
+    "Dividir o código em cinco funções invocadas em sequência pela primeira",
+    "A espera em série continua, e a primeira função ainda paga por ela."
+   ]
+  ],
+  "resolver": "As chamadas são independentes e o gargalo é a espera. Executá-las ao mesmo tempo dentro da mesma invocação reduz a duração cobrada.",
+  "executar": [
+   "No Node.js, use `Promise.all`; em Python, `asyncio.gather` ou `ThreadPoolExecutor`.",
+   "Defina um tempo limite por chamada.",
+   "Trate a falha de um serviço sem perder as demais respostas.",
+   "Confira no X-Ray se os subsegmentos se sobrepõem."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um serviço Java no Amazon ECS usa 200 threads para chamar o DynamoDB por um único cliente do SDK. Sob carga surgem erros de espera por conexão do pool HTTP, mas a CPU está baixa e a tabela não limita requisições. O que ajustar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar o máximo de conexões do cliente HTTP conforme o número de threads",
+    "Há mais threads do que conexões, e o excedente espera até estourar o tempo."
+   ],
+   [
+    "Aumentar a capacidade de leitura e gravação provisionada na tabela consultada",
+    "A tabela não está limitando requisições, logo a capacidade não é o gargalo."
+   ],
+   [
+    "Aumentar o número de threads do serviço para esvaziar mais rápido o pool",
+    "Mais threads disputariam as mesmas conexões e piorariam a espera."
+   ],
+   [
+    "Aumentar o número de novas tentativas do SDK para as chamadas com falha",
+    "Tentativas adicionais ocupam ainda mais o pool já esgotado."
+   ]
+  ],
+  "resolver": "O erro nasce no cliente: o pool HTTP é menor do que a concorrência das threads. É preciso alinhar os dois tamanhos.",
+  "executar": [
+   "Meça as conexões em uso com as métricas do SDK.",
+   "Ajuste, por exemplo, `ApacheHttpClient.builder().maxConnections(200)`.",
+   "Mantenha um único cliente compartilhado.",
+   "Refaça o teste de carga e compare a latência."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um grupo de Auto Scaling de instâncias EC2 processa uma fila SQS. A CPU fica em 30% porque o trabalho é de espera por rede, e o escalonamento por CPU nunca aciona, enquanto a fila cresce. Qual métrica é a mais adequada para o rastreamento de alvo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O acúmulo de mensagens por instância em serviço",
+    "Relaciona a fila à capacidade atual e cresce quando faltam instâncias."
+   ],
+   [
+    "O total de mensagens enviadas para a fila por minuto",
+    "Mede a entrada e ignora quantas mensagens estão pendentes."
+   ],
+   [
+    "O uso médio de memória das instâncias do grupo",
+    "Como a CPU, não reflete a fila em um trabalho limitado pela rede."
+   ],
+   [
+    "O tamanho médio das mensagens recebidas da fila",
+    "Informa bytes por mensagem e nada diz sobre o atraso."
+   ]
+  ],
+  "resolver": "A métrica precisa mudar de forma proporcional à capacidade. Mensagens visíveis divididas pelas instâncias em serviço cumprem isso.",
+  "executar": [
+   "Obtenha `ApproximateNumberOfMessagesVisible` da fila e `GroupInServiceInstances` do grupo.",
+   "Calcule o acúmulo aceitável: latência tolerada dividida pelo tempo por mensagem.",
+   "Crie a política de alvo com expressão matemática de métricas.",
+   "Teste com uma carga de mensagens."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda com 512 MB faz cálculos intensivos em CPU em 8 segundos e usa no máximo 180 MB de memória. A equipe quer reduzir a duração sem necessariamente gastar mais. O que deve tentar primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Testar valores maiores de memória e comparar duração e custo",
+    "A CPU cresce com a memória; a execução mais curta pode compensar o preço por ms."
+   ],
+   [
+    "Reduzir a memória para 256 MB, valor mais próximo do consumo real",
+    "Diminuiria também a CPU, alongando o cálculo."
+   ],
+   [
+    "Aumentar a simultaneidade reservada para dividir o cálculo entre ambientes",
+    "Cada invocação continua com a mesma CPU e a mesma duração."
+   ],
+   [
+    "Aumentar o armazenamento temporário para evitar gargalo de leitura em disco",
+    "O gargalo descrito é de processamento e não de disco."
+   ]
+  ],
+  "resolver": "O uso baixo de memória engana: o recurso escasso é a CPU, que a Lambda aloca em proporção à memória. Testes mostram o melhor ponto.",
+  "executar": [
+   "Execute a ferramenta AWS Lambda Power Tuning com valores de 512 a 3008 MB.",
+   "Compare os gráficos de duração e custo.",
+   "Aplique com `aws lambda update-function-configuration --function-name NOME_FUNCAO --memory-size VALOR`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda com uma única thread é limitada por CPU. Ao passar de 1.024 para 1.769 MB a duração caiu bastante, mas de 1.769 para 3.538 MB não mudou, e o custo dobrou. Quais opções fazem sentido? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Voltar a função para cerca de 1.769 MB de memória",
+    "Nesse valor há o equivalente a 1 vCPU, o máximo que uma thread aproveita."
+   ],
+   [
+    "Paralelizar o código para que ele use mais de uma vCPU",
+    "Com vários processos ou threads, a CPU acima de 1.769 MB passa a ser útil."
+   ],
+   [
+    "Elevar a memória ao máximo para obter mais velocidade por thread",
+    "Mais vCPUs não aceleram um código que usa apenas uma delas."
+   ],
+   [
+    "Ativar a simultaneidade provisionada para acelerar o cálculo",
+    "Remove a inicialização a frio e não altera o tempo de processamento."
+   ],
+   [
+    "Aumentar o tempo limite para que o cálculo use a CPU excedente",
+    "O limite de tempo não influencia a forma como o código usa a CPU."
+   ]
+  ],
+  "resolver": "Em 1.769 MB a função tem o equivalente a uma vCPU. Acima disso só há ganho se o trabalho for paralelo.",
+  "executar": [
+   "Meça a duração por valor de memória.",
+   "Fixe a memória no ponto em que o ganho termina.",
+   "Se o algoritmo permitir, use `worker_threads` ou `multiprocessing` com `Pipe`.",
+   "Repita a medição."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma conta tem centenas de funções Lambda e serviços do ECS no Fargate com tamanhos definidos por palpite. A equipe quer recomendações de memória e CPU baseadas no uso real, sem instrumentar as aplicações. Qual serviço usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Compute Optimizer",
+    "Analisa métricas de utilização e recomenda dimensionamento para Lambda e ECS no Fargate."
+   ],
+   [
+    "AWS X-Ray",
+    "Mostra tempos de cada etapa das requisições, sem sugerir tamanho de recursos."
+   ],
+   [
+    "AWS AppConfig",
+    "Distribui configurações e feature flags para aplicações, sem avaliar consumo."
+   ],
+   [
+    "AWS CloudTrail",
+    "Registra chamadas de API da conta e não analisa utilização."
+   ]
+  ],
+  "resolver": "Recomendação de dimensionamento a partir de utilização histórica é a finalidade do Compute Optimizer, que precisa apenas de adesão da conta.",
+  "executar": [
+   "Execute `aws compute-optimizer update-enrollment-status --status Active`.",
+   "Aguarde a coleta e a análise dos dados.",
+   "Consulte `aws compute-optimizer get-lambda-function-recommendations --function-arns ARN_FUNCAO`.",
+   "Valide a mudança em testes antes da produção."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda em Python puro, sem dependências nativas, custa caro por alto volume. A equipe quer melhor relação entre preço e desempenho com alteração mínima. O que avaliar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mudar a arquitetura da função de x86_64 para arm64",
+    "O Graviton tem preço menor por GB-segundo, e código sem binários x86 costuma migrar direto."
+   ],
+   [
+    "Mudar o pacote da função de arquivo zip para imagem",
+    "O formato do pacote não altera o preço por tempo de execução."
+   ],
+   [
+    "Mudar a função para execução dentro de uma VPC privada",
+    "A VPC trata de conectividade e não reduz o custo de computação."
+   ],
+   [
+    "Mudar o gatilho da função de síncrono para assíncrono",
+    "O tempo de execução cobrado continua o mesmo."
+   ]
+  ],
+  "resolver": "Código interpretado sem dependência nativa é o caso mais simples de migração para Graviton. Um teste comparativo confirma o ganho.",
+  "executar": [
+   "Verifique se camadas e extensões têm versão arm64.",
+   "Execute `aws lambda update-function-code --function-name NOME_FUNCAO --architectures arm64 --zip-file fileb://funcao.zip`.",
+   "Publique uma versão e desvie parte do tráfego pelo alias.",
+   "Compare duração e custo."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um consumidor em EC2 consulta uma fila SQS em ciclo contínuo. A fila passa horas vazia, e a fatura mostra milhões de chamadas `ReceiveMessage` sem mensagens. Quando chegam, as mensagens vêm em rajadas. Quais mudanças reduzem o número de chamadas à API? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar o long polling com espera de até 20 segundos",
+    "A chamada aguarda a chegada de mensagens em vez de voltar vazia de imediato."
+   ],
+   [
+    "Receber e apagar as mensagens em lotes de até dez",
+    "Uma única chamada trata várias mensagens durante as rajadas."
+   ],
+   [
+    "Reduzir o tempo limite de visibilidade das mensagens da fila",
+    "Faz mensagens reaparecerem mais cedo e pode gerar trabalho duplicado."
+   ],
+   [
+    "Trocar a fila padrão por uma FIFO com o mesmo consumidor",
+    "Acrescenta ordenação, mas o consumidor segue consultando do mesmo modo."
+   ],
+   [
+    "Aumentar o número de threads que consultam a mesma fila",
+    "Multiplica as chamadas vazias enquanto não há mensagens."
+   ]
+  ],
+  "resolver": "Há dois desperdícios: respostas vazias e chamadas por mensagem. O long polling trata o primeiro, e as operações em lote, o segundo.",
+  "executar": [
+   "Execute `aws sqs set-queue-attributes --queue-url URL_DA_FILA --attributes ReceiveMessageWaitTimeSeconds=20`.",
+   "Use `MaxNumberOfMessages=10` no recebimento.",
+   "Apague com `DeleteMessageBatch` e trate falhas parciais.",
+   "Compare `NumberOfEmptyReceives` antes e depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma plataforma SaaS usa uma fila SQS padrão compartilhada. Quando um cliente envia um milhão de mensagens de uma vez, os demais esperam horas. A ordem não importa, e a equipe não quer criar uma fila por cliente. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar o id do cliente como `MessageGroupId` na fila padrão",
+    "Isso ativa as filas justas, que priorizam os clientes sem acúmulo."
+   ],
+   [
+    "Enviar o id do cliente como atributo e filtrar no consumidor",
+    "O consumidor teria de receber e devolver mensagens, mantendo a espera."
+   ],
+   [
+    "Converter a fila para FIFO com um único grupo para os clientes",
+    "Um grupo único impõe ordem total e faz todos esperarem o grande lote."
+   ],
+   [
+    "Aumentar o período de retenção das mensagens da fila padrão",
+    "Evita perda por expiração, mas não muda a ordem de atendimento."
+   ]
+  ],
+  "resolver": "É o problema do vizinho barulhento em fila multilocatária. As filas justas do SQS o tratam em filas padrão a partir do `MessageGroupId`.",
+  "executar": [
+   "Inclua `MessageGroupId` com o id do cliente em todos os envios.",
+   "Não altere o consumidor.",
+   "Acompanhe `ApproximateNumberOfMessagesVisibleInQuietGroups` no CloudWatch.",
+   "Simule uma rajada de um cliente e meça a espera dos outros."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma fila SQS FIFO com lotes de dez mensagens atingiu o limite de transações por segundo, e os produtores recebem erros de limitação. Há milhares de valores de `MessageGroupId`, bem distribuídos, e a ordem por grupo é obrigatória. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o modo de alta taxa de transferência para FIFO na fila",
+    "A deduplicação e a cota passam a valer por grupo, o que eleva o total da fila."
+   ],
+   [
+    "Trocar por uma fila padrão com `MessageGroupId` em cada envio",
+    "Em filas padrão esse campo serve à distribuição justa e não garante a ordem."
+   ],
+   [
+    "Usar um único `MessageGroupId` para todas as mensagens da fila",
+    "Tudo seria processado em série, com vazão ainda menor."
+   ],
+   [
+    "Aumentar o tempo limite de visibilidade das mensagens da fila",
+    "Afeta o reaparecimento de mensagens recebidas, e não a cota de envio."
+   ]
+  ],
+  "resolver": "O lote já está no máximo e os grupos são muitos. Com alta taxa de transferência, a fila aproveita essa distribuição e mantém a ordem por grupo.",
+  "executar": [
+   "Execute `aws sqs set-queue-attributes --queue-url URL_DA_FILA --attributes DeduplicationScope=messageGroup,FifoThroughputLimit=perMessageGroupId`.",
+   "Mantenha os grupos bem distribuídos.",
+   "Confira na documentação a cota da sua Região.",
+   "Acompanhe os erros de limitação nos produtores."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um tópico SNS envia todos os eventos de pedidos a cinco filas, cada uma lida por uma função Lambda. A função de cancelamentos descarta 95% do que recebe. Como reduzir invocações e custo sem criar novos tópicos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aplicar uma política de filtro à inscrição da fila de cancelamentos",
+    "O SNS deixa de entregar à fila as mensagens que não interessam."
+   ],
+   [
+    "Aplicar uma condição no início do código da função de cancelamentos",
+    "A função continua sendo invocada e cobrada para descartar mensagens."
+   ],
+   [
+    "Aplicar um atraso de entrega de 15 minutos à fila de cancelamentos",
+    "Adia o processamento, e o volume de mensagens permanece igual."
+   ],
+   [
+    "Aplicar uma política de acesso ao tópico para a fila de cancelamentos",
+    "Controla quem publica ou se inscreve, sem selecionar por conteúdo."
+   ]
+  ],
+  "resolver": "O descarte deve ocorrer o mais cedo possível. A política de filtro na inscrição evita entrega, armazenamento na fila e invocação.",
+  "executar": [
+   "Execute `aws sns set-subscription-attributes --subscription-arn ARN_INSCRICAO --attribute-name FilterPolicy --attribute-value '{\"tipo\":[\"cancelamento\"]}'`.",
+   "Se o campo estiver no corpo, defina `FilterPolicyScope` como `MessageBody`.",
+   "Compare as invocações antes e depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um serviço publica cerca de 5 milhões de eventos pequenos por hora em um tópico SNS, um por chamada. O número de requisições encarece a conta, e a latência de rede limita o ritmo. Como otimizar sem perder eventos nem alterar os assinantes? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Publicar com `PublishBatch`, reunindo até dez mensagens em cada chamada",
+    "Diminui o número de chamadas, e cada assinante segue recebendo mensagens individuais."
+   ],
+   [
+    "Examinar a lista `Failed` da resposta e reenviar apenas essas entradas",
+    "O lote pode ter sucesso parcial, mesmo com a chamada concluída sem exceção."
+   ],
+   [
+    "Juntar dez eventos em um único corpo JSON enviado com a ação `Publish`",
+    "Reduz chamadas, mas obriga os assinantes a separar os eventos."
+   ],
+   [
+    "Considerar o lote inteiro entregue sempre que a resposta HTTP for 200",
+    "Entradas recusadas dentro do lote seriam perdidas em silêncio."
+   ],
+   [
+    "Criar dez tópicos iguais e alternar entre eles a cada nova publicação",
+    "O número de chamadas seria o mesmo, e os assinantes teriam de mudar."
+   ]
+  ],
+  "resolver": "O lote nativo do SNS reduz chamadas sem mudar o que o assinante recebe. Como o resultado é por entrada, as falhas precisam ser tratadas uma a uma.",
+  "executar": [
+   "Monte lotes de até dez entradas, respeitando o tamanho máximo total.",
+   "Execute `aws sns publish-batch --topic-arn ARN_DO_TOPICO --publish-batch-request-entries file://lote.json`.",
+   "Reenvie as entradas de `Failed` com espera exponencial.",
+   "Compare o número de chamadas antes e depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Produtores enviam registros de 150 bytes, um a um, a um stream provisionado do Kinesis. Todos os shards chegam ao limite de registros por segundo, mas usam só 15% do limite em bytes. A distribuição das chaves é uniforme. Como aumentar a vazão sem pagar por mais shards?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Agregar registros pequenos em registros maiores com a Kinesis Producer Library",
+    "Cada registro do stream leva muitos do usuário e aproveita o limite em bytes."
+   ],
+   [
+    "Enviar os mesmos registros em chamadas `PutRecords`, com até 500 em cada uma",
+    "Reduz chamadas HTTP, mas cada registro ainda conta no limite do shard."
+   ],
+   [
+    "Usar uma chave de partição aleatória diferente para cada registro enviado",
+    "A distribuição já é uniforme, e todos os shards estão no mesmo limite."
+   ],
+   [
+    "Registrar os consumidores do stream com enhanced fan-out, um por aplicação",
+    "Aumenta a vazão de leitura, e o gargalo está na gravação."
+   ]
+  ],
+  "resolver": "O limite atingido é a contagem de registros, e não os bytes. Agregar reduz a contagem e usa a folga em bytes.",
+  "executar": [
+   "Compare `IncomingRecords` e `IncomingBytes` por shard.",
+   "Ative `AggregationEnabled` na KPL e ajuste `RecordMaxBufferedTime` conforme a latência aceita.",
+   "No consumidor, use a KCL ou uma biblioteca de desagregação.",
+   "Confirme a queda de `WriteProvisionedThroughputExceeded`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um catálogo no Amazon RDS tem muitas leituras repetidas dos mesmos produtos. A equipe adotará o Amazon ElastiCache e quer guardar só o que for realmente lido, aceitando dados com até 5 minutos de atraso. Qual estratégia usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Carregamento sob demanda com TTL de 5 minutos em cada chave",
+    "Só o que é lido entra no cache, e o TTL limita a desatualização."
+   ],
+   [
+    "Gravação simultânea no cache e no banco, sem definir um TTL",
+    "Mantém dados atuais, mas guarda também itens que ninguém lê."
+   ],
+   [
+    "Carga completa do catálogo no cache em uma rotina noturna",
+    "Armazena produtos sem leitura e pode atrasar os dados em um dia."
+   ],
+   [
+    "Carregamento sob demanda sem TTL, com chaves permanentes",
+    "Uma alteração no banco poderia nunca aparecer para o usuário."
+   ]
+  ],
+  "resolver": "Guardar só o que é lido define o carregamento sob demanda, e a tolerância de 5 minutos define o TTL.",
+  "executar": [
+   "No código, leia o cache e, na falta, consulte o banco.",
+   "Grave com expiração, por exemplo `SET produto:ID VALOR EX 300`.",
+   "Trate a indisponibilidade do cache consultando o banco.",
+   "Acompanhe a taxa de acertos no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma página muito acessada depende de uma única chave no ElastiCache. Quando ela expira, centenas de processos consultam o banco ao mesmo tempo e a CPU dele chega a 100% por segundos. Como evitar isso mantendo o cache? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Usar uma trava para que só um processo recalcule o valor expirado",
+    "Os demais esperam ou usam o valor anterior, e o banco recebe uma consulta."
+   ],
+   [
+    "Renovar o valor em segundo plano antes que a chave expire",
+    "A chave não chega a faltar, e a rajada de consultas não acontece."
+   ],
+   [
+    "Diminuir o TTL da chave para que o valor seja sempre mais recente",
+    "A expiração ficaria mais frequente e repetiria o problema mais vezes."
+   ],
+   [
+    "Remover o TTL da chave e reiniciar o cache quando o dado mudar",
+    "O reinício esvazia tudo e provoca uma avalanche ainda maior."
+   ],
+   [
+    "Aumentar o número de processos para dividir a carga da expiração",
+    "Mais processos fariam mais consultas simultâneas ao banco."
+   ]
+  ],
+  "resolver": "É a debandada de cache: muitas faltas simultâneas da mesma chave. A solução é limitar quem recalcula ou renovar antes de expirar.",
+  "executar": [
+   "Crie a trava com `SET lock:CHAVE ID NX EX 10`.",
+   "Sirva o valor antigo enquanto o novo é calculado.",
+   "Agende a renovação das chaves mais quentes.",
+   "Refaça o teste de carga no momento da expiração."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma aplicação web entrega pelo CloudFront arquivos JSON e JavaScript de 2 MB, enviados sem compressão pela origem no S3. O cache funciona bem, mas usuários em redes móveis esperam muito pelo download. Qual ajuste reduz o tempo com menos esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a compressão automática no comportamento, com Gzip e Brotli na política de cache",
+    "O CloudFront comprime na borda arquivos de texto quando o cliente aceita o formato."
+   ],
+   [
+    "Ativar o Origin Shield na origem, com a Região mais próxima do bucket dos arquivos",
+    "Reduz acessos à origem, mas o tamanho entregue ao usuário é o mesmo."
+   ],
+   [
+    "Aumentar o TTL padrão e o máximo na política de cache usada pelos arquivos",
+    "O cache já funciona bem, e o download continuaria com 2 MB."
+   ],
+   [
+    "Incluir o cabeçalho `User-Agent` na chave de cache para separar celulares",
+    "Fragmenta o cache, piora a taxa de acertos e não diminui os arquivos."
+   ]
+  ],
+  "resolver": "O gargalo é o volume transferido até o usuário. Texto comprime muito bem, e o CloudFront faz isso ao buscar o arquivo na origem; o que já estava em cache precisa ser invalidado.",
+  "executar": [
+   "No comportamento, ative a compressão automática de objetos.",
+   "Use a política `CachingOptimized` ou outra com Gzip e Brotli ativados.",
+   "Invalide os arquivos já em cache, que não são comprimidos: `aws cloudfront create-invalidation --distribution-id ID --paths '/*'`.",
+   "Teste com `curl -sI -H \"Accept-Encoding: br\" URL` e procure `content-encoding`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Após migrar para o DAX, a latência de uma rotina de saldo não melhorou, e o consumo de leitura da tabela continua alto. O código usa `ConsistentRead: true` em todas as leituras. O que explica o comportamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O DAX repassa leituras fortemente consistentes ao DynamoDB sem usar o cache",
+    "Essas respostas não são armazenadas, então todo acesso vai até a tabela."
+   ],
+   [
+    "O DAX armazena leituras fortemente consistentes somente no cache de consultas",
+    "Nenhum dos dois caches guarda respostas dessas leituras."
+   ],
+   [
+    "O DAX exige um índice secundário global para leituras fortemente consistentes",
+    "Índices globais nem aceitam leitura fortemente consistente."
+   ],
+   [
+    "O DAX rejeita leituras fortemente consistentes e força novas tentativas do cliente",
+    "As leituras funcionam normalmente, apenas não são aceleradas."
+   ]
+  ],
+  "resolver": "O parâmetro `ConsistentRead` é a pista. O DAX só acelera leituras de consistência eventual; se o saldo exigir leitura forte, o DAX não é a ferramenta.",
+  "executar": [
+   "Separe as leituras que toleram consistência eventual.",
+   "Remova `ConsistentRead` apenas nelas.",
+   "Mantenha a leitura forte no saldo que decide transações.",
+   "Compare `ItemCacheHits` e o consumo da tabela."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma distribuição do CloudFront tem taxa de acertos de 12%. A política de cache inclui na chave todos os cabeçalhos, cookies e query strings, mas a origem só varia a resposta pelo parâmetro `idioma`. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Incluir somente `idioma` na chave de cache da política",
+    "Menos valores na chave fazem mais requisições compartilharem o mesmo objeto."
+   ],
+   [
+    "Incluir também o `User-Agent` na chave de cache da política",
+    "Acrescentaria milhares de variações e reduziria ainda mais os acertos."
+   ],
+   [
+    "Aumentar o TTL máximo e manter a chave de cache da política",
+    "Objetos durariam mais, mas quase toda requisição ainda teria chave própria."
+   ],
+   [
+    "Criar uma invalidação periódica para renovar os objetos em cache",
+    "Remove objetos do cache e diminui a taxa de acertos."
+   ]
+  ],
+  "resolver": "Cada valor incluído na chave gera uma cópia. A chave deve conter apenas o que muda a resposta; o restante pode ir à origem por outra política.",
+  "executar": [
+   "Crie uma política de cache com a query string `idioma` permitida e cookies e cabeçalhos excluídos.",
+   "Use uma política de requisição de origem se ela precisar de outros valores.",
+   "Associe as políticas ao comportamento.",
+   "Acompanhe `CacheHitRate` nas métricas adicionais."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Arquivos JavaScript e CSS são servidos pelo CloudFront com TTL longo. Após cada deploy, parte dos usuários recebe arquivos antigos, inclusive do cache do navegador. A equipe quer manter o TTL longo e reverter versões com facilidade. Qual é a melhor prática?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Publicar os arquivos com um hash do conteúdo no nome",
+    "Cada versão tem URL própria, válida no CloudFront e no navegador."
+   ],
+   [
+    "Criar uma invalidação `/*` ao final de cada deploy",
+    "Limpa as bordas, mas não o cache que já está nos navegadores."
+   ],
+   [
+    "Reduzir o TTL dos arquivos para poucos segundos",
+    "Aumenta as requisições à origem e abandona o TTL longo."
+   ],
+   [
+    "Publicar os arquivos em um novo bucket a cada deploy",
+    "Com o mesmo caminho na URL, o objeto em cache continua sendo servido."
+   ]
+  ],
+  "resolver": "O navegador também guarda cópias, que a invalidação não alcança. Nomes versionados resolvem os dois caches e permitem reverter apontando para o nome anterior.",
+  "executar": [
+   "Configure o empacotador para gerar nomes como `app.HASH.js`.",
+   "Envie com `aws s3 cp dist/ s3://NOME_BUCKET/ --recursive --cache-control \"max-age=31536000,immutable\"`.",
+   "Sirva o `index.html` com TTL curto.",
+   "Teste a reversão."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Após ativar o cache no estágio de uma API REST do API Gateway, usuários que chamam `GET /produtos?categoria=livros` recebem às vezes produtos de outra categoria. Como corrigir sem desativar o cache?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Marcar `categoria` como parâmetro da chave de cache do método",
+    "Cada valor passa a ter a própria entrada no cache."
+   ],
+   [
+    "Marcar `categoria` como parâmetro obrigatório do método",
+    "A validação exige o parâmetro, mas não o inclui na chave de cache."
+   ],
+   [
+    "Aumentar a capacidade do cache configurada para o estágio",
+    "Mais espaço não separa respostas que usam a mesma chave."
+   ],
+   [
+    "Reduzir o TTL do cache configurado para o estágio da API",
+    "A resposta errada duraria menos, mas continuaria acontecendo."
+   ]
+  ],
+  "resolver": "Respostas trocadas indicam que variantes compartilham a mesma entrada. Os parâmetros que mudam a resposta precisam compor a chave.",
+  "executar": [
+   "No método GET, declare a query string `categoria` em Method request.",
+   "Marque a opção Caching para o parâmetro.",
+   "Implante a API no estágio.",
+   "Limpe o cache com `aws apigateway flush-stage-cache --rest-api-id ID_API --stage-name ESTAGIO`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma aplicação busca pedidos de um cliente em uma tabela DynamoDB com `Scan` e um filtro por `clienteId`. A chave de partição é `pedidoId`. A tabela cresceu, e a consulta ficou lenta e cara. Qual mudança resolve?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um índice global com `clienteId` como partição e usar `Query`",
+    "Lê somente os itens do cliente, em vez de percorrer a tabela."
+   ],
+   [
+    "Criar um índice local com `clienteId` como ordenação e usar `Query`",
+    "Exigiria a mesma partição `pedidoId` e a tabela teria de ser recriada."
+   ],
+   [
+    "Trocar o `Scan` por um `Scan` paralelo dividido em vários segmentos",
+    "Termina antes, mas consome a mesma capacidade de leitura."
+   ],
+   [
+    "Adicionar uma projeção ao `Scan` para retornar menos atributos",
+    "Diminui os dados retornados, e a capacidade consumida continua igual."
+   ]
+  ],
+  "resolver": "O filtro é aplicado depois da leitura, então o `Scan` paga pela tabela inteira. O padrão de acesso pede uma chave própria, dada pelo índice global.",
+  "executar": [
+   "Crie o índice com `aws dynamodb update-table --table-name TABELA --attribute-definitions file://atributos.json --global-secondary-index-updates file://indice.json`.",
+   "Projete só os atributos que a tela usa.",
+   "Troque o código para `Query` com `IndexName`.",
+   "Compare usando `ReturnConsumedCapacity=TOTAL`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma API ficou lenta, e o X-Ray mostra que quase todo o tempo está em chamadas ao Amazon Aurora PostgreSQL. O desenvolvedor precisa descobrir quais instruções SQL mais pesam na carga do banco e em que elas esperam. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "CloudWatch Database Insights, analisando a carga por SQL e por esperas",
+    "Decompõe a carga do banco por instrução e tipo de espera; sucedeu o Performance Insights."
+   ],
+   [
+    "CloudWatch Container Insights, analisando a carga por serviço e por tarefa",
+    "Cobre contêineres e não enxerga instruções SQL."
+   ],
+   [
+    "CloudWatch Synthetics, analisando a carga por canário e por etapa do roteiro",
+    "Mede o fluxo do usuário de fora, sem visão interna do banco."
+   ],
+   [
+    "CloudWatch Metric Streams, analisando a carga por métrica e por destino",
+    "Transmite métricas a destinos externos e não analisa consultas."
+   ]
+  ],
+  "resolver": "O gargalo já foi localizado no banco, e falta detalhar SQL e esperas. O Database Insights reúne essa análise desde o fim do console do Performance Insights, em 2026.",
+  "executar": [
+   "Abra CloudWatch > Database Insights e escolha a instância.",
+   "Agrupe a carga por waits e depois por SQL.",
+   "Rode `EXPLAIN ANALYZE` na instrução mais pesada.",
+   "Crie o índice ou reescreva a consulta e compare a carga."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe quer usar o Kiro para achar ineficiências em um serviço Lambda lento e aplicar melhorias de código com segurança. O serviço tem dados de p99 e rastreamentos no CloudWatch. Quais práticas tornam o resultado mais confiável? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Fornecer ao agente métricas e rastreamentos reais do trecho lento",
+    "Com evidências, a análise se concentra no gargalo e não em suposições."
+   ],
+   [
+    "Medir o p99 antes e depois da mudança em um ambiente de teste",
+    "Comprova se a sugestão melhorou de fato o desempenho."
+   ],
+   [
+    "Aceitar todas as sugestões de uma vez para ganhar tempo na revisão",
+    "Impede saber qual mudança ajudou e pode introduzir defeitos."
+   ],
+   [
+    "Pedir a reescrita completa do serviço antes de localizar o gargalo",
+    "Aumenta o risco e o esforço sem garantia de atacar a causa."
+   ],
+   [
+    "Fornecer ao agente as credenciais de administrador da conta de produção",
+    "Viola o privilégio mínimo e não é necessário para analisar o código."
+   ]
+  ],
+  "resolver": "IA acelera a análise, mas depende de contexto e de validação. Dados reais na entrada e medição na saída sustentam a decisão.",
+  "executar": [
+   "Exporte o rastreamento lento e o p99 atual.",
+   "Peça ao Kiro a análise do trecho, com os dados como contexto.",
+   "Revise cada diferença e rode os testes.",
+   "Implante em teste e compare o p99."
+  ]
+ }
+]

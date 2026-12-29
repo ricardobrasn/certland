@@ -1,0 +1,762 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "BC",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "D",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "D",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "B",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "D",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "B",
+  "problema": ""
+ },
+ "20": {
+  "r": "AB",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": ""
+ },
+ "22": {
+  "r": "D",
+  "problema": ""
+ },
+ "23": {
+  "r": "B",
+  "problema": ""
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "C",
+  "problema": ""
+ },
+ "27": {
+  "r": "AB",
+  "problema": ""
+ },
+ "28": {
+  "r": "B",
+  "problema": ""
+ },
+ "29": {
+  "r": "B",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "DE",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "A",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "D",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": ""
+ },
+ "38": {
+  "r": "B",
+  "problema": ""
+ },
+ "39": {
+  "r": "A",
+  "problema": ""
+ },
+ "40": {
+  "r": "D",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "C",
+  "problema": ""
+ },
+ "43": {
+  "r": "C",
+  "problema": ""
+ },
+ "44": {
+  "r": "D",
+  "problema": ""
+ },
+ "45": {
+  "r": "AD",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "A",
+  "problema": ""
+ },
+ "48": {
+  "r": "C",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "AC",
+  "problema": ""
+ },
+ "53": {
+  "r": "A",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": ""
+ },
+ "55": {
+  "r": "A",
+  "problema": ""
+ },
+ "56": {
+  "r": "D",
+  "problema": ""
+ },
+ "57": {
+  "r": "A",
+  "problema": ""
+ },
+ "58": {
+  "r": "B",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "B",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "AB",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "CD",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "A",
+  "problema": ""
+ },
+ "67": {
+  "r": "A",
+  "problema": ""
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "B",
+  "problema": ""
+ },
+ "70": {
+  "r": "B",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "A",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "B",
+  "problema": ""
+ },
+ "75": {
+  "r": "DE",
+  "problema": ""
+ },
+ "76": {
+  "r": "C",
+  "problema": ""
+ },
+ "77": {
+  "r": "D",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "C",
+  "problema": ""
+ },
+ "81": {
+  "r": "A",
+  "problema": ""
+ },
+ "82": {
+  "r": "A",
+  "problema": ""
+ },
+ "83": {
+  "r": "BD",
+  "problema": ""
+ },
+ "84": {
+  "r": "C",
+  "problema": ""
+ },
+ "85": {
+  "r": "C",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "A",
+  "problema": ""
+ },
+ "88": {
+  "r": "B",
+  "problema": ""
+ },
+ "89": {
+  "r": "D",
+  "problema": ""
+ },
+ "90": {
+  "r": "B",
+  "problema": ""
+ },
+ "91": {
+  "r": "AC",
+  "problema": ""
+ },
+ "92": {
+  "r": "D",
+  "problema": ""
+ },
+ "93": {
+  "r": "C",
+  "problema": ""
+ },
+ "94": {
+  "r": "D",
+  "problema": ""
+ },
+ "95": {
+  "r": "B",
+  "problema": ""
+ },
+ "96": {
+  "r": "C",
+  "problema": ""
+ },
+ "97": {
+  "r": "C",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "AC",
+  "problema": ""
+ },
+ "100": {
+  "r": "A",
+  "problema": ""
+ },
+ "101": {
+  "r": "C",
+  "problema": ""
+ },
+ "102": {
+  "r": "B",
+  "problema": ""
+ },
+ "103": {
+  "r": "B",
+  "problema": ""
+ },
+ "104": {
+  "r": "C",
+  "problema": ""
+ },
+ "105": {
+  "r": "A",
+  "problema": ""
+ },
+ "106": {
+  "r": "B",
+  "problema": ""
+ },
+ "107": {
+  "r": "C",
+  "problema": ""
+ },
+ "108": {
+  "r": "A",
+  "problema": ""
+ },
+ "109": {
+  "r": "B",
+  "problema": ""
+ },
+ "110": {
+  "r": "B",
+  "problema": ""
+ },
+ "111": {
+  "r": "C",
+  "problema": ""
+ },
+ "112": {
+  "r": "C",
+  "problema": ""
+ },
+ "113": {
+  "r": "CD",
+  "problema": ""
+ },
+ "114": {
+  "r": "B",
+  "problema": ""
+ },
+ "115": {
+  "r": "A",
+  "problema": ""
+ },
+ "116": {
+  "r": "A",
+  "problema": ""
+ },
+ "117": {
+  "r": "A",
+  "problema": ""
+ },
+ "118": {
+  "r": "A",
+  "problema": ""
+ },
+ "119": {
+  "r": "C",
+  "problema": ""
+ },
+ "120": {
+  "r": "C",
+  "problema": ""
+ },
+ "121": {
+  "r": "B",
+  "problema": ""
+ },
+ "122": {
+  "r": "C",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "D",
+  "problema": ""
+ },
+ "125": {
+  "r": "BC",
+  "problema": ""
+ },
+ "126": {
+  "r": "C",
+  "problema": ""
+ },
+ "127": {
+  "r": "C",
+  "problema": ""
+ },
+ "128": {
+  "r": "D",
+  "problema": ""
+ },
+ "129": {
+  "r": "C",
+  "problema": ""
+ },
+ "130": {
+  "r": "C",
+  "problema": ""
+ },
+ "131": {
+  "r": "A",
+  "problema": "São 500 TB, mas a capacidade utilizável máxima por aparelho é de 300 TB (TA300; o TA40 comporta 40 TB). A alternativa A fala em 'um equipamento', no singular. O gabarito não muda. Correção: reduzir para 200 TB no enunciado ou escrever 'equipamentos enviados ao local'. Fonte: https://docs.cloud.google.com/transfer-appliance/docs/4.0/specifications"
+ },
+ "132": {
+  "r": "C",
+  "problema": ""
+ },
+ "133": {
+  "r": "C",
+  "problema": ""
+ },
+ "134": {
+  "r": "B",
+  "problema": ""
+ },
+ "135": {
+  "r": "A",
+  "problema": ""
+ },
+ "136": {
+  "r": "C",
+  "problema": ""
+ },
+ "137": {
+  "r": "C",
+  "problema": ""
+ },
+ "138": {
+  "r": "B",
+  "problema": ""
+ },
+ "139": {
+  "r": "C",
+  "problema": ""
+ },
+ "140": {
+  "r": "A",
+  "problema": ""
+ },
+ "141": {
+  "r": "AC",
+  "problema": ""
+ },
+ "142": {
+  "r": "A",
+  "problema": ""
+ },
+ "143": {
+  "r": "D",
+  "problema": ""
+ },
+ "144": {
+  "r": "B",
+  "problema": ""
+ },
+ "145": {
+  "r": "C",
+  "problema": ""
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "B",
+  "problema": ""
+ },
+ "148": {
+  "r": "D",
+  "problema": ""
+ },
+ "149": {
+  "r": "C",
+  "problema": ""
+ },
+ "150": {
+  "r": "C",
+  "problema": ""
+ },
+ "151": {
+  "r": "D",
+  "problema": ""
+ },
+ "152": {
+  "r": "AB",
+  "problema": ""
+ },
+ "153": {
+  "r": "D",
+  "problema": ""
+ },
+ "154": {
+  "r": "AB",
+  "problema": ""
+ },
+ "155": {
+  "r": "B",
+  "problema": ""
+ },
+ "156": {
+  "r": "B",
+  "problema": ""
+ },
+ "157": {
+  "r": "B",
+  "problema": ""
+ },
+ "158": {
+  "r": "B",
+  "problema": ""
+ },
+ "159": {
+  "r": "A",
+  "problema": ""
+ },
+ "160": {
+  "r": "B",
+  "problema": ""
+ },
+ "161": {
+  "r": "B",
+  "problema": ""
+ },
+ "162": {
+  "r": "D",
+  "problema": ""
+ },
+ "163": {
+  "r": "B",
+  "problema": ""
+ },
+ "164": {
+  "r": "D",
+  "problema": ""
+ },
+ "165": {
+  "r": "C",
+  "problema": ""
+ },
+ "166": {
+  "r": "A",
+  "problema": ""
+ },
+ "167": {
+  "r": "A",
+  "problema": ""
+ },
+ "168": {
+  "r": "BE",
+  "problema": ""
+ },
+ "169": {
+  "r": "A",
+  "problema": ""
+ },
+ "170": {
+  "r": "A",
+  "problema": ""
+ },
+ "171": {
+  "r": "B",
+  "problema": ""
+ },
+ "172": {
+  "r": "A",
+  "problema": ""
+ },
+ "173": {
+  "r": "D",
+  "problema": ""
+ },
+ "174": {
+  "r": "B",
+  "problema": ""
+ },
+ "175": {
+  "r": "C",
+  "problema": ""
+ },
+ "176": {
+  "r": "C",
+  "problema": ""
+ },
+ "177": {
+  "r": "D",
+  "problema": ""
+ },
+ "178": {
+  "r": "A",
+  "problema": ""
+ },
+ "179": {
+  "r": "A",
+  "problema": ""
+ },
+ "180": {
+  "r": "A",
+  "problema": ""
+ },
+ "181": {
+  "r": "AB",
+  "problema": ""
+ },
+ "182": {
+  "r": "AE",
+  "problema": ""
+ },
+ "183": {
+  "r": "A",
+  "problema": ""
+ },
+ "184": {
+  "r": "A",
+  "problema": ""
+ },
+ "185": {
+  "r": "A",
+  "problema": ""
+ },
+ "186": {
+  "r": "C",
+  "problema": ""
+ },
+ "187": {
+  "r": "A",
+  "problema": ""
+ },
+ "188": {
+  "r": "B",
+  "problema": ""
+ },
+ "189": {
+  "r": "B",
+  "problema": ""
+ },
+ "190": {
+  "r": "BC",
+  "problema": ""
+ }
+}

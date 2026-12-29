@@ -1,0 +1,853 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Uma gerente quer saber, em uma frase, o que é o Microsoft Entra ID. Qual descrição é a correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Serviço de gerenciamento de identidade e acesso baseado em nuvem",
+    "É o diretório em nuvem da Microsoft, que autentica identidades e controla o acesso a aplicativos e recursos."
+   ],
+   [
+    "Serviço de monitoramento que reúne logs de segurança e cria incidentes",
+    "Essa descrição corresponde a um SIEM, como o Microsoft Sentinel."
+   ],
+   [
+    "Cofre em nuvem para guardar chaves, segredos e certificados",
+    "Essa é a função do Azure Key Vault."
+   ],
+   [
+    "Controlador de domínio do Windows Server hospedado pela Microsoft",
+    "O Entra ID não é o AD DS hospedado: usa outros protocolos e outra estrutura."
+   ]
+  ],
+  "resolver": "A palavra-chave é identidade: o Entra ID autentica pessoas, dispositivos e softwares e controla o que acessam.",
+  "executar": [
+   "Entre em https://entra.microsoft.com",
+   "Abra Entra ID > Visão geral",
+   "Observe o nome, a ID e o domínio primário do locatário"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa acaba de contratar o Microsoft 365 e recebeu uma instância própria e isolada do Microsoft Entra ID, com seus usuários, grupos e aplicativos. Como essa instância é chamada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Locatário",
+    "O locatário (tenant) é a instância dedicada do Entra ID que representa uma organização."
+   ],
+   [
+    "Assinatura",
+    "A assinatura é uma unidade de cobrança e de recursos do Azure; ela confia em um locatário."
+   ],
+   [
+    "Grupo de gerenciamento",
+    "Grupos de gerenciamento organizam assinaturas do Azure, não identidades."
+   ],
+   [
+    "Unidade administrativa",
+    "É uma divisão interna do locatário, usada para limitar o escopo de administradores."
+   ]
+  ],
+  "resolver": "Instância dedicada do diretório de uma organização é a definição de locatário.",
+  "executar": [
+   "Execute `az login`",
+   "Execute `az account show --query tenantId --output tsv` para ver a ID do locatário"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um administrador de rede compara o Active Directory Domain Services (AD DS) local com o Microsoft Entra ID. Qual recurso existe no AD DS, mas não no Microsoft Entra ID?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Objetos de Política de Grupo (GPO) aplicados a unidades organizacionais",
+    "GPOs e unidades organizacionais pertencem ao AD DS; o Entra ID tem estrutura plana e não as oferece."
+   ],
+   [
+    "Logon único em aplicativos SaaS com SAML ou OpenID Connect",
+    "Esse é justamente um ponto forte do Entra ID."
+   ],
+   [
+    "Grupos de segurança usados para conceder acesso a recursos",
+    "Os dois serviços têm grupos de segurança."
+   ],
+   [
+    "Contas de usuário com nome, senha e atributos de perfil",
+    "Os dois diretórios armazenam contas de usuário."
+   ]
+  ],
+  "resolver": "GPO, unidades organizacionais e Kerberos/LDAP são marcas do AD DS. O Entra ID foi feito para protocolos da web e aplicativos em nuvem.",
+  "executar": [
+   "Abra https://learn.microsoft.com/entra/fundamentals/compare",
+   "Leia a tabela que compara os dois serviços",
+   "Anote as diferenças em autenticação, estrutura e gerenciamento de dispositivos"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa vai mover para VMs do Azure um aplicativo antigo que depende de ingresso no domínio, LDAP e Kerberos. Ela não quer instalar nem atualizar controladores de domínio. O que deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Entra Domain Services",
+    "Oferece um domínio gerenciado com ingresso no domínio, LDAP, Kerberos e NTLM, sem controladores mantidos pelo cliente."
+   ],
+   [
+    "Microsoft Entra Verified ID",
+    "Emite e verifica credenciais digitais; não fornece LDAP nem Kerberos."
+   ],
+   [
+    "AD DS instalado em duas máquinas virtuais",
+    "Funcionaria, mas a empresa teria de administrar os controladores de domínio."
+   ],
+   [
+    "Microsoft Entra Connect Sync",
+    "Sincroniza identidades entre o AD DS e o Entra ID, mas não cria um domínio."
+   ]
+  ],
+  "resolver": "Protocolos legados mais nenhuma administração de controladores de domínio apontam para o domínio gerenciado do Entra Domain Services.",
+  "executar": [
+   "No portal do Azure, pesquise Microsoft Entra Domain Services",
+   "Selecione Criar e observe o nome de domínio DNS e a rede virtual exigidos",
+   "Cancele a criação para não gerar custo"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa quer incluir no logon único do Microsoft Entra ID um site antigo que só tem uma página com usuário e senha e não aceita SAML nem OpenID Connect. Qual método de logon único deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Logon único baseado em senha",
+    "O Entra ID guarda as credenciais com segurança e as envia ao site, sem exigir suporte a federação."
+   ],
+   [
+    "Logon único com SAML",
+    "O aplicativo precisa aceitar SAML, o que o enunciado descarta."
+   ],
+   [
+    "Logon único com OpenID Connect",
+    "Também depende de suporte do aplicativo ao protocolo, que não existe."
+   ],
+   [
+    "Autenticação de passagem",
+    "Valida a senha do Entra no Active Directory local; não é um método de logon único por aplicativo."
+   ]
+  ],
+  "resolver": "Sem suporte a protocolos de federação e com uma página de usuário e senha, resta o método em que o Entra ID guarda e envia as credenciais. SAML e OpenID Connect são preferíveis quando o aplicativo os aceita.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/enterprise-apps/plan-sso-deployment",
+   "No centro de administração do Entra, abra Entra ID > Aplicativos empresariais e selecione um aplicativo",
+   "Abra Logon único e compare os métodos disponíveis"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma organização cria uma conta no Microsoft Entra ID para cada funcionária e funcionário. Que tipo de identidade está sendo criado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Identidade de usuário",
+    "Representa uma pessoa, como um funcionário, e serve para ela se autenticar."
+   ],
+   [
+    "Identidade de carga de trabalho",
+    "É atribuída a software, como aplicativos e serviços, não a pessoas."
+   ],
+   [
+    "Identidade de dispositivo",
+    "Representa equipamentos, como notebooks e celulares."
+   ],
+   [
+    "Identidade de agente",
+    "É destinada a agentes de IA, não a pessoas."
+   ]
+  ],
+  "resolver": "Pergunte a quem a identidade pertence: pessoa, equipamento, software ou agente de IA. Aqui são pessoas.",
+  "executar": [
+   "No centro de administração do Entra, abra Entra ID > Usuários",
+   "Selecione Novo usuário > Criar novo usuário",
+   "Observe os campos nome UPN e tipo de usuário"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais são dois exemplos de identidades de carga de trabalho no Microsoft Entra? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Entidade de serviço de um aplicativo",
+    "A entidade de serviço é a identidade de um aplicativo em um locatário."
+   ],
+   [
+    "Identidade gerenciada de uma VM",
+    "É um tipo especial de entidade de serviço, com credenciais administradas pelo Azure."
+   ],
+   [
+    "Conta de um consultor convidado",
+    "Representa uma pessoa, portanto é uma identidade de usuário externa."
+   ],
+   [
+    "Notebook ingressado no Entra",
+    "É uma identidade de dispositivo."
+   ],
+   [
+    "Conta do administrador de cobrança",
+    "É uma identidade de usuário com uma função atribuída."
+   ]
+  ],
+  "resolver": "Carga de trabalho quer dizer software: aplicativos, entidades de serviço e identidades gerenciadas. Pessoas e equipamentos ficam fora.",
+  "executar": [
+   "Execute `az ad sp list --all --query \"[].{nome:displayName,tipo:servicePrincipalType}\" --output table`",
+   "Localize os tipos Application e ManagedIdentity na lista"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo em uma máquina virtual do Azure precisa ler um contêiner de blobs. A equipe não quer guardar nem trocar senhas ou segredos. Qual identidade deve ser usada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Identidade gerenciada",
+    "O Azure cria e troca as credenciais sozinho, sem que o desenvolvedor as veja ou armazene."
+   ],
+   [
+    "Entidade de serviço com segredo do cliente",
+    "Funciona, mas a equipe teria de guardar e renovar o segredo."
+   ],
+   [
+    "Conta de usuário criada para o aplicativo",
+    "Exigiria senha no código ou na configuração e não é adequada a software."
+   ],
+   [
+    "Conta de convidado",
+    "Convidados são pessoas externas, não aplicativos."
+   ]
+  ],
+  "resolver": "A restrição é não gerenciar credenciais. Isso diferencia a identidade gerenciada da entidade de serviço comum.",
+  "executar": [
+   "Execute `az vm identity assign --resource-group GRUPO --name VM`",
+   "Copie o `systemAssignedIdentity` retornado",
+   "Atribua a ele a função Leitor de Dados do Blob de Armazenamento na conta"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma equipe ativou a identidade gerenciada atribuída pelo sistema em uma máquina virtual. O que acontece com essa identidade quando a VM é excluída?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela é excluída automaticamente com a VM",
+    "A identidade atribuída pelo sistema segue o ciclo de vida do recurso em que foi ativada."
+   ],
+   [
+    "Ela continua ativa até alguém excluí-la",
+    "Esse é o comportamento da identidade atribuída pelo usuário."
+   ],
+   [
+    "Ela é transferida para outra VM do mesmo grupo",
+    "Uma identidade atribuída pelo sistema não pode ser movida nem compartilhada."
+   ],
+   [
+    "Ela se transforma em uma conta de usuário desabilitada",
+    "Identidades gerenciadas nunca viram contas de usuário."
+   ]
+  ],
+  "resolver": "Atribuída pelo sistema significa presa ao recurso: nasce e morre com ele.",
+  "executar": [
+   "Execute `az vm identity show --resource-group GRUPO --name VM`",
+   "Em um laboratório, exclua a VM",
+   "Confirme em Aplicativos empresariais, filtro Identidades Gerenciadas, que a identidade sumiu"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quatro máquinas virtuais precisam das mesmas permissões, e a identidade deve continuar existindo quando elas forem recriadas. Qual opção atende ao requisito sem gerenciar credenciais?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Identidade gerenciada atribuída pelo usuário",
+    "É um recurso independente, pode ser associada a várias VMs e só some se for excluída explicitamente."
+   ],
+   [
+    "Identidade gerenciada atribuída pelo sistema em cada máquina virtual",
+    "Cada VM teria identidade própria, que desapareceria na recriação."
+   ],
+   [
+    "Entidade de serviço com certificado compartilhado",
+    "A equipe teria de proteger, distribuir e renovar o certificado."
+   ],
+   [
+    "Registro de dispositivo de cada VM no Entra",
+    "Identifica o equipamento, mas não dá ao aplicativo uma identidade compartilhada."
+   ]
+  ],
+  "resolver": "Duas pistas: compartilhada entre recursos e independente do ciclo de vida deles.",
+  "executar": [
+   "Execute `az identity create --resource-group GRUPO --name IDENTIDADE`",
+   "Execute `az vm identity assign --resource-group GRUPO --name VM --identities IDENTIDADE`",
+   "Repita o segundo comando para as demais VMs"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um desenvolvedor quer que seu aplicativo use o Microsoft Entra ID para autenticar usuários. O que ele deve fazer primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Registrar o aplicativo no Microsoft Entra ID",
+    "O registro cria a definição do aplicativo e permite a integração; no locatário surge também a entidade de serviço."
+   ],
+   [
+    "Criar uma identidade gerenciada para cada usuário do aplicativo",
+    "Identidades gerenciadas são de recursos do Azure, não de usuários."
+   ],
+   [
+    "Ingressar o servidor do aplicativo no domínio local",
+    "O ingresso no domínio não integra o aplicativo ao Entra ID."
+   ],
+   [
+    "Comprar uma licença P2 para cada usuário",
+    "O registro de aplicativos não exige essa licença."
+   ]
+  ],
+  "resolver": "Para delegar a identidade ao Entra ID, o aplicativo precisa ser conhecido por ele, e isso é feito no registro.",
+  "executar": [
+   "No centro de administração do Entra, abra Entra ID > Registros de aplicativo",
+   "Selecione Novo registro e informe nome e URI de redirecionamento",
+   "Copie a ID do aplicativo (cliente)"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo foi registrado no locatário de uma empresa de software e passou a ser usado também por dois clientes, cada um com seu locatário. O que representa o aplicativo dentro de cada locatário em que é usado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma entidade de serviço local",
+    "Cada locatário recebe sua própria entidade de serviço, na qual se definem acesso e permissões."
+   ],
+   [
+    "Uma cópia completa do registro do aplicativo",
+    "O registro existe só no locatário de origem; os outros recebem a entidade de serviço."
+   ],
+   [
+    "Uma conta de convidado com o nome do aplicativo",
+    "Convidados são pessoas, não aplicativos."
+   ],
+   [
+    "Uma unidade administrativa dedicada",
+    "Unidades administrativas agrupam objetos para delegar administração."
+   ]
+  ],
+  "resolver": "Um registro, várias entidades de serviço: o registro é o modelo, e a entidade de serviço é a presença do aplicativo em cada locatário.",
+  "executar": [
+   "Abra Entra ID > Registros de aplicativo e veja os aplicativos criados no locatário",
+   "Abra Entra ID > Aplicativos empresariais e veja as entidades de serviço",
+   "Compare a ID do aplicativo e a ID do objeto"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa vai criar centenas de agentes de IA que acessam dados corporativos. Ela quer dar a cada agente uma identidade própria e distinguir suas ações das de pessoas e aplicativos comuns. O que deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Entra Agent ID",
+    "Fornece identidades feitas para agentes de IA, com autenticação, autorização e registro próprios."
+   ],
+   [
+    "Microsoft Entra Verified ID",
+    "Serve para emitir e verificar credenciais digitais, não para identificar agentes."
+   ],
+   [
+    "Uma conta de usuário compartilhada pelos agentes",
+    "Uma conta comum impediria saber qual agente fez cada ação."
+   ],
+   [
+    "Dispositivos registrados no Microsoft Entra",
+    "O registro identifica equipamentos, e agentes são software."
+   ]
+  ],
+  "resolver": "Identidade própria para agentes de IA é o propósito do Entra Agent ID. Contas compartilhadas tiram a rastreabilidade.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/agent-id/what-are-agent-identities",
+   "No centro de administração do Entra, localize a área de identidades de agente",
+   "Veja quais agentes já existem no locatário"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um agente de IA com identidade no Microsoft Entra precisa de alguém que responda por ele e decida se ainda é necessário. Qual papel de governança cumpre essa função?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Patrocinador do agente",
+    "É a pessoa responsável pelo agente, o que evita identidades sem dono."
+   ],
+   [
+    "Convidado do agente",
+    "Convidado é um tipo de usuário externo, não um papel de responsabilidade."
+   ],
+   [
+    "Leitor global",
+    "Permite consultar configurações do locatário, mas não torna alguém responsável pelo agente."
+   ],
+   [
+    "Administrador de cobrança",
+    "Cuida de compras e assinaturas, não do ciclo de vida de agentes."
+   ]
+  ],
+  "resolver": "A pista é responsabilidade por uma identidade não humana. No Entra Agent ID, agentes têm proprietários e patrocinadores designados.",
+  "executar": [
+   "No centro de administração do Entra, abra uma identidade de agente",
+   "Localize os campos de proprietário e patrocinador",
+   "Anote agentes sem responsável definido"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um funcionário usa o celular pessoal para ler e-mails da empresa. A TI quer que o aparelho tenha uma identidade no Microsoft Entra ID, sem deixar de ser um aparelho pessoal. Qual opção é adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dispositivo registrado no Microsoft Entra",
+    "O registro atende a cenários de aparelho pessoal (BYOD) e de dispositivos móveis."
+   ],
+   [
+    "Dispositivo ingressado no Microsoft Entra",
+    "É indicado para equipamentos da organização, nos quais se entra com a conta corporativa."
+   ],
+   [
+    "Dispositivo ingressado de forma híbrida",
+    "Exige também o ingresso no Active Directory local, comum em PCs corporativos."
+   ],
+   [
+    "Dispositivo ingressado apenas no domínio local",
+    "Não criaria uma identidade no Entra ID, e celulares não ingressam em domínio."
+   ]
+  ],
+  "resolver": "Aparelho pessoal indica BYOD, e BYOD indica registro, não ingresso.",
+  "executar": [
+   "No centro de administração do Entra, abra Entra ID > Dispositivos > Todos os dispositivos",
+   "Veja a coluna Tipo de ingresso",
+   "Compare os valores registrado, ingressado e híbrido"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma startup sem servidores locais compra notebooks com Windows para a equipe. As pessoas devem entrar no Windows com a conta corporativa do Microsoft Entra ID. Como configurar os notebooks?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ingressá-los no Microsoft Entra",
+    "Dispositivos da organização ingressados no Entra permitem entrar no Windows com a conta corporativa."
+   ],
+   [
+    "Ingressá-los de forma híbrida no Microsoft Entra",
+    "Exige um Active Directory local, que a startup não tem."
+   ],
+   [
+    "Registrá-los no Microsoft Entra",
+    "É voltado a aparelhos pessoais, nos quais se entra com conta própria."
+   ],
+   [
+    "Ingressá-los em um grupo de trabalho local",
+    "Não oferece identidade em nuvem nem entrada com a conta do Entra."
+   ]
+  ],
+  "resolver": "Equipamento da empresa e nenhum Active Directory local levam ao ingresso direto no Entra.",
+  "executar": [
+   "No Windows, abra Configurações > Contas > Acessar trabalho ou escola",
+   "Selecione Conectar e a opção de ingressar no Microsoft Entra ID",
+   "Execute `dsregcmd /status` e confira AzureAdJoined"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma indústria mantém seus computadores no Active Directory local, por causa de políticas de grupo, e quer que eles também tenham identidade no Microsoft Entra ID. Qual estado de dispositivo atende aos dois requisitos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ingresso híbrido no Microsoft Entra",
+    "O computador fica ingressado no AD DS local e também no Entra ID."
+   ],
+   [
+    "Registro no Microsoft Entra",
+    "Atende a aparelhos pessoais e não envolve ingresso no AD DS."
+   ],
+   [
+    "Ingresso somente no Microsoft Entra",
+    "Deixaria de lado o Active Directory local e suas políticas de grupo."
+   ],
+   [
+    "Ingresso no Microsoft Entra Domain Services",
+    "É um domínio gerenciado separado, não o Active Directory que a empresa já tem."
+   ]
+  ],
+  "resolver": "Os dois diretórios ao mesmo tempo: isso é ingresso híbrido.",
+  "executar": [
+   "Em um PC, execute `dsregcmd /status`",
+   "Confira se AzureAdJoined e DomainJoined estão como YES",
+   "Veja o mesmo dispositivo em Entra ID > Dispositivos"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma consultora de outra empresa precisa acessar um site do SharePoint usando a própria conta de trabalho, sem receber uma nova senha. Qual recurso do Microsoft Entra atende ao pedido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Colaboração B2B do External ID",
+    "A consultora é convidada, autentica-se na própria organização e aparece como usuária convidada no locatário."
+   ],
+   [
+    "Conta interna com o tipo Membro",
+    "Criaria outra credencial para ela, justamente o que se quer evitar."
+   ],
+   [
+    "Identidade gerenciada atribuída pelo usuário",
+    "Serve a recursos do Azure, não a pessoas."
+   ],
+   [
+    "Sincronização pelo Microsoft Entra Connect",
+    "Sincroniza o Active Directory da própria empresa, não o de parceiros."
+   ]
+  ],
+  "resolver": "Pessoa externa que mantém a própria credencial é o cenário clássico de colaboração B2B.",
+  "executar": [
+   "No centro de administração do Entra, abra Entra ID > Usuários",
+   "Selecione Novo usuário > Convidar usuário externo",
+   "Informe o e-mail e envie o convite em um locatário de teste"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma loja virtual quer que seus consumidores criem conta e entrem no site com e-mail ou com uma conta social, em uma tela com a marca da loja. Qual produto do Microsoft Entra é indicado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Entra External ID",
+    "Cobre também a identidade de clientes em aplicativos, com inscrição própria, contas sociais e marca personalizada."
+   ],
+   [
+    "Microsoft Entra Domain Services",
+    "Oferece domínio gerenciado para aplicativos legados, não cadastro de consumidores."
+   ],
+   [
+    "Microsoft Entra Private Access",
+    "Dá acesso a aplicativos privados da empresa para seus usuários."
+   ],
+   [
+    "Microsoft Entra ID Governance",
+    "Cuida do ciclo de vida e da revisão dos acessos, não do cadastro de clientes."
+   ]
+  ],
+  "resolver": "Consumidores e contas sociais formam um cenário de identidade externa para clientes.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/external-id/external-identities-overview",
+   "Compare as configurações de locatário externo e de força de trabalho",
+   "Observe quais provedores de identidade são aceitos"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Por padrão, como as permissões de um usuário do tipo Convidado se comparam às de um usuário do tipo Membro no diretório do Microsoft Entra ID?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "São mais limitadas que as do membro",
+    "Convidados têm, por padrão, privilégios reduzidos no diretório."
+   ],
+   [
+    "São idênticas às do membro",
+    "O tipo de usuário influencia as permissões padrão no diretório."
+   ],
+   [
+    "São maiores, pois incluem o locatário de origem",
+    "Pertencer a outro locatário não aumenta as permissões no locatário que convida."
+   ],
+   [
+    "São nulas até o convidado receber uma licença P2",
+    "O acesso do convidado não depende de receber uma licença P2 individual."
+   ]
+  ],
+  "resolver": "Convidado é alguém de fora, e o padrão segue o privilégio mínimo.",
+  "executar": [
+   "Abra Entra ID > Identidades Externas > Configurações de colaboração externa",
+   "Leia as opções em Restrições de acesso de usuário convidado",
+   "Veja qual delas está selecionada"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um grupo empresarial tem dois locatários. Funcionários do locatário A devem ter, no locatário B, os mesmos direitos padrão de um funcionário, mas continuando a entrar com a conta do locatário A. Como eles aparecem no locatário B?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Membros externos",
+    "A autenticação é externa, mas o tipo de usuário é Membro, com direitos padrão de membro."
+   ],
+   [
+    "Convidados externos",
+    "A autenticação também é externa, porém os direitos padrão seriam reduzidos."
+   ],
+   [
+    "Membros internos",
+    "Seriam contas do próprio locatário B, com nova credencial."
+   ],
+   [
+    "Convidados internos",
+    "Teriam credencial do locatário B e direitos de convidado, um cenário legado."
+   ]
+  ],
+  "resolver": "Separe as duas dimensões: onde a pessoa se autentica (externo) e qual é seu tipo de usuário (membro).",
+  "executar": [
+   "Abra Entra ID > Usuários e selecione um usuário externo",
+   "Em Propriedades, confira o campo Tipo de usuário",
+   "Consulte a coluna Identidades para ver onde ele se autentica"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma equipe precisa de uma caixa de correio compartilhada, um calendário e um site do SharePoint para os mesmos participantes. Que tipo de grupo deve ser criado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Grupo do Microsoft 365",
+    "É o grupo de colaboração, que traz caixa de correio, calendário, arquivos e site."
+   ],
+   [
+    "Grupo de segurança",
+    "Controla o acesso a recursos, mas não cria caixa de correio nem site."
+   ],
+   [
+    "Grupo de recursos",
+    "Reúne recursos do Azure e não tem pessoas como participantes."
+   ],
+   [
+    "Grupo de gerenciamento",
+    "Organiza assinaturas do Azure para aplicar governança."
+   ]
+  ],
+  "resolver": "Recursos de colaboração compartilhados indicam grupo do Microsoft 365; acesso puro indicaria grupo de segurança.",
+  "executar": [
+   "Abra Entra ID > Grupos > Novo grupo",
+   "Em Tipo de grupo, compare Segurança e Microsoft 365",
+   "Crie um grupo de teste do tipo Microsoft 365"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A TI quer que todos os usuários com o atributo departamento igual a Vendas entrem e saiam de um grupo sem ação manual. O que deve configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Associação dinâmica no grupo",
+    "Uma regra baseada em atributos adiciona e remove participantes automaticamente."
+   ],
+   [
+    "Associação atribuída no grupo",
+    "Exige adicionar e remover cada pessoa manualmente."
+   ],
+   [
+    "Revisão de acesso mensal do grupo",
+    "Verifica periodicamente quem deve permanecer, mas depende de revisores."
+   ],
+   [
+    "Unidade administrativa para Vendas",
+    "Delega administração e não coloca pessoas em um grupo."
+   ]
+  ],
+  "resolver": "Regra por atributo e atualização automática definem o grupo de associação dinâmica.",
+  "executar": [
+   "Abra Entra ID > Grupos > Novo grupo",
+   "Em Tipo de associação, escolha Usuário Dinâmico",
+   "Crie a regra `user.department -eq \"Vendas\"`"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma universidade quer emitir diplomas digitais que os formandos guardem no celular e apresentem a empregadores, que poderão conferir a autenticidade. Qual produto do Microsoft Entra atende a isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Entra Verified ID",
+    "Emite e verifica credenciais digitais baseadas em padrões abertos, controladas pelo próprio titular."
+   ],
+   [
+    "Microsoft Entra Internet Access",
+    "Protege o acesso à internet e a aplicativos SaaS."
+   ],
+   [
+    "Microsoft Entra ID Protection",
+    "Detecta riscos em identidades e entradas."
+   ],
+   [
+    "Microsoft Entra Workload ID",
+    "Cuida de identidades de aplicativos e serviços."
+   ]
+  ],
+  "resolver": "Credencial digital que o titular guarda e um terceiro verifica é o modelo de credenciais verificáveis.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/verified-id/decentralized-identifier-overview",
+   "Identifique os papéis de emissor, titular e verificador",
+   "No centro de administração do Entra, localize Verified ID"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa quer substituir a VPN por acesso a aplicativos internos baseado em identidade, no qual cada usuário chega somente aos aplicativos permitidos. Qual produto do Microsoft Entra foi feito para isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Entra Private Access",
+    "Oferece acesso de confiança zero a recursos privados, por aplicativo, sem abrir a rede inteira."
+   ],
+   [
+    "Microsoft Entra Internet Access",
+    "Protege o tráfego para a internet e para aplicativos SaaS, não para recursos privados."
+   ],
+   [
+    "Microsoft Entra Connect Sync",
+    "Sincroniza identidades locais com a nuvem, sem dar acesso de rede."
+   ],
+   [
+    "Microsoft Entra Domain Services",
+    "Oferece um domínio gerenciado, sem substituir a VPN."
+   ]
+  ],
+  "resolver": "Compare os nomes: Private é para aplicativos internos, Internet é para o tráfego externo.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access",
+   "Compare Private Access e Internet Access",
+   "No centro de administração do Entra, localize Acesso Seguro Global"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa tem o Microsoft Entra ID Free e quer usar políticas de Acesso Condicional simples, sem avaliação de risco. Qual é a licença mínima do Microsoft Entra ID?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Entra ID P1",
+    "O Acesso Condicional está disponível a partir do P1."
+   ],
+   [
+    "Microsoft Entra ID Free",
+    "A edição gratuita oferece padrões de segurança, mas não Acesso Condicional."
+   ],
+   [
+    "Microsoft Entra ID P2",
+    "Também inclui o recurso, mas só é necessária para políticas baseadas em risco."
+   ],
+   [
+    "Microsoft Entra Suite",
+    "Reúne vários produtos e exige o P1; não é a licença mínima."
+   ]
+  ],
+  "resolver": "Acesso Condicional começa no P1. O P2 entra quando há risco de usuário ou de entrada.",
+  "executar": [
+   "Abra https://learn.microsoft.com/entra/fundamentals/licensing",
+   "Localize a linha Conditional Access",
+   "No centro de administração do Entra, veja sua licença em Entra ID > Visão geral"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais dois recursos exigem uma licença superior ao Microsoft Entra ID P1? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Privileged Identity Management (PIM)",
+    "O PIM exige o Entra ID P2 ou o Entra ID Governance."
+   ],
+   [
+    "Acesso Condicional baseado em risco",
+    "Usa sinais do ID Protection, incluído no P2."
+   ],
+   [
+    "Acesso Condicional por localização",
+    "Está disponível no P1."
+   ],
+   [
+    "Write-back de senha na SSPR",
+    "A gravação da senha no diretório local está disponível no P1."
+   ],
+   [
+    "Lista personalizada de senhas proibidas",
+    "Está disponível a partir do P1."
+   ]
+  ],
+  "resolver": "Associe P2 a privilégio (PIM) e a risco (ID Protection). Os demais recursos já vêm no P1.",
+  "executar": [
+   "Abra https://learn.microsoft.com/entra/fundamentals/licensing",
+   "Compare as colunas P1 e P2",
+   "Marque os recursos que aparecem só no P2"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma administradora precisa descobrir quem criou uma conta de usuário no Microsoft Entra ID na semana passada. Onde ela deve procurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Logs de auditoria",
+    "Registram alterações no diretório, como a criação de usuários, com autor e horário."
+   ],
+   [
+    "Logs de entrada",
+    "Mostram as autenticações, não as alterações feitas em objetos do diretório."
+   ],
+   [
+    "Relatório de usuários arriscados",
+    "Lista contas possivelmente comprometidas, não quem as criou."
+   ],
+   [
+    "Página de padrões de segurança",
+    "É uma configuração do locatário e não guarda histórico."
+   ]
+  ],
+  "resolver": "Alguém alterou o diretório: auditoria. Alguém entrou: logs de entrada.",
+  "executar": [
+   "Abra Entra ID > Monitoramento e integridade > Logs de auditoria",
+   "Filtre pela atividade Add user",
+   "Abra o registro e veja o campo Iniciado por"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais dois tipos de objeto podem participar de um grupo de segurança do Microsoft Entra ID, mas não de um grupo do Microsoft 365? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Dispositivos",
+    "Grupos de segurança aceitam dispositivos; grupos do Microsoft 365 só aceitam usuários."
+   ],
+   [
+    "Entidades de serviço",
+    "Identidades de aplicativos podem entrar em grupos de segurança, mas não em grupos do Microsoft 365."
+   ],
+   [
+    "Usuários internos",
+    "Participam dos dois tipos de grupo."
+   ],
+   [
+    "Usuários convidados",
+    "Também podem participar dos dois tipos de grupo."
+   ],
+   [
+    "Assinaturas do Azure",
+    "Não são objetos do diretório e não participam de nenhum dos dois."
+   ]
+  ],
+  "resolver": "O grupo do Microsoft 365 existe para colaboração entre pessoas, por isso só aceita usuários. O de segurança controla acesso e aceita outros objetos.",
+  "executar": [
+   "Abra um grupo de segurança em Entra ID > Grupos",
+   "Selecione Membros > Adicionar membros e veja os tipos de objeto oferecidos",
+   "Repita em um grupo do Microsoft 365 e compare"
+  ]
+ }
+]

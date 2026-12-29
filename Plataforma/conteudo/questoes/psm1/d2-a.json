@@ -1,0 +1,735 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Um gerente funcional quer distribuir, toda segunda-feira, as tarefas da Sprint entre os Developers para garantir que todos fiquem ocupados. O que o Scrum Master deve explicar a ele?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cabe ao Scrum Team decidir internamente quem faz o quê, quando e como",
+    "Correta: é essa a definição de time autogerenciado no Scrum Guide."
+   ],
+   [
+    "A distribuição das tarefas entre os Developers cabe ao Product Owner, e não ao gerente",
+    "O Product Owner ordena o Product Backlog; não atribui trabalho a pessoas."
+   ],
+   [
+    "O gerente pode distribuir tarefas se fizer isso durante a Sprint Planning",
+    "O momento não muda o problema: alguém de fora estaria dirigindo o trabalho do time."
+   ],
+   [
+    "A distribuição das tarefas é feita pelo Scrum Master em nome do gerente",
+    "O Scrum Master não atribui tarefas; ele ajuda o time a se autogerenciar."
+   ]
+  ],
+  "resolver": "A pista é alguém de fora definindo quem faz o quê. Autogerenciamento significa que essa decisão é interna ao Scrum Team.",
+  "executar": [
+   "Converse com o gerente sobre o que ele teme perder ao não distribuir tarefas.",
+   "Mostre o Sprint Backlog como fonte transparente do plano dos Developers.",
+   "Combine com ele como pode ajudar: remover barreiras, garantir formação e recursos."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Ao fim da Daily Scrum, os Developers sempre olham para o Scrum Master e esperam que ele diga em que cada um vai trabalhar. Qual atitude mais favorece o autogerenciamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Devolver a questão ao time, perguntando como pretendem avançar rumo ao Sprint Goal",
+    "Correta: a pergunta devolve a decisão a quem a detém e desenvolve a autonomia."
+   ],
+   [
+    "Distribuir o trabalho por mais algumas Sprints, até que o time ganhe a maturidade necessária",
+    "Continuar decidindo pelo time reforça a dependência em vez de gerar maturidade."
+   ],
+   [
+    "Nomear um Developer sênior como responsável por distribuir o trabalho diário",
+    "Isso troca um chefe por outro e cria hierarquia dentro do Scrum Team."
+   ],
+   [
+    "Pedir ao Product Owner que passe a designar o trabalho de cada dia",
+    "O plano do trabalho diário pertence aos Developers, não ao Product Owner."
+   ]
+  ],
+  "resolver": "O time está dependente. A resposta que desenvolve autogerenciamento é a que devolve a decisão sem abandonar o time.",
+  "executar": [
+   "Na próxima Daily Scrum, posicione-se fora do círculo e deixe os Developers conduzirem.",
+   "Se houver silêncio, pergunte: o que nos aproxima do Sprint Goal hoje?",
+   "Leve o padrão observado à Sprint Retrospective."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um Scrum Team argumenta que, por ser autogerenciado, pode entregar Increments abaixo da Definition of Done que a organização adota como padrão. Qual é a melhor resposta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O padrão da organização é o mínimo; o time pode apenas acrescentar exigências a ele",
+    "Correta: autogerenciamento ocorre dentro de limites, e o padrão organizacional é um deles."
+   ],
+   [
+    "O time pode reduzir o padrão, desde que todos os Developers votem a favor",
+    "Votação interna não autoriza descumprir o padrão mínimo da organização."
+   ],
+   [
+    "O time pode reduzir o padrão se o Product Owner aceitar o risco por escrito",
+    "O Product Owner não tem autoridade para rebaixar o padrão organizacional."
+   ],
+   [
+    "O padrão organizacional não vale para times que usam Scrum de forma autogerenciada",
+    "O Scrum Guide diz o contrário: todos os times devem segui-lo como mínimo."
+   ]
+  ],
+  "resolver": "Autogerenciar não é agir sem limites. Quando existe um padrão organizacional, ele é o piso da Definition of Done.",
+  "executar": [
+   "Liste os itens do padrão organizacional e compare com a Definition of Done do time.",
+   "Identifique o que hoje impede o time de cumprir cada item.",
+   "Leve à organização os impedimentos que o time não consegue resolver."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa vai formar três Scrum Teams com 24 profissionais para trabalhar em um mesmo produto. Qual abordagem é mais coerente com o autogerenciamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Explicar o objetivo e os limites, e deixar que as próprias pessoas proponham a formação dos times",
+    "Correta: quem fará o trabalho costuma conhecer melhor as competências e relações necessárias."
+   ],
+   [
+    "Deixar que os gerentes montem os times de acordo com o cargo de cada profissional",
+    "Decidir por cargo, de cima para baixo, ignora o conhecimento de quem fará o trabalho."
+   ],
+   [
+    "Separar os times por especialidade: um de análise, um de codificação e um de testes",
+    "Times por especialidade não são multifuncionais e não produzem um Increment sozinhos."
+   ],
+   [
+    "Pedir que o Scrum Master escolha os membros com base em testes de perfil",
+    "O Scrum Master não tem a atribuição de escalar pessoas; isso reduz a autonomia."
+   ]
+  ],
+  "resolver": "A pergunta busca a opção que dá autonomia com limites claros, sem perder a multifuncionalidade.",
+  "executar": [
+   "Apresente o Product Goal e os limites (tamanho, competências mínimas).",
+   "Conduza uma sessão em que as pessoas se distribuem e verificam as lacunas.",
+   "Reavalie a composição depois de algumas Sprints."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Só uma pessoa do time sabe fazer testes de desempenho, e itens se acumulam à espera dela em toda Sprint. O que o Scrum Master deve incentivar primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que os Developers compartilhem esse conhecimento e ajudem a concluir os itens parados",
+    "Correta: amplia a multifuncionalidade do time e reduz o gargalo."
+   ],
+   [
+    "Que os testes de desempenho sejam feitos por outra equipe depois do fim da Sprint",
+    "Adia a conclusão do trabalho e deixa o Increment sem atender à qualidade esperada."
+   ],
+   [
+    "Que os demais Developers iniciem novos itens enquanto esperam a especialista",
+    "Aumenta o trabalho em andamento e alonga a fila diante do mesmo gargalo."
+   ],
+   [
+    "Que o Product Owner deixe de selecionar itens que exijam testes de desempenho",
+    "Esconde o problema e subordina o valor do produto a uma limitação de competência."
+   ]
+  ],
+  "resolver": "O gargalo é de competência concentrada. Um time multifuncional aprende e colabora para terminar, em vez de cada um cuidar só da sua especialidade.",
+  "executar": [
+   "Monte com o time uma matriz de competências e marque as que têm uma só pessoa.",
+   "Planeje trabalho em par com a especialista nos próximos itens.",
+   "Acompanhe se a fila diminui nas Sprints seguintes."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um Developer com muitos anos de casa exige o título de líder técnico dentro do Scrum Team e a palavra final sobre as decisões. Como isso se relaciona com o Scrum?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não há hierarquia dentro do Scrum Team, embora a experiência dele possa orientar o grupo",
+    "Correta: o Scrum Guide não prevê subtimes nem hierarquias; influência não é autoridade formal."
+   ],
+   [
+    "O título é obrigatório em times com mais de cinco Developers, para acelerar as decisões",
+    "O Scrum não prevê esse papel em nenhum tamanho de time."
+   ],
+   [
+    "A palavra final sobre assuntos técnicos cabe ao Scrum Master, e não ao líder técnico",
+    "As decisões sobre como fazer o trabalho cabem aos Developers, coletivamente."
+   ],
+   [
+    "O título só é permitido se o Product Owner nomear a pessoa no início da Sprint",
+    "O Product Owner não nomeia chefias dentro do Scrum Team."
+   ]
+  ],
+  "resolver": "Distinga influência de hierarquia: a experiência é bem-vinda, mas o Scrum Team é uma unidade coesa sem níveis.",
+  "executar": [
+   "Converse em particular com o Developer para entender o que ele busca com o título.",
+   "Sugira formas de ele multiplicar conhecimento, como sessões em par.",
+   "Ajude o time a combinar como toma decisões técnicas."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O RH vai premiar todo mês o Developer que concluir mais itens. Qual é a principal preocupação do Scrum Master?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O prêmio estimula a competição individual e enfraquece a responsabilidade coletiva pelo Increment",
+    "Correta: o time inteiro responde pelo Increment; metas individuais desestimulam a ajuda mútua."
+   ],
+   [
+    "O prêmio deveria ser concedido pelo Scrum Master, que acompanha mais de perto cada Developer",
+    "O problema é a métrica individual, e não quem concede o prêmio."
+   ],
+   [
+    "O prêmio deveria usar os pontos concluídos por pessoa, já que os itens têm tamanhos diferentes",
+    "Trocar a unidade mantém o incentivo individual e o risco de distorção."
+   ],
+   [
+    "O prêmio só deveria começar quando a velocidade do time estivesse estável",
+    "A estabilidade da velocidade não elimina o efeito negativo sobre a colaboração."
+   ]
+  ],
+  "resolver": "A pista é a recompensa por pessoa. O Scrum Team responde em conjunto por um Increment valioso e útil a cada Sprint.",
+  "executar": [
+   "Mostre ao RH exemplos de colaboração que a métrica não enxerga.",
+   "Proponha reconhecimento ligado a resultados do time e do produto.",
+   "Observe se há queda nas revisões e no trabalho em par."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Dois Developers discordam há dias sobre a arquitetura de um item, e o trabalho parou. O Scrum Master conhece bem o tema. O que ele deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Facilitar uma conversa em que os Developers comparem as opções e cheguem a uma decisão",
+    "Correta: destrava o impasse e mantém a decisão técnica com os Developers."
+   ],
+   [
+    "Escolher a melhor das duas arquiteturas, já que conhece o tema e o prazo está em risco",
+    "Tira dos Developers uma decisão que é deles e cria dependência."
+   ],
+   [
+    "Levar o impasse ao Product Owner para que ele defina a arquitetura a ser adotada",
+    "O Product Owner cuida do valor do produto, não de como construí-lo."
+   ],
+   [
+    "Aguardar que os dois resolvam sozinhos, pois intervir fere o autogerenciamento",
+    "A omissão deixa o impedimento vivo; facilitar não fere a autonomia."
+   ]
+  ],
+  "resolver": "Há dois extremos errados: decidir pelo time e se omitir. A facilitação resolve o impasse preservando a autonomia.",
+  "executar": [
+   "Reúna os envolvidos e escreva a decisão a ser tomada em uma frase.",
+   "Peça que cada opção seja comparada pelos mesmos critérios.",
+   "Se faltar evidência, sugira um experimento curto com prazo definido."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais dois comportamentos indicam que um Scrum Team está se autogerenciando? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Os Developers ajustam o plano da Sprint por conta própria quando aprendem algo novo",
+    "Correta: o time adapta o próprio plano sem esperar ordem externa."
+   ],
+   [
+    "Os membros conversam diretamente sobre um problema de colaboração e combinam uma mudança",
+    "Correta: o time trata suas próprias questões de funcionamento."
+   ],
+   [
+    "Os Developers pedem autorização ao Scrum Master antes de assumir um novo item",
+    "Pedir permissão indica dependência, não autogerenciamento."
+   ],
+   [
+    "O gerente da área confere as horas de cada pessoa e redistribui o trabalho atrasado",
+    "A coordenação externa do trabalho é o oposto de autogerenciamento."
+   ],
+   [
+    "Cada membro trabalha isolado nos próprios itens para não interferir nos dos colegas",
+    "Independência individual não é autogerenciamento de um time."
+   ]
+  ],
+  "resolver": "Procure decisões tomadas dentro do time e em favor do objetivo comum. Permissão, controle externo e isolamento são sinais contrários.",
+  "executar": [
+   "Observe uma semana de trabalho e anote quem inicia cada decisão.",
+   "Compartilhe as observações com o time, sem julgamento.",
+   "Peça que o time escolha uma decisão que quer assumir."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um Scrum Team que funcionava bem recebe dois novos Developers. O que é razoável esperar no curto prazo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma queda temporária de produtividade, enquanto o time integra os novos membros",
+    "Correta: integração e novas relações consomem tempo antes de trazer ganho."
+   ],
+   [
+    "Um aumento de produtividade proporcional ao número de pessoas acrescentadas",
+    "A capacidade não cresce de forma linear; aumentam a comunicação e o aprendizado."
+   ],
+   [
+    "Nenhum efeito, desde que os novos membros sejam tão experientes quanto os atuais",
+    "Mesmo pessoas experientes precisam conhecer o produto e o modo de trabalho do time."
+   ],
+   [
+    "A interrupção da Sprint em andamento, já que o time precisa ser formalmente reiniciado",
+    "Não há reinício formal; mudanças de composição não cancelam a Sprint."
+   ]
+  ],
+  "resolver": "Mudar a composição muda as relações e o conhecimento compartilhado. Espere uma queda antes do ganho e ajuste as previsões.",
+  "executar": [
+   "Combine com o time como será a integração dos novos membros.",
+   "Reveja a capacidade considerada na próxima Sprint Planning.",
+   "Revisite os acordos de trabalho com o grupo completo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um time recém-formado, com pessoas em três cidades, sofre com expectativas diferentes sobre horários e respostas a mensagens. O que o Scrum Master deve propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma sessão para o próprio time criar seus acordos de trabalho e revisá-los com o tempo",
+    "Correta: normas criadas por quem vai segui-las geram compromisso e podem evoluir."
+   ],
+   [
+    "Um regulamento de comunicação escrito pelo Scrum Master e enviado a todos os membros",
+    "Regras impostas geram pouca adesão e tiram do time uma decisão que é dele."
+   ],
+   [
+    "A adoção das normas usadas pelo time de melhor desempenho da empresa",
+    "O que funciona em outro contexto pode não servir para este time."
+   ],
+   [
+    "A mudança do time para uma única cidade, porque o Scrum exige presença física",
+    "O Scrum Guide não exige que as pessoas trabalhem no mesmo local."
+   ]
+  ],
+  "resolver": "O problema é de expectativas não ditas. Acordos de trabalho criados pelo time resolvem isso e reforçam o autogerenciamento.",
+  "executar": [
+   "Peça que cada um escreva o que precisa para trabalhar bem com os demais.",
+   "Transforme os pontos comuns em poucos acordos visíveis.",
+   "Reveja os acordos em uma Sprint Retrospective próxima."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um membro do Scrum Team chega sempre atrasado e não cumpre o que combina. Os colegas pedem que o Scrum Master o denuncie ao RH. Qual deve ser o primeiro passo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ajudar o time a tratar a questão abertamente com a pessoa",
+    "Correta: o time deve primeiro lidar com seus próprios problemas de colaboração."
+   ],
+   [
+    "Encaminhar a queixa ao RH, que é responsável pela disciplina",
+    "Escalar de imediato impede que o time exerça autonomia e coragem."
+   ],
+   [
+    "Retirar a pessoa do time até o fim da Sprint atual",
+    "O Scrum Master não tem autoridade para afastar pessoas, e isso não resolve a causa."
+   ],
+   [
+    "Compensar o atraso redistribuindo as tarefas entre os demais",
+    "Encobre o problema e reforça o comportamento."
+   ]
+  ],
+  "resolver": "Observe a expressão primeiro passo. Antes de escalar, o time precisa ter a conversa, com apoio do Scrum Master.",
+  "executar": [
+   "Converse em particular para saber se há algo que a pessoa não contou.",
+   "Ajude os colegas a descrever fatos e impacto, sem rótulos.",
+   "Se nada mudar, combine com o time o próximo passo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A diretoria pede que os Developers façam horas extras nas próximas seis Sprints para aumentar a entrega. Qual argumento do Scrum Master é mais adequado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O ritmo precisa ser sustentável; excesso prolongado prejudica o foco e a qualidade",
+    "Correta: o Scrum Guide menciona trabalhar em ritmo sustentável, que melhora foco e consistência."
+   ],
+   [
+    "As horas extras são aceitáveis, desde que aprovadas pelo Product Owner a cada Sprint",
+    "A aprovação do Product Owner não remove o efeito sobre as pessoas e a qualidade."
+   ],
+   [
+    "As horas extras são o modo previsto no Scrum para cumprir o Sprint Goal",
+    "O Scrum prevê renegociar o escopo, não ampliar a jornada."
+   ],
+   [
+    "As horas extras só podem ocorrer se a duração das Sprints também for ampliada",
+    "Alongar a Sprint não torna sustentável uma sobrecarga contínua."
+   ]
+  ],
+  "resolver": "Seis Sprints de hora extra não são exceção, são sobrecarga. O Scrum pressupõe ritmo sustentável.",
+  "executar": [
+   "Mostre dados de defeitos e retrabalho em períodos de sobrecarga.",
+   "Leve ao Product Owner a conversa sobre ordem e escopo.",
+   "Procure os impedimentos que mais consomem a capacidade atual."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um defeito grave chegou aos clientes, e um gerente quer saber qual Developer é o culpado. O que o Scrum Master deve reforçar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A responsabilidade é do time, e a investigação deve buscar como evitar a repetição",
+    "Correta: a responsabilidade é coletiva, e o foco em aprendizado preserva a transparência."
+   ],
+   [
+    "A responsabilidade é de quem escreveu o código, mas o nome não deve ser divulgado",
+    "Continua atribuindo a culpa a um indivíduo, só que de modo velado."
+   ],
+   [
+    "A responsabilidade é de quem testou o item, porque essa pessoa liberou o Increment",
+    "O Scrum não separa quem codifica de quem testa; todos são Developers."
+   ],
+   [
+    "A responsabilidade é do Scrum Master, que deveria ter inspecionado o código",
+    "O Scrum Master não é inspetor de qualidade do código."
+   ]
+  ],
+  "resolver": "Buscar culpados faz as pessoas esconderem problemas. A responsabilidade coletiva direciona a energia para a causa.",
+  "executar": [
+   "Conduza uma análise do ocorrido sem citar culpados.",
+   "Pergunte que verificação teria detectado o problema antes.",
+   "Avalie com o time uma mudança na Definition of Done."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Qual é o papel de um gestor funcional em uma organização que adota times autogerenciados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar o ambiente e as condições para que os times tomem boas decisões",
+    "Correta: a gestão continua útil ao apoiar pessoas, estrutura e remoção de barreiras."
+   ],
+   [
+    "Aprovar o plano que os Developers fizeram na Sprint Planning",
+    "A aprovação externa do plano retira a autonomia do time."
+   ],
+   [
+    "Participar da Daily Scrum para acompanhar o progresso individual",
+    "A Daily Scrum é dos Developers e não serve para prestação de contas a gestores."
+   ],
+   [
+    "Nenhum, porque o Scrum determina a extinção dos cargos de gestão",
+    "O Scrum não trata de extinguir cargos de gestão fora do Scrum Team."
+   ]
+  ],
+  "resolver": "Autogerenciamento não é ausência de gestão. O gestor sai do controle das tarefas e passa a cuidar do ambiente.",
+  "executar": [
+   "Convide gestores a listar decisões que hoje retêm e poderiam delegar.",
+   "Peça ajuda a eles em um impedimento organizacional concreto.",
+   "Combine como terão transparência sem pedir relatórios individuais."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Os Developers querem trocar a ferramenta que usam para visualizar o Sprint Backlog. O escritório de projetos diz que só ele pode autorizar. Não há exigência legal ou de segurança envolvida. O que o Scrum Master deve defender?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que os Developers escolham a forma de visualizar o próprio plano de trabalho",
+    "Correta: o Sprint Backlog é um plano feito por e para os Developers."
+   ],
+   [
+    "Que o Scrum Master escolha a ferramenta, por responder pela eficácia do time",
+    "Responder pela eficácia não significa decidir pelos Developers."
+   ],
+   [
+    "Que o escritório de projetos decida, para padronizar os relatórios da empresa",
+    "Sem restrição legal ou de segurança, a padronização não justifica retirar a autonomia."
+   ],
+   [
+    "Que o Product Owner decida, por ser quem ordena os itens do Product Backlog",
+    "O Product Owner não define como os Developers gerenciam o plano da Sprint."
+   ]
+  ],
+  "resolver": "O enunciado exclui restrições legais e de segurança. Resta uma decisão sobre como o time trabalha, que é dos Developers.",
+  "executar": [
+   "Descubra qual necessidade real o escritório de projetos quer atender.",
+   "Proponha atender a essa necessidade sem impor a ferramenta.",
+   "Teste a nova ferramenta por uma Sprint e avalie."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Três Scrum Teams do mesmo produto bloqueiam uns aos outros com frequência por causa de dependências. Quem deve encontrar a forma de se coordenar no dia a dia?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os próprios membros dos times, que conhecem as dependências do trabalho",
+    "Correta: a coordenação entre times também é tratada de forma autogerenciada."
+   ],
+   [
+    "Um gerente de projeto dedicado a sequenciar as tarefas dos três times",
+    "Centralizar a coordenação retira dos times a solução e cria novo gargalo."
+   ],
+   [
+    "Os Scrum Masters, que se reúnem e repassam as decisões aos seus times",
+    "Transforma os Scrum Masters em intermediários e coordenadores do trabalho."
+   ],
+   [
+    "Os Product Owners de cada time, que negociam entre si as entregas da Sprint",
+    "Um mesmo produto tem um só Product Owner, e a coordenação técnica é de quem faz."
+   ]
+  ],
+  "resolver": "Quem faz o trabalho enxerga as dependências primeiro. O Scrum Master ajuda a criar as condições, mas não coordena no lugar deles.",
+  "executar": [
+   "Torne as dependências visíveis em um quadro comum aos três times.",
+   "Incentive conversas diretas entre os Developers envolvidos.",
+   "Estude com os times como reorganizar o trabalho para reduzir dependências."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Os Developers se dividiram por conta própria em um grupo de interface e outro de servidor, e os itens só se integram no último dia. O que o Scrum Master deve ajudá-los a perceber?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que a divisão cria subtimes e atrasa a integração, colocando em risco o Sprint Goal",
+    "Correta: o Scrum Team é uma unidade coesa, sem subtimes, focada em um objetivo comum."
+   ],
+   [
+    "Que a divisão é adequada, desde que cada grupo tenha seu próprio Sprint Goal",
+    "A Sprint tem um único Sprint Goal, compartilhado por todo o Scrum Team."
+   ],
+   [
+    "Que a divisão exige um Scrum Master para cada grupo, a fim de coordenar a integração",
+    "Acrescentar coordenadores institucionaliza os subtimes em vez de resolvê-los."
+   ],
+   [
+    "Que a divisão deve ser desfeita imediatamente por ordem do Scrum Master",
+    "Impor a solução contraria o autogerenciamento que se quer desenvolver."
+   ]
+  ],
+  "resolver": "A escolha partiu do time, mas gerou silos. O Scrum Master expõe o efeito e deixa o time encontrar o ajuste.",
+  "executar": [
+   "Mostre no quadro em que dia cada item foi integrado.",
+   "Pergunte o que mudaria se duas pessoas fizessem o item de ponta a ponta.",
+   "Convide o time a testar isso em um item da próxima Sprint."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "No quadro da Sprint, um item desagradável continua parado porque ninguém quer assumi-lo. Os Developers discutem outros assuntos e não falam dele. O que o Scrum Master deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tornar a situação visível e perguntar ao time o que pretende fazer com o item",
+    "Correta: dá transparência e deixa a decisão com os Developers."
+   ],
+   [
+    "Designar o item ao Developer que tiver menos trabalho em andamento no momento",
+    "Atribuir trabalho retira do time a responsabilidade pelo próprio plano."
+   ],
+   [
+    "Retirar o item do Sprint Backlog para não prejudicar o clima do time",
+    "O Scrum Master não altera o Sprint Backlog, e isso esconde o problema."
+   ],
+   [
+    "Executar o item ele mesmo, para dar ao time um exemplo de comprometimento",
+    "Resolve o sintoma e impede que o time enfrente a situação."
+   ]
+  ],
+  "resolver": "O time está evitando um assunto. Expor o fato com uma pergunta aberta é suficiente e preserva a autonomia.",
+  "executar": [
+   "Aponte o tempo parado do item sem indicar pessoas.",
+   "Pergunte qual é o efeito sobre o Sprint Goal.",
+   "Aguarde a resposta do time, mesmo com silêncio."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um Scrum Master acredita que o time precisa mudar a prática de revisão de código, mas o time ainda não vê problema. Qual abordagem respeita o autogerenciamento e ainda provoca mudança?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Apresentar os dados sobre defeitos e perguntar o que o time conclui",
+    "Correta: usa evidência para o time enxergar e decidir."
+   ],
+   [
+    "Instituir a nova prática e pedir ao time que confie na decisão",
+    "Imposição gera adesão superficial e tira a decisão do time."
+   ],
+   [
+    "Esperar em silêncio que algum defeito grave convença o time",
+    "Omitir uma informação útil não é respeitar a autonomia."
+   ],
+   [
+    "Combinar a mudança com o gerente para que ele a exija do time",
+    "Usa a autoridade externa e corrói a confiança no Scrum Master."
+   ]
+  ],
+  "resolver": "Entre impor e se omitir existe a transparência. Dados compartilhados permitem que o próprio time inspecione e adapte.",
+  "executar": [
+   "Reúna dados simples: defeitos por item e tempo de correção.",
+   "Apresente-os na Sprint Retrospective sem propor a solução.",
+   "Apoie o experimento que o time escolher."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Ao formar um time autogerenciado, quais dois elementos são mais importantes para que ele tome boas decisões? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um objetivo claro e compartilhado que oriente as escolhas do time",
+    "Correta: sem direção comum, a autonomia vira dispersão."
+   ],
+   [
+    "Limites conhecidos sobre o que o time pode ou não decidir",
+    "Correta: limites explícitos dão segurança para decidir dentro deles."
+   ],
+   [
+    "Um cronograma detalhado com as tarefas dos próximos seis meses",
+    "Um plano pronto elimina decisões que o time deveria tomar."
+   ],
+   [
+    "Um coordenador interno que valide as decisões mais relevantes",
+    "Cria hierarquia e centraliza a decisão."
+   ],
+   [
+    "Um grupo de pessoas com a mesma especialidade e senioridade",
+    "Uniformidade reduz a multifuncionalidade necessária ao Increment."
+   ]
+  ],
+  "resolver": "Autonomia funciona com direção e limites. As demais opções substituem ou empobrecem a capacidade de decisão do time.",
+  "executar": [
+   "Peça que cada membro explique o Product Goal com as próprias palavras.",
+   "Liste as decisões que são do time e as que não são.",
+   "Atualize a lista quando surgir uma dúvida real."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Na estimativa em grupo, todos esperam a opinião do Developer mais antigo e a repetem. Que prática ajuda a obter a visão de cada um?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Revelar as estimativas ao mesmo tempo e discutir as diferenças",
+    "Correta: a revelação simultânea evita que a primeira opinião ancore as demais."
+   ],
+   [
+    "Pedir que o Developer mais antigo estime sozinho todos os itens",
+    "Consolida o problema e desperdiça o conhecimento dos demais."
+   ],
+   [
+    "Calcular a média das estimativas sem discutir as divergências",
+    "A média esconde justamente as diferenças que revelam entendimento desigual."
+   ],
+   [
+    "Deixar que o Scrum Master fale primeiro para equilibrar a discussão",
+    "Troca uma âncora por outra, vinda de quem não fará o trabalho."
+   ]
+  ],
+  "resolver": "O fenômeno é a ancoragem na opinião de uma pessoa influente. A revelação simultânea preserva as visões independentes.",
+  "executar": [
+   "Use cartas ou votação simultânea na ferramenta do time.",
+   "Peça que o maior e o menor valor expliquem o raciocínio.",
+   "Repita a votação depois da conversa."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um Scrum Team maduro resolve quase tudo sozinho. O gerente conclui que o Scrum Master não é mais necessário. Qual resposta é mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Scrum Master continua servindo ao time, ao Product Owner e à organização, com foco diferente",
+    "Correta: a atuação muda conforme a maturidade, mas a responsabilidade permanece."
+   ],
+   [
+    "O Scrum Master deve sair, pois a função dele termina quando o time se autogerencia",
+    "O Scrum Master é parte do Scrum Team; sua responsabilidade não tem data de término."
+   ],
+   [
+    "O Scrum Master deve assumir o papel de gerente do time para justificar sua permanência",
+    "Transformá-lo em chefe desfaz o autogerenciamento conquistado."
+   ],
+   [
+    "O Scrum Master deve voltar a conduzir as decisões do time para manter o ritmo",
+    "Retomar o controle seria um retrocesso para um time maduro."
+   ]
+  ],
+  "resolver": "A maturidade do time libera o Scrum Master para questões mais amplas, como barreiras organizacionais e apoio ao Product Owner.",
+  "executar": [
+   "Liste impedimentos que vêm de fora do time.",
+   "Pergunte ao Product Owner em que ele precisa de apoio.",
+   "Combine com o time como quer ser desafiado a melhorar."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um time autogerenciado propõe eliminar a Sprint Retrospective porque já conversa bem durante a semana. Como o Scrum Master deve tratar a proposta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Esclarecer que o evento faz parte do Scrum e ajudar a torná-lo útil",
+    "Correta: o time escolhe como conduzir o evento, mas o framework não prevê eliminá-lo."
+   ],
+   [
+    "Aceitar, porque um time autogerenciado define quais eventos realizar",
+    "O autogerenciamento não inclui retirar partes do Scrum e continuar a chamá-lo assim."
+   ],
+   [
+    "Substituir o evento por um formulário preenchido por cada membro",
+    "Formulários individuais não substituem a inspeção conjunta do time."
+   ],
+   [
+    "Manter o evento apenas nas Sprints em que o Sprint Goal não for alcançado",
+    "A melhoria não depende de fracasso; o evento encerra toda Sprint."
+   ]
+  ],
+  "resolver": "O sinal real é que o evento deixou de ser útil. Mantenha a oportunidade de inspeção e mude a forma.",
+  "executar": [
+   "Pergunte o que tornaria a próxima Retrospective valiosa.",
+   "Experimente um tema único e profundo, em vez do formato habitual.",
+   "Verifique se as melhorias combinadas foram feitas."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma Scrum Master iniciante pede ajuda a uma colega experiente. Ela quer ouvir como a colega lidou com situações parecidas e receber conselhos baseados nessa vivência. Que postura a colega deve adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mentora, que compartilha a própria experiência para orientar o caminho",
+    "Correta: a mentoria se apoia na vivência de quem já passou por situação semelhante."
+   ],
+   [
+    "Coach, que faz perguntas e evita oferecer respostas ou conselhos próprios",
+    "O coaching ajuda a pessoa a achar suas respostas; aqui ela pediu conselhos."
+   ],
+   [
+    "Facilitadora, que conduz o processo de um grupo com neutralidade",
+    "A facilitação serve a grupos que precisam decidir ou criar algo juntos."
+   ],
+   [
+    "Gestora, que define as ações dela e depois cobra o cumprimento",
+    "Dar ordens não desenvolve a iniciante e não foi o que ela pediu."
+   ]
+  ],
+  "resolver": "As pistas são experiência e conselhos. Coaching parte de perguntas, ensino transmite conhecimento, facilitação conduz grupos e mentoria compartilha vivência.",
+  "executar": [
+   "Pergunte primeiro o que a pessoa busca: resposta, conselho ou espaço para pensar.",
+   "Conte a situação vivida e o que não funcionou.",
+   "Deixe claro que a decisão continua sendo dela."
+  ]
+ }
+]

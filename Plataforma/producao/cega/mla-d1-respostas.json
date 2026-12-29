@@ -1,0 +1,462 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "D",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "A",
+  "problema": ""
+ },
+ "14": {
+  "r": "D",
+  "problema": ""
+ },
+ "15": {
+  "r": "D",
+  "problema": ""
+ },
+ "16": {
+  "r": "B",
+  "problema": ""
+ },
+ "17": {
+  "r": "CD",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "C",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": ""
+ },
+ "22": {
+  "r": "D",
+  "problema": ""
+ },
+ "23": {
+  "r": "B",
+  "problema": ""
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "BD",
+  "problema": "Imprecisão menor no enunciado: o recuo exponencial absorve os erros 503 enquanto o S3 escala, mas não aumenta por si só a taxa sustentada; só os prefixos aumentam. Sugestão: trocar a pergunta por 'Quais medidas tratam os erros 503 e permitem que a gravação seja concluída?'. Sem fonte consultada nesta revisão para este ponto."
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "D",
+  "problema": "Resposta D continua correta (milhares de consultas por segundo, baixa latência, agregações e facetas), mas o S3 Vectors agora tem busca textual e híbrida (BM25 + vetores). Conferir se a explicação da alternativa A não afirma que ele não faz busca por palavras; o motivo do descarte deve ser QPS, latência e facetas. Fonte: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html"
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "B",
+  "problema": ""
+ },
+ "31": {
+  "r": "D",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "AB",
+  "problema": ""
+ },
+ "36": {
+  "r": "A",
+  "problema": ""
+ },
+ "37": {
+  "r": "D",
+  "problema": ""
+ },
+ "38": {
+  "r": "B",
+  "problema": ""
+ },
+ "39": {
+  "r": "C",
+  "problema": ""
+ },
+ "40": {
+  "r": "D",
+  "problema": ""
+ },
+ "41": {
+  "r": "D",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": "Redação ambígua na alternativa B: a ordem importa. Se as linhas com is_deleted forem retiradas antes da numeração, o cliente excluído volta com uma versão antiga. Sugestão: 'manter a primeira de cada cliente e, depois, descartar as que têm is_deleted verdadeiro'. Ponto de lógica, sem fonte consultada."
+ },
+ "43": {
+  "r": "C",
+  "problema": ""
+ },
+ "44": {
+  "r": "C",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "C",
+  "problema": ""
+ },
+ "48": {
+  "r": "C",
+  "problema": ""
+ },
+ "49": {
+  "r": "B",
+  "problema": ""
+ },
+ "50": {
+  "r": "AB",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "B",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": ""
+ },
+ "55": {
+  "r": "A",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "B",
+  "problema": ""
+ },
+ "58": {
+  "r": "A",
+  "problema": ""
+ },
+ "59": {
+  "r": "AC",
+  "problema": ""
+ },
+ "60": {
+  "r": "B",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "A",
+  "problema": ""
+ },
+ "63": {
+  "r": "D",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "B",
+  "problema": ""
+ },
+ "66": {
+  "r": "C",
+  "problema": ""
+ },
+ "67": {
+  "r": "A",
+  "problema": ""
+ },
+ "68": {
+  "r": "BC",
+  "problema": ""
+ },
+ "69": {
+  "r": "B",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "A",
+  "problema": ""
+ },
+ "74": {
+  "r": "C",
+  "problema": ""
+ },
+ "75": {
+  "r": "C",
+  "problema": ""
+ },
+ "76": {
+  "r": "D",
+  "problema": ""
+ },
+ "77": {
+  "r": "D",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": "O Detect PII tem tipo gerenciado para CPF e e-mail, mas o tipo PHONE_NUMBER só detecta telefones dos EUA e do Canadá; telefone brasileiro exige padrão personalizado. Sugestão: tirar 'telefone' do enunciado ou acrescentar à alternativa A 'com padrão personalizado para telefone brasileiro'. Resposta A permanece. Fonte: https://docs.aws.amazon.com/glue/latest/dg/sensitive-data-managed-data-types.html"
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "C",
+  "problema": ""
+ },
+ "81": {
+  "r": "A",
+  "problema": ""
+ },
+ "82": {
+  "r": "A",
+  "problema": ""
+ },
+ "83": {
+  "r": "D",
+  "problema": ""
+ },
+ "84": {
+  "r": "D",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "AC",
+  "problema": ""
+ },
+ "88": {
+  "r": "CD",
+  "problema": ""
+ },
+ "89": {
+  "r": "C",
+  "problema": ""
+ },
+ "90": {
+  "r": "C",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "BD",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "B",
+  "problema": ""
+ },
+ "95": {
+  "r": "D",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "C",
+  "problema": ""
+ },
+ "98": {
+  "r": "B",
+  "problema": ""
+ },
+ "99": {
+  "r": "A",
+  "problema": ""
+ },
+ "100": {
+  "r": "D",
+  "problema": ""
+ },
+ "101": {
+  "r": "B",
+  "problema": ""
+ },
+ "102": {
+  "r": "C",
+  "problema": ""
+ },
+ "103": {
+  "r": "CE",
+  "problema": ""
+ },
+ "104": {
+  "r": "C",
+  "problema": ""
+ },
+ "105": {
+  "r": "B",
+  "problema": ""
+ },
+ "106": {
+  "r": "BD",
+  "problema": ""
+ },
+ "107": {
+  "r": "AB",
+  "problema": ""
+ },
+ "108": {
+  "r": "CE",
+  "problema": ""
+ },
+ "109": {
+  "r": "B",
+  "problema": "Alternativa B incompleta: retirar os quase iguais do treino só corrige a avaliação se o modelo for ajustado de novo; com o modelo atual, o caminho seria retirá-los da avaliação. Sugestão: 'retirar os quase iguais do treino e refazer o ajuste'. Ponto de lógica, sem fonte consultada."
+ },
+ "110": {
+  "r": "A",
+  "problema": ""
+ },
+ "111": {
+  "r": "C",
+  "problema": ""
+ },
+ "112": {
+  "r": "B",
+  "problema": ""
+ },
+ "113": {
+  "r": "AC",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "C",
+  "problema": ""
+ }
+}

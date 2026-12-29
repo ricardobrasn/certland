@@ -1,0 +1,642 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "D",
+  "problema": ""
+ },
+ "14": {
+  "r": "C",
+  "problema": ""
+ },
+ "15": {
+  "r": "AC",
+  "problema": ""
+ },
+ "16": {
+  "r": "B",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "D",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "B",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "C",
+  "problema": ""
+ },
+ "27": {
+  "r": "D",
+  "problema": ""
+ },
+ "28": {
+  "r": "B",
+  "problema": ""
+ },
+ "29": {
+  "r": "AE",
+  "problema": ""
+ },
+ "30": {
+  "r": "D",
+  "problema": ""
+ },
+ "31": {
+  "r": "B",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "C",
+  "problema": ""
+ },
+ "35": {
+  "r": "B",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": ""
+ },
+ "38": {
+  "r": "C",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "A",
+  "problema": ""
+ },
+ "41": {
+  "r": "C",
+  "problema": ""
+ },
+ "42": {
+  "r": "B",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "AC",
+  "problema": ""
+ },
+ "45": {
+  "r": "A",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "D",
+  "problema": ""
+ },
+ "50": {
+  "r": "A",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "AE",
+  "problema": ""
+ },
+ "53": {
+  "r": "B",
+  "problema": ""
+ },
+ "54": {
+  "r": "A",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "B",
+  "problema": ""
+ },
+ "58": {
+  "r": "C",
+  "problema": ""
+ },
+ "59": {
+  "r": "D",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "D",
+  "problema": ""
+ },
+ "62": {
+  "r": "D",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "C",
+  "problema": ""
+ },
+ "65": {
+  "r": "CE",
+  "problema": ""
+ },
+ "66": {
+  "r": "D",
+  "problema": ""
+ },
+ "67": {
+  "r": "C",
+  "problema": "Nome desatualizado em um distrator (não afeta o gabarito): Amazon Quick agora é AWS Quick. Correção sugerida: trocar para \"AWS Quick\". Fontes: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html e https://dev.classmethod.jp/en/articles/20261109-amazon-quick-aws-quick/"
+ },
+ "68": {
+  "r": "A",
+  "problema": "Nome desatualizado em um distrator (não afeta o gabarito): Amazon Quick agora é AWS Quick. Correção sugerida: trocar para \"AWS Quick\". Fontes: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html e https://dev.classmethod.jp/en/articles/20261109-amazon-quick-aws-quick/"
+ },
+ "69": {
+  "r": "A",
+  "problema": "Nome desatualizado na alternativa correta: o Amazon Quick passou a se chamar AWS Quick em 09/11/2026. A letra não muda. Correção sugerida: \"AWS Quick (antes Amazon Quick)\". Fontes: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html e https://dev.classmethod.jp/en/articles/20261109-amazon-quick-aws-quick/"
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": "Nome desatualizado em um distrator (não afeta o gabarito): Amazon Quick Flows agora é AWS Quick Flows. Correção sugerida: trocar para \"AWS Quick Flows\". Fontes: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html e https://dev.classmethod.jp/en/articles/20261109-amazon-quick-aws-quick/"
+ },
+ "72": {
+  "r": "D",
+  "problema": ""
+ },
+ "73": {
+  "r": "D",
+  "problema": ""
+ },
+ "74": {
+  "r": "D",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": ""
+ },
+ "76": {
+  "r": "D",
+  "problema": ""
+ },
+ "77": {
+  "r": "B",
+  "problema": ""
+ },
+ "78": {
+  "r": "AB",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "D",
+  "problema": ""
+ },
+ "81": {
+  "r": "C",
+  "problema": ""
+ },
+ "82": {
+  "r": "C",
+  "problema": ""
+ },
+ "83": {
+  "r": "A",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "C",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "CE",
+  "problema": "Nome desatualizado em um distrator (não afeta o gabarito): Amazon Quick agora é AWS Quick. Correção sugerida: trocar para \"AWS Quick\". Fontes: https://docs.aws.amazon.com/quick/latest/userguide/what-is.html e https://dev.classmethod.jp/en/articles/20261109-amazon-quick-aws-quick/"
+ },
+ "88": {
+  "r": "D",
+  "problema": ""
+ },
+ "89": {
+  "r": "D",
+  "problema": ""
+ },
+ "90": {
+  "r": "B",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "BD",
+  "problema": ""
+ },
+ "93": {
+  "r": "BC",
+  "problema": ""
+ },
+ "94": {
+  "r": "B",
+  "problema": ""
+ },
+ "95": {
+  "r": "A",
+  "problema": ""
+ },
+ "96": {
+  "r": "BD",
+  "problema": ""
+ },
+ "97": {
+  "r": "AB",
+  "problema": ""
+ },
+ "98": {
+  "r": "BC",
+  "problema": ""
+ },
+ "99": {
+  "r": "BD",
+  "problema": ""
+ },
+ "100": {
+  "r": "BC",
+  "problema": ""
+ },
+ "101": {
+  "r": "A",
+  "problema": ""
+ },
+ "102": {
+  "r": "C",
+  "problema": ""
+ },
+ "103": {
+  "r": "B",
+  "problema": ""
+ },
+ "104": {
+  "r": "AE",
+  "problema": ""
+ },
+ "105": {
+  "r": "A",
+  "problema": ""
+ },
+ "106": {
+  "r": "B",
+  "problema": ""
+ },
+ "107": {
+  "r": "A",
+  "problema": ""
+ },
+ "108": {
+  "r": "AC",
+  "problema": ""
+ },
+ "109": {
+  "r": "B",
+  "problema": ""
+ },
+ "110": {
+  "r": "B",
+  "problema": ""
+ },
+ "111": {
+  "r": "A",
+  "problema": ""
+ },
+ "112": {
+  "r": "A",
+  "problema": ""
+ },
+ "113": {
+  "r": "A",
+  "problema": ""
+ },
+ "114": {
+  "r": "B",
+  "problema": ""
+ },
+ "115": {
+  "r": "C",
+  "problema": ""
+ },
+ "116": {
+  "r": "A",
+  "problema": ""
+ },
+ "117": {
+  "r": "AB",
+  "problema": ""
+ },
+ "118": {
+  "r": "D",
+  "problema": ""
+ },
+ "119": {
+  "r": "B",
+  "problema": ""
+ },
+ "120": {
+  "r": "B",
+  "problema": ""
+ },
+ "121": {
+  "r": "A",
+  "problema": ""
+ },
+ "122": {
+  "r": "A",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "D",
+  "problema": ""
+ },
+ "125": {
+  "r": "A",
+  "problema": ""
+ },
+ "126": {
+  "r": "C",
+  "problema": ""
+ },
+ "127": {
+  "r": "B",
+  "problema": ""
+ },
+ "128": {
+  "r": "C",
+  "problema": ""
+ },
+ "129": {
+  "r": "B",
+  "problema": ""
+ },
+ "130": {
+  "r": "D",
+  "problema": ""
+ },
+ "131": {
+  "r": "D",
+  "problema": ""
+ },
+ "132": {
+  "r": "B",
+  "problema": ""
+ },
+ "133": {
+  "r": "B",
+  "problema": ""
+ },
+ "134": {
+  "r": "A",
+  "problema": ""
+ },
+ "135": {
+  "r": "DE",
+  "problema": ""
+ },
+ "136": {
+  "r": "C",
+  "problema": ""
+ },
+ "137": {
+  "r": "B",
+  "problema": ""
+ },
+ "138": {
+  "r": "B",
+  "problema": ""
+ },
+ "139": {
+  "r": "D",
+  "problema": ""
+ },
+ "140": {
+  "r": "B",
+  "problema": ""
+ },
+ "141": {
+  "r": "B",
+  "problema": ""
+ },
+ "142": {
+  "r": "A",
+  "problema": ""
+ },
+ "143": {
+  "r": "AC",
+  "problema": "Defeito leve de redação: o enunciado usa \"respectivamente\" (CloudTrail e depois Config), mas as alternativas certas aparecem na ordem inversa (A = Config, C = CloudTrail) e a marcação não tem ordem. O gabarito é único (AC). Correção sugerida: \"Uma equipe precisa saber quem alterou um recurso e se a configuração atual cumpre a regra da empresa. Quais DOIS serviços, juntos, atendem?\". Fonte: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+ },
+ "144": {
+  "r": "B",
+  "problema": ""
+ },
+ "145": {
+  "r": "C",
+  "problema": ""
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "A",
+  "problema": ""
+ },
+ "148": {
+  "r": "D",
+  "problema": ""
+ },
+ "149": {
+  "r": "D",
+  "problema": ""
+ },
+ "150": {
+  "r": "A",
+  "problema": ""
+ },
+ "151": {
+  "r": "B",
+  "problema": ""
+ },
+ "152": {
+  "r": "D",
+  "problema": ""
+ },
+ "153": {
+  "r": "C",
+  "problema": ""
+ },
+ "154": {
+  "r": "C",
+  "problema": ""
+ },
+ "155": {
+  "r": "A",
+  "problema": ""
+ },
+ "156": {
+  "r": "C",
+  "problema": ""
+ },
+ "157": {
+  "r": "B",
+  "problema": ""
+ },
+ "158": {
+  "r": "BC",
+  "problema": ""
+ },
+ "159": {
+  "r": "BC",
+  "problema": ""
+ },
+ "160": {
+  "r": "D",
+  "problema": ""
+ }
+}

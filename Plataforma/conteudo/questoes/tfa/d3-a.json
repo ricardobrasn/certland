@@ -1,0 +1,802 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "Uma analista recém-chegada quer entender o ciclo básico que a equipe repete a cada mudança de infraestrutura com Terraform. Qual sequência descreve o fluxo de trabalho principal?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Escrever a configuração, planejar as mudanças e aplicá-las",
+    "O fluxo principal tem três etapas: escrever (write), planejar (plan) e aplicar (apply)."
+   ],
+   [
+    "Aplicar as mudanças, planejar o resultado e escrever a configuração",
+    "Inverte o ciclo: aplicar antes de escrever e revisar elimina a prévia que o Terraform oferece."
+   ],
+   [
+    "Importar os recursos, formatar os arquivos e destruir o ambiente",
+    "São operações pontuais; nenhuma delas forma o ciclo repetido a cada mudança."
+   ],
+   [
+    "Escrever a configuração, compilar os módulos e publicar o binário",
+    "O Terraform não compila a configuração nem gera um binário para publicar."
+   ]
+  ],
+  "resolver": "O enunciado pede o ciclo repetido a cada mudança. A documentação o resume em write, plan e apply; `init` prepara o diretório e só volta a ser necessário quando provedores, módulos ou backend mudam.",
+  "executar": [
+   "Edite `main.tf` com a mudança desejada",
+   "Rode `terraform plan` e leia as ações propostas",
+   "Rode `terraform apply` e confirme com `yes`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe usa pull requests para revisar código Terraform. Os revisores reclamam que, lendo só o diff do HCL, não percebem quando uma alteração recria um banco de dados. O que deve ser acrescentado à revisão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A saída de um `terraform plan` gerado a partir do branch",
+    "O plano mostra o efeito real sobre a infraestrutura, inclusive substituições, antes da aprovação."
+   ],
+   [
+    "A saída de `terraform validate` executado no branch proposto",
+    "A validação confirma a coerência do código, mas não informa quais recursos serão recriados."
+   ],
+   [
+    "O resultado de um `terraform apply` feito a partir do branch",
+    "Aplicar antes da aprovação altera o ambiente e anula o propósito da revisão."
+   ],
+   [
+    "O arquivo `.terraform.lock.hcl` atualizado junto com o branch",
+    "O arquivo registra versões e somas de verificação de provedores, não ações sobre recursos."
+   ]
+  ],
+  "resolver": "Os revisores precisam ver o efeito, não só o texto. No fluxo em equipe, o plano especulativo acompanha o pull request e evidencia mudanças destrutivas.",
+  "executar": [
+   "No branch, rode `terraform init` e `terraform plan -no-color > plano.txt`",
+   "Anexe a saída ao pull request",
+   "Procure por `must be replaced` e `forces replacement` antes de aprovar"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um pull request foi aprovado na segunda-feira com base em um plano especulativo. O merge ocorreu na quinta, depois de outras mudanças terem sido aplicadas no mesmo ambiente. O que a equipe deve fazer antes de alterar a infraestrutura?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar e revisar um novo plano a partir do branch principal",
+    "O estado e o código podem ter mudado desde a revisão, então o plano final precisa ser conferido de novo."
+   ],
+   [
+    "Aplicar direto com `-auto-approve`, já que o plano foi aprovado na revisão",
+    "Pula a conferência justamente quando o ambiente mudou desde a aprovação."
+   ],
+   [
+    "Executar `terraform fmt` e `terraform validate` para renovar o plano antigo",
+    "Nenhum dos dois comandos consulta o estado nem atualiza um plano."
+   ],
+   [
+    "Rodar `terraform init -upgrade` para sincronizar o plano com o ambiente",
+    "O comando atualiza provedores e módulos; não recalcula ações sobre recursos."
+   ]
+  ],
+  "resolver": "Plano especulativo é uma fotografia. Como houve outras aplicações depois da revisão, a prévia que vale é a gerada após o merge, contra o estado atual.",
+  "executar": [
+   "Atualize o branch com `git pull origin main`",
+   "Rode `terraform plan -out=tfplan`",
+   "Compare com o plano aprovado e, se estiver correto, rode `terraform apply tfplan`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe vai montar um pipeline sem interação humana entre os comandos, no qual o apply deve executar exatamente o plano gerado na etapa anterior. Qual sequência atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform init -input=false`, `terraform plan -out=tfplan -input=false` e `terraform apply -input=false tfplan`",
+    "Inicializa, salva o plano e aplica esse mesmo arquivo, sem pedir confirmação nem valores."
+   ],
+   [
+    "`terraform init -input=false`, `terraform plan -input=false` e `terraform apply -input=false -auto-approve`",
+    "Sem `-out`, o apply calcula outro plano, que pode diferir do que foi exibido na etapa anterior."
+   ],
+   [
+    "`terraform plan -out=tfplan -input=false`, `terraform init -input=false` e `terraform apply -input=false tfplan`",
+    "O plano falha em um diretório ainda não inicializado, porque os provedores não estão instalados."
+   ],
+   [
+    "`terraform init -input=false`, `terraform validate -json` e `terraform apply -input=false`",
+    "Sem plano salvo nem `-auto-approve`, o apply não consegue obter aprovação e falha."
+   ]
+  ],
+  "resolver": "Duas restrições: nada interativo e fidelidade ao plano. O arquivo gerado com `-out` satisfaz ambas, pois passá-lo ao apply já conta como aprovação.",
+  "executar": [
+   "Rode `terraform init -input=false`",
+   "Rode `terraform plan -out=tfplan -input=false`",
+   "Opcionalmente, revise com `terraform show tfplan`",
+   "Rode `terraform apply -input=false tfplan`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um desenvolvedor clonou um repositório que contém apenas arquivos `.tf` e o arquivo de bloqueio. Ao rodar `terraform plan`, recebe erro de provedores não instalados. Qual comando resolve?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform init`",
+    "Prepara o diretório de trabalho: configura o backend e baixa os provedores e módulos exigidos."
+   ],
+   [
+    "`terraform validate`",
+    "Também depende de provedores já instalados, portanto falharia pelo mesmo motivo."
+   ],
+   [
+    "`terraform refresh`",
+    "Atualiza o estado a partir dos objetos reais e igualmente precisa dos provedores."
+   ],
+   [
+    "`terraform providers`",
+    "Mostra quais provedores a configuração exige, sem instalar nenhum deles."
+   ]
+  ],
+  "resolver": "Diretório recém-clonado não tem a pasta `.terraform`. O primeiro comando em qualquer configuração nova ou clonada é o de inicialização.",
+  "executar": [
+   "Entre no diretório da configuração raiz",
+   "Rode `terraform init`",
+   "Confirme que a pasta `.terraform` foi criada e repita `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um colega evita rodar `terraform init` em um diretório já usado em produção, com medo de apagar o estado ou recriar recursos. Qual orientação está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O comando pode ser repetido com segurança; não apaga o estado nem altera recursos",
+    "A documentação afirma que é sempre seguro executá-lo várias vezes para atualizar o diretório de trabalho."
+   ],
+   [
+    "O comando só pode ser executado uma vez; depois disso, use `terraform get`",
+    "`terraform get` cuida apenas de módulos, e não existe esse limite para a inicialização."
+   ],
+   [
+    "O comando recria os recursos, a menos que receba a opção `-backend=false`",
+    "A inicialização não cria nem recria recursos; a opção só ignora a configuração do backend."
+   ],
+   [
+    "O comando zera o estado local, por isso exige `terraform state pull` antes",
+    "A inicialização não esvazia o estado; copiá-lo não é requisito para rodar o comando."
+   ]
+  ],
+  "resolver": "A inicialização trabalha no diretório: backend, provedores e módulos. Quem altera a infraestrutura é o apply.",
+  "executar": [
+   "Rode `terraform init` de novo no diretório",
+   "Observe a mensagem de que os provedores instalados foram reutilizados",
+   "Rode `terraform plan` e confirme que nada mudou"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais ações são realizadas por `terraform init` em um diretório de trabalho novo? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Instalar os plugins dos provedores exigidos pela configuração",
+    "A inicialização resolve as restrições de versão e baixa os provedores para `.terraform`."
+   ],
+   [
+    "Baixar o código dos módulos filhos referenciados em blocos `module`",
+    "Os módulos chamados são recuperados para o diretório de trabalho nessa etapa."
+   ],
+   [
+    "Criar na nuvem os recursos declarados na configuração raiz",
+    "Só `terraform apply` cria recursos; a inicialização apenas prepara o diretório."
+   ],
+   [
+    "Corrigir a indentação e o alinhamento dos arquivos `.tf`",
+    "Esse ajuste de estilo é feito por `terraform fmt`."
+   ],
+   [
+    "Exibir as mudanças necessárias para alcançar o estado desejado",
+    "Essa comparação é a função de `terraform plan`."
+   ]
+  ],
+  "resolver": "Separe preparação de execução: a inicialização obtém dependências (provedores e módulos) e configura o backend, nada além disso.",
+  "executar": [
+   "Rode `terraform init`",
+   "Liste `.terraform/providers` e `.terraform/modules`",
+   "Rode `terraform providers` para comparar com o que a configuração exige"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Em um diretório já inicializado, você passa a usar um recurso do provedor `random`, que ainda não fazia parte da configuração. O `terraform plan` acusa inconsistência no arquivo de bloqueio de dependências. Qual é a ação correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Executar `terraform init` para instalar e registrar o provedor",
+    "A inicialização repetida instala só o que falta e acrescenta o provedor ao arquivo de bloqueio."
+   ],
+   [
+    "Executar `terraform plan -lock=false` para ignorar o arquivo",
+    "A opção desativa o bloqueio do estado, e não a conferência de dependências."
+   ],
+   [
+    "Executar `terraform validate` para registrar o novo provedor",
+    "A validação também exige o provedor instalado e não altera o arquivo de bloqueio."
+   ],
+   [
+    "Excluir o arquivo de estado para o Terraform reconhecer o provedor",
+    "Perder o estado desconecta os recursos existentes e não instala plugins."
+   ]
+  ],
+  "resolver": "Mudou a lista de provedores, então o diretório precisa ser reinicializado. A própria mensagem de erro sugere esse comando.",
+  "executar": [
+   "Adicione `random` em `required_providers`",
+   "Rode `terraform init`",
+   "Confira a nova entrada com `git diff .terraform.lock.hcl`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um job de CI deve apenas validar o código de um repositório. O executor não tem credenciais do backend remoto e não deve acessá-lo. Como preparar o diretório?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Executar `terraform init -backend=false` antes de `terraform validate`",
+    "Instala provedores e módulos sem configurar o backend, o que basta para a validação."
+   ],
+   [
+    "Executar `terraform init -reconfigure` antes de `terraform validate`",
+    "Ainda configura o backend; só ignora a configuração anterior e a migração do estado."
+   ],
+   [
+    "Executar somente `terraform validate`, que dispensa inicialização",
+    "A validação precisa dos plugins e módulos já instalados no diretório."
+   ],
+   [
+    "Executar `terraform init -get=false` antes de `terraform validate`",
+    "A opção deixa de instalar módulos filhos e continua tentando configurar o backend."
+   ]
+  ],
+  "resolver": "A validação não consulta o estado, mas precisa dos esquemas dos provedores. A opção que pula o backend instala o necessário sem exigir credenciais.",
+  "executar": [
+   "Rode `terraform init -backend=false -input=false`",
+   "Rode `terraform validate`",
+   "Faça o job falhar se o código de saída for diferente de zero"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A mesma configuração é usada em três ambientes, cada um com seu bucket de estado. O nome do bucket não pode ficar fixo no código e deve ser informado pelo pipeline na inicialização. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Bloco `backend` parcial, completado com `terraform init -backend-config=ARQUIVO`",
+    "A configuração parcial permite omitir argumentos do backend e fornecê-los na inicialização."
+   ],
+   [
+    "Bloco `backend` com `bucket = var.bucket`, definido com `terraform init -var-file=ARQUIVO`",
+    "O bloco `backend` não aceita referências a variáveis de entrada no Terraform."
+   ],
+   [
+    "Bloco `backend` vazio, completado com `terraform apply -backend-config=ARQUIVO`",
+    "A opção pertence à inicialização; o apply não configura o backend."
+   ],
+   [
+    "Bloco `backend` com um bucket padrão, trocado depois por `terraform plan -state=ARQUIVO`",
+    "A opção é legada, vale só para o backend local e não troca o bucket remoto."
+   ]
+  ],
+  "resolver": "Backend é resolvido no `init`, antes de haver valores de variáveis. Por isso, dados que variam por ambiente entram com `-backend-config`, em arquivo ou como pares chave e valor.",
+  "executar": [
+   "Declare `terraform { backend \"s3\" {} }`",
+   "Crie `prod.s3.tfbackend` com `bucket`, `key` e `region`",
+   "Rode `terraform init -backend-config=prod.s3.tfbackend`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um pipeline precisa falhar se alguém alterar as restrições de provedores sem atualizar o `.terraform.lock.hcl` versionado, em vez de modificar o arquivo silenciosamente. Qual comando usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform init -lockfile=readonly`",
+    "Impede mudanças no arquivo de bloqueio e verifica os pacotes contra as somas já registradas."
+   ],
+   [
+    "`terraform init -upgrade`",
+    "Faz o oposto: ignora as seleções gravadas e regrava o arquivo com versões mais novas."
+   ],
+   [
+    "`terraform init -lock=false`",
+    "Desativa o bloqueio do estado, que nada tem a ver com o arquivo de dependências."
+   ],
+   [
+    "`terraform init -reconfigure`",
+    "Trata apenas da configuração anterior do backend, não das versões de provedores."
+   ]
+  ],
+  "resolver": "Não confunda bloqueio de estado (`-lock`) com arquivo de bloqueio de dependências (`-lockfile`). O modo somente leitura transforma a divergência em erro.",
+  "executar": [
+   "Versione `.terraform.lock.hcl` no Git",
+   "No CI, rode `terraform init -input=false -lockfile=readonly`",
+   "Se falhar, rode `terraform init` localmente e envie o arquivo atualizado"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A restrição de um provedor é `~> 5.0` e o arquivo de bloqueio registra a versão 5.10.0. Já existe a 5.40.0, mas `terraform init` continua instalando a 5.10.0. Como adotar a versão mais nova permitida?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Executar `terraform init -upgrade`",
+    "Desconsidera as seleções do arquivo de bloqueio e escolhe a versão mais nova dentro das restrições."
+   ],
+   [
+    "Executar `terraform get -update`",
+    "Verifica atualizações de módulos já baixados, sem tocar em provedores."
+   ],
+   [
+    "Executar `terraform init -reconfigure`",
+    "Descarta a configuração salva do backend; a versão do provedor segue a do bloqueio."
+   ],
+   [
+    "Executar `terraform apply -refresh-only`",
+    "Atualiza o estado com o que existe na nuvem, sem trocar plugins instalados."
+   ]
+  ],
+  "resolver": "O arquivo de bloqueio existe para manter a mesma versão entre execuções. Só a opção de upgrade pede uma nova seleção, sempre respeitando a restrição declarada.",
+  "executar": [
+   "Rode `terraform init -upgrade`",
+   "Confira a diferença com `git diff .terraform.lock.hcl`",
+   "Rode `terraform plan` e só então envie o arquivo atualizado"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Para liberar espaço, uma engenheira apagou a pasta `.terraform` de um projeto que usa backend S3. O que acontece em seguida? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Será preciso rodar `terraform init` antes do próximo plano",
+    "A pasta guarda provedores, módulos e dados do backend, que precisam ser recriados."
+   ],
+   [
+    "O estado no bucket continua intacto e volta a ser usado",
+    "Com backend remoto, o estado não fica nessa pasta; ela guarda só a referência ao backend."
+   ],
+   [
+    "Os recursos criados na nuvem serão destruídos no próximo plano",
+    "O plano não destrói nada, e o Terraform continua conhecendo os recursos pelo estado remoto."
+   ],
+   [
+    "O arquivo `.terraform.lock.hcl` também terá sido excluído",
+    "O arquivo fica na raiz da configuração, ao lado da pasta, e não dentro dela."
+   ],
+   [
+    "As versões de provedores terão de ser declaradas novamente no código",
+    "As restrições estão nos arquivos `.tf`, que não foram afetados."
+   ]
+  ],
+  "resolver": "A pasta é um cache local descartável. O que não pode ser perdido é o código, o arquivo de bloqueio e o estado, que aqui está no bucket.",
+  "executar": [
+   "Inclua `.terraform/` no `.gitignore`",
+   "Rode `terraform init` para recriar a pasta",
+   "Rode `terraform plan` e confirme `No changes`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Você quer começar um projeto a partir de um exemplo publicado em um repositório Git, copiando os arquivos para um diretório vazio e já inicializando-o em um único comando. Qual opção de `terraform init` serve para isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`-from-module=ORIGEM`",
+    "Copia o módulo indicado para o diretório vazio antes das demais etapas de inicialização."
+   ],
+   [
+    "`-plugin-dir=CAMINHO`",
+    "Define um diretório local de onde os provedores serão lidos, sem copiar configurações."
+   ],
+   [
+    "`-backend-config=CAMINHO`",
+    "Fornece argumentos do backend; não traz código de lugar nenhum."
+   ],
+   [
+    "`-force-copy`",
+    "Responde sim às perguntas de migração do estado entre backends."
+   ]
+  ],
+  "resolver": "As pistas são diretório vazio e cópia de uma configuração de origem. A opção funciona tanto para obter código versionado quanto para partir de um exemplo.",
+  "executar": [
+   "Crie e acesse um diretório vazio",
+   "Rode `terraform init -from-module=git::https://ENDERECO/REPOSITORIO.git`",
+   "Edite os arquivos copiados e rode `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um script está em `/opt/deploy` e precisa executar um plano da configuração em `/opt/infra/rede`, sem trocar o diretório corrente do shell. Qual comando funciona nas versões atuais do Terraform?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform -chdir=/opt/infra/rede plan`",
+    "A opção global, colocada antes do subcomando, troca o diretório de trabalho do Terraform."
+   ],
+   [
+    "`terraform plan /opt/infra/rede`",
+    "O argumento posicional de diretório foi removido no Terraform 0.15."
+   ],
+   [
+    "`terraform plan -chdir=/opt/infra/rede`",
+    "A opção é global e deve vir antes do subcomando, não depois dele."
+   ],
+   [
+    "`terraform plan -target=/opt/infra/rede`",
+    "A opção recebe o endereço de um recurso ou módulo, não um caminho de diretório."
+   ]
+  ],
+  "resolver": "Trata-se de uma opção global, então a posição importa: `terraform`, depois a opção e por fim o subcomando.",
+  "executar": [
+   "Rode `terraform -chdir=/opt/infra/rede init`",
+   "Rode `terraform -chdir=/opt/infra/rede plan`",
+   "Use a mesma forma para `apply` e `output`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Depois de corrigir a região no bloco `backend`, `terraform init` avisa que a configuração mudou. Não há estado anterior a preservar, e a equipe quer apenas adotar a configuração nova. Qual comando usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform init -reconfigure`",
+    "Ignora a configuração salva anteriormente e não tenta migrar o estado."
+   ],
+   [
+    "`terraform init -migrate-state`",
+    "Tenta copiar o estado do backend antigo, exatamente o que a equipe não precisa."
+   ],
+   [
+    "`terraform init -force-copy`",
+    "Também ativa a migração do estado, só que respondendo sim às perguntas."
+   ],
+   [
+    "`terraform init -upgrade`",
+    "Busca versões novas de módulos e provedores, sem resolver a mudança do backend."
+   ]
+  ],
+  "resolver": "Quando o backend muda, há dois caminhos: migrar ou reconfigurar. Sem estado a preservar, basta descartar a configuração anterior.",
+  "executar": [
+   "Ajuste o bloco `backend`",
+   "Rode `terraform init -reconfigure`",
+   "Confira com `terraform state list` se o estado esperado está em uso"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais problemas o comando `terraform validate` consegue apontar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma referência a `var.regiao` sem o bloco `variable` correspondente",
+    "Referência a objeto não declarado é incoerência interna, visível sem acessar nenhum serviço."
+   ],
+   [
+    "Um argumento inexistente informado em um bloco `resource`",
+    "O comando compara o código com o esquema do provedor e rejeita nomes de atributos inválidos."
+   ],
+   [
+    "Uma credencial de nuvem expirada no ambiente de execução",
+    "A validação não chama as APIs dos provedores, logo não testa credenciais."
+   ],
+   [
+    "Uma alteração feita manualmente no console da nuvem",
+    "Detectar divergência exige ler os objetos reais, o que ocorre em `terraform plan`."
+   ],
+   [
+    "Um nome de bucket que já está em uso por outra conta",
+    "A unicidade só é verificada pela API do serviço, no momento da criação."
+   ]
+  ],
+  "resolver": "O comando confere sintaxe e consistência interna do código. Tudo o que depende de serviço remoto, estado ou credencial fica fora do alcance dele.",
+  "executar": [
+   "Rode `terraform init`",
+   "Troque o nome de um argumento por outro inválido",
+   "Rode `terraform validate` e veja arquivo e linha do erro"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O `terraform validate` termina com sucesso, mas `terraform apply` falha porque a imagem de máquina informada, uma string bem formada, não existe na região. Por que a validação não detectou o problema?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Porque ela verifica o código sem consultar as APIs dos provedores",
+    "A existência da imagem só pode ser confirmada pelo serviço de nuvem, que a validação não acessa."
+   ],
+   [
+    "Porque ela só examina arquivos passados com a opção `-var-file`",
+    "O comando analisa os arquivos de configuração do diretório, não um arquivo de variáveis."
+   ],
+   [
+    "Porque ela ignora blocos `resource` e examina somente blocos `variable`",
+    "Blocos de recurso também são verificados, incluindo nomes e tipos de argumentos."
+   ],
+   [
+    "Porque ela precisa ser executada depois do apply para ler o estado",
+    "A validação é feita antes do plano e não usa o estado existente."
+   ]
+  ],
+  "resolver": "Código válido não garante aplicação bem-sucedida. O valor tinha o tipo certo, e só a API poderia dizer que ele não existe.",
+  "executar": [
+   "Rode `terraform validate` para checar o código",
+   "Rode `terraform plan` para comparar com o ambiente",
+   "Prefira uma fonte de dados para localizar a imagem em vez de fixar o ID"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um editor de código precisa mostrar os erros do Terraform na linha em que ocorrem, lendo a contagem de erros e a posição de cada diagnóstico. Qual comando oferece isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform validate -json`",
+    "Produz um objeto com `valid`, `error_count` e `diagnostics`, incluindo o trecho afetado."
+   ],
+   [
+    "`terraform fmt -diff`",
+    "Mostra diferenças de formatação, sem diagnosticar erros de configuração."
+   ],
+   [
+    "`terraform validate -no-color`",
+    "Só remove as cores do texto destinado a pessoas; não o torna estruturado."
+   ],
+   [
+    "`terraform show -json`",
+    "Representa um estado ou um plano salvo, e não a lista de erros do código."
+   ]
+  ],
+  "resolver": "Integração com ferramentas pede saída legível por máquina. A validação tem um modo JSON pensado para editores e automações.",
+  "executar": [
+   "Rode `terraform init`",
+   "Rode `terraform validate -json`",
+   "Leia `error_count` e o campo `range` de cada item em `diagnostics`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um módulo reutilizável tem três variáveis obrigatórias, sem valor padrão. O mantenedor quer saber se consegue rodar `terraform validate` no módulo sem informar valores. O que ele deve esperar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O comando funciona, pois a verificação independe dos valores das variáveis",
+    "A validação é feita sem considerar valores fornecidos nem estado existente, ideal para módulos."
+   ],
+   [
+    "O comando falha, pois toda variável obrigatória precisa de um valor informado",
+    "Esse requisito aparece em `plan` e `apply`, que avaliam uma execução específica."
+   ],
+   [
+    "O comando abre perguntas interativas e só continua depois das três respostas",
+    "Perguntas por valores ausentes ocorrem no plano, não na validação."
+   ],
+   [
+    "O comando funciona apenas se o módulo for chamado antes por uma configuração raiz",
+    "O diretório do módulo pode ser inicializado e validado isoladamente."
+   ]
+  ],
+  "resolver": "A validação olha o código em geral; o plano olha uma execução com valores concretos. Por isso, ela é útil para verificar módulos isolados.",
+  "executar": [
+   "Entre no diretório do módulo",
+   "Rode `terraform init -backend=false`",
+   "Rode `terraform validate`"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Os logs do pipeline mostram, após cada plano, sugestões de próximos comandos para digitar, o que confunde a equipe. Qual ajuste reduz essas mensagens sem mudar o que o Terraform executa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir a variável de ambiente `TF_IN_AUTOMATION`",
+    "Com qualquer valor não vazio, o Terraform evita sugerir comandos específicos a executar em seguida."
+   ],
+   [
+    "Definir a variável de ambiente `TF_INPUT=false`",
+    "Ela desliga os pedidos de entrada, e não as sugestões de próximos passos."
+   ],
+   [
+    "Acrescentar a opção `-auto-approve` ao comando",
+    "Ela dispensa a confirmação do apply, o que muda o controle da execução."
+   ],
+   [
+    "Acrescentar a opção `-no-color` a cada comando",
+    "Ela retira os códigos de cor, mas mantém o mesmo texto."
+   ]
+  ],
+  "resolver": "O incômodo é só a orientação dirigida a pessoas em um terminal. A variável de automação ajusta esse texto e não altera o comportamento.",
+  "executar": [
+   "No pipeline, defina `TF_IN_AUTOMATION=true`",
+   "Rode `terraform plan -input=false -out=tfplan`",
+   "Compare o fim da saída com o de uma execução sem a variável"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Na saída de `terraform plan`, um recurso aparece com o símbolo `-/+` e o texto `# forces replacement` ao lado de um argumento. O que acontecerá no apply?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O recurso será destruído e depois criado novamente",
+    "O símbolo indica substituição nessa ordem, causada por um argumento que não pode ser mudado no lugar."
+   ],
+   [
+    "O recurso será criado novamente e só depois o antigo será destruído",
+    "Essa ordem aparece como `+/-` e exige `create_before_destroy`."
+   ],
+   [
+    "O argumento será alterado no objeto existente, sem interrupção",
+    "Atualização no lugar é representada por `~`, sem o aviso de substituição."
+   ],
+   [
+    "O recurso será retirado do estado, mantendo o objeto na nuvem",
+    "Deixar de gerenciar não é substituir, e o plano descreveria essa ação de outra forma."
+   ]
+  ],
+  "resolver": "Leia o símbolo da esquerda para a direita: menos e depois mais. O comentário aponta exatamente qual argumento provocou a substituição.",
+  "executar": [
+   "Rode `terraform plan`",
+   "Procure `forces replacement` na saída",
+   "Avalie o impacto e, se necessário, reverta o argumento que causou a troca"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um plano altera apenas a tag de uma máquina virtual. O recurso é exibido com o símbolo `~`. Como interpretar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O objeto existente será atualizado no lugar, sem ser recriado",
+    "O til representa atualização in-place de um ou mais atributos do mesmo objeto."
+   ],
+   [
+    "O objeto existente será lido durante o apply, sem ser alterado",
+    "Leituras de fontes de dados são indicadas por `<=`, e não por til."
+   ],
+   [
+    "O valor da tag só será conhecido após a aplicação do plano",
+    "Essa situação aparece como `(known after apply)` no lugar do valor."
+   ],
+   [
+    "O objeto divergiu do estado e será marcado para substituição",
+    "Substituição é mostrada por `-/+` ou `+/-`, sempre com dois sinais."
+   ]
+  ],
+  "resolver": "Memorize a legenda do plano: `+` cria, `-` destrói, `~` atualiza no lugar, `-/+` substitui e `<=` lê dados.",
+  "executar": [
+   "Mude uma tag no código",
+   "Rode `terraform plan`",
+   "Confira na legenda do topo da saída o significado de cada símbolo"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma mudança substitui um único recurso e não toca em mais nada. Qual linha de resumo o `terraform plan` exibirá?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`Plan: 1 to add, 0 to change, 1 to destroy.`",
+    "Uma substituição é contada como uma criação e uma destruição."
+   ],
+   [
+    "`Plan: 0 to add, 1 to change, 0 to destroy.`",
+    "Esse resumo corresponde a uma atualização no lugar, sem recriação do objeto."
+   ],
+   [
+    "`Plan: 1 to add, 1 to change, 1 to destroy.`",
+    "Haveria também a atualização de outro recurso, o que o enunciado descarta."
+   ],
+   [
+    "`No changes. Your infrastructure matches the configuration.`",
+    "A mensagem aparece quando não existe nenhuma ação a executar."
+   ]
+  ],
+  "resolver": "Um número diferente de zero em destroy sempre merece atenção: pode ser remoção ou a metade destrutiva de uma substituição.",
+  "executar": [
+   "Altere um argumento que não aceita atualização no lugar",
+   "Rode `terraform plan`",
+   "Relacione a linha de resumo com os símbolos `-/+` acima dela"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa vai guardar arquivos gerados por `terraform plan -out=tfplan` como artefatos do pipeline. Quais afirmações sobre esse arquivo estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Pode conter valores sensíveis em texto claro e requer acesso restrito",
+    "O arquivo inclui a configuração e os valores das variáveis, por isso deve ser tratado como sensível."
+   ],
+   [
+    "Pode ser convertido em JSON com `terraform show -json tfplan`",
+    "O comando lê o formato binário e gera uma representação própria para ferramentas."
+   ],
+   [
+    "Pode ser editado em um editor de texto antes de ser aplicado",
+    "O formato é opaco; mudanças exigem alterar o código e gerar outro plano."
+   ],
+   [
+    "Precisa ter a extensão `.tf` para ser aceito por `terraform apply`",
+    "Usar esse sufixo é desaconselhado, pois o Terraform leria o arquivo como configuração."
+   ],
+   [
+    "Oculta automaticamente todo valor marcado com `sensitive = true`",
+    "A marcação oculta o valor no terminal, mas não o remove do arquivo de plano."
+   ]
+  ],
+  "resolver": "Plano salvo é um arquivo binário com tudo o que o apply precisa, inclusive segredos. Restrinja o acesso e use `terraform show` para lê-lo.",
+  "executar": [
+   "Rode `terraform plan -out=tfplan`",
+   "Leia com `terraform show tfplan`",
+   "Defina retenção curta e acesso restrito para o artefato no CI"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um plano foi salvo em `tfplan` de manhã. À tarde, outra pessoa aplicou uma mudança no mesmo estado. O que ocorre ao rodar `terraform apply tfplan`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Terraform recusa o arquivo, por estar desatualizado em relação ao estado",
+    "O plano salvo é tratado como obsoleto (stale) quando o estado mudou depois da sua criação."
+   ],
+   [
+    "O Terraform recalcula o plano em silêncio e aplica a versão atualizada",
+    "Um plano salvo nunca é recalculado; só o apply sem arquivo gera um plano novo."
+   ],
+   [
+    "O Terraform aplica o arquivo e desfaz a mudança feita pela outra pessoa",
+    "A verificação do estado impede a aplicação antes de qualquer alteração."
+   ],
+   [
+    "O Terraform mostra as diferenças e pede confirmação para prosseguir",
+    "Não há confirmação ao aplicar plano salvo, e a divergência é um erro."
+   ]
+  ],
+  "resolver": "A garantia do plano salvo é executar exatamente o que foi revisado. Se a base mudou, ela não pode ser cumprida, e a saída é planejar de novo.",
+  "executar": [
+   "Rode `terraform plan -out=tfplan` outra vez",
+   "Revise as novas ações com `terraform show tfplan`",
+   "Rode `terraform apply tfplan` logo em seguida"
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um job noturno deve abrir um chamado somente quando `terraform plan` encontrar mudanças pendentes, distinguindo esse caso de um erro de execução. Qual opção e qual código de saída usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`-detailed-exitcode`, com o código 2 indicando mudanças",
+    "Com a opção, 0 significa sem mudanças, 1 é erro e 2 é sucesso com mudanças pendentes."
+   ],
+   [
+    "`-detailed-exitcode`, com o código 1 indicando mudanças",
+    "O código 1 continua reservado a erros, mesmo com a opção ativada."
+   ],
+   [
+    "`-compact-warnings`, com o código 2 indicando mudanças",
+    "A opção só resume os avisos na tela e não altera os códigos de saída."
+   ],
+   [
+    "`-input=false`, com o código 0 indicando mudanças",
+    "A opção só desativa perguntas; sem código detalhado, 0 não diferencia nada."
+   ]
+  ],
+  "resolver": "Sem a opção, um plano com ou sem mudanças retorna 0. O código detalhado cria o terceiro resultado de que o job precisa.",
+  "executar": [
+   "Rode `terraform plan -detailed-exitcode -input=false`",
+   "Guarde o código com `codigo=$?` logo em seguida",
+   "Abra o chamado se o valor for 2 e gere um alerta de falha se for 1"
+  ]
+ }
+]

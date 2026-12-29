@@ -1,0 +1,739 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Uma seguradora quer saber se está pronta para adotar IA. O diretor de TI propõe avaliar apenas servidores, rede e contas na nuvem. Qual ajuste torna essa avaliação de prontidão adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Incluir liderança, qualidade dos dados, cultura e governança ao lado da infraestrutura",
+    "A prontidão para IA é multidimensional: a tecnologia pode estar pronta e a adoção falhar por dados ruins, falta de patrocínio ou resistência cultural."
+   ],
+   [
+    "Substituir a análise interna por um comparativo de infraestrutura com empresas do mesmo setor",
+    "Comparar com o setor dá contexto, mas continua olhando só tecnologia e não revela as lacunas próprias da empresa."
+   ],
+   [
+    "Ampliar a análise de infraestrutura para cobrir também a capacidade de treinar modelos próprios",
+    "Aprofunda a mesma dimensão técnica; e muitas empresas adotam IA sem nunca treinar um modelo próprio."
+   ],
+   [
+    "Adiar a avaliação até que o primeiro caso de uso esteja em produção e gere dados de desempenho",
+    "A avaliação serve justamente para orientar o início; esperar a produção deixa os riscos aparecerem tarde."
+   ]
+  ],
+  "resolver": "A pista é 'apenas servidores, rede e contas'. Prontidão para IA cobre liderança, dados, cultura, tecnologia e governança; avaliar uma só dimensão dá falsa segurança.",
+  "executar": [
+   "Liste as cinco dimensões: liderança, dados, cultura, tecnologia e governança.",
+   "Defina três perguntas objetivas por dimensão.",
+   "Entreviste um responsável de cada dimensão e registre evidências, não opiniões."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em uma avaliação de prontidão, o CEO diz que IA é prioridade, mas cada diretor cita um objetivo diferente e nenhum reservou orçamento ou pessoas. O que esse achado indica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Baixo alinhamento da liderança, que deve ser resolvido antes de ampliar o investimento",
+    "Discurso sem objetivo comum nem recursos mostra que os executivos não estão alinhados, o que costuma travar decisões e orçamento."
+   ],
+   [
+    "Boa prontidão da liderança, pois o CEO já declarou publicamente a prioridade",
+    "A declaração ajuda, mas sem objetivos comuns e recursos ela não se converte em patrocínio efetivo."
+   ],
+   [
+    "Lacuna de infraestrutura, a resolver com a contratação de mais capacidade na nuvem",
+    "Nada no cenário aponta falta de capacidade técnica; o problema é de direção e compromisso."
+   ],
+   [
+    "Baixa qualidade de dados, a resolver com um projeto de limpeza das bases corporativas",
+    "O enunciado não traz sintoma algum de dados ruins; trata de objetivos divergentes entre diretores."
+   ]
+  ],
+  "resolver": "Objetivos divergentes e ausência de orçamento são sinais de desalinhamento executivo, mesmo com discurso favorável.",
+  "executar": [
+   "Peça a cada diretor o resultado de negócio esperado da IA em uma frase.",
+   "Compare as respostas e destaque as divergências.",
+   "Conduza uma sessão para acordar de um a três resultados comuns, com dono e orçamento."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma rede de clínicas pontuou assim sua prontidão para IA: liderança 4, infraestrutura 4, governança 4, dados 1, cultura 3 (escala de 1 a 5). A média é 3,2, e o diretor quer iniciar um projeto que depende do histórico de pacientes. Qual é a melhor leitura?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A média esconde um bloqueio: a nota de dados precisa subir antes desse projeto",
+    "O caso de uso depende diretamente dos dados; uma dimensão crítica muito baixa limita o resultado, não importa a média."
+   ],
+   [
+    "A média acima de 3 autoriza o início, pois as dimensões fortes compensam as mais fracas",
+    "As dimensões não se compensam: boa liderança não corrige um histórico de pacientes inconsistente."
+   ],
+   [
+    "A nota de cultura é o principal bloqueio, porque a adoção depende apenas dos usuários",
+    "Cultura 3 merece atenção, mas o caso de uso depende primeiro de dados confiáveis, que têm a pior nota."
+   ],
+   [
+    "As notas indicam que a empresa deve abandonar a IA e investir em automação tradicional",
+    "Uma lacuna em dados é tratável e não justifica desistir da IA; pode-se corrigir a base ou escolher outro caso."
+   ]
+  ],
+  "resolver": "Leia a prontidão por dimensão e à luz do caso de uso. Aqui o projeto depende do histórico de pacientes, justamente a dimensão com nota 1.",
+  "executar": [
+   "Apresente as notas em gráfico por dimensão, sem usar só a média.",
+   "Marque quais dimensões são críticas para cada caso de uso.",
+   "Defina uma nota mínima por dimensão crítica antes de liberar o projeto."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Durante a avaliação de prontidão, uma consultora quer medir o preparo cultural de uma indústria para a IA. Qual fonte dá a evidência mais direta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pesquisas e conversas com equipes sobre confiança na IA e como a empresa trata erros",
+    "Percepções sobre confiança, mudança e tolerância ao erro são os sinais diretos da cultura que vai receber a IA."
+   ],
+   [
+    "Inventário das licenças de software e das ferramentas de análise contratadas",
+    "Mostra o parque tecnológico, não a disposição das pessoas para mudar a forma de trabalhar."
+   ],
+   [
+    "Relatório de disponibilidade dos sistemas e do tempo médio de recuperação de falhas",
+    "Mede confiabilidade operacional da tecnologia, uma dimensão diferente do preparo cultural."
+   ],
+   [
+    "Percentual de registros duplicados e incompletos nas principais bases de dados",
+    "É um indicador de qualidade de dados; não informa como as pessoas reagem à mudança."
+   ]
+  ],
+  "resolver": "A pergunta pede preparo cultural. Só a escuta das equipes mede confiança, abertura à mudança e medo de errar.",
+  "executar": [
+   "Aplique uma pesquisa curta e anônima sobre confiança, receios e abertura à IA.",
+   "Complemente com grupos de conversa em áreas diferentes.",
+   "Compare as respostas de gestores e de equipes operacionais."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma varejista faz sua primeira avaliação de prontidão para IA. Quais achados representam lacunas na dimensão de governança? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Não há política que diga quais usos de IA são permitidos",
+    "Regras de uso aceitável são um elemento básico de governança; sem elas, cada área decide por conta própria."
+   ],
+   [
+    "Ninguém está designado para aprovar casos de uso de maior risco",
+    "A falta de responsável pela decisão é uma lacuna de prestação de contas, portanto de governança."
+   ],
+   [
+    "A conexão de rede das lojas é lenta para sistemas em nuvem",
+    "É uma limitação de infraestrutura, tratada na dimensão de tecnologia."
+   ],
+   [
+    "Os gerentes de loja nunca receberam treinamento em IA",
+    "É uma lacuna de capacitação, da dimensão de pessoas."
+   ],
+   [
+    "O cadastro de produtos tem descrições incompletas e repetidas",
+    "É um problema de qualidade de dados; a causa pode envolver governança de dados, mas o achado em si é da base."
+   ]
+  ],
+  "resolver": "Governança trata de regras, papéis de decisão e supervisão. Política ausente e aprovador inexistente se encaixam; os demais são rede, pessoas e dados.",
+  "executar": [
+   "Classifique cada achado da avaliação em uma única dimensão.",
+   "Para governança, verifique política, papéis, aprovação e supervisão.",
+   "Atribua um dono e um prazo a cada lacuna encontrada."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um banco concluiu uma avaliação de prontidão para IA há 14 meses. Desde então, trocou parte da diretoria, migrou o data center e lançou dois pilotos. O que a equipe de estratégia deve fazer antes do novo plano anual?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reavaliar a prontidão, pois ela muda com a organização e deve ser revista",
+    "Liderança, tecnologia e experiência mudaram; o retrato antigo já não representa a situação atual."
+   ],
+   [
+    "Reutilizar o resultado, pois a prontidão é uma certificação válida até a escala",
+    "Prontidão não é certificação permanente; é um retrato do momento, útil enquanto o contexto não muda."
+   ],
+   [
+    "Reavaliar somente a infraestrutura, pois a migração foi a única mudança técnica",
+    "Ignora a troca de diretoria e o aprendizado dos pilotos, que afetam liderança, pessoas e governança."
+   ],
+   [
+    "Dispensar a avaliação, pois dois pilotos lançados já comprovam a prontidão da empresa",
+    "Lançar pilotos mostra experimentação, não que a empresa esteja pronta em todas as dimensões."
+   ]
+  ],
+  "resolver": "Mudanças de liderança, plataforma e experiência tornam o diagnóstico antigo pouco confiável. A avaliação é periódica e cobre todas as dimensões.",
+  "executar": [
+   "Repita o mesmo questionário para poder comparar com o resultado anterior.",
+   "Destaque o que subiu, o que caiu e o motivo.",
+   "Agende a revisão no calendário do planejamento anual."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa tem funcionários curiosos sobre IA generativa, participa de palestras e lista ideias, mas não tem projeto formal nem orçamento. No modelo de maturidade em IA generativa da AWS (Envision, Experiment, Launch, Scale), em que nível ela está?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Envision",
+    "É o nível de conscientização e exploração de ideias, ainda sem projetos formais nem recursos alocados."
+   ],
+   [
+    "Experiment",
+    "Exigiria pilotos e provas de conceito em andamento, com equipes dedicadas a eles."
+   ],
+   [
+    "Launch",
+    "Exigiria algumas aplicações em produção, com governança, monitoramento e suporte."
+   ],
+   [
+    "Scale",
+    "Exigiria uso amplo em vários departamentos, com componentes reutilizáveis e padrões comuns."
+   ]
+  ],
+  "resolver": "Sem projeto formal e sem orçamento, a organização ainda explora conceitos e casos possíveis: é o nível Envision.",
+  "executar": [
+   "Leia a descrição dos quatro níveis no guia de maturidade em IA generativa da AWS Prescriptive Guidance.",
+   "Compare os critérios de cada nível com evidências da sua empresa.",
+   "Anote o que falta para cumprir os critérios do nível seguinte."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma fabricante tem três aplicações de IA generativa em produção, com monitoramento, equipe de suporte e políticas de risco. Outros departamentos ainda não usam IA e não há componentes compartilhados. Qual nível do modelo de maturidade da AWS descreve melhor a empresa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Launch, com poucas soluções em produção sob governança e suporte",
+    "Esse nível se caracteriza por algumas aplicações produtivas, com políticas, monitoramento e operação estabelecidos."
+   ],
+   [
+    "Scale, porque ter aplicações em produção já configura adoção corporativa",
+    "Scale pede uso amplo por vários departamentos e biblioteca de componentes reutilizáveis, o que o cenário nega."
+   ],
+   [
+    "Experiment, porque a IA ainda não chegou a todos os departamentos da empresa",
+    "Experiment é a fase de pilotos e provas de conceito; aqui já há soluções produtivas com suporte."
+   ],
+   [
+    "Envision, porque a empresa ainda precisa identificar novos casos de uso",
+    "Buscar novos casos acontece em qualquer nível; Envision é a fase anterior a projetos formais."
+   ]
+  ],
+  "resolver": "Algumas soluções em produção com suporte apontam para Launch; a falta de reúso e de adoção ampla exclui Scale.",
+  "executar": [
+   "Liste as aplicações de IA por estágio: ideia, piloto, produção.",
+   "Verifique se há monitoramento, suporte e política para cada uma em produção.",
+   "Conte quantos departamentos usam IA e quantos componentes são reutilizados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais evidências indicam que uma organização chegou ao nível Scale do modelo de maturidade em IA generativa da AWS? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Vários departamentos usam IA de forma ampla, com matriz de responsabilidades definida",
+    "A adoção por vários departamentos com modelo operacional e matriz RACI implantados é critério desse nível."
+   ],
+   [
+    "Uma biblioteca de componentes de IA padronizados está disponível em autosserviço",
+    "Componentes reutilizáveis e autosserviço são a marca do nível Scale."
+   ],
+   [
+    "A primeira prova de conceito tem critérios de sucesso documentados e aprovados",
+    "Definir critérios para provas de conceito é atividade típica do nível Experiment."
+   ],
+   [
+    "Um grupo de executivos concluiu um treinamento de introdução à IA generativa",
+    "Conscientização de líderes acontece já no nível Envision."
+   ],
+   [
+    "A empresa mapeou riscos e ideias de casos de uso em uma oficina com consultores",
+    "Explorar ideias e riscos iniciais é característica do nível Envision."
+   ]
+  ],
+  "resolver": "Scale significa adoção ampla, padronização e reúso. Prova de conceito, treinamento inicial e oficina de ideias pertencem a níveis anteriores.",
+  "executar": [
+   "Verifique se existe um catálogo de componentes de IA usado por mais de uma área.",
+   "Confirme se a matriz RACI de IA está publicada e em uso.",
+   "Conte aplicações em produção por departamento."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Ao aplicar um modelo de maturidade em IA, a área de atendimento aparece em Launch, enquanto jurídico e RH aparecem em Envision. O gerente do programa acha que o resultado está errado porque a empresa deveria ter um único nível. Qual resposta é correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Níveis diferentes entre áreas são normais e ajudam a direcionar o apoio",
+    "Organizações costumam ter características de vários níveis ao mesmo tempo; a diferença mostra onde cada área precisa de ajuda."
+   ],
+   [
+    "O resultado deve ser refeito até que todas as áreas obtenham o mesmo nível",
+    "Forçar uniformidade esconde informação útil; o modelo aceita aspectos em níveis distintos."
+   ],
+   [
+    "Deve-se adotar o nível mais alto como oficial, pois ele mostra a capacidade real",
+    "O melhor caso não representa o todo e levaria a planos ambiciosos demais para as outras áreas."
+   ],
+   [
+    "Jurídico e RH devem ser excluídos do modelo, pois não são áreas de tecnologia",
+    "Áreas de negócio e de apoio também adotam IA; excluí-las distorce o diagnóstico."
+   ]
+  ],
+  "resolver": "Maturidade é um contínuo por área e por aspecto. O valor está em enxergar as diferenças e planejar a partir delas.",
+  "executar": [
+   "Registre o nível por área e por pilar em uma tabela.",
+   "Escolha uma área mais madura para compartilhar práticas com as demais.",
+   "Defina a próxima meta de cada área separadamente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma diretora afirma que a empresa precisa chegar ao nível mais alto de maturidade em IA até o fim do ano, porque os níveis inferiores representam fracasso. Como um estrategista de IA deve orientar a diretora?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O nível adequado depende dos objetivos, do contexto e da prontidão da empresa",
+    "O modelo da AWS diz que nenhum nível é superior ou inferior em si; ele orienta os próximos passos conforme o contexto."
+   ],
+   [
+    "O nível mais alto é obrigatório para usar serviços gerenciados de IA",
+    "Não existe esse requisito; serviços gerenciados podem ser usados desde os primeiros experimentos."
+   ],
+   [
+    "O nível deve ser igual ao do principal concorrente, seja qual for a estratégia",
+    "Imitar o concorrente ignora objetivos, recursos e restrições próprios da empresa."
+   ],
+   [
+    "O nível só pode subir com a contratação de cientistas de dados para cada área",
+    "Pessoas são um dos pilares; subir de nível também envolve governança, plataforma, operação e negócio."
+   ]
+  ],
+  "resolver": "Maturidade é instrumento de planejamento, não competição. A meta correta decorre da estratégia e da capacidade atual.",
+  "executar": [
+   "Pergunte qual resultado de negócio exige um nível maior de maturidade.",
+   "Defina a meta por pilar, com prazo realista.",
+   "Comunique o modelo como mapa de evolução, não como nota."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa de logística está no nível Experiment e tem uma prova de conceito que atingiu os critérios de sucesso. Qual conjunto de ações a prepara para o nível Launch?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar infraestrutura de produção, monitoramento, governança e resposta a incidentes",
+    "A passagem para Launch pede bases de produção, observabilidade, governança e operação definidas."
+   ],
+   [
+    "Abrir dezenas de novas provas de conceito em todas as áreas da empresa",
+    "Mais experimentos mantêm a empresa no mesmo nível e não levam nenhuma solução à produção."
+   ],
+   [
+    "Criar um portal de autosserviço e um mercado interno de componentes de IA",
+    "São práticas do nível Scale; fazem sentido após haver soluções em produção para reaproveitar."
+   ],
+   [
+    "Realizar oficinas introdutórias para apresentar os conceitos de IA generativa",
+    "É atividade do nível Envision, etapa que a empresa já superou."
+   ]
+  ],
+  "resolver": "Do experimento para o lançamento, o que falta é capacidade de produção: infraestrutura, observação e operação confiável.",
+  "executar": [
+   "Liste o que a prova de conceito fez manualmente e precisa ser automatizado.",
+   "Defina métricas, alertas e responsáveis pelo suporte.",
+   "Escreva o processo de resposta a incidentes antes do lançamento."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma autoavaliação de maturidade deu nota máxima à área que a preencheu, mas entrevistas mostram que ela só tem um chatbot de teste sem usuários. O que melhora mais a confiabilidade do resultado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Exigir evidência observável para cada critério e validar as notas com outras áreas",
+    "Evidências como sistemas em uso, papéis nomeados e métricas reduzem o otimismo e tornam as notas comparáveis."
+   ],
+   [
+    "Trocar o modelo de quatro níveis por outro com dez níveis mais detalhados",
+    "Mais níveis não corrigem respostas sem prova; o viés de autoavaliação continua o mesmo."
+   ],
+   [
+    "Descontar um ponto de todas as áreas para compensar o excesso de otimismo",
+    "Um desconto fixo pune quem respondeu com honestidade e não revela a situação real."
+   ],
+   [
+    "Pedir que a mesma área refaça a avaliação com mais prazo e mais detalhes",
+    "O mesmo avaliador, sem critério de prova nem validação externa, tende a repetir o viés."
+   ]
+  ],
+  "resolver": "O problema é nota sem comprovação. Critérios baseados em evidência e validação cruzada tornam a maturidade confiável.",
+  "executar": [
+   "Para cada critério, defina qual documento ou métrica comprova o nível.",
+   "Peça que uma segunda área revise as notas.",
+   "Registre a evidência ao lado de cada nota."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa de energia contratou um serviço gerenciado de IA e tem dados organizados e política aprovada. Mesmo assim, os gerentes não sabem escrever bons prompts nem avaliar respostas. Qual lacuna impede o avanço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pessoas, pois faltam habilidades para usar e avaliar a IA no trabalho",
+    "Tecnologia, dados e regras existem; o que falta é competência de quem vai usar a ferramenta."
+   ],
+   [
+    "Tecnologia, pois a empresa precisa de um serviço mais avançado",
+    "Trocar de serviço não ensina os gerentes a formular pedidos nem a julgar respostas."
+   ],
+   [
+    "Governança, pois a política deveria proibir o uso até nova ordem",
+    "A política já existe e foi aprovada; proibir o uso não cria a habilidade ausente."
+   ],
+   [
+    "Processo, pois os dados precisam ser reorganizados em outro formato",
+    "O enunciado diz que os dados estão organizados; e a dificuldade é de uso, não de fluxo."
+   ]
+  ],
+  "resolver": "Elimine o que o cenário declara resolvido (serviço, dados e política). Sobra a competência das pessoas.",
+  "executar": [
+   "Aplique um teste prático curto de escrita e avaliação de prompts.",
+   "Monte um treinamento com exemplos reais do trabalho dos gerentes.",
+   "Repita o teste depois de algumas semanas para medir a evolução."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um piloto de IA classifica reclamações corretamente em segundos, mas as respostas continuam demorando cinco dias porque cada caso ainda passa por quatro aprovações manuais. Onde está a lacuna de capacidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "No processo, que não foi redesenhado para aproveitar a IA",
+    "A IA eliminou uma etapa rápida, mas o fluxo de aprovações, que consome o tempo, ficou igual."
+   ],
+   [
+    "Na tecnologia, que deveria classificar as reclamações ainda mais rápido",
+    "A classificação já leva segundos; acelerá-la não muda um prazo de cinco dias."
+   ],
+   [
+    "Nas pessoas, que deveriam ser substituídas por mais aprovadores dedicados",
+    "Mais aprovadores mantêm o mesmo fluxo com quatro etapas e aumentam o custo."
+   ],
+   [
+    "Nos dados, que precisam de um volume maior de reclamações históricas",
+    "A classificação já está correta, então não há indício de falta de dados."
+   ]
+  ],
+  "resolver": "O gargalo está nas quatro aprovações. Encaixar IA em um fluxo antigo sem revê-lo limita o ganho: é lacuna de processo.",
+  "executar": [
+   "Desenhe o fluxo atual com o tempo gasto em cada etapa.",
+   "Marque quais aprovações são realmente necessárias conforme o risco.",
+   "Teste um fluxo novo com menos etapas e meça o prazo total."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um grupo hospitalar quer listar as lacunas que podem travar sua transformação com IA. Qual método é o mais adequado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Comparar o estado atual ao desejado em pessoas, processos, tecnologia e governança",
+    "A análise de lacunas confronta onde a empresa está com onde precisa chegar, em todas as dimensões."
+   ],
+   [
+    "Comparar o preço dos principais fornecedores de IA e escolher a oferta mais completa",
+    "É uma etapa de compra; não revela o que falta internamente para a transformação funcionar."
+   ],
+   [
+    "Contar quantas ideias de casos de uso cada departamento enviou no último trimestre",
+    "Volume de ideias mostra interesse, mas não identifica capacidades ausentes."
+   ],
+   [
+    "Medir a precisão de um modelo de teste com dados públicos do setor de saúde",
+    "Avalia um modelo isolado, não as capacidades da organização para adotar IA."
+   ]
+  ],
+  "resolver": "Lacuna é a diferença entre o estado atual e o desejado. Para IA, ela deve ser medida em pessoas, processos, tecnologia e governança.",
+  "executar": [
+   "Descreva o estado desejado em 12 a 24 meses para cada dimensão.",
+   "Descreva o estado atual com evidências.",
+   "Registre a diferença, o impacto e o responsável por fechá-la."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Vários pilotos de IA de uma editora funcionaram, mas nenhum foi para produção: ninguém sabe quem aprova, quem mantém ou quem responde por erros. Qual lacuna explica melhor a situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Governança e papéis, pois falta definir decisão e responsabilidade",
+    "Aprovação, manutenção e resposta por erros sem dono são sintomas de falta de governança e de modelo operacional."
+   ],
+   [
+    "Precisão técnica, pois os modelos ainda não atingiram o desempenho mínimo",
+    "O enunciado afirma que os pilotos funcionaram; o obstáculo surge depois disso."
+   ],
+   [
+    "Inovação, pois a editora precisa de mais ideias e de novos pilotos em paralelo",
+    "Mais pilotos aumentariam a fila de projetos sem caminho para a produção."
+   ],
+   [
+    "Orçamento de treinamento, pois os autores não conhecem os conceitos de IA",
+    "O cenário não menciona falta de conhecimento dos autores; a dúvida é sobre quem decide."
+   ]
+  ],
+  "resolver": "As três perguntas sem resposta tratam de autoridade e responsabilidade, ou seja, governança e papéis.",
+  "executar": [
+   "Defina para cada piloto o dono de negócio, o dono técnico e o aprovador.",
+   "Publique um fluxo único de aprovação para produção.",
+   "Revise os pilotos parados com base nesse fluxo."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "No AWS Cloud Adoption Framework (AWS CAF), em qual fase a organização identifica lacunas de capacidade nas seis perspectivas e levanta as preocupações das partes interessadas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Align",
+    "É a fase voltada a encontrar lacunas entre as perspectivas, dependências entre áreas e preocupações das partes interessadas."
+   ],
+   [
+    "Envision",
+    "Essa fase identifica e prioriza oportunidades de transformação ligadas aos objetivos de negócio."
+   ],
+   [
+    "Launch",
+    "Essa fase entrega iniciativas piloto em produção e demonstra valor incremental."
+   ],
+   [
+    "Scale",
+    "Essa fase amplia os pilotos e garante que os benefícios sejam obtidos e mantidos."
+   ]
+  ],
+  "resolver": "O AWS CAF tem as fases Envision, Align, Launch e Scale. Lacunas e alinhamento de partes interessadas pertencem à Align.",
+  "executar": [
+   "Abra a seção sobre a jornada de transformação no documento de visão geral do AWS CAF.",
+   "Faça uma oficina com representantes das seis perspectivas.",
+   "Registre lacunas, dependências e preocupações em um plano de ação."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma lacuna encontrada na avaliação é: 'nossa equipe não sabe operar soluções de IA e precisamos lançar em quatro meses'. A empresa também quer criar essa competência internamente. Qual abordagem atende às duas necessidades?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trabalhar com um parceiro no lançamento, com transferência de conhecimento prevista",
+    "O parceiro supre a competência no prazo e a transferência planejada constrói a capacidade interna."
+   ],
+   [
+    "Terceirizar toda a operação de IA por tempo indeterminado, sem envolver a equipe",
+    "Atende ao prazo, mas não cria a competência interna que a empresa também pediu."
+   ],
+   [
+    "Esperar a equipe concluir uma formação longa antes de iniciar o projeto",
+    "Cria competência, mas não cumpre o prazo de quatro meses."
+   ],
+   [
+    "Entregar a operação à equipe atual sem apoio, para que ela aprenda com os erros",
+    "Expõe a produção a falhas evitáveis e põe em risco o prazo e o serviço."
+   ]
+  ],
+  "resolver": "São duas restrições: prazo curto e competência interna. Só a parceria com transferência de conhecimento atende às duas.",
+  "executar": [
+   "Inclua no contrato metas de transferência de conhecimento.",
+   "Coloque pessoas da equipe ao lado do parceiro desde o início.",
+   "Defina a data em que a equipe interna assume a operação."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa iniciante em IA tem orçamento limitado e lacunas em várias áreas. O objetivo do ano é reduzir o tempo de resposta ao cliente. Como priorizar os investimentos em capacidades?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Fechar primeiro as lacunas que bloqueiam os casos ligados ao atendimento",
+    "Prioriza o que destrava o objetivo estratégico do ano e cabe no nível atual da empresa."
+   ],
+   [
+    "Dividir o orçamento em partes iguais entre todas as áreas com lacunas",
+    "Parece justo, mas espalha pouco dinheiro e pode não resolver nenhum bloqueio por completo."
+   ],
+   [
+    "Investir na lacuna mais barata de cada área para mostrar atividade rápida",
+    "Baixo custo não significa impacto; pode deixar intocado o que trava o atendimento."
+   ],
+   [
+    "Investir em uma plataforma própria de treinamento de modelos para todas as áreas",
+    "É caro e avançado demais para uma empresa iniciante e não se liga ao objetivo do ano."
+   ]
+  ],
+  "resolver": "Com pouco orçamento, combine objetivo estratégico e maturidade: feche as lacunas que impedem o resultado do ano.",
+  "executar": [
+   "Ligue cada lacuna ao objetivo que ela bloqueia.",
+   "Pontue impacto no objetivo e esforço para fechar.",
+   "Financie as de maior impacto e revise a lista por trimestre."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma cooperativa no nível inicial de maturidade recebeu quatro propostas de investimento. Qual delas faz mais sentido como primeiro passo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Capacitação básica, regras de uso e um pequeno piloto com serviço gerenciado",
+    "Constrói conhecimento e regras mínimas e gera aprendizado prático com baixo investimento."
+   ],
+   [
+    "Portal corporativo de autosserviço com catálogo de agentes para todos os setores",
+    "Só rende quando já existem soluções e demanda para reaproveitar; é passo de alta maturidade."
+   ],
+   [
+    "Treinamento de um modelo de linguagem próprio, do zero, com dados da cooperativa",
+    "Exige dados, especialistas e investimento muito acima do que uma empresa iniciante sustenta."
+   ],
+   [
+    "Automação completa das decisões de crédito, sem revisão humana, já no primeiro ano",
+    "Começa por um processo de alto risco, sem experiência nem controles para sustentá-lo."
+   ]
+  ],
+  "resolver": "O caminho de evolução respeita o nível atual: primeiro conhecimento, regras e um piloto pequeno; depois plataforma e escala.",
+  "executar": [
+   "Escolha um caso de baixo risco e com dono de negócio.",
+   "Publique regras de uso em uma página.",
+   "Planeje uma revisão ao fim do piloto para decidir o próximo passo."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um plano de evolução em IA diz apenas: 'em três anos seremos líderes em IA'. Qual mudança o torna um caminho de progressão útil?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir marcos por etapa, com capacidades, critérios de avanço e responsáveis",
+    "Marcos verificáveis mostram o que construir em cada etapa e quando a empresa está pronta para a próxima."
+   ],
+   [
+    "Encurtar o prazo de três anos para um, a fim de criar senso de urgência na empresa",
+    "Muda a data, mas o plano continua sem dizer o que fazer nem como medir o avanço."
+   ],
+   [
+    "Detalhar desde já todas as entregas dos três anos, sem prever revisões do plano",
+    "O campo muda rápido; um plano fixo e longo tende a ficar desatualizado."
+   ],
+   [
+    "Acrescentar uma lista de ferramentas de IA que a empresa pretende contratar",
+    "Ferramentas não definem capacidades, critérios nem responsáveis pela evolução."
+   ]
+  ],
+  "resolver": "Um caminho de progressão liga o nível atual ao desejado por etapas com capacidades, critérios e donos.",
+  "executar": [
+   "Divida o horizonte em etapas de alguns meses.",
+   "Para cada etapa, liste capacidades, critério de conclusão e dono.",
+   "Revise o plano ao fim de cada etapa."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa de telecomunicações tem ótimas equipes técnicas e vários pilotos, mas pontua mal em governança e em gestão de mudança. O diretor quer gastar toda a verba de desenvolvimento em mais engenheiros de IA. Qual recomendação é a melhor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Redirecionar parte da verba para governança e gestão de mudança, que limitam o avanço",
+    "O investimento rende mais onde está a restrição; reforçar o que já é forte não remove o bloqueio."
+   ],
+   [
+    "Manter a verba em engenheiros, pois a capacidade técnica compensa as outras lacunas",
+    "Mais engenheiros geram mais pilotos, que continuarão parados por falta de regras e de adoção."
+   ],
+   [
+    "Suspender os pilotos e a verba até que todas as dimensões tenham a mesma nota",
+    "Paralisar tudo desperdiça aprendizado; é possível corrigir as lacunas em paralelo."
+   ],
+   [
+    "Usar a verba para comprar mais licenças de ferramentas para os engenheiros atuais",
+    "Também reforça a dimensão técnica e deixa intocadas as lacunas que travam o progresso."
+   ]
+  ],
+  "resolver": "Invista na restrição. As equipes técnicas já são fortes; o que segura a transformação é governança e adoção.",
+  "executar": [
+   "Mostre em gráfico as notas por dimensão.",
+   "Identifique quais pilotos pararam e por qual motivo.",
+   "Proponha a divisão da verba conforme os motivos encontrados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais informações são essenciais para definir a ordem dos investimentos em capacidades de IA? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O nível atual de maturidade em cada dimensão",
+    "Mostra de onde a empresa parte e quais passos são viáveis agora."
+   ],
+   [
+    "Os objetivos estratégicos que a IA deve apoiar",
+    "Indicam quais capacidades geram mais valor e devem vir primeiro."
+   ],
+   [
+    "O número de citações sobre IA nas redes sociais",
+    "Mede visibilidade pública, não necessidade nem capacidade interna."
+   ],
+   [
+    "A ordem alfabética das áreas no organograma da empresa",
+    "É um critério arbitrário, sem relação com valor ou viabilidade."
+   ],
+   [
+    "A lista de recursos anunciados por fornecedores neste mês",
+    "Novidades de mercado não dizem o que a empresa precisa nem o que consegue absorver."
+   ]
+  ],
+  "resolver": "A priorização cruza duas respostas: onde estamos (maturidade) e aonde queremos chegar (objetivos estratégicos).",
+  "executar": [
+   "Coloque lado a lado objetivos e notas de maturidade.",
+   "Marque as lacunas que afetam mais de um objetivo.",
+   "Ordene os investimentos e valide com os patrocinadores."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Duas capacidades estão na lista de uma seguradora: 'catálogo de dados confiável' e 'assistente de IA para subscrição', que usará esse catálogo. Os patrocinadores querem o assistente primeiro, por ser mais visível. O que o estrategista deve propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Iniciar pela parte do catálogo que o assistente exige e entregar os dois em sequência",
+    "Respeita a dependência e ainda mostra resultado cedo, pois limita o catálogo ao necessário."
+   ],
+   [
+    "Lançar o assistente antes, com os dados atuais, e corrigir o catálogo se houver queixas",
+    "Ignora a dependência e expõe subscritores a respostas sem base confiável."
+   ],
+   [
+    "Concluir o catálogo de toda a empresa antes de iniciar qualquer trabalho no assistente",
+    "Respeita a dependência, mas atrasa o valor ao incluir dados que o assistente não usa."
+   ],
+   [
+    "Cancelar o assistente e tratar o catálogo como projeto exclusivo da área de TI",
+    "Elimina o resultado de negócio que justifica o investimento em dados."
+   ]
+  ],
+  "resolver": "A pista é a dependência entre as capacidades. Construa só a base necessária ao caso visível e entregue em sequência.",
+  "executar": [
+   "Desenhe as dependências entre as capacidades planejadas.",
+   "Defina o conjunto mínimo de dados para o assistente.",
+   "Mostre aos patrocinadores as datas das duas entregas ligadas."
+  ]
+ }
+]

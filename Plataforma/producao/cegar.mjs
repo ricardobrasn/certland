@@ -1,0 +1,3 @@
+import {readFileSync as R,writeFileSync as W,readdirSync as D} from "node:fs";const [,,c,...ds]=process.argv,d="conteudo/questoes/"+c+"/",M=import.meta.dirname,nome=c+(ds.length?"-"+ds.join("-"):"");const v=[],g={};let n=0;
+for(const f of D(d).sort().filter(f=>!ds.length||ds.some(x=>f.startsWith(x+"-"))))for(const [i,q] of JSON.parse(R(d+f,"utf8")).entries()){n++;const o=q.alternativas.map((a,k)=>[a[0],k]).sort(()=>Math.random()-.5);v.push(`## ${n} (marque ${q.nCorretas})\n${q.enunciado}\n`+o.map((x,k)=>"ABCDEF"[k]+") "+x[0]).join("\n"));g[n]={c,f,i,r:o.flatMap((x,k)=>x[1]<q.nCorretas?["ABCDEF"[k]]:[]).join("")}}
+W(M+"/cega/"+nome+".md",v.join("\n\n"));W(M+"/gabarito/"+nome+".json",JSON.stringify(g));console.log(nome,n);

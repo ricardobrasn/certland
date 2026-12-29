@@ -1,0 +1,545 @@
+[
+  {
+    "dominio": 1,
+    "enunciado": "Uma empresa já virtualizou todos os servidores, mas cada VM nova depende de um chamado e de três equipes. A diretoria quer evoluir para uma nuvem privada de verdade. Qual mudança caracteriza essa evolução?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Oferecer consumo por autosserviço, com automação e medição de uso",
+        "Certa: autosserviço, automação e medição de uso são o que separa a nuvem privada de um ambiente apenas virtualizado."
+      ],
+      [
+        "Aumentar o número de VMs por host para reduzir a quantidade de servidores",
+        "Consolidar melhora a eficiência, mas o pedido continua passando por chamado e trabalho manual."
+      ],
+      [
+        "Transferir todas as VMs para a infraestrutura compartilhada de um provedor público",
+        "Isso descreve nuvem pública, com infraestrutura dividida entre vários clientes."
+      ],
+      [
+        "Comprar servidores mais novos com suporte da mesma fabricante",
+        "Renovar o hardware não altera o modelo de entrega dos serviços."
+      ]
+    ],
+    "resolver": "A dor descrita é o processo manual de entrega, não a capacidade. Nuvem é modelo operacional: o usuário pede e a plataforma entrega.",
+    "executar": [
+      "Mapeie quantas equipes tocam em uma solicitação de VM hoje",
+      "Defina um catálogo inicial com dois ou três tamanhos de VM",
+      "Publique o catálogo em autosserviço com cotas por equipe e meça o consumo mensal"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um diretor afirma que a empresa só terá nuvem privada se construir um data center próprio. Qual resposta corrige essa ideia?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ela pode rodar em colocation ou em provedor, desde que o ambiente seja dedicado à empresa",
+        "Certa: o que define a nuvem privada é servir a uma única organização, com seu controle, e não o endereço do hardware."
+      ],
+      [
+        "Ela exige data center próprio, mas a operação diária pode ser terceirizada",
+        "O local próprio não é requisito: há nuvens privadas hospedadas por terceiros."
+      ],
+      [
+        "Ela pode rodar em qualquer lugar, inclusive dividindo hosts com outros clientes do provedor",
+        "Dividir a infraestrutura com outros clientes é a característica da nuvem pública."
+      ],
+      [
+        "Ela só existe quando a empresa também mantém contas em nuvem pública",
+        "Essa combinação é nuvem híbrida, e não condição para ter nuvem privada."
+      ]
+    ],
+    "resolver": "Separe local de exclusividade. A infraestrutura pode estar em casa, em colocation, na borda ou em um provedor, e continua privada se for dedicada a uma organização.",
+    "executar": [
+      "Liste os locais possíveis: data center próprio, colocation, provedor e borda",
+      "Compare controle, latência e custo de cada um",
+      "Registre no desenho quem opera e quem usa a infraestrutura"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um órgão público precisa manter os dados dos cidadãos em território nacional, sob seus próprios controles de acesso e de auditoria. Qual característica da nuvem privada justifica sua adoção nesse caso?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O controle sobre a localização e a segurança dos dados",
+        "Certa: soberania e conformidade dependem de decidir onde os dados ficam e quem os acessa."
+      ],
+      [
+        "A elasticidade ilimitada, sem planejamento de capacidade",
+        "A nuvem privada tem capacidade finita e exige planejamento."
+      ],
+      [
+        "A ausência de qualquer custo de operação da infraestrutura",
+        "A organização, ou quem ela contratar, continua pagando pela operação."
+      ],
+      [
+        "A garantia automática de conformidade com as leis do país",
+        "A plataforma ajuda, mas a conformidade depende de processos e configurações."
+      ]
+    ],
+    "resolver": "As palavras decisivas são território nacional e controles próprios: trata-se de soberania de dados, um dos casos de uso clássicos da nuvem privada.",
+    "executar": [
+      "Classifique os dados e identifique as leis aplicáveis",
+      "Defina em quais locais físicos cada classe de dado pode ficar",
+      "Documente os controles de acesso, criptografia e auditoria do ambiente"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma varejista tem sistemas legados em VMs, serviços novos em Kubernetes e um projeto de IA com GPU. Hoje cada um roda em uma plataforma separada. Quais dois ganhos uma nuvem privada moderna como o VCF oferece nesse cenário? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Rodar VMs, contêineres e cargas com GPU na mesma plataforma",
+        "Certa: a proposta de valor é atender cargas tradicionais e modernas sobre a mesma base."
+      ],
+      [
+        "Aplicar um modelo operacional único às várias cargas",
+        "Certa: políticas, ciclo de vida e monitoramento passam a ser comuns, o que reduz os silos."
+      ],
+      [
+        "Converter automaticamente as aplicações legadas em microsserviços",
+        "A plataforma hospeda a aplicação, mas não reescreve sua arquitetura."
+      ],
+      [
+        "Dispensar o planejamento de capacidade de GPU, memória e disco",
+        "Os recursos físicos continuam finitos e precisam ser planejados."
+      ],
+      [
+        "Eliminar a necessidade de backup das aplicações críticas",
+        "Alta disponibilidade e plataforma única não substituem cópias de segurança."
+      ]
+    ],
+    "resolver": "O problema é ter silos por tipo de carga. Procure os ganhos de consolidação da plataforma e da operação, e descarte promessas que nenhuma infraestrutura cumpre.",
+    "executar": [
+      "Inventarie as plataformas atuais e o custo de operar cada uma",
+      "Identifique quais cargas já podem dividir a mesma base",
+      "Defina políticas comuns de rede, armazenamento e ciclo de vida"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma seguradora roda na nuvem pública um sistema com uso alto e constante, 24 horas por dia, e enfrenta cobranças imprevisíveis de tráfego de saída. Qual argumento sustenta levar essa carga para uma nuvem privada?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma carga estável e previsível aproveita bem a capacidade dedicada, com custo mais previsível",
+        "Certa: com uso constante, a elasticidade sob demanda traz pouco ganho, e o recurso dedicado fica bem ocupado."
+      ],
+      [
+        "Uma carga estável precisa de elasticidade imediata, que só a nuvem privada oferece",
+        "É o contrário: elasticidade imediata é ponto forte da nuvem pública."
+      ],
+      [
+        "A nuvem privada não tem custo de rede, de energia nem de licenças",
+        "Esses custos existem e entram na comparação."
+      ],
+      [
+        "A nuvem privada elimina a necessidade de equipe técnica",
+        "Alguém ainda precisa operar a plataforma, com ajuda da automação."
+      ]
+    ],
+    "resolver": "Observe o perfil de uso: alto, constante e com muito tráfego de saída. É o caso típico em que a repatriação costuma ser avaliada.",
+    "executar": [
+      "Levante 12 meses de consumo e de tráfego de saída da carga",
+      "Calcule o custo por mês da capacidade dedicada equivalente, com energia, licenças e equipe",
+      "Compare os dois cenários em um horizonte de três a cinco anos"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Duas divisões da mesma empresa vão dividir a nuvem privada, cada uma com sua equipe, sua cota e seus usuários, sem ver os recursos da outra. Qual princípio de nuvem privada atende a esse pedido?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Multilocação dentro da organização",
+        "Certa: a plataforma é de uma só empresa, mas separa logicamente equipes, cotas e acessos."
+      ],
+      [
+        "Portabilidade das cargas entre locais",
+        "Portabilidade permite mover cargas, mas não isola divisões."
+      ],
+      [
+        "Alta disponibilidade entre hosts físicos",
+        "Protege contra falhas, sem separar quem vê o quê."
+      ],
+      [
+        "Consolidação de servidores subutilizados",
+        "Reduz o hardware, mas não cria fronteiras entre equipes."
+      ]
+    ],
+    "resolver": "Cota, usuários e visibilidade separados sobre a mesma plataforma indicam multilocação, que também existe em nuvem de uma única empresa.",
+    "executar": [
+      "Defina as fronteiras: divisão, projeto e ambiente",
+      "Atribua cotas de CPU, memória e armazenamento a cada uma",
+      "Teste com um usuário de cada divisão se os recursos da outra ficam invisíveis"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um integrador implanta dezenas de vCenter 9.0 iguais em laboratórios e quer executar a implantação por script, sem interação com telas. O que ele deve usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O instalador CLI do vCenter, com um arquivo JSON de configuração",
+        "Certa: o instalador CLI lê o JSON e executa os estágios 1 e 2 sem interação."
+      ],
+      [
+        "O instalador GUI do vCenter, executado uma vez para cada laboratório",
+        "A GUI exige percorrer os dois estágios manualmente em cada implantação."
+      ],
+      [
+        "A vCenter Management Interface, na porta 5480",
+        "Essa interface configura um appliance que já foi implantado."
+      ],
+      [
+        "O vSphere Client, com um modelo de VM do vCenter já configurado",
+        "Clonar um vCenter configurado repete identidade e certificados, e não é o método de implantação."
+      ]
+    ],
+    "resolver": "A pista é repetição sem interação. O instalador do vCenter tem as formas GUI e CLI, e só a CLI roda os dois estágios a partir de um arquivo.",
+    "executar": [
+      "Monte a ISO do vCenter e abra a pasta `vcsa-cli-installer`",
+      "Copie um modelo JSON de `templates/install` e preencha os valores",
+      "Valide com `vcsa-deploy install --accept-eula --precheck-only CAMINHO_DO_JSON`",
+      "Implante com `vcsa-deploy install --accept-eula CAMINHO_DO_JSON`"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um administrador planeja o backup baseado em arquivos do vCenter 9.0, usando só recursos do próprio appliance. Quais duas afirmações estão corretas? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Ele é agendado na vCenter Management Interface, na porta 5480",
+        "Certa: a interface de gerenciamento do appliance cria e agenda o backup baseado em arquivos."
+      ],
+      [
+        "Os dados são enviados a um sistema remoto, por SFTP ou SMB, por exemplo",
+        "Certa: o backup é transmitido para outro sistema e não fica guardado no próprio vCenter."
+      ],
+      [
+        "Ele é agendado no vSphere Client, dentro de Content Libraries",
+        "Bibliotecas de conteúdo guardam modelos e ISOs, e não backups do vCenter."
+      ],
+      [
+        "O appliance inteiro é copiado como uma VM, com todos os discos",
+        "Isso descreve o backup baseado em imagem, feito por ferramenta externa."
+      ],
+      [
+        "Ele precisa ser feito com o vCenter desligado",
+        "A cópia é feita com o appliance em funcionamento."
+      ]
+    ],
+    "resolver": "Backup em arquivos guarda configuração, inventário e o histórico escolhido, nasce na interface de gerenciamento do appliance e vai para fora dele.",
+    "executar": [
+      "Acesse `https://FQDN_DO_VCENTER:5480` como root",
+      "Abra Backup e escolha Configure em Backup Schedule",
+      "Informe o destino `sftp://SERVIDOR/PASTA`, as credenciais e a retenção",
+      "Execute Backup Now e confirme o status Complete"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O vCenter ficou irrecuperável, mas existe um backup em arquivos de ontem no servidor SFTP. Como o administrador faz a restauração?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Pelo instalador GUI, que implanta um novo appliance e copia os dados do backup",
+        "Certa: a restauração implanta um vCenter novo e, em seguida, traz os dados do backup."
+      ],
+      [
+        "Pela interface na porta 5480 do appliance danificado, com a opção Restore",
+        "O appliance está fora do ar, e a restauração não é feita sobre ele."
+      ],
+      [
+        "Pelo ESX Host Client, revertendo o snapshot mais antigo da VM do vCenter",
+        "O cenário fala de backup em arquivos, e um snapshot antigo não o substitui."
+      ],
+      [
+        "Pelo vSphere Client de outro vCenter, importando o arquivo como OVF",
+        "O backup em arquivos não é um pacote OVF."
+      ]
+    ],
+    "resolver": "Lembre que o backup em arquivos guarda configuração e inventário, e não o appliance inteiro. Por isso a restauração começa com um appliance novo.",
+    "executar": [
+      "Monte a ISO da mesma versão do vCenter que gerou o backup",
+      "Abra o instalador GUI e escolha Restore",
+      "Informe o local do backup, as credenciais e o host de destino",
+      "Conclua os dois estágios e valide o inventário no vSphere Client"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma empresa quer que o próprio vCenter continue disponível após a falha do host que o executa, com um nó passivo pronto para assumir. Quais nós compõem o cluster do vCenter High Availability?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Active, Passive e Witness",
+        "Certa: o vCenter HA usa três nós, e o Witness evita que os dois lados se considerem ativos."
+      ],
+      [
+        "Active, Active e Witness",
+        "A arquitetura é ativo-passivo, e só um nó atende por vez."
+      ],
+      [
+        "Primary, Secondary e Replica",
+        "Esses nomes não descrevem os papéis do vCenter HA."
+      ],
+      [
+        "Active e Passive, sem um terceiro nó",
+        "Sem o Witness não há quórum, e por isso o cluster exige três nós."
+      ]
+    ],
+    "resolver": "O enunciado já cita o nó passivo. Falta lembrar que o desenho precisa de quórum, papel do Witness.",
+    "executar": [
+      "No vSphere Client, selecione o vCenter e abra Configure > vCenter HA",
+      "Clique em Set Up vCenter HA e informe a rede de HA",
+      "Coloque os três nós em hosts e datastores distintos",
+      "Teste com Initiate Failover em uma janela de manutenção"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um host ESX 9.0 foi adicionado ao vCenter 9.0 com o nome errado. Qual é a forma mais direta de mudar o nome do host?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Clicar com o botão direito no host, no vSphere Client, e escolher Rename",
+        "Certa: o vCenter 9.0 passou a permitir a troca do nome do host direto no vSphere Client."
+      ],
+      [
+        "Remover o host do cluster, reinstalar o ESX e registrá-lo de novo no vCenter",
+        "Reinstalar é desnecessário para uma simples troca de nome."
+      ],
+      [
+        "Alterar a descrição do host na guia Summary e reconectar",
+        "A descrição é só um texto e não muda o nome do sistema."
+      ],
+      [
+        "Criar uma tag com o nome correto e associá-la ao host no inventário",
+        "Tags são metadados e não alteram o nome do host."
+      ]
+    ],
+    "resolver": "É uma novidade do vCenter 9.0: antes, a troca pedia uma sequência de passos no host e no inventário.",
+    "executar": [
+      "Atualize antes os registros DNS direto e reverso do host",
+      "No vSphere Client, clique com o botão direito no host e escolha Rename",
+      "Confira no host com `esxcli system hostname get`"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Os hosts de um cluster têm CPU sobrando, mas a memória está no limite, e o orçamento não permite dobrar a DRAM. Os servidores têm baias NVMe livres. Qual recurso do ESX 9.0 resolve isso com menor custo?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Memory Tiering over NVMe",
+        "Certa: usa um dispositivo NVMe local como camada de memória mais lenta, ampliando a memória útil do host."
+      ],
+      [
+        "Host cache em SSD para arquivos de swap",
+        "Foi marcado como obsoleto no ESX 9.0, e a documentação indica Memory Tiering no lugar."
+      ],
+      [
+        "Intel Optane Persistent Memory",
+        "O ESX 9.0 deixou de dar suporte ao Optane PMem."
+      ],
+      [
+        "Resource pools com reserva de memória",
+        "Reservas redistribuem a memória existente, sem aumentar a quantidade."
+      ]
+    ],
+    "resolver": "CPU ociosa, memória no limite e NVMe local disponível são o caso de uso do Memory Tiering, oficial a partir do ESX 9.0.",
+    "executar": [
+      "Verifique a compatibilidade do NVMe no Broadcom Compatibility Guide",
+      "Coloque o host em modo de manutenção com `esxcli system maintenanceMode set --enable true`",
+      "Crie a partição de tier com `esxcli system tierdevice create -d /vmfs/devices/disks/DISPOSITIVO_NVME`",
+      "Em Configure > System > Advanced System Settings, defina `VMkernel.Boot.memoryTiering` como true",
+      "Reinicie o host e confira a memória em Configure > Hardware > Overview"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Uma equipe vai ativar o Memory Tiering em um host ESX 9.0. Quais dois requisitos ela precisa cumprir? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Colocar o host em modo de manutenção antes da ativação",
+        "Certa: ativar, desativar ou reconfigurar o recurso exige o modo de manutenção."
+      ],
+      [
+        "Usar um dispositivo NVMe instalado localmente no host",
+        "Certa: dispositivos NVMe acessados por rede não são aceitos."
+      ],
+      [
+        "Usar um disco NVMe que já pertença ao datastore vSAN",
+        "Dispositivos já usados por datastores, como o vSAN, não podem servir de camada de memória."
+      ],
+      [
+        "Apresentar um namespace NVMe por TCP a partir da cabine",
+        "O NVMe não pode ser remoto, por fabric nem por Ethernet."
+      ],
+      [
+        "Manter módulos Intel Optane instalados como camada intermediária",
+        "O host não pode ter Optane, sem suporte desde a versão 9.0."
+      ]
+    ],
+    "resolver": "Pense na camada como memória do próprio host: o dispositivo precisa ser local, dedicado e preparado com o host fora de produção.",
+    "executar": [
+      "Evacue o host com Enter Maintenance Mode",
+      "Liste os dispositivos com `esxcli storage core adapter device list`",
+      "Confirme que o NVMe não tem partições nem pertence a um datastore",
+      "Prepare a partição de tier e ative o recurso"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um técnico prepara uma instalação nova do ESX 9.0. Segundo os requisitos de hardware da versão, qual é o espaço mínimo do disco de sistema?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "32 GB",
+        "Certa: as notas de versão do ESX 9.0 pedem ao menos 32 GB de disco de sistema."
+      ],
+      [
+        "1 GB",
+        "Esse é o novo tamanho mínimo do boot bank, e não do disco inteiro."
+      ],
+      [
+        "8 GB",
+        "Fica abaixo do mínimo exigido para o disco de sistema."
+      ],
+      [
+        "142 GB",
+        "Não é o mínimo da versão 9.0: um disco de 32 GB já atende."
+      ]
+    ],
+    "resolver": "Não confunda o boot bank, que passou de 500 MB para 1 GB, com o disco de sistema que contém todas as partições.",
+    "executar": [
+      "Confira o tamanho do disco na BIOS ou no controlador do servidor",
+      "Consulte ESX System Storage Overview na documentação",
+      "Depois da instalação, liste os volumes de sistema com `esxcli storage filesystem list` (para as partições, use `esxcli storage core device partition list`)"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um cluster ESX 9.0 usa Host Profiles para manter os hosts iguais. A equipe quer adotar o substituto recomendado, com a configuração desejada descrita no nível do cluster. O que deve ativar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vSphere Configuration Profiles",
+        "Certa: define a configuração desejada em JSON para o cluster e corrige os hosts divergentes."
+      ],
+      [
+        "vSphere Auto Deploy",
+        "Também foi marcado como obsoleto no ESX 9.0 e serve para inicializar hosts pela rede."
+      ],
+      [
+        "ESX Image Builder",
+        "Trata da imagem de instalação do ESX, e não da configuração dos hosts."
+      ],
+      [
+        "Distributed Resource Scheduler",
+        "Distribui VMs entre hosts, sem padronizar as configurações deles."
+      ]
+    ],
+    "resolver": "Host Profiles está obsoleto no vCenter 9.0. O substituto trabalha com estado desejado por cluster.",
+    "executar": [
+      "Selecione o cluster e abra Configure > Desired State > Configuration",
+      "Importe a configuração de um host de referência",
+      "Execute Check Compliance e revise as diferenças",
+      "Aplique com Remediate"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Antes de ativar o vSphere Configuration Profiles em um cluster existente, o administrador pergunta se poderá desfazer a escolha depois, caso não goste do resultado. Qual é a resposta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Não, a ativação é permanente naquele cluster",
+        "Certa: a documentação informa que a mudança não pode ser desfeita nem desativada."
+      ],
+      [
+        "Sim, desde que os hosts reiniciem em modo de manutenção",
+        "Reiniciar os hosts não retira o recurso do cluster."
+      ],
+      [
+        "Sim, basta reassociar o Host Profile antigo ao cluster",
+        "Depois da troca, o cluster não volta a ser administrado por Host Profiles."
+      ],
+      [
+        "Não, exceto se o vCenter for restaurado para outro domínio de SSO",
+        "O domínio de SSO não tem relação com a possibilidade de reverter."
+      ]
+    ],
+    "resolver": "Antes de uma mudança irreversível, a boa prática é testar em um cluster menos crítico. Este é um desses casos.",
+    "executar": [
+      "Escolha um cluster de teste com o mesmo hardware",
+      "Ative o recurso e revise o documento JSON gerado",
+      "Só depois repita nos clusters de produção"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "Um vCenter 9.0 administra doze clusters com o mesmo hardware. A equipe quer criar uma única imagem do ESX, com drivers e complementos, e aplicá-la a todos sem recriá-la em cada um. Qual recurso usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Image Library do vSphere Lifecycle Manager",
+        "Certa: guarda imagens no nível do vCenter, para associá-las a vários clusters e hosts."
+      ],
+      [
+        "Content Library com uma ISO do ESX por cluster",
+        "Armazena arquivos e modelos, mas não define a imagem desejada dos clusters."
+      ],
+      [
+        "Baselines do vSphere Update Manager",
+        "O gerenciamento de clusters por baselines deixou de ter suporte no vCenter 9.0."
+      ],
+      [
+        "Customization Specification do vCenter",
+        "Personaliza o sistema convidado das VMs, e não os hosts."
+      ]
+    ],
+    "resolver": "A pista é uma imagem para muitos clusters do mesmo vCenter. A biblioteca de imagens do Lifecycle Manager foi criada para isso.",
+    "executar": [
+      "No vSphere Client, abra Menu > Lifecycle Manager > Image Library",
+      "Crie a imagem com versão base, vendor add-on e componentes",
+      "Atribua a imagem aos clusters",
+      "Rode a verificação de conformidade antes de remediar"
+    ]
+  },
+  {
+    "dominio": 1,
+    "enunciado": "O fornecedor de servidores monitorava o hardware por um CIM provider instalado no ESX 8. Após a ida para o ESX 9.0, os alertas pararam. Qual é a causa?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O ESX 9.0 removeu o CIM, e é preciso obter do fornecedor um substituto",
+        "Certa: a pilha CIM, com SFCB e WSMan, foi removida, assim como o OpenSLP."
+      ],
+      [
+        "O serviço CIM vem desligado no ESX 9.0 e basta iniciá-lo no host",
+        "Não há serviço a iniciar, porque a pilha foi retirada do produto."
+      ],
+      [
+        "O CIM provider precisa ser reinstalado com nível de aceitação CommunitySupported",
+        "Mudar o nível de aceitação não devolve a pilha removida."
+      ],
+      [
+        "O vCenter HA bloqueia consultas de hardware durante a atualização",
+        "O vCenter HA não interfere no monitoramento de hardware dos hosts."
+      ]
+    ],
+    "resolver": "A parada coincide com a mudança de versão. CIM e SLP já estavam obsoletos no ESX 8.0 e saíram no 9.0.",
+    "executar": [
+      "Liste os componentes do fornecedor com `esxcli software vib list`",
+      "Consulte o fabricante sobre a ferramenta compatível com o ESX 9.0",
+      "Atualize o monitoramento antes de levar os demais hosts à versão nova"
+    ]
+  }
+]

@@ -1,0 +1,758 @@
+[
+  {
+    "dominio": 4,
+    "enunciado": "Uma empresa quer que os desenvolvedores criem VMs, contêineres e clusters Kubernetes pela mesma API, sobre os clusters vSphere que já existem. Qual componente do VCF transforma esses clusters em uma plataforma Kubernetes?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vSphere Supervisor",
+        "Certa: ele cria um plano de controle Kubernetes sobre os clusters vSphere e oferece os serviços por essa API."
+      ],
+      [
+        "vSphere Kubernetes release",
+        "É a distribuição de Kubernetes usada pelos nós dos clusters VKS."
+      ],
+      [
+        "vSphere Lifecycle Manager",
+        "Administra imagens e versões dos hosts ESX."
+      ],
+      [
+        "vSphere Configuration Profiles",
+        "Padroniza a configuração dos hosts de um cluster."
+      ]
+    ],
+    "resolver": "Comece pela base: primeiro o vSphere ganha uma API Kubernetes, e só depois outros serviços, como o VKS, rodam nela.",
+    "executar": [
+      "No vSphere Client, abra Menu > Supervisor Management",
+      "Veja em Supervisors os clusters já ativados",
+      "Baixe a VCF CLI pela página do IP do Supervisor",
+      "Conecte-se com `vcf context create NOME_DO_CONTEXTO --endpoint IP_DO_SUPERVISOR --username USUARIO_SSO --auth-type basic` (e `--ca-certificate ARQUIVO`, se o certificado não for confiável)"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Dentro de um host ESX que faz parte de um Supervisor, qual componente faz o papel do kubelet e permite ao host participar do cluster Kubernetes?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Spherelet",
+        "Certa: é a versão do kubelet portada para o ESX, executada em cada host."
+      ],
+      [
+        "CRX",
+        "É o ambiente de execução leve usado pelos vSphere Pods."
+      ],
+      [
+        "Antrea",
+        "É o plug-in de rede padrão dos clusters VKS."
+      ],
+      [
+        "VM Operator",
+        "Roda no Supervisor e administra VMs declaradas no Kubernetes."
+      ]
+    ],
+    "resolver": "Associe o papel ao nome: o agente do nó no Kubernetes é o kubelet, e no ESX ele ganhou outro nome.",
+    "executar": [
+      "Conecte-se ao Supervisor com a VCF CLI",
+      "Liste os nós com `kubectl get nodes`",
+      "Observe os hosts ESX com a função agent ao lado das VMs do plano de controle"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma aplicação crítica em Kubernetes deve continuar disponível mesmo com a perda de um cluster vSphere inteiro. Qual desenho de Supervisor atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Supervisor em três vSphere Zones, cada uma em um cluster vSphere",
+        "Certa: as VMs do plano de controle ficam em clusters diferentes, e as cargas podem se espalhar."
+      ],
+      [
+        "Supervisor em uma vSphere Zone, com três VMs de plano de controle",
+        "Protege contra a falha de um host, mas todas ficam no mesmo cluster vSphere."
+      ],
+      [
+        "Supervisor em uma vSphere Zone, com vSphere HA e DRS ativos",
+        "O HA religa VMs dentro do cluster, que é o que se perdeu."
+      ],
+      [
+        "Supervisor em duas vSphere Zones, com uma VM de reserva",
+        "As zonas de gerenciamento são uma ou três, e nunca duas."
+      ]
+    ],
+    "resolver": "O domínio de falha citado é o cluster. Só se protege dele quem distribui a plataforma entre vários clusters.",
+    "executar": [
+      "Prepare três clusters com HA e DRS e uma rede comum",
+      "Crie as zonas em vCenter > Configure > vSphere Zones",
+      "Ative o Supervisor nas três zonas",
+      "Crie um namespace que use as três zonas"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um Supervisor foi ativado com uma única zona de gerenciamento. Um ano depois, a empresa quer que o plano de controle fique distribuído em três zonas. O que é possível fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Implantar outro Supervisor com três zonas de gerenciamento",
+        "Certa: a quantidade de zonas de gerenciamento é definida na ativação e não muda depois."
+      ],
+      [
+        "Acrescentar duas zonas de gerenciamento ao Supervisor atual",
+        "Depois da ativação, só é possível acrescentar zonas para cargas."
+      ],
+      [
+        "Aumentar o tamanho do plano de controle para Large",
+        "Muda CPU e memória das VMs, e não a distribuição."
+      ],
+      [
+        "Passar o plano de controle de uma para três VMs",
+        "Melhora a disponibilidade na mesma zona, sem criar outras."
+      ]
+    ],
+    "resolver": "Diferencie zonas de gerenciamento de zonas de carga. As primeiras são uma decisão de projeto, tomada antes de ativar.",
+    "executar": [
+      "Verifique as zonas atuais em Supervisor Management > Supervisors",
+      "Planeje três clusters vSphere para o novo Supervisor",
+      "Ative-o e migre as cargas, recriando os clusters VKS",
+      "Desative o antigo após validar"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma equipe planeja um Supervisor no VCF 9.0 e define a relação entre vSphere Zones e clusters vSphere. Quais duas afirmações estão corretas? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Cada zona corresponde a um cluster vSphere",
+        "Certa: no Supervisor, a zona é associada a um cluster, que vira o domínio de falha."
+      ],
+      [
+        "Uma zona pertence a um só Supervisor",
+        "Certa: a mesma zona não pode ser dividida entre Supervisores."
+      ],
+      [
+        "Cada zona corresponde a um host ESX",
+        "A falha de um host é tratada dentro do cluster, por HA e DRS."
+      ],
+      [
+        "Uma zona reúne vários data centers físicos",
+        "A zona é um cluster, e não um agrupamento de locais."
+      ],
+      [
+        "Um namespace só pode usar uma zona",
+        "Um namespace pode usar de uma a três zonas."
+      ]
+    ],
+    "resolver": "Zona é domínio de falha no nível de cluster. A partir daí, compare as escalas maior e menor.",
+    "executar": [
+      "Abra o vCenter em Configure > vSphere Zones",
+      "Veja o cluster associado a cada zona",
+      "Em um namespace, confira as zonas usadas em Summary"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um grupo quer experimentar o VM Service no Supervisor com o mínimo de infraestrutura, usando a implantação simplificada do VCF 9.0 sem balanceador de carga. O que ficará indisponível nesse estado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Os Supervisor Services e os vSphere Pods",
+        "Certa: sem balanceador, a implantação simplificada oferece somente o VM Service."
+      ],
+      [
+        "A criação de VMs pelo VM Service",
+        "É justamente o recurso oferecido nesse modo."
+      ],
+      [
+        "O acesso ao vSphere Client pelos administradores",
+        "O vCenter não depende do balanceador do Supervisor."
+      ],
+      [
+        "O vMotion das demais VMs do cluster",
+        "O Supervisor não retira os recursos comuns do vSphere."
+      ]
+    ],
+    "resolver": "O modo simplificado serve para começar pequeno. Liberar o restante exige acrescentar um balanceador depois.",
+    "executar": [
+      "Ative o Supervisor simplificado em um cluster de teste",
+      "Crie um namespace e uma VM pelo VM Service",
+      "Quando precisar dos demais serviços, acrescente um balanceador de carga"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um ambiente vSphere ativa o Supervisor com rede VDS, sem NSX e sem Avi. Qual componente incluído pode fornecer os endereços virtuais de camada 4?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Foundation Load Balancer",
+        "Certa: atende a pilha VDS com balanceamento de camada 4, em um ou dois nós."
+      ],
+      [
+        "NSX Load Balancer",
+        "Depende da pilha de rede do NSX, que não está em uso."
+      ],
+      [
+        "Contour",
+        "É um controlador de ingress, de camada 7, que precisa de um balanceador à frente."
+      ],
+      [
+        "Harbor",
+        "É um registro de imagens de contêiner."
+      ]
+    ],
+    "resolver": "O cenário retira NSX e Avi. Entre as opções que restam, só uma é um balanceador de camada 4.",
+    "executar": [
+      "Na ativação do Supervisor, escolha vSphere Distributed Switch como rede",
+      "Selecione Foundation Load Balancer e o modo com dois nós",
+      "Reserve a faixa de endereços virtuais",
+      "Crie um Service do tipo LoadBalancer e veja o IP com `kubectl get svc`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "No VCF 9.0, um Supervisor deve usar redes criadas por VPC, para integração com o VCF Automation. Quais dois requisitos de rede precisam ser atendidos? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Transit gateway com conexão centralizada",
+        "Certa: o Supervisor em VPC depende da conexão centralizada, com serviços nos nós Edge."
+      ],
+      [
+        "Edge cluster pronto antes de criar os namespaces",
+        "Certa: os namespaces precisam dos serviços fornecidos pelos nós Edge."
+      ],
+      [
+        "Uma VLAN distinta para cada namespace",
+        "Na pilha VPC, as redes dos namespaces são criadas pelo NSX."
+      ],
+      [
+        "Foundation Load Balancer com dois nós",
+        "Ele pertence à pilha VDS; na VPC se usa o balanceador do NSX ou o Avi."
+      ],
+      [
+        "Transit gateway com conexão distribuída",
+        "Esse tipo não oferece os serviços centralizados de que o Supervisor precisa."
+      ]
+    ],
+    "resolver": "Balanceamento e NAT precisam de um lugar para rodar. Isso leva aos nós Edge e à conexão que passa por eles.",
+    "executar": [
+      "Confira o Edge cluster em System > Fabric > Nodes > Edge Clusters",
+      "Verifique o tipo de conexão externa do transit gateway",
+      "Na ativação do Supervisor, escolha VCF Networking with VPC",
+      "Crie um namespace e veja a VPC gerada"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um cluster VKS em produção roda serviços comuns em nós de trabalho pequenos. Uma nova aplicação do mesmo cluster precisa de nós com muito mais memória. Como atender sem superdimensionar os nós que já existem?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Acrescentar um node pool com outra classe de VM",
+        "Certa: cada node pool tem classe e quantidade de nós próprias dentro do mesmo cluster."
+      ],
+      [
+        "Trocar a classe de VM dos nós do plano de controle",
+        "Os nós do plano de controle não são o lugar das cargas da aplicação."
+      ],
+      [
+        "Aumentar o limite de memória do vSphere Namespace",
+        "O limite libera mais consumo total, mas não muda o tamanho dos nós existentes."
+      ],
+      [
+        "Aumentar o número de réplicas do node pool atual",
+        "Isso cria mais nós pequenos, e nenhum deles comporta o pod que exige muita memória."
+      ]
+    ],
+    "resolver": "A necessidade é ter tamanhos diferentes de nó no mesmo cluster. Isso se resolve com node pools separados.",
+    "executar": [
+      "Associe ao vSphere Namespace a classe de VM com mais memória",
+      "No manifesto do cluster, acrescente um item em `topology.workers.machineDeployments` com essa classe",
+      "Aplique o manifesto com `kubectl apply -f ARQUIVO` no contexto do namespace",
+      "Direcione a aplicação aos novos nós com rótulos e `nodeSelector`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um desenvolvedor pergunta qual é a diferença entre um vSphere Pod e um pod comum de um cluster VKS. Qual explicação está correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O vSphere Pod é uma pequena VM com kernel próprio, que roda direto no ESX",
+        "Certa: o isolamento é semelhante ao de uma VM, sem um nó Linux compartilhado."
+      ],
+      [
+        "O vSphere Pod compartilha o kernel do ESX com os outros pods do host",
+        "Cada um tem seu próprio kernel Linux, sem usar o do ESX."
+      ],
+      [
+        "O vSphere Pod é um cluster Kubernetes completo com um único nó",
+        "É só um pod; cluster completo é o que o VKS entrega."
+      ],
+      [
+        "O vSphere Pod roda dentro de um nó de trabalho do VKS",
+        "Quem faz isso é o pod comum do cluster VKS."
+      ]
+    ],
+    "resolver": "Compare onde cada um roda e de quem é o kernel. Isso explica também a diferença de isolamento.",
+    "executar": [
+      "Crie um pod no namespace do Supervisor e outro em um cluster VKS",
+      "No vCenter, veja que só o primeiro aparece como objeto próprio",
+      "Compare os nós com `kubectl get pod -o wide`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um administrador vai entregar um vSphere Namespace a uma equipe. Ela deve criar cargas, mas não pode consumir todo o cluster nem ver outros namespaces. O que ele configura no namespace?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Permissões para a equipe e limites de CPU, memória e armazenamento",
+        "Certa: um namespace novo nasce sem limites, e acesso e cotas são definidos nele."
+      ],
+      [
+        "Uma regra de antiafinidade do DRS para as VMs da equipe",
+        "Regula o posicionamento, e não o consumo nem o acesso."
+      ],
+      [
+        "Um cluster vSphere exclusivo, com senha de root própria",
+        "É desproporcional e não usa o isolamento do namespace."
+      ],
+      [
+        "Uma transport zone com o nome da equipe e um segmento",
+        "Trata do alcance de rede, e não de cotas e permissões."
+      ]
+    ],
+    "resolver": "O namespace é a fronteira entre quem administra e quem consome. Lembre que, sem limites definidos, ele pode usar tudo.",
+    "executar": [
+      "Abra Supervisor Management > Namespaces > New Namespace",
+      "Em Permissions, acrescente o grupo com Can Edit",
+      "Em Capacity and Usage, edite os limites",
+      "Associe políticas de armazenamento, classes de VM e biblioteca de conteúdo"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma líder técnica, com conta do vCenter SSO, deve poder criar e excluir vSphere Namespaces por `kubectl`, sem abrir chamados. Qual função ela precisa receber?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Owner",
+        "Certa: é a função que permite administrar namespaces por kubectl, e só existe para contas do vCenter SSO."
+      ],
+      [
+        "Can Edit",
+        "Permite trabalhar dentro do namespace, mas não criar ou excluir namespaces."
+      ],
+      [
+        "Can View",
+        "Dá apenas leitura dos objetos do namespace."
+      ],
+      [
+        "Read-only no vCenter",
+        "É uma função do inventário do vCenter, sem poder sobre namespaces."
+      ]
+    ],
+    "resolver": "São três níveis no namespace: ver, trabalhar e possuir. Criar e excluir é do último.",
+    "executar": [
+      "Ative Namespace Self-Service em Supervisor Management > Supervisors > Configure > General",
+      "Defina limites e permissões no modelo",
+      "Com o Namespace Self-Service já ativado no Supervisor, entre com a conta e rode `kubectl create namespace NOME`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma equipe não encontra nenhuma StorageClass ao rodar `kubectl get storageclass` em seu contexto do Supervisor. O que o administrador deve fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Associar uma política de armazenamento ao namespace",
+        "Certa: cada política associada aparece para a equipe como uma StorageClass."
+      ],
+      [
+        "Criar um datastore com o mesmo nome do vSphere Namespace",
+        "O nome do datastore não gera uma StorageClass."
+      ],
+      [
+        "Instalar o Harbor no Supervisor e publicar uma imagem",
+        "O Harbor guarda imagens de contêiner, e não volumes."
+      ],
+      [
+        "Dar à equipe a função Administrator no vCenter",
+        "O excesso de permissão não cria a associação que falta."
+      ]
+    ],
+    "resolver": "A ponte entre vSphere e Kubernetes no armazenamento é a política: no vCenter é VM Storage Policy, e no Kubernetes é StorageClass.",
+    "executar": [
+      "Crie ou escolha a política em Policies and Profiles > VM Storage Policies",
+      "No namespace, abra Storage > Edit Storage e selecione-a",
+      "Rode de novo `kubectl get storageclass`",
+      "Crie um PersistentVolumeClaim de teste"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Ao criar um cluster VKS, o desenvolvedor recebe erro porque a classe de VM `guaranteed-large` não está disponível. No vCenter, ela existe. Qual é a causa?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A classe não foi associada ao vSphere Namespace",
+        "Certa: existir no vCenter não basta; cada namespace recebe as classes que pode usar."
+      ],
+      [
+        "A classe só pode ser usada por vSphere Pods",
+        "Classes de VM dimensionam VMs, como as dos nós VKS."
+      ],
+      [
+        "A classe precisa ter o mesmo nome do cluster",
+        "Não há relação entre os nomes."
+      ],
+      [
+        "A classe exige um Supervisor de três zonas",
+        "As classes funcionam com qualquer quantidade de zonas."
+      ]
+    ],
+    "resolver": "Quase tudo no namespace segue a mesma lógica: o administrador precisa associar o recurso antes que a equipe o use.",
+    "executar": [
+      "No namespace, abra VM Service > Add VM Class e marque a classe",
+      "No contexto do namespace, liste com `kubectl get virtualmachineclass`",
+      "Aplique de novo o manifesto com `kubectl apply -f CLUSTER.yaml`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um cluster VKS de produção sofre lentidão no plano de controle quando os hosts ficam disputados. Os nós usam classes best-effort. Qual ajuste ataca a causa?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Trocar para uma classe guaranteed",
+        "Certa: ela reserva todos os recursos configurados, o que protege os nós da disputa."
+      ],
+      [
+        "Aumentar o número de vSphere Namespaces da equipe",
+        "Mais namespaces não reservam recursos para os nós."
+      ],
+      [
+        "Trocar o plug-in de rede de Antrea para Calico",
+        "A rede do cluster não resolve disputa por CPU e memória."
+      ],
+      [
+        "Mudar o VKr para uma versão com menos componentes",
+        "A versão do Kubernetes não garante recursos nos hosts."
+      ]
+    ],
+    "resolver": "Best-effort não reserva nada. Em disputa, quem tem reserva é atendido primeiro.",
+    "executar": [
+      "Associe a classe `guaranteed-large` ao namespace",
+      "Troque o valor da variável vmClass no manifesto do cluster",
+      "Aplique e acompanhe a troca gradual dos nós com `kubectl get machines`",
+      "Confira a reserva das VMs no vCenter"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um ambiente sem acesso à internet precisa oferecer versões de Kubernetes para clusters VKS. Como disponibilizar os vSphere Kubernetes releases?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Importar os OVAs em uma biblioteca de conteúdo local",
+        "Certa: a biblioteca local é o caminho para ambientes isolados, com o nome do item igual ao do VKr."
+      ],
+      [
+        "Criar uma biblioteca inscrita no endereço público da Broadcom",
+        "A sincronização exige saída para a internet."
+      ],
+      [
+        "Copiar os OVAs para a pasta raiz de um datastore vSAN",
+        "O Supervisor lê os VKr de uma biblioteca de conteúdo."
+      ],
+      [
+        "Instalar o Harbor e enviar os OVAs como imagens de contêiner",
+        "O Harbor guarda imagens de contêiner, e o VKr é um modelo OVA."
+      ]
+    ],
+    "resolver": "Com internet, biblioteca inscrita; sem internet, biblioteca local. O cuidado extra é o nome do item.",
+    "executar": [
+      "Baixe os arquivos do VKr em uma máquina com internet",
+      "Crie uma Local content library no vCenter",
+      "Importe cada OVA com o nome completo do VKr",
+      "Associe a biblioteca e confira com `kubectl get kubernetesreleases`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um cluster VKS precisa passar do Kubernetes 1.31 para o 1.32. O operador já está no contexto do vSphere Namespace correto. Qual ação inicia a atualização?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Alterar `topology.version` no manifesto do cluster para o novo VKr",
+        "Certa: a mudança da versão dispara a troca gradual dos nós."
+      ],
+      [
+        "Executar `apt upgrade` em cada nó do cluster por SSH",
+        "Os nós são recriados a partir de imagens, e não atualizados no lugar."
+      ],
+      [
+        "Atualizar o vCenter para uma versão que já traga o Kubernetes 1.32",
+        "Atualizar o vCenter não troca a versão dos clusters VKS."
+      ],
+      [
+        "Editar manualmente a variável TKR_DATA do cluster",
+        "Ela é preenchida pelo sistema, e a edição manual deve ser evitada."
+      ]
+    ],
+    "resolver": "O modelo é declarativo: altere a versão desejada, e o controlador faz o resto. Confira antes se a versão aparece como atualização disponível.",
+    "executar": [
+      "Liste as versões com `kubectl get kubernetesreleases`",
+      "Confirme UpdatesAvailable no status do cluster",
+      "Rode `kubectl edit cluster NOME_DO_CLUSTER` e altere `topology.version`",
+      "Acompanhe com `kubectl get machines -w`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Durante a atualização gradual de um cluster VKS para um VKr mais novo, em qual ordem os elementos são atualizados?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Complementos, plano de controle e nós de trabalho",
+        "Certa: os complementos vêm primeiro, e os nós de trabalho ficam por último."
+      ],
+      [
+        "Nós de trabalho, plano de controle e complementos",
+        "Nós de trabalho não podem ficar em versão mais nova que o plano de controle."
+      ],
+      [
+        "Plano de controle, nós de trabalho e complementos",
+        "Os complementos não ficam para o fim nesse fluxo."
+      ],
+      [
+        "Todos ao mesmo tempo, com parada total do cluster",
+        "A troca é gradual, justamente para evitar a parada."
+      ]
+    ],
+    "resolver": "Fixe os extremos: complementos abrem a fila, e os nós de trabalho fecham.",
+    "executar": [
+      "Garanta réplicas suficientes e PodDisruptionBudgets nas aplicações",
+      "Inicie a atualização e observe `kubectl get machines -w`",
+      "Ao final, confira a versão dos nós com `kubectl get nodes`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma empresa quer que um cluster VKS acrescente nós de trabalho sozinho quando faltarem recursos para os pods. O que instalar e com qual cuidado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Cluster Autoscaler, na mesma versão secundária do VKr",
+        "Certa: é um pacote opcional do cluster, e a versão secundária precisa coincidir com a do Kubernetes."
+      ],
+      [
+        "Cluster Autoscaler, sempre na versão mais nova disponível",
+        "Uma versão secundária diferente da usada no cluster não é o recomendado."
+      ],
+      [
+        "vSphere DRS, em modo totalmente automatizado",
+        "Move VMs entre hosts, mas não cria nós no cluster."
+      ],
+      [
+        "Contour, com um Service do tipo LoadBalancer",
+        "Publica aplicações por HTTP, sem alterar o número de nós."
+      ]
+    ],
+    "resolver": "São duas partes: a ferramenta que cria nós e a compatibilidade dela com a versão do cluster.",
+    "executar": [
+      "Verifique a versão do cluster com `kubectl version`",
+      "Instale o pacote cluster-autoscaler da versão correspondente",
+      "Defina mínimo e máximo nas anotações do grupo de nós",
+      "Gere carga em teste e observe novos nós"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma equipe instala Supervisor Services em um ambiente novo e quer usar o Harbor como registro de imagens. O que deve estar disponível antes?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um controlador de ingress, como o Contour",
+        "Certa: o Harbor é publicado por ingress, e por isso o Contour vem antes."
+      ],
+      [
+        "Um cluster VKS dedicado para hospedar o Harbor",
+        "Como Supervisor Service, ele roda no próprio Supervisor."
+      ],
+      [
+        "O Argo CD, para publicar as imagens do Harbor",
+        "O Argo CD entrega aplicações por GitOps e não é requisito do Harbor."
+      ],
+      [
+        "O Velero vSphere Operator, com um repositório S3",
+        "Ele cuida de backup, e não da publicação do registro."
+      ]
+    ],
+    "resolver": "Um registro precisa ser acessado por HTTPS. Pergunte quem recebe esse acesso e o leva até o serviço.",
+    "executar": [
+      "Adicione o Contour em Supervisor Management > Services > Add New Service",
+      "Instale-o no Supervisor e anote o IP do Envoy",
+      "Adicione o Harbor e informe o FQDN e a StorageClass no YAML",
+      "Crie o registro DNS apontando para o IP do Envoy"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Quais dois serviços já vêm no Supervisor como serviços principais, que podem ser atualizados, mas não removidos? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "vSphere Kubernetes Service",
+        "Certa: é o serviço principal que cria e administra clusters Kubernetes."
+      ],
+      [
+        "Velero vSphere Operator",
+        "Certa: também vem instalado e dá suporte a backup das cargas."
+      ],
+      [
+        "Harbor",
+        "É opcional e instalado pelo administrador quando se deseja um registro."
+      ],
+      [
+        "Contour",
+        "É opcional e oferece ingress para aplicações."
+      ],
+      [
+        "Argo CD Operator",
+        "É opcional e serve para entrega contínua por GitOps."
+      ]
+    ],
+    "resolver": "Divida em serviços que nascem com o Supervisor e serviços do catálogo. Registro, ingress e GitOps são escolhas do administrador.",
+    "executar": [
+      "Abra Supervisor Management > Services",
+      "Compare a lista com a guia de serviços instalados do Supervisor",
+      "Verifique se há versão nova dos serviços principais"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um administrador mudou um Supervisor Service para o estado Deactivated no vCenter. O serviço já estava instalado em um Supervisor. O que acontece com ele?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Continua rodando onde está, mas não pode ser instalado em outros",
+        "Certa: a desativação impede novas instalações, sem parar as que existem."
+      ],
+      [
+        "É removido na hora, junto com o namespace e os dados gravados",
+        "A remoção depende da desinstalação, que é outro passo."
+      ],
+      [
+        "Para de responder até que alguém o ative de novo",
+        "A desativação não interrompe a execução."
+      ],
+      [
+        "Volta automaticamente para a versão anterior do serviço",
+        "O estado não altera a versão instalada."
+      ]
+    ],
+    "resolver": "Desativar, desinstalar e excluir são três passos distintos. O primeiro só fecha a porta para instalações novas.",
+    "executar": [
+      "Abra Supervisor Management > Services e localize o cartão do serviço",
+      "Em Actions, escolha Manage Service para ver onde está instalado",
+      "Para retirar de vez: desative, desinstale de cada Supervisor e só então exclua"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma aplicação legada exige um sistema operacional com kernel próprio e não pode ir para contêiner. A equipe quer declará-la em YAML, ao lado dos contêineres, no mesmo vSphere Namespace. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "VM Service",
+        "Certa: permite criar e administrar VMs por manifesto Kubernetes no namespace."
+      ],
+      [
+        "vSphere Pod",
+        "Executa contêineres, e a aplicação não pode ser conteinerizada."
+      ],
+      [
+        "Cloud Provider Plugin",
+        "Integra os clusters VKS à rede e ao armazenamento do Supervisor."
+      ],
+      [
+        "Secret Store Service",
+        "Guarda segredos usados pelas cargas."
+      ]
+    ],
+    "resolver": "A carga precisa ser uma VM, e a forma de pedir precisa ser Kubernetes. Só um serviço junta as duas condições.",
+    "executar": [
+      "Associe ao namespace uma classe de VM e uma biblioteca com a imagem",
+      "Liste as imagens com `kubectl get virtualmachineimages`",
+      "Escreva um manifesto do tipo VirtualMachine com imagem, classe e StorageClass",
+      "Aplique com `kubectl apply -f VM.yaml` e veja `kubectl get vm`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Após criar um cluster VKS com VKr recente, um Deployment que roda como root e pede modo privilegiado tem os pods recusados. O cluster está saudável. O que explica isso?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O Pod Security Admission aplica um padrão restritivo",
+        "Certa: os VKr recentes já vêm com a política restrita, que recusa pods privilegiados."
+      ],
+      [
+        "O namespace do Supervisor atingiu o limite de armazenamento",
+        "A falta de cota geraria erro de volume, e não recusa por privilégio."
+      ],
+      [
+        "O Antrea bloqueia contêineres que executam como root",
+        "O plug-in de rede trata de conectividade e políticas de rede."
+      ],
+      [
+        "A classe de VM best-effort não aceita pods privilegiados",
+        "A classe define CPU e memória dos nós, e não a segurança dos pods."
+      ]
+    ],
+    "resolver": "Root e modo privilegiado são sinais de política de segurança de pods. A correção preferida é ajustar a aplicação.",
+    "executar": [
+      "Veja a mensagem com `kubectl get events -n NAMESPACE`",
+      "Ajuste o securityContext para rodar sem root",
+      "Se for inevitável, libere só um namespace com `kubectl label --overwrite ns NAMESPACE pod-security.kubernetes.io/enforce=privileged`"
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "O plano de controle de um Supervisor está no tamanho Small e ficou sobrecarregado com muitos namespaces. O administrador vai mudar o tamanho. Quais duas afirmações estão corretas? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "O tamanho pode ser aumentado depois da ativação",
+        "Certa: a mudança é feita nas configurações gerais do Supervisor."
+      ],
+      [
+        "O tamanho não pode ser reduzido depois",
+        "Certa: só é permitido aumentar, e por isso convém crescer um degrau por vez."
+      ],
+      [
+        "A mudança exige recriar todos os clusters VKS",
+        "Ela afeta as VMs do plano de controle do Supervisor, e não os clusters das equipes."
+      ],
+      [
+        "O tamanho é definido pela classe de VM do namespace",
+        "Classes atendem às cargas dos namespaces, e não ao plano de controle do Supervisor."
+      ],
+      [
+        "Tamanhos maiores exigem três vSphere Zones",
+        "O tamanho não depende da quantidade de zonas."
+      ]
+    ],
+    "resolver": "Pense em uma escada que só sobe: Tiny, Small, Medium e Large. Cresça com base em medição.",
+    "executar": [
+      "Meça CPU e memória das VMs do plano de controle no vCenter",
+      "Abra Supervisor Management > Supervisors > Configure > General > Control Plane Size",
+      "Selecione Medium e aguarde a troca gradual",
+      "Confirme o estado Running do Supervisor"
+    ]
+  }
+]

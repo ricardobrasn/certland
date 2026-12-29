@@ -1,0 +1,829 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa quer adotar infraestrutura como código (IaC). Qual descrição define melhor essa prática?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir e gerenciar a infraestrutura em arquivos legíveis e versionáveis",
+    "IaC é isso: a infraestrutura descrita em arquivos que podem ser versionados, revisados e reutilizados."
+   ],
+   [
+    "Registrar em um wiki cada passo feito manualmente no console da nuvem",
+    "Isso é documentação de um processo manual; o texto não provisiona nada."
+   ],
+   [
+    "Hospedar o código-fonte das aplicações em servidores criados na nuvem",
+    "Isso trata de onde a aplicação roda, e não de como a infraestrutura é definida."
+   ],
+   [
+    "Contratar um provedor que gerencie os servidores em nome da empresa",
+    "Isso é terceirizar a operação; a definição da infraestrutura segue fora do código."
+   ]
+  ],
+  "resolver": "O centro da definição é o arquivo de configuração que descreve a infraestrutura e serve para criá-la. Documentar, hospedar ou terceirizar não cumprem esse papel.",
+  "executar": [
+   "Crie uma pasta e um arquivo `main.tf` com um recurso simples, como `resource \"random_pet\" \"nome\" {}`",
+   "Rode `terraform init` e `terraform apply`",
+   "Grave o arquivo no Git com `git add main.tf` e `git commit -m \"primeira infraestrutura\"`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um colega diz que o Terraform usa uma abordagem declarativa. O que isso significa para quem escreve a configuração?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Descreve-se o estado final desejado, e a ferramenta calcula as ações",
+    "Na abordagem declarativa você diz o que quer, e o Terraform descobre como chegar lá."
+   ],
+   [
+    "Escrevem-se os comandos na ordem exata em que devem ser executados",
+    "Essa é a abordagem imperativa, típica de scripts de shell."
+   ],
+   [
+    "Declara-se cada chamada de API com o método e o corpo da requisição",
+    "Quem conhece e chama a API é o provider; a configuração não descreve requisições."
+   ],
+   [
+    "Informa-se a lista de diferenças entre a versão atual e a próxima",
+    "A diferença é calculada pelo Terraform no plano, e não escrita pelo usuário."
+   ]
+  ],
+  "resolver": "Declarativo é descrever o resultado; imperativo é descrever os passos. O Terraform compara o desejado com o existente e monta o plano sozinho.",
+  "executar": [
+   "Escreva um recurso em `main.tf` sem indicar nenhum passo de criação",
+   "Rode `terraform plan` e veja as ações que o Terraform calculou",
+   "Mude um argumento e rode `terraform plan` de novo para ver as novas ações"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma configuração do Terraform tem `count = 3` em um recurso de máquina virtual, e as três já existem. Alguém altera para `count = 5` e aplica. O que acontece?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "São criadas duas máquinas, e as três atuais são mantidas",
+    "O número declarado é o total desejado; faltam duas para chegar a cinco."
+   ],
+   [
+    "São criadas cinco máquinas, somando oito em execução",
+    "Isso ocorreria com um script imperativo que mandasse criar cinco, sem olhar o que existe."
+   ],
+   [
+    "As três são destruídas e cinco novas são criadas no lugar",
+    "Aumentar `count` não exige substituir as instâncias que já correspondem à configuração."
+   ],
+   [
+    "O Terraform recusa a mudança até que as três sejam apagadas",
+    "Mudar a quantidade é uma alteração normal, tratada no plano seguinte."
+   ]
+  ],
+  "resolver": "Em IaC declarativa, 5 é o total desejado. O Terraform compara com as 3 existentes e propõe apenas o que falta.",
+  "executar": [
+   "Aplique um recurso com `count = 3`, por exemplo `random_pet`",
+   "Troque para `count = 5` e rode `terraform plan`",
+   "Confira o resumo `Plan: 2 to add, 0 to change, 0 to destroy`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um pipeline executa `terraform apply` toda noite com a mesma configuração. Nada mudou no código nem no ambiente, e nenhum recurso é alterado. Que propriedade explica esse resultado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Idempotência",
+    "Aplicar de novo a mesma definição leva ao mesmo estado, sem efeitos adicionais."
+   ],
+   [
+    "Elasticidade",
+    "Elasticidade é ajustar a capacidade conforme a demanda, o que não ocorreu aqui."
+   ],
+   [
+    "Alta disponibilidade",
+    "Isso trata de manter o serviço no ar em falhas, e não de repetir uma execução."
+   ],
+   [
+    "Interpolação",
+    "Interpolação é inserir valores de expressões em textos na linguagem de configuração."
+   ]
+  ],
+  "resolver": "Repetir a operação sem produzir novas mudanças é a definição de idempotência, um benefício central da IaC sobre scripts que recriam tudo.",
+  "executar": [
+   "Rode `terraform apply` em uma configuração de teste",
+   "Rode `terraform apply` outra vez, sem editar nada",
+   "Observe a mensagem `No changes. Your infrastructure matches the configuration.`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um script de shell usa a CLI da nuvem para criar uma rede e duas máquinas. Ao rodar pela segunda vez, ele falha porque a rede já existe. Qual vantagem do Terraform resolve esse problema?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele compara o que existe com o desejado e só age na diferença",
+    "O plano leva em conta os recursos já gerenciados, então a segunda execução não tenta recriar a rede."
+   ],
+   [
+    "Ele apaga os recursos anteriores antes de cada nova execução",
+    "O Terraform não destrói tudo a cada execução; mantém o que já está conforme."
+   ],
+   [
+    "Ele ignora os erros da API e segue para o próximo recurso",
+    "Um erro da API é relatado e interrompe o que depende daquele recurso."
+   ],
+   [
+    "Ele muda o nome dos recursos quando encontra um conflito",
+    "Os nomes vêm da configuração; o Terraform não os troca para evitar conflito."
+   ]
+  ],
+  "resolver": "O script repete comandos sem saber o que já fez. O Terraform conhece os recursos que gerencia e calcula só a diferença.",
+  "executar": [
+   "Aplique uma configuração com `terraform apply`",
+   "Execute `terraform plan` logo depois",
+   "Confirme que o plano não propõe recriar o que já existe"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Na configuração do Terraform, o bloco da máquina virtual aparece no arquivo antes do bloco da rede que ela referencia. Qual é o efeito dessa ordem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Nenhum, pois a ordem de criação vem das dependências entre recursos",
+    "O Terraform monta um grafo a partir das referências, e a posição no arquivo não importa."
+   ],
+   [
+    "A máquina é criada primeiro e fica sem rede até o próximo apply",
+    "A referência à rede faz com que ela seja criada antes, onde quer que esteja escrita."
+   ],
+   [
+    "O Terraform recusa o arquivo, pois a rede precisa ser declarada antes",
+    "A linguagem não exige declaração prévia; os blocos podem estar em qualquer ordem."
+   ],
+   [
+    "Os dois são criados ao mesmo tempo, porque estão no mesmo arquivo",
+    "Só operações independentes correm em paralelo, e aqui existe uma dependência."
+   ]
+  ],
+  "resolver": "Por ser declarativa, a linguagem não funciona como um script de cima para baixo. As referências definem a ordem real.",
+  "executar": [
+   "Escreva um recurso que referencia outro declarado mais abaixo no arquivo",
+   "Rode `terraform apply` e observe a ordem de criação",
+   "Rode `terraform graph` para ver as dependências"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe quer que toda atualização de servidor seja feita criando um novo a partir de uma imagem nova e removendo o antigo, em vez de alterar o servidor em execução. Que conceito ela está adotando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Infraestrutura imutável",
+    "O componente não é modificado depois de criado; mudanças geram um substituto."
+   ],
+   [
+    "Infraestrutura mutável",
+    "Na mutável, o servidor em execução recebe as alterações no próprio lugar."
+   ],
+   [
+    "Infraestrutura efêmera sob demanda",
+    "Isso descreve ambientes de vida curta, e não a forma de fazer atualizações."
+   ],
+   [
+    "Infraestrutura definida por software",
+    "O termo se refere a controlar recursos por software, mesmo quando alterados no lugar."
+   ]
+  ],
+  "resolver": "A pista é substituir em vez de alterar. Isso reduz diferenças acumuladas entre servidores e simplifica voltar à imagem anterior.",
+  "executar": [
+   "Em um recurso de instância, troque o identificador da imagem",
+   "Rode `terraform plan`",
+   "Procure o símbolo `-/+` e a indicação `forces replacement`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe precisa criar redes, balanceadores e máquinas e, depois, instalar pacotes e ajustar arquivos dentro de cada sistema operacional. Como o Terraform normalmente se encaixa nesse cenário?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Provisiona a infraestrutura, e uma ferramenta de configuração cuida do interior",
+    "O foco do Terraform é o ciclo de vida dos recursos; ferramentas como o Ansible configuram o sistema."
+   ],
+   [
+    "Substitui a ferramenta de configuração, pois mantém os pacotes de cada servidor",
+    "O Terraform não acompanha continuamente pacotes e arquivos dentro do sistema operacional."
+   ],
+   [
+    "Só começa a atuar depois que as redes e as máquinas foram criadas à mão",
+    "Criar redes e máquinas é justamente a principal função do Terraform."
+   ],
+   [
+    "Instala um agente em cada servidor para receber as mudanças de infraestrutura",
+    "O Terraform age pelas APIs, por meio de providers, sem agente nos servidores."
+   ]
+  ],
+  "resolver": "Provisionamento e gerenciamento de configuração são papéis complementares. O Terraform cria os recursos; outra ferramenta, ou uma imagem pronta, cuida do conteúdo.",
+  "executar": [
+   "Crie a máquina com o Terraform e exponha o IP em um `output`",
+   "Leia o valor com `terraform output -raw NOME_DO_OUTPUT`",
+   "Use esse IP no inventário da ferramenta de configuração"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O que é necessário instalar nos servidores que o Terraform vai criar para que ele possa gerenciá-los como recursos da nuvem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Nada, porque o Terraform se comunica com as APIs do provedor",
+    "O Terraform roda na máquina do operador ou no pipeline e usa providers para chamar as APIs."
+   ],
+   [
+    "O agente do Terraform, que recebe as mudanças pela rede interna",
+    "Gerenciar recursos da nuvem não exige software do Terraform dentro das máquinas."
+   ],
+   [
+    "O mesmo binário do Terraform, na versão usada pela equipe",
+    "O binário só é necessário onde os comandos são executados."
+   ],
+   [
+    "Um servidor central do Terraform que coordene todas as máquinas",
+    "O Terraform não depende de um servidor mestre para provisionar recursos."
+   ]
+  ],
+  "resolver": "O alvo do Terraform é a API da plataforma, e não o sistema operacional. Por isso não há agente nem servidor mestre obrigatório.",
+  "executar": [
+   "Instale o Terraform só na sua estação e confira com `terraform version`",
+   "Configure as credenciais do provedor",
+   "Rode `terraform apply` e veja o recurso surgir sem instalar nada nele"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em que linguagem as configurações do Terraform costumam ser escritas, e que alternativa existe quando os arquivos são gerados por outro programa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "HCL, com a opção de sintaxe JSON em arquivos `.tf.json`",
+    "A sintaxe nativa é baseada em HCL, e a variante JSON é mais fácil de gerar por máquina."
+   ],
+   [
+    "YAML, com a opção de sintaxe TOML em arquivos `.tf.toml`",
+    "O Terraform não lê configurações em YAML nem em TOML."
+   ],
+   [
+    "Python, com a opção de modelos Jinja em arquivos `.tf.j2`",
+    "Python e Jinja são comuns em outras ferramentas; o Terraform não os interpreta."
+   ],
+   [
+    "JSON, com a opção de sintaxe XML em arquivos `.tf.xml`",
+    "JSON é a variante, e não a forma usual; XML não é aceito."
+   ]
+  ],
+  "resolver": "HCL foi feita para leitura humana. A variante JSON tem a mesma capacidade e atende à geração automática.",
+  "executar": [
+   "Escreva um recurso em `main.tf`",
+   "Escreva outro em `extra.tf.json`, na sintaxe JSON",
+   "Rode `terraform validate` e veja que os dois arquivos são lidos juntos"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa listou cinco práticas em uso. Quais duas podem ser consideradas infraestrutura como código? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Arquivos do Terraform em um repositório, aplicados por um pipeline",
+    "A definição está em código versionado e é ela que cria a infraestrutura."
+   ],
+   [
+    "Modelos do AWS CloudFormation guardados no Git e usados em cada implantação",
+    "O CloudFormation também é uma ferramenta de IaC, embora voltada à AWS."
+   ],
+   [
+    "Um vídeo mostrando como criar a rede no console da nuvem",
+    "Um vídeo orienta pessoas, mas não é executável nem comparável entre versões."
+   ],
+   [
+    "Uma planilha com os endereços IP e os nomes dos servidores ativos",
+    "A planilha é um inventário; ela não define nem cria a infraestrutura."
+   ],
+   [
+    "Um chamado que pede ao time de redes a abertura de uma porta",
+    "O chamado inicia um trabalho manual, sem definição em código."
+   ]
+  ],
+  "resolver": "Procure o que é, ao mesmo tempo, arquivo versionável e fonte executável da infraestrutura. IaC é uma prática, e não um produto único.",
+  "executar": [
+   "Liste como cada recurso do seu ambiente é criado hoje",
+   "Marque os que nascem de um arquivo executável e versionado",
+   "Escolha um dos demais para descrever em Terraform"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma auditoria pergunta quem alterou as regras de firewall em março, o que mudou e por quê. Qual prática de IaC responde a isso de forma mais direta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Manter as configurações em controle de versão, com mensagens de commit",
+    "O histórico mostra autor, data, conteúdo exato da mudança e o motivo registrado."
+   ],
+   [
+    "Rodar `terraform fmt` em todos os arquivos antes de cada implantação",
+    "O comando padroniza a formatação e não registra autores nem motivos."
+   ],
+   [
+    "Dividir os recursos em vários arquivos `.tf`, um para cada serviço",
+    "Organizar arquivos ajuda na leitura, mas não cria histórico de mudanças."
+   ],
+   [
+    "Usar variáveis para as portas em vez de valores fixos no código",
+    "Variáveis facilitam o reúso, mas não dizem quem mudou o quê."
+   ]
+  ],
+  "resolver": "Quem, quando, o quê e por quê são respostas do controle de versão. Tratar a infraestrutura como código traz esse histórico junto.",
+  "executar": [
+   "Localize o arquivo das regras, por exemplo `firewall.tf`",
+   "Rode `git log -p --since=2026-03-01 --until=2026-03-31 -- firewall.tf`",
+   "Use `git blame firewall.tf` para ver o autor de cada linha"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um administrador derrubou a produção ao mudar uma rota pelo console, sem ninguém conferir antes. A equipe quer que uma segunda pessoa avalie cada mudança antes de ela valer. O que a IaC permite fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Propor a mudança em um pull request, com o plano para revisão",
+    "Como a infraestrutura é código, ela passa pela mesma revisão por pares que o software."
+   ],
+   [
+    "Aplicar a mudança e pedir que o colega confira o console depois",
+    "A conferência viria tarde, com a produção já alterada."
+   ],
+   [
+    "Bloquear qualquer alteração de rota na produção até o fim do ano",
+    "Congelar mudanças não cria revisão e impede correções necessárias."
+   ],
+   [
+    "Enviar o arquivo de estado por e-mail para o colega dar o aval",
+    "O estado mostra o que existe, não a mudança proposta, e pode conter segredos."
+   ]
+  ],
+  "resolver": "A restrição é avaliar antes de aplicar. Pull request mais plano mostram a intenção e o efeito com antecedência.",
+  "executar": [
+   "Crie um branch com `git switch -c ajusta-rota`",
+   "Edite a configuração e rode `terraform plan`",
+   "Abra o pull request com o resumo do plano",
+   "Aplique só depois da aprovação"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Os ambientes de homologação e produção foram montados à mão e se comportam de modo diferente, o que causa falhas só na produção. Qual uso da IaC ataca a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar os dois a partir da mesma configuração, mudando só variáveis",
+    "A mesma definição gera ambientes equivalentes, e as diferenças ficam explícitas nas variáveis."
+   ],
+   [
+    "Escrever uma configuração separada do zero para cada ambiente",
+    "Duas definições independentes tendem a divergir, como já ocorre hoje."
+   ],
+   [
+    "Aumentar o tamanho das máquinas de homologação até a falha surgir",
+    "Isso altera a capacidade, mas não elimina as diferenças feitas à mão."
+   ],
+   [
+    "Descrever a produção em código e manter a homologação no console",
+    "Com um dos lados manual, as diferenças continuam sem controle."
+   ]
+  ],
+  "resolver": "A causa é a montagem manual e divergente. Uma definição única, parametrizada, dá consistência entre ambientes.",
+  "executar": [
+   "Parametrize tamanho e quantidade com blocos `variable`",
+   "Crie `homolog.tfvars` e `producao.tfvars`",
+   "Com o estado de cada ambiente separado, rode `terraform plan -var-file=homolog.tfvars`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um servidor recebeu ajustes manuais por anos, ninguém sabe reproduzi-lo e todos têm medo de reiniciá-lo. Qual benefício da IaC evita que novos servidores cheguem a essa situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recriação consistente a partir de uma definição conhecida",
+    "Se o servidor nasce de código, pode ser recriado, e não depende de ajustes esquecidos."
+   ],
+   [
+    "Execução mais rápida das aplicações hospedadas no servidor",
+    "A IaC não muda o desempenho da aplicação que roda na máquina."
+   ],
+   [
+    "Eliminação da necessidade de atualizar o sistema operacional",
+    "As atualizações continuam necessárias; a IaC só muda como são entregues."
+   ],
+   [
+    "Cópia automática dos dados gravados no disco do servidor",
+    "Backup de dados é outra rotina, que a definição em código não substitui."
+   ]
+  ],
+  "resolver": "O problema é o servidor único e irreproduzível. Definir em código torna a recriação rotineira.",
+  "executar": [
+   "Descreva o servidor em um bloco `resource`, com a imagem e a rede",
+   "Em um ambiente de teste, rode `terraform apply -replace=TIPO.NOME`",
+   "Confirme que o servidor novo funciona sem ajustes manuais"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quais são duas vantagens reais de descrever a infraestrutura com Terraform em comparação com criá-la pelo console? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ver as mudanças previstas antes de executá-las",
+    "O plano lista criações, alterações e remoções antes da aprovação."
+   ],
+   [
+    "Reutilizar a mesma definição em vários ambientes",
+    "Configurações e módulos parametrizados podem ser aplicados várias vezes."
+   ],
+   [
+    "Dispensar permissões na conta da nuvem",
+    "O Terraform usa credenciais e precisa das permissões correspondentes."
+   ],
+   [
+    "Garantir que nenhuma mudança cause indisponibilidade",
+    "Uma mudança mal planejada ainda pode derrubar um serviço."
+   ],
+   [
+    "Pagar um preço menor pelos mesmos recursos",
+    "O provedor cobra o mesmo valor, seja qual for a forma de criação."
+   ]
+  ],
+  "resolver": "Prévia e reúso são consequências diretas do modelo do Terraform. As demais prometem algo que nenhuma ferramenta de IaC garante.",
+  "executar": [
+   "Rode `terraform plan` e leia o resumo de adições, alterações e remoções",
+   "Repita com outro arquivo de variáveis usando `-var-file=ARQUIVO.tfvars`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um gerente lista o que espera ganhar com a IaC. Qual das expectativas está incorreta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A IaC impede que erros na configuração cheguem à produção",
+    "Código também tem erros, e a automação pode até espalhá-los mais rápido; por isso há revisão e testes."
+   ],
+   [
+    "A IaC reduz falhas causadas por passos manuais repetitivos",
+    "É um benefício real: a execução automatizada é mais consistente que a manual."
+   ],
+   [
+    "A IaC permite tratar a infraestrutura com práticas de software",
+    "É um benefício real: versionamento, revisão e testes passam a valer para a infraestrutura."
+   ],
+   [
+    "A IaC agiliza a criação de ambientes parecidos entre si",
+    "É um benefício real: a mesma definição é reaplicada com outros parâmetros."
+   ]
+  ],
+  "resolver": "Desconfie de promessas absolutas. A IaC diminui o erro manual, mas não valida se a intenção estava certa.",
+  "executar": [
+   "Inclua `terraform validate` e `terraform plan` no pipeline",
+   "Exija revisão do plano antes do apply",
+   "Teste a mudança em um ambiente menor antes da produção"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma região da nuvem ficou fora do ar. A empresa tem toda a infraestrutura em Terraform e backups dos bancos em outra região. Qual é o papel da IaC nessa recuperação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recriar rapidamente os recursos na outra região, e depois restaurar os dados",
+    "A configuração refaz redes, servidores e bancos; os dados vêm dos backups."
+   ],
+   [
+    "Recuperar também os dados dos bancos, que ficam guardados na configuração",
+    "A configuração descreve os recursos, e não o conteúdo gravado neles."
+   ],
+   [
+    "Mover sozinha os recursos assim que o provedor anunciar a falha na região",
+    "O Terraform não monitora falhas nem faz failover; alguém precisa executá-lo."
+   ],
+   [
+    "Dispensar os backups, já que a infraestrutura inteira pode ser recriada",
+    "Recriar um banco gera um banco vazio, então os backups continuam indispensáveis."
+   ]
+  ],
+  "resolver": "IaC acelera a reconstrução do ambiente, mas não guarda dados nem detecta falhas. Recuperação completa é código mais backup.",
+  "executar": [
+   "Deixe a região em uma variável, como `var.regiao`",
+   "Em um teste, use um estado separado e aplique com `-var=\"regiao=REGIAO_RESERVA\"`",
+   "Restaure o backup no banco criado",
+   "Meça o tempo total e registre no plano de recuperação"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma mudança aplicada ontem pelo Terraform abriu portas demais no firewall. A configuração está no Git. Como voltar à situação anterior seguindo as práticas de IaC?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reverter o commit, revisar o novo plano e aplicar",
+    "A versão anterior volta a ser o estado desejado, e o Terraform calcula como chegar a ela."
+   ],
+   [
+    "Esperar, porque o Terraform desfaz mudanças sem revisão",
+    "Não existe reversão automática; uma mudança aplicada permanece."
+   ],
+   [
+    "Fechar as portas no console e manter o commit como está",
+    "O próximo apply reabriria as portas, pois o código ainda pede isso."
+   ],
+   [
+    "Rodar `terraform undo` para desfazer o último apply feito",
+    "Esse comando não existe; voltar atrás é aplicar a configuração anterior."
+   ]
+  ],
+  "resolver": "Quem manda é o código. Reverter no Git e aplicar deixa o histórico, a configuração e o ambiente coerentes.",
+  "executar": [
+   "Ache o commit com `git log --oneline -- firewall.tf`",
+   "Crie a reversão com `git revert HASH_DO_COMMIT`",
+   "Rode `terraform plan` e confira o fechamento das portas",
+   "Rode `terraform apply`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um colega diz que o Terraform só serve para a criação inicial do ambiente e que, depois, tudo deve ser operado pelo console. Qual resposta está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O mesmo código serve para criar, alterar e remover os recursos",
+    "O Terraform cobre o ciclo de vida inteiro: a cada mudança no código, um novo plano calcula o que ajustar."
+   ],
+   [
+    "O código serve só para criar, e as mudanças exigem outra ferramenta",
+    "O Terraform também atualiza e remove recursos que já gerencia."
+   ],
+   [
+    "O código serve para criar e remover, mas não para fazer alterações",
+    "Alterações são planejadas e aplicadas no lugar ou, quando necessário, por substituição."
+   ],
+   [
+    "O código deve ser reescrito do zero a cada mudança no ambiente",
+    "Basta editar o que muda; o restante da configuração continua valendo."
+   ]
+  ],
+  "resolver": "A pista é a ideia de que a IaC acaba na criação. Manter as mudanças posteriores no código é o que conserva a consistência e o histórico.",
+  "executar": [
+   "Aplique um recurso de teste com `terraform apply`",
+   "Mude um argumento e veja a atualização em `terraform plan`",
+   "Remova o bloco do recurso, rode `terraform plan` e veja a remoção proposta"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Todas as equipes criam buckets de armazenamento, cada uma com regras próprias de criptografia e nomes. A área de plataforma quer um padrão único que cada equipe use sozinha. Qual recurso da IaC atende melhor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um módulo reutilizável com o padrão da empresa já embutido",
+    "O módulo empacota as escolhas da organização e expõe só o que cada equipe pode variar."
+   ],
+   [
+    "Um documento com as regras, para cada equipe escrever seu código",
+    "Depende de cada equipe seguir o texto, e as variações continuariam."
+   ],
+   [
+    "Um chamado para a área de plataforma criar cada bucket pedido",
+    "Gera o padrão, mas a equipe deixa de ter autonomia e surge uma fila."
+   ],
+   [
+    "Um script que copia o bucket de outra equipe e troca o nome",
+    "Copiar recursos espalha configurações sem um ponto único de melhoria."
+   ]
+  ],
+  "resolver": "O pedido combina padrão e autoatendimento. Módulos entregam os dois, com o conhecimento central embutido no código.",
+  "executar": [
+   "Crie a pasta `modules/bucket` com a criptografia fixa e uma variável `nome`",
+   "Chame-a com `module \"bucket\" { source = \"./modules/bucket\" }`, passando o nome",
+   "Rode `terraform init` e `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma pessoa nova na equipe precisa entender quais recursos compõem um sistema e como se ligam. O diagrama existente está dois anos desatualizado. Por que a configuração do Terraform ajuda mais?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela descreve o que é de fato implantado e muda junto com o ambiente",
+    "Como o ambiente nasce do código, este funciona como uma documentação que acompanha a realidade."
+   ],
+   [
+    "Ela gera e publica sozinha um diagrama atualizado a cada apply feito",
+    "O apply altera recursos; nenhum diagrama é publicado automaticamente."
+   ],
+   [
+    "Ela contém o histórico de incidentes e as decisões de arquitetura",
+    "O código mostra os recursos; incidentes e decisões precisam ser registrados à parte."
+   ],
+   [
+    "Ela registra o consumo e o custo mensal de cada recurso implantado",
+    "Consumo e custo vêm das ferramentas do provedor, e não da configuração."
+   ]
+  ],
+  "resolver": "Um diagrama feito à mão envelhece. O código que cria o ambiente tende a permanecer fiel, porque é usado a cada mudança.",
+  "executar": [
+   "Leia os arquivos `.tf` do sistema, começando pelos módulos",
+   "Rode `terraform graph` para obter as ligações em formato DOT",
+   "Converta em imagem com `terraform graph | dot -Tsvg > grafo.svg`, com o Graphviz instalado"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O ambiente de testes fica ligado o mês todo, mas só é usado dois dias por semana. Ele já está todo em Terraform e não guarda dados. Como a IaC ajuda a reduzir o custo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Destruindo o ambiente após o uso e recriando quando preciso",
+    "Com a definição em código, recriar é barato, e o ambiente só custa enquanto existe."
+   ],
+   [
+    "Mantendo o ambiente, pois recursos do Terraform custam menos",
+    "O provedor cobra o preço normal, e o ambiente ocioso continuaria gerando custo."
+   ],
+   [
+    "Removendo o arquivo de estado nos dias em que não há testes",
+    "Os recursos seguiriam ligados e cobrados, só que sem gerenciamento."
+   ],
+   [
+    "Trocando `terraform apply` por `terraform plan` no ambiente",
+    "O plano não desliga nem reduz recursos; apenas mostra mudanças previstas."
+   ]
+  ],
+  "resolver": "Ambientes descartáveis são viáveis quando a recriação é automática. Não havendo dados a preservar, destruir após o uso corta o custo ocioso.",
+  "executar": [
+   "No diretório do ambiente de testes, rode `terraform plan -destroy` e revise",
+   "Execute `terraform destroy` ao fim dos testes",
+   "Recrie com `terraform apply` na semana seguinte"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa vai abrir 40 lojas, e cada uma precisa da mesma rede, do mesmo servidor e do mesmo firewall. Quais duas características da IaC tornam isso viável com pouco esforço? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma única definição pode ser aplicada várias vezes",
+    "O padrão é escrito uma vez e reaplicado para cada loja."
+   ],
+   [
+    "As diferenças entre lojas viram parâmetros de entrada",
+    "Nome, faixa de IP e cidade entram como variáveis, sem copiar código."
+   ],
+   [
+    "Cada loja recebe automaticamente uma equipe de suporte",
+    "IaC define recursos, e não organiza pessoas nem atendimento."
+   ],
+   [
+    "O provedor deixa de aplicar cotas às contas com Terraform",
+    "As cotas do provedor valem para qualquer forma de criação."
+   ],
+   [
+    "Os servidores passam a dispensar monitoramento após criados",
+    "Recursos criados por código precisam de monitoramento como os demais."
+   ]
+  ],
+  "resolver": "Escalar um padrão pede definição única e parâmetros. As demais opções não têm relação com o que a IaC faz.",
+  "executar": [
+   "Escreva um módulo `loja` com as variáveis `nome` e `cidr`",
+   "Use `for_each` com um mapa das lojas ao chamar o módulo",
+   "Rode `terraform plan` e confira uma cópia por loja"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A equipe de segurança quer encontrar armazenamento público e portas abertas antes que os recursos existam. Por que a IaC facilita isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os arquivos podem ser analisados por ferramentas no pipeline",
+    "Como a definição existe antes do recurso, verificações automáticas barram o problema cedo."
+   ],
+   [
+    "O Terraform recusa por padrão qualquer recurso com acesso público",
+    "Sem políticas ou verificações, o Terraform cria o que a configuração pedir."
+   ],
+   [
+    "Os recursos criados por código ficam invisíveis para a internet",
+    "A exposição depende da configuração do recurso, e não da ferramenta usada."
+   ],
+   [
+    "O provedor da nuvem revisa a configuração antes de executá-la",
+    "O provedor recebe chamadas de API e não revisa os seus arquivos."
+   ]
+  ],
+  "resolver": "A palavra decisiva é antes. Só há o que analisar previamente quando a infraestrutura está descrita em arquivos ou em um plano.",
+  "executar": [
+   "Gere o plano com `terraform plan -out=plano.bin`",
+   "Converta com `terraform show -json plano.bin > plano.json`",
+   "Passe o JSON ou os arquivos `.tf` por uma ferramenta de análise no pipeline",
+   "Falhe a execução quando houver violação"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Hoje, uma lista de regras é conferida por pessoas em cada pedido, como tipos de máquina permitidos e etiquetas obrigatórias. A empresa quer que a conferência seja automática em cada execução do Terraform. Como se chama essa abordagem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Política como código",
+    "As regras são escritas como código e avaliadas antes de a mudança ser aplicada."
+   ],
+   [
+    "Integração contínua",
+    "Trata de integrar e testar código com frequência, e não de escrever regras de governança."
+   ],
+   [
+    "Controle de acesso por função",
+    "Define quem pode agir, e não se o conteúdo da mudança cumpre as regras."
+   ],
+   [
+    "Gerenciamento de configuração",
+    "Cuida do estado interno dos sistemas, e não de regras sobre o provisionamento."
+   ]
+  ],
+  "resolver": "Regras de conformidade avaliadas por máquina, em cada execução, são política como código. No ecossistema HashiCorp, o Sentinel é o exemplo.",
+  "executar": [
+   "Liste três regras hoje verificadas por pessoas",
+   "Leia os exemplos em developer.hashicorp.com/sentinel",
+   "Escreva a primeira regra em modo de aviso antes de torná-la obrigatória"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe quer começar com IaC, mas tem centenas de recursos criados à mão em produção. Qual caminho traz menos risco?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Começar por um escopo pequeno e ampliar aos poucos",
+    "A equipe aprende com pouco impacto e traz o restante para o código de forma gradual."
+   ],
+   [
+    "Apagar tudo e recriar no mesmo dia a partir do código",
+    "Causaria parada e possível perda de dados em produção."
+   ],
+   [
+    "Converter todos os recursos de uma vez, sem ambiente de teste",
+    "Um erro atingiria a produção inteira, ainda sem experiência com a ferramenta."
+   ],
+   [
+    "Adiar o uso até que todos os recursos atuais sejam desativados",
+    "O benefício ficaria parado por anos, e o legado seguiria crescendo."
+   ]
+  ],
+  "resolver": "Terraform não exige adoção total: recursos em código convivem com os criados à mão. Começar pequeno limita o risco.",
+  "executar": [
+   "Escolha um serviço novo ou de baixo impacto",
+   "Descreva-o em Terraform e aplique em um ambiente de teste",
+   "Documente o fluxo de revisão e só então inclua outros recursos"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um desenvolvedor propõe gravar a senha do banco diretamente no arquivo `main.tf`, porque o repositório é privado. Qual é a melhor avaliação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não fazer, pois o segredo ficaria no histórico para todos com acesso",
+    "O controle de versão preserva o valor mesmo depois de removido, e amplia quem pode lê-lo."
+   ],
+   [
+    "Aceitar, porque o Terraform cifra as senhas ao ler os arquivos `.tf`",
+    "O Terraform não cifra os arquivos de configuração."
+   ],
+   [
+    "Aceitar, desde que o arquivo passe pelo `terraform fmt` antes do commit",
+    "O comando só ajusta a formatação e não protege valores."
+   ],
+   [
+    "Não fazer, pois o Terraform só aceita senhas digitadas durante o apply",
+    "Há várias formas de fornecer segredos, como variáveis de ambiente e cofres."
+   ]
+  ],
+  "resolver": "Versionar a infraestrutura não significa versionar segredos. O valor deve vir de fora, em tempo de execução.",
+  "executar": [
+   "Declare a variável `senha_db` com `type = string` e `sensitive = true`",
+   "Forneça o valor pela variável de ambiente `TF_VAR_senha_db`",
+   "Se um segredo já foi para o Git, troque-o na origem"
+  ]
+ }
+]

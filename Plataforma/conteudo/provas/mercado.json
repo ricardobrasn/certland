@@ -1,0 +1,706 @@
+[
+  {
+    "id": "secplus",
+    "codigo": "SY0-701",
+    "nome": "CompTIA Security+",
+    "fornecedor": "comptia",
+    "nivel": "Fundamentos",
+    "questoes": 90,
+    "minutos": 90,
+    "corte": "750 de 900",
+    "questoes_nota": "A CompTIA publica o máximo de 90 questões (múltipla escolha e baseadas em desempenho). Sai em 11/06/2027 (inglês) e 13/08/2027 (português); a versão nova SY0-801 já está disponível desde 17/11/2026.",
+    "fonte": "https://www.comptia.org/en-us/certifications/security/v7/",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Conceitos gerais de segurança",
+        "peso": 12
+      },
+      {
+        "nome": "Ameaças, vulnerabilidades e mitigações",
+        "peso": 22
+      },
+      {
+        "nome": "Arquitetura de segurança",
+        "peso": 18
+      },
+      {
+        "nome": "Operações de segurança",
+        "peso": 28
+      },
+      {
+        "nome": "Gestão e supervisão do programa de segurança",
+        "peso": 20
+      }
+    ]
+  },
+  {
+    "id": "netplus",
+    "codigo": "N10-009",
+    "nome": "CompTIA Network+",
+    "fornecedor": "comptia",
+    "nivel": "Fundamentos",
+    "questoes": 90,
+    "minutos": 90,
+    "corte": "720 de 900",
+    "questoes_nota": "A CompTIA publica o máximo de 90 questões (múltipla escolha e baseadas em desempenho).",
+    "fonte": "https://www.comptia.org/en-us/certifications/network/",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Conceitos de redes",
+        "peso": 23
+      },
+      {
+        "nome": "Implementação de redes",
+        "peso": 20
+      },
+      {
+        "nome": "Operações de rede",
+        "peso": 19
+      },
+      {
+        "nome": "Segurança de redes",
+        "peso": 14
+      },
+      {
+        "nome": "Solução de problemas de rede",
+        "peso": 24
+      }
+    ]
+  },
+  {
+    "id": "cloudplus",
+    "codigo": "CV0-004",
+    "nome": "CompTIA Cloud+",
+    "fornecedor": "comptia",
+    "nivel": "Associado",
+    "questoes": 90,
+    "minutos": 90,
+    "corte": "750 de 900",
+    "questoes_nota": "A CompTIA publica o máximo de 90 questões (múltipla escolha e baseadas em desempenho).",
+    "fonte": "https://www.comptia.org/en-us/certifications/cloud/",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Arquitetura de nuvem",
+        "peso": 23
+      },
+      {
+        "nome": "Implantação",
+        "peso": 19
+      },
+      {
+        "nome": "Segurança",
+        "peso": 19
+      },
+      {
+        "nome": "Operações",
+        "peso": 17
+      },
+      {
+        "nome": "Solução de problemas",
+        "peso": 12
+      },
+      {
+        "nome": "Fundamentos de DevOps",
+        "peso": 10
+      }
+    ]
+  },
+  {
+    "id": "cysaplus",
+    "codigo": "CS0-004",
+    "nome": "CompTIA CySA+",
+    "fornecedor": "comptia",
+    "nivel": "Profissional",
+    "questoes": 85,
+    "minutos": 165,
+    "corte": "750 de 900",
+    "questoes_nota": "A CompTIA publica o máximo de 85 questões (múltipla escolha e baseadas em desempenho). Versão V4, lançada em 23/06/2026.",
+    "fonte": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Operações de segurança",
+        "peso": 34
+      },
+      {
+        "nome": "Gestão de vulnerabilidades",
+        "peso": 26
+      },
+      {
+        "nome": "Resposta e gestão de incidentes",
+        "peso": 24
+      },
+      {
+        "nome": "Relatórios e comunicação",
+        "peso": 16
+      }
+    ]
+  },
+  {
+    "id": "linuxplus",
+    "codigo": "XK0-006",
+    "nome": "CompTIA Linux+",
+    "fornecedor": "comptia",
+    "nivel": "Associado",
+    "questoes": 90,
+    "minutos": 90,
+    "corte": "720 de 900",
+    "questoes_nota": "A CompTIA publica o máximo de 90 questões (múltipla escolha e baseadas em desempenho).",
+    "fonte": "https://www.comptia.org/en-us/certifications/linux/",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Gerenciamento do sistema",
+        "peso": 23
+      },
+      {
+        "nome": "Gerenciamento de serviços e usuários",
+        "peso": 20
+      },
+      {
+        "nome": "Segurança",
+        "peso": 18
+      },
+      {
+        "nome": "Automação, orquestração e scripts",
+        "peso": 17
+      },
+      {
+        "nome": "Solução de problemas",
+        "peso": 22
+      }
+    ]
+  },
+  {
+    "id": "aplus1",
+    "codigo": "220-1201",
+    "nome": "CompTIA A+ Core 1",
+    "fornecedor": "comptia",
+    "nivel": "Fundamentos",
+    "questoes": 90,
+    "minutos": 90,
+    "corte": "675 de 900",
+    "questoes_nota": "A CompTIA publica o máximo de 90 questões (múltipla escolha e baseadas em desempenho). A certificação A+ exige também a prova Core 2 (220-1202).",
+    "fonte": "https://www.comptia.org/en-us/certifications/a/core-1-v15/",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Dispositivos móveis",
+        "peso": 13
+      },
+      {
+        "nome": "Redes",
+        "peso": 23
+      },
+      {
+        "nome": "Hardware",
+        "peso": 25
+      },
+      {
+        "nome": "Virtualização e computação em nuvem",
+        "peso": 11
+      },
+      {
+        "nome": "Solução de problemas de hardware e rede",
+        "peso": 28
+      }
+    ]
+  },
+  {
+    "id": "ccna",
+    "codigo": "200-301 v1.1",
+    "nome": "Cisco CCNA",
+    "fornecedor": "cisco",
+    "nivel": "Associado",
+    "questoes": 100,
+    "minutos": 120,
+    "corte": "não publicado pela Cisco",
+    "questoes_nota": "A Cisco não publica o número de questões; 100 é um valor representativo (fontes de terceiros citam de 100 a 120). Última data da v1.1: 02/02/2027; a v2.0 começa em 03/02/2027, com novos domínios e pesos.",
+    "fonte": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf",
+    "fonte_secundaria": "https://prepforcerts.org/how-many-questions-on-cisco-ccna-exam",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Fundamentos de redes",
+        "peso": 20
+      },
+      {
+        "nome": "Acesso à rede",
+        "peso": 20
+      },
+      {
+        "nome": "Conectividade IP",
+        "peso": 25
+      },
+      {
+        "nome": "Serviços IP",
+        "peso": 10
+      },
+      {
+        "nome": "Fundamentos de segurança",
+        "peso": 15
+      },
+      {
+        "nome": "Automação e programabilidade",
+        "peso": 10
+      }
+    ]
+  },
+  {
+    "id": "encor",
+    "codigo": "350-401 v1.2",
+    "nome": "Cisco CCNP Enterprise Core (ENCOR)",
+    "fornecedor": "cisco",
+    "nivel": "Profissional",
+    "questoes": 100,
+    "minutos": 120,
+    "corte": "não publicado pela Cisco",
+    "questoes_nota": "A Cisco não publica o número de questões; 100 é um valor representativo da faixa de 90 a 110 citada por terceiros.",
+    "fonte": "https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf",
+    "fonte_secundaria": "https://dev.to/nerdexam/cisco-350-401-encor-ccnp-enterprise-core-whats-actually-tested-1e1h",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Arquitetura",
+        "peso": 15
+      },
+      {
+        "nome": "Virtualização",
+        "peso": 10
+      },
+      {
+        "nome": "Infraestrutura",
+        "peso": 30
+      },
+      {
+        "nome": "Garantia de rede (network assurance)",
+        "peso": 10
+      },
+      {
+        "nome": "Segurança",
+        "peso": 20
+      },
+      {
+        "nome": "Automação e IA",
+        "peso": 15
+      }
+    ]
+  },
+  {
+    "id": "isc2cc",
+    "codigo": "CC",
+    "nome": "ISC2 Certified in Cybersecurity (CC)",
+    "fornecedor": "isc2",
+    "nivel": "Fundamentos",
+    "questoes": 110,
+    "minutos": 120,
+    "corte": "700 de 1000",
+    "questoes_nota": "Prova com 100 a 125 itens; 110 é um valor representativo. Estrutura em vigor desde 01/09/2026. Pesos oficiais (24; 17,3; 20; 21,3; 17,3) arredondados para somar 100.",
+    "fonte": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Princípios de segurança",
+        "peso": 24
+      },
+      {
+        "nome": "Governança de segurança",
+        "peso": 17
+      },
+      {
+        "nome": "Conceitos de gestão de identidade e acesso (IAM)",
+        "peso": 20
+      },
+      {
+        "nome": "Conceitos de redes e segurança em nuvem",
+        "peso": 22
+      },
+      {
+        "nome": "Operações de segurança e resposta a incidentes",
+        "peso": 17
+      }
+    ]
+  },
+  {
+    "id": "cissp",
+    "codigo": "CISSP",
+    "nome": "ISC2 CISSP",
+    "fornecedor": "isc2",
+    "nivel": "Especialista",
+    "questoes": 125,
+    "minutos": 180,
+    "corte": "700 de 1000",
+    "questoes_nota": "Prova adaptativa (CAT) com 100 a 150 itens; 125 é um valor representativo. Nova estrutura de prova entra em vigor em 15/04/2027.",
+    "fonte": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Segurança e gestão de riscos",
+        "peso": 16
+      },
+      {
+        "nome": "Segurança de ativos",
+        "peso": 10
+      },
+      {
+        "nome": "Arquitetura e engenharia de segurança",
+        "peso": 13
+      },
+      {
+        "nome": "Segurança de comunicação e redes",
+        "peso": 13
+      },
+      {
+        "nome": "Gestão de identidade e acesso (IAM)",
+        "peso": 13
+      },
+      {
+        "nome": "Avaliação e testes de segurança",
+        "peso": 12
+      },
+      {
+        "nome": "Operações de segurança",
+        "peso": 13
+      },
+      {
+        "nome": "Segurança no desenvolvimento de software",
+        "peso": 10
+      }
+    ]
+  },
+  {
+    "id": "ccsp",
+    "codigo": "CCSP",
+    "nome": "ISC2 CCSP",
+    "fornecedor": "isc2",
+    "nivel": "Especialista",
+    "questoes": 125,
+    "minutos": 180,
+    "corte": "700 de 1000",
+    "questoes_nota": "Prova com 100 a 150 itens; 125 é um valor representativo. Estrutura de prova de 01/08/2026.",
+    "fonte": "https://www.isc2.org/certifications/ccsp/ccsp-certification-exam-outline",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Conceitos, arquitetura e design de nuvem",
+        "peso": 17
+      },
+      {
+        "nome": "Segurança de dados na nuvem",
+        "peso": 20
+      },
+      {
+        "nome": "Segurança de plataforma e infraestrutura de nuvem",
+        "peso": 17
+      },
+      {
+        "nome": "Segurança de aplicações na nuvem",
+        "peso": 16
+      },
+      {
+        "nome": "Operações de segurança na nuvem",
+        "peso": 17
+      },
+      {
+        "nome": "Aspectos legais, riscos e conformidade",
+        "peso": 13
+      }
+    ]
+  },
+  {
+    "id": "cisa",
+    "codigo": "CISA",
+    "nome": "ISACA CISA",
+    "fornecedor": "isaca",
+    "nivel": "Profissional",
+    "questoes": 150,
+    "minutos": 240,
+    "corte": "450 de 800",
+    "questoes_nota": "Duração e nota de corte conforme o guia do candidato da ISACA.",
+    "fonte": "https://www.isaca.org/credentialing/cisa/cisa-exam-content-outline",
+    "fonte_secundaria": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Processo de auditoria de sistemas de informação",
+        "peso": 18
+      },
+      {
+        "nome": "Governança e gestão de TI",
+        "peso": 18
+      },
+      {
+        "nome": "Aquisição, desenvolvimento e implementação de sistemas",
+        "peso": 12
+      },
+      {
+        "nome": "Operações de sistemas e resiliência do negócio",
+        "peso": 26
+      },
+      {
+        "nome": "Proteção de ativos de informação",
+        "peso": 26
+      }
+    ]
+  },
+  {
+    "id": "cism",
+    "codigo": "CISM",
+    "nome": "ISACA CISM",
+    "fornecedor": "isaca",
+    "nivel": "Especialista",
+    "questoes": 150,
+    "minutos": 240,
+    "corte": "450 de 800",
+    "questoes_nota": "Pesos da nova estrutura de prova, vigente desde 03/11/2026. Duração e nota de corte conforme o guia do candidato.",
+    "fonte": "https://www.isaca.org/credentialing/cism/cism-exam-content-outline",
+    "fonte_secundaria": "https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/exam-candidate-guides/2026/exam-candidate-guide.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Governança de segurança da informação",
+        "peso": 18
+      },
+      {
+        "nome": "Gestão de riscos de segurança da informação",
+        "peso": 20
+      },
+      {
+        "nome": "Programa de segurança da informação",
+        "peso": 33
+      },
+      {
+        "nome": "Gestão de incidentes",
+        "peso": 29
+      }
+    ]
+  },
+  {
+    "id": "ocifound",
+    "codigo": "1Z0-1085-26",
+    "nome": "Oracle Cloud Infrastructure Foundations Associate",
+    "fornecedor": "oracle",
+    "nivel": "Fundamentos",
+    "questoes": 40,
+    "minutos": 60,
+    "corte": "65%",
+    "questoes_nota": "A página oficial informa apenas a duração e o formato. Número de questões, corte e pesos vêm de fonte de terceiros.",
+    "fonte": "https://mylearn.oracle.com/ou/exam-unproctored/oracle-cloud-infrastructure-foundations-associate-1z0-1085-26/163541/271368",
+    "fonte_secundaria": "https://www.aguidetocloud.com/cert-tracker/oci-foundations/",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Primeiros passos com a OCI",
+        "peso": 15
+      },
+      {
+        "nome": "Serviços principais da OCI",
+        "peso": 50
+      },
+      {
+        "nome": "Serviços de segurança",
+        "peso": 25
+      },
+      {
+        "nome": "Governança e administração",
+        "peso": 10
+      }
+    ]
+  },
+  {
+    "id": "ociarch",
+    "codigo": "1Z0-1072-26",
+    "nome": "Oracle Cloud Infrastructure Architect Associate",
+    "fornecedor": "oracle",
+    "nivel": "Associado",
+    "questoes": 50,
+    "minutos": 90,
+    "corte": "68%",
+    "questoes_nota": "A página oficial informa apenas duração e formato. Terceiros divergem (50 ou 55 questões; pesos diferentes); 50 é o valor representativo e os pesos são uma estimativa de terceiros.",
+    "fonte": "https://mylearn.oracle.com/ou/exam-unproctored/oracle-cloud-infrastructure-architect-associate-1z0-1072-26/162234/274067",
+    "fonte_secundaria": "https://www.aguidetocloud.com/cert-tracker/oci-architect-associate/",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Redes",
+        "peso": 24
+      },
+      {
+        "nome": "Armazenamento",
+        "peso": 20
+      },
+      {
+        "nome": "Identidade e gestão de acesso",
+        "peso": 18
+      },
+      {
+        "nome": "Computação",
+        "peso": 14
+      },
+      {
+        "nome": "Banco de dados",
+        "peso": 14
+      },
+      {
+        "nome": "Observabilidade e gerenciamento",
+        "peso": 10
+      }
+    ]
+  },
+  {
+    "id": "pmp",
+    "codigo": "PMP",
+    "nome": "PMI Project Management Professional (PMP)",
+    "fornecedor": "pmi",
+    "nivel": "Profissional",
+    "questoes": 180,
+    "minutos": 240,
+    "corte": "não publicado pelo PMI",
+    "questoes_nota": "180 questões, das quais 10 são de pré-teste e não pontuam. Novo exame em vigor desde julho de 2026.",
+    "fonte": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Pessoas",
+        "peso": 33
+      },
+      {
+        "nome": "Processos",
+        "peso": 41
+      },
+      {
+        "nome": "Ambiente de negócios",
+        "peso": 26
+      }
+    ]
+  },
+  {
+    "id": "itil",
+    "codigo": "ITIL-5-FND",
+    "nome": "ITIL Foundation (Version 5)",
+    "fornecedor": "peoplecert",
+    "nivel": "Fundamentos",
+    "questoes": 40,
+    "minutos": 60,
+    "corte": "65% (26 de 40)",
+    "questoes_nota": "Questões e duração confirmadas na PeopleCert. Pesos obtidos de cópia do syllabus v5.0 hospedada por um centro de treinamento; 2,5 e 2,5 arredondados para 3 e 2.",
+    "fonte": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154",
+    "fonte_secundaria": "https://www.oxfordcollegeoftechnology.com/wp-content/uploads/2026/02/ITIL-version-5-Syllabus.pdf",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Principais termos e definições do ITIL",
+        "peso": 30
+      },
+      {
+        "nome": "As quatro dimensões da gestão de produtos e serviços",
+        "peso": 10
+      },
+      {
+        "nome": "Ciclo de vida de produtos e serviços do ITIL",
+        "peso": 10
+      },
+      {
+        "nome": "Sistema de valor do ITIL",
+        "peso": 40
+      },
+      {
+        "nome": "Identificação, mapeamento e gestão de fluxos de valor",
+        "peso": 5
+      },
+      {
+        "nome": "ITIL e IA",
+        "peso": 3
+      },
+      {
+        "nome": "ITIL e outros frameworks",
+        "peso": 2
+      }
+    ]
+  },
+  {
+    "id": "psm1",
+    "codigo": "PSM I",
+    "nome": "Professional Scrum Master I",
+    "fornecedor": "scrumorg",
+    "nivel": "Fundamentos",
+    "questoes": 80,
+    "minutos": 60,
+    "corte": "85%",
+    "questoes_nota": "A Scrum.org não publica pesos; a divisão entre as três áreas de foco é uma estimativa.",
+    "fonte": "https://www.scrum.org/assessments/professional-scrum-master-i-certification",
+    "fonte_secundaria": "",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Compreensão e aplicação do framework Scrum",
+        "peso": 60
+      },
+      {
+        "nome": "Desenvolvimento de pessoas e times",
+        "peso": 20
+      },
+      {
+        "nome": "Gestão de produtos com agilidade",
+        "peso": 20
+      }
+    ]
+  },
+  {
+    "id": "vcpvcf",
+    "codigo": "2V0-17.25",
+    "nome": "VCP - VMware Cloud Foundation Administrator",
+    "fornecedor": "vmware",
+    "nivel": "Associado",
+    "questoes": 60,
+    "minutos": 135,
+    "corte": "300 (escala de 100 a 500)",
+    "questoes_nota": "Baseada no VMware Cloud Foundation 9.0, conforme o guia oficial de novembro de 2026. A Broadcom não publica o peso de cada seção: a divisão por domínio é uma estimativa feita pela quantidade de objetivos do guia.",
+    "fonte": "https://docs.broadcom.com/doc/vmware-cloud-foundation-administrator-exam-guide",
+    "fonte_secundaria": "",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Nuvem privada, vCenter, ESX e máquinas virtuais",
+        "peso": 12
+      },
+      {
+        "nome": "Armazenamento com vSphere e vSAN",
+        "peso": 10
+      },
+      {
+        "nome": "Rede virtual com VCF Networking (NSX)",
+        "peso": 10
+      },
+      {
+        "nome": "vSphere Supervisor e VKS",
+        "peso": 8
+      },
+      {
+        "nome": "Implantar, configurar e gerenciar o VCF",
+        "peso": 25
+      },
+      {
+        "nome": "Monitorar com o VCF Operations",
+        "peso": 20
+      },
+      {
+        "nome": "Consumir e automatizar com o VCF Automation",
+        "peso": 15
+      }
+    ]
+  }
+]

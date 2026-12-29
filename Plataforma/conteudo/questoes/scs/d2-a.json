@@ -1,0 +1,880 @@
+[
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa quer que cada finding crítico do Amazon GuardDuty vire um item de trabalho rastreável, com responsável, recursos relacionados e runbooks sugeridos para execução no mesmo lugar. A equipe já usa o AWS Systems Manager e não quer contratar outra ferramenta. O que atende com menor esforço?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Regra do EventBridge que cria um OpsItem no OpsCenter com o runbook associado",
+        "O OpsCenter reúne o OpsItem, os recursos afetados e a execução de runbooks de Automation em um só lugar."
+      ],
+      [
+        "Regra do EventBridge que publica o finding em um tópico do Amazon SNS por e-mail",
+        "E-mail avisa, mas não oferece acompanhamento de estado, recursos relacionados nem execução de runbooks."
+      ],
+      [
+        "Exportação contínua dos findings para o Amazon S3 e consulta diária com o Athena",
+        "Serve para histórico e análise, não para tratar cada finding como item de trabalho com dono."
+      ],
+      [
+        "Painel do CloudWatch com métricas por severidade e alarmes de contagem por conta",
+        "Métricas agregam os findings e perdem o detalhe necessário para tratar cada caso."
+      ]
+    ],
+    "resolver": "Item rastreável com runbook executável dentro do Systems Manager descreve o OpsCenter; o EventBridge faz a ponte com o GuardDuty.",
+    "executar": [
+      "Em Systems Manager > OpsCenter, habilite a criação de OpsItems.",
+      "Crie no EventBridge uma regra com `source` igual a `aws.guardduty` e alvo Systems Manager OpsItem.",
+      "Confira os itens abertos: `aws ssm describe-ops-items --ops-item-filters Key=Status,Values=Open,Operator=Equal`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Analistas repetem à mão, a cada incidente, as mesmas consultas no Athena e os mesmos gráficos, e o raciocínio de cada investigação se perde. A equipe quer um playbook executável que una explicação, código e resultados e possa ser guardado com o caso. Qual abordagem é a mais adequada?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar cadernos Jupyter no Amazon SageMaker AI com as consultas e as notas",
+        "Cadernos combinam texto, código e saída, permitindo repetir a investigação e arquivar o registro do caso."
+      ],
+      [
+        "Criar funções AWS Lambda que executem as consultas e gravem o log no CloudWatch",
+        "Automatiza as consultas, mas não guarda a narrativa nem permite explorar os dados de forma interativa."
+      ],
+      [
+        "Criar uma página de wiki com o texto das consultas para os analistas copiarem",
+        "Mantém o trabalho manual e separa a documentação dos resultados obtidos."
+      ],
+      [
+        "Criar um dashboard do Amazon QuickSight com os gráficos usados em incidentes",
+        "Mostra os gráficos, mas não registra passos nem permite adaptar o código durante o caso."
+      ]
+    ],
+    "resolver": "A pista é explicação, código e resultado juntos e reproduzíveis: é o papel dos cadernos, citados no próprio guia da prova como forma de runbook.",
+    "executar": [
+      "Crie um domínio do SageMaker AI em uma conta de segurança, com role só de leitura sobre os logs.",
+      "Escreva um caderno por tipo de incidente, com parâmetros no topo (conta, chave, janela de tempo).",
+      "Ao encerrar o caso, exporte o caderno com as saídas para o bucket de evidências."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "A AWS detectou atividade abusiva em uma conta e enviou avisos, mas ninguém da segurança os recebeu: eles foram para a caixa do e-mail raiz, que não é monitorada. A organização tem 200 contas. Como garantir que esses avisos cheguem ao time de resposta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Definir o contato alternativo de segurança em todas as contas pela Account Management API",
+        "O contato alternativo de segurança recebe os avisos da AWS e pode ser definido centralmente a partir da organização."
+      ],
+      [
+        "Trocar o e-mail do usuário raiz de todas as contas pelo endereço de e-mail pessoal do gestor",
+        "Concentra os avisos em uma pessoa e expõe a recuperação da conta raiz a um risco desnecessário."
+      ],
+      [
+        "Assinar o time de segurança nos alarmes de faturamento do CloudWatch de cada conta",
+        "Alarmes de faturamento tratam de gasto e não carregam os avisos de abuso enviados pela AWS."
+      ],
+      [
+        "Abrir um caso no AWS Support pedindo cópia dos avisos para um endereço externo",
+        "Não é o mecanismo previsto; a conta já tem um campo próprio para o contato de segurança."
+      ]
+    ],
+    "resolver": "Aviso da AWS sobre segurança vai ao contato raiz e ao contato alternativo de segurança. Com muitas contas, configure-o pela organização.",
+    "executar": [
+      "Habilite o acesso confiável do Account Management no AWS Organizations.",
+      "Rode por conta: `aws account put-alternate-contact --account-id CONTA --alternate-contact-type SECURITY --name NOME --title CARGO --email-address EMAIL --phone-number TELEFONE`",
+      "Teste a caixa de correio do time e inclua a checagem no processo de criação de contas."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um runbook do Systems Manager Automation isola instâncias suspeitas. A diretoria exige que, em servidores de produção, um líder de plantão autorize antes do isolamento, sem que a equipe mantenha um sistema próprio de aprovação. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Acrescentar ao runbook uma etapa `aws:approve` com os aprovadores e um tópico do SNS",
+        "A ação `aws:approve` pausa a execução até que os principais designados aprovem ou neguem, e avisa pelo SNS."
+      ],
+      [
+        "Acrescentar ao runbook uma etapa `aws:sleep` de 30 minutos antes do isolamento",
+        "A pausa por tempo apenas atrasa a contenção; não registra decisão de ninguém."
+      ],
+      [
+        "Remover do time a permissão `ssm:StartAutomationExecution` e delegar tudo ao líder de plantão",
+        "O líder passa a executar tudo sozinho, inclusive fora de produção, sem fluxo de aprovação."
+      ],
+      [
+        "Executar o runbook com `DryRun` e pedir ao líder que repita a execução de verdade",
+        "Duplica trabalho e depende de disciplina manual, sem controle dentro do fluxo."
+      ]
+    ],
+    "resolver": "Automation já tem ação nativa de aprovação humana; ela pausa o fluxo e deixa registro de quem aprovou.",
+    "executar": [
+      "No documento de Automation, inclua a etapa com `action: aws:approve`, `Approvers`, `MinRequiredApprovals` e `NotificationArn`.",
+      "Use `aws:branch` para exigir a aprovação só quando a tag de ambiente for produção.",
+      "Aprove em teste: `aws ssm send-automation-signal --automation-execution-id ID --signal-type Approve`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa pequena tem GuardDuty ligado em toda a organização, mas não tem plantão noturno nem especialistas em resposta. Ela quer que alguém faça a triagem dos findings, só a acione quando necessário e ofereça apoio humano 24 horas durante um incidente. Qual serviço atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS Security Incident Response, com a triagem de findings ativada na organização",
+        "O serviço ingere findings do GuardDuty, faz a triagem, abre casos e dá acesso 24x7 aos engenheiros de resposta da AWS."
+      ],
+      [
+        "Amazon Detective, com a conta de segurança como administradora do grafo",
+        "Ajuda a investigar, mas a análise continua dependendo de pessoas da própria empresa."
+      ],
+      [
+        "AWS Security Hub CSPM, com todos os padrões de conformidade habilitados",
+        "Agrega findings e verifica postura; não fornece equipe para triagem nem apoio durante o incidente."
+      ],
+      [
+        "AWS Shield Advanced, com engajamento proativo do time de resposta contratado",
+        "O time do Shield atua em eventos de DDoS, não na triagem geral de ameaças do GuardDuty."
+      ]
+    ],
+    "resolver": "Triagem gerenciada, escalonamento só quando preciso e engenheiros disponíveis 24x7 são as características do AWS Security Incident Response.",
+    "executar": [
+      "Abra o AWS Security Incident Response e escolha a conta central da associação.",
+      "Ative a triagem e escolha as OUs cobertas.",
+      "Cadastre a equipe de resposta e faça um caso de teste do tipo autogerenciado."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa assinou o AWS Security Incident Response e espera que os engenheiros da AWS isolem instâncias comprometidas durante a madrugada, sem aguardar aprovação. Em um incidente recente, eles só enviaram orientações. O que precisa ser configurado? (Escolha duas.)",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Implantar o StackSet do CloudFormation que cria as roles de contenção nas contas",
+        "Sem essas roles, os engenheiros não têm permissão para executar as ações de contenção."
+      ],
+      [
+        "Registrar a preferência de contenção que permite agir sem aprovação caso a caso",
+        "O padrão é exigir aprovação; as opções de conter recursos confirmados ou suspeitos precisam ser autorizadas."
+      ],
+      [
+        "Criar usuários do IAM com chaves de acesso e entregá-los aos engenheiros da AWS",
+        "O serviço usa roles implantadas pelo cliente; credenciais compartilhadas de longo prazo são má prática."
+      ],
+      [
+        "Contratar o Shield Advanced para liberar os runbooks de contenção do serviço",
+        "Shield Advanced trata de DDoS e não tem relação com a contenção desse serviço."
+      ],
+      [
+        "Mover as contas de produção para a mesma OU da conta de gerenciamento",
+        "A cobertura é escolhida por organização ou OU; mover contas não concede a permissão de conter."
+      ]
+    ],
+    "resolver": "A contenção vem desligada: exige permissão técnica (roles por StackSet) e autorização explícita (preferência de contenção).",
+    "executar": [
+      "Implante o StackSet descrito em `Deploy containment and EC2 Triage roles` na documentação do serviço.",
+      "Abra um caso no AWS Support informando a organização e a opção de contenção desejada.",
+      "Defina preferências mais restritas nas contas em que uma parada seja inaceitável."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma equipe de resposta precisa investigar qualquer uma das 150 contas em minutos. Hoje ela pede acesso ao dono de cada conta quando o incidente já começou. A solução deve seguir o menor privilégio e cobrir automaticamente contas novas. O que implementar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Roles de resposta pré-criadas em todas as contas por StackSets com implantação automática",
+        "O acesso existe antes do incidente, cobre contas novas da OU e é assumido de uma conta de segurança com MFA."
+      ],
+      [
+        "Um usuário do IAM com `AdministratorAccess` em cada conta e senha guardada em cofre",
+        "Cria credenciais permanentes e privilégio excessivo em 150 contas, difíceis de rotacionar e auditar."
+      ],
+      [
+        "Compartilhamento da senha do usuário raiz de cada conta com o time de resposta",
+        "O usuário raiz não deve ser usado para investigação e não pode ser limitado por políticas do IAM."
+      ],
+      [
+        "Uma SCP que conceda ao time permissão de leitura sobre todas as contas da raiz",
+        "SCPs apenas limitam permissões; elas nunca concedem acesso a um principal."
+      ]
+    ],
+    "resolver": "Provisionar acesso antes do incidente faz parte da preparação. StackSets gerenciados pela organização cobrem também as contas futuras.",
+    "executar": [
+      "Escreva um template com a role de resposta, confiando só na conta de segurança e exigindo `aws:MultiFactorAuthPresent`.",
+      "Crie o StackSet com permissões gerenciadas pelo serviço e auto-deployment ativo na OU.",
+      "Teste: `aws sts assume-role --role-arn arn:aws:iam::CONTA:role/RESPOSTA --role-session-name CASO --serial-number ARN_MFA --token-code CODIGO`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "O provedor de identidade corporativo é a única porta de entrada para a AWS. Em um exercício, a equipe percebeu que, se ele for comprometido ou ficar fora do ar, ninguém conseguirá conter um incidente. Qual preparação é a mais adequada?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Manter poucos acessos de emergência na AWS, com MFA físico, guardados e com alarme de uso",
+        "O acesso de emergência independe do provedor, fica restrito e qualquer uso gera alerta para revisão."
+      ],
+      [
+        "Criar um segundo conjunto de permissões de administrador ligado ao mesmo provedor",
+        "Continua dependendo do provedor que falhou ou foi comprometido."
+      ],
+      [
+        "Aumentar a duração das sessões federadas para 12 horas em todas as contas",
+        "Sessões longas só ajudam quem já entrou e ampliam o impacto de uma credencial roubada."
+      ],
+      [
+        "Entregar chaves de acesso de longo prazo aos analistas para uso pela linha de comando da AWS",
+        "Espalha segredos permanentes em notebooks e cria outro caminho de comprometimento."
+      ]
+    ],
+    "resolver": "O plano precisa de um caminho que não dependa do componente que falhou: acesso de emergência restrito, testado e monitorado.",
+    "executar": [
+      "Crie na conta de segurança dois usuários de emergência com chaves FIDO2 e permissão só para assumir as roles de emergência.",
+      "Crie regra no EventBridge para o login desses usuários e avise todo o time.",
+      "Teste o acesso a cada trimestre e registre o resultado."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Durante um incidente, discos e logs foram copiados para a própria conta comprometida, e o invasor, com privilégio administrativo, apagou parte deles. Como preparar o ambiente para que isso não se repita?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Manter uma conta forense separada, em OU própria, que receba as cópias das evidências",
+        "Uma conta isolada, com acesso restrito, fica fora do alcance das credenciais da conta comprometida."
+      ],
+      [
+        "Criar na mesma conta uma VPC forense sem gateway de internet para as evidências",
+        "Isolamento de rede não impede quem tem privilégio administrativo na conta de apagar recursos."
+      ],
+      [
+        "Marcar as evidências com tags e criar uma política de IAM que negue sua exclusão",
+        "O invasor administrador da conta pode alterar a política ou remover as tags."
+      ],
+      [
+        "Guardar as evidências em outra região da mesma conta, com replicação habilitada",
+        "As credenciais comprometidas da conta valem em todas as regiões habilitadas."
+      ]
+    ],
+    "resolver": "O limite forte de isolamento na AWS é a conta. Evidência deve sair do alcance de quem controla a conta comprometida.",
+    "executar": [
+      "Crie uma conta forense em uma OU com SCPs próprias e acesso só do time de resposta.",
+      "Crie nela uma chave do KMS e buckets com Object Lock para receber as cópias.",
+      "Inclua no runbook as etapas de cópia entre contas e teste-as."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "O plano de resposta prevê colocar contas inteiras em quarentena quando houver suspeita de credencial administrativa roubada. A contenção deve valer até para administradores da conta e ser reversível em minutos. Qual preparação atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma OU de quarentena com SCP restritiva, para a qual a conta afetada é movida",
+        "A SCP limita todos os principais da conta, inclusive o raiz, e volta atrás ao devolver a conta à OU original."
+      ],
+      [
+        "Uma política de IAM de negação anexada ao grupo de administradores de cada conta",
+        "Um administrador comprometido pode remover a política ou criar outro principal."
+      ],
+      [
+        "Uma permissions boundary aplicada somente aos usuários com acesso ao console",
+        "Não alcança roles existentes e pode ser alterada por quem administra o IAM da conta."
+      ],
+      [
+        "O encerramento da conta afetada, com reabertura depois que o caso terminar",
+        "É uma medida drástica, que interrompe as cargas e dificulta a coleta de evidências."
+      ]
+    ],
+    "resolver": "Precisa atingir administradores e ser reversível: uma SCP aplicada por OU de quarentena faz as duas coisas.",
+    "executar": [
+      "Crie a OU de quarentena com SCP que negue tudo, exceto ações da role de resposta.",
+      "Mova em teste: `aws organizations move-account --account-id CONTA --source-parent-id OU_ORIGEM --destination-parent-id OU_QUARENTENA`",
+      "Documente quem pode autorizar e como desfazer a mudança."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma loja virtual assinou o AWS Shield Advanced e quer que o Shield Response Team (SRT) entre em contato por iniciativa própria quando um ataque prejudicar o site. Quais itens são necessários? (Escolha duas.)",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Health check do Route 53 associado a cada recurso protegido que deva ser monitorado",
+        "O engajamento proativo usa a saúde do recurso para saber que o ataque afeta a aplicação."
+      ],
+      [
+        "Engajamento proativo habilitado, com contatos de emergência cadastrados no Shield",
+        "O SRT só procura a empresa se o recurso estiver ativo e houver a quem ligar."
+      ],
+      [
+        "Bucket de logs do WAF criptografado com chave gerenciada pelo cliente no KMS",
+        "Não é requisito e, para outros logs em S3, o SRT não consegue ler dados cifrados com KMS."
+      ],
+      [
+        "Amazon Detective habilitado na mesma conta para fornecer o histórico de rede",
+        "O Detective não participa da detecção nem do acionamento do Shield Advanced."
+      ],
+      [
+        "Regras do AWS Network Firewall anexadas às sub-redes públicas da aplicação",
+        "O Network Firewall não é pré-requisito para o contato proativo do SRT."
+      ]
+    ],
+    "resolver": "Contato proativo exige dois sinais: saber que a aplicação está mal (health check) e saber quem avisar (contatos com o recurso ligado). Também é preciso plano de suporte Business ou Enterprise.",
+    "executar": [
+      "Crie o health check e associe-o: `aws shield associate-health-check --protection-id ID --health-check-arn ARN`",
+      "Cadastre contatos: `aws shield associate-proactive-engagement-details --emergency-contact-list EmailAddress=EMAIL,PhoneNumber=TELEFONE`",
+      "Confirme no console do Shield, em Overview, que o engajamento está ativo."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Para preparar um eventual DDoS, uma empresa autorizou o SRT a ler um bucket da mesma conta com capturas de pacotes e logs de um firewall de terceiros. O bucket usa SSE-KMS com chave própria. Em uma simulação, o SRT informou que não consegue analisar os arquivos. Qual ajuste resolve?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Gravar esses arquivos em um bucket da mesma conta com criptografia SSE-S3",
+        "O SRT não consegue ver nem processar logs em buckets cifrados com chaves do KMS; SSE-S3 é aceito."
+      ],
+      [
+        "Anexar a política gerenciada `AdministratorAccess` à role assumida pelo SRT",
+        "Privilégio excessivo que não muda a limitação documentada quanto a dados cifrados com KMS."
+      ],
+      [
+        "Replicar o bucket para uma conta de logs central e autorizar o SRT nela",
+        "O bucket precisa estar na mesma conta em que o acesso do SRT foi concedido."
+      ],
+      [
+        "Tornar o bucket público somente durante o ataque e revogar o acesso depois",
+        "Expõe logs sensíveis na internet e não é uma prática aceitável."
+      ]
+    ],
+    "resolver": "O detalhe é a criptografia: para compartilhar dados com o SRT, o bucket deve estar em texto claro ou SSE-S3 e na mesma conta.",
+    "executar": [
+      "Crie um bucket com SSE-S3 e aponte para ele a exportação das capturas e dos logs do firewall.",
+      "No console do Shield, em Edit SRT access, adicione o bucket.",
+      "Valide que a role tem `AWSShieldDRTAccessPolicy` e confia em `drt.shield.amazonaws.com`."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa sofreu um DDoS que fez a frota escalar muito e gerou conta alta. Agora quer poder pedir créditos por esse tipo de custo em ataques futuros. O que deve estar em vigor antes do próximo ataque?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Assinatura do Shield Advanced com os recursos adicionados como protegidos",
+        "A proteção de custos cobre cobranças de escala por DDoS nos recursos protegidos pelo Shield Advanced."
+      ],
+      [
+        "Shield Standard ativo, com o health check do Route 53 ligado aos recursos",
+        "O Shield Standard é automático e gratuito, mas não inclui proteção de custos."
+      ],
+      [
+        "Orçamento do AWS Budgets com ação que interrompa as instâncias excedentes",
+        "Limita gasto derrubando a capacidade; não dá direito a créditos e ajuda o atacante."
+      ],
+      [
+        "Compute Savings Plans em volume suficiente para o pico da aplicação atacada",
+        "É um compromisso de uso com desconto, sem relação com reembolso por ataque."
+      ]
+    ],
+    "resolver": "Crédito por escala causada por DDoS é benefício do Shield Advanced e vale para recursos protegidos antes do evento.",
+    "executar": [
+      "Adicione os recursos: `aws shield create-protection --name NOME --resource-arn ARN`",
+      "Liste a cobertura: `aws shield list-protections`",
+      "Registre no runbook o prazo e o caminho para pedir o crédito pelo AWS Support."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Nos últimos incidentes, a captura de memória falhou porque o analista tentou instalar a ferramenta na instância já comprometida e isolada da internet. Qual preparação corrige a causa?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Incluir o SSM Agent e a ferramenta de captura na imagem padrão e testar o runbook",
+        "As ferramentas já estarão na instância e a captura poderá ser comandada pelo Systems Manager sem instalar nada na hora."
+      ],
+      [
+        "Liberar saída irrestrita para a internet no grupo de segurança de quarentena",
+        "Permite baixar a ferramenta, mas devolve ao invasor o canal de comunicação."
+      ],
+      [
+        "Reiniciar a instância isolada para que o script de inicialização instale a ferramenta",
+        "A reinicialização apaga a memória que se queria capturar."
+      ],
+      [
+        "Trocar a captura de memória por um snapshot de todos os volumes do Amazon EBS",
+        "O snapshot registra o disco; processos, conexões e chaves em memória se perdem."
+      ]
+    ],
+    "resolver": "Ferramenta forense se instala antes do incidente. Instalar depois altera evidência e depende de rede que já deveria estar cortada.",
+    "executar": [
+      "Inclua no EC2 Image Builder um componente com o SSM Agent e a ferramenta de captura.",
+      "Crie endpoints de VPC para `ssm`, `ssmmessages` e `s3`, acessíveis também na quarentena.",
+      "Ensaie a captura com `aws ssm send-command --document-name AWS-RunShellScript --instance-ids ID --parameters commands=COMANDO`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um banco quer que, mesmo que um administrador da conta de produção seja comprometido por ransomware, exista uma cópia de backup que ninguém consiga apagar e que possa ser restaurada a partir de outra conta. O que implementar com o AWS Backup?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Copiar os backups para um cofre logicamente isolado (air-gapped) e compartilhá-lo",
+        "Esse tipo de cofre já nasce com bloqueio em modo de conformidade e pode ser compartilhado com contas de recuperação."
+      ],
+      [
+        "Aumentar a retenção dos backups no cofre padrão da mesma conta para um ano",
+        "Um administrador comprometido ainda poderia excluir pontos de recuperação de um cofre sem bloqueio."
+      ],
+      [
+        "Copiar os backups para um cofre padrão de outra região dentro da mesma conta",
+        "Protege contra falha regional; as mesmas credenciais administrativas alcançam a cópia."
+      ],
+      [
+        "Aplicar ao cofre uma política que negue exclusão a todos, exceto ao administrador",
+        "Deixa aberta justamente a identidade que o cenário supõe comprometida."
+      ]
+    ],
+    "resolver": "Imutável até para o administrador e restaurável de outra conta: é o cofre logicamente isolado do AWS Backup.",
+    "executar": [
+      "Crie o cofre: `aws backup create-logically-air-gapped-backup-vault --backup-vault-name NOME --min-retention-days 7 --max-retention-days 35`",
+      "Adicione a ação de cópia ao plano de backup com o ARN desse cofre.",
+      "Compartilhe-o com a conta de recuperação pelo AWS RAM e teste uma restauração."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "A equipe quer validar se os alarmes e a troca automática de instâncias funcionam quando servidores param de repente, em um ambiente semelhante ao de produção. O teste deve ser interrompido sozinho se os clientes forem afetados. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS Fault Injection Service com condição de parada ligada a um alarme do CloudWatch",
+        "O FIS injeta a falha de forma controlada e encerra o experimento quando o alarme de impacto dispara."
+      ],
+      [
+        "AWS Resilience Hub com uma política de resiliência e avaliação agendada por dia",
+        "Avalia a configuração contra metas de RTO e RPO, mas a avaliação em si não derruba instâncias."
+      ],
+      [
+        "Script na estação de um analista que encerre instâncias escolhidas ao acaso",
+        "Não há limite de alcance nem parada automática por impacto, e o registro fica fraco."
+      ],
+      [
+        "AWS Config com regra que verifique se o Auto Scaling usa várias zonas",
+        "Confere a configuração; não demonstra como o ambiente e a equipe reagem à falha."
+      ]
+    ],
+    "resolver": "Falha real, controlada e com freio automático corresponde ao FIS e às suas stop conditions.",
+    "executar": [
+      "Crie um alarme do CloudWatch que represente a experiência do cliente.",
+      "No FIS, crie um template com `aws:ec2:stop-instances`, seleção por tag e a condição de parada.",
+      "Inicie: `aws fis start-experiment --experiment-template-id ID`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa escreveu seu primeiro plano de resposta a incidentes e quer verificar, com baixo custo e sem tocar nos sistemas, se todos sabem seus papéis, o fluxo de escalonamento e quem decide pela comunicação externa. Qual exercício é o mais indicado para começar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Exercício de mesa, com um cenário narrado e discussão guiada das decisões",
+        "Valida papéis, comunicação e decisões por conversa, sem impacto técnico e com pouco preparo."
+      ],
+      [
+        "Exercício de red team sem aviso prévio contra as contas de produção",
+        "Mede detecção e reação reais, mas custa mais e traz risco antes de o plano estar maduro."
+      ],
+      [
+        "Teste de carga distribuído contra a página inicial durante o horário comercial",
+        "Avalia capacidade; não verifica papéis, escalonamento nem comunicação externa."
+      ],
+      [
+        "Varredura de vulnerabilidades em todas as instâncias com relatório executivo",
+        "Encontra falhas de software e nada diz sobre o funcionamento do plano."
+      ]
+    ],
+    "resolver": "Baixo custo, sem tocar em sistemas e foco em papéis: exercício de mesa. Simulações técnicas vêm depois.",
+    "executar": [
+      "Monte um cenário curto, como chave de acesso publicada em repositório.",
+      "Reúna segurança, operações, jurídico e comunicação por 90 minutos.",
+      "Registre lacunas, responsáveis e prazos, e repita o exercício depois das correções."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "A equipe criou uma automação que reage a findings do GuardDuty por EventBridge e Step Functions. Ela quer confirmar que o fluxo dispara e trata vários tipos de finding, sem gerar atividade maliciosa de verdade. Qual é a forma mais simples?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Gerar findings de exemplo no GuardDuty e acompanhar a execução do fluxo",
+        "Os findings de exemplo passam pelo EventBridge e permitem testar o encadeamento sem atividade real."
+      ],
+      [
+        "Publicar chaves de acesso válidas em um repositório público e esperar o alerta",
+        "Cria um risco real e imprevisível apenas para testar uma automação."
+      ],
+      [
+        "Desligar e religar o detector do GuardDuty para que ele reenvie o histórico",
+        "Desabilitar o detector pode apagar findings e não reenvia eventos antigos."
+      ],
+      [
+        "Enviar tráfego de um domínio de mineração a partir das instâncias de produção",
+        "Provoca atividade suspeita em produção quando um exemplo sintético basta."
+      ]
+    ],
+    "resolver": "Para testar o encanamento da automação bastam findings de exemplo; a automação deve tolerar recursos fictícios, que vêm marcados como amostra.",
+    "executar": [
+      "Liste o detector: `aws guardduty list-detectors`",
+      "Gere: `aws guardduty create-sample-findings --detector-id ID --finding-types 'Backdoor:EC2/C&CActivity.B'`",
+      "Confira as execuções no console do Step Functions e trate no fluxo o campo `service.additionalInfo.sample`."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "O plano de recuperação diz que os bancos voltam em 2 horas a partir de backups, mas ninguém restaura um backup há um ano. A auditoria pede prova periódica e automática de que as restaurações funcionam e quanto demoram. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar um plano de testes de restauração no AWS Backup com validação do resultado",
+        "O recurso restaura pontos de recuperação na agenda definida, mede o tempo, aceita validação e remove os recursos depois."
+      ],
+      [
+        "Verificar todo mês no console se os trabalhos de backup terminaram sem erro",
+        "Backup concluído não prova que a restauração funciona nem quanto tempo leva."
+      ],
+      [
+        "Ativar o AWS Backup Vault Lock no cofre usado pelos bancos de produção",
+        "Impede a exclusão de backups, mas não testa se eles podem ser restaurados."
+      ],
+      [
+        "Criar uma réplica de leitura dos bancos em outra zona de disponibilidade",
+        "Ajuda na disponibilidade, porém replica dados corrompidos e não valida os backups."
+      ]
+    ],
+    "resolver": "A exigência é provar a restauração, com tempo medido e sem trabalho manual: testes de restauração do AWS Backup.",
+    "executar": [
+      "Em AWS Backup > Restore testing, crie um plano com frequência e seleção de recursos.",
+      "Trate no EventBridge o fim da restauração com uma Lambda que consulte o banco restaurado.",
+      "Registre o resultado com `aws backup put-restore-validation-result --restore-job-id ID --validation-status SUCCESSFUL`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um arquiteto precisa saber se uma aplicação em várias zonas cumpre as metas de RTO e RPO definidas no plano, receber recomendações e ser avisado se mudanças posteriores piorarem a situação. Qual serviço faz isso?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS Resilience Hub, com política de resiliência e detecção de desvio",
+        "Avalia a aplicação contra as metas de RTO e RPO, recomenda melhorias e avisa quando ela deixa de cumpri-las."
+      ],
+      [
+        "Amazon Inspector, com varredura contínua dos recursos da aplicação",
+        "Procura vulnerabilidades de software e exposição de rede, não metas de recuperação."
+      ],
+      [
+        "AWS CloudFormation, com detecção de drift executada todos os dias",
+        "Aponta diferença entre template e recursos, sem relacioná-la a RTO ou RPO."
+      ],
+      [
+        "AWS Trusted Advisor, com as verificações de tolerância a falhas ativas",
+        "Traz verificações gerais por conta, sem política de RTO e RPO por aplicação."
+      ]
+    ],
+    "resolver": "Metas de RTO e RPO por aplicação, com avaliação e desvio, são o objetivo do Resilience Hub.",
+    "executar": [
+      "No Resilience Hub, descreva a aplicação a partir da stack do CloudFormation.",
+      "Crie a política com RTO e RPO para falha de aplicação, infraestrutura, zona e região.",
+      "Agende avaliações diárias e ative os avisos de desvio."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Para ensaiar a resposta a um ataque, uma empresa quer simular um DDoS volumétrico contra o próprio Application Load Balancer protegido pelo Shield Advanced. Como fazer isso de forma permitida?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Contratar um parceiro de testes de DDoS pré-aprovado pela AWS e seguir a política",
+        "Simulações de DDoS seguem uma política própria, com parceiros autorizados e limites definidos."
+      ],
+      [
+        "Gerar o tráfego de instâncias na própria conta, pois testes não exigem autorização",
+        "A política geral de testes de intrusão não libera DDoS; simulações têm regras à parte."
+      ],
+      [
+        "Usar o Fault Injection Service para gerar um ataque volumétrico da internet",
+        "O FIS injeta falhas em recursos da conta e não é uma ferramenta de ataque volumétrico externo."
+      ],
+      [
+        "Contratar um serviço de estresse de tráfego e avisar o AWS Support no dia seguinte",
+        "Usa uma fonte não autorizada e descumpre a política de simulação da AWS."
+      ]
+    ],
+    "resolver": "Teste de intrusão comum é permitido em vários serviços, mas DDoS tem política específica com parceiros aprovados.",
+    "executar": [
+      "Leia a política de testes de simulação de DDoS na página de penetration testing da AWS.",
+      "Combine com o parceiro janela, alvo e volume, e avise o time de plantão.",
+      "Meça o tempo até detectar, mitigar e comunicar."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um fluxo de resposta precisa isolar a instância, esperar uma captura de memória que pode levar 40 minutos, tirar snapshots, tratar erros de cada etapa e registrar o andamento. Uma única função Lambda não termina a tempo. Qual desenho é o mais adequado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Máquina de estados do AWS Step Functions com esperas, novas tentativas e captura de erros",
+        "O Step Functions orquestra etapas longas, trata falhas por etapa e mantém o histórico de cada execução."
+      ],
+      [
+        "Função Lambda com 10 GB de memória para que todas as etapas caibam no tempo limite",
+        "Mais memória não elimina o limite de duração da função nem a espera de uma captura de 40 minutos."
+      ],
+      [
+        "Regra do EventBridge com cinco funções Lambda como alvos disparados em paralelo",
+        "Em paralelo não há garantia de ordem, e o snapshot poderia ocorrer antes da captura."
+      ],
+      [
+        "Fila do Amazon SQS com uma mensagem por etapa e consumidores independentes",
+        "Exigiria programar à mão a ordem, o estado e a compensação de falhas."
+      ]
+    ],
+    "resolver": "Etapas em ordem, espera longa, novas tentativas e histórico: orquestração com Step Functions.",
+    "executar": [
+      "Modele estados `Task`, `Wait` e `Choice` com `Retry` e `Catch` em cada etapa.",
+      "Consulte o fim da captura com a integração do Systems Manager `getCommandInvocation`.",
+      "Acione por uma regra do EventBridge e teste com `aws stepfunctions start-execution --state-machine-arn ARN --input ENTRADA`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa quer automatizar a captura de memória e disco de instâncias EC2 suspeitas, com isolamento e análise em uma conta forense, a partir de findings do Security Hub. Em vez de começar do zero, ela prefere partir de uma arquitetura com código de exemplo publicada pela AWS. O que implantar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Guidance for Automated Forensics Orchestrator for Amazon EC2 and EKS",
+        "Traz arquitetura e código que orquestram aquisição de memória e disco, isolamento e investigação a partir de findings."
+      ],
+      [
+        "Amazon Detective com investigação automática das roles usadas pelas instâncias",
+        "Analisa logs e comportamento; não coleta memória nem imagem de disco da instância."
+      ],
+      [
+        "AWS Elastic Disaster Recovery com replicação contínua para a conta forense",
+        "Serve para recuperação de desastres e replicaria também o servidor comprometido."
+      ],
+      [
+        "Amazon Inspector com verificação sem agente das instâncias marcadas como suspeitas",
+        "Procura vulnerabilidades em snapshots temporários e não preserva evidências."
+      ]
+    ],
+    "resolver": "O guia da AWS para aquisição forense de EC2 é o Automated Forensics Orchestrator. Ele é uma orientação com código que o cliente implanta e adapta, e não um serviço gerenciado.",
+    "executar": [
+      "Leia a orientação na AWS Solutions Library, abra o código de exemplo e escolha as contas de segurança e forense.",
+      "Implante em um ambiente de teste e associe o acionamento aos findings do Security Hub.",
+      "Faça um ensaio com uma instância descartável e meça o tempo de cada captura."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma aplicação ativa/passiva em duas regiões usa Aurora, EKS e várias contas. O plano manual de troca de região tem 30 passos e falhou no último ensaio. A empresa quer orquestrar a troca, com aprovações e execução que não dependa da região afetada. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Plano de Region switch do Amazon Application Recovery Controller, com blocos de execução",
+        "O Region switch orquestra a troca entre contas e tem plano de dados em cada região, sem depender da região desativada."
+      ],
+      [
+        "Zonal shift do Amazon Application Recovery Controller aplicado aos load balancers",
+        "Desvia tráfego de uma zona de disponibilidade; não troca a aplicação de região."
+      ],
+      [
+        "Runbook do Systems Manager Automation mantido apenas na região principal",
+        "A execução dependeria justamente da região que está com problemas."
+      ],
+      [
+        "Política de roteamento por latência no Route 53 com as duas regiões cadastradas",
+        "Direciona usuários por latência e não promove o banco nem escala o ambiente passivo."
+      ]
+    ],
+    "resolver": "Orquestrar a recuperação completa entre regiões e contas, com independência da região com falha, aponta para o Region switch do ARC.",
+    "executar": [
+      "No console do ARC, crie um plano de Region switch ativo/passivo.",
+      "Inclua blocos para promover o Aurora, escalar o EKS, pedir aprovação e trocar o tráfego.",
+      "Ensaie a ida e a volta e compare o tempo com o RTO."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Na resposta a um incidente regional, operadores vão mudar o tráfego entre duas células pelo routing control do Amazon Application Recovery Controller. O receio é que, sob pressão, alguém desligue as duas ao mesmo tempo. Como evitar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar uma safety rule de asserção que exija ao menos um routing control ligado",
+        "A regra de asserção recusa a mudança que deixaria o conjunto fora da condição exigida."
+      ],
+      [
+        "Reduzir o TTL do registro no Route 53 para 10 segundos nas duas células",
+        "Acelera a propagação, mas não impede que as duas sejam desligadas."
+      ],
+      [
+        "Exigir MFA na role usada pelos operadores para mudar os routing controls",
+        "Confirma quem é o operador, não se a mudança é segura."
+      ],
+      [
+        "Criar um alarme do CloudWatch que avise quando as duas células estiverem fora",
+        "Só avisa depois que o erro já derrubou a aplicação."
+      ]
+    ],
+    "resolver": "A prevenção tem de ocorrer no momento da mudança: safety rules do ARC avaliam o estado resultante e recusam o que for inseguro.",
+    "executar": [
+      "Crie um control panel com os dois routing controls.",
+      "Crie a regra: `aws route53-recovery-control-config create-safety-rule --cli-input-json file://REGRA.json`",
+      "Tente desligar ambos em teste e confirme a recusa."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Pela política da empresa, nenhum grupo de segurança pode manter SSH aberto para `0.0.0.0/0`. A equipe quer detectar e corrigir isso em minutos, inclusive em mudanças feitas pelo console, com o mínimo de código. O que implementar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Regra gerenciada do AWS Config com correção automática por runbook do Systems Manager",
+        "O Config avalia a mudança e executa um runbook pronto, como o que remove o acesso público ao SSH."
+      ],
+      [
+        "Função Lambda agendada a cada dia que percorra as contas e apague as regras abertas",
+        "Exige código próprio e pode deixar a porta aberta por até um dia."
+      ],
+      [
+        "Validação dos templates com CloudFormation Guard no pipeline de implantação",
+        "Impede erros em templates, mas não alcança alterações feitas pelo console."
+      ],
+      [
+        "Relatório semanal do Trusted Advisor enviado ao dono de cada grupo de segurança",
+        "Depende de ação manual e não corrige em minutos."
+      ]
+    ],
+    "resolver": "Pouco código, correção em minutos e mudanças manuais: Config com remediação automática do Systems Manager.",
+    "executar": [
+      "Ative a regra gerenciada `restricted-ssh` no AWS Config.",
+      "Associe a remediação `AWS-DisablePublicAccessForSecurityGroup` com uma role de automação.",
+      "Marque a remediação como automática e teste com um grupo de laboratório."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Analistas trabalham no Security Hub CSPM e querem escolher um finding e, com um clique, acionar o isolamento do recurso, sem que isso ocorra para todos os findings. Como implementar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar uma ação personalizada e uma regra do EventBridge que acione a automação",
+        "A ação personalizada envia ao EventBridge só os findings escolhidos, e a regra chama o runbook ou a função."
+      ],
+      [
+        "Criar uma regra de automação que mude a severidade dos findings para crítica",
+        "Regras de automação alteram campos de todos os findings que casam, sem o clique do analista."
+      ],
+      [
+        "Criar um insight personalizado agrupando os findings pelo recurso afetado",
+        "Insights organizam a visualização e não acionam resposta alguma."
+      ],
+      [
+        "Criar uma regra do EventBridge para todos os findings novos com destino à mesma automação",
+        "Dispararia o isolamento sem a escolha humana pedida."
+      ]
+    ],
+    "resolver": "Acionamento sob demanda por finding escolhido é o papel das custom actions do Security Hub CSPM combinadas ao EventBridge.",
+    "executar": [
+      "Crie: `aws securityhub create-action-target --name Isolar --description DESCRICAO --id Isolar`",
+      "No EventBridge, filtre `detail-type` igual a `Security Hub Findings - Custom Action` e o ARN da ação.",
+      "Defina como alvo o runbook ou a máquina de estados e teste com um finding de laboratório."
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma automação deve reagir somente a findings do GuardDuty de severidade alta ou crítica. Hoje a função Lambda recebe todos os findings e descarta a maioria, o que gera custo e ruído. Qual é a correção mais simples?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Filtrar por `detail.severity` com operador numérico no padrão da regra do EventBridge",
+        "O EventBridge compara números no padrão de evento, e a função só é chamada quando a severidade atinge o valor."
+      ],
+      [
+        "Aumentar a concorrência reservada da função para absorver o volume de findings",
+        "A função continuaria sendo chamada para tudo, com o mesmo custo e o mesmo ruído."
+      ],
+      [
+        "Criar no GuardDuty uma regra de supressão para todos os findings abaixo de alta",
+        "Arquiva findings que ainda são úteis à investigação apenas para calar uma automação."
+      ],
+      [
+        "Colocar uma fila do SQS entre a regra e a função para agrupar os eventos em lotes",
+        "Reduz chamadas, mas a função ainda recebe e descarta os findings irrelevantes."
+      ]
+    ],
+    "resolver": "Filtre o mais cedo possível: o padrão da regra aceita comparação numérica, como maior ou igual a 7.",
+    "executar": [
+      "Use o padrão `{\"source\":[\"aws.guardduty\"],\"detail\":{\"severity\":[{\"numeric\":[\">=\",7]}]}}`.",
+      "Valide: `aws events test-event-pattern --event-pattern file://PADRAO.json --event file://EVENTO.json`",
+      "Atualize a regra: `aws events put-rule --name NOME --event-pattern file://PADRAO.json`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma instância EC2 mostra sinais de malware que roda somente em memória. O time quer preservar o máximo de evidências antes de erradicar. Qual sequência é a correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Isolar da rede, capturar a memória, tirar snapshots dos volumes e só então desligar",
+        "Respeita a ordem de volatilidade: o que some primeiro é coletado antes, com a comunicação já cortada."
+      ],
+      [
+        "Desligar a instância, tirar snapshots dos volumes, religar e capturar a memória",
+        "Ao desligar, a memória original se perde e a captura posterior não mostra o malware."
+      ],
+      [
+        "Tirar snapshots dos volumes, encerrar a instância e analisar os discos em outra conta",
+        "Preserva apenas o disco, e o malware em questão só existe na memória."
+      ],
+      [
+        "Reiniciar a instância para encerrar o malware e em seguida capturar a memória limpa",
+        "Destrói a evidência que se pretende preservar."
+      ]
+    ],
+    "resolver": "Ordem de volatilidade: memória antes de disco. O isolamento preserva a máquina ligada.",
+    "executar": [
+      "Troque os grupos de segurança pelo grupo de quarentena e proteja contra encerramento.",
+      "Capture a memória pelo Systems Manager e envie ao bucket de evidências com o hash.",
+      "Tire os snapshots: `aws ec2 create-snapshots --instance-specification InstanceId=ID --description CASO`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um analista tenta compartilhar com a conta forense o snapshot de um volume EBS cifrado com a chave gerenciada pela AWS `aws/ebs`, e a operação falha. Como entregar a evidência à conta forense?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Copiar o snapshot com uma chave gerenciada pelo cliente e compartilhar cópia e chave",
+        "Snapshots cifrados com a chave `aws/ebs` não podem ser compartilhados; com chave própria, basta liberar também a chave."
+      ],
+      [
+        "Editar a política da chave `aws/ebs` para autorizar o uso pela conta forense",
+        "A política das chaves gerenciadas pela AWS não pode ser alterada pelo cliente."
+      ],
+      [
+        "Tornar o snapshot público por alguns minutos e copiá-lo pela conta forense",
+        "Snapshots cifrados não podem ser públicos, e a prática exporia a evidência."
+      ],
+      [
+        "Copiar o snapshot sem criptografia e enviá-lo pela rede para a conta forense",
+        "A cópia de um snapshot cifrado continua cifrada; não é possível remover a cifra assim."
+      ]
+    ],
+    "resolver": "O bloqueio vem da chave gerenciada pela AWS. Recifre com chave própria e compartilhe os dois: snapshot e chave.",
+    "executar": [
+      "Copie: `aws ec2 copy-snapshot --source-region REGIAO --source-snapshot-id SNAP --encrypted --kms-key-id ARN_CHAVE`",
+      "Compartilhe: `aws ec2 modify-snapshot-attribute --snapshot-id SNAP_COPIA --attribute createVolumePermission --operation-type add --user-ids CONTA_FORENSE`",
+      "Libere a chave para a conta forense e faça lá uma nova cópia com a chave dela."
+    ]
+  }
+]

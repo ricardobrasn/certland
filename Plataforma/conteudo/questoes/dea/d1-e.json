@@ -1,0 +1,775 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Uma função do Lambda, invocada centenas de vezes por minuto, cria um cliente do boto3 e carrega um arquivo de referência de 30 MB a cada invocação. O arquivo muda uma vez por mês. Como reduzir a duração com uma mudança pequena no código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mover a criação do cliente e a carga do arquivo para fora do handler",
+    "O ambiente de execução é reaproveitado, e esse trabalho deixa de se repetir."
+   ],
+   [
+    "Mover a carga do arquivo para uma segunda função, chamada pelo handler",
+    "Soma o tempo de outra invocação e não evita a repetição da leitura."
+   ],
+   [
+    "Aumentar o tempo limite da função para acomodar a carga do arquivo",
+    "A função deixa de ser interrompida, mas continua demorando o mesmo."
+   ],
+   [
+    "Dividir o arquivo de referência em partes e ler uma de cada vez",
+    "O volume lido por invocação é o mesmo, com mais requisições."
+   ]
+  ],
+  "resolver": "O trabalho repetido não depende do evento. O que é feito na inicialização fica disponível para as invocações seguintes no mesmo ambiente.",
+  "executar": [
+   "Declare `s3 = boto3.client('s3')` e a carga do arquivo no início do módulo.",
+   "Compare `Init Duration` e `Duration` nas linhas `REPORT` do CloudWatch Logs.",
+   "Inclua uma validade para recarregar o arquivo quando ele mudar."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função do Lambda de 512 MB comprime arquivos e leva 40 segundos. O uso de memória não passa de 200 MB, mas a CPU fica no máximo. Como deixá-la mais rápida sem mudar o código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar a memória configurada para a função",
+    "O Lambda aumenta a CPU na proporção da memória, e a CPU é o gargalo."
+   ],
+   [
+    "Reduzir a memória para 256 MB, próxima do uso real",
+    "Reduziria também a CPU e deixaria a função mais lenta."
+   ],
+   [
+    "Aumentar o armazenamento efêmero em `/tmp`",
+    "Dá mais espaço em disco, mas não altera a CPU."
+   ],
+   [
+    "Ativar a simultaneidade provisionada em um alias",
+    "Evita inicializações a frio, mas cada execução continua com a mesma CPU."
+   ]
+  ],
+  "resolver": "No Lambda, não se configura CPU diretamente. O enunciado mostra CPU saturada e memória sobrando.",
+  "executar": [
+   "Ajuste: `aws lambda update-function-configuration --function-name NOME --memory-size 1769`, que equivale a 1 vCPU.",
+   "Teste vários valores com o AWS Lambda Power Tuning.",
+   "Compare o custo: a duração menor pode compensar a memória maior."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função de ingestão em lote usa toda a simultaneidade da conta nos picos e provoca throttling em uma função crítica de pagamentos. É preciso garantir capacidade para pagamentos e impedir que a ingestão passe de 200 execuções simultâneas. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Simultaneidade reservada nas duas funções, com 200 na de ingestão",
+    "A reserva separa capacidade para uma função e também é seu limite máximo."
+   ],
+   [
+    "Simultaneidade provisionada nas duas funções, com 200 na de ingestão",
+    "Mantém ambientes prontos, mas a função pode ultrapassar esse valor."
+   ],
+   [
+    "Uma fila de mensagens mortas nas duas funções, com 200 tentativas",
+    "Guarda eventos que falharam e não controla a simultaneidade."
+   ],
+   [
+    "Mais memória na função de pagamentos, com 200 MB na de ingestão",
+    "A memória não reserva simultaneidade da conta."
+   ]
+  ],
+  "resolver": "São dois efeitos: garantir para uma e limitar a outra. A simultaneidade reservada faz os dois.",
+  "executar": [
+   "Limite: `aws lambda put-function-concurrency --function-name ingestao --reserved-concurrent-executions 200`.",
+   "Reserve um valor próprio para a função de pagamentos.",
+   "Acompanhe `Throttles` e `ConcurrentExecutions` por função."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função do Lambda em Java atende uma API de dados das 8h às 18h. As primeiras chamadas de cada pico levam seis segundos por causa da inicialização. É preciso manter a latência baixa nesse horário e não pagar por capacidade parada à noite. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Simultaneidade provisionada, com escalonamento agendado para o horário",
+    "Os ambientes ficam inicializados antes das chamadas e são reduzidos à noite."
+   ],
+   [
+    "Simultaneidade reservada, com o valor do pico durante todo o dia",
+    "Garante capacidade, mas os ambientes ainda passam pela inicialização."
+   ],
+   [
+    "Simultaneidade provisionada, com o valor do pico durante todo o dia",
+    "Resolve a latência, mas cobra pela capacidade ociosa à noite."
+   ],
+   [
+    "Uma chamada agendada por minuto, para manter a função aquecida",
+    "Mantém poucos ambientes ativos e não cobre um pico de chamadas simultâneas."
+   ]
+  ],
+  "resolver": "O problema é a inicialização, e o horário é conhecido. Combine ambientes prontos com agendamento.",
+  "executar": [
+   "Publique uma versão e crie um alias para a API.",
+   "Registre o alias no Application Auto Scaling com a dimensão `lambda:function:ProvisionedConcurrency`.",
+   "Crie duas ações com `aws application-autoscaling put-scheduled-action`, uma às 7h45 e outra às 18h.",
+   "Confira `ProvisionedConcurrencySpilloverInvocations`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Funções do Lambda precisam compartilhar uma biblioteca de 15 GB de dados de referência, lida e atualizada por várias funções como arquivos. O time decidiu usar o Amazon EFS. O que é necessário para montar o sistema de arquivos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Conectar a função à VPC em que estão os destinos de montagem do EFS",
+    "O EFS é acessado pela rede da VPC, na porta 2049."
+   ],
+   [
+    "Informar um ponto de acesso do EFS e um caminho local em `/mnt/`",
+    "A configuração da função exige o ponto de acesso e um caminho com esse início."
+   ],
+   [
+    "Incluir na função uma camada com o utilitário `amazon-efs-utils`",
+    "O próprio Lambda faz a montagem; não é preciso instalar um cliente."
+   ],
+   [
+    "Aumentar o armazenamento efêmero da função para mais de 15 GB",
+    "O `/tmp` vai só até 10 GB e não é usado para montar o EFS."
+   ],
+   [
+    "Executar `mount -t nfs4` no início do handler com o endereço do EFS",
+    "As funções não têm privilégio para montar volumes por comando."
+   ]
+  ],
+  "resolver": "A montagem é feita por configuração, não por código. Ela depende de caminho de rede e de ponto de acesso.",
+  "executar": [
+   "Crie o ponto de acesso: `aws efs create-access-point --file-system-id FS_ID`.",
+   "Libere a porta 2049 entre os grupos de segurança da função e do EFS.",
+   "Configure: `aws lambda update-function-configuration --function-name NOME --file-system-configs Arn=ARN_DO_PONTO_DE_ACESSO,LocalMountPath=/mnt/ref`.",
+   "Dê à função `elasticfilesystem:ClientMount` e `ClientWrite`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função do Lambda baixa um arquivo ZIP de 3 GB, extrai o conteúdo localmente e grava os arquivos no S3. Ela falha com erro de falta de espaço em disco. Os arquivos não são reutilizados entre invocações. Qual é o ajuste mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar o armazenamento efêmero da função",
+    "O `/tmp` começa em 512 MB e pode chegar a 10.240 MB por configuração."
+   ],
+   [
+    "Aumentar a memória da função para o máximo",
+    "A memória não amplia o espaço em `/tmp`, que tem configuração própria."
+   ],
+   [
+    "Montar um sistema de arquivos do Amazon EFS",
+    "Resolve, mas exige VPC e outro recurso para dados que são descartáveis."
+   ],
+   [
+    "Empacotar a função como imagem de contêiner",
+    "A imagem pode ser maior, mas o espaço de `/tmp` continua o mesmo."
+   ]
+  ],
+  "resolver": "O dado é temporário e usado por uma só invocação. Falta apenas espaço no disco local do ambiente.",
+  "executar": [
+   "Ajuste: `aws lambda update-function-configuration --function-name NOME --ephemeral-storage Size=10240`.",
+   "Apague os arquivos de `/tmp` ao final, pois o ambiente pode ser reaproveitado.",
+   "Verifique se o conteúdo extraído, somado ao ZIP, cabe no novo limite."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um script em Python no Lambda baixa 400 objetos pequenos do S3, um após o outro, e passa quase todo o tempo esperando a rede. Como reduzir a duração sem mudar de serviço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Baixar os objetos em paralelo com um conjunto de threads",
+    "Enquanto uma thread espera a rede, as outras avançam, e a espera total cai."
+   ],
+   [
+    "Dividir o trabalho em processos, um para cada vCPU da função",
+    "Ajuda quando a CPU é o limite; aqui o tempo é de espera da rede."
+   ],
+   [
+    "Trocar a lista de chaves por um gerador, para economizar memória",
+    "Reduz memória, mas os downloads continuam em sequência."
+   ],
+   [
+    "Comprimir os objetos na memória logo após cada download feito",
+    "Acrescenta trabalho de CPU sem reduzir a espera."
+   ]
+  ],
+  "resolver": "Trabalho limitado por entrada e saída ganha com concorrência. O tempo de espera de uma requisição pode ser usado por outras.",
+  "executar": [
+   "Use `with ThreadPoolExecutor(max_workers=20) as ex: list(ex.map(baixar, chaves))`.",
+   "Ajuste `max_pool_connections` do boto3 ao número de threads.",
+   "Meça a duração com 10, 20 e 50 threads."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job do AWS Glue lê uma tabela do Data Catalog com cinco anos de partições por dia e, em seguida, aplica um filtro para usar só o dia anterior. O job passa a maior parte do tempo listando e lendo dados que descarta. O que mudar no código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Informar `push_down_predicate` na leitura, com a data desejada",
+    "O Glue lista e lê apenas as partições que atendem ao predicado."
+   ],
+   [
+    "Aplicar `Filter.apply` logo após a leitura, com a data desejada",
+    "O filtro ocorre depois que todas as partições foram lidas."
+   ],
+   [
+    "Aplicar `repartition` pela data logo depois da leitura da tabela",
+    "Redistribui dados já lidos e acrescenta um embaralhamento."
+   ],
+   [
+    "Aplicar `cache` no DynamicFrame convertido, antes do filtro",
+    "Guarda também os dados inúteis e não evita a leitura."
+   ]
+  ],
+  "resolver": "Filtrar depois da leitura não evita o custo dela. O predicado sobre a partição precisa ir junto da leitura.",
+  "executar": [
+   "Use `glueContext.create_dynamic_frame.from_catalog(database='lago', table_name='eventos', push_down_predicate=\"dia == '2026-05-01'\", transformation_ctx='src')`.",
+   "Receba a data como parâmetro do job.",
+   "Confira na Spark UI a queda no volume de entrada."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job PySpark usa uma função Python comum, registrada como UDF, para deixar textos em minúsculas e remover espaços. Ela consome 60% do tempo do job em um conjunto de bilhões de linhas. Qual mudança tende a trazer o maior ganho?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trocar a UDF por funções nativas, como `lower` e `trim`",
+    "Elas rodam no motor do Spark, sem enviar cada linha ao processo Python."
+   ],
+   [
+    "Trocar a UDF por um laço sobre o resultado de `toLocalIterator()`",
+    "Processa tudo no driver e perde o paralelismo."
+   ],
+   [
+    "Registrar a mesma UDF também para uso em consultas do Spark SQL",
+    "Muda a forma de chamar, mas o custo por linha é o mesmo."
+   ],
+   [
+    "Marcar a mesma UDF como não determinística no registro da função",
+    "Limita as otimizações e não reduz a troca de dados com o Python."
+   ]
+  ],
+  "resolver": "O custo da UDF está em serializar cada linha entre a JVM e o Python. Para operações simples, já existem funções nativas.",
+  "executar": [
+   "Reescreva: `df.withColumn('nome', trim(lower(col('nome'))))`.",
+   "Compare os planos com `df.explain()` e procure `BatchEvalPython` no antigo.",
+   "Se a lógica não tiver função nativa, avalie uma UDF do pandas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela de eventos tem várias versões de cada pedido, com a coluna `atualizado_em`. É preciso obter, em SQL, a linha completa mais recente de cada pedido, com uma única linha por pedido mesmo se houver empate na data. Qual abordagem usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`ROW_NUMBER()` particionado por pedido, em ordem decrescente, filtrando o valor 1",
+    "Numera as versões de cada pedido e mantém exatamente uma."
+   ],
+   [
+    "`RANK()` particionado por pedido, em ordem decrescente, filtrando o valor 1",
+    "Em caso de empate na data, mais de uma linha recebe o valor 1."
+   ],
+   [
+    "`MAX(atualizado_em)` com `GROUP BY` em todas as colunas da tabela de eventos",
+    "Agrupar por todas as colunas mantém uma linha para cada versão diferente."
+   ],
+   [
+    "`SELECT DISTINCT` em todas as colunas, em ordem decrescente de atualização",
+    "Remove só linhas idênticas e mantém todas as versões do pedido."
+   ]
+  ],
+  "resolver": "O empate é a restrição decisiva. Só uma numeração sem repetição garante uma linha por pedido.",
+  "executar": [
+   "Execute `SELECT * FROM (SELECT e.*, ROW_NUMBER() OVER (PARTITION BY pedido_id ORDER BY atualizado_em DESC, versao_id DESC) AS rn FROM eventos e) t WHERE rn = 1;`.",
+   "Inclua um critério de desempate estável na ordenação.",
+   "Verifique se a contagem é igual a `COUNT(DISTINCT pedido_id)`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A tabela `funcionario` do Amazon Redshift tem as colunas `id` e `gestor_id`. Um relatório precisa listar toda a cadeia abaixo de uma diretora, com um número de níveis que varia por área. Como escrever a consulta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Com `WITH RECURSIVE`, unindo a tabela ao resultado do nível anterior",
+    "A recursão desce a hierarquia até não haver mais subordinados."
+   ],
+   [
+    "Com três autojunções da tabela, uma para cada nível da hierarquia",
+    "Funciona só até um número fixo de níveis."
+   ],
+   [
+    "Com `GROUP BY gestor_id`, contando os subordinados de cada gestor",
+    "Mostra apenas subordinados diretos e perde a cadeia."
+   ],
+   [
+    "Com `LAG(gestor_id)`, em uma janela ordenada pela coluna `id`",
+    "Acessa a linha anterior na ordenação, sem relação com a hierarquia."
+   ]
+  ],
+  "resolver": "A quantidade de níveis varia, então as autojunções fixas falham. A hierarquia pede uma consulta recursiva.",
+  "executar": [
+   "Execute `WITH RECURSIVE equipe(id, nivel) AS (SELECT id, 0 FROM funcionario WHERE id = 10 UNION ALL SELECT f.id, e.nivel + 1 FROM funcionario f JOIN equipe e ON f.gestor_id = e.id) SELECT * FROM equipe;`.",
+   "Limite com `WHERE e.nivel < 20` para evitar ciclos.",
+   "Confira o resultado com uma área pequena."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um engenheiro representa as dependências entre 80 tabelas como um grafo dirigido: cada aresta vai da origem para a tabela derivada. Ele precisa de uma ordem de execução em que toda origem seja processada antes das derivadas. Qual algoritmo aplicar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ordenação topológica, válida quando o grafo não tem ciclos",
+    "Produz uma sequência que respeita todas as arestas do grafo."
+   ],
+   [
+    "Busca binária, aplicada sobre os nomes das tabelas em ordem",
+    "Localiza um item em uma lista ordenada e ignora as dependências."
+   ],
+   [
+    "Caminho mais curto de Dijkstra, a partir da tabela maior",
+    "Calcula distâncias mínimas, não uma ordem para todas as tabelas."
+   ],
+   [
+    "Ordenação por mesclagem, aplicada sobre o tamanho das tabelas",
+    "Ordena por um valor e não considera as arestas."
+   ]
+  ],
+  "resolver": "A pista é a ordem que respeita dependências em um grafo dirigido. É o que orquestradores como o Airflow fazem com um DAG.",
+  "executar": [
+   "Em Python, use `graphlib.TopologicalSorter(dependencias).static_order()`.",
+   "Trate `CycleError`, que indica uma dependência circular.",
+   "Execute em paralelo os nós sem dependência entre si, com `get_ready()`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um programa em Python precisa verificar, para cada um de 50 milhões de eventos, se o identificador está em uma lista de 2 milhões de bloqueados. A lista fica em memória como `list`, e o processo leva horas. Qual mudança reduz mais o tempo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Guardar os bloqueados em um `set`, baseado em tabela hash",
+    "A verificação passa a ter tempo médio constante, em vez de percorrer a lista."
+   ],
+   [
+    "Guardar os bloqueados em uma `list` ordenada, com o operador `in`",
+    "O operador `in` continua percorrendo a lista item a item."
+   ],
+   [
+    "Guardar os bloqueados em uma `deque`, com acesso pelas pontas",
+    "A busca por um valor na `deque` também é linear."
+   ],
+   [
+    "Guardar os bloqueados em uma `tuple`, que não pode ser alterada",
+    "A imutabilidade não muda a busca, que segue linear."
+   ]
+  ],
+  "resolver": "O custo está na busca repetida por pertencimento. A estrutura adequada é a que localiza por hash, não por varredura.",
+  "executar": [
+   "Troque para `bloqueados = set(carregar_ids())`.",
+   "Meça com `python -m timeit` uma amostra das duas versões.",
+   "Em Spark, o equivalente é uma junção `left_anti` com broadcast da lista."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um pipeline serverless tem duas funções do Lambda, um fluxo do Step Functions e uma tabela do DynamoDB. A equipe quer descrever tudo em um modelo curto, testar as funções localmente e implantar com poucos comandos. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS SAM, com recursos `AWS::Serverless` e a CLI do SAM",
+    "O modelo é resumido, e a CLI cobre construção, teste local e implantação."
+   ],
+   [
+    "AWS CloudFormation, com os recursos completos e um script",
+    "Implanta, mas o modelo é mais longo e não há teste local das funções."
+   ],
+   [
+    "AWS CLI, com um comando de criação para cada um dos recursos",
+    "Não há modelo declarativo, controle de estado nem reversão."
+   ],
+   [
+    "AWS Systems Manager, com um documento de automação por recurso",
+    "Automatiza operações e não é ferramenta para empacotar funções."
+   ]
+  ],
+  "resolver": "Modelo curto, teste local e poucos comandos para recursos serverless são a proposta do SAM, que é uma extensão do CloudFormation.",
+  "executar": [
+   "Inicie com `sam init` e declare `AWS::Serverless::Function`, `StateMachine` e `SimpleTable`.",
+   "Teste: `sam local invoke NOME_DA_FUNCAO -e evento.json`.",
+   "Implante: `sam build && sam deploy --guided`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em um modelo do AWS SAM, a definição do Step Functions fica em um arquivo separado e precisa do ARN de uma função criada no mesmo modelo. Os ARNs mudam por ambiente. Como ligar os dois sem escrever ARNs fixos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `DefinitionSubstitutions` com `!GetAtt` da função",
+    "O SAM troca a variável do arquivo pelo ARN real na implantação."
+   ],
+   [
+    "Usar `Outputs` com o ARN da função e copiá-lo no arquivo",
+    "Exige implantar duas vezes e editar o arquivo a cada ambiente."
+   ],
+   [
+    "Usar `Mappings` com os ARNs de cada um dos ambientes",
+    "Mantém ARNs fixos, só que em outro lugar do modelo."
+   ],
+   [
+    "Usar `Metadata` com o nome lógico da função no arquivo",
+    "A seção não substitui valores na definição do fluxo."
+   ]
+  ],
+  "resolver": "O valor só existe na implantação. A propriedade de substituição leva o resultado de uma função intrínseca para o arquivo externo.",
+  "executar": [
+   "No arquivo do fluxo, use `\"Resource\": \"${FuncaoLimpezaArn}\"`.",
+   "No modelo, defina `DefinitionUri: fluxo.asl.json` e `DefinitionSubstitutions: {FuncaoLimpezaArn: !GetAtt FuncaoLimpeza.Arn}`.",
+   "Valide com `sam validate --lint`.",
+   "Adicione `LambdaInvokePolicy` em `Policies`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma nova versão de uma função do Lambda, em um pipeline de streaming definido com AWS SAM, deve receber 10% das invocações por cinco minutos. Se um alarme de erros disparar, a versão anterior deve voltar sozinha. O que configurar no modelo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`AutoPublishAlias` e `DeploymentPreference` do tipo canário, com o alarme",
+    "O SAM cria os recursos do CodeDeploy, que desloca o tráfego e reverte pelo alarme."
+   ],
+   [
+    "`ReservedConcurrentExecutions` com 10% do valor atual, junto com o alarme",
+    "Limita a função inteira e não divide o tráfego entre versões."
+   ],
+   [
+    "Duas funções separadas, com o alarme ligado a uma troca manual de gatilho",
+    "A reversão não seria automática, e o consumo do stream seria duplicado."
+   ],
+   [
+    "`DeploymentPreference` do tipo `AllAtOnce`, com o alarme informado na lista",
+    "Envia 100% do tráfego de uma vez para a nova versão."
+   ]
+  ],
+  "resolver": "Percentual inicial, tempo de observação e reversão por alarme definem uma implantação canário. No SAM, isso é declarado na função.",
+  "executar": [
+   "Declare `AutoPublishAlias: live` e `DeploymentPreference: {Type: Canary10Percent5Minutes, Alarms: [!Ref AlarmeErros]}`.",
+   "Confirme que o gatilho aponta para o alias; os eventos declarados no SAM fazem isso.",
+   "Implante com `sam deploy` e acompanhe no console do CodeDeploy."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe de engenheiros Python mantém pipelines iguais em desenvolvimento, teste e produção, com tamanhos diferentes. Ela quer definir a infraestrutura em Python, com laços e classes reutilizáveis, gerando CloudFormation. O que adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS CDK, com uma pilha parametrizada por ambiente",
+    "Define os recursos em Python e sintetiza modelos do CloudFormation."
+   ],
+   [
+    "AWS SAM, com um modelo YAML separado para cada ambiente",
+    "Usa YAML ou JSON e repetiria a mesma definição três vezes."
+   ],
+   [
+    "Boto3, com um script que crie os recursos de cada ambiente",
+    "É Python, mas não gera CloudFormation nem controla o estado."
+   ],
+   [
+    "AWS Config, com um pacote de conformidade para cada ambiente",
+    "Avalia configurações de recursos e não os cria a partir de Python."
+   ]
+  ],
+  "resolver": "O que decide é a linguagem de programação com geração de CloudFormation. Classes e parâmetros evitam repetir o código.",
+  "executar": [
+   "Crie o projeto: `cdk init app --language python`.",
+   "Instancie a pilha uma vez por ambiente: `PipelineStack(app, 'dados-prod', workers=20, env=prod)`.",
+   "Revise com `cdk diff dados-prod` e implante com `cdk deploy dados-prod`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma pilha do CloudFormation contém um stream do Kinesis, jobs do Glue e uma tabela do DynamoDB com dados de produção. Antes de atualizá-la, a equipe quer saber se algum recurso será recriado, sem aplicar nada. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um conjunto de alterações e verificar o campo `Replacement`",
+    "Mostra as ações previstas para cada recurso antes da execução."
+   ],
+   [
+    "Executar a detecção de desvios (drift) e verificar cada recurso",
+    "Compara a pilha com o estado real, não com o novo modelo."
+   ],
+   [
+    "Validar o modelo com `validate-template` e verificar os avisos",
+    "Verifica só a sintaxe do modelo, sem comparar com a pilha."
+   ],
+   [
+    "Atualizar a pilha e cancelar se algum recurso for recriado",
+    "A atualização já estaria em andamento e poderia afetar os dados."
+   ]
+  ],
+  "resolver": "É preciso prever sem aplicar, comparando o novo modelo com a pilha. O conjunto de alterações foi feito para isso.",
+  "executar": [
+   "Crie: `aws cloudformation create-change-set --stack-name PILHA --change-set-name rev1 --template-body file://modelo.yaml`.",
+   "Leia: `aws cloudformation describe-change-set --stack-name PILHA --change-set-name rev1`.",
+   "Se `Replacement` for `True` em um recurso com dados, reveja a mudança.",
+   "Aplique com `execute-change-set`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela do DynamoDB com dados de produção é criada por um modelo do CloudFormation. A equipe teme perdê-la se alguém excluir a pilha ou mudar uma propriedade que exija recriar a tabela. O que declarar no recurso? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "`DeletionPolicy: Retain`",
+    "Mantém a tabela quando ela sai do modelo ou quando a pilha é excluída."
+   ],
+   [
+    "`UpdateReplacePolicy: Retain`",
+    "Mantém a tabela antiga quando uma atualização cria uma substituta."
+   ],
+   [
+    "`UpdatePolicy: AutoScalingReplacingUpdate`",
+    "Vale para grupos do Auto Scaling, não para tabelas do DynamoDB."
+   ],
+   [
+    "`CreationPolicy: ResourceSignal`",
+    "Controla a espera por sinais durante a criação do recurso."
+   ],
+   [
+    "`DependsOn` com o nome da própria tabela",
+    "Define a ordem de criação, e uma dependência de si mesmo é inválida."
+   ]
+  ],
+  "resolver": "São dois riscos distintos: exclusão e substituição. Cada um tem seu próprio atributo.",
+  "executar": [
+   "Adicione os dois atributos no nível do recurso, fora de `Properties`.",
+   "Ative também `DeletionProtectionEnabled: true` na tabela.",
+   "Proteja a pilha: `aws cloudformation update-termination-protection --stack-name PILHA --enable-termination-protection`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Engenheiros alteram scripts do AWS Glue direto no console de produção, e erros só aparecem no relatório do dia seguinte. A empresa quer adotar CI/CD. Quais práticas atacam a causa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Guardar os scripts no Git e implantar só pelo pipeline, após revisão",
+    "Elimina a edição direta e registra o que mudou, quem mudou e por quê."
+   ],
+   [
+    "Executar testes das transformações a cada mudança, com dados de exemplo",
+    "O erro é descoberto antes da produção, e não no relatório."
+   ],
+   [
+    "Dar acesso de administrador à equipe, para corrigir os erros mais depressa",
+    "Facilita ainda mais as alterações sem controle em produção."
+   ],
+   [
+    "Copiar os scripts para um bucket com versionamento uma vez por semana",
+    "Ajuda a recuperar versões, mas não testa nem impede mudanças diretas."
+   ],
+   [
+    "Agendar o job para mais cedo, para sobrar tempo de corrigir o relatório",
+    "Antecipa a descoberta em horas e mantém o erro em produção."
+   ]
+  ],
+  "resolver": "A causa é dupla: mudança sem controle e ausência de verificação. O controle de versão com implantação automática e os testes tratam as duas.",
+  "executar": [
+   "Coloque scripts e modelos em um repositório com revisão obrigatória.",
+   "No CodeBuild, rode `pytest` com a imagem de contêiner do AWS Glue.",
+   "No CodePipeline, implante em teste, execute um job de verificação e só então em produção.",
+   "Remova `glue:UpdateJob` das pessoas em produção."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe quer testar em segundos, no computador do desenvolvedor, a lógica de limpeza de um job do AWS Glue, sem iniciar workers nem ler o S3. Hoje, toda a lógica está misturada às leituras e gravações do script. Qual é o primeiro passo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Separar a transformação em funções que recebem e devolvem DataFrames",
+    "Essas funções podem ser testadas com dados pequenos em uma sessão Spark local."
+   ],
+   [
+    "Criar um segundo job com os mesmos dados e comparar os resultados à mão",
+    "Continua usando workers e S3, e a verificação não é automática."
+   ],
+   [
+    "Adicionar mensagens de log a cada linha do script e executar o job",
+    "Ajuda no diagnóstico, mas ainda depende da execução no Glue."
+   ],
+   [
+    "Reduzir o job para dois workers e executá-lo com uma amostra do S3",
+    "Custa menos, mas segue iniciando workers e lendo o S3."
+   ]
+  ],
+  "resolver": "A dificuldade está no acoplamento entre a lógica e a entrada e saída. Isolar a lógica é o que permite o teste unitário.",
+  "executar": [
+   "Crie `def limpar(df): return df.dropDuplicates(['id']).filter('valor > 0')`.",
+   "No teste, use `SparkSession.builder.master('local[1]').getOrCreate()` e compare com `assertDataFrameEqual`.",
+   "Execute com `pytest` na imagem de contêiner do AWS Glue."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função do Lambda em Python usa bibliotecas de análise e um modelo que somam 2 GB depois de descompactados. A implantação como arquivo ZIP é recusada pelo tamanho. O código deve continuar no Lambda, sem baixar dependências na execução. Como empacotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Como imagem de contêiner publicada no Amazon ECR",
+    "O Lambda aceita imagens de até 10 GB, com as dependências já incluídas."
+   ],
+   [
+    "Como ZIP dividido em cinco camadas de 400 MB cada uma",
+    "As camadas contam no limite descompactado da função, que seria ultrapassado."
+   ],
+   [
+    "Como ZIP enviado ao S3 em vez do envio direto pelo console",
+    "O S3 aceita um arquivo compactado maior, mas o limite descompactado é o mesmo."
+   ],
+   [
+    "Como ZIP menor, com instalação por `pip` em `/tmp` no início",
+    "Baixa as dependências na execução, o que o enunciado proíbe, e atrasa a partida."
+   ]
+  ],
+  "resolver": "O limite atingido é o do pacote descompactado, que inclui as camadas. A imagem de contêiner tem um limite bem maior.",
+  "executar": [
+   "Escreva o `Dockerfile` a partir de `public.ecr.aws/lambda/python` com a versão desejada.",
+   "Construa e envie a imagem ao Amazon ECR.",
+   "Crie: `aws lambda create-function --function-name NOME --package-type Image --code ImageUri=URI_DA_IMAGEM --role ARN_DA_FUNCAO`.",
+   "Meça a inicialização e ajuste a memória."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um engenheiro explica à equipe por que o Spark processa 10 TB mais rápido que um único servidor. Qual descrição está correta sobre computação distribuída nesse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os dados são divididos em partições processadas em paralelo por vários nós",
+    "Cada executor trabalha em suas partições, e o driver coordena as tarefas."
+   ],
+   [
+    "Os dados são copiados por inteiro para cada nó, que processa todos eles",
+    "Repetiria o mesmo trabalho em cada nó, sem ganho de tempo."
+   ],
+   [
+    "Os dados são reunidos na memória do driver, que distribui os resultados",
+    "O driver seria o gargalo, e 10 TB não caberiam em sua memória."
+   ],
+   [
+    "Os dados são processados por um nó por vez, na ordem em que foram gravados",
+    "Isso é processamento sequencial, sem paralelismo."
+   ]
+  ],
+  "resolver": "A ideia central é dividir o trabalho e executar as partes ao mesmo tempo. O limite passa a ser o que exige troca entre nós, como o shuffle.",
+  "executar": [
+   "Veja o número de partições: `df.rdd.getNumPartitions()`.",
+   "Execute um job com 2 e depois com 10 workers e compare a duração.",
+   "Na Spark UI, identifique as etapas com shuffle, que escalam pior."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um script Bash executa `extrair.sh | gzip > dados.gz` e depois envia o arquivo ao S3. Quando a extração falha, o script segue e envia um arquivo incompleto. Como fazer o script parar no erro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar `set -euo pipefail` no início do script",
+    "Com `pipefail`, a falha da extração vale para o pipe inteiro, e `-e` encerra o script."
+   ],
+   [
+    "Adicionar somente `set -e` no início do script",
+    "O pipe devolve o código do `gzip`, que termina com sucesso."
+   ],
+   [
+    "Adicionar `|| true` ao final da linha da extração",
+    "Faz o contrário: esconde qualquer erro da linha."
+   ],
+   [
+    "Adicionar `nohup` antes do comando de extração",
+    "Mantém o processo após o fim da sessão e não trata erros."
+   ]
+  ],
+  "resolver": "Em um pipe, o código de saída padrão é o do último comando. Por isso, a falha do primeiro passa despercebida.",
+  "executar": [
+   "Inclua a opção na segunda linha do script, após `#!/usr/bin/env bash`.",
+   "Teste: `bash -c 'set -o pipefail; false | gzip > /dev/null'; echo $?` deve mostrar 1.",
+   "Envie com `aws s3 cp dados.gz s3://BUCKET/PREFIXO/` só depois da verificação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A mesma pilha de ingestão, com stream, funções e alarmes, precisa existir em 15 contas da organização e em duas regiões. Contas novas de uma OU devem recebê-la sem ação manual. Como implantar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "CloudFormation StackSets com permissões gerenciadas pelo serviço e implantação automática",
+    "Implanta por OU e região e aplica a pilha às contas que entram na OU."
+   ],
+   [
+    "CloudFormation com pilhas aninhadas, implantadas a partir da conta de gerenciamento",
+    "Pilhas aninhadas organizam recursos em uma conta e uma região."
+   ],
+   [
+    "Um script com a CLI que assuma uma função em cada conta e crie a pilha em cada região",
+    "Funciona, mas alguém precisa executá-lo para cada conta nova."
+   ],
+   [
+    "Um modelo compartilhado em um bucket do S3, que cada conta implante quando for criada",
+    "Depende de ação manual em cada conta."
+   ]
+  ],
+  "resolver": "Muitas contas, várias regiões e contas futuras formam o caso de uso de StackSets integrado ao Organizations.",
+  "executar": [
+   "Ative o acesso confiável do StackSets no Organizations.",
+   "Crie: `aws cloudformation create-stack-set --stack-set-name ingestao --template-body file://modelo.yaml --permission-model SERVICE_MANAGED --auto-deployment Enabled=true,RetainStacksOnAccountRemoval=false`.",
+   "Crie as instâncias com `--deployment-targets OrganizationalUnitIds=OU` e as duas regiões.",
+   "Mova uma conta de teste para a OU e confira a pilha."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um relatório em SQL precisa mostrar, para cada loja e dia, a venda do dia e o total acumulado no mês, sem perder as linhas diárias. A tabela tem uma linha por loja e dia. Qual expressão calcula o acumulado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`SUM(venda) OVER (PARTITION BY loja, mes ORDER BY dia ROWS UNBOUNDED PRECEDING)`",
+    "Soma do início do mês até a linha atual, mantendo uma linha por dia."
+   ],
+   [
+    "`SUM(venda) OVER (PARTITION BY loja, mes)`",
+    "Sem ordenação, todas as linhas mostram o total do mês inteiro."
+   ],
+   [
+    "`SUM(venda)` com `GROUP BY loja, mes`",
+    "Reduz o resultado a uma linha por loja e mês e perde os dias."
+   ],
+   [
+    "`SUM(venda) OVER (PARTITION BY loja, dia ORDER BY mes ROWS UNBOUNDED PRECEDING)`",
+    "A janela mistura o mesmo dia de meses diferentes, e não acumula ao longo do mês."
+   ]
+  ],
+  "resolver": "Manter as linhas pede função de janela. Acumular pede ordenação por dia dentro de cada loja e mês.",
+  "executar": [
+   "Crie a coluna do mês com `DATE_TRUNC('month', dia)`.",
+   "Teste com uma loja e confira se o último dia é igual ao total do mês.",
+   "Para uma média móvel de sete dias, use `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`."
+  ]
+ }
+]

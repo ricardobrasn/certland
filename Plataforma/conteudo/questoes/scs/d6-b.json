@@ -1,0 +1,886 @@
+[
+  {
+    "dominio": 6,
+    "enunciado": "Um pipeline precisa apontar propriedades inexistentes, valores inválidos e erros de sintaxe em modelos do CloudFormation logo no commit, sem escrever regras próprias e sem chamar a AWS. Qual ferramenta atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "cfn-lint",
+        "Ele valida o modelo localmente contra os esquemas de recursos do CloudFormation, com regras prontas."
+      ],
+      [
+        "CloudFormation Guard",
+        "Ele avalia políticas que a empresa escreve, e não valida por si o esquema do modelo."
+      ],
+      [
+        "Hooks do CloudFormation",
+        "Atuam na conta, no momento do provisionamento, e não no commit local."
+      ],
+      [
+        "AWS Config em modo proativo",
+        "A avaliação proativa é uma chamada à AWS e verifica regras, não a sintaxe do modelo."
+      ]
+    ],
+    "resolver": "Sintaxe e esquema, localmente e com regras prontas, é trabalho de linter. Guard e Hooks tratam de conformidade com políticas.",
+    "executar": [
+      "Instale com `pip install cfn-lint`.",
+      "Rode `cfn-lint modelos/**/*.yaml --regions sa-east-1`.",
+      "Inclua o comando no pre-commit e no pipeline, antes da etapa do Guard."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um grupo de segurança criado pelo CloudFormation foi alterado à mão no console. A equipe quer saber periodicamente quais recursos das pilhas divergem do modelo, sem mudar nada automaticamente. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A detecção de desvio (drift) do CloudFormation",
+        "Ela compara a configuração atual dos recursos com a esperada pelo modelo e mostra as diferenças."
+      ],
+      [
+        "Um conjunto de alterações criado com o mesmo modelo já implantado",
+        "Com o modelo igual, a comparação comum aponta que não há mudanças, pois não olha o recurso real."
+      ],
+      [
+        "Uma política de pilha que negue atualizações no grupo",
+        "Ela limita atualizações feitas pela pilha, e não alterações pelo console."
+      ],
+      [
+        "A proteção contra encerramento ativada em todas as pilhas",
+        "Ela só impede apagar a pilha por engano."
+      ]
+    ],
+    "resolver": "A mudança foi feita por fora da pilha. Só a detecção de desvio compara o recurso real com o modelo.",
+    "executar": [
+      "Rode `aws cloudformation detect-stack-drift --stack-name PILHA`.",
+      "Veja o resultado com `aws cloudformation describe-stack-resource-drifts --stack-name PILHA --stack-resource-drift-status-filters MODIFIED DELETED`.",
+      "Automatize com a regra gerenciada `cloudformation-stack-drift-detection-check` do AWS Config."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Desenvolvedores implantam pilhas do CloudFormation e, para isso, receberam permissões amplas de EC2, IAM e RDS. A segurança quer que eles só criem esses recursos pelas pilhas aprovadas. Qual mudança atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Usar uma role de serviço do CloudFormation e dar aos desenvolvedores só o uso das pilhas e o `iam:PassRole` dessa role",
+        "A pilha age com as permissões da role, e as pessoas perdem o acesso direto aos serviços."
+      ],
+      [
+        "Exigir MFA dos desenvolvedores em todas as ações de EC2, IAM e RDS feitas com as permissões atuais da equipe",
+        "O MFA reforça o login, mas a criação direta de recursos continuaria permitida."
+      ],
+      [
+        "Ativar a proteção contra encerramento nas pilhas aprovadas",
+        "Protege a pilha contra exclusão e não tira as permissões amplas."
+      ],
+      [
+        "Colocar os modelos aprovados em um bucket S3 somente leitura",
+        "Os modelos ficam íntegros, mas as pessoas ainda podem criar recursos sem eles."
+      ]
+    ],
+    "resolver": "Por padrão a pilha usa as permissões de quem a executa. A role de serviço separa quem implanta de quem tem acesso aos serviços.",
+    "executar": [
+      "Crie uma role que confie em `cloudformation.amazonaws.com` com as permissões dos modelos aprovados.",
+      "Implante com `aws cloudformation deploy --stack-name PILHA --template-file modelo.yaml --role-arn ARN_DA_ROLE`.",
+      "Limite `iam:PassRole` a essa role e exija-a com a chave de condição `cloudformation:RoleArn`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa adotou o Terraform para várias contas AWS. O arquivo de estado está no notebook de cada engenheiro e contém senhas em texto claro. Quais medidas tornam o uso mais seguro? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Guardar o estado em um backend remoto no S3, cifrado, versionado e com bloqueio",
+        "Centraliza o arquivo, controla quem o lê e evita gravações simultâneas."
+      ],
+      [
+        "Ler senhas do Secrets Manager na aplicação, e não passá-las como valores do Terraform",
+        "Valores usados em recursos podem acabar no estado, portanto o melhor é não passá-los."
+      ],
+      [
+        "Marcar as variáveis de senha como `sensitive` e manter o estado local",
+        "Isso oculta a exibição no terminal, mas o valor continua no arquivo de estado."
+      ],
+      [
+        "Guardar o arquivo de estado no repositório Git privado do time",
+        "O histórico do Git espalharia as senhas a todos os clones."
+      ],
+      [
+        "Apagar o arquivo de estado depois de cada execução do Terraform",
+        "Sem o estado, o Terraform perde o vínculo com os recursos que criou."
+      ]
+    ],
+    "resolver": "O estado é um dado sensível: precisa de local controlado e do mínimo de segredos dentro dele. `sensitive` não o cifra.",
+    "executar": [
+      "Crie o bucket com versionamento, SSE-KMS e acesso restrito à role do pipeline.",
+      "Configure o backend com `bucket`, `key`, `region`, `encrypt = true` e `use_lockfile = true`.",
+      "Migre com `terraform init -migrate-state` e rotacione as senhas que estavam nos arquivos."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma atualização de pilha do CloudFormation substituiu por engano um banco de dados de produção. A equipe quer que futuras atualizações da mesma pilha não possam substituir nem apagar esse banco, mas sigam livres nos demais recursos. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma política de pilha que negue `Update:Replace` e `Update:Delete` no banco",
+        "A política de pilha é avaliada durante atualizações e pode proteger um recurso lógico específico."
+      ],
+      [
+        "Proteção contra encerramento na pilha",
+        "Impede apagar a pilha inteira, sem controlar o que uma atualização faz com cada recurso."
+      ],
+      [
+        "`DeletionPolicy: Retain` somente no banco, sem outra alteração na pilha",
+        "Preserva o recurso quando ele é removido do modelo ou a pilha é apagada, mas não impede uma substituição."
+      ],
+      [
+        "Uma pilha separada para cada recurso de produção",
+        "É uma reorganização grande, e a atualização da pilha do banco ainda poderia substituí-lo."
+      ]
+    ],
+    "resolver": "O alvo é a operação de atualização em um recurso. Esse é o escopo da política de pilha.",
+    "executar": [
+      "Escreva Allow para `Update:*` em `*` e Deny para `Update:Replace` e `Update:Delete` em `LogicalResourceId/BancoProducao`.",
+      "Rode `aws cloudformation set-stack-policy --stack-name PILHA --stack-policy-body file://politica.json`.",
+      "Revise sempre o change set, procurando `Replacement: True`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa quer que a tag `ambiente` só aceite `prod`, `hml` ou `dev` e que nenhuma instância EC2 seja criada sem ela. Quais mecanismos combinar? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Tag policy com os valores permitidos e imposição para instâncias EC2",
+        "Ela padroniza a chave e recusa operações de marcação com valor fora da lista nos tipos escolhidos."
+      ],
+      [
+        "SCP que negue `ec2:RunInstances` quando `aws:RequestTag/ambiente` for nula",
+        "A tag policy não avalia recursos sem a tag, então a SCP cobre a ausência."
+      ],
+      [
+        "Ativação de `ambiente` como tag de alocação de custos no faturamento",
+        "Serve para relatórios de custo e não impede nada."
+      ],
+      [
+        "Tag policy sem imposição, com relatório de conformidade mensal",
+        "O relatório informa os desvios, mas não os evita."
+      ],
+      [
+        "Grupo de recursos baseado na tag `ambiente`",
+        "Ele agrupa o que já está marcado e ignora o restante."
+      ]
+    ],
+    "resolver": "São dois problemas: valor errado e tag ausente. A tag policy resolve o primeiro; a condição `Null` em uma SCP resolve o segundo.",
+    "executar": [
+      "Crie a tag policy com `tag_value` e `enforced_for` igual a `ec2:instance`.",
+      "Na SCP, negue `ec2:RunInstances` em `arn:aws:ec2:*:*:instance/*` com `Null` em `aws:RequestTag/ambiente` igual a `true`.",
+      "Teste `aws ec2 run-instances` sem a tag, com valor inválido e com valor válido."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A equipe de operações precisa aplicar patches e ver o inventário de todos os servidores marcados com `ambiente=prod` e `sistema=folha`, em um conjunto que se atualize sozinho quando servidores surgirem. O que criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um grupo do AWS Resource Groups baseado em consulta de tags",
+        "O grupo se atualiza conforme as tags e pode ser alvo de ações do Systems Manager."
+      ],
+      [
+        "Uma lista de IDs de instâncias em um parâmetro do Parameter Store",
+        "A lista ficaria desatualizada a cada servidor novo."
+      ],
+      [
+        "Uma OU no Organizations só para os servidores da folha",
+        "OUs agrupam contas, não recursos dentro delas."
+      ],
+      [
+        "Um grupo de posicionamento do EC2 com o nome do sistema",
+        "Ele define a disposição física das instâncias, sem relação com gestão."
+      ]
+    ],
+    "resolver": "Conjunto dinâmico de recursos por tag é o papel do Resource Groups, que se integra às operações do Systems Manager.",
+    "executar": [
+      "Rode `aws resource-groups create-group --name folha-prod --resource-query file://consulta.json`, com `TAG_FILTERS_1_0`.",
+      "Use o grupo como alvo no Patch Manager ou no Run Command.",
+      "Procure recursos sem tag no Tag Editor e corrija-os."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma organização quer a mesma web ACL do AWS WAF em todos os Application Load Balancers de 60 contas, inclusive nos que forem criados amanhã, com correção automática se alguém a remover. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma política de WAF do AWS Firewall Manager com remediação automática",
+        "Ele aplica a proteção aos recursos em escopo, atuais e novos, e corrige os que saem da conformidade."
+      ],
+      [
+        "Um StackSet que crie a web ACL e a associe aos balanceadores de cada conta",
+        "Não alcança sozinho balanceadores novos nem refaz a associação removida."
+      ],
+      [
+        "Uma web ACL na conta central, compartilhada pelo AWS RAM",
+        "Web ACLs não são compartilhadas pelo RAM entre contas."
+      ],
+      [
+        "Uma regra do AWS Config que liste balanceadores sem web ACL em cada conta",
+        "Ela detecta, mas não cria nem associa a web ACL."
+      ]
+    ],
+    "resolver": "Várias contas, recursos futuros e autocorreção para WAF são a definição de uma política do Firewall Manager.",
+    "executar": [
+      "No Firewall Manager, escolha a Região e crie uma política AWS WAF com os grupos de regras.",
+      "Defina o escopo por OU, tipo de recurso Application Load Balancer e tags.",
+      "Comece com a remediação desligada, revise os não conformes e só então a ative."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa quer começar a usar o AWS Firewall Manager para políticas de grupos de segurança em toda a organização. Quais pré-requisitos precisam ser atendidos? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "AWS Organizations com todos os recursos e uma conta administradora do Firewall Manager definida",
+        "O serviço atua sobre a organização a partir da conta designada como administradora."
+      ],
+      [
+        "AWS Config ativo nas contas e Regiões a proteger, gravando os tipos de recurso usados",
+        "O Firewall Manager descobre recursos e avalia a conformidade com os dados do Config."
+      ],
+      [
+        "Assinatura do Shield Advanced em todas as contas da organização",
+        "Só as políticas do Shield Advanced dependem dela."
+      ],
+      [
+        "Instalação do agente do Systems Manager em todas as instâncias",
+        "As políticas de grupos de segurança não usam agente."
+      ],
+      [
+        "Implantação de um AWS Network Firewall em cada VPC",
+        "Isso só se aplica às políticas desse firewall, criadas pelo próprio serviço."
+      ]
+    ],
+    "resolver": "O serviço precisa saber a quem governar (Organizations) e o que existe (Config). O restante depende do tipo de política.",
+    "executar": [
+      "Designe a conta com `aws fms associate-admin-account --admin-account CONTA` a partir da conta de gerenciamento.",
+      "Ative o AWS Config em todas as contas, por exemplo com StackSets.",
+      "Confirme com `aws fms get-admin-account`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A segurança quer verificar em toda a organização se algum grupo de segurança libera SSH ou RDP para qualquer origem e corrigir as regras que violem esse padrão, sem trocar os grupos criados pelos times. Qual política do Firewall Manager usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Política de auditoria de conteúdo de grupos de segurança",
+        "Ela verifica as regras dos grupos existentes contra um padrão e pode remover as não conformes."
+      ],
+      [
+        "Política de grupos de segurança comuns",
+        "Ela replica e associa um grupo central aos recursos, sem julgar as regras dos demais."
+      ],
+      [
+        "Política de auditoria de uso de grupos de segurança",
+        "Ela encontra grupos sem uso ou redundantes, não regras permissivas."
+      ],
+      [
+        "Política do Route 53 Resolver DNS Firewall",
+        "Ela filtra consultas de DNS das VPCs, sem relação com SSH ou RDP."
+      ]
+    ],
+    "resolver": "São três políticas de grupo de segurança: comum aplica, uso limpa e conteúdo avalia regras. O pedido é avaliar regras.",
+    "executar": [
+      "No Firewall Manager, crie uma Security group policy do tipo Auditing and enforcement of security group rules.",
+      "Use as regras gerenciadas para aplicações de alto risco e portas de administração.",
+      "Mantenha a remediação desligada até validar a lista de não conformes."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Analistas precisam criar ambientes padronizados de pesquisa com EC2 e S3, sem ter permissão direta nesses serviços. A TI publica o modelo como produto do AWS Service Catalog. O que falta para o lançamento funcionar com menor privilégio?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma restrição de lançamento com uma role para o produto",
+        "O Service Catalog assume essa role para criar os recursos, e o analista só precisa de acesso ao catálogo."
+      ],
+      [
+        "Uma restrição de modelo que limite os tipos de instância",
+        "Ela restringe os parâmetros aceitos, mas o lançamento usaria as permissões do analista."
+      ],
+      [
+        "Uma política do IAM que dê aos analistas acesso total a EC2 e S3",
+        "É exatamente o acesso direto que se quer evitar."
+      ],
+      [
+        "Uma TagOption obrigatória no portfólio com o nome do analista",
+        "TagOptions padronizam tags do produto e não concedem permissões."
+      ]
+    ],
+    "resolver": "Sem restrição de lançamento, o produto usa as credenciais de quem o lança. A role de lançamento separa os dois papéis.",
+    "executar": [
+      "Crie uma role que confie em `servicecatalog.amazonaws.com` com as permissões do modelo.",
+      "Rode `aws servicecatalog create-constraint --portfolio-id PORT_ID --product-id PROD_ID --type LAUNCH --parameters '{\"RoleArn\":\"ARN_DA_ROLE\"}'`.",
+      "Dê aos analistas `AWSServiceCatalogEndUserFullAccess` e associe-os ao portfólio."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um produto do AWS Service Catalog permite escolher o tipo de instância. A empresa quer que, no portfólio de testes, só tipos `t3` possam ser escolhidos, sem manter outra versão do modelo. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma restrição de modelo no produto dentro desse portfólio",
+        "Ela aplica regras aos parâmetros no lançamento e vale para aquela associação de produto e portfólio."
+      ],
+      [
+        "Uma restrição de lançamento com role limitada",
+        "Ela define quem cria os recursos; barrar tipos pela role causaria falha durante a criação, sem limitar as opções."
+      ],
+      [
+        "Uma cópia do produto com a lista de tipos reduzida no modelo do CloudFormation",
+        "Cria outra versão para manter, o que o enunciado quer evitar."
+      ],
+      [
+        "Uma tag policy com valores permitidos para o tipo de instância",
+        "Tag policies tratam de tags, não de parâmetros nem de tipos de instância."
+      ]
+    ],
+    "resolver": "Mesmo modelo, opções diferentes por portfólio: é para isso que existe a restrição de modelo.",
+    "executar": [
+      "Escreva a regra com `Fn::Contains` sobre `Ref: InstanceType` e a lista de tipos `t3`.",
+      "Rode `aws servicecatalog create-constraint --portfolio-id PORT_ID --product-id PROD_ID --type TEMPLATE --parameters file://regra.json`.",
+      "Lance o produto e confira que outros tipos são recusados."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A equipe de rede quer uma única VPC central cujas sub-redes sejam usadas pelas contas de aplicação de uma OU, sem que essas contas possam mudar rotas ou gateways. Contas novas da OU devem ter acesso automático. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Compartilhar as sub-redes com a OU pelo AWS RAM",
+        "As contas criam recursos nas sub-redes, e a dona mantém o controle da rede; a OU inclui contas novas."
+      ],
+      [
+        "Emparelhar a VPC central com uma VPC em cada conta",
+        "Cada conta teria a própria VPC e controlaria suas rotas."
+      ],
+      [
+        "Compartilhar as sub-redes pelo RAM com cada ID de conta da OU",
+        "Funciona agora, mas exige incluir à mão cada conta nova."
+      ],
+      [
+        "Criar em cada conta uma role de acesso à conta de rede",
+        "As pessoas operariam na conta de rede, em vez de usar as sub-redes a partir das suas contas."
+      ]
+    ],
+    "resolver": "Usar sem administrar é VPC compartilhada pelo RAM. Escolher a OU como principal resolve o caso das contas novas.",
+    "executar": [
+      "Na conta de gerenciamento, rode `aws ram enable-sharing-with-aws-organization`.",
+      "Rode `aws ram create-resource-share --name sub-redes --resource-arns ARN_DA_SUBREDE --principals ARN_DA_OU --no-allow-external-principals`.",
+      "Em uma conta da OU, confira com `aws ec2 describe-subnets`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A empresa usa o AWS RAM entre suas contas e quer impedir que qualquer conta-membro compartilhe recursos com contas de fora da organização. Qual é o controle preventivo mais adequado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "SCP que negue criar ou alterar compartilhamentos com `ram:RequestedAllowsExternalPrincipals` igual a `true`",
+        "A SCP barra em todas as contas-membro o pedido que permita principais externos."
+      ],
+      [
+        "Opção de compartilhamento com o AWS Organizations ativada no console do RAM da conta de gerenciamento",
+        "Ela dispensa convites internos, mas ainda permite compartilhamentos externos."
+      ],
+      [
+        "Analisador externo do IAM Access Analyzer com arquivamento automático dos achados",
+        "Ele detecta alguns acessos externos, sem impedir o compartilhamento."
+      ],
+      [
+        "Remoção do acesso ao console do RAM para todos os usuários das contas",
+        "A API continuaria disponível, e o uso interno legítimo seria prejudicado."
+      ]
+    ],
+    "resolver": "Preventivo e para toda a organização: SCP. A chave de condição do RAM distingue o compartilhamento interno do externo.",
+    "executar": [
+      "Negue `ram:CreateResourceShare` e `ram:UpdateResourceShare` com a condição `Bool`.",
+      "Negue também `ram:AssociateResourceShare` para principais fora da organização, conforme os exemplos da documentação.",
+      "Liste os já existentes com `aws ram get-resource-shares --resource-owner SELF` e revise os externos."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um agregador do AWS Config com a organização como origem mostra dados de 88 das 90 contas. As duas que faltam pertencem à organização e estão ativas, mas nenhum recurso delas aparece. Qual é a causa mais provável?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O gravador do AWS Config não está ativo nessas duas contas",
+        "O agregador só copia o que o Config já gravou; ele não liga o serviço nas contas de origem."
+      ],
+      [
+        "O agregador precisa ser autorizado manualmente em cada conta da organização",
+        "Com a organização como origem, a autorização individual não é necessária."
+      ],
+      [
+        "As duas contas estão em uma OU diferente da conta que hospeda o agregador",
+        "A origem é a organização inteira, qualquer que seja a OU."
+      ],
+      [
+        "O agregador aceita no máximo 88 contas por Região",
+        "Agregadores de organização suportam muito mais contas do que isso."
+      ]
+    ],
+    "resolver": "Agregar não é gravar. Se contas da organização não trazem recurso algum, falta o Config ligado nelas.",
+    "executar": [
+      "Nas duas contas, rode `aws configservice describe-configuration-recorder-status --region REGIAO`.",
+      "Ative o Config em todas as contas com o Quick Setup do Systems Manager ou com StackSets.",
+      "Confira a coleta com `aws configservice describe-configuration-aggregator-sources-status --configuration-aggregator-name NOME`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um pacote de conformidade da organização foi implantado em todas as contas. A conta de sandbox, usada para testes descartáveis, gera centenas de não conformidades sem valor. O administrador dela tenta apagar o pacote e não consegue. Qual é a solução correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Atualizar o pacote na conta administradora, incluindo a sandbox nas contas excluídas",
+        "Pacotes da organização são geridos centralmente e aceitam uma lista de contas a excluir."
+      ],
+      [
+        "Dar ao administrador da sandbox a permissão `config:DeleteConformancePack`",
+        "Contas-membro não podem alterar nem apagar pacotes implantados pela organização."
+      ],
+      [
+        "Parar o gravador do AWS Config na sandbox até o fim dos testes",
+        "A conta ficaria sem registro de configuração, e isso também eliminaria evidências."
+      ],
+      [
+        "Tirar a sandbox da organização",
+        "Ela perderia todos os controles centrais por causa de um único pacote."
+      ]
+    ],
+    "resolver": "O bloqueio na conta-membro é intencional. A exceção deve ser feita na origem, com a lista de contas excluídas.",
+    "executar": [
+      "Veja os pacotes com `aws configservice describe-organization-conformance-packs`.",
+      "Rode `aws configservice put-organization-conformance-pack --organization-conformance-pack-name NOME --template-s3-uri s3://BUCKET/pacote.yaml --excluded-accounts ID_DA_SANDBOX`.",
+      "Registre a exceção e a data de revisão."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma regra do AWS Config com correção automática marca buckets sem registro de acesso como não conformes, mas a correção falha com acesso negado. O documento do Systems Manager é o correto. O que verificar primeiro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "As permissões e a relação de confiança da role `AutomationAssumeRole`",
+        "O runbook roda com essa role, que precisa confiar em `ssm.amazonaws.com` e poder alterar o bucket."
+      ],
+      [
+        "As permissões do usuário que criou a regra do AWS Config",
+        "A correção não usa as credenciais de quem criou a regra."
+      ],
+      [
+        "O número de tentativas da remediação automática e o intervalo definido entre elas",
+        "Repetir mais vezes não resolve falta de permissão."
+      ],
+      [
+        "A frequência do gravador de configuração",
+        "O gravador já detectou o problema; a falha ocorre na etapa de correção."
+      ]
+    ],
+    "resolver": "Detectou, mas não corrigiu, com acesso negado: o suspeito é a role que o Automation assume.",
+    "executar": [
+      "Veja o erro com `aws ssm describe-automation-executions --filters Key=ExecutionStatus,Values=Failed`.",
+      "Confira o parâmetro em `aws configservice describe-remediation-configurations --config-rule-names REGRA`.",
+      "Ajuste a role e rode `aws configservice start-remediation-execution --config-rule-name REGRA --resource-keys resourceType=AWS::S3::Bucket,resourceId=NOME`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A norma interna exige que todos os grupos do CloudWatch Logs retenham dados por ao menos 365 dias. Um desenvolvedor propõe uma função Lambda agendada para verificar isso. Qual alternativa exige menos esforço e mantém o histórico de conformidade?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma regra gerenciada do AWS Config, com a retenção mínima como parâmetro",
+        "A regra pronta verifica o período e guarda o estado de conformidade de cada grupo."
+      ],
+      [
+        "Uma regra personalizada do AWS Config apoiada na função Lambda proposta",
+        "Guarda histórico, mas mantém código para algo que já existe pronto."
+      ],
+      [
+        "Uma SCP que negue `logs:CreateLogGroup` em todas as contas da organização",
+        "Impediria criar grupos legítimos, sem verificar a retenção dos existentes."
+      ],
+      [
+        "Um filtro de métrica em cada grupo de logs",
+        "Filtros de métrica analisam eventos, não a configuração de retenção do grupo."
+      ]
+    ],
+    "resolver": "Antes de criar uma regra, procure uma gerenciada com parâmetros. Esta verificação já existe no catálogo do AWS Config.",
+    "executar": [
+      "Em AWS Config, Rules, Add rule, procure `cw-loggroup-retention-period-check`.",
+      "Defina `MinRetentionTime` como 365 e salve.",
+      "Corrija os grupos apontados com `aws logs put-retention-policy --log-group-name GRUPO --retention-in-days 365`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A equipe quer receber e-mail só quando um recurso passar a não conforme na regra `rds-storage-encrypted` do AWS Config. Hoje o tópico do SNS ligado ao canal de entrega envia centenas de avisos por dia. Qual é a melhor solução?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Regra do EventBridge que filtre a mudança de conformidade dessa regra e envie a um tópico próprio",
+        "O padrão do evento permite escolher o nome da regra e o estado `NON_COMPLIANT`."
+      ],
+      [
+        "Filtro na caixa de e-mail de cada pessoa que descarte as demais notificações do tópico atual",
+        "O excesso continuaria sendo enviado, e cada pessoa teria de manter o próprio filtro."
+      ],
+      [
+        "Troca do gravador do AWS Config para gravação diária",
+        "Reduz itens gravados, mas o tópico seguiria recebendo avisos de todos os recursos."
+      ],
+      [
+        "Remoção das outras regras do AWS Config",
+        "Perde-se a verificação dos demais controles."
+      ]
+    ],
+    "resolver": "O canal de entrega publica tudo. Para um caso específico, filtre o evento `Config Rules Compliance Change` no EventBridge.",
+    "executar": [
+      "Crie um tópico e assine o e-mail da equipe.",
+      "Crie a regra com `source` igual a `aws.config`, `detail.configRuleName` e `detail.newEvaluationResult.complianceType`.",
+      "Teste criando um banco de testes sem criptografia e depois apague-o."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um pipeline quer saber se uma configuração de recurso violaria as regras do AWS Config já usadas pela empresa antes de criar o recurso. Qual capacidade usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Avaliação proativa das regras do AWS Config",
+        "Regras compatíveis em modo proativo avaliam a configuração proposta pela API `StartResourceEvaluation`."
+      ],
+      [
+        "Avaliação detectiva com gatilho por mudança",
+        "Ela só ocorre depois que o recurso existe."
+      ],
+      [
+        "Remediação automática com documento do Systems Manager",
+        "Corrige após a não conformidade, sem evitá-la antes da criação."
+      ],
+      [
+        "Consulta avançada no agregador da organização",
+        "Pesquisa recursos já gravados, não configurações propostas."
+      ]
+    ],
+    "resolver": "\"Antes de criar\" separa os modos: detectivo olha o que existe, proativo avalia o que se pretende criar.",
+    "executar": [
+      "Edite uma regra compatível e ative o modo Proactive evaluation.",
+      "Rode `aws configservice start-resource-evaluation --evaluation-mode PROACTIVE --resource-details file://recurso.json`.",
+      "Leia o resultado com `aws configservice get-resource-evaluation-summary --resource-evaluation-id ID` e bloqueie o pipeline se não conforme."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O controle EC2.18 do Security Hub CSPM reprova grupos de segurança abertos à internet em portas fora de 80 e 443. Uma empresa também aprovou a porta 8443 em todas as contas e quer que só as demais portas gerem reprovação. A configuração central já está ativa. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Personalizar o parâmetro de portas autorizadas do controle na política de configuração",
+        "O controle passa a aceitar 80, 443 e 8443 e segue reprovando qualquer outra porta aberta, em todas as contas da política."
+      ],
+      [
+        "Criar uma regra de automação que suprima todos os achados desse controle nas contas",
+        "Esconderia também grupos abertos em portas não aprovadas, como SSH e RDP."
+      ],
+      [
+        "Desativar o controle e criar uma regra personalizada do AWS Config com Lambda em cada conta",
+        "Funcionaria, mas troca um ajuste de parâmetro por código a manter."
+      ],
+      [
+        "Desativar o padrão FSBP e manter somente o CIS AWS Foundations Benchmark nas contas",
+        "Eliminaria muitos outros controles, sem tratar a exceção da porta 8443."
+      ]
+    ],
+    "resolver": "A regra da empresa difere do valor padrão, e não do objetivo do controle. Nesse caso, ajusta-se o parâmetro em vez de suprimir achados ou desligar a verificação.",
+    "executar": [
+      "No Security Hub CSPM, abra Settings, Configuration, Policies e edite a política das OUs.",
+      "Em Custom policy, personalize o parâmetro `authorizedTcpPorts` do EC2.18 com 80, 443 e 8443.",
+      "Em uma conta sem configuração central, use `aws securityhub update-security-control --security-control-id EC2.18 --parameters file://parametros.json`.",
+      "Teste com um grupo aberto em 8443 e outro em 22."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma aplicação em produção foi criada à mão no console, com dezenas de recursos. A segurança quer que ela passe a ser gerida por um modelo do CloudFormation, para revisar mudanças em código. Os recursos não podem ser recriados, e a equipe não quer escrever o modelo do zero. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O IaC generator do CloudFormation, seguido da importação dos recursos em uma pilha",
+        "Ele varre a conta, gera o modelo a partir dos recursos existentes e permite importá-los sem recriação."
+      ],
+      [
+        "A detecção de desvio do CloudFormation, seguida da correção dos recursos divergentes",
+        "A detecção compara recursos que já pertencem a uma pilha com o modelo dela."
+      ],
+      [
+        "Um StackSet com implantação automática na conta em que a aplicação está hoje",
+        "Implantaria recursos novos a partir de um modelo que ainda não existe."
+      ],
+      [
+        "O CloudFormation Guard, com regras escritas a partir da configuração atual",
+        "O Guard valida modelos contra regras, mas não gera modelos nem importa recursos."
+      ]
+    ],
+    "resolver": "Recursos fora do CloudFormation, sem recriar e sem escrever o modelo do zero: é o caso do IaC generator com importação.",
+    "executar": [
+      "Inicie a varredura com `aws cloudformation start-resource-scan`.",
+      "No console, abra CloudFormation, IaC generator, escolha Create template e selecione os recursos da aplicação e os relacionados.",
+      "Baixe com `aws cloudformation get-generated-template --generated-template-name NOME` e revise propriedades somente de escrita, como senhas.",
+      "Importe os recursos em uma pilha e leve o modelo ao repositório."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O AWS Config passou a custar caro em contas com milhares de recursos efêmeros. A empresa precisa manter o estado diário de todos os recursos, mas só exige histórico de cada mudança em grupos de segurança e roles do IAM. O que ajustar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Gravação diária como padrão, com exceção contínua para grupos de segurança e roles",
+        "A frequência pode ser definida por tipo de recurso, reduzindo itens gravados onde o detalhe não importa."
+      ],
+      [
+        "Gravação contínua somente de grupos de segurança e roles, sem os demais tipos",
+        "A empresa perderia o estado diário dos outros recursos."
+      ],
+      [
+        "Redução do período de retenção dos itens de configuração para 30 dias",
+        "O custo vem dos itens gravados, e a retenção menor apagaria o histórico exigido."
+      ],
+      [
+        "Desligamento do gravador fora do horário comercial por uma tarefa agendada",
+        "Mudanças ficariam sem registro contínuo, inclusive em grupos de segurança e roles."
+      ]
+    ],
+    "resolver": "Dois níveis de detalhe para tipos diferentes: frequência padrão diária com substituição contínua para os sensíveis.",
+    "executar": [
+      "Verifique quais tipos geram mais itens na métrica `ConfigurationItemsRecorded`.",
+      "Em AWS Config, Settings, escolha Daily recording e adicione overrides contínuos para `AWS::EC2::SecurityGroup` e `AWS::IAM::Role`.",
+      "Confirme que as regras e o Firewall Manager não dependem de gravação contínua de outros tipos."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um cliente corporativo pede o relatório SOC 2 da AWS para comprovar os controles físicos dos datacenters que hospedam o sistema de uma startup. Onde a startup obtém esse documento?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS Artifact",
+        "É o portal de autoatendimento de relatórios de auditoria e acordos da AWS, sob termos de confidencialidade."
+      ],
+      [
+        "AWS Config",
+        "Ele avalia os recursos da startup, não os controles físicos da AWS."
+      ],
+      [
+        "AWS Security Hub CSPM",
+        "Mostra a postura da conta do cliente e não oferece relatórios de auditoria da AWS."
+      ],
+      [
+        "AWS Trusted Advisor",
+        "Traz recomendações sobre a conta, e não documentos de auditores independentes."
+      ]
+    ],
+    "resolver": "Controles físicos são responsabilidade da AWS, e a evidência é o relatório de auditores independentes, publicado no Artifact.",
+    "executar": [
+      "No console, abra AWS Artifact, Reports, e procure por SOC 2.",
+      "Leia e aceite os termos antes de baixar o arquivo.",
+      "Verifique nos termos do documento se é permitido repassá-lo ao cliente."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma rede de clínicas precisa aceitar o Business Associate Addendum (BAA) da HIPAA para todas as contas da organização, incluindo as que forem criadas depois. Qual é a forma correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Aceitar o acordo da organização no AWS Artifact pela conta de gerenciamento",
+        "O aceite no nível da organização cobre contas-membro atuais e futuras."
+      ],
+      [
+        "Aceitar o acordo da conta no AWS Artifact em cada uma das contas existentes",
+        "Contas criadas depois ficariam sem cobertura até um novo aceite."
+      ],
+      [
+        "Implantar o pacote de conformidade de HIPAA do AWS Config em toda a organização",
+        "O pacote verifica configurações e não tem valor de acordo contratual."
+      ],
+      [
+        "Ativar um padrão de HIPAA na conta de segurança",
+        "Nenhuma ativação de serviço substitui o aceite formal do acordo."
+      ]
+    ],
+    "resolver": "O pedido é um contrato, não um controle técnico. No Artifact, acordos da organização abrangem todas as contas.",
+    "executar": [
+      "Ative o acesso confiável do AWS Artifact com o Organizations.",
+      "Na conta de gerenciamento, abra AWS Artifact, Agreements, Organization agreements, e aceite o BAA.",
+      "Use apenas serviços elegíveis à HIPAA para dados de saúde."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa que nunca usou o AWS Audit Manager precisa montar, em dezembro de 2026, um processo contínuo de evidências sobre a configuração dos seus recursos para um framework do NIST. Qual caminho é viável e indicado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Pacotes de conformidade do AWS Config, com os itens de configuração como evidência",
+        "É a alternativa apontada pela AWS, já que o Audit Manager não aceita clientes novos."
+      ],
+      [
+        "Uma avaliação nova no AWS Audit Manager, com o framework do NIST já pronto no serviço",
+        "O serviço está em manutenção e fechado a quem ainda não o usava."
+      ],
+      [
+        "Relatórios de conformidade baixados do AWS Artifact a cada trimestre",
+        "Eles comprovam controles da AWS, não a configuração dos recursos da empresa."
+      ],
+      [
+        "Capturas de tela dos consoles, feitas por cada time na época da auditoria",
+        "É manual, pontual e difícil de validar."
+      ]
+    ],
+    "resolver": "O fato decisivo é nunca ter usado o Audit Manager. Resta coletar evidência técnica contínua com o Config, complementando com CloudTrail e documentos.",
+    "executar": [
+      "Escolha o modelo de pacote do NIST nos exemplos do AWS Config e revise o mapeamento.",
+      "Implante na organização e consulte o painel e a pontuação de conformidade.",
+      "Exporte resultados com `aws configservice get-conformance-pack-compliance-details --conformance-pack-name NOME` para um bucket com Object Lock."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Antes de lançar um sistema, o time quer comparar sua arquitetura às boas práticas de segurança da AWS, registrar riscos altos e médios, obter um plano de melhoria e medir a evolução daqui a seis meses. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS Well-Architected Tool, com um marco (milestone) salvo na revisão inicial",
+        "A ferramenta conduz as perguntas dos pilares, lista riscos e compara marcos ao longo do tempo."
+      ],
+      [
+        "AWS Trusted Advisor, com as verificações de segurança exportadas a cada semestre",
+        "Ele checa a conta automaticamente, mas não avalia decisões de arquitetura nem guarda marcos."
+      ],
+      [
+        "AWS Security Hub CSPM, com a pontuação de segurança anotada no lançamento",
+        "Mede controles de recursos implantados, não a arquitetura por perguntas e plano."
+      ],
+      [
+        "AWS Config, com um pacote de conformidade para o sistema",
+        "Verifica configurações específicas, sem revisão de desenho nem de processos."
+      ]
+    ],
+    "resolver": "Riscos altos e médios, plano de melhoria e comparação no tempo são o vocabulário da ferramenta Well-Architected.",
+    "executar": [
+      "Rode `aws wellarchitected create-workload --workload-name NOME --description DESC --environment PREPRODUCTION --review-owner EMAIL --lenses wellarchitected --aws-regions sa-east-1`.",
+      "Responda ao pilar de Segurança com os responsáveis presentes.",
+      "Salve o marco com `aws wellarchitected create-milestone --workload-id ID --milestone-name lancamento`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um banco usa o AWS Well-Architected Tool e quer que todas as equipes, em contas diferentes, respondam também a perguntas próprias sobre normas internas, com riscos e plano de melhoria no mesmo formato. O que criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma lente personalizada, compartilhada com as contas da organização",
+        "Lentes personalizadas têm pilares, perguntas, riscos e melhorias próprios e podem ser compartilhadas."
+      ],
+      [
+        "Uma regra personalizada do AWS Config para cada norma interna do banco",
+        "Regras avaliam recursos, e não respostas sobre processos e desenho."
+      ],
+      [
+        "Notas de texto em cada carga de trabalho com as normas",
+        "As notas não geram classificação de risco nem plano de melhoria."
+      ],
+      [
+        "Um modelo de revisão com as respostas do banco já preenchidas para as lentes da AWS",
+        "Reaproveita respostas às perguntas existentes, sem acrescentar perguntas novas."
+      ]
+    ],
+    "resolver": "Perguntas próprias no mesmo formato pedem uma lente personalizada. Modelos de revisão só pré-preenchem respostas.",
+    "executar": [
+      "Baixe o modelo JSON em AWS WA Tool, Custom lenses, e escreva pilares, perguntas e regras de risco.",
+      "Importe com `aws wellarchitected import-lens --json-string file://lente.json` e publique uma versão.",
+      "Compartilhe com `aws wellarchitected create-lens-share --lens-alias ARN_DA_LENTE --shared-with ARN_DA_ORGANIZACAO`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Após um administrador local parar o gravador do AWS Config, a empresa ficou dois dias sem evidências naquela conta. Como evitar que isso se repita nas contas-membro, sem impedir a automação central?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "SCP que negue parar ou apagar o gravador, exceto para a role de automação",
+        "A negação vale até para administradores locais, e a condição por `aws:PrincipalArn` preserva a automação."
+      ],
+      [
+        "Alarme que avise a equipe quando a chamada `StopConfigurationRecorder` aparecer no CloudTrail",
+        "Ajuda a reagir rápido, mas não evita a interrupção."
+      ],
+      [
+        "Limite de permissões nas roles criadas pelos administradores locais",
+        "O administrador local pode agir com a própria role, que não tem esse limite."
+      ],
+      [
+        "Agregador do AWS Config na conta de segurança",
+        "Ele reúne dados, mas sem gravador não há dados novos para reunir."
+      ]
+    ],
+    "resolver": "Evitar, e contra um administrador, exige um controle acima da conta: a SCP, com exceção explícita para a automação.",
+    "executar": [
+      "Negue `config:StopConfigurationRecorder`, `config:DeleteConfigurationRecorder` e `config:DeleteDeliveryChannel`.",
+      "Use `ArnNotLike` em `aws:PrincipalArn` com o ARN da role central em qualquer conta.",
+      "Tente parar o gravador em uma conta de testes com um administrador local."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Durante uma investigação de conformidade, é preciso listar rapidamente todas as instâncias RDS com `publiclyAccessible` verdadeiro nas contas da organização. Já existe um agregador do AWS Config. Qual é o caminho mais rápido?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma consulta avançada em SQL no agregador",
+        "Ela pesquisa o estado atual gravado dos recursos de todas as contas agregadas, sem criar regra."
+      ],
+      [
+        "Uma nova regra gerenciada implantada em cada conta e Região da organização",
+        "Chegaria ao resultado, mas depende de implantação e avaliação em todas as contas."
+      ],
+      [
+        "Um script que assuma uma role por conta e chame `DescribeDBInstances`",
+        "Exige escrever e manter código e acesso a cada conta."
+      ],
+      [
+        "Uma busca por `CreateDBInstance` nos logs do CloudTrail",
+        "Mostra a criação, mas perde modificações posteriores e recursos antigos."
+      ]
+    ],
+    "resolver": "Pergunta pontual sobre estado atual, com agregador pronto: a consulta avançada responde na hora.",
+    "executar": [
+      "Em AWS Config, Advanced queries, escolha o agregador como escopo.",
+      "Ou rode `aws configservice select-aggregate-resource-config --configuration-aggregator-name org --expression \"SELECT accountId, resourceId WHERE resourceType = 'AWS::RDS::DBInstance' AND configuration.publiclyAccessible = true\"`.",
+      "Crie depois a regra `rds-instance-public-access-check` para acompanhar de forma contínua."
+    ]
+  }
+]

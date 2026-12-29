@@ -1,0 +1,789 @@
+[
+ {
+  "dominio": 4,
+  "tarefa": "4.1",
+  "enunciado": "Uma aplicação .NET usa SQL Server com muitas procedures em T-SQL. A empresa quer deixar de pagar licenças do SQL Server, com o mínimo de mudança no código e mantendo o driver de conexão atual. Uma avaliação mostrou alta compatibilidade. Qual destino é o mais adequado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aurora PostgreSQL com Babelfish, com a aplicação conectada à porta TDS",
+    "O Babelfish entende T-SQL e o protocolo do SQL Server, o que reduz as mudanças no código."
+   ],
+   [
+    "Amazon RDS for SQL Server com licença incluída, com a mesma versão atual",
+    "Mantém a compatibilidade, mas o preço continua incluindo a licença do SQL Server."
+   ],
+   [
+    "Aurora MySQL, com as procedures convertidas e o driver da aplicação trocado",
+    "Elimina a licença, mas exige reescrever procedures e trocar o driver."
+   ],
+   [
+    "Amazon DynamoDB, com as procedures reescritas em funções Lambda",
+    "Muda o modelo de dados e exige reescrever a camada de acesso inteira."
+   ]
+  ],
+  "resolver": "São duas restrições ao mesmo tempo: sem licença e com pouca mudança. O RDS for SQL Server falha na primeira; os outros bancos falham na segunda.",
+  "executar": [
+   "Avalie o código com a ferramenta Babelfish Compass.",
+   "Crie o cluster do Aurora PostgreSQL com o Babelfish ativado.",
+   "Aplique o esquema pela porta 1433 e migre os dados com o AWS DMS.",
+   "Execute os testes de regressão e trate as funções não aceitas antes do corte."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.1",
+  "enunciado": "Uma empresa opera 700 máquinas virtuais em VMware e precisa desocupar o data center em cinco meses. A equipe quer manter as ferramentas e os procedimentos do VMware Cloud Foundation, já tem assinatura portável e precisa do ambiente dentro da própria VPC. Qual opção atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Elastic VMware Service, com migração das máquinas pelo HCX",
+    "Executa o VCF em instâncias bare metal na VPC do cliente e preserva a operação atual."
+   ],
+   [
+    "AWS Transform MGN, com a conversão das 700 máquinas em instâncias EC2",
+    "É um bom rehost, mas abandona as ferramentas e os procedimentos do VMware."
+   ],
+   [
+    "AWS Outposts no data center atual, com as máquinas convertidas para EC2",
+    "Mantém os equipamentos no prédio que precisa ser desocupado."
+   ],
+   [
+    "Amazon EKS com KubeVirt, com as máquinas importadas para o cluster",
+    "Troca toda a plataforma de virtualização e o modo de operação da equipe."
+   ]
+  ],
+  "resolver": "A exigência de manter o VCF e a assinatura já existente aponta para a estratégia de realocação, sem converter máquinas. No Amazon EVS, a operação da camada VMware continua sendo do cliente.",
+  "executar": [
+   "Valide a portabilidade da assinatura e a disponibilidade do serviço na Região.",
+   "Planeje VPC, DNS, Route Server e a conectividade com o data center.",
+   "Crie o ambiente e confirme o acesso ao vCenter.",
+   "Migre em ondas com o HCX, começando por cargas de baixo risco."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.1",
+  "enunciado": "Um banco de 4 TB em Amazon RDS for MySQL, sem réplicas em outras Regiões, deve passar para o Aurora MySQL na mesma Região. A janela de parada é de poucos minutos, e a equipe quer usar recursos nativos, sem ferramentas adicionais. Qual método usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma réplica de leitura do Aurora a partir do RDS e promovê-la quando o atraso chegar a zero",
+    "A replicação mantém o Aurora atualizado, e a parada se resume à promoção e à troca do endpoint."
+   ],
+   [
+    "Restaurar no Aurora um snapshot do RDS feito no início da janela de parada, com a aplicação suspensa",
+    "A migração do snapshot pode levar horas por TiB, muito além de alguns minutos."
+   ],
+   [
+    "Exportar o banco com `mysqldump` para o S3 e carregar o arquivo no cluster do Aurora durante a janela",
+    "A exportação e a carga lógica de 4 TB levam muito mais tempo que a janela."
+   ],
+   [
+    "Alterar o mecanismo da instância do RDS de MySQL para Aurora MySQL na próxima janela de manutenção",
+    "O RDS não permite trocar o mecanismo de uma instância existente dessa forma."
+   ]
+  ],
+  "resolver": "Migração homogênea entre RDS e Aurora com parada curta usa a replicação nativa. Os demais métodos obrigam a manter a aplicação parada durante a cópia.",
+  "executar": [
+   "No console do RDS, selecione a instância e escolha Create Aurora read replica.",
+   "Acompanhe o atraso com `SHOW REPLICA STATUS` até chegar a zero.",
+   "Suspenda as gravações na origem e promova o cluster do Aurora.",
+   "Atualize o endpoint na aplicação e mantenha a instância antiga até o fim da validação."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.2",
+  "enunciado": "Um sistema interno tem RTO de quatro horas e RPO de quinze minutos para a perda de uma Região. O orçamento de recuperação é baixo, mas o banco Aurora não pode depender de restauração de backup. Servidores de aplicação podem ser criados no momento do desastre. Qual estratégia escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pilot light: banco replicado na outra Região e a aplicação provisionada por IaC no desastre",
+    "Mantém ligado só o núcleo de dados e usa o tempo do RTO para criar o restante."
+   ],
+   [
+    "Backup e restauração: cópias diárias do banco e das AMIs na outra Região, sem recursos ativos",
+    "O RPO seria de até um dia, e o banco dependeria da restauração de um backup."
+   ],
+   [
+    "Warm standby: cópia reduzida e completa do ambiente sempre em execução na outra Região",
+    "Atende às metas, mas paga por servidores ligados que o RTO de quatro horas dispensa."
+   ],
+   [
+    "Ativo-ativo: tráfego dividido entre as duas Regiões, com capacidade total em cada uma delas",
+    "Entrega RTO próximo de zero, com custo e complexidade muito acima do pedido."
+   ]
+  ],
+  "resolver": "Descarte o que não atende e fique com o mais barato entre o que atende. Dados replicados com computação desligada definem o pilot light.",
+  "executar": [
+   "Crie a Região secundária com o Aurora Global Database, se desejar sem instâncias leitoras.",
+   "Mantenha AMIs, imagens, segredos e cotas replicados.",
+   "Guarde os modelos de IaC prontos para a segunda Região.",
+   "Meça o tempo real em simulações semestrais e compare com as quatro horas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.2",
+  "enunciado": "Um bucket com 90 milhões de objetos precisa ter cópia em outra Região. Os novos objetos devem ser replicados em até 15 minutos, com acompanhamento, e os objetos que já existem também precisam ser copiados. O versionamento já está ativo nos dois buckets. Quais ações atendem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Criar a regra de replicação entre Regiões com o S3 Replication Time Control",
+    "Replica 99,9% dos novos objetos em até 15 minutos e publica métricas de replicação."
+   ],
+   [
+    "Executar um trabalho do S3 Batch Replication para os objetos já existentes",
+    "A regra de replicação só vale para objetos novos; o trabalho em lote cobre o passado."
+   ],
+   [
+    "Criar a regra de replicação e aguardar que ela copie os objetos antigos sozinha",
+    "A replicação ativa não processa os objetos gravados antes da regra."
+   ],
+   [
+    "Criar uma regra de ciclo de vida que mova os objetos para a outra Região",
+    "O ciclo de vida muda a classe de armazenamento, sempre no mesmo bucket."
+   ],
+   [
+    "Ativar o S3 Transfer Acceleration no bucket de origem para acelerar a cópia",
+    "Acelera transferências de clientes ao bucket; não replica entre Regiões."
+   ]
+  ],
+  "resolver": "Separe objetos novos de objetos existentes. O prazo de 15 minutos pede o controle de tempo de replicação, e o acervo antigo pede a replicação em lote.",
+  "executar": [
+   "Crie o papel do IAM com as permissões de replicação, incluindo as chaves do KMS.",
+   "Adicione a regra com `ReplicationTime` e `Metrics` em 15 minutos.",
+   "Crie o trabalho de Batch Replication e revise o relatório de conclusão.",
+   "Crie alarmes para `ReplicationLatency` e `OperationsFailedReplication`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.2",
+  "enunciado": "Uma aplicação atrás de um ALB em três zonas apresenta erros intermitentes apenas em uma delas. Os health checks continuam passando, e a causa ainda é desconhecida. A capacidade das outras duas zonas suporta toda a carga. Qual é a ação mais rápida e reversível para reduzir o impacto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Iniciar um deslocamento zonal do Application Recovery Controller para o ALB",
+    "Desvia o tráfego da zona afetada em minutos, expira sozinho e pode ser cancelado."
+   ],
+   [
+    "Alterar o security group dos servidores da zona afetada para recusar conexões",
+    "Força a falha dos health checks e muda a configuração de produção no meio do incidente."
+   ],
+   [
+    "Acionar o failover da aplicação inteira para a Região secundária de recuperação",
+    "É desproporcional para o problema de uma única zona e tem mais risco e impacto."
+   ],
+   [
+    "Excluir a sub-rede da zona afetada e recriar o balanceador nas outras duas zonas",
+    "É lento e destrutivo, e voltar ao estado anterior exige reconstruir o ambiente."
+   ]
+  ],
+  "resolver": "É uma falha parcial, que os health checks não enxergam. O deslocamento zonal existe para tirar uma zona do caminho primeiro e investigar depois.",
+  "executar": [
+   "Confirme que o ALB aparece como recurso gerenciado no Application Recovery Controller.",
+   "Inicie com `aws arc-zonal-shift start-zonal-shift --away-from <id-da-zona> --expires-in 2h`.",
+   "Acompanhe erros e uso de capacidade nas zonas restantes.",
+   "Cancele o deslocamento após a correção e avalie ativar o deslocamento automático."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.2",
+  "enunciado": "Uma empresa usa o Aurora Global Database como plano de desastre. Um script com defeito apagou milhares de registros na Região principal, e a exclusão apareceu na secundária em segundos. O negócio precisa recuperar os dados como estavam dez minutos antes do script. Qual ação atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Fazer a recuperação para um ponto no tempo em um novo cluster e trazer os registros de volta",
+    "Os backups contínuos permitem voltar a um instante anterior ao erro, sem perder o cluster atual."
+   ],
+   [
+    "Promover o cluster da Região secundária e direcionar a aplicação para ele imediatamente",
+    "A secundária já recebeu a exclusão, portanto também não tem os registros."
+   ],
+   [
+    "Aumentar o número de réplicas do Aurora na Região principal e fazer o failover para uma delas",
+    "As réplicas compartilham o mesmo volume de armazenamento, já sem os registros."
+   ],
+   [
+    "Recriar o banco global e aguardar que a replicação reversa restaure os registros excluídos",
+    "A replicação copia o estado atual; ela não desfaz exclusões."
+   ]
+  ],
+  "resolver": "Replicação protege contra a perda de infraestrutura, não contra erro lógico, porque o erro também é replicado. Voltar no tempo exige backup contínuo.",
+  "executar": [
+   "Interrompa o script e identifique o horário exato nos registros de auditoria.",
+   "Restaure com `aws rds restore-db-cluster-to-point-in-time --restore-to-time <horario>`.",
+   "Crie uma instância no novo cluster e compare os dados.",
+   "Reinsira os registros apagados na produção e revise as permissões usadas pelo script."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.3",
+  "enunciado": "Após simular o comprometimento da conta de backup, uma empresa concluiu que levaria horas copiando recovery points antes de restaurar. Ela quer um cofre sempre imutável, cujo conteúdo uma conta de recuperação possa restaurar diretamente, sem cópia prévia. O que usar no AWS Backup?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um cofre logicamente isolado, compartilhado com a conta de recuperação pelo RAM",
+    "Já nasce bloqueado em modo de conformidade, e a conta autorizada restaura direto dele."
+   ],
+   [
+    "Um cofre comum com Vault Lock em modo de governança e política de acesso à outra conta",
+    "Quem tem permissão pode remover o bloqueio, e a restauração exigiria copiar antes."
+   ],
+   [
+    "Um cofre comum na conta de recuperação que recebe uma cópia mensal dos recovery points",
+    "Os dados teriam até um mês de atraso, e o cofre não é imutável por padrão."
+   ],
+   [
+    "Um bucket S3 com Object Lock que recebe os recovery points exportados todas as noites",
+    "O AWS Backup não exporta recovery points dessa forma para um bucket do cliente."
+   ]
+  ],
+  "resolver": "Imutabilidade por padrão e restauração por outra conta sem copiar são as duas características do cofre logicamente isolado.",
+  "executar": [
+   "Crie o cofre com `aws backup create-logically-air-gapped-backup-vault`, definindo a retenção mínima e a máxima.",
+   "Inclua o cofre como destino de cópia nos planos de backup.",
+   "Compartilhe o cofre pelo RAM com o ID da conta de recuperação.",
+   "Teste a restauração nessa conta e avalie a aprovação por várias partes para o caso de perda da conta dona."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.3",
+  "enunciado": "Operadores já excluíram por engano snapshots do EBS e AMIs usados na recuperação. A empresa quer poder recuperar qualquer um deles por 14 dias após a exclusão, sem mudar os processos atuais nem criar cópias. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Regras de retenção da Lixeira do EBS para snapshots e AMIs, com prazo de 14 dias",
+    "Os recursos excluídos ficam retidos e podem ser restaurados até o fim do prazo."
+   ],
+   [
+    "Uma política do Data Lifecycle Manager que copie todos os snapshots para outra Região",
+    "Cria cópias adicionais, com custo, em vez de permitir desfazer a exclusão."
+   ],
+   [
+    "Uma negação no IAM para as ações de exclusão de snapshots e AMIs por qualquer usuário",
+    "Impede também as exclusões legítimas e altera os processos atuais."
+   ],
+   [
+    "Uma regra do EventBridge que avise a equipe sempre que um snapshot ou uma AMI for excluído",
+    "Informa sobre a exclusão, mas não devolve o recurso apagado."
+   ]
+  ],
+  "resolver": "Desfazer a exclusão, por prazo definido e sem cópias, é a função da Lixeira. Bloquear exclusões mudaria o processo.",
+  "executar": [
+   "Abra o console Recycle Bin e crie uma regra para snapshots e outra para AMIs, no nível da Região.",
+   "Defina a retenção de 14 dias e, se necessário, bloqueie a regra.",
+   "Repita a configuração em cada Região usada.",
+   "Exclua um snapshot de teste e recupere-o com `aws ec2 restore-snapshot-from-recycle-bin`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.3",
+  "enunciado": "Um SaaS atende 5.000 clientes em um único ambiente. Um pedido malformado de um cliente já derrubou o serviço para todos, e uma implantação com defeito teve o mesmo efeito. A empresa quer limitar qualquer falha a uma pequena parcela dos clientes. Qual arquitetura adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dividir o ambiente em células independentes, cada uma com um subconjunto dos clientes",
+    "A falha fica contida em uma célula, e as implantações podem avançar uma célula por vez."
+   ],
+   [
+    "Dobrar a capacidade do ambiente único e distribuí-lo em mais zonas de disponibilidade",
+    "Protege contra a perda de infraestrutura, mas o defeito continua atingindo todos."
+   ],
+   [
+    "Replicar o ambiente único em outra Região, com failover automático pelo Route 53",
+    "O mesmo pedido malformado ou a mesma versão com defeito derrubaria a segunda Região."
+   ],
+   [
+    "Colocar uma fila SQS à frente do ambiente único para absorver os picos de requisições",
+    "Suaviza a carga, mas uma mensagem defeituosa ainda afeta o processamento comum."
+   ]
+  ],
+  "resolver": "O objetivo é reduzir o raio de impacto de defeitos de software, não sobreviver à perda de uma zona. Isso pede isolamento por células, não mais redundância do mesmo ambiente.",
+  "executar": [
+   "Escolha a chave de particionamento, como o ID do cliente.",
+   "Crie por IaC uma célula completa, com aplicação e banco próprios.",
+   "Construa um roteador de células o mais simples possível.",
+   "Implante primeiro em uma célula, observe as métricas e avance em ondas."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Um template do CloudFormation cresceu e reúne rede, banco e aplicação em uma única stack. A equipe quer mover o banco para uma stack própria, sem recriá-lo, sem parada e com uma prévia das mudanças. Nenhuma propriedade dos recursos será alterada. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A refatoração de stacks do CloudFormation, com os templates revisados das duas stacks",
+    "Move os recursos entre stacks sem alterá-los e mostra as ações antes da execução."
+   ],
+   [
+    "Uma atualização da stack que remove o banco e outra stack que o cria com o mesmo nome",
+    "A remoção exclui o banco original, ou causa conflito de nome se ele for retido."
+   ],
+   [
+    "Uma exportação do endpoint do banco para ser importada por uma nova stack da aplicação",
+    "Compartilha um valor de saída; o banco continua pertencendo à stack original."
+   ],
+   [
+    "Um StackSet que implanta o template atual em duas contas e separa os recursos entre elas",
+    "Cria novas cópias dos recursos em outras contas; não reorganiza os existentes."
+   ]
+  ],
+  "resolver": "Reorganizar a posse dos recursos, sem mudar configuração e com prévia, é a definição da refatoração de stacks. Antes dela, o caminho era reter e importar manualmente.",
+  "executar": [
+   "Obtenha o template atual com `aws cloudformation get-template` e prepare os dois novos.",
+   "Confirme que os tipos de recurso são aceitos e que não há política de stack anexada.",
+   "Crie a operação com `aws cloudformation create-stack-refactor --enable-stack-creation`.",
+   "Revise com `list-stack-refactor-actions` e conclua com `execute-stack-refactor`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Uma mudança em uma propriedade do banco RDS, feita por CloudFormation, provocou a substituição da instância e a perda dos dados. A equipe quer enxergar esse tipo de efeito antes de aplicar e manter uma cópia dos dados caso ele ocorra. Quais medidas adotar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Gerar um change set no pipeline e exigir aprovação quando houver substituição de recurso",
+    "O change set mostra que o recurso será substituído antes de qualquer alteração."
+   ],
+   [
+    "Definir `UpdateReplacePolicy` e `DeletionPolicy` como `Snapshot` no recurso do banco",
+    "O CloudFormation cria um snapshot antes de remover a instância antiga ou excluí-la."
+   ],
+   [
+    "Executar a detecção de drift na stack antes de cada atualização feita pelo pipeline",
+    "Mostra diferenças entre o template e o recurso real, não o efeito da próxima mudança."
+   ],
+   [
+    "Adicionar `DependsOn` ao banco para que ele seja atualizado depois dos demais recursos",
+    "Controla a ordem das operações, sem evitar nem anunciar a substituição."
+   ],
+   [
+    "Ativar a implantação Multi-AZ no banco para manter uma cópia síncrona em outra zona",
+    "A instância em espera é removida junto com a instância que for substituída."
+   ]
+  ],
+  "resolver": "O enunciado pede duas proteções: visibilidade antes e cópia dos dados depois. O change set cobre a primeira, e as políticas do recurso cobrem a segunda.",
+  "executar": [
+   "No pipeline, crie o change set e leia o campo `Replacement` de cada recurso.",
+   "Bloqueie a execução automática quando o valor for `True` em bancos.",
+   "Adicione as duas políticas ao recurso `AWS::RDS::DBInstance`.",
+   "Teste em homologação com uma alteração que force a substituição."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Uma empresa tem cerca de 300 recursos criados pelo console ao longo dos anos, sem documentação. Ela quer passar a gerenciá-los pelo CloudFormation sem recriá-los e com o menor trabalho manual de escrita de templates. Qual caminho seguir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o gerador de IaC para varrer a conta, criar o template e importar os recursos em uma stack",
+    "Descobre os recursos existentes, escreve o template e os coloca sob gestão sem recriação."
+   ],
+   [
+    "Escrever os templates a partir do inventário do AWS Config e criar as stacks com novos recursos",
+    "Exige escrita manual e cria duplicatas em vez de assumir os recursos existentes."
+   ],
+   [
+    "Ativar a detecção de drift do CloudFormation na conta para que ele registre os recursos sem stack",
+    "O drift só compara recursos que já pertencem a uma stack."
+   ],
+   [
+    "Extrair do CloudTrail as chamadas de criação e repeti-las em um script executado pelo pipeline",
+    "O histórico pode ser incompleto, e o script criaria outros recursos sem gerenciar os atuais."
+   ]
+  ],
+  "resolver": "A combinação de recursos existentes, nenhuma recriação e pouca escrita aponta para o gerador de IaC com importação de recursos.",
+  "executar": [
+   "Em CloudFormation, IaC generator, inicie a varredura da conta e da Região.",
+   "Selecione os recursos de uma aplicação por vez e gere o template.",
+   "Revise propriedades somente de gravação e adicione `DeletionPolicy: Retain`.",
+   "Importe em uma stack nova e confirme com a detecção de drift."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Cientistas de dados precisam criar sozinhos ambientes padronizados com EC2, S3 e papéis do IAM. A segurança não quer dar a eles permissão direta para criar esses recursos. Como oferecer autoatendimento controlado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Produtos do AWS Service Catalog com restrição de lançamento por um papel próprio",
+    "O usuário lança o produto aprovado, e os recursos são criados com o papel definido na restrição."
+   ],
+   [
+    "Templates do CloudFormation em um bucket compartilhado, lançados com as permissões de cada pessoa",
+    "Os cientistas precisariam das permissões diretas para criar todos os recursos do template."
+   ],
+   [
+    "Um papel de administrador assumido por uma hora, com registro de cada uso no CloudTrail",
+    "Concede acesso amplo durante esse período, em vez de limitar ao ambiente padronizado."
+   ],
+   [
+    "Um formulário que abre um chamado para a equipe de plataforma executar o template",
+    "Mantém o controle, mas elimina o autoatendimento pedido."
+   ]
+  ],
+  "resolver": "Autoatendimento sem permissão direta exige que outra identidade crie os recursos. É exatamente o papel da restrição de lançamento do Service Catalog.",
+  "executar": [
+   "Publique o template como produto em um portfólio.",
+   "Crie o papel de lançamento com as permissões exigidas pelo template.",
+   "Adicione ao produto a restrição de lançamento com esse papel.",
+   "Conceda o portfólio ao grupo dos cientistas e limite os parâmetros com regras de template."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Uma função Lambda crítica recebe versões novas toda semana. A equipe quer enviar 10% do tráfego à versão nova por alguns minutos e voltar automaticamente à anterior se a taxa de erros subir, sem mudar os clientes que a chamam. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um alias da função com implantação canary do CodeDeploy e reversão por alarme do CloudWatch",
+    "Os clientes chamam sempre o alias, e o CodeDeploy desloca o tráfego e reverte se o alarme disparar."
+   ],
+   [
+    "Duas funções separadas, com pesos de 90% e 10% em registros ponderados do Route 53",
+    "A Lambda é chamada por ARN ou API; pesos de DNS não dividem invocações entre funções."
+   ],
+   [
+    "A publicação direta na versão `$LATEST`, com um alarme que avisa a equipe sobre os erros",
+    "Todo o tráfego muda de uma vez, e a reversão depende de uma pessoa."
+   ],
+   [
+    "Concorrência reservada de 10% para a versão nova e de 90% para a versão anterior da função",
+    "A concorrência reservada vale para a função inteira e limita execuções; não divide o tráfego."
+   ]
+  ],
+  "resolver": "Tráfego parcial, tempo de observação e retorno automático formam o canary. Na Lambda, o alias é o que mantém o endereço estável para os clientes.",
+  "executar": [
+   "Publique versões e aponte os clientes para o ARN do alias `prod`.",
+   "No AWS SAM, defina `AutoPublishAlias` e `DeploymentPreference: Canary10Percent5Minutes`.",
+   "Associe o alarme da taxa de erros à implantação.",
+   "Adicione uma função de validação no hook `PreTraffic`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Um time quer entregar código à produção todos os dias, mas liberar uma funcionalidade nova só para 5% dos clientes e ampliar aos poucos. Se um alarme disparar, a funcionalidade deve ser desligada sem uma nova implantação do código. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sinalizadores de recurso no AWS AppConfig, com estratégia gradual e alarme associado",
+    "Separa a entrega do código da liberação e reverte a configuração quando o alarme dispara."
+   ],
+   [
+    "Uma variável de ambiente na função, alterada pela equipe no console conforme o plano de liberação",
+    "Vale para todos os clientes de uma vez e não reverte sozinha com o alarme."
+   ],
+   [
+    "Uma branch para cada funcionalidade, integrada à principal só quando chegar a 100% dos clientes",
+    "Atrasa a entrega do código e não controla a parcela de clientes atendida."
+   ],
+   [
+    "Uma implantação blue/green completa do ambiente para cada mudança no percentual de clientes",
+    "Exige uma implantação a cada etapa, justamente o que a equipe quer evitar."
+   ]
+  ],
+  "resolver": "Diferencie implantar de liberar. Controle por percentual e desligamento sem nova implantação são o caso dos sinalizadores de recurso.",
+  "executar": [
+   "Crie no AppConfig a aplicação, o ambiente e um perfil do tipo feature flag.",
+   "Use variantes para selecionar 5% dos clientes de forma consistente.",
+   "Associe o alarme do CloudWatch ao ambiente para a reversão automática.",
+   "Leia a configuração pela extensão ou pelo agente do AppConfig, com cache local."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Uma empresa usa pacotes npm internos e públicos. A segurança teme que alguém publique no registro público um pacote com o mesmo nome de um interno e versão maior, e que o build o baixe. Qual controle evita esse ataque de forma central?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Repositório no AWS CodeArtifact, com origem externa bloqueada para os pacotes internos",
+    "Os controles de origem impedem que versões públicas entrem com o nome de um pacote interno."
+   ],
+   [
+    "Varredura das dependências pelo Amazon Inspector depois de cada build do pipeline principal",
+    "Aponta vulnerabilidades conhecidas; um pacote malicioso novo pode não constar em nenhuma base."
+   ],
+   [
+    "Cópia da pasta `node_modules` para um bucket S3 criptografado, atualizada a cada build",
+    "Guarda também o pacote malicioso, caso o build já o tenha baixado."
+   ],
+   [
+    "Uma revisão de código obrigatória para cada alteração feita no arquivo `package.json`",
+    "Com faixas de versão, o pacote falso pode entrar sem nenhuma alteração nesse arquivo."
+   ]
+  ],
+  "resolver": "O cenário é o de substituição de dependência. A defesa é controlar de onde cada nome de pacote pode vir, e não procurar o problema depois.",
+  "executar": [
+   "Crie o domínio e o repositório no CodeArtifact, com conexão externa ao npm público.",
+   "Publique os pacotes internos com um escopo próprio, como `@empresa`.",
+   "Aplique `--restrictions publish=ALLOW,upstream=BLOCK` com `put-package-origin-configuration`.",
+   "Configure o build para usar somente o endpoint do CodeArtifact."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Uma aplicação usa implantação blue/green com um banco relacional compartilhado entre as duas versões. A próxima entrega renomeia uma coluna. A equipe precisa poder voltar à versão anterior a qualquer momento, sem parada. Como conduzir a mudança do esquema?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar a coluna nova, gravar nas duas e remover a antiga só em uma entrega posterior",
+    "O padrão expandir e contrair mantém o esquema compatível com as duas versões."
+   ],
+   [
+    "Renomear a coluna logo antes de deslocar o tráfego e desfazer o nome se houver reversão",
+    "A versão anterior falha assim que a coluna muda, ainda durante o deslocamento."
+   ],
+   [
+    "Restaurar um snapshot do banco anterior à mudança sempre que for preciso voltar a versão",
+    "Perde os dados gravados desde o snapshot e causa parada."
+   ],
+   [
+    "Criar um segundo banco para a versão nova e copiar os dados de volta em caso de reversão",
+    "As versões passam a ter dados divergentes, e a cópia de volta é lenta e sujeita a conflitos."
+   ]
+  ],
+  "resolver": "Com banco compartilhado, o esquema precisa servir às duas versões ao mesmo tempo. Por isso, a mudança incompatível é dividida em etapas compatíveis.",
+  "executar": [
+   "Entrega 1: crie a coluna nova e grave nas duas.",
+   "Preencha os dados antigos em pequenos lotes.",
+   "Entrega 2: passe a ler da coluna nova.",
+   "Entrega 3: após o período de segurança, pare de gravar na antiga e remova-a."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Uma empresa tem 30 contas de aplicação, e a equipe de operações troca de conta várias vezes para investigar um incidente. Ela quer pesquisar métricas, logs e traces de todas as contas em um só lugar, na mesma Região, sem copiar os dados. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A observabilidade entre contas do CloudWatch, com uma conta de monitoramento ligada às demais",
+    "A conta central consulta métricas, logs e traces das contas de origem sem duplicá-los."
+   ],
+   [
+    "Assinaturas em todos os grupos de logs, enviadas pelo Data Firehose a um bucket central do S3",
+    "Copia os logs, cobra pela entrega e não inclui métricas nem traces."
+   ],
+   [
+    "Painéis do CloudWatch criados em cada conta e compartilhados por link com a equipe de operações",
+    "Mostra gráficos prontos, mas não permite investigar os dados em conjunto."
+   ],
+   [
+    "Um papel do IAM em cada conta, com troca de papel no console feita pela equipe a cada consulta",
+    "Mantém a troca de contas que a empresa quer eliminar."
+   ]
+  ],
+  "resolver": "Três tipos de telemetria, muitas contas e nenhuma cópia levam à observabilidade entre contas, com o modelo de conta de monitoramento e contas de origem.",
+  "executar": [
+   "Na conta de monitoramento, ative o recurso em CloudWatch, Settings, e escolha os tipos de dados.",
+   "Autorize a organização ou as OUs na política do coletor.",
+   "Vincule as contas de origem com o template do CloudFormation via StackSets.",
+   "Consulte os grupos de logs das contas vinculadas no Logs Insights."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Quando o banco de dados fica lento, a equipe de plantão recebe dezenas de alertas: latência da API, erros do serviço, fila crescendo e CPU. Ela quer receber uma única notificação quando os sintomas ocorrerem juntos e nenhuma durante as janelas de implantação. O que usar no CloudWatch?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um alarme composto que combine os alarmes atuais, com supressão durante a implantação",
+    "Notifica uma vez pela combinação de estados, e o alarme supressor silencia a janela."
+   ],
+   [
+    "Um limite mais alto em cada alarme atual, para que eles disparem com menos frequência",
+    "Reduz alertas, mas pode ocultar problemas reais e não agrupa os sintomas."
+   ],
+   [
+    "Um tópico do SNS para cada alarme, com filtro que descarte as mensagens repetidas",
+    "O filtro do SNS avalia atributos de cada mensagem; ele não correlaciona alarmes."
+   ],
+   [
+    "Uma escala de plantão maior, com cada pessoa responsável por um dos alarmes atuais",
+    "Distribui o ruído entre mais pessoas sem reduzi-lo."
+   ]
+  ],
+  "resolver": "Um alerta por incidente, não por métrica, é o objetivo do alarme composto. A supressão de ações trata as janelas planejadas.",
+  "executar": [
+   "Remova as notificações dos alarmes individuais e mantenha-os como sinais.",
+   "Crie a regra, por exemplo `ALARM(latencia) AND ALARM(erros)`.",
+   "Crie um alarme que fique ativo durante a implantação e use-o como supressor.",
+   "Envie a notificação do alarme composto ao canal de plantão e revise após alguns incidentes."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "Uma função Lambda com milhões de invocações por hora precisa registrar métricas de negócio, como o valor do pedido por canal. Hoje ela chama `PutMetricData` a cada execução, o que aumenta a duração e causa limitação de requisições. Como publicar as métricas sem essas chamadas síncronas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Escrever nos logs em Embedded Metric Format, do qual o CloudWatch extrai as métricas",
+    "A função só grava uma linha de log, e as métricas são geradas de forma assíncrona."
+   ],
+   [
+    "Aumentar a memória da função para que as chamadas a `PutMetricData` terminem mais rápido",
+    "A chamada síncrona e a limitação de requisições continuam existindo."
+   ],
+   [
+    "Gravar cada valor em uma tabela do DynamoDB e publicar as métricas com uma tarefa por hora",
+    "Troca uma chamada síncrona por outra e atrasa as métricas em até uma hora."
+   ],
+   [
+    "Ativar o rastreamento do X-Ray e registrar o valor do pedido como anotação em cada trace",
+    "As anotações servem para filtrar traces, em geral amostrados, e não para medir totais."
+   ]
+  ],
+  "resolver": "O custo está na chamada de API dentro da execução. O formato embutido aproveita os logs, que a função já envia, para gerar as métricas depois.",
+  "executar": [
+   "Adote o Powertools for AWS Lambda ou a biblioteca do formato EMF.",
+   "Defina o namespace e use só dimensões de poucos valores, como `canal`.",
+   "Deixe o ID do pedido como propriedade do log, e não como dimensão.",
+   "Remova a permissão `cloudwatch:PutMetricData` e compare a duração média."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.3",
+  "enunciado": "O volume de pedidos de uma loja varia muito ao longo do dia e da semana. Um alarme de limite fixo não detecta uma queda à tarde e dispara sem motivo de madrugada. A equipe quer um alerta quando o volume cair abaixo do esperado para aquele horário, com pouco esforço. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um alarme de detecção de anomalias do CloudWatch, abaixo da faixa esperada",
+    "O modelo aprende os padrões por hora e por dia e ajusta a faixa ao longo do tempo."
+   ],
+   [
+    "Um alarme de limite fixo com o valor igual à média de pedidos do último mês",
+    "A média ignora a variação por horário e repete os falsos alertas."
+   ],
+   [
+    "Vinte e quatro alarmes de limite fixo, um para cada hora, revisados todo mês pela equipe",
+    "Exige manutenção constante e ainda ignora a diferença entre os dias da semana."
+   ],
+   [
+    "Um alarme sobre a CPU dos servidores, que cai quando o volume de pedidos diminui",
+    "É um sinal indireto, que varia com outras tarefas e não conhece o padrão de vendas."
+   ]
+  ],
+  "resolver": "Sazonalidade por hora e por dia elimina o limite fixo. A detecção de anomalias cria a faixa esperada automaticamente a partir do histórico.",
+  "executar": [
+   "Selecione a métrica de pedidos e ative a detecção de anomalias.",
+   "Crie o alarme com a condição Lower than the band.",
+   "Ajuste a largura da faixa, começando em 2 desvios.",
+   "Exclua do treinamento os períodos atípicos, como promoções e incidentes."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Uma aplicação em EC2 tem um pico todos os dias úteis às 9h. As instâncias levam 12 minutos para inicializar, e o escalonamento por meta de CPU reage tarde demais. A empresa não quer manter a capacidade do pico ligada o dia todo. Quais medidas combinar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar o escalonamento preditivo no grupo, para lançar capacidade antes do pico diário",
+    "Usa o histórico para prever a carga recorrente e antecipar os lançamentos."
+   ],
+   [
+    "Criar um warm pool com instâncias já inicializadas e mantidas no estado parado",
+    "Reduz o tempo de entrada em serviço, com cobrança de volumes, e não de computação."
+   ],
+   [
+    "Reduzir a meta de CPU do escalonamento atual para 10% durante todos os dias",
+    "Antecipa um pouco a reação, mas mantém excesso de capacidade o dia inteiro."
+   ],
+   [
+    "Aumentar o período de aquecimento das instâncias de 12 para 30 minutos",
+    "Atrasa a contagem das novas instâncias nas métricas; elas não ficam prontas antes."
+   ],
+   [
+    "Trocar as instâncias atuais por Spot do mesmo tipo em uma única zona",
+    "Reduz o preço, mas não o tempo de inicialização, e acrescenta interrupções."
+   ]
+  ],
+  "resolver": "São dois problemas: reagir tarde a um padrão previsível e demorar para ficar pronto. A previsão trata o primeiro, e as instâncias pré-inicializadas tratam o segundo.",
+  "executar": [
+   "Crie a política preditiva em modo somente previsão e compare com a carga real.",
+   "Mude para previsão com escalonamento e antecipe os lançamentos em 15 minutos.",
+   "Crie o warm pool com `aws autoscaling put-warm-pool --pool-state Stopped`.",
+   "Adicione um lifecycle hook para que a inicialização termine antes de a instância ser parada."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Tarefas do ECS processam mensagens de uma fila SQS. Cada mensagem passa a maior parte do tempo esperando uma API externa, então a CPU fica em 15% mesmo com a fila acumulada, e o serviço não escala. O prazo é processar cada mensagem em até dez minutos. Qual métrica usar no escalonamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O número de mensagens na fila dividido pelo número de tarefas em execução",
+    "O acúmulo por tarefa reflete a carga real e pode ser ligado ao prazo de dez minutos."
+   ],
+   [
+    "A utilização média de CPU das tarefas, com a meta reduzida de 70% para 20%",
+    "A CPU não acompanha a fila quando o trabalho é espera por uma API externa."
+   ],
+   [
+    "A utilização média de memória das tarefas, com meta de 50% para o serviço",
+    "A memória também não indica quantas mensagens aguardam processamento."
+   ],
+   [
+    "O número total de mensagens enviadas à fila desde o começo do dia",
+    "É um valor acumulado, que cresce mesmo quando a fila está vazia."
+   ]
+  ],
+  "resolver": "Escale pela métrica que representa o trabalho pendente. A meta vem da conta: prazo aceitável dividido pelo tempo médio de cada mensagem.",
+  "executar": [
+   "Meça o tempo médio por mensagem; com 30 segundos e dez minutos de prazo, a meta é 20 mensagens por tarefa.",
+   "Use uma expressão de métricas com `ApproximateNumberOfMessagesVisible` e `RunningTaskCount`.",
+   "Crie a política de meta com essa métrica personalizada.",
+   "Limite o máximo de tarefas conforme a capacidade da API externa."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.4",
+  "enunciado": "Uma organização tem 120 contas em quatro Regiões, com servidores Linux e Windows gerenciados pelo Systems Manager. Cada equipe mantém as próprias janelas de manutenção, e a conformidade varia muito. A empresa quer verificar todos os dias e instalar toda semana, com uma única configuração. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política de patches do Quick Setup aplicada às OUs e Regiões da organização",
+    "Define verificação e instalação, com agendas distintas, para várias contas e Regiões de uma vez."
+   ],
+   [
+    "Uma janela de manutenção do Systems Manager criada na conta de gerenciamento da organização",
+    "Cada janela atende uma conta e uma Região; não alcança as demais contas."
+   ],
+   [
+    "Uma regra do AWS Config que marque como não conformes os servidores sem os patches recentes",
+    "Aponta a falta de atualização, mas não instala os patches."
+   ],
+   [
+    "Uma nova AMI por mês, com pedido às equipes para que recriem os servidores a partir dela",
+    "Depende da ação de cada equipe e não cumpre a instalação semanal."
+   ]
+  ],
+  "resolver": "Uma configuração para muitas contas e Regiões, com agendas separadas de verificação e instalação, descreve a política de patches do Quick Setup.",
+  "executar": [
+   "Abra o Systems Manager, Quick Setup, na conta de gerenciamento ou delegada.",
+   "Crie a configuração de Patch Manager com verificação diária e instalação semanal.",
+   "Selecione as linhas de base por sistema operacional, as OUs e as Regiões.",
+   "Limite a concorrência e o número de erros e aplique primeiro a uma OU piloto."
+  ]
+ }
+]

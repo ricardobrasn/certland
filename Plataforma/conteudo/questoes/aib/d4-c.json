@@ -1,0 +1,826 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Um programa de IA perdeu ritmo: conflitos entre áreas demoram meses para ser decididos e o orçamento é cortado a cada trimestre. O gerente do programa não tem autoridade sobre as áreas. O que resolveria melhor o problema?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um patrocinador executivo que decida impasses e proteja os recursos",
+    "O patrocinador tem autoridade para arbitrar entre áreas e sustentar o orçamento."
+   ],
+   [
+    "Um gerente adjunto que acompanhe as reuniões e registre os impasses",
+    "Registrar conflitos não dá autoridade para resolvê-los nem protege o orçamento."
+   ],
+   [
+    "Um fornecedor que assuma a mediação das prioridades entre as áreas",
+    "Um terceiro não tem mandato interno para decidir prioridades e verbas da empresa."
+   ],
+   [
+    "Um painel que mostre a todos os diretores os atrasos de cada trimestre",
+    "Dá visibilidade ao atraso, mas ninguém passa a ter a responsabilidade de decidir."
+   ]
+  ],
+  "resolver": "Impasses entre áreas e verba instável são problemas de autoridade. Isso é papel do patrocínio executivo.",
+  "executar": [
+   "Identifique o executivo cujo resultado depende do programa.",
+   "Combine com ele o que decide, em que prazo e com qual verba.",
+   "Agende uma reunião fixa e curta para resolver impasses."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um diretor aceitou ser patrocinador de um programa de IA. Qual comportamento demonstra patrocínio efetivo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar a ferramenta, explicar o porquê da mudança e remover obstáculos",
+    "O patrocínio ativo é visível e contínuo: dá exemplo, comunica o propósito e destrava problemas."
+   ],
+   [
+    "Assinar o comunicado de lançamento e delegar as decisões seguintes ao time de TI",
+    "É apoio pontual; o programa perde força quando o executivo se ausenta das decisões."
+   ],
+   [
+    "Escolher pessoalmente o modelo de IA e revisar cada prompt criado pelas equipes",
+    "É microgestão técnica, que ocupa o tempo do patrocinador sem resolver os bloqueios."
+   ],
+   [
+    "Pedir um relatório detalhado ao fim do ano para então avaliar se mantém o apoio",
+    "A avaliação tardia deixa o programa sem apoio quando os problemas aparecem."
+   ]
+  ],
+  "resolver": "Patrocínio é presença constante: exemplo, mensagem e remoção de barreiras, e não só uma assinatura no início.",
+  "executar": [
+   "Liste três ações visíveis por mês para o patrocinador.",
+   "Prepare mensagens curtas que liguem a IA ao objetivo da empresa.",
+   "Leve a ele apenas os bloqueios que exigem sua autoridade."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa procura campeões de IA para levar a adoção às áreas. Qual perfil é o mais indicado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Profissionais respeitados por seus colegas, curiosos e próximos do trabalho diário",
+    "A influência entre pares e o conhecimento da rotina tornam a adoção crível e prática."
+   ],
+   [
+    "Executivos que não usam a ferramenta, mas têm o cargo mais alto de cada área",
+    "O cargo ajuda no patrocínio; o campeão precisa mostrar o uso no trabalho real."
+   ],
+   [
+    "Consultores externos com contrato curto e ampla experiência em outros setores",
+    "Trazem conhecimento, mas saem logo e não têm a confiança construída com as equipes."
+   ],
+   [
+    "Funcionários recém-contratados, por ainda não terem hábitos antigos de trabalho",
+    "Podem ajudar, porém ainda não conhecem os processos nem têm influência entre colegas."
+   ]
+  ],
+  "resolver": "O campeão convence pela proximidade e pela credibilidade entre pares, não pelo cargo.",
+  "executar": [
+   "Peça às equipes indicações de quem elas procuram para pedir ajuda.",
+   "Convide voluntários de áreas e funções diferentes.",
+   "Combine com o gestor o tempo que será dedicado ao papel."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa nomeou 30 campeões de IA. Quatro meses depois, a maioria desistiu, dizendo que a função se somou ao trabalho normal e que não consegue resolver nada. O que a liderança deve fazer? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Reservar tempo de trabalho para a função e reconhecê-la nas metas",
+    "Sem tempo nem reconhecimento, o papel compete com as entregas normais e é abandonado."
+   ],
+   [
+    "Criar um canal direto para que os bloqueios cheguem a quem decide",
+    "Dá poder de ação aos campeões, que hoje não conseguem resolver nada."
+   ],
+   [
+    "Substituir os desistentes por outros 30, com as mesmas condições",
+    "Repete a causa do abandono com pessoas novas."
+   ],
+   [
+    "Transformar a função em obrigatória e punir quem deixar o programa",
+    "Remove o caráter voluntário e gera resistência, sem dar tempo nem apoio."
+   ],
+   [
+    "Encerrar o contato entre campeões de áreas diferentes para poupar tempo",
+    "Isola as pessoas e elimina a troca de experiências que sustenta o grupo."
+   ]
+  ],
+  "resolver": "As queixas são duas: sobrecarga e falta de poder. A primeira se resolve com tempo e reconhecimento; a segunda, com um canal até os decisores.",
+  "executar": [
+   "Acorde com os gestores um percentual semanal de dedicação.",
+   "Crie uma reunião quinzenal entre campeões e patrocinador.",
+   "Publique quais bloqueios foram resolvidos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Os diretores financeiro, de operações e de RH de uma empresa defendem visões opostas sobre a IA, e as equipes recebem mensagens conflitantes. Qual ação vem primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reunir os diretores para acordar objetivos, limites e uma mensagem comum",
+    "O alinhamento da liderança precede a comunicação; sem ele, as equipes seguem confusas."
+   ],
+   [
+    "Enviar às equipes um resumo das três visões para que escolham a melhor",
+    "Expõe o conflito e transfere às equipes uma decisão que cabe aos diretores."
+   ],
+   [
+    "Lançar três programas de IA separados, um para cada visão da diretoria",
+    "Transforma a divergência em projetos concorrentes, com esforço e regras duplicados."
+   ],
+   [
+    "Iniciar o treinamento geral e deixar que a prática resolva as divergências",
+    "Treinar sem direção comum amplia as mensagens contraditórias."
+   ]
+  ],
+  "resolver": "O sintoma aparece nas equipes, mas a causa está na diretoria. Alinhe os líderes antes de comunicar e treinar.",
+  "executar": [
+   "Entreviste cada diretor e registre pontos de acordo e de conflito.",
+   "Faça uma sessão com decisão final do CEO.",
+   "Transforme o acordo em uma mensagem única para todos os gestores."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "A equipe de um projeto de IA tem 22 pessoas de nove áreas, todas convocadas para todas as reuniões. As decisões demoram, e metade não fala. Como manter a diversidade de conhecimento e ganhar agilidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Formar um núcleo pequeno e consultar especialistas em pontos definidos",
+    "O núcleo decide com rapidez, e as demais áreas contribuem quando o tema exige."
+   ],
+   [
+    "Manter só os engenheiros e informar as outras áreas na entrega final",
+    "Ganha agilidade, mas perde a visão de negócio, jurídica e de conformidade."
+   ],
+   [
+    "Dividir as 22 pessoas em nove projetos, um para cada área envolvida",
+    "Desfaz a colaboração entre áreas, que é a razão da equipe multifuncional."
+   ],
+   [
+    "Dobrar o número de reuniões para que todos tenham tempo de falar",
+    "Consome mais horas de todos e torna as decisões ainda mais lentas."
+   ]
+  ],
+  "resolver": "Diversidade não exige todos em tudo. Um núcleo decide, e os especialistas entram nos momentos em que são necessários.",
+  "executar": [
+   "Defina de cinco a sete pessoas para o núcleo.",
+   "Liste em que momentos cada especialista deve ser ouvido.",
+   "Publique as decisões para quem não participa das reuniões."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em uma matriz RACI de um projeto de IA, duas pessoas aparecem como 'A' (accountable) para a decisão de lançar. Qual é o problema?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A responsabilidade final fica diluída; deve haver só um 'A' por decisão",
+    "Com dois responsáveis finais, um pode esperar pelo outro e ninguém responde de fato."
+   ],
+   [
+    "A matriz exige um mínimo de três 'A' por decisão para garantir diversidade",
+    "Não existe esse mínimo; diversidade entra por quem é consultado ou executa."
+   ],
+   [
+    "A decisão de lançar não pode constar de uma matriz RACI de projetos de IA",
+    "Decisões de lançamento são um dos usos mais importantes da matriz."
+   ],
+   [
+    "A letra 'A' indica quem só deve ser informado depois da decisão tomada",
+    "Quem é apenas informado recebe a letra 'I', de informed."
+   ]
+  ],
+  "resolver": "Accountable é quem responde pelo resultado. A prática é ter uma única pessoa nesse papel para cada decisão.",
+  "executar": [
+   "Revise a matriz e procure linhas com mais de um 'A' ou com nenhum.",
+   "Escolha um responsável final e passe o outro a 'C' (consultado).",
+   "Valide a matriz com todos os citados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em uma equipe multifuncional de IA, operações é cobrada por reduzir prazos, e conformidade, por evitar incidentes. Cada lado defende a própria meta e o projeto trava. Qual ação trata a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dar à equipe uma meta comum de resultado, com prazo e risco combinados",
+    "A meta compartilhada faz os dois lados responderem pelo mesmo resultado."
+   ],
+   [
+    "Remover conformidade da equipe até que os prazos sejam atingidos",
+    "Atende a um lado e deixa os riscos aparecerem depois do lançamento."
+   ],
+   [
+    "Deixar que a área com mais participantes decida os impasses por voto",
+    "Decide pela quantidade de pessoas, não pelo melhor resultado para a empresa."
+   ],
+   [
+    "Pedir que cada área apresente seu próprio relatório de desempenho",
+    "Reforça as metas separadas que alimentam o conflito."
+   ]
+  ],
+  "resolver": "O conflito vem de incentivos opostos. Uma meta conjunta alinha as áreas e distribui a responsabilidade.",
+  "executar": [
+   "Escreva uma meta que inclua prazo e limite de risco.",
+   "Inclua essa meta na avaliação de todos os membros.",
+   "Revise o andamento com os dois lados na mesma reunião."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe multifuncional de IA tem todas as áreas representadas, mas o jurídico só aparece na véspera do lançamento e costuma barrar as entregas. Qual mudança ataca a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Envolver o jurídico desde a definição do caso, com pontos de revisão combinados",
+    "Os requisitos entram no desenho e as objeções surgem quando ainda são baratas de tratar."
+   ],
+   [
+    "Retirar o jurídico da equipe e apresentar a solução a ele depois do lançamento",
+    "Elimina o atraso aparente, mas expõe a empresa a riscos legais em produção."
+   ],
+   [
+    "Antecipar em uma semana a reunião de aprovação feita com o jurídico no fim",
+    "Ganha poucos dias; os requisitos legais continuam chegando com a solução pronta."
+   ],
+   [
+    "Pedir ao fornecedor do modelo um parecer que substitua a análise do jurídico",
+    "O fornecedor não responde pelas obrigações legais específicas da empresa."
+   ]
+  ],
+  "resolver": "Representação no papel não basta: o momento da participação é que evita a surpresa no fim.",
+  "executar": [
+   "Convide o jurídico para a reunião de definição do caso de uso.",
+   "Combine de duas a três revisões curtas ao longo do projeto.",
+   "Registre as decisões legais junto dos requisitos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma indústria cria um comitê para um projeto de IA que apoiará técnicos de manutenção. Quem é indispensável para que a solução se encaixe no trabalho real?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Técnicos de manutenção que usarão a solução",
+    "Eles conhecem exceções, condições de campo e motivos de recusa que ninguém mais descreve."
+   ],
+   [
+    "Analistas do fornecedor de equipamentos de TI",
+    "Podem apoiar a parte técnica, mas não vivem a rotina da manutenção."
+   ],
+   [
+    "Acionistas com experiência em outras empresas",
+    "Interessam-se pelo retorno, porém não ajudam a ajustar a solução ao campo."
+   ],
+   [
+    "Especialistas em campanhas de marketing digital",
+    "A comunicação externa não faz parte do uso da solução pelos técnicos."
+   ]
+  ],
+  "resolver": "Para o encaixe no trabalho real, é preciso a voz de quem executa a tarefa.",
+  "executar": [
+   "Escolha técnicos de turnos e locais diferentes.",
+   "Observe o trabalho por um dia antes de desenhar a solução.",
+   "Teste cada versão com eles e registre as objeções."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Circula em uma empresa o boato de que a IA vai cortar metade do atendimento. A liderança ainda não decidiu como as funções vão mudar. Qual comunicação é a mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dizer o que se sabe, o que falta decidir e quando haverá notícias",
+    "A transparência, inclusive sobre as incertezas, reduz boatos e preserva a confiança."
+   ],
+   [
+    "Garantir que nenhuma função mudará, para acalmar as equipes durante a implantação",
+    "É uma promessa que a liderança não pode sustentar e que destrói a confiança depois."
+   ],
+   [
+    "Aguardar a decisão final em silêncio, para não alimentar mais boatos entre as equipes",
+    "O silêncio costuma ser preenchido por novos rumores e aumenta a ansiedade."
+   ],
+   [
+    "Responder apenas aos funcionários que procurarem o RH com perguntas por escrito",
+    "Alcança poucas pessoas e deixa o restante da equipe com o boato."
+   ]
+  ],
+  "resolver": "Sem decisão tomada, o correto é ser honesto sobre o que se sabe, o que falta e quando haverá retorno.",
+  "executar": [
+   "Escreva três listas: sabemos, não sabemos e datas das próximas decisões.",
+   "Prepare os gestores diretos para responder às equipes.",
+   "Atualize a mensagem nas datas prometidas, mesmo sem novidade."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que um plano de comunicação sobre a implantação de IA deve conter para tratar as preocupações dos funcionários? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O cronograma de implantação e as mudanças esperadas em cada função",
+    "Prazos e efeitos no trabalho são as dúvidas centrais de quem será afetado."
+   ],
+   [
+    "Os canais para perguntas e a forma como elas serão respondidas",
+    "A comunicação de mão dupla mostra respeito e revela receios que a liderança não vê."
+   ],
+   [
+    "Os parâmetros técnicos do modelo e a arquitetura detalhada da solução",
+    "O detalhe técnico não responde às preocupações da maioria dos funcionários."
+   ],
+   [
+    "Os nomes dos colegas que tiveram as menores notas no primeiro treinamento",
+    "Expõe pessoas, gera medo e prejudica a adesão."
+   ],
+   [
+    "As cláusulas comerciais do contrato firmado com o fornecedor de IA",
+    "São informações confidenciais e sem relação com o receio das equipes."
+   ]
+  ],
+  "resolver": "Funcionários querem saber quando, o que muda para eles e onde perguntar.",
+  "executar": [
+   "Reúna as dúvidas mais comuns de cada área.",
+   "Publique o cronograma com o impacto por função.",
+   "Abra um canal de perguntas com prazo de resposta."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "A diretoria anunciou que a IA 'eliminará 80% do trabalho administrativo em 60 dias'. Após 60 dias, o ganho real foi de 12%, e a equipe passou a ver o projeto como fracasso. Qual lição de comunicação se aplica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Apresentar expectativas realistas, por etapas, e atualizá-las",
+    "Metas críveis permitem reconhecer o avanço; promessas exageradas transformam ganho em decepção."
+   ],
+   [
+    "Evitar a divulgação de qualquer expectativa, para que não haja cobrança depois",
+    "Sem expectativa clara, crescem os boatos e falta critério para avaliar o progresso."
+   ],
+   [
+    "Divulgar a meta apenas à diretoria e informar às equipes somente os sucessos",
+    "Esconde informação de quem é afetado e mina a confiança quando os números vazarem."
+   ],
+   [
+    "Manter a meta de 80% e explicar que a equipe não usou a ferramenta como deveria",
+    "Culpa os usuários por uma promessa sem base e aumenta a resistência."
+   ]
+  ],
+  "resolver": "O ganho de 12% poderia ser um bom começo. O erro foi criar uma expectativa sem fundamento.",
+  "executar": [
+   "Baseie as metas em dados de um piloto.",
+   "Comunique uma faixa e as condições para alcançá-la.",
+   "Divulgue resultados periódicos, inclusive os que ficaram abaixo."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma rede de supermercados comunicou o uso de IA só por um e-mail do CEO. Pesquisa interna mostra que os operadores de loja não sabem o que muda no dia deles. Qual complemento é o mais eficaz?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conversas conduzidas pelos gerentes de loja, com exemplos da rotina de cada função",
+    "O gestor direto traduz a mudança para o trabalho de cada um e responde na hora."
+   ],
+   [
+    "Um segundo e-mail do CEO, mais longo, com a visão da empresa para dez anos",
+    "Repete o canal que não alcançou os operadores e afasta ainda mais o tema da rotina."
+   ],
+   [
+    "Um comunicado à imprensa com os investimentos previstos em tecnologia",
+    "Fala com o público externo e pode levar os funcionários a saber da mudança pelos jornais."
+   ],
+   [
+    "Um manual técnico da solução, publicado no portal usado pela equipe de TI",
+    "Usa linguagem e canal de outro público, que não é o dos operadores."
+   ]
+  ],
+  "resolver": "A lacuna é 'o que muda para mim'. Gestores diretos são o canal mais adequado para essa resposta.",
+  "executar": [
+   "Prepare um roteiro de uma página para os gerentes de loja.",
+   "Inclua exemplos por função: caixa, reposição e estoque.",
+   "Recolha as perguntas e devolva as respostas em uma semana."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa vai usar IA para apoiar analistas de crédito, e parte das tarefas atuais deixará de existir. Qual mensagem da liderança trata esse efeito com honestidade e ajuda na adesão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mostrar o que muda, o que continua humano e a capacitação oferecida",
+    "Reconhece o efeito real e oferece um caminho concreto para as pessoas afetadas."
+   ],
+   [
+    "Afirmar que a IA é neutra e que os analistas não perceberão diferença no trabalho",
+    "Contradiz os fatos, pois parte das tarefas vai deixar de existir."
+   ],
+   [
+    "Informar que a mudança é decisão da matriz e que não haverá espaço para perguntas",
+    "Transfere a responsabilidade e fecha o diálogo, o que aumenta a resistência."
+   ],
+   [
+    "Destacar a economia prevista para os acionistas com a redução das tarefas manuais",
+    "Fala do ganho da empresa e deixa sem resposta a preocupação dos analistas."
+   ]
+  ],
+  "resolver": "Honestidade mais apoio: diga o que muda, o que permanece e como a empresa vai ajudar na transição.",
+  "executar": [
+   "Divida o trabalho do analista em tarefas e marque o que muda.",
+   "Associe cada mudança a uma capacitação disponível.",
+   "Apresente o conteúdo aos analistas antes de divulgar à empresa."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em uma empresa, um gerente foi criticado em público porque o piloto de IA dele falhou. Desde então, nenhuma área propõe novos experimentos. Qual barreira cultural se formou e qual intervenção ajuda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Medo de errar; líderes devem tratar falhas de piloto como aprendizado",
+    "A punição pública ensinou que tentar é perigoso; mudar a reação dos líderes restaura a segurança para experimentar."
+   ],
+   [
+    "Falta de tecnologia; líderes devem comprar ferramentas melhores para os pilotos",
+    "As propostas pararam depois da crítica, não por ausência de ferramentas."
+   ],
+   [
+    "Excesso de ideias; líderes devem limitar cada área a uma proposta por ano",
+    "O problema é o oposto: ninguém propõe nada."
+   ],
+   [
+    "Falta de dados; líderes devem suspender os testes até haver um data lake completo",
+    "Nada no cenário liga a queda de propostas à disponibilidade de dados."
+   ]
+  ],
+  "resolver": "A sequência crítica pública e depois silêncio revela medo de falhar. A resposta está no comportamento da liderança.",
+  "executar": [
+   "Peça ao patrocinador que conte publicamente um erro próprio e o que aprendeu.",
+   "Inclua no relatório de cada piloto a seção 'o que aprendemos'.",
+   "Reconheça equipes que encerraram um teste cedo com boas evidências."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O comitê de uma empresa pública rejeita todo uso de IA, inclusive um corretor de textos internos, alegando risco. Qual intervenção trata essa aversão a risco sem abandonar o cuidado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Começar por casos de baixo risco, com limites claros e critérios para interromper",
+    "Testes pequenos e controlados geram evidência e confiança sem expor a organização."
+   ],
+   [
+    "Aprovar de uma vez todos os casos para que o comitê se acostume com a tecnologia",
+    "Ignora riscos reais e tende a confirmar o receio do comitê no primeiro incidente."
+   ],
+   [
+    "Manter a rejeição geral até que a tecnologia de IA não apresente mais nenhum risco",
+    "Risco zero não existe; a espera indefinida elimina também usos simples e úteis."
+   ],
+   [
+    "Permitir o uso informal pelas equipes, sem levar os novos casos ao comitê",
+    "Cria uso não autorizado e sem controle, com risco maior que o de um teste aprovado."
+   ]
+  ],
+  "resolver": "O comitê não distingue níveis de risco. Um caso simples, com limites e critério de parada, cria confiança gradual.",
+  "executar": [
+   "Classifique os casos propostos em baixo, médio e alto risco.",
+   "Leve ao comitê um caso de baixo risco com plano de interrupção.",
+   "Apresente os resultados antes de propor o próximo caso."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Seis meses após a compra de um assistente de IA, a maioria da equipe voltou às planilhas. As entrevistas mostram que ninguém foi ouvido na escolha e que a ferramenta criou passos extras. Qual intervenção é a mais indicada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Redesenhar o fluxo com os usuários e ajustar a ferramenta",
+    "Trata as duas causas da resistência: falta de participação e aumento de trabalho."
+   ],
+   [
+    "Bloquear as planilhas para que a equipe seja obrigada a usar o assistente comprado",
+    "Impõe o uso sem eliminar os passos extras e aprofunda a rejeição."
+   ],
+   [
+    "Repetir o treinamento original, pois a equipe deve ter esquecido como usar a ferramenta",
+    "As entrevistas não apontam falta de conhecimento, e sim trabalho a mais."
+   ],
+   [
+    "Comprar um assistente mais caro, escolhido pela diretoria, com mais recursos",
+    "Repete o erro de decidir sem ouvir quem usa."
+   ]
+  ],
+  "resolver": "Escute as causas declaradas: exclusão da escolha e passos extras. A solução é participação e ajuste do fluxo.",
+  "executar": [
+   "Observe três usuários executando a tarefa com e sem a ferramenta.",
+   "Elimine passos duplicados junto com eles.",
+   "Compare a adoção e o tempo da tarefa depois do ajuste."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Especialistas sêniores de uma consultoria evitam compartilhar conhecimento com um projeto de IA porque temem perder relevância. Qual ação da liderança enfrenta melhor essa barreira?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dar a eles papel de orientar e validar a IA, com reconhecimento por essa contribuição",
+    "Transforma a ameaça percebida em um papel valorizado, que depende da experiência deles."
+   ],
+   [
+    "Coletar o conhecimento deles sem avisar, a partir de e-mails e arquivos do servidor",
+    "Confirma o receio, quebra a confiança e pode violar regras de privacidade."
+   ],
+   [
+    "Ameaçar com avaliação negativa quem não entregar o conteúdo dentro do prazo",
+    "Obtém entrega mínima e de má qualidade, com mais ressentimento."
+   ],
+   [
+    "Conduzir o projeto sem especialistas e usar apenas o conhecimento geral do modelo",
+    "Perde o conhecimento próprio, que é o diferencial da consultoria."
+   ]
+  ],
+  "resolver": "O medo é de perder relevância. A resposta é tornar visível que a experiência deles passa a guiar a IA.",
+  "executar": [
+   "Convide os sêniores a definir o que é uma boa resposta.",
+   "Registre a autoria e o reconhecimento das contribuições.",
+   "Inclua o papel de validador nas metas deles."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais sinais apontam barreiras culturais, e não técnicas, à adoção de IA? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Equipes elogiam a ferramenta em público, mas dizem em particular que não confiam nela",
+    "A distância entre discurso e prática revela desconfiança e receio de se expor."
+   ],
+   [
+    "Gestores exigem garantia de sucesso antes de permitir qualquer pequeno experimento",
+    "Mostra aversão a risco e baixa tolerância ao aprendizado por tentativa."
+   ],
+   [
+    "O sistema de origem não tem API para enviar dados à solução de IA contratada",
+    "É uma limitação de integração, portanto técnica."
+   ],
+   [
+    "As respostas ficam lentas quando muitos usuários acessam a solução ao mesmo tempo",
+    "É um problema de capacidade ou desempenho da solução."
+   ],
+   [
+    "A cota do serviço é atingida todos os dias no horário de maior movimento",
+    "É um limite operacional do serviço, resolvido com capacidade ou ajuste de cota."
+   ]
+  ],
+  "resolver": "Barreiras culturais aparecem em atitudes: desconfiança e exigência de certeza. API, lentidão e cota são assuntos técnicos.",
+  "executar": [
+   "Separe as queixas recebidas em técnicas e culturais.",
+   "Trate as técnicas com a equipe responsável.",
+   "Leve as culturais aos líderes, com exemplos e uma ação proposta."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa de 5 mil pessoas quer desenvolver o letramento em IA. O plano atual é um único curso técnico de 40 horas para todos. Qual abordagem é mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma base comum curta para todos e trilhas específicas conforme a função",
+    "Todos ganham o essencial e cada grupo aprofunda apenas o que usa no trabalho."
+   ],
+   [
+    "O mesmo curso de 40 horas, dividido em mais semanas para caber na agenda",
+    "Suaviza a carga, mas mantém conteúdo técnico inadequado à maioria das funções."
+   ],
+   [
+    "Um curso de 40 horas só para a TI, que depois tira as dúvidas dos colegas",
+    "Concentra o conhecimento e deixa as áreas de negócio sem letramento próprio."
+   ],
+   [
+    "Uma apresentação única da diretoria sobre tendências do mercado de IA",
+    "Inspira, mas não desenvolve habilidade nem senso crítico no uso diário."
+   ]
+  ],
+  "resolver": "Letramento corporativo pede uma base para todos e profundidade por papel. Curso único técnico serve a poucos.",
+  "executar": [
+   "Agrupe os cargos em três ou quatro perfis de uso.",
+   "Defina o conteúdo comum e o de cada perfil.",
+   "Meça habilidade prática antes e depois de cada trilha."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa quer gerar ideias de uso de IA vindas das próprias áreas, criar entusiasmo e ver protótipos em dois dias. Qual formato atende melhor a esse objetivo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um hackathon com equipes mistas e problemas reais das áreas",
+    "Em pouco tempo, reúne perfis distintos em torno de problemas concretos e produz protótipos."
+   ],
+   [
+    "Um programa de certificação individual com prova no fim do ano",
+    "Desenvolve conhecimento, mas é longo, individual e não gera protótipos."
+   ],
+   [
+    "Uma política de uso aceitável enviada para leitura e assinatura",
+    "Estabelece regras necessárias, porém não cria ideias nem entusiasmo."
+   ],
+   [
+    "Uma auditoria dos processos feita por consultores externos",
+    "Pode achar oportunidades, mas não envolve as equipes na criação."
+   ]
+  ],
+  "resolver": "As restrições são dois dias, protótipos e participação das áreas. Esse é o formato de um hackathon.",
+  "executar": [
+   "Colete problemas reais das áreas duas semanas antes.",
+   "Forme equipes com negócio, tecnologia e usuários.",
+   "Reserve verba e dono para levar adiante os melhores protótipos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Após um hackathon, uma empresa tem 15 protótipos elogiados, mas nenhum avançou em seis meses. Qual complemento transforma o entusiasmo em capacidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um programa de provas de conceito com seleção, dono, prazo e apoio técnico",
+    "Dá continuidade aos protótipos mais promissores e desenvolve prática real nas equipes."
+   ],
+   [
+    "Um segundo hackathon, maior, com prêmios para mais categorias de protótipos",
+    "Aumenta o número de ideias paradas, sem criar um caminho para elas."
+   ],
+   [
+    "Uma votação aberta para eleger o protótipo mais criativo de todos os quinze",
+    "Escolhe um vencedor por simpatia, mas não oferece recursos nem responsável."
+   ],
+   [
+    "Um relatório com fotos e descrições dos quinze protótipos para o portal",
+    "Registra o evento, porém não leva nenhum deles ao teste com usuários."
+   ]
+  ],
+  "resolver": "Falta a etapa seguinte. Um programa de provas de conceito dá critérios, dono e prazo ao que nasceu no evento.",
+  "executar": [
+   "Selecione de dois a três protótipos por valor e viabilidade.",
+   "Nomeie dono, prazo e critério de sucesso para cada um.",
+   "Explique às demais equipes por que suas ideias não seguiram agora."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Funcionários de uma empresa colam contratos confidenciais em um assistente público de IA, sem saber que isso é um problema. A empresa já oferece uma ferramenta aprovada. Qual ação de desenvolvimento tem efeito mais direto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Treinamento de uso responsável, com exemplos do que pode e do que não pode ser enviado",
+    "A causa é desconhecimento; exemplos concretos mudam o comportamento e levam à ferramenta aprovada."
+   ],
+   [
+    "Curso avançado sobre a matemática das redes neurais, com projeto prático final",
+    "Aprofunda a teoria, mas não ensina a proteger informações confidenciais."
+   ],
+   [
+    "Concurso interno que premie quem criar o maior número de prompts no mês",
+    "Estimula o volume de uso, inclusive o inadequado, sem orientar sobre os dados."
+   ],
+   [
+    "Palestra de um fornecedor sobre os recursos novos do assistente público",
+    "Reforça o uso da ferramenta errada e não trata a confidencialidade."
+   ]
+  ],
+  "resolver": "As pessoas não sabem que há risco e já existe alternativa aprovada. O treinamento em IA responsável ataca a causa.",
+  "executar": [
+   "Monte uma lista visual de 'pode' e 'não pode' com casos da empresa.",
+   "Mostre como fazer a mesma tarefa na ferramenta aprovada.",
+   "Repita o conteúdo na integração de novos funcionários."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Seis meses após um programa de letramento em IA, o RH apresenta como resultado '92% de conclusão do curso'. Qual indicador complementar mostra melhor se a capacidade realmente cresceu?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Proporção de pessoas que aplicam IA em tarefas reais com qualidade verificada",
+    "Mede mudança de comportamento e competência, que são o objetivo do letramento."
+   ],
+   [
+    "Número total de horas de vídeo publicadas na plataforma de cursos da empresa",
+    "Mede oferta de conteúdo, não aprendizado nem aplicação."
+   ],
+   [
+    "Nota média dada pelos participantes à simpatia dos instrutores do curso",
+    "Avalia a experiência no curso, sem indicar uso posterior no trabalho."
+   ],
+   [
+    "Quantidade de convites enviados por e-mail para a próxima turma do programa",
+    "Mede divulgação, uma etapa anterior até à participação."
+   ]
+  ],
+  "resolver": "Conclusão mostra presença. Capacidade se prova pela aplicação correta no trabalho.",
+  "executar": [
+   "Escolha duas ou três tarefas típicas por função.",
+   "Avalie amostras do trabalho antes e depois do programa.",
+   "Use o resultado para ajustar as trilhas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma transportadora vai usar IA para montar rotas, tarefa antes feita à mão por planejadores. Qual redesenho do papel aproveita melhor pessoas e IA?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O planejador avalia as rotas propostas, trata exceções e corrige o sistema com sua experiência",
+    "Passa da execução manual à supervisão, usando o julgamento onde a IA é mais fraca."
+   ],
+   [
+    "O planejador refaz à mão todas as rotas da IA para confirmar que elas chegam ao mesmo resultado",
+    "Duplica o trabalho e anula o ganho; a supervisão deve focar exceções e amostras."
+   ],
+   [
+    "O planejador deixa de ter acesso às rotas para não interferir nas decisões tomadas pela IA",
+    "Elimina a supervisão e perde o conhecimento de campo em situações imprevistas."
+   ],
+   [
+    "O planejador digita na ferramenta, um a um, os endereços que antes escrevia no papel",
+    "Troca uma tarefa manual por outra e não aproveita sua capacidade de julgamento."
+   ]
+  ],
+  "resolver": "A transição desejada é da operação manual para supervisão e colaboração, com foco em exceções e melhoria.",
+  "executar": [
+   "Liste as decisões que a IA toma e as que exigem julgamento.",
+   "Descreva o novo papel com autoridade para alterar rotas.",
+   "Treine o time para reconhecer sinais de rota inadequada."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um hospital quer usar IA no contato com pacientes. Qual divisão de tarefas equilibra melhor os pontos fortes de pessoas e de IA?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "IA agenda e lembra consultas; a equipe conduz conversas sobre diagnósticos difíceis",
+    "Coloca a IA no que é repetitivo e mantém humano o que pede empatia e julgamento."
+   ],
+   [
+    "IA comunica diagnósticos graves; a equipe envia lembretes de consulta por telefone",
+    "Inverte os pontos fortes: entrega à IA o momento de maior necessidade de empatia."
+   ],
+   [
+    "IA assume todo o contato; a equipe só atua quando um paciente registra queixa formal",
+    "Remove a presença humana em situações sensíveis e reage tarde demais."
+   ],
+   [
+    "IA e equipe fazem as mesmas tarefas em paralelo, e o paciente escolhe a resposta",
+    "Duplica o esforço e confunde o paciente com orientações possivelmente diferentes."
+   ]
+  ],
+  "resolver": "Tarefas repetitivas e de volume combinam com IA; empatia e julgamento em momentos difíceis pedem pessoas.",
+  "executar": [
+   "Classifique os contatos por volume e por carga emocional.",
+   "Automatize os de alto volume e baixa sensibilidade.",
+   "Garanta passagem fácil para uma pessoa em qualquer etapa."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Com a IA redigindo relatórios, uma empresa liberou 30% do tempo dos analistas. A direção quer decidir como usar esse tempo para fortalecer o negócio. Qual escolha aproveita melhor as capacidades humanas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dedicar o tempo à interpretação dos resultados e ao diálogo com clientes",
+    "Direciona as pessoas ao pensamento crítico e ao relacionamento, onde agregam mais que a IA."
+   ],
+   [
+    "Pedir aos analistas o triplo de relatórios, mesmo sem demanda das áreas",
+    "Aumenta o volume sem uso definido e não aproveita o julgamento humano."
+   ],
+   [
+    "Manter os analistas formatando à mão os relatórios já feitos pela IA",
+    "Devolve às pessoas um trabalho mecânico que a própria IA pode fazer."
+   ],
+   [
+    "Deixar o tempo sem definição, pois cada analista achará o que fazer",
+    "Sem direção, o ganho se dispersa e a empresa não consegue mostrar valor."
+   ]
+  ],
+  "resolver": "Tempo liberado só vira valor quando a liderança o direciona. Pensamento crítico e relacionamento são forças humanas.",
+  "executar": [
+   "Meça as horas liberadas por equipe.",
+   "Escolha com os analistas duas atividades de maior valor.",
+   "Acompanhe um indicador ligado a essas atividades."
+  ]
+ }
+]

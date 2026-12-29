@@ -1,0 +1,630 @@
+[
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um aplicativo móvel com 2 milhões de usuários envia fotos direto para um bucket S3, sem servidor intermediário. O login já é feito em um user pool do Amazon Cognito. Cada usuário só pode ler e gravar no próprio prefixo, e nenhuma credencial de longa duração pode existir no aplicativo. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um identity pool que troque o token por credenciais temporárias, com a variável do `sub` na política do papel",
+    "O identity pool entrega credenciais do STS, e a variável de política limita cada identidade ao seu prefixo."
+   ],
+   [
+    "A assinatura das requisições ao S3 com o token de acesso emitido pelo user pool, validado pela política do bucket",
+    "O S3 não aceita tokens JWT do Cognito; ele exige credenciais da AWS ou URLs pré-assinadas."
+   ],
+   [
+    "Um usuário do IAM por cliente, criado no cadastro, com a chave de acesso guardada no armazenamento seguro do aparelho",
+    "Cria credenciais de longa duração e não escala para milhões de pessoas."
+   ],
+   [
+    "Um grupo do user pool por cliente, com uma política de bucket que cite o nome do grupo como entidade principal",
+    "Grupos do Cognito não são entidades principais válidas em políticas de bucket."
+   ]
+  ],
+  "resolver": "Acesso direto à AWS a partir do cliente pede credenciais temporárias. O user pool autentica; o identity pool autoriza na AWS e permite escopo por identidade.",
+  "executar": [
+   "Crie um identity pool e associe o user pool como provedor.",
+   "No papel autenticado, restrinja o recurso a `arn:aws:s3:::fotos/${cognito-identity.amazonaws.com:sub}/*`.",
+   "No aplicativo, obtenha as credenciais pelo SDK do Amplify ou por `GetCredentialsForIdentity`.",
+   "Teste a leitura do prefixo de outro usuário e confirme o erro de acesso negado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Doze sistemas de parceiros chamam uma API HTTP do Amazon API Gateway durante a madrugada, sem nenhuma pessoa envolvida. Cada parceiro deve receber tokens de curta duração, válidos só para as operações contratadas, como `pedidos/ler`. A equipe quer usar o Amazon Cognito e escrever o mínimo de código. Qual desenho atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Fluxo de credenciais de cliente do OAuth 2.0, com um app client por parceiro e escopos exigidos no autorizador JWT",
+    "É o fluxo de máquina para máquina: cada cliente recebe token com seus escopos, e a API os valida nativamente."
+   ],
+   [
+    "Fluxo de código de autorização com PKCE, com um usuário de serviço por parceiro e escopos exigidos no autorizador JWT",
+    "Esse fluxo depende do login interativo de uma pessoa no navegador."
+   ],
+   [
+    "Chaves de API com planos de uso por parceiro, distribuídas pelo portal e renovadas uma vez por ano",
+    "Chaves de API identificam consumo, não autenticam com token curto, e não são suportadas em APIs HTTP."
+   ],
+   [
+    "Um identity pool com acesso não autenticado e um papel do IAM que libere as rotas contratadas",
+    "Acesso não autenticado não distingue um parceiro do outro."
+   ]
+  ],
+  "resolver": "Sem pessoa no processo, o fluxo correto é o de credenciais de cliente. Os escopos personalizados vêm de um servidor de recursos do user pool.",
+  "executar": [
+   "No user pool, crie um servidor de recursos com os escopos `ler` e `gravar`.",
+   "Crie um app client com segredo para cada parceiro e libere só os escopos contratados.",
+   "No API Gateway, crie um autorizador JWT com o emissor do user pool.",
+   "Informe o escopo exigido em cada rota, como `pedidos/ler`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um SaaS guarda os dados de 5.000 clientes em um único bucket S3, um prefixo por cliente. Uma função comum atende todos e, por segurança, cada requisição deve operar com credenciais que alcancem só o prefixo do cliente atual. Criar um papel do IAM por cliente está fora de questão. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Chamar `AssumeRole` a cada requisição, passando uma política de sessão restrita ao prefixo",
+    "A sessão recebe a interseção entre a política do papel e a de sessão, com um único papel."
+   ],
+   [
+    "Anexar ao papel da função uma permissions boundary que é reescrita com o prefixo a cada requisição",
+    "A boundary vale para todas as execuções simultâneas do papel; reescrevê-la causa corrida entre clientes."
+   ],
+   [
+    "Validar o prefixo no código da função e manter o papel com acesso ao bucket inteiro",
+    "Um erro no código expõe todos os clientes, porque as credenciais continuam amplas."
+   ],
+   [
+    "Criar um S3 Access Point por cliente e chamar cada um com o papel que a função já possui",
+    "O papel comum continuaria alcançando todos os pontos de acesso."
+   ]
+  ],
+  "resolver": "A pista é um papel só com escopo diferente por requisição. Políticas de sessão reduzem as permissões no momento em que as credenciais são emitidas.",
+  "executar": [
+   "Crie um papel de acesso a dados com permissão no bucket e confiança no papel da função.",
+   "Monte a política de sessão a partir do identificador do cliente contido no token validado.",
+   "Chame `aws sts assume-role --policy file://sessao.json` com duração curta.",
+   "Use as credenciais retornadas somente nessa requisição."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "A segurança de uma organização com 220 contas quer saber, de forma contínua, quais buckets, papéis e chaves do KMS podem ser acessados por alguém de fora da organização. Compartilhamentos entre contas internas são normais e não devem gerar alerta. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um analisador de acesso externo do IAM Access Analyzer, com a organização como zona de confiança",
+    "Ele avalia as políticas de recursos e só aponta acessos vindos de fora da organização."
+   ],
+   [
+    "Um analisador de acesso externo em cada conta, com a própria conta como zona de confiança",
+    "Os compartilhamentos entre contas internas passariam a gerar achados."
+   ],
+   [
+    "Um analisador de acesso não utilizado, com a organização como escopo e janela de 90 dias",
+    "Ele encontra permissões e papéis ociosos, não exposição externa."
+   ],
+   [
+    "O relatório de credenciais do IAM coletado de cada conta e consolidado em um bucket central",
+    "O relatório trata de usuários e senhas, não de políticas de recursos."
+   ]
+  ],
+  "resolver": "O que define se um acesso é externo é a zona de confiança do analisador. Com a organização inteira nela, os compartilhamentos internos deixam de aparecer.",
+  "executar": [
+   "Na conta de gerenciamento, delegue o Access Analyzer à conta de segurança.",
+   "Crie o analisador com `aws accessanalyzer create-analyzer --type ORGANIZATION --analyzer-name externo`.",
+   "Repita a criação em cada Região usada.",
+   "Crie regras de arquivamento para os acessos externos aprovados e envie os demais ao EventBridge."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Desenvolvedores alteram políticas do IAM por pull request. Já houve casos em que uma mudança pequena ampliou o acesso além do que a revisão percebeu. A empresa quer que o pipeline falhe automaticamente sempre que a nova versão conceder mais do que a versão de referência. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A verificação `CheckNoNewAccess` do IAM Access Analyzer entre as duas versões",
+    "Compara as políticas por raciocínio automatizado e reprova qualquer permissão nova."
+   ],
+   [
+    "O simulador de políticas do IAM, executado no pipeline com uma lista fixa das ações mais sensíveis",
+    "Só testa as ações listadas e deixa passar ampliações que ninguém previu."
+   ],
+   [
+    "A validação de políticas do IAM Access Analyzer, que aponta erros de sintaxe e avisos de segurança",
+    "Ela confere gramática e boas práticas, mas não compara com uma versão de referência."
+   ],
+   [
+    "A geração de políticas do IAM Access Analyzer a partir da atividade registrada no CloudTrail",
+    "Ela sugere uma política pelo uso passado, sem julgar a mudança proposta."
+   ]
+  ],
+  "resolver": "A exigência é comparar com uma referência. As verificações personalizadas de política respondem se há acesso novo, e não apenas se o documento é válido.",
+  "executar": [
+   "Guarde a política de referência no repositório.",
+   "No pipeline, chame `aws accessanalyzer check-no-new-access` com a versão nova e a existente.",
+   "Informe `--policy-type IDENTITY_POLICY` ou o tipo correspondente.",
+   "Interrompa o build quando o resultado for `FAIL` e publique a razão no pull request."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um serviço em um cluster do EKS da conta A usa EKS Pod Identity e agora precisa gravar em uma tabela do DynamoDB da conta B. A equipe não quer alterar o código para chamar `AssumeRole` nem criar provedores OIDC na conta B. Como configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Informar na associação um papel de destino da conta B que confie no papel do Pod Identity",
+    "O Pod Identity encadeia os dois papéis e entrega ao pod as credenciais do papel de destino."
+   ],
+   [
+    "Trocar o papel da associação por outro criado diretamente na conta B, com acesso à tabela",
+    "O papel da associação precisa estar na mesma conta do cluster, por causa da permissão PassRole."
+   ],
+   [
+    "Compartilhar a tabela do DynamoDB com a conta A pelo AWS Resource Access Manager",
+    "Tabelas do DynamoDB não são compartilhadas pelo RAM."
+   ],
+   [
+    "Copiar chaves de acesso de um usuário da conta B para um secret do Kubernetes montado no pod",
+    "Introduz credenciais de longa duração, que o Pod Identity existe para evitar."
+   ]
+  ],
+  "resolver": "O papel da associação fica na conta do cluster; o papel de destino pode ficar em qualquer conta. O encadeamento é feito pelo próprio EKS.",
+  "executar": [
+   "Na conta B, crie o papel de destino com acesso à tabela e confiança no papel da conta A para `sts:AssumeRole` e `sts:TagSession`.",
+   "No papel da conta A, permita essas ações sobre o papel de destino.",
+   "No console do EKS, abra Access, Pod Identity associations, e preencha o campo Target IAM role.",
+   "Recrie os pods para que recebam as novas credenciais."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Toda a empresa entra na AWS pelo IAM Identity Center, ligado a um provedor de identidade externo. O comitê de risco pergunta como a equipe de operações acessaria as contas críticas se o Identity Center ficasse indisponível, com o provedor externo ainda funcionando. Quais medidas compõem um plano adequado? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Preparar antes a federação SAML direta do provedor externo com papéis de emergência nas contas críticas",
+    "Esse caminho usa o IAM e o provedor externo, sem depender do Identity Center."
+   ],
+   [
+    "Ensaiar o acesso de emergência periodicamente e gerar alerta a cada uso desses papéis",
+    "O ensaio prova que o caminho funciona, e o alerta detecta uso indevido."
+   ],
+   [
+    "Planejar a criação dos papéis de emergência somente quando a indisponibilidade for confirmada",
+    "Sem acesso às contas, não há como criar os papéis no momento da falha."
+   ],
+   [
+    "Aumentar para 12 horas a duração da sessão de todos os conjuntos de permissões",
+    "Só ajuda quem já estava conectado e enfraquece o controle no dia a dia."
+   ],
+   [
+    "Distribuir chaves de acesso de administrador aos plantonistas, guardadas em arquivos locais",
+    "Cria credenciais permanentes e poderosas, fora de qualquer controle."
+   ]
+  ],
+  "resolver": "O plano precisa de um caminho independente do componente que falhou, criado com antecedência e testado.",
+  "executar": [
+   "No provedor externo, crie um aplicativo SAML ligado diretamente ao IAM.",
+   "Crie nas contas críticas os papéis de emergência que confiem nesse provedor SAML.",
+   "Mantenha vazio o grupo de emergência e defina quem aprova a inclusão.",
+   "Crie uma regra do EventBridge para `AssumeRoleWithSAML` nesses papéis e ensaie a cada trimestre."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Analistas entram no Amazon QuickSight pelo IAM Identity Center e consultam o Amazon Redshift. Hoje o banco enxerga um único usuário de serviço, então não é possível conceder acesso por pessoa nem auditar quem viu cada dado. A empresa quer usar os grupos corporativos nas permissões do Redshift. O que adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A propagação de identidade confiável entre o QuickSight e o Redshift, com o Identity Center",
+    "A identidade e os grupos do usuário chegam ao Redshift, que autoriza e registra por pessoa."
+   ],
+   [
+    "Um usuário local do Redshift por analista, com a senha guardada no AWS Secrets Manager e rotação mensal",
+    "Duplica o cadastro, não usa os grupos corporativos e aumenta a operação."
+   ],
+   [
+    "Um papel do IAM por departamento, escolhido no QuickSight conforme o painel aberto pelo analista",
+    "A auditoria veria o papel do departamento, não a pessoa."
+   ],
+   [
+    "A federação SAML direta do provedor corporativo com o Redshift, mantendo o usuário de serviço no QuickSight",
+    "O QuickSight continuaria se conectando com o usuário de serviço."
+   ]
+  ],
+  "resolver": "Quando a autorização e a auditoria devem seguir a pessoa entre serviços de análise, a resposta é a propagação de identidade confiável, e não a troca de papéis.",
+  "executar": [
+   "Crie no Redshift a aplicação integrada ao IAM Identity Center.",
+   "Autorize o QuickSight a propagar a identidade para o Redshift.",
+   "Conceda `GRANT` a papéis do Redshift que correspondam aos grupos do Identity Center.",
+   "Confira nos logs do Redshift o nome do usuário em cada consulta."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um processo no Amazon EC2 usa o papel da instância para assumir um papel em outra conta e copiar dados por seis horas. O papel de destino aceita sessões de até 12 horas, mas a chamada a `AssumeRole` com seis horas falha, e com uma hora o processo morre no meio. Qual é a correção adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o provedor de credenciais do SDK que repete o `AssumeRole` antes de cada expiração",
+    "O encadeamento de papéis é limitado a uma hora, então a sessão deve ser renovada automaticamente."
+   ],
+   [
+    "Aumentar o valor de `MaxSessionDuration` também no papel da instância, para que os dois limites fiquem iguais",
+    "O limite do encadeamento não depende dessa configuração em nenhum dos papéis."
+   ],
+   [
+    "Pedir aumento da cota de duração de sessão do AWS STS na conta de destino pelo Service Quotas",
+    "O limite de uma hora no encadeamento é fixo e não pode ser aumentado."
+   ],
+   [
+    "Criar um usuário do IAM na conta de destino e usar sua chave de acesso durante a cópia",
+    "Resolve o tempo, mas troca credenciais temporárias por uma chave permanente."
+   ]
+  ],
+  "resolver": "Um papel assumindo outro papel é encadeamento, e o STS limita essa sessão a uma hora, qualquer que seja o máximo do papel. O caminho é renovar.",
+  "executar": [
+   "Crie um perfil com `role_arn` e `credential_source = Ec2InstanceMetadata`.",
+   "Faça o processo usar esse perfil em vez de guardar credenciais em variáveis.",
+   "Remova o parâmetro de duração acima de 3.600 segundos.",
+   "Acompanhe no CloudTrail as chamadas `AssumeRole` repetidas durante a cópia."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Funções Lambda enviam dados a um serviço de armazenamento de outro provedor de nuvem usando uma chave guardada no Secrets Manager. O provedor aceita federação OpenID Connect. A segurança quer eliminar a chave de longa duração sem hospedar um servidor de identidade. Qual solução atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A federação de identidade de saída do IAM, com tokens obtidos por `GetWebIdentityToken`",
+    "O STS emite um JWT assinado e de curta duração que o outro provedor valida pelo emissor da conta."
+   ],
+   [
+    "O IAM Roles Anywhere, com um certificado instalado em cada função e o outro provedor como âncora de confiança",
+    "Ele serve para cargas de fora obterem credenciais da AWS, o sentido oposto."
+   ],
+   [
+    "Um provedor de identidade OIDC no IAM que aponte para o emissor do outro provedor de nuvem",
+    "Também trata da entrada na AWS, não da saída para outro serviço."
+   ],
+   [
+    "A rotação automática diária da chave do outro provedor no Secrets Manager, por uma função dedicada",
+    "A chave continua existindo e sendo guardada, apenas com vida menor."
+   ]
+  ],
+  "resolver": "Observe o sentido do acesso: a carga está na AWS e o recurso está fora. A federação de saída transforma o papel do IAM em um token OIDC verificável.",
+  "executar": [
+   "Ative a federação de saída em IAM, Account settings, e anote o endereço do emissor.",
+   "No outro provedor, confie nesse emissor e limite `sub` ao ARN do papel da função.",
+   "Permita `sts:GetWebIdentityToken` ao papel, com condição sobre a audiência.",
+   "Troque o token pela credencial temporária do outro provedor e apague o segredo antigo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um bucket central recebe logs entregues por serviços da AWS em nome de 150 contas da mesma organização. A política atual libera o serviço para gravar sem nenhuma condição, e um auditor alerta que uma conta estranha poderia configurar o serviço para gravar nesse bucket. Como corrigir com a menor manutenção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Exigir `aws:SourceOrgID` igual ao identificador da organização na permissão do serviço",
+    "A chave confere a organização do recurso que originou a chamada do serviço, inclusive em contas futuras."
+   ],
+   [
+    "Exigir `aws:PrincipalOrgID` igual ao identificador da organização na permissão do serviço",
+    "Quem chama é a entidade do serviço, que não pertence à organização; a condição bloquearia a entrega."
+   ],
+   [
+    "Listar as 150 contas em `aws:SourceAccount` e atualizar a política a cada conta criada",
+    "Protege, mas exige mudança a cada conta nova e aproxima a política do limite de tamanho."
+   ],
+   [
+    "Exigir `sts:ExternalId` com um valor secreto combinado entre as contas e o serviço de logs",
+    "External ID vale para `AssumeRole`; a entrega por entidade de serviço não o utiliza."
+   ]
+  ],
+  "resolver": "É o problema do representante confuso entre serviços. Quando a entidade principal é um serviço da AWS, use as chaves `aws:Source...`, e a da organização dispensa a lista de contas.",
+  "executar": [
+   "Edite a política do bucket em S3, Permissions, Bucket policy.",
+   "Na instrução do serviço, adicione `StringEquals` com `aws:SourceOrgID`.",
+   "Teste a entrega a partir de uma conta-membro.",
+   "Considere uma RCP para aplicar a mesma regra a todos os buckets."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Uma loja virtual autentica clientes em um user pool do Amazon Cognito no plano Essentials. Nas últimas semanas, invasores entraram em contas com senhas vazadas de outros sites. A empresa quer recusar senhas comprometidas e exigir um segundo fator só quando o acesso parecer arriscado. O que fazer com o menor esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Migrar o user pool para o plano Plus e ativar a proteção contra ameaças com respostas automáticas",
+    "O plano Plus inclui a detecção de credenciais comprometidas e a autenticação adaptativa por risco."
+   ],
+   [
+    "Exigir MFA por aplicativo autenticador de todos os clientes, em todos os acessos, mantendo o plano atual",
+    "Aumenta a segurança, mas não detecta senhas vazadas nem limita o segundo fator aos casos de risco."
+   ],
+   [
+    "Colocar o AWS WAF na frente do user pool com uma regra de limite de requisições por endereço IP",
+    "Reduz tentativas em massa, mas não reconhece senhas vazadas usadas a partir de muitos endereços."
+   ],
+   [
+    "Criar um gatilho do Lambda de pré-autenticação que compare cada senha com uma lista pública de vazamentos",
+    "O gatilho não recebe a senha do usuário, e a solução exigiria manter código próprio."
+   ]
+  ],
+  "resolver": "Senha comprometida e segundo fator conforme o risco são os dois recursos da proteção contra ameaças, disponível somente no plano Plus.",
+  "executar": [
+   "No Cognito, abra o user pool e, em Settings, mude o plano para Plus.",
+   "Abra Threat protection e comece em modo de auditoria para medir o impacto.",
+   "Passe ao modo de aplicação, bloqueando credenciais comprometidas.",
+   "Defina MFA para risco médio e bloqueio para risco alto."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um sistema interno antigo roda em instâncias EC2 atrás de um Application Load Balancer e não tem tela de login. O fornecedor não altera mais o código, mas a aplicação sabe ler o nome do usuário em um cabeçalho HTTP. A empresa precisa exigir o login corporativo, que fala OpenID Connect. Qual é a solução mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A ação de autenticação OIDC em uma regra do ouvinte HTTPS do balanceador",
+    "O ALB faz o login e envia à aplicação cabeçalhos com a identidade, sem mudar o código."
+   ],
+   [
+    "Uma distribuição do CloudFront com função de borda que redireciona ao provedor e grava o cookie de sessão",
+    "Funciona com código próprio de autenticação, que seria preciso escrever e manter."
+   ],
+   [
+    "Um proxy reverso de código aberto em contêineres, entre o balanceador e a aplicação, com o módulo OIDC",
+    "Resolve, mas adiciona uma camada para operar, escalar e corrigir."
+   ],
+   [
+    "O TLS mútuo no ouvinte do balanceador, com certificados emitidos para cada funcionário",
+    "Autentica por certificado, sem usar o login corporativo OIDC pedido."
+   ]
+  ],
+  "resolver": "O balanceador já está no caminho e autentica nativamente com OIDC ou Cognito. A aplicação só precisa ler os cabeçalhos, o que o enunciado garante.",
+  "executar": [
+   "Registre o ALB no provedor com o retorno `https://<domínio>/oauth2/idpresponse`.",
+   "Edite a regra do ouvinte 443 e adicione Authenticate users, OIDC, antes do encaminhamento.",
+   "Restrinja o security group das instâncias ao security group do ALB.",
+   "Valide a assinatura do cabeçalho `x-amzn-oidc-data` quando a aplicação permitir."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.1",
+  "enunciado": "Um teste de invasão mostrou que credenciais temporárias copiadas de uma instância EC2 funcionam a partir de um notebook na internet para ler buckets da empresa. A organização tem centenas de VPCs, todas com endpoints do S3, e usa logs entregues por serviços da AWS. Quais elementos deve ter a política de controle de recursos (RCP) para o S3? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Negar o acesso quando `aws:VpceOrgID` não for o da organização e a origem não for um IP corporativo",
+    "Exige que a chamada venha de um endpoint de qualquer conta da organização ou da rede corporativa."
+   ],
+   [
+    "Excluir da negação as chamadas feitas por serviços da AWS, com `aws:PrincipalIsAWSService`",
+    "Sem a exceção, a entrega de logs e outras integrações de serviços seria bloqueada."
+   ],
+   [
+    "Negar o acesso quando `aws:PrincipalOrgID` não for o identificador da organização",
+    "A credencial copiada pertence à organização, então essa condição não a impede."
+   ],
+   [
+    "Permitir o acesso listando o identificador de cada VPC em `aws:SourceVpc`",
+    "A lista de centenas de VPCs mudaria sempre, e uma RCP não concede permissões."
+   ],
+   [
+    "Negar o acesso quando `aws:SecureTransport` for falso nas requisições ao bucket",
+    "Obriga o uso de TLS, mas o notebook também usa TLS."
+   ]
+  ],
+  "resolver": "A identidade é legítima, a rede é que não é. O perímetro de rede confere de onde vem a chamada, com exceção para os próprios serviços da AWS.",
+  "executar": [
+   "Levante no CloudTrail as origens atuais de acesso ao S3.",
+   "Escreva a RCP com `StringNotEqualsIfExists` para `aws:VpceOrgID` e `NotIpAddressIfExists` para `aws:SourceIp`.",
+   "Adicione as exceções `aws:PrincipalIsAWSService` e `aws:ViaAWSService`.",
+   "Aplique em uma OU de teste antes de anexar às demais."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Uma norma interna determina que o material das chaves usadas por buckets S3, volumes EBS e bancos RDS seja trocado a cada 180 dias. A empresa usa chaves simétricas do KMS gerenciadas pelo cliente, com material gerado pela AWS. As aplicações não podem mudar nem os dados ser recriptografados. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a rotação automática com período de 180 dias em cada chave",
+    "O KMS guarda os materiais anteriores e decifra com o correto, sem mudar o identificador da chave."
+   ],
+   [
+    "Criar uma chave nova a cada 180 dias, apontar o alias para ela e agendar a exclusão da chave anterior",
+    "Excluir a chave antiga torna ilegíveis os dados que ela protegia."
+   ],
+   [
+    "Trocar para as chaves gerenciadas pela AWS, que fazem a rotação do material sem configuração",
+    "A rotação dessas chaves é anual e não pode ser ajustada para 180 dias."
+   ],
+   [
+    "Importar material próprio a cada 180 dias e apagar o material anterior logo depois",
+    "Apagar qualquer material torna a chave inutilizável, e a chave atual não usa origem externa."
+   ]
+  ],
+  "resolver": "O período de rotação automática é configurável em chaves simétricas com material do KMS. Rotação não recriptografa dados nem muda o ARN.",
+  "executar": [
+   "Execute `aws kms enable-key-rotation --key-id <id> --rotation-period-in-days 180`.",
+   "Confira com `aws kms get-key-rotation-status`.",
+   "Limite o período permitido com a condição `kms:RotationPeriodInDays` em uma SCP.",
+   "Use `aws kms list-key-rotations` como evidência para a auditoria."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Um contrato exige que o cliente gere o material da chave no próprio data center, mantenha uma cópia e consiga tornar os dados na AWS ilegíveis em minutos, sem período de espera. Os dados ficam em serviços integrados ao AWS KMS. A equipe não quer operar HSMs na AWS nem um proxy. O que recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma chave do KMS com origem externa, importando o material gerado pelo cliente",
+    "O cliente guarda a cópia, e apagar o material importado torna a chave inutilizável de imediato."
+   ],
+   [
+    "Uma chave do KMS com material gerado pela AWS e exclusão agendada com o menor prazo permitido",
+    "A exclusão tem espera mínima de sete dias, e o cliente não teria gerado o material."
+   ],
+   [
+    "Uma chave em um repositório do CloudHSM, com material criado no cluster e usuários controlados pelo cliente",
+    "Exige operar o cluster de HSMs, e o material nasce dentro dele, não no data center."
+   ],
+   [
+    "Uma chave em um repositório externo do KMS, ligada ao gerenciador do data center por um proxy",
+    "Atende ao controle, mas exige operar o proxy que a equipe recusou."
+   ]
+  ],
+  "resolver": "Três pistas: material gerado fora, cópia com o cliente e eliminação imediata. É a importação de material, conhecida como BYOK.",
+  "executar": [
+   "Crie a chave com `aws kms create-key --origin EXTERNAL`.",
+   "Baixe a chave pública de encapsulamento com `get-parameters-for-import`.",
+   "Encapsule o material no data center e envie com `import-key-material`.",
+   "Ensaie `delete-imported-key-material` e a reimportação em ambiente de teste."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Uma empresa usa certificados públicos do ACM no CloudFront e nos balanceadores. Agora precisa de um certificado publicamente confiável para servidores nginx em seu data center, e quer manter emissão e renovação centralizadas no ACM. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Solicitar um certificado público com a exportação habilitada e automatizar sua instalação a cada renovação",
+    "O ACM renova o certificado, e a empresa cuida de levar a nova versão aos servidores."
+   ],
+   [
+    "Exportar o certificado já em uso no CloudFront, com a chave privada, e instalá-lo nos servidores",
+    "Um certificado público emitido sem a opção de exportação não permite obter a chave privada."
+   ],
+   [
+    "Emitir um certificado pela AWS Private CA e instalá-lo nos servidores do data center",
+    "Navegadores de clientes não confiam em uma autoridade privada."
+   ],
+   [
+    "Associar o certificado do ACM aos servidores registrando-os como nós híbridos do Systems Manager",
+    "O registro no Systems Manager não instala certificados do ACM em servidores."
+   ]
+  ],
+  "resolver": "A exportação precisa ser escolhida na solicitação. O ACM renova, mas a instalação em servidores próprios é responsabilidade do cliente.",
+  "executar": [
+   "Solicite com `aws acm request-certificate --options Export=ENABLED --validation-method DNS`.",
+   "Exporte com `aws acm export-certificate`, protegendo a chave com senha.",
+   "Crie uma regra do EventBridge para o evento de certificado renovado.",
+   "Acione a instalação e recarregue o nginx com `nginx -s reload`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Quarenta contas de uma organização precisam de certificados TLS internos para comunicação entre serviços. A segurança quer uma única hierarquia de confiança, proteção máxima para a raiz e que as equipes emitam certificados pelo ACM em suas próprias contas, sem pagar por uma autoridade em cada uma. O que desenhar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma raiz isolada na AWS Private CA e uma autoridade subordinada compartilhada pelo AWS RAM",
+    "A raiz só assina a subordinada, e as contas emitem pelo ACM usando a autoridade compartilhada."
+   ],
+   [
+    "Uma autoridade raiz em cada conta, com os certificados raiz distribuídos aos servidores por StackSets",
+    "Multiplica custo e pontos de confiança, em vez de uma hierarquia única."
+   ],
+   [
+    "Uma autoridade raiz compartilhada com todas as contas, que emite diretamente os certificados dos serviços",
+    "Expõe a raiz ao uso diário; o recomendado é que ela só assine autoridades subordinadas."
+   ],
+   [
+    "Certificados públicos do ACM solicitados por conta para nomes de domínio internos não registrados",
+    "O ACM não emite certificado público para domínios que não podem ser validados."
+   ]
+  ],
+  "resolver": "Raiz isolada mais subordinada emissora é o padrão de hierarquia. O compartilhamento pelo RAM evita uma autoridade por conta.",
+  "executar": [
+   "Crie a raiz em uma conta dedicada, com acesso restrito.",
+   "Crie a subordinada e assine o certificado dela com a raiz.",
+   "Compartilhe a subordinada com a organização em AWS RAM, Resource shares.",
+   "Nas contas, solicite com `aws acm request-certificate --certificate-authority-arn <arn>`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "O site de uma empresa ficou fora do ar porque um certificado do ACM expirou no Application Load Balancer. A validação usava mensagens enviadas a uma caixa de e-mail que ninguém lê. O DNS está no Amazon Route 53. Como evitar que isso se repita com o menor esforço contínuo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar validação por DNS e manter o registro CNAME na zona",
+    "Enquanto o CNAME existir e o certificado estiver em uso, o ACM renova sozinho."
+   ],
+   [
+    "Importar no ACM um certificado comprado de outra autoridade, com prazo de validade maior",
+    "O ACM não renova certificados importados, então o risco continua."
+   ],
+   [
+    "Criar um alarme sobre `DaysToExpiry` e aprovar o e-mail quando ele disparar",
+    "Avisa do problema, mas mantém a dependência de uma ação manual."
+   ],
+   [
+    "Encaminhar as mensagens de validação para a lista de distribuição da equipe de plantão",
+    "Continua dependendo de alguém clicar no link a tempo."
+   ]
+  ],
+  "resolver": "A causa é a renovação dependente de aprovação humana. A validação por DNS é permanente e, com o Route 53, o registro é criado em um clique.",
+  "executar": [
+   "Solicite um novo certificado com validação por DNS.",
+   "No ACM, escolha Create records in Route 53.",
+   "Troque o certificado no ouvinte 443 do balanceador.",
+   "Mantenha um alarme de `DaysToExpiry` como segunda proteção."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Uma processadora de pagamentos recebe conexões TLS em servidores próprios no EC2. A norma determina que o tráfego só seja decifrado nesses servidores e que nenhum componente intermediário tenha a chave privada. É preciso distribuir a carga entre três zonas. Qual configuração atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um Network Load Balancer com ouvinte TCP na porta 443",
+    "O tráfego passa cifrado até os servidores, que são os únicos com a chave privada."
+   ],
+   [
+    "Um Application Load Balancer com ouvinte HTTPS e grupo de destino também em HTTPS",
+    "O ALB decifra e cifra de novo, portanto precisa do certificado e vê o conteúdo."
+   ],
+   [
+    "Um Network Load Balancer com ouvinte TLS e certificado do ACM, encaminhando em TLS aos servidores",
+    "O ouvinte TLS encerra a conexão no balanceador, que decifra o tráfego."
+   ],
+   [
+    "Uma distribuição do CloudFront com política de protocolo somente HTTPS até a origem",
+    "O CloudFront encerra o TLS na borda e abre outra conexão com a origem."
+   ]
+  ],
+  "resolver": "Decifrar só no destino é passagem direta de TLS. Isso exige balanceamento na camada 4, com ouvinte TCP, e não TLS.",
+  "executar": [
+   "Crie um NLB em três sub-redes e um ouvinte TCP 443.",
+   "Crie o grupo de destino TCP 443 com os servidores.",
+   "Configure a verificação de integridade em TCP ou HTTPS.",
+   "Confirme com `openssl s_client -connect <nlb>:443` que o certificado apresentado é o do servidor."
+  ]
+ }
+]

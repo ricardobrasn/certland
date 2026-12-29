@@ -1,0 +1,875 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa publica uma loja virtual no Azure e teme que um volume enorme de tráfego malicioso esgote os recursos e tire o site do ar. Qual serviço foi criado para esse tipo de ameaça?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Azure DDoS Protection",
+    "Certa: detecta e mitiga ataques distribuídos de negação de serviço contra recursos com IP público."
+   ],
+   [
+    "Azure Bastion",
+    "Fornece acesso administrativo por RDP e SSH às máquinas virtuais; não absorve inundações de tráfego."
+   ],
+   [
+    "Azure Key Vault",
+    "Guarda segredos, chaves e certificados; não atua sobre o tráfego de rede."
+   ],
+   [
+    "Microsoft Defender for Identity",
+    "Detecta ataques contra identidades, como o Active Directory; não trata ataques volumétricos."
+   ]
+  ],
+  "resolver": "Tráfego em massa para derrubar o serviço é a definição de ataque de negação de serviço distribuído, o alvo do DDoS Protection.",
+  "executar": [
+   "No portal do Azure, pesquise por DDoS protection plans.",
+   "Abra Criar e observe que o plano é associado a redes virtuais.",
+   "Leia a visão geral em learn.microsoft.com/azure/ddos-protection."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe quer proteção DDoS aprimorada com acesso à equipe de resposta rápida da Microsoft durante um ataque e crédito pelos custos de escalabilidade causados por ele. Qual opção atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "DDoS Network Protection",
+    "Certa: é a camada que inclui resposta rápida a DDoS e proteção de custos."
+   ],
+   [
+    "DDoS IP Protection",
+    "Tem a mesma mitigação automática, mas não inclui resposta rápida nem proteção de custos."
+   ],
+   [
+    "Proteção de infraestrutura gratuita do Azure",
+    "Defende a plataforma como um todo, sem suporte especializado nem crédito de custos."
+   ],
+   [
+    "Azure Firewall Basic",
+    "É um firewall de rede gerenciado e não oferece benefícios de suporte ou crédito por ataques DDoS."
+   ]
+  ],
+  "resolver": "As duas camadas pagas mitigam ataques; o que diferencia a Network Protection são os benefícios extras, como resposta rápida, proteção de custos e desconto no WAF.",
+  "executar": [
+   "Consulte a tabela em learn.microsoft.com/azure/ddos-protection/ddos-protection-sku-comparison.",
+   "Crie um plano de teste: `az network ddos-protection create --resource-group GRUPO --name PLANO`.",
+   "Exclua o plano ao terminar, pois ele é cobrado: `az network ddos-protection delete --resource-group GRUPO --name PLANO`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma pequena empresa tem apenas dois endereços IP públicos no Azure e quer mitigação DDoS ajustada a eles, pagando por endereço protegido. Qual camada é a mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "DDoS IP Protection",
+    "Certa: o preço é por IP protegido, o que favorece ambientes com poucos endereços."
+   ],
+   [
+    "DDoS Network Protection",
+    "O preço cobre um pacote de até 100 IPs, o que tende a ser caro para só dois."
+   ],
+   [
+    "Azure Firewall Premium",
+    "Inspeciona tráfego com recursos avançados, mas não é uma camada do DDoS Protection."
+   ],
+   [
+    "Azure Front Door Standard",
+    "É uma rede de entrega de aplicações, não uma cobrança de proteção DDoS por IP."
+   ]
+  ],
+  "resolver": "Poucos IPs e cobrança por endereço apontam para a IP Protection.",
+  "executar": [
+   "No portal do Azure, abra um endereço IP público.",
+   "Em Visão geral, localize a seção de proteção contra DDoS e veja a opção IP.",
+   "Compare os preços em azure.microsoft.com/pricing/details/ddos-protection."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa não contratou nenhum plano de DDoS Protection. O que se pode afirmar sobre a proteção de seus serviços do Azure com IP público?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Há proteção de infraestrutura básica, sem custo e sem configuração",
+    "Certa: a plataforma protege todos os serviços com IP público automaticamente."
+   ],
+   [
+    "Não há nenhuma proteção até que um plano pago seja ativado",
+    "A proteção de infraestrutura existe mesmo sem contratação."
+   ],
+   [
+    "Há a mesma telemetria e os mesmos relatórios das camadas pagas",
+    "Métricas, alertas e relatórios de mitigação são recursos das camadas pagas."
+   ],
+   [
+    "Há proteção somente se um grupo de segurança de rede for criado antes",
+    "A proteção de infraestrutura não depende de NSG nem de outra ação do cliente."
+   ]
+  ],
+  "resolver": "O Azure protege a própria infraestrutura para todos os clientes; as camadas pagas acrescentam ajuste, visibilidade e suporte.",
+  "executar": [
+   "Leia a nota sobre infrastructure protection na comparação de camadas do DDoS Protection.",
+   "No portal, veja em um IP público qual é o status da proteção DDoS."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Contra quais camadas do modelo OSI a mitigação automática do Azure DDoS Protection atua principalmente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Camadas 3 e 4, de rede e transporte",
+    "Certa: o serviço mitiga ataques volumétricos e de protocolo nessas camadas."
+   ],
+   [
+    "Camadas 1 e 2, física e de enlace",
+    "Essas camadas são responsabilidade do datacenter da Microsoft, não deste serviço."
+   ],
+   [
+    "Camadas 5 e 6, de sessão e apresentação",
+    "O serviço não é descrito como proteção dessas camadas."
+   ],
+   [
+    "Somente a camada 7, de aplicação",
+    "Ataques à camada de aplicação são tratados pelo Web Application Firewall."
+   ]
+  ],
+  "resolver": "DDoS Protection cuida de rede e transporte; para a camada de aplicação, combine com um WAF.",
+  "executar": [
+   "Leia sobre os tipos de ataque em learn.microsoft.com/azure/ddos-protection/types-of-attacks.",
+   "Compare com a visão geral do Azure Web Application Firewall."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um site precisa de defesa tanto contra inundações volumétricas de rede quanto contra inundações de requisições HTTP. Quais dois serviços, combinados, formam essa defesa em camadas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Azure DDoS Protection",
+    "Certa: mitiga ataques volumétricos e de protocolo nas camadas 3 e 4."
+   ],
+   [
+    "Azure Web Application Firewall",
+    "Certa: filtra e limita requisições HTTP maliciosas na camada 7."
+   ],
+   [
+    "Azure Key Vault",
+    "Protege segredos e chaves, sem relação com inundações de tráfego."
+   ],
+   [
+    "Azure Bastion",
+    "Protege o acesso administrativo a máquinas virtuais, não o tráfego público do site."
+   ],
+   [
+    "Microsoft Defender for Cloud Apps",
+    "Dá visibilidade e controle sobre aplicativos SaaS usados pela organização."
+   ]
+  ],
+  "resolver": "Cada ameaça está em uma camada: rede e transporte com o DDoS Protection, aplicação com o WAF.",
+  "executar": [
+   "Leia a página de arquiteturas de referência do DDoS Protection.",
+   "Observe o desenho com Application Gateway e WAF em uma rede virtual protegida."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Como o Azure DDoS Protection consegue distinguir um pico anormal do tráfego habitual de uma aplicação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aprende o perfil do tráfego e ajusta os limites de mitigação",
+    "Certa: o ajuste adaptativo usa o padrão de cada IP protegido para definir as políticas."
+   ],
+   [
+    "Pede ao administrador que aprove cada conexão recebida",
+    "A detecção é contínua e a mitigação é automática, sem aprovação por conexão."
+   ],
+   [
+    "Bloqueia todo o tráfego que venha de fora do país do recurso",
+    "O serviço não funciona por bloqueio geográfico."
+   ],
+   [
+    "Exige que cada cliente instale um agente de identificação",
+    "Nenhum agente é instalado nos dispositivos dos visitantes."
+   ]
+  ],
+  "resolver": "Monitoramento sempre ativo e ajuste ao perfil da aplicação permitem mitigar o anormal sem barrar o uso legítimo.",
+  "executar": [
+   "No portal, abra Monitor > Métricas e selecione um IP público protegido.",
+   "Adicione a métrica Under DDoS attack or not.",
+   "Crie um alerta sobre essa métrica."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Duas VMs ficam em sub-redes diferentes da mesma rede virtual do Azure, sem nenhuma regra ou rota criada pela equipe. O que acontece com o tráfego entre elas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "É permitido, pois o Azure roteia entre sub-redes por padrão",
+    "As rotas de sistema ligam as sub-redes da mesma rede virtual; para restringir, é preciso criar regras, por exemplo, em um NSG."
+   ],
+   [
+    "É bloqueado, até que as sub-redes sejam emparelhadas",
+    "O emparelhamento liga redes virtuais diferentes, não sub-redes da mesma rede."
+   ],
+   [
+    "É bloqueado, até que cada VM receba um IP público",
+    "A comunicação interna usa os IPs privados das VMs."
+   ],
+   [
+    "É permitido, mas sempre passa antes pela internet",
+    "O tráfego segue dentro da própria rede virtual."
+   ]
+  ],
+  "resolver": "Criar sub-redes não isola nada por si só: o Azure já cria rotas entre elas. A segmentação só acontece quando se aplicam regras de tráfego.",
+  "executar": [
+   "Leia learn.microsoft.com/azure/virtual-network/virtual-networks-udr-overview.",
+   "No portal, abra a interface de rede de uma VM em execução e escolha Rotas efetivas.",
+   "Localize a rota com o próximo salto Rede virtual."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa com várias redes virtuais quer um ponto central, gerenciado e com estado, para filtrar o tráfego entre elas e a internet. Qual serviço deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Azure Firewall",
+    "Certa: é um firewall de rede gerenciado, com estado, que centraliza políticas para várias redes."
+   ],
+   [
+    "Azure Bastion",
+    "Serve para acessar máquinas virtuais por RDP ou SSH, não para filtrar o tráfego geral."
+   ],
+   [
+    "Grupo de segurança de rede",
+    "Filtra em sub-redes e interfaces, de forma distribuída, sem ser um ponto central gerenciado."
+   ],
+   [
+    "Azure Web Application Firewall",
+    "Protege aplicações web de ataques HTTP; não é o filtro geral de todas as redes."
+   ]
+  ],
+  "resolver": "Ponto central para várias redes, gerenciado e com estado são as características do Azure Firewall.",
+  "executar": [
+   "No portal, pesquise por Firewalls e veja o assistente de criação.",
+   "Note a exigência da sub-rede chamada AzureFirewallSubnet.",
+   "Leia o tutorial de topologia hub-spoke com o Azure Firewall."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um banco precisa inspecionar o conteúdo de conexões TLS de saída e usar um sistema de detecção e prevenção de intrusões gerenciado. Qual SKU do Azure Firewall atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Premium",
+    "Certa: só este SKU traz inspeção TLS e IDPS."
+   ],
+   [
+    "Standard",
+    "Tem inteligência contra ameaças e categorias da web, mas não IDPS nem inspeção TLS."
+   ],
+   [
+    "Basic",
+    "Voltado a ambientes pequenos, com recursos reduzidos e sem IDPS."
+   ],
+   [
+    "Developer",
+    "Não é um SKU do Azure Firewall; é o nome de um SKU do Azure Bastion."
+   ]
+  ],
+  "resolver": "Inspeção TLS e IDPS são os marcadores do Premium.",
+  "executar": [
+   "Abra learn.microsoft.com/azure/firewall/choose-firewall-sku e localize a linha IDPS.",
+   "No portal, crie uma política de firewall Premium e veja as abas Inspeção TLS e IDPS."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma pequena empresa precisa de um firewall gerenciado simples, com tráfego sempre abaixo de 200 Mbps e o menor custo entre os SKUs. O que escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Azure Firewall Basic",
+    "Certa: é o SKU de menor custo e atende até 250 Mbps."
+   ],
+   [
+    "Azure Firewall Standard",
+    "Atende, mas é dimensionado para até 30 Gbps e custa mais."
+   ],
+   [
+    "Azure Firewall Premium",
+    "Traz proteção avançada que não foi pedida e tem o custo mais alto."
+   ],
+   [
+    "Azure DDoS Network Protection",
+    "Não é um firewall; mitiga ataques de negação de serviço."
+   ]
+  ],
+  "resolver": "Baixo tráfego e menor custo indicam o menor SKU que atende ao requisito.",
+  "executar": [
+   "Compare os SKUs na página choose-firewall-sku.",
+   "Estime o custo em azure.microsoft.com/pricing/calculator."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O administrador quer que o Azure Firewall alerte e bloqueie automaticamente tráfego de e para endereços IP e domínios sabidamente maliciosos. Qual recurso deve ativar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Filtragem baseada em inteligência contra ameaças",
+    "Certa: usa o feed da Microsoft de IPs e domínios maliciosos para alertar ou negar."
+   ],
+   [
+    "Tradução de endereço de rede de destino (DNAT)",
+    "Encaminha conexões de entrada para recursos internos; não avalia reputação."
+   ],
+   [
+    "Proxy DNS com servidores DNS personalizados pela empresa",
+    "Trata a resolução de nomes, não a reputação do destino."
+   ],
+   [
+    "Marcas de serviço em regras de rede",
+    "Agrupam intervalos de IP de serviços do Azure para facilitar regras."
+   ]
+  ],
+  "resolver": "Reputação conhecida de IPs e domínios vem da inteligência contra ameaças da Microsoft.",
+  "executar": [
+   "Abra a política do Azure Firewall no portal.",
+   "Entre em Inteligência contra ameaças.",
+   "Escolha o modo Alertar e negar."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Servidores em uma rede privada só podem acessar na internet o endereço `updates.contoso.com` por HTTPS. Que tipo de regra do Azure Firewall expressa isso de forma direta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Regra de aplicativo com FQDN",
+    "Certa: regras de aplicativo filtram HTTP e HTTPS pelo nome de domínio totalmente qualificado."
+   ],
+   [
+    "Regra DNAT",
+    "Publica serviços internos traduzindo o destino de conexões de entrada."
+   ],
+   [
+    "Regra de grupo de segurança de rede",
+    "NSGs filtram por IP, porta, protocolo e marca de serviço, não por nome de domínio."
+   ],
+   [
+    "Regra de escalonamento automático",
+    "Ajusta capacidade de computação e não controla destinos de rede."
+   ]
+  ],
+  "resolver": "Filtrar saída por nome de domínio é o papel da regra de aplicativo.",
+  "executar": [
+   "Na política de firewall, abra Regras de aplicativo.",
+   "Adicione uma coleção com protocolo `https:443` e o FQDN de destino.",
+   "Teste o acesso a partir de uma VM cuja rota padrão aponta para o firewall."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas afirmações descrevem corretamente o Azure Firewall? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Tem alta disponibilidade integrada, sem balanceador extra",
+    "Certa: a alta disponibilidade já faz parte do serviço."
+   ],
+   [
+    "Mantém o estado das conexões ao aplicar as regras",
+    "Certa: é um firewall com estado, que reconhece o tráfego de resposta."
+   ],
+   [
+    "Precisa ser instalado e atualizado pelo cliente em uma VM",
+    "É um serviço gerenciado; a Microsoft mantém a infraestrutura."
+   ],
+   [
+    "Filtra apenas a entrada, nunca o tráfego de saída",
+    "Controla entrada, saída e tráfego entre redes."
+   ],
+   [
+    "Substitui o cofre de chaves para guardar segredos",
+    "Armazenar segredos é papel do Azure Key Vault."
+   ]
+  ],
+  "resolver": "Pense em serviço de nuvem gerenciado: disponível por padrão, escalável e com estado.",
+  "executar": [
+   "Leia os recursos por SKU em learn.microsoft.com/azure/firewall/features-by-sku.",
+   "Liste os que existem já no Basic."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma VM sem IP público acessa a internet passando pelo Azure Firewall, e o destino vê o IP público do firewall. Qual função explica isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "SNAT, que traduz o endereço de origem",
+    "Certa: o IP privado de origem é trocado pelo IP público do firewall."
+   ],
+   [
+    "DNAT, que traduz o endereço de destino",
+    "É usada para tráfego de entrada publicado por meio do firewall."
+   ],
+   [
+    "Emparelhamento de redes virtuais",
+    "Conecta redes virtuais entre si e não altera endereços de origem."
+   ],
+   [
+    "Inspeção TLS",
+    "Descriptografa conexões para análise e não é o que muda o IP visto pelo destino."
+   ]
+  ],
+  "resolver": "Saída para a internet com origem mascarada é tradução de endereço de origem.",
+  "executar": [
+   "De uma VM atrás do firewall, rode `curl https://ifconfig.me`.",
+   "Compare o resultado com o IP público do Azure Firewall."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma organização tem dezenas de Azure Firewalls em várias regiões e assinaturas e quer administrar as políticas em um só lugar. Qual serviço ajuda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Azure Firewall Manager",
+    "Certa: centraliza políticas e rotas de segurança de vários firewalls."
+   ],
+   [
+    "Azure Policy",
+    "Avalia conformidade de recursos do Azure, mas não é o console de regras dos firewalls."
+   ],
+   [
+    "Microsoft Intune",
+    "Gerencia dispositivos e aplicativos, não firewalls de rede do Azure."
+   ],
+   [
+    "Azure Network Watcher",
+    "Diagnostica e monitora a rede; não administra políticas de firewall."
+   ]
+  ],
+  "resolver": "Gestão central de políticas para muitos firewalls é o propósito do Firewall Manager.",
+  "executar": [
+   "No portal, pesquise por Firewall Manager.",
+   "Abra Políticas do Azure Firewall e veja a associação a redes e hubs."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um portal de clientes sofre tentativas de injeção de SQL e de script entre sites (XSS). Qual serviço do Azure protege de forma centralizada contra essas explorações?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Azure Web Application Firewall",
+    "Certa: inspeciona requisições HTTP e bloqueia explorações comuns de aplicações web."
+   ],
+   [
+    "Grupo de segurança de rede",
+    "Filtra por IP, porta e protocolo e não entende o conteúdo das requisições."
+   ],
+   [
+    "Azure DDoS IP Protection",
+    "Mitiga ataques volumétricos de rede e transporte, não injeção de código."
+   ],
+   [
+    "Azure Bastion",
+    "Protege sessões administrativas de VMs, não os formulários de um site."
+   ]
+  ],
+  "resolver": "SQL injection e XSS são ataques à camada de aplicação, tratados por um WAF.",
+  "executar": [
+   "No portal, pesquise por Web Application Firewall policies.",
+   "Abra Regras gerenciadas e localize os grupos SQLI e XSS."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Em quais dois serviços do Azure é possível implantar o Web Application Firewall? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Azure Application Gateway",
+    "Certa: é o ponto de entrada regional para aplicações web com suporte a WAF."
+   ],
+   [
+    "Azure Front Door",
+    "Certa: aplica o WAF na borda global da rede da Microsoft."
+   ],
+   [
+    "Azure VPN Gateway",
+    "Cria túneis criptografados e não oferece WAF."
+   ],
+   [
+    "Azure Load Balancer",
+    "Opera na camada 4 e não inspeciona requisições HTTP."
+   ],
+   [
+    "Azure Key Vault",
+    "Armazena segredos, chaves e certificados."
+   ]
+  ],
+  "resolver": "O WAF depende de um serviço que entenda HTTP: Application Gateway ou Front Door.",
+  "executar": [
+   "Leia a seção Supported services em learn.microsoft.com/azure/web-application-firewall/overview.",
+   "No portal, crie uma política de WAF e veja a lista Política para."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Antes de bloquear tráfego, a equipe quer que o WAF apenas registre o que seria considerado ataque, para avaliar falsos positivos. Qual modo deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Detecção",
+    "Certa: registra as correspondências com as regras sem bloquear as requisições."
+   ],
+   [
+    "Prevenção",
+    "Bloqueia as requisições que as regras consideram maliciosas."
+   ],
+   [
+    "Quarentena",
+    "É conceito usado para e-mails e arquivos, não um modo do WAF."
+   ],
+   [
+    "Contenção",
+    "É ação aplicada a dispositivos ou usuários no Defender, não um modo do WAF."
+   ]
+  ],
+  "resolver": "Só registrar significa detecção; bloquear significa prevenção.",
+  "executar": [
+   "Abra a política de WAF no portal.",
+   "Na Visão geral, veja o botão para alternar entre Detecção e Prevenção.",
+   "Analise os logs antes de mudar para Prevenção."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Por que uma empresa com quinze aplicações web se beneficia de um WAF central em vez de corrigir cada código separadamente contra uma nova vulnerabilidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra aplicada em um ponto protege todas mais rápido",
+    "Certa: o WAF permite reagir de forma central enquanto o código é corrigido."
+   ],
+   [
+    "O WAF corrige sozinho o código-fonte de cada aplicação",
+    "O WAF filtra requisições; não altera o código."
+   ],
+   [
+    "As aplicações deixam de precisar de autenticação de usuários",
+    "O WAF não substitui o controle de identidade e acesso."
+   ],
+   [
+    "O WAF elimina a necessidade de usar HTTPS nos sites",
+    "A criptografia em trânsito continua necessária."
+   ]
+  ],
+  "resolver": "A vantagem é a centralização: uma mudança cobre todos os sites por trás do WAF.",
+  "executar": [
+   "Leia a seção de introdução da visão geral do Azure WAF.",
+   "Associe uma mesma política a mais de um ouvinte em um ambiente de teste."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma aplicação deve recusar requisições vindas de um país específico, além das proteções padrão. Como fazer isso no Azure WAF?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma regra personalizada com correspondência geográfica",
+    "Certa: regras personalizadas aceitam condições como localização, IP e taxa."
+   ],
+   [
+    "Ativar o conjunto de regras gerenciadas padrão em modo de prevenção",
+    "As regras gerenciadas tratam padrões de ataque, não a escolha de um país."
+   ],
+   [
+    "Mudar a política para o modo de detecção",
+    "O modo de detecção só registra e não recusa requisições."
+   ],
+   [
+    "Habilitar a exclusão reversível na política",
+    "Exclusão reversível é recurso do Key Vault, não do WAF."
+   ]
+  ],
+  "resolver": "Exigência específica do negócio pede regra personalizada; ataques conhecidos ficam com as regras gerenciadas.",
+  "executar": [
+   "Na política de WAF, abra Regras personalizadas.",
+   "Adicione uma condição do tipo Localização geográfica.",
+   "Defina a ação Negar tráfego."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O que são as regras gerenciadas do Azure WAF?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conjuntos mantidos pela Microsoft contra ataques web comuns",
+    "Certa: cobrem ameaças como injeção de SQL e XSS e são atualizados pelo fornecedor."
+   ],
+   [
+    "Regras de porta e protocolo criadas para cada sub-rede",
+    "Isso descreve regras de grupos de segurança de rede."
+   ],
+   [
+    "Políticas que definem quem pode administrar a assinatura",
+    "Isso é controle de acesso baseado em função, não WAF."
+   ],
+   [
+    "Modelos que classificam documentos com dados pessoais e financeiros",
+    "Isso é classificação de dados do Microsoft Purview."
+   ]
+  ],
+  "resolver": "Gerenciada quer dizer que o fornecedor escreve e atualiza a regra; o cliente ativa e ajusta.",
+  "executar": [
+   "Na política de WAF, abra Regras gerenciadas.",
+   "Veja o conjunto padrão e o conjunto de proteção contra bots.",
+   "Observe que cada regra pode ser desabilitada."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um cliente quer reduzir o tráfego de robôs maliciosos em sua aplicação publicada pelo Azure Front Door Premium. Qual recurso deve habilitar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conjunto de regras de proteção contra bots do WAF",
+    "Certa: classifica bots e permite bloquear os maliciosos."
+   ],
+   [
+    "Links Seguros do Defender para Office 365",
+    "Verificam URLs em mensagens e documentos, não visitantes de um site."
+   ],
+   [
+    "Sensor do Defender para Identidade",
+    "Monitora controladores de domínio e serviços de identidade."
+   ],
+   [
+    "Acesso just-in-time às VMs",
+    "Reduz a exposição de portas de gerenciamento de máquinas virtuais."
+   ]
+  ],
+  "resolver": "Bots acessam por HTTP, portanto o controle fica no WAF.",
+  "executar": [
+   "Abra a política de WAF associada ao Front Door.",
+   "Em Regras gerenciadas, adicione o conjunto Bot Manager.",
+   "Acompanhe os resultados nos logs do WAF."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais são dois benefícios de segurança de dividir uma rede no Azure em segmentos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Limitar o movimento lateral após uma invasão",
+    "Certa: o isolamento reduz o alcance de quem comprometeu um segmento."
+   ],
+   [
+    "Aplicar regras de tráfego próprias a cada segmento",
+    "Certa: cada carga recebe só as permissões de rede de que precisa."
+   ],
+   [
+    "Dispensar o uso de autenticação entre os sistemas",
+    "A segmentação complementa a autenticação e não a substitui."
+   ],
+   [
+    "Garantir a criptografia dos dados em repouso nos discos",
+    "A criptografia em repouso é configurada no armazenamento, não pela divisão da rede."
+   ],
+   [
+    "Aumentar automaticamente a capacidade das máquinas",
+    "A capacidade depende de tamanho e escala das VMs."
+   ]
+  ],
+  "resolver": "Segmentar contém o dano e permite controle específico, em linha com o princípio de presumir a violação do Zero Trust.",
+  "executar": [
+   "Leia sobre segmentação em learn.microsoft.com/azure/well-architected/security/segmentation.",
+   "Desenhe uma rede com sub-redes para web, aplicação e dados."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Por padrão, duas redes virtuais do Azure recém-criadas na mesma assinatura conseguem trocar tráfego privado entre si?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não, até que sejam conectadas, por exemplo, por emparelhamento",
+    "Certa: cada rede virtual é um limite isolado por padrão."
+   ],
+   [
+    "Sim, porque estão na mesma assinatura",
+    "A assinatura não cria conectividade de rede entre redes virtuais."
+   ],
+   [
+    "Sim, desde que estejam na mesma região",
+    "Estar na mesma região também não conecta as redes."
+   ],
+   [
+    "Não, e não há nenhum recurso que permita conectá-las de forma privada",
+    "Emparelhamento e gateways de VPN permitem a conexão."
+   ]
+  ],
+  "resolver": "Isolamento é o comportamento padrão; a comunicação exige uma ação explícita.",
+  "executar": [
+   "Crie a primeira rede: `az network vnet create --resource-group GRUPO --name REDE1 --address-prefix 10.1.0.0/16`.",
+   "Crie a segunda com outro intervalo, pois redes emparelhadas não podem ter endereços sobrepostos: `az network vnet create --resource-group GRUPO --name REDE2 --address-prefix 10.2.0.0/16`.",
+   "Abra Emparelhamentos na rede e veja que a lista está vazia.",
+   "Crie o emparelhamento nos dois sentidos e teste a comunicação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma aplicação de três camadas fica em uma única rede virtual. Qual combinação permite que só a camada de aplicação alcance o banco de dados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sub-redes separadas com grupos de segurança de rede",
+    "Certa: as sub-redes separam as camadas e os NSGs filtram o tráfego entre elas."
+   ],
+   [
+    "Uma única sub-rede com um nome para cada servidor",
+    "Nomes não restringem tráfego, e a sub-rede única não separa as camadas."
+   ],
+   [
+    "Um cofre de chaves para cada camada",
+    "Cofres controlam o acesso a segredos, não o tráfego de rede."
+   ],
+   [
+    "Azure DDoS Protection na rede virtual",
+    "Mitiga ataques externos e não controla a comunicação entre camadas."
+   ]
+  ],
+  "resolver": "Dentro de uma rede virtual, sub-redes segmentam e NSGs filtram.",
+  "executar": [
+   "Crie sub-redes web, app e dados na rede virtual.",
+   "Associe um NSG à sub-rede de dados.",
+   "Permita a porta do banco só a partir da sub-rede app e negue o restante."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Na topologia hub-spoke, por que é comum colocar o Azure Firewall na rede hub?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Para inspecionar em um só ponto o tráfego das redes spoke",
+    "Certa: o hub concentra serviços compartilhados, como o firewall."
+   ],
+   [
+    "Porque redes spoke não aceitam máquinas virtuais",
+    "As redes spoke são justamente onde ficam as cargas de trabalho."
+   ],
+   [
+    "Para que as redes spoke deixem de precisar de sub-redes",
+    "Toda rede com recursos continua usando sub-redes."
+   ],
+   [
+    "Porque o emparelhamento só funciona se houver um firewall no hub",
+    "O emparelhamento não exige um firewall."
+   ]
+  ],
+  "resolver": "O hub hospeda serviços comuns e os spokes isolam as cargas; o firewall central controla a passagem.",
+  "executar": [
+   "Leia a arquitetura hub-spoke no Azure Architecture Center.",
+   "Identifique no desenho o firewall, os emparelhamentos e as rotas."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A rede A está emparelhada com a rede B, e B está emparelhada com C. Sem outra configuração, o que ocorre entre A e C?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não se comunicam, pois o emparelhamento não é transitivo",
+    "Certa: cada par de redes precisa do próprio emparelhamento ou de roteamento por um hub."
+   ],
+   [
+    "Comunicam-se, pois B repassa automaticamente o tráfego entre elas",
+    "O repasse exige configuração adicional, como rotas e um dispositivo de rede."
+   ],
+   [
+    "Comunicam-se apenas pela porta 443",
+    "Não há exceção de porta para redes sem emparelhamento."
+   ],
+   [
+    "O emparelhamento entre A e B é desfeito",
+    "Os emparelhamentos existentes não são afetados."
+   ]
+  ],
+  "resolver": "Emparelhamento liga só as duas redes envolvidas, o que ajuda a manter o isolamento.",
+  "executar": [
+   "Leia a visão geral em learn.microsoft.com/azure/virtual-network/virtual-network-peering-overview.",
+   "Verifique com `az network vnet peering list --resource-group GRUPO --vnet-name REDE --output table`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A equipe quer agrupar servidores web de várias sub-redes e usar esse grupo nas regras de NSG, sem listar endereços IP. Qual recurso usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Grupos de segurança de aplicativo",
+    "Certa: agrupam interfaces de VMs por função para uso em regras de NSG."
+   ],
+   [
+    "Grupos de recursos",
+    "Organizam recursos para administração e não servem como origem ou destino em regras."
+   ],
+   [
+    "Grupos de gerenciamento",
+    "Organizam assinaturas para aplicar governança."
+   ],
+   [
+    "Grupos do Microsoft 365",
+    "Reúnem pessoas para colaboração, sem uso em regras de rede."
+   ]
+  ],
+  "resolver": "Regras por função de aplicação, sem IPs, são o propósito dos grupos de segurança de aplicativo (ASG).",
+  "executar": [
+   "Crie o grupo: `az network asg create --resource-group GRUPO --name asg-web`.",
+   "Associe a interface de rede da VM ao grupo.",
+   "Use o grupo como destino em uma regra do NSG."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Todo o tráfego de saída de uma sub-rede deve passar obrigatoriamente pelo Azure Firewall da rede hub. O que direciona esse tráfego até ele?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma tabela de rotas com rota definida pelo usuário",
+    "Certa: a rota padrão da sub-rede aponta para o IP privado do firewall como próximo salto."
+   ],
+   [
+    "Um grupo de segurança de rede com regra de saída",
+    "O NSG permite ou nega tráfego, mas não muda o próximo salto."
+   ],
+   [
+    "Um grupo de recursos compartilhado entre as duas redes",
+    "Grupos de recursos organizam a administração, sem efeito no roteamento."
+   ],
+   [
+    "Uma marca aplicada à máquina virtual de origem",
+    "Marcas são metadados e não alteram o caminho do tráfego."
+   ]
+  ],
+  "resolver": "Filtrar é diferente de rotear: para mudar o caminho, use uma rota definida pelo usuário (UDR).",
+  "executar": [
+   "Crie a tabela: `az network route-table create --resource-group GRUPO --name TABELA`.",
+   "Crie a rota: `az network route-table route create --resource-group GRUPO --route-table-name TABELA --name Saida --address-prefix 0.0.0.0/0 --next-hop-type VirtualAppliance --next-hop-ip-address IP_DO_FIREWALL`.",
+   "Associe a tabela à sub-rede."
+  ]
+ }
+]

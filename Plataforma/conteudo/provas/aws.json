@@ -1,0 +1,418 @@
+[
+ {
+  "id": "clf",
+  "codigo": "CLF-C02",
+  "nome": "Cloud Practitioner",
+  "fornecedor": "aws",
+  "nivel": "Fundamentos",
+  "questoes": 65,
+  "minutos": 90,
+  "corte": "700 de 1000",
+  "questoes_nota": "65 questões no total: 50 pontuadas e 15 não pontuadas.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Conceitos de nuvem",
+    "peso": 24
+   },
+   {
+    "nome": "Segurança e conformidade",
+    "peso": 30
+   },
+   {
+    "nome": "Tecnologia e serviços de nuvem",
+    "peso": 34
+   },
+   {
+    "nome": "Faturamento, preços e suporte",
+    "peso": 12
+   }
+  ]
+ },
+ {
+  "id": "aif",
+  "codigo": "AIF-C01",
+  "nome": "AI Practitioner",
+  "fornecedor": "aws",
+  "nivel": "Fundamentos",
+  "questoes": 65,
+  "minutos": 90,
+  "corte": "700 de 1000",
+  "questoes_nota": "65 questões no total: 50 pontuadas e 15 não pontuadas.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Fundamentos de IA e ML",
+    "peso": 20
+   },
+   {
+    "nome": "Fundamentos de IA generativa",
+    "peso": 24
+   },
+   {
+    "nome": "Aplicações de modelos de base",
+    "peso": 28
+   },
+   {
+    "nome": "Diretrizes para IA responsável",
+    "peso": 14
+   },
+   {
+    "nome": "Segurança, conformidade e governança de soluções de IA",
+    "peso": 14
+   }
+  ]
+ },
+ {
+  "id": "aib",
+  "codigo": "AIB-C01",
+  "nome": "AI Business Strategist",
+  "fornecedor": "aws",
+  "nivel": "Fundamentos",
+  "questoes": 85,
+  "minutos": 170,
+  "corte": "700 de 1000",
+  "questoes_nota": "Exame em BETA (inscrições abertas desde 1º/9/2026, aplicação desde 29/9/2026, em inglês e japonês): 85 questões e 170 minutos, conforme a página oficial da certificação. O guia do exame informa 130 minutos (a nota de rodapé sobre beta indica que os valores podem diferir na versão padrão) e não publica o número de questões da versão padrão. A AWS classifica esta certificação na categoria 'Business'; o nível 'Fundamentos' é uma aproximação.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-ai-business-strategist/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Fundamentos e letramento em IA",
+    "peso": 24
+   },
+   {
+    "nome": "Estratégia de IA e criação de valor para o negócio",
+    "peso": 28
+   },
+   {
+    "nome": "Governança de IA e liderança em IA responsável",
+    "peso": 24
+   },
+   {
+    "nome": "Prontidão do negócio, liderança e transformação com IA",
+    "peso": 24
+   }
+  ]
+ },
+ {
+  "id": "saa",
+  "codigo": "SAA-C03",
+  "nome": "Solutions Architect Associate",
+  "fornecedor": "aws",
+  "nivel": "Associado",
+  "questoes": 65,
+  "minutos": 130,
+  "corte": "720 de 1000",
+  "questoes_nota": "65 questões no total: 50 pontuadas e 15 não pontuadas.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Projetar arquiteturas seguras",
+    "peso": 30
+   },
+   {
+    "nome": "Projetar arquiteturas resilientes",
+    "peso": 26
+   },
+   {
+    "nome": "Projetar arquiteturas de alto desempenho",
+    "peso": 24
+   },
+   {
+    "nome": "Projetar arquiteturas otimizadas em custo",
+    "peso": 20
+   }
+  ]
+ },
+ {
+  "id": "dva",
+  "codigo": "DVA-C03",
+  "nome": "Developer Associate",
+  "fornecedor": "aws",
+  "nivel": "Associado",
+  "questoes": 65,
+  "minutos": 130,
+  "corte": "720 de 1000",
+  "questoes_nota": "65 questões no total: 50 pontuadas e 15 não pontuadas. O DVA-C03 substituiu o DVA-C02 (último dia do C02: 30/11/2026).",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-developer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Desenvolvimento com serviços da AWS",
+    "peso": 30
+   },
+   {
+    "nome": "Segurança",
+    "peso": 26
+   },
+   {
+    "nome": "Testes e implantação",
+    "peso": 22
+   },
+   {
+    "nome": "Solução de problemas e otimização",
+    "peso": 22
+   }
+  ]
+ },
+ {
+  "id": "soa",
+  "codigo": "SOA-C03",
+  "nome": "CloudOps Engineer Associate",
+  "fornecedor": "aws",
+  "nivel": "Associado",
+  "questoes": 65,
+  "minutos": 130,
+  "corte": "720 de 1000",
+  "questoes_nota": "65 questões no total: 50 pontuadas e 15 não pontuadas. Antigo SysOps Administrator Associate.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Monitoramento, registro em log, análise, correção e otimização de desempenho",
+    "peso": 22
+   },
+   {
+    "nome": "Confiabilidade e continuidade de negócios",
+    "peso": 22
+   },
+   {
+    "nome": "Implantação, provisionamento e automação",
+    "peso": 22
+   },
+   {
+    "nome": "Segurança e conformidade",
+    "peso": 16
+   },
+   {
+    "nome": "Redes e entrega de conteúdo",
+    "peso": 18
+   }
+  ]
+ },
+ {
+  "id": "dea",
+  "codigo": "DEA-C01",
+  "nome": "Data Engineer Associate",
+  "fornecedor": "aws",
+  "nivel": "Associado",
+  "questoes": 65,
+  "minutos": 130,
+  "corte": "720 de 1000",
+  "questoes_nota": "65 questões no total: 50 pontuadas e 15 não pontuadas.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-data-engineer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Ingestão e transformação de dados",
+    "peso": 34
+   },
+   {
+    "nome": "Gerenciamento de armazenamentos de dados",
+    "peso": 26
+   },
+   {
+    "nome": "Operações e suporte de dados",
+    "peso": 22
+   },
+   {
+    "nome": "Segurança e governança de dados",
+    "peso": 18
+   }
+  ]
+ },
+ {
+  "id": "mla",
+  "codigo": "MLA-C02",
+  "nome": "Machine Learning Engineer Associate",
+  "fornecedor": "aws",
+  "nivel": "Associado",
+  "questoes": 65,
+  "minutos": 130,
+  "corte": "720 de 1000",
+  "questoes_nota": "65 questões no total: 50 pontuadas e 15 não pontuadas. Valores da versão padrão do MLA-C02, disponível a partir de 14/1/2027 (todos os idiomas). Até lá: beta do MLA-C02 em inglês (85 questões, 170 minutos) e MLA-C01 (65 questões, 130 minutos) somente em japonês, coreano e chinês simplificado, até 13/1/2027.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Preparação de dados para ML e IA",
+    "peso": 28
+   },
+   {
+    "nome": "Desenvolvimento de modelos de ML e modelos de base (FM)",
+    "peso": 24
+   },
+   {
+    "nome": "Implantação e orquestração de fluxos de trabalho de ML e IA",
+    "peso": 24
+   },
+   {
+    "nome": "Operação, monitoramento e proteção de soluções de ML e IA",
+    "peso": 24
+   }
+  ]
+ },
+ {
+  "id": "sap",
+  "codigo": "SAP-C03",
+  "nome": "Solutions Architect Professional",
+  "fornecedor": "aws",
+  "nivel": "Profissional",
+  "questoes": 75,
+  "minutos": 180,
+  "corte": "750 de 1000",
+  "questoes_nota": "75 questões no total: 65 pontuadas e 10 não pontuadas. O SAP-C03 é aplicado desde 17/11/2026 (último dia do SAP-C02: 16/11/2026). Minutos conforme a página oficial da certificação.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Projeto e implementação de arquiteturas criadas para a nuvem",
+    "peso": 25
+   },
+   {
+    "nome": "Segurança, conformidade e governança",
+    "peso": 25
+   },
+   {
+    "nome": "Projeto de arquiteturas otimizadas em custo",
+    "peso": 15
+   },
+   {
+    "nome": "Resiliência, migração e continuidade de negócios",
+    "peso": 15
+   },
+   {
+    "nome": "Excelência operacional e automação",
+    "peso": 20
+   }
+  ]
+ },
+ {
+  "id": "dop",
+  "codigo": "DOP-C02",
+  "nome": "DevOps Engineer Professional",
+  "fornecedor": "aws",
+  "nivel": "Profissional",
+  "questoes": 75,
+  "minutos": 180,
+  "corte": "750 de 1000",
+  "questoes_nota": "75 questões no total: 65 pontuadas e 10 não pontuadas.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Automação do ciclo de vida de desenvolvimento (SDLC)",
+    "peso": 22
+   },
+   {
+    "nome": "Gerenciamento de configuração e infraestrutura como código",
+    "peso": 17
+   },
+   {
+    "nome": "Soluções de nuvem resilientes",
+    "peso": 15
+   },
+   {
+    "nome": "Monitoramento e registro em log",
+    "peso": 15
+   },
+   {
+    "nome": "Resposta a incidentes e eventos",
+    "peso": 14
+   },
+   {
+    "nome": "Segurança e conformidade",
+    "peso": 17
+   }
+  ]
+ },
+ {
+  "id": "aip",
+  "codigo": "AIP-C01",
+  "nome": "Generative AI Developer Professional",
+  "fornecedor": "aws",
+  "nivel": "Profissional",
+  "questoes": 75,
+  "minutos": 180,
+  "corte": "750 de 1000",
+  "questoes_nota": "75 questões no total: 65 pontuadas e 10 não pontuadas.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Integração de modelos de base, gerenciamento de dados e conformidade",
+    "peso": 31
+   },
+   {
+    "nome": "Implementação e integração",
+    "peso": 26
+   },
+   {
+    "nome": "Segurança, proteção e governança de IA",
+    "peso": 20
+   },
+   {
+    "nome": "Eficiência operacional e otimização de aplicações de IA generativa",
+    "peso": 12
+   },
+   {
+    "nome": "Testes, validação e solução de problemas",
+    "peso": 11
+   }
+  ]
+ },
+ {
+  "id": "scs",
+  "codigo": "SCS-C03",
+  "nome": "Security Specialty",
+  "fornecedor": "aws",
+  "nivel": "Especialista",
+  "questoes": 65,
+  "minutos": 170,
+  "corte": "750 de 1000",
+  "questoes_nota": "65 questões no total: 50 pontuadas e 15 não pontuadas.",
+  "fonte": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html",
+  "fonte_secundaria": "https://aws.amazon.com/certification/certified-security-specialty/",
+  "conferido": true,
+  "dominios": [
+   {
+    "nome": "Detecção",
+    "peso": 16
+   },
+   {
+    "nome": "Resposta a incidentes",
+    "peso": 14
+   },
+   {
+    "nome": "Segurança da infraestrutura",
+    "peso": 18
+   },
+   {
+    "nome": "Gerenciamento de identidade e acesso",
+    "peso": 20
+   },
+   {
+    "nome": "Proteção de dados",
+    "peso": 18
+   },
+   {
+    "nome": "Fundamentos de segurança e governança",
+    "peso": 14
+   }
+  ]
+ }
+]

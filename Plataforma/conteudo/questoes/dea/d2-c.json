@@ -1,0 +1,892 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Relatórios no S3 são muito lidos no primeiro mês, raramente entre o segundo e o sexto e quase nunca depois. A partir do sexto mês, a empresa aceita esperar 12 horas pela leitura e quer o menor custo até apagar tudo em sete anos. Qual regra de ciclo de vida atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Standard-IA aos 30 dias, Glacier Deep Archive aos 180 e expiração em sete anos",
+    "Cada classe casa com uma fase de acesso, e o Deep Archive é a mais barata quando horas de espera são aceitas."
+   ],
+   [
+    "One Zone-IA aos 7 dias, Glacier Flexible Retrieval aos 30 e expiração em sete anos",
+    "O ciclo de vida só permite ir para as classes IA após 30 dias, e arquivar no segundo mês atrapalha leituras ainda possíveis."
+   ],
+   [
+    "Glacier Deep Archive aos 30 dias e expiração em sete anos",
+    "Do segundo ao sexto mês ainda há leituras, que passariam a depender de restauração de horas."
+   ],
+   [
+    "Standard-IA aos 30 dias, sem outra transição, e expiração em sete anos",
+    "Funciona para a leitura, mas paga muito mais que o necessário por anos de dados quase nunca lidos."
+   ]
+  ],
+  "resolver": "Associe cada fase de acesso a uma classe e use a tolerância de 12 horas como sinal de Deep Archive.",
+  "executar": [
+   "Escreva `ciclo.json` com transições `STANDARD_IA` (30) e `DEEP_ARCHIVE` (180) e `Expiration` de 2555 dias.",
+   "Aplique: `aws s3api put-bucket-lifecycle-configuration --bucket BUCKET --lifecycle-configuration file://ciclo.json`.",
+   "Acompanhe a distribuição por classe no S3 Storage Lens."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Imagens médicas são abertas em média uma vez por trimestre, mas, quando o médico pede, a imagem precisa aparecer em milissegundos. Os arquivos ficam guardados por anos. Qual classe do S3 tem o menor custo para esse perfil?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "S3 Glacier Instant Retrieval",
+    "Tem acesso em milissegundos e preço de arquivo para dados lidos cerca de uma vez por trimestre."
+   ],
+   [
+    "S3 Glacier Flexible Retrieval",
+    "Precisa de restauração, que leva de minutos a horas."
+   ],
+   [
+    "S3 Standard-IA",
+    "Atende a latência, mas o armazenamento custa mais que o necessário para leitura trimestral."
+   ],
+   [
+    "S3 Glacier Deep Archive",
+    "É a mais barata, porém a restauração leva horas."
+   ]
+  ],
+  "resolver": "Milissegundos elimina as classes que exigem restauração; leitura trimestral favorece o Glacier com recuperação instantânea.",
+  "executar": [
+   "Envie um teste: `aws s3 cp imagem.dcm s3://BUCKET/ --storage-class GLACIER_IR`.",
+   "Para o acervo atual, crie uma transição `GLACIER_IR` no ciclo de vida.",
+   "Considere na conta a duração mínima de 90 dias e o preço por GB recuperado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um data lake recebe conjuntos de dados de dezenas de equipes. Ninguém sabe prever quais serão lidos: alguns esfriam e voltam a ser muito usados meses depois. A empresa quer economizar sem cobrança por recuperação e sem manter regras por prefixo. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "S3 Intelligent-Tiering",
+    "Move cada objeto entre níveis conforme o acesso real, sem tarifa de recuperação, por uma pequena taxa de monitoramento."
+   ],
+   [
+    "S3 Standard-IA",
+    "Cobra por GB lido, o que encarece os conjuntos que voltam a esquentar."
+   ],
+   [
+    "S3 One Zone-IA",
+    "Além da cobrança por leitura, guarda os dados em uma só zona de disponibilidade."
+   ],
+   [
+    "S3 Standard",
+    "Não cobra recuperação, mas não gera economia nos dados que esfriam."
+   ]
+  ],
+  "resolver": "Padrão de acesso desconhecido e variável, sem taxa de recuperação, é a descrição do Intelligent-Tiering.",
+  "executar": [
+   "Grave novos dados com `--storage-class INTELLIGENT_TIERING`.",
+   "Para os existentes, crie uma regra de ciclo de vida com transição no dia 0.",
+   "Veja a divisão por nível no S3 Storage Lens depois de 30 dias."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma regra nova de ciclo de vida deveria mover para o Glacier Flexible Retrieval bilhões de JSON de 10 KB, mas nada foi transferido. Os objetos já passaram da idade definida. Qual é a causa e a melhor solução de custo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Objetos abaixo de 128 KB não são transferidos por padrão; vale agrupá-los em arquivos maiores antes de arquivar",
+    "O padrão evita que o custo por requisição e a sobrecarga por objeto superem a economia; agrupar reduz os dois."
+   ],
+   [
+    "Objetos JSON não são aceitos no Glacier; vale convertê-los para Parquet e deixar a regra como está",
+    "O S3 não restringe classes pelo formato, e arquivos Parquet de 10 KB continuariam pequenos."
+   ],
+   [
+    "Objetos no Glacier exigem bucket próprio; vale replicá-los para outro bucket com essa classe",
+    "As classes do S3 são definidas por objeto e convivem no mesmo bucket."
+   ],
+   [
+    "Objetos sem versionamento não mudam de classe; vale ativar o versionamento e esperar a próxima execução",
+    "O ciclo de vida faz transições com ou sem versionamento."
+   ]
+  ],
+  "resolver": "Arquivo pequeno e transição para arquivo não combinam: há limite padrão de 128 KB e sobrecarga fixa por objeto.",
+  "executar": [
+   "Meça o tamanho médio dos objetos no S3 Storage Lens.",
+   "Compacte com um job do Glue ou do EMR em arquivos de centenas de MB.",
+   "Se precisar mesmo mover os pequenos, adicione o filtro `ObjectSizeGreaterThan` à regra e estime o custo das requisições."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "No mesmo bucket e nos mesmos prefixos convivem arquivos temporários, que devem sumir em 7 dias, e definitivos, que devem ficar. Os nomes não seguem padrão, mas o job que grava pode ser alterado. Como automatizar a exclusão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Marcar os temporários com uma etiqueta e expirar por ela no ciclo de vida",
+    "Regras podem filtrar por etiqueta de objeto, então só os marcados expiram, em qualquer prefixo."
+   ],
+   [
+    "Expirar o bucket inteiro em 7 dias e copiar os definitivos toda semana",
+    "Um atraso na cópia apagaria dados que precisam ficar."
+   ],
+   [
+    "Ativar o versionamento e expirar apenas as versões não atuais em 7 dias",
+    "Os temporários são versões atuais e não seriam atingidos."
+   ],
+   [
+    "Mover os temporários para o One Zone-IA por uma regra de 7 dias",
+    "Muda a classe, e não apaga nada; além disso, a transição para IA exige 30 dias."
+   ]
+  ],
+  "resolver": "Prefixo não separa os dois grupos; a etiqueta aplicada na gravação separa.",
+  "executar": [
+   "Grave com `aws s3api put-object --bucket BUCKET --key CHAVE --body ARQUIVO --tagging 'tipo=temporario'`.",
+   "Crie a regra com `Filter` de `Tag` e `Expiration` de 7 dias.",
+   "Confira o cabeçalho `x-amz-expiration` em `aws s3api head-object --bucket BUCKET --key CHAVE`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um bucket com versionamento guarda um arquivo de 50 GB sobrescrito toda hora. O custo cresce sem parar, embora só exista um objeto visível. A empresa quer poder voltar até três dias. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Expiração de versões não atuais após três dias no ciclo de vida",
+    "Cada gravação deixa uma versão antiga cobrada; a regra elimina as que passaram do prazo de recuperação."
+   ],
+   [
+    "Expiração do objeto atual após três dias no ciclo de vida",
+    "Cria um marcador de exclusão sobre o arquivo em uso e não elimina as versões antigas."
+   ],
+   [
+    "Suspensão do versionamento no bucket a partir de agora",
+    "As versões já guardadas continuam cobradas, e a possibilidade de voltar deixa de existir."
+   ],
+   [
+    "Replicação do bucket para outro com classe mais barata",
+    "Acrescenta uma cópia e não apaga as versões da origem."
+   ]
+  ],
+  "resolver": "Custo que cresce com um só objeto visível indica versões não atuais acumuladas.",
+  "executar": [
+   "Veja o acúmulo: `aws s3api list-object-versions --bucket BUCKET --prefix ARQUIVO`.",
+   "Crie a regra com `NoncurrentVersionExpiration` e `NoncurrentDays` igual a 3.",
+   "Compare o tamanho do bucket no CloudWatch após alguns dias."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma auditoria de custos num bucket versionado achou partes de uploads multipart abandonados e milhares de marcadores de exclusão sem nenhuma versão por baixo. Que ações de ciclo de vida limpam os dois casos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "`AbortIncompleteMultipartUpload` com um prazo em dias",
+    "Encerra uploads que não terminaram no prazo e apaga as partes já enviadas, que são cobradas."
+   ],
+   [
+    "`ExpiredObjectDeleteMarker` com o valor verdadeiro",
+    "Remove os marcadores de exclusão que ficaram sozinhos, sem versões não atuais associadas."
+   ],
+   [
+    "`NoncurrentVersionTransition` para o Glacier Deep Archive",
+    "Muda a classe de versões antigas; não atinge partes de upload nem marcadores."
+   ],
+   [
+    "`Expiration` com uma data fixa para os objetos atuais",
+    "Em bucket versionado, cria novos marcadores sobre os objetos em uso."
+   ],
+   [
+    "`Transition` para o S3 Intelligent-Tiering no dia zero",
+    "Muda a classe dos objetos completos e não limpa nenhum resíduo."
+   ]
+  ],
+  "resolver": "São dois resíduos diferentes, cada um com sua ação própria no ciclo de vida.",
+  "executar": [
+   "Liste as partes pendentes: `aws s3api list-multipart-uploads --bucket BUCKET`.",
+   "Inclua na configuração `\"AbortIncompleteMultipartUpload\":{\"DaysAfterInitiation\":7}` e `\"Expiration\":{\"ExpiredObjectDeleteMarker\":true}`.",
+   "Aplique com `aws s3api put-bucket-lifecycle-configuration --bucket BUCKET --lifecycle-configuration file://ciclo.json`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um script apagou por engano um prefixo de um bucket com versionamento ativo, sem informar identificadores de versão. Qual é a forma mais direta de recuperar os objetos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Remover os marcadores de exclusão dos objetos",
+    "Uma exclusão simples só cria um marcador; sem ele, a versão anterior volta a ser a atual."
+   ],
+   [
+    "Restaurar os objetos com `restore-object`",
+    "Esse comando traz cópias de objetos arquivados no Glacier e não desfaz exclusões."
+   ],
+   [
+    "Abrir um chamado para o AWS Support restaurar o bucket",
+    "A AWS não recupera objetos apagados; a proteção é o próprio versionamento."
+   ],
+   [
+    "Desativar e reativar o versionamento do bucket",
+    "O versionamento só pode ser suspenso, e isso não remove marcadores."
+   ]
+  ],
+  "resolver": "Com versionamento e sem `versionId`, nada foi destruído: há apenas um marcador por cima.",
+  "executar": [
+   "Liste: `aws s3api list-object-versions --bucket BUCKET --prefix PREFIXO --query 'DeleteMarkers[?IsLatest].[Key,VersionId]'`.",
+   "Apague o marcador: `aws s3api delete-object --bucket BUCKET --key CHAVE --version-id ID_DO_MARCADOR`.",
+   "Para muitos objetos, repita com `delete-objects` em lotes de até 1.000."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela do DynamoDB guarda sessões que perdem o valor depois de 24 horas. Hoje um job diário faz `Scan` e apaga itens, consumindo muita capacidade. Um atraso na exclusão não é problema. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Time to Live em um atributo numérico com a data de expiração em segundos",
+    "O DynamoDB apaga os itens vencidos em segundo plano sem consumir capacidade de gravação."
+   ],
+   [
+    "Time to Live em um atributo de texto com a data de expiração em ISO 8601",
+    "O TTL ignora itens cujo atributo não seja do tipo número em época Unix."
+   ],
+   [
+    "Um índice secundário global por data para o job apagar só os itens vencidos",
+    "Troca o `Scan` por uma consulta, mas as exclusões e o próprio índice consomem capacidade."
+   ],
+   [
+    "Uma tabela nova por hora, com cópia das sessões ainda ativas entre elas",
+    "Cria mais gravações e complica a aplicação."
+   ]
+  ],
+  "resolver": "Expiração por item, sem custo de gravação e com atraso tolerado: TTL, com o tipo de dado correto.",
+  "executar": [
+   "Grave o atributo, por exemplo `expira_em = agora + 86400`.",
+   "Ative: `aws dynamodb update-time-to-live --table-name sessoes --time-to-live-specification Enabled=true,AttributeName=expira_em`.",
+   "Acompanhe `TimeToLiveDeletedItemCount` no CloudWatch e aposente o job."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela do DynamoDB usa TTL para expirar cupons. Clientes relatam que cupons vencidos há algumas horas ainda aparecem nas consultas. O que explica isso e como corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A exclusão pelo TTL pode levar dias; filtre os vencidos com uma expressão de filtro na consulta",
+    "O TTL não apaga no segundo exato, então a aplicação precisa ignorar itens com data já passada."
+   ],
+   [
+    "O TTL só age em tabelas provisionadas; mude o modo de capacidade para que ele passe a apagar",
+    "O TTL funciona nos dois modos de capacidade."
+   ],
+   [
+    "As leituras estão com consistência eventual; use leitura fortemente consistente nas consultas",
+    "O item ainda existe na tabela, então a leitura consistente também o devolve."
+   ],
+   [
+    "O TTL não atua nos índices secundários; apague e recrie os índices todos os dias",
+    "As exclusões do TTL são refletidas nos índices como qualquer outra exclusão."
+   ]
+  ],
+  "resolver": "O TTL é limpeza em segundo plano, e não controle de validade em tempo real.",
+  "executar": [
+   "Adicione à consulta `--filter-expression 'expira_em > :agora'` com o horário atual em segundos.",
+   "Aplique a mesma regra nas operações de `Scan` e nas gravações condicionais.",
+   "Teste com um item vencido há um minuto."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Itens expirados por TTL no DynamoDB devem ser arquivados no S3 por uma função Lambda. Exclusões feitas pelos usuários não devem ser arquivadas nem acionar a função. Quais configurações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "DynamoDB Streams na tabela com o tipo de exibição de imagem antiga",
+    "O registro da exclusão traz o conteúdo completo que o item tinha antes de sumir."
+   ],
+   [
+    "Filtro de eventos do Lambda que aceite só exclusões do serviço DynamoDB",
+    "O TTL aparece em `userIdentity` com o principal `dynamodb.amazonaws.com`, o que o separa das exclusões comuns."
+   ],
+   [
+    "DynamoDB Streams na tabela com o tipo de exibição só das chaves",
+    "Quando o registro chega, o item já foi apagado; só com as chaves não há o que arquivar."
+   ],
+   [
+    "Exportação diária da tabela para o S3, comparada com a do dia anterior",
+    "Acha os itens que sumiram, mas não diz quem os apagou e ainda custa mais."
+   ],
+   [
+    "Recuperação pontual ativa na tabela com a janela máxima de retenção",
+    "Permite restaurar a tabela inteira, sem arquivar itens nem distinguir exclusões."
+   ]
+  ],
+  "resolver": "São duas necessidades: ter o conteúdo do item apagado e saber quem o apagou.",
+  "executar": [
+   "Ative: `aws dynamodb update-table --table-name TABELA --stream-specification StreamEnabled=true,StreamViewType=OLD_IMAGE`.",
+   "Crie o mapeamento do Lambda com o filtro `{\"userIdentity\":{\"type\":[\"Service\"],\"principalId\":[\"dynamodb.amazonaws.com\"]}}`.",
+   "Na função, envie `OldImage` ao Data Firehose com destino no S3."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um cliente pediu a eliminação dos seus dados pessoais de uma tabela Apache Iceberg, em um bucket S3 com versionamento. A equipe já rodou `DELETE` e `OPTIMIZE` no Athena, que regravou os arquivos sem as linhas, e a consulta não as mostra mais. O que falta para que os dados deixem mesmo de existir? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Expirar os snapshots da tabela anteriores à exclusão",
+    "As operações criam novos snapshots; os anteriores ainda apontam para arquivos com os dados do cliente."
+   ],
+   [
+    "Eliminar as versões não atuais dos arquivos removidos",
+    "Em bucket versionado, os arquivos que o Iceberg apaga continuam guardados como versões antigas."
+   ],
+   [
+    "Executar novamente o crawler que cataloga a tabela",
+    "O crawler atualiza metadados do catálogo e não apaga dados."
+   ],
+   [
+    "Renomear a tabela para impedir a viagem no tempo",
+    "O histórico acompanha a tabela, e os arquivos seguem no bucket."
+   ],
+   [
+    "Converter a partição do cliente para outra classe do S3",
+    "Mudar a classe de armazenamento mantém o conteúdo intacto."
+   ]
+  ],
+  "resolver": "No Athena, o `DELETE` só marca as linhas; o `OPTIMIZE` regrava os arquivos sem elas. Mesmo assim, o dado sobrevive em duas camadas: nos snapshots do Iceberg e nas versões do S3. As duas precisam ser limpas.",
+  "executar": [
+   "Reduza a retenção: `ALTER TABLE lago.clientes SET TBLPROPERTIES ('vacuum_max_snapshot_age_seconds'='3600');`, depois de avaliar o impacto no histórico.",
+   "Rode `VACUUM lago.clientes;` e confira `SELECT * FROM \"lago\".\"clientes$snapshots\";`.",
+   "Expire as versões antigas do prefixo com `NoncurrentVersionExpiration` ou apague-as por `versionId`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Por exigência legal, um objeto precisa ser eliminado de forma definitiva de um bucket com versionamento. Não há Object Lock nem replicação. Um `delete-object` simples foi feito, mas a auditoria ainda conseguiu baixar o conteúdo. Como concluir a eliminação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Apagar cada versão do objeto informando o respectivo `versionId`",
+    "Só a exclusão com identificador de versão remove os bytes; a simples apenas cria um marcador."
+   ],
+   [
+    "Apagar o objeto mais uma vez, agora com a função de administrador",
+    "Outra exclusão simples cria mais um marcador, seja quem for o autor."
+   ],
+   [
+    "Suspender o versionamento do bucket e esperar a limpeza automática",
+    "Suspender não apaga as versões que já existem."
+   ],
+   [
+    "Mover o prefixo para o Glacier Deep Archive com o ciclo de vida",
+    "Os dados continuam existindo, só que arquivados."
+   ]
+  ],
+  "resolver": "A auditoria leu uma versão não atual. Eliminação definitiva em bucket versionado é feita versão por versão.",
+  "executar": [
+   "Liste tudo: `aws s3api list-object-versions --bucket BUCKET --prefix CHAVE`.",
+   "Apague cada item: `aws s3api delete-object --bucket BUCKET --key CHAVE --version-id ID`.",
+   "Repita a listagem e guarde a saída vazia como evidência."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Registros de operações financeiras devem ficar sete anos no S3 sem que ninguém, nem o usuário raiz, possa apagá-los ou encurtar o prazo. Qual configuração cumpre a regra?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "S3 Object Lock em modo de conformidade com retenção de sete anos",
+    "Nesse modo, nenhum usuário apaga a versão protegida nem reduz a retenção até o fim do prazo."
+   ],
+   [
+    "S3 Object Lock em modo de governança com retenção de sete anos",
+    "Quem tem a permissão `s3:BypassGovernanceRetention` consegue contornar a proteção."
+   ],
+   [
+    "Versionamento com exclusão por MFA ativada pelo usuário raiz",
+    "Dificulta a exclusão, mas o próprio usuário raiz, com o MFA, ainda consegue apagar."
+   ],
+   [
+    "Regra de ciclo de vida que expira os objetos só depois de sete anos",
+    "Define quando apagar automaticamente, sem impedir exclusões manuais antes disso."
+   ]
+  ],
+  "resolver": "A expressão nem o usuário raiz separa o modo de conformidade de todas as outras proteções.",
+  "executar": [
+   "Crie o bucket: `aws s3api create-bucket --bucket BUCKET --object-lock-enabled-for-bucket`.",
+   "Defina o padrão: `aws s3api put-object-lock-configuration --bucket BUCKET --object-lock-configuration '{\"ObjectLockEnabled\":\"Enabled\",\"Rule\":{\"DefaultRetention\":{\"Mode\":\"COMPLIANCE\",\"Years\":7}}}'`.",
+   "Teste antes com retenção de um dia, porque o modo de conformidade não pode ser desfeito."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O data lake no S3 precisa de uma cópia em outra região para recuperação de desastres. A norma pede que os objetos novos cheguem em até 15 minutos, com acompanhamento por métricas. O que configurar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Versionamento ativo no bucket de origem e no de destino",
+    "É pré-requisito da replicação do S3 nos dois lados."
+   ],
+   [
+    "Regra entre regiões com o controle de tempo de replicação",
+    "O S3 RTC foi feito para replicar os objetos em até 15 minutos, com SLA, métricas e eventos."
+   ],
+   [
+    "Regra na mesma região com o controle de tempo de replicação",
+    "Cumpre o tempo, mas a cópia fica na mesma região e não cobre a perda dela."
+   ],
+   [
+    "Tarefa diária do S3 Batch Operations entre os dois buckets",
+    "Com uma execução por dia, os objetos novos chegam com horas de atraso."
+   ],
+   [
+    "Aceleração de transferência ativa no bucket de origem",
+    "Acelera envios de clientes distantes e não copia dados entre regiões."
+   ]
+  ],
+  "resolver": "Outra região com prazo de 15 minutos aponta para CRR com RTC, e toda replicação depende do versionamento.",
+  "executar": [
+   "Ative nos dois buckets: `aws s3api put-bucket-versioning --bucket BUCKET --versioning-configuration Status=Enabled`.",
+   "Na regra, defina `ReplicationTime` e `Metrics` com `Status` igual a `Enabled` e 15 minutos.",
+   "Aplique com `aws s3api put-bucket-replication --bucket ORIGEM --replication-configuration file://replicacao.json` e veja `ReplicationLatency` no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um cluster Redshift provisionado deve poder ser recriado em outra região após um desastre, com perda de até algumas horas de dados. A empresa não quer pagar por um segundo cluster ligado. Qual é a solução mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a cópia automática de snapshots para a segunda região",
+    "Os snapshots chegam sozinhos à outra região e só se paga armazenamento até a hora de restaurar."
+   ],
+   [
+    "Ativar a implantação Multi-AZ do cluster na região atual",
+    "Protege contra a queda de uma zona, e não da região inteira."
+   ],
+   [
+    "Manter um cluster idêntico na segunda região com cargas em dobro",
+    "Reduz a perda de dados, mas exige pagar e operar o segundo cluster."
+   ],
+   [
+    "Aumentar para 35 dias a retenção dos snapshots automáticos",
+    "Guarda mais histórico, porém na mesma região."
+   ]
+  ],
+  "resolver": "Perda de horas é aceitável e não se quer cluster ocioso: backup copiado para outra região basta.",
+  "executar": [
+   "Rode `aws redshift enable-snapshot-copy --cluster-identifier NOME --destination-region us-west-2 --retention-period 7`.",
+   "Se houver chave KMS própria, crie antes a concessão com `aws redshift create-snapshot-copy-grant`.",
+   "Ensaie na outra região: `aws redshift restore-from-cluster-snapshot --cluster-identifier TESTE --snapshot-identifier SNAPSHOT`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma versão com defeito corrompeu itens de uma tabela do DynamoDB às 14h32. A equipe quer o estado das 14h31 e precisa estar protegida contra isso a qualquer momento dos últimos 35 dias, sem agendar nada. Qual recurso deveria estar ativo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recuperação pontual (PITR)",
+    "Faz backup contínuo e restaura para uma nova tabela em qualquer segundo da janela, de até 35 dias."
+   ],
+   [
+    "Backup sob demanda diário",
+    "Só permite voltar ao horário em que cada backup foi feito e precisa ser agendado."
+   ],
+   [
+    "Tabelas globais em duas regiões",
+    "Os itens corrompidos são replicados para a outra região em segundos."
+   ],
+   [
+    "DynamoDB Streams com imagem antiga",
+    "Guarda mudanças por 24 horas e exigiria escrever um programa para desfazê-las."
+   ]
+  ],
+  "resolver": "Voltar a um minuto exato, sem agendamento, é o que a recuperação pontual oferece.",
+  "executar": [
+   "Ative: `aws dynamodb update-continuous-backups --table-name TABELA --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true`.",
+   "Restaure: `aws dynamodb restore-table-to-point-in-time --source-table-name TABELA --target-table-name TABELA_1431 --restore-date-time 2026-05-01T14:31:00Z`.",
+   "Compare os itens e reconfigure TTL, etiquetas e alarmes na tabela nova."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A política da empresa exige backups mensais de tabelas do DynamoDB e de instâncias do RDS guardados por cinco anos, com regras centralizadas e cópia para outra conta. O que atende com menor esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um plano do AWS Backup com retenção de cinco anos e cópia para o cofre da outra conta",
+    "O serviço centraliza agenda, retenção e cópia entre contas para DynamoDB, RDS e outros recursos."
+   ],
+   [
+    "A recuperação pontual do DynamoDB e os backups automáticos do RDS com a retenção máxima",
+    "As duas janelas chegam no máximo a 35 dias, bem abaixo dos cinco anos."
+   ],
+   [
+    "Uma função Lambda mensal que exporta as tabelas e as bases para o S3 da outra conta",
+    "Seria preciso escrever e manter código para cada serviço, além do controle de retenção."
+   ],
+   [
+    "Tabelas globais do DynamoDB e réplicas de leitura do RDS mantidas na outra conta",
+    "São cópias vivas para disponibilidade, sem histórico mensal de cinco anos."
+   ]
+  ],
+  "resolver": "Vários serviços, retenção longa e cópia entre contas sob uma só política: AWS Backup.",
+  "executar": [
+   "Ative a cópia entre contas em AWS Backup > Settings, na conta de gerenciamento da organização.",
+   "Crie o plano: `aws backup create-backup-plan --backup-plan file://plano.json`, com `CopyActions` e `DeleteAfterDays` igual a 1825.",
+   "Associe os recursos por etiqueta com `aws backup create-backup-selection --backup-plan-id ID --backup-selection file://selecao.json`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela de eventos do Redshift guarda 24 meses. Todo mês, o `DELETE` do mês mais antigo leva horas e exige `VACUUM` depois. As consultas usam qualquer intervalo de datas. Que desenho torna o descarte quase imediato?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma tabela por mês sob uma visão `UNION ALL`, com `DROP TABLE` da mais antiga",
+    "Descartar a tabela libera o espaço na hora, sem apagar linha a linha nem precisar de `VACUUM`."
+   ],
+   [
+    "Uma tabela única com chave de distribuição na data e `DELETE` por mês",
+    "Concentraria cada dia em uma fatia e a exclusão continuaria marcando linha a linha."
+   ],
+   [
+    "Uma tabela única com `TRUNCATE` mensal e recarga dos 23 meses restantes",
+    "Recarregar 23 meses a cada descarte demora mais que o próprio `DELETE`."
+   ],
+   [
+    "Uma visão materializada dos últimos 24 meses sobre a tabela completa",
+    "A visão só mostra menos dados; os antigos continuam ocupando a tabela de base."
+   ]
+  ],
+  "resolver": "Descarte por período fica barato quando o período é um objeto inteiro que pode ser removido.",
+  "executar": [
+   "Crie `eventos_2026_05` com `CREATE TABLE eventos_2026_05 (LIKE eventos_modelo);`.",
+   "Recrie a visão com `CREATE OR REPLACE VIEW eventos AS SELECT * FROM eventos_2026_04 UNION ALL SELECT * FROM eventos_2026_05;`.",
+   "Atualize a visão sem o mês vencido e depois rode `DROP TABLE` nele."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Miniaturas geradas a partir de imagens originais são lidas poucas vezes por mês, precisam de acesso imediato e podem ser recriadas a qualquer momento. Os originais estão no S3 Standard. Qual classe reduz mais o custo das miniaturas, que têm cerca de 200 KB, sem prejuízo ao negócio?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "S3 One Zone-IA",
+    "Tem acesso imediato e preço menor que o Standard-IA; a perda de uma zona é tolerável porque dá para recriar."
+   ],
+   [
+    "S3 Standard-IA",
+    "Atende o acesso, mas paga por três zonas para dados que podem ser recriados."
+   ],
+   [
+    "S3 Express One Zone",
+    "É voltada a desempenho muito alto e tem armazenamento mais caro que o Standard."
+   ],
+   [
+    "S3 Glacier Flexible Retrieval",
+    "Exige restaurar o objeto antes da leitura, o que quebra o acesso imediato."
+   ]
+  ],
+  "resolver": "Dado pouco lido e recriável é o único caso em que se aceita guardar em uma só zona para pagar menos.",
+  "executar": [
+   "Grave: `aws s3 cp miniatura.jpg s3://BUCKET/mini/ --storage-class ONEZONE_IA`.",
+   "Lembre-se do mínimo de 30 dias e de 128 KB cobrados por objeto.",
+   "Documente o processo que recria as miniaturas a partir dos originais."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma investigação exige 300 TB guardados no S3 Glacier Deep Archive. O prazo para começar a análise é de quatro dias, e o orçamento é apertado. Como recuperar os dados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Restaurar com o nível Bulk, usando o S3 Batch Operations",
+    "O Bulk do Deep Archive termina em até 48 horas e é o nível mais barato; o Batch cuida do grande volume."
+   ],
+   [
+    "Restaurar com o nível Standard, usando o S3 Batch Operations",
+    "Termina em até 12 horas, mas custa mais por uma rapidez que o prazo não pede."
+   ],
+   [
+    "Restaurar com o nível Expedited, comprando capacidade provisionada",
+    "O nível Expedited não está disponível para o Deep Archive."
+   ],
+   [
+    "Mudar a classe para S3 Standard com uma regra de ciclo de vida",
+    "O ciclo de vida só leva a classes mais frias; não tira objetos do Deep Archive."
+   ]
+  ],
+  "resolver": "Quatro dias de folga permitem o nível mais lento e barato, que cabe em 48 horas.",
+  "executar": [
+   "Gere a lista de objetos com o S3 Inventory.",
+   "Crie um job do Batch Operations do tipo Restore com `GlacierJobTier=BULK` e o número de dias da cópia.",
+   "Veja o andamento com `aws s3api head-object --bucket BUCKET --key CHAVE`, no campo `Restore`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "No Redshift, as tabelas `pedidos` e `itens`, ambas com bilhões de linhas, são unidas quase sempre por `id_pedido`, que tem valores bem espalhados. O plano mostra `DS_BCAST_INNER`. Como reduzir a movimentação de dados entre os nós?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir `id_pedido` como `DISTKEY` nas duas tabelas",
+    "Linhas com o mesmo valor ficam na mesma fatia, e a junção acontece no local, sem redistribuir."
+   ],
+   [
+    "Definir `id_pedido` como `SORTKEY` só na tabela `itens`",
+    "A ordenação ajuda filtros e junções por mesclagem, mas não coloca as linhas correspondentes no mesmo nó."
+   ],
+   [
+    "Definir o estilo `ALL` para as duas tabelas da junção",
+    "Copiaria bilhões de linhas em cada nó, multiplicando espaço e tempo de carga."
+   ],
+   [
+    "Definir o estilo `EVEN` para as duas tabelas da junção",
+    "Espalha por rodízio, sem relação com a chave, então a junção continua movendo dados."
+   ]
+  ],
+  "resolver": "`DS_BCAST_INNER` indica envio da tabela inteira a todos os nós. Colocar as duas tabelas juntas pela chave de junção evita isso.",
+  "executar": [
+   "Rode `ALTER TABLE pedidos ALTER DISTSTYLE KEY DISTKEY id_pedido;` e o mesmo em `itens`.",
+   "Repita o `EXPLAIN` e procure `DS_DIST_NONE`.",
+   "Confira o equilíbrio em `SELECT \"table\", skew_rows FROM svv_table_info;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma dimensão de lojas com 5 mil linhas muda uma vez por mês e é unida a cinco tabelas fato no Redshift, cada uma distribuída por uma chave diferente. Qual estilo de distribuição serve melhor à dimensão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`ALL`, com uma cópia completa em cada nó",
+    "Tabela pequena e quase fixa: a cópia ocupa pouco e toda junção fica local, qualquer que seja a chave da fato."
+   ],
+   [
+    "`KEY`, com a chave da tabela fato mais usada",
+    "Só favorece uma das cinco fatos; as outras continuam movendo dados."
+   ],
+   [
+    "`EVEN`, com as linhas em rodízio entre as fatias",
+    "Toda junção teria de redistribuir ou transmitir a dimensão."
+   ],
+   [
+    "`KEY`, com a data da última alteração da loja",
+    "Quase todas as linhas têm poucas datas em comum, o que concentra os dados e não ajuda junção alguma."
+   ]
+  ],
+  "resolver": "Dimensão pequena, pouco alterada e unida por chaves variadas é o caso do estilo `ALL`.",
+  "executar": [
+   "Rode `ALTER TABLE dim_loja ALTER DISTSTYLE ALL;`.",
+   "Confira em `SELECT \"table\", diststyle FROM svv_table_info WHERE \"table\"='dim_loja';`.",
+   "Repita o `EXPLAIN` das cinco junções."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela de cadastro do Redshift usa `estado` como `DISTKEY`. Uma fatia guarda 30% das linhas, e toda consulta espera por ela. Não há junção frequente por `estado`. Qual é a causa e a correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Assimetria por chave de poucos valores; trocar por uma coluna de muitos valores usada em junções",
+    "Com poucos estados de tamanhos desiguais, as linhas se concentram; uma chave variada espalha o trabalho."
+   ],
+   [
+    "Falta de ordenação; tornar `estado` a chave de ordenação e manter a mesma distribuição",
+    "A ordenação não muda em qual fatia cada linha fica, então a concentração permanece."
+   ],
+   [
+    "Falta de compressão; aplicar ZSTD na coluna `estado` e manter a mesma distribuição",
+    "Economiza espaço, mas a fatia continua com 30% das linhas."
+   ],
+   [
+    "Excesso de fatias; reduzir o número de nós para que os estados se dividam melhor",
+    "Menos fatias concentram ainda mais dados em cada uma."
+   ]
+  ],
+  "resolver": "Uma fatia lenta para todas as consultas indica distribuição desigual, causada por uma chave com poucos valores.",
+  "executar": [
+   "Meça: `SELECT \"table\", diststyle, skew_rows FROM svv_table_info ORDER BY skew_rows DESC;`.",
+   "Troque: `ALTER TABLE cadastro ALTER DISTKEY id_cliente;`.",
+   "Se não houver chave óbvia, use `ALTER TABLE cadastro ALTER DISTSTYLE AUTO;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela de 20 bilhões de linhas no Redshift é consultada quase sempre com filtro de intervalo em `data_evento` e, às vezes, também por `tipo`. Qual desenho reduz mais a quantidade de blocos lidos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Chave de ordenação composta por `data_evento` e `tipo`, nessa ordem",
+    "Os mapas de zona guardam mínimo e máximo por bloco; com a data em primeiro, blocos fora do intervalo são pulados."
+   ],
+   [
+    "Chave de ordenação composta por `tipo` e `data_evento`, nessa ordem",
+    "Filtrar só pela data aproveita pouco uma chave que começa por `tipo`."
+   ],
+   [
+    "Chave de distribuição em `data_evento`, sem chave de ordenação",
+    "Concentra cada data em uma fatia e não organiza os blocos por intervalo."
+   ],
+   [
+    "Índice B-tree em `data_evento`, criado depois de cada carga",
+    "O Redshift não tem índices B-tree; o papel deles é feito pela ordenação e pelos mapas de zona."
+   ]
+  ],
+  "resolver": "A primeira coluna da chave composta precisa ser a que aparece em quase todos os filtros.",
+  "executar": [
+   "Rode `ALTER TABLE eventos ALTER COMPOUND SORTKEY (data_evento, tipo);`.",
+   "Acompanhe a ordenação pela coluna `unsorted` de `svv_table_info`.",
+   "Compare os blocos lidos antes e depois em `SYS_QUERY_DETAIL`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Ao criar manualmente uma tabela grande no Redshift, o engenheiro quer escolher as codificações de compressão. Quais escolhas seguem as recomendações para reduzir espaço sem prejudicar a leitura? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "`AZ64` nas colunas inteiras, decimais e de data que não são de ordenação",
+    "É o algoritmo da AWS para números e datas, com boa taxa e descompressão rápida."
+   ],
+   [
+    "`ZSTD` nas colunas de texto variável, como descrições e comentários",
+    "Dá alta taxa de compressão em textos longos e variados com bom desempenho."
+   ],
+   [
+    "`AZ64` nas colunas `VARCHAR` com texto livre de tamanho variável",
+    "O `AZ64` não aceita tipos de caractere."
+   ],
+   [
+    "`RAW` em todas as colunas, para que a leitura dispense a descompressão",
+    "Sem compressão, há muito mais disco a ler, o que custa mais que descomprimir."
+   ],
+   [
+    "`BYTEDICT` nas colunas em que cada linha tem um valor diferente",
+    "O dicionário guarda até 256 valores por bloco; com valores únicos, deixa de comprimir."
+   ]
+  ],
+  "resolver": "Combine o tipo da coluna com o algoritmo: numérico com `AZ64`, texto variado com `ZSTD`.",
+  "executar": [
+   "Peça sugestões: `ANALYZE COMPRESSION eventos;`.",
+   "Altere uma coluna: `ALTER TABLE eventos ALTER COLUMN descricao ENCODE ZSTD;`.",
+   "Ou deixe o Redshift cuidar: `ALTER TABLE eventos ALTER ENCODE AUTO;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um data warehouse precisa mostrar as vendas de cada época com a região a que o vendedor pertencia naquele momento, mesmo que ele mude depois. Como modelar a dimensão de vendedores?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dimensão tipo 2, com uma linha por versão, chave substituta e datas de vigência",
+    "A fato aponta para a versão vigente na data da venda, então o histórico não muda quando o vendedor troca de região."
+   ],
+   [
+    "Dimensão tipo 1, com uma linha por vendedor e a região atualizada no lugar",
+    "A atualização apaga o valor antigo e reescreve o passado nos relatórios."
+   ],
+   [
+    "Dimensão tipo 3, com uma coluna para a região atual e outra para a anterior",
+    "Guarda só uma mudança; na segunda troca, a primeira região se perde."
+   ],
+   [
+    "Dimensão tipo 0, com a região original mantida para sempre",
+    "Nunca registra a mudança, então as vendas novas ficam na região errada."
+   ]
+  ],
+  "resolver": "Preservar todas as versões ao longo do tempo é o que diferencia a dimensão tipo 2.",
+  "executar": [
+   "Crie `dim_vendedor` com `sk_vendedor`, `id_vendedor`, `regiao`, `inicio`, `fim` e `atual`.",
+   "Na mudança, feche a linha atual com `UPDATE` e insira a nova versão na mesma transação.",
+   "Na carga da fato, busque a versão com `data_venda >= inicio AND data_venda < fim`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um fornecedor envia eventos JSON com campos aninhados que aparecem e somem a cada semana. Cada mudança quebra a carga no Redshift, que tem uma coluna por campo. Os analistas usam SQL. Como absorver as mudanças sem alterar a tabela toda vez?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Guardar o documento em uma coluna `SUPER` e consultar com PartiQL",
+    "O tipo aceita dados semiestruturados sem esquema fixo, e a navegação por ponto e colchete lê os campos existentes."
+   ],
+   [
+    "Criar 200 colunas `VARCHAR` de reserva para os campos que surgirem",
+    "Os nomes não têm significado, o limite acaba chegando e o aninhamento se perde."
+   ],
+   [
+    "Rejeitar os eventos com campos novos por meio de `MAXERROR`",
+    "Evita a quebra da carga ao custo de descartar dados."
+   ],
+   [
+    "Recriar a tabela por `CTAS` sempre que um campo novo aparecer",
+    "É justamente a alteração manual e frequente que a equipe quer evitar."
+   ]
+  ],
+  "resolver": "Estrutura instável e aninhada pede um tipo semiestruturado, com SQL por cima.",
+  "executar": [
+   "Crie: `CREATE TABLE eventos (recebido TIMESTAMP, corpo SUPER);`.",
+   "Insira com `INSERT INTO eventos SELECT GETDATE(), JSON_PARSE('{\"cliente\":{\"uf\":\"SP\"}}');`.",
+   "Consulte: `SELECT corpo.cliente.uf::VARCHAR FROM eventos;` e extraia para colunas fixas os campos mais usados."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Produtores do Amazon MSK publicam eventos Avro com esquema no AWS Glue Schema Registry. Os consumidores são atualizados primeiro e, já na versão nova, precisam ler também os eventos gravados com a versão anterior. Qual modo de compatibilidade definir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`BACKWARD`, que permite apagar campos e adicionar campos opcionais",
+    "Garante que quem usa o esquema novo consiga ler dados escritos com o anterior."
+   ],
+   [
+    "`FORWARD`, que permite adicionar campos e apagar campos opcionais",
+    "Garante o contrário: consumidores com o esquema antigo leem dados novos."
+   ],
+   [
+    "`NONE`, que aceita qualquer alteração entre uma versão e outra",
+    "Não verifica nada, e uma mudança incompatível quebraria os consumidores."
+   ],
+   [
+    "`DISABLED`, que impede o registro de novas versões do esquema",
+    "Congela o esquema e bloqueia a evolução de que a equipe precisa."
+   ]
+  ],
+  "resolver": "Pense em quem está adiantado: consumidor novo lendo dado antigo é compatibilidade para trás.",
+  "executar": [
+   "Crie: `aws glue create-schema --registry-id RegistryName=REGISTRO --schema-name pedidos --data-format AVRO --compatibility BACKWARD --schema-definition file://pedido.avsc`.",
+   "Registre a evolução: `aws glue register-schema-version --schema-id SchemaName=pedidos,RegistryName=REGISTRO --schema-definition file://pedido-v2.avsc`.",
+   "Tente uma mudança incompatível e veja a versão ficar com status `FAILURE`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa vai migrar um Oracle com centenas de procedimentos armazenados para o Aurora PostgreSQL. Antes de aprovar o projeto, quer saber quanto do código converte sozinho e, depois, gerar o esquema de destino, sem instalar ferramenta local. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O DMS Schema Conversion, com o relatório de avaliação e a conversão no console",
+    "Ele avalia e converte esquema e código no próprio AWS DMS, sem instalação, e aponta o que exige trabalho manual."
+   ],
+   [
+    "Uma tarefa de carga completa do AWS DMS, com a criação automática das tabelas",
+    "Cria tabelas e chaves primárias básicas e move dados, mas não converte procedimentos."
+   ],
+   [
+    "Um crawler do AWS Glue no Oracle, com exportação do esquema do catálogo",
+    "O crawler descreve colunas e tipos e não converte código PL/SQL."
+   ],
+   [
+    "Um snapshot do Oracle restaurado em um cluster do Aurora PostgreSQL",
+    "Os motores são diferentes; não há restauração de Oracle em PostgreSQL."
+   ]
+  ],
+  "resolver": "Troca de motor com código a converter pede ferramenta de conversão de esquema; a tarefa do DMS move os dados.",
+  "executar": [
+   "No console do DMS, crie o perfil de instância, os dois provedores de dados e o projeto de migração.",
+   "Abra o projeto em Schema conversion, selecione o esquema e escolha Assess.",
+   "Converta, revise os itens de ação e aplique no destino ou exporte os scripts."
+  ]
+ }
+]

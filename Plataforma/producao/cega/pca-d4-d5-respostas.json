@@ -1,0 +1,462 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "BD",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "D",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": ""
+ },
+ "7": {
+  "r": "D",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "B",
+  "problema": ""
+ },
+ "11": {
+  "r": "AD",
+  "problema": ""
+ },
+ "12": {
+  "r": "CE",
+  "problema": ""
+ },
+ "13": {
+  "r": "C",
+  "problema": ""
+ },
+ "14": {
+  "r": "D",
+  "problema": ""
+ },
+ "15": {
+  "r": "BC",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "D",
+  "problema": ""
+ },
+ "20": {
+  "r": "A",
+  "problema": ""
+ },
+ "21": {
+  "r": "A",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "A",
+  "problema": ""
+ },
+ "26": {
+  "r": "C",
+  "problema": ""
+ },
+ "27": {
+  "r": "CD",
+  "problema": ""
+ },
+ "28": {
+  "r": "B",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "B",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": ""
+ },
+ "32": {
+  "r": "AB",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "D",
+  "problema": ""
+ },
+ "35": {
+  "r": "B",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": ""
+ },
+ "38": {
+  "r": "B",
+  "problema": ""
+ },
+ "39": {
+  "r": "C",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "C",
+  "problema": ""
+ },
+ "43": {
+  "r": "AC",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "AD",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": "GRAVE, desatualizada: a alternativa C afirma que orçamentos só notificam, mas o Google Cloud tem orçamentos com limite de gasto (spend cap; disponibilidade geral anunciada em 30/10/2026), que pausam o uso novo de um serviço elegível em um projeto (Gemini API, Agent Platform/Vertex AI, Cloud Run e Cloud Run functions). Correção: dizer no enunciado que era um orçamento só de alertas e que o gasto veio de VMs do Compute Engine; trocar C por 'Esse tipo de orçamento só notifica; para agir sobre as VMs é preciso automatizar a resposta a partir do Pub/Sub'. Fontes: https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps e https://cloud.google.com/blog/topics/cost-management/google-cloud-spend-caps-now-generally-available"
+ },
+ "47": {
+  "r": "A",
+  "problema": "Leve: VMs Spot (C) têm desconto nominal que pode superar o do compromisso de 3 anos, e o enunciado não diz que o banco não tolera interrupções; lida ao pé da letra, 'maior desconto' favorece C. Correção: acrescentar 'e não pode sofrer interrupções' ao enunciado. Fonte: https://cloud.google.com/compute/docs/instances/spot"
+ },
+ "48": {
+  "r": "D",
+  "problema": ""
+ },
+ "49": {
+  "r": "A",
+  "problema": ""
+ },
+ "50": {
+  "r": "B",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": ""
+ },
+ "55": {
+  "r": "CE",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "B",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "D",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "A",
+  "problema": ""
+ },
+ "65": {
+  "r": "C",
+  "problema": ""
+ },
+ "66": {
+  "r": "BC",
+  "problema": ""
+ },
+ "67": {
+  "r": "B",
+  "problema": ""
+ },
+ "68": {
+  "r": "A",
+  "problema": ""
+ },
+ "69": {
+  "r": "C",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": ""
+ },
+ "72": {
+  "r": "A",
+  "problema": ""
+ },
+ "73": {
+  "r": "AB",
+  "problema": ""
+ },
+ "74": {
+  "r": "B",
+  "problema": ""
+ },
+ "75": {
+  "r": "C",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "D",
+  "problema": ""
+ },
+ "78": {
+  "r": "A",
+  "problema": ""
+ },
+ "79": {
+  "r": "A",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "D",
+  "problema": ""
+ },
+ "82": {
+  "r": "C",
+  "problema": ""
+ },
+ "83": {
+  "r": "C",
+  "problema": ""
+ },
+ "84": {
+  "r": "A",
+  "problema": ""
+ },
+ "85": {
+  "r": "BC",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "C",
+  "problema": ""
+ },
+ "88": {
+  "r": "C",
+  "problema": ""
+ },
+ "89": {
+  "r": "AB",
+  "problema": ""
+ },
+ "90": {
+  "r": "D",
+  "problema": ""
+ },
+ "91": {
+  "r": "A",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "C",
+  "problema": ""
+ },
+ "94": {
+  "r": "D",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "D",
+  "problema": ""
+ },
+ "97": {
+  "r": "C",
+  "problema": ""
+ },
+ "98": {
+  "r": "AD",
+  "problema": ""
+ },
+ "99": {
+  "r": "B",
+  "problema": ""
+ },
+ "100": {
+  "r": "A",
+  "problema": ""
+ },
+ "101": {
+  "r": "A",
+  "problema": ""
+ },
+ "102": {
+  "r": "B",
+  "problema": ""
+ },
+ "103": {
+  "r": "A",
+  "problema": ""
+ },
+ "104": {
+  "r": "CE",
+  "problema": ""
+ },
+ "105": {
+  "r": "B",
+  "problema": "Alteração de nome em um módulo é ambígua. Se mudou o nome do módulo ou do recurso (endereço no estado), a configuração antiga deixa de existir e prevent_destroy não impede a destruição; a proteção seria o bloco moved ou a proteção contra exclusão do banco. B só vale se o recurso continua no código e um argumento força a recriação. Correção: 'Uma mudança no argumento name do banco, dentro de um módulo, fez o Terraform planejar a destruição e a recriação do banco'. Fonte: https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+ },
+ "106": {
+  "r": "AD",
+  "problema": ""
+ },
+ "107": {
+  "r": "A",
+  "problema": ""
+ },
+ "108": {
+  "r": "C",
+  "problema": ""
+ },
+ "109": {
+  "r": "BC",
+  "problema": ""
+ },
+ "110": {
+  "r": "A",
+  "problema": ""
+ },
+ "111": {
+  "r": "B",
+  "problema": ""
+ },
+ "112": {
+  "r": "D",
+  "problema": ""
+ },
+ "113": {
+  "r": "C",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "D",
+  "problema": ""
+ }
+}

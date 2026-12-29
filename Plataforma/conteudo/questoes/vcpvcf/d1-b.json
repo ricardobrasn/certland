@@ -1,0 +1,542 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Um cluster reúne hosts da mesma geração de CPU Intel, mas dois modelos têm menos instruções. O modo EVC predefinido daquela geração recusa esses dois hosts. O que o vSphere 9.0 oferece para o caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um modo EVC personalizado, baseado nos recursos comuns dos hosts",
+    "Certa: a versão 9.0 trouxe o EVC personalizado, calculado a partir dos hosts selecionados."
+   ],
+   [
+    "Um cluster sem EVC, com DRS em modo totalmente automatizado",
+    "Sem EVC, a diferença de instruções pode impedir o vMotion que o DRS precisa fazer."
+   ],
+   [
+    "Um modo EVC da geração seguinte, mais recente que os hosts",
+    "Um modo mais novo exige ainda mais recursos de CPU, e nenhum host seria aceito."
+   ],
+   [
+    "Uma regra VM-Host que prenda cada VM a um único modelo de CPU",
+    "Evita a migração em vez de torná-la compatível, e reduz as opções do HA."
+   ]
+  ],
+  "resolver": "Os hosts são da mesma geração, mas não idênticos. O modo predefinido segue o conjunto mais rico da geração, e o personalizado se ajusta ao que os hosts têm em comum.",
+  "executar": [
+   "Selecione o cluster e abra Configure > VMware EVC > Edit",
+   "Crie um modo personalizado com todos os hosts do cluster",
+   "Desligue e ligue as VMs que já estavam usando recursos acima do novo nível"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um cluster com vSphere HA tem admission control ativo, tolera a falha de um host e já não tem folga de capacidade. Quais duas operações podem ser recusadas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ligar uma VM que estava desligada",
+    "Certa: ligar mais uma VM consumiria a capacidade reservada para o failover."
+   ],
+   [
+    "Aumentar a reserva de memória de uma VM",
+    "Certa: a reserva maior reduziria a capacidade de religar VMs após uma falha."
+   ],
+   [
+    "Desligar uma VM de homologação",
+    "Desligar libera recursos e nunca viola a folga de failover."
+   ],
+   [
+    "Reduzir a reserva de CPU de uma VM",
+    "Diminuir a reserva devolve capacidade ao cluster."
+   ],
+   [
+    "Renomear um host do inventário",
+    "A troca de nome não mexe em recursos reservados."
+   ]
+  ],
+  "resolver": "O admission control barra o que gasta a capacidade guardada para uma falha. Pergunte de cada ação se ela consome ou libera recurso.",
+  "executar": [
+   "Abra Configure > vSphere Availability > Edit > Admission Control",
+   "Confira Host failures cluster tolerates e a política Cluster resource Percentage",
+   "Veja a folga em Monitor > vSphere HA > Summary",
+   "Reduza reservas ou acrescente um host, em vez de desativar o controle"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um host secundário parou de enviar heartbeats de rede ao host primário do vSphere HA, mas continua gravando heartbeats em um datastore. O que o host primário conclui?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que o host está isolado ou em uma partição de rede, e segue monitorando suas VMs",
+    "Certa: o heartbeat no datastore mostra que o host está vivo, apesar da perda de rede."
+   ],
+   [
+    "Que o host falhou, e reinicia imediatamente todas as VMs em outros hosts",
+    "A falha só é declarada quando também não há sinal no datastore nem resposta a ping."
+   ],
+   [
+    "Que o datastore está com defeito, e o remove da lista de heartbeat",
+    "O datastore é justamente o canal que continua funcionando."
+   ],
+   [
+    "Que o vCenter está indisponível, e suspende o vSphere HA no cluster",
+    "O HA continua protegendo as VMs mesmo sem o vCenter."
+   ]
+  ],
+  "resolver": "Dois canais, dois resultados: sem rede, mas com disco. O segundo canal existe para diferenciar falha de problema de rede.",
+  "executar": [
+   "Veja o estado do host em Monitor > vSphere HA > Summary",
+   "Confira os datastores em Configure > vSphere Availability > Datastore for Heartbeating",
+   "Teste a rede de gerenciamento com `vmkping -I vmk0 IP_DO_GATEWAY`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma fonte de energia redundante de um host falhou. As VMs seguem normais, mas a equipe quer que, nesses casos, elas saiam do host antes de uma parada. O que deve ser configurado no cluster?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Proactive HA, com o DRS ativado",
+    "Certa: reage à perda de redundância do hardware, e depende do DRS para mover as VMs."
+   ],
+   [
+    "vSphere Fault Tolerance em todas as VMs do host",
+    "Mantém cópias em execução, mas não reage à saúde do hardware do host."
+   ],
+   [
+    "Admission control com dedicated failover host",
+    "Reserva um host para falhas e não evacua hosts degradados."
+   ],
+   [
+    "VM Component Protection com resposta a APD",
+    "Trata da perda de acesso ao armazenamento, e não de fontes de energia."
+   ]
+  ],
+  "resolver": "O host não caiu: apenas perdeu redundância. Agir antes da falha é a função do Proactive HA.",
+  "executar": [
+   "Ative o DRS no cluster",
+   "Abra Configure > vSphere Availability e ative Proactive HA",
+   "Escolha a remediação: quarentena ou modo de manutenção",
+   "Selecione o provedor de saúde do fabricante do servidor"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um administrador quer que as VMs sejam posicionadas automaticamente ao ligar, mas que nenhuma migração por balanceamento ocorra sem sua aprovação. Qual nível de automação do DRS escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Partially Automated",
+    "Certa: o posicionamento inicial é automático, e as migrações aparecem só como recomendação."
+   ],
+   [
+    "Fully Automated",
+    "Também executaria as migrações sem pedir aprovação."
+   ],
+   [
+    "Manual",
+    "Até o posicionamento ao ligar a VM ficaria à espera de aprovação."
+   ],
+   [
+    "Disabled",
+    "A VM ficaria fora das migrações e nem receberia recomendações."
+   ]
+  ],
+  "resolver": "Separe os dois momentos: ligar a VM e balancear a carga. Só um dos níveis trata cada um de um jeito.",
+  "executar": [
+   "Abra Configure > vSphere DRS > Edit > Automation",
+   "Selecione Partially Automated",
+   "Revise as recomendações em Monitor > vSphere DRS > Recommendations e clique em Run DRS Now quando precisar"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um banco de dados é licenciado por núcleo, e suas dez VMs devem rodar em, no máximo, três hosts ao mesmo tempo. O administrador não quer indicar quais são os hosts. Qual recurso do vSphere 9.0 atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Span Limit policy",
+    "Certa: limita um grupo de VMs a certo número de hosts, sem nomeá-los."
+   ],
+   [
+    "Regra VM-Host do tipo Must run on",
+    "Exige criar um grupo com hosts definidos, o que o administrador quer evitar."
+   ],
+   [
+    "Regra Separate Virtual Machines",
+    "Afasta as VMs umas das outras e aumentaria o número de hosts usados."
+   ],
+   [
+    "Resource pool com limite de CPU",
+    "Limita o consumo, e não a quantidade de hosts em que as VMs rodam."
+   ]
+  ],
+  "resolver": "Quantidade fixa de hosts, sem identificá-los: é a definição da política de compute Span Limit, novidade da versão 9.0.",
+  "executar": [
+   "Crie uma tag e aplique-a às dez VMs",
+   "Abra Menu > Policies and Profiles > Compute Policies > Add",
+   "Em Policy type, escolha Limit VM placement span plus one host for maintenance",
+   "Informe a tag e, em Number of hosts, o valor 3",
+   "Verifique no contrato como contar o host substituto usado em manutenções"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Duas VMs têm uma regra VM-Host do tipo Must run on apontando para um grupo com apenas dois hosts. Os dois hosts falham, e o vSphere HA não religa as VMs nos demais. Que mudança permite o failover sem perder a preferência?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trocar a regra para Should run on",
+    "Certa: a regra preferencial pode ser violada pelo HA quando não há outro jeito."
+   ],
+   [
+    "Elevar o limiar de migração do DRS",
+    "Um DRS mais agressivo continua obrigado a respeitar a regra Must."
+   ],
+   [
+    "Aumentar a prioridade de reinício das VMs",
+    "A prioridade muda a ordem do reinício, mas não libera outros hosts."
+   ],
+   [
+    "Criar uma segunda regra Must run on com os outros hosts",
+    "As regras se somam, e a VM só rodaria em hosts presentes nos dois grupos."
+   ]
+  ],
+  "resolver": "O HA nunca viola uma regra obrigatória. Se a intenção é preferência, a regra deve ser Should.",
+  "executar": [
+   "Abra Configure > VM/Host Rules e selecione a regra",
+   "Clique em Edit e troque o tipo para Should run on hosts in group",
+   "Crie um alarme com o evento de violação de regra VM-Host"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um resource pool tem 10 GHz de reserva, já toda comprometida. Uma VM nova, com reserva de 2 GHz, precisa ligar nele. O pool pai tem folga. Qual opção do pool permite que a VM ligue sem alterar o valor da reserva?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Expandable Reservation",
+    "Certa: o pool pode tomar recursos não reservados do pai para atender à reserva da VM."
+   ],
+   [
+    "Scalable Shares",
+    "Ajusta as cotas conforme o número de VMs, sem ampliar reservas."
+   ],
+   [
+    "Limit definido como Unlimited",
+    "O limite trata do consumo máximo, e não da admissão por reserva."
+   ],
+   [
+    "Shares no nível High",
+    "As cotas só decidem a prioridade quando há disputa."
+   ]
+  ],
+  "resolver": "O bloqueio acontece no controle de admissão, por reserva. A saída é deixar o pool buscar reserva no pai.",
+  "executar": [
+   "Clique com o botão direito no resource pool e escolha Edit Resource Settings",
+   "Em CPU, marque Expandable em Reservation Type",
+   "Ligue a VM e confira em Monitor > Resource Reservation"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação pequena não aceita nem o minuto de parada que o vSphere HA causa ao religar a VM em outro host, e o fornecedor não oferece cluster próprio. Qual recurso atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "vSphere Fault Tolerance",
+    "Certa: mantém uma VM secundária em sincronia e assume sem interrupção se o host falhar."
+   ],
+   [
+    "vSphere vMotion com DRS automatizado",
+    "Serve para migrações planejadas, e o host precisa estar funcionando."
+   ],
+   [
+    "Snapshots com memória a cada minuto",
+    "Snapshots não reagem à falha do host e degradam o desempenho."
+   ],
+   [
+    "vSphere Replication com RPO baixo",
+    "A recuperação em outro local leva tempo e pode perder os últimos dados."
+   ]
+  ],
+  "resolver": "Sem nenhuma parada diante da falha do host, só com outra instância já em execução. Isso separa o Fault Tolerance do HA.",
+  "executar": [
+   "Configure um VMkernel com Fault Tolerance logging em rede de 10 Gbit/s",
+   "Clique com o botão direito na VM e escolha Fault Tolerance > Turn On Fault Tolerance",
+   "Valide com Test Failover em janela combinada"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Dois controladores de domínio em VM não podem cair juntos por causa da falha de um único host. O cluster tem DRS. O que o administrador cria?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra Separate Virtual Machines",
+    "Certa: a antiafinidade entre VMs faz o DRS mantê-las em hosts diferentes."
+   ],
+   [
+    "Uma regra Keep Virtual Machines Together",
+    "Colocaria as duas no mesmo host, o oposto do pedido."
+   ],
+   [
+    "Um vApp com ordem de inicialização entre as duas",
+    "Define a sequência ao ligar, sem separar as VMs por host."
+   ],
+   [
+    "Um resource pool dedicado, com reserva para as duas",
+    "Garante recursos, mas as duas ainda podem ficar no mesmo host."
+   ]
+  ],
+  "resolver": "O risco é as duas VMs dividirem um host. A regra de antiafinidade entre VMs é a mais simples, porque dispensa grupos de hosts.",
+  "executar": [
+   "Selecione o cluster e abra Configure > VM/Host Rules > Add",
+   "Escolha Separate Virtual Machines e inclua as duas VMs",
+   "Confira na guia VMs se os hosts são diferentes"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A matriz mantém modelos de VM aprovados em uma biblioteca de conteúdo. As filiais têm vCenter próprio e devem apenas usar esses modelos, sem alterá-los, recebendo as atualizações da matriz. O que configurar nas filiais?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma biblioteca inscrita na biblioteca publicada pela matriz",
+    "Certa: o inscrito sincroniza e consome o conteúdo, mas não pode importar nem alterar itens."
+   ],
+   [
+    "Uma biblioteca local com cópia manual dos modelos a cada mês",
+    "Exige trabalho repetido e permite que as filiais mudem os itens."
+   ],
+   [
+    "Um datastore NFS compartilhado entre os vCenters das filiais",
+    "Compartilhar arquivos não controla versões nem impede alterações."
+   ],
+   [
+    "Uma customization specification exportada da matriz",
+    "Personaliza o sistema convidado e não distribui modelos."
+   ]
+  ],
+  "resolver": "Consumir sem alterar e receber atualizações descreve o par publicação e inscrição das bibliotecas de conteúdo.",
+  "executar": [
+   "Na matriz, edite a biblioteca local, marque Enable publishing e copie a URL",
+   "Na filial, abra Content Libraries > Create > Subscribed content library",
+   "Cole a URL e escolha baixar tudo ou só quando necessário",
+   "Clique em Synchronize para testar"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um modelo do tipo VM Template em uma biblioteca de conteúdo precisa receber patches, sem impedir que outras equipes implantem VMs a partir da versão atual. Qual procedimento usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Fazer check out do modelo, atualizar a VM e fazer check in",
+    "Certa: gera uma nova versão, e a versão anterior segue disponível durante a mudança."
+   ],
+   [
+    "Converter o modelo em VM, atualizar e converter de volta",
+    "Durante a conversão, o modelo fica indisponível para as outras equipes."
+   ],
+   [
+    "Excluir o item, atualizar uma cópia e importá-la como OVF",
+    "Perde o histórico de versões e deixa as equipes sem o modelo."
+   ],
+   [
+    "Ligar o modelo diretamente na biblioteca e instalar os patches",
+    "Um modelo não pode ser ligado sem antes virar uma VM."
+   ]
+  ],
+  "resolver": "A exigência é manter a implantação disponível e ter histórico. O fluxo de check out e check in foi feito para isso.",
+  "executar": [
+   "Abra a biblioteca, selecione o modelo e clique em Check Out VM From This Template",
+   "Ligue a VM, aplique os patches e desligue-a",
+   "Clique em Check In VM to Template e descreva a mudança",
+   "Confira a linha do tempo de versões"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O datastore que guarda uma biblioteca de conteúdo publicada será desativado. Várias filiais estão inscritas nela. No vCenter 9.0, qual é o caminho com menos impacto para elas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Migrar a biblioteca para outro datastore, sem recriá-la",
+    "Certa: a versão 9.0 mantém os identificadores, e as inscrições das filiais continuam válidas."
+   ],
+   [
+    "Criar outra biblioteca e pedir que cada filial se inscreva de novo",
+    "Era a saída antes da versão 9.0 e exige trabalho em todas as filiais."
+   ],
+   [
+    "Mover os arquivos pelo datastore browser e reiniciar o vCenter",
+    "A biblioteca continuaria apontando para o local antigo."
+   ],
+   [
+    "Converter a biblioteca publicada em biblioteca inscrita antes da mudança",
+    "Isso inverteria os papéis e retiraria a origem do conteúdo."
+   ]
+  ],
+  "resolver": "Procure a opção que preserva os identificadores. É a novidade do vCenter 9.0 para bibliotecas locais e publicadas.",
+  "executar": [
+   "Abra Content Libraries e selecione a biblioteca",
+   "Escolha a ação de migrar para outro datastore e indique o destino",
+   "Depois, sincronize uma biblioteca inscrita e confirme que nada foi baixado de novo"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma VM de produção está com vários snapshots de meses atrás, consome muito espaço e ficou lenta. Quais duas afirmações orientam a correção? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Snapshots servem para uso curto e não substituem backup",
+    "Certa: eles dependem do disco base e devem existir só durante uma mudança."
+   ],
+   [
+    "Excluir os snapshots consolida os discos delta no disco base",
+    "Certa: os dados dos deltas são incorporados, a cadeia some e o espaço é liberado."
+   ],
+   [
+    "Excluir um snapshot descarta tudo o que foi gravado depois dele",
+    "Quem descarta as mudanças é a operação de reverter, e não a de excluir."
+   ],
+   [
+    "Os arquivos delta podem ser apagados pelo datastore browser",
+    "Apagar arquivos à mão quebra a cadeia e causa perda de dados."
+   ],
+   [
+    "Aumentar o disco virtual da VM encerra a cadeia de snapshots",
+    "Não é possível ampliar o disco de uma VM com snapshots, e isso não os removeria."
+   ]
+  ],
+  "resolver": "Diferencie excluir de reverter, e não mexa nos arquivos da cadeia. O ganho de desempenho vem da consolidação.",
+  "executar": [
+   "Confira a coluna Snapshots na lista de VMs do vSphere Client",
+   "Abra Snapshots > Manage Snapshots e escolha Delete All em horário de pouco uso",
+   "Se surgir o aviso, use Snapshots > Consolidate",
+   "Crie uma tarefa agendada para excluir snapshots antigos"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Várias VMs antigas serão levadas a uma versão mais nova de hardware virtual. Qual ordem a documentação recomenda para cada VM?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Atualizar o VMware Tools e depois a compatibilidade da VM",
+    "Certa: os drivers novos precisam estar presentes antes que o hardware virtual mude."
+   ],
+   [
+    "Atualizar a compatibilidade da VM e depois o VMware Tools",
+    "O convidado poderia encontrar dispositivos novos sem os drivers adequados."
+   ],
+   [
+    "Remover o VMware Tools e depois atualizar a compatibilidade",
+    "Sem as ferramentas, a VM pode perder drivers de rede e de disco."
+   ],
+   [
+    "Atualizar só a compatibilidade, porque ela já inclui o VMware Tools",
+    "São atualizações separadas, e uma não traz a outra."
+   ]
+  ],
+  "resolver": "Pense nos drivers: o sistema convidado precisa deles antes de ver o hardware novo.",
+  "executar": [
+   "Faça backup ou snapshot da VM",
+   "Clique com o botão direito na VM e escolha Guest OS > Upgrade VMware Tools",
+   "Desligue a VM e use Compatibility > Upgrade VM Compatibility",
+   "Ligue a VM, valide rede e disco e exclua o snapshot"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma VM precisa sair de um host com CPU Intel para outro, em outro cluster, com CPU AMD. A janela de parada foi aprovada. Qual método funciona?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cold migration com a VM desligada",
+    "Certa: com a VM desligada, as checagens de compatibilidade de CPU em geral não se aplicam."
+   ],
+   [
+    "vMotion após ativar o EVC nos dois clusters",
+    "O EVC só nivela CPUs do mesmo fabricante."
+   ],
+   [
+    "Migração da VM suspensa entre os dois hosts",
+    "A VM suspensa ainda exige CPU compatível para retomar a execução."
+   ],
+   [
+    "Storage vMotion para um datastore visto pelos dois hosts",
+    "Move os discos, e a VM continua rodando no host de origem."
+   ]
+  ],
+  "resolver": "Fabricantes diferentes descartam vMotion e estado suspenso. Como a parada foi aprovada, desligar a VM resolve.",
+  "executar": [
+   "Desligue a VM pelo sistema convidado",
+   "Clique com o botão direito e escolha Migrate > Change both compute resource and storage",
+   "Selecione o host AMD e a rede de destino",
+   "Ligue a VM e valide a aplicação"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um administrador tenta acrescentar memória a uma VM Windows Server ligada, mas o campo aparece bloqueado. O sistema convidado aceita a operação. O que faltou?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar Memory Hot Plug com a VM desligada",
+    "Certa: a opção precisa ser ligada antes, porque não pode ser mudada com a VM em execução."
+   ],
+   [
+    "Colocar o host em modo de manutenção",
+    "A mudança é na configuração da VM, e não no host."
+   ],
+   [
+    "Reservar toda a memória atual da VM no cluster",
+    "Uma reserva não libera a inclusão de memória com a VM ligada."
+   ],
+   [
+    "Criar um snapshot com o estado da memória",
+    "O snapshot não tem relação com a inclusão a quente."
+   ]
+  ],
+  "resolver": "O convidado aceita, então falta a permissão no hardware virtual. Essa opção vem desligada e só muda com a VM parada.",
+  "executar": [
+   "Desligue a VM na próxima janela",
+   "Abra Edit Settings > Virtual Hardware > Memory",
+   "Marque Enable em Memory Hot Plug e ligue a VM",
+   "Teste acrescentando memória com a VM em execução"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma VM tem 16 GB de memória configurada e 4 GB de reserva. Ao ligá-la, qual é o tamanho do arquivo `.vswp` criado pelo ESX?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "12 GB",
+    "Certa: o arquivo de swap equivale à memória configurada menos a reserva."
+   ],
+   [
+    "16 GB",
+    "Seria o tamanho se a VM não tivesse reserva."
+   ],
+   [
+    "4 GB",
+    "É o valor da reserva, justamente a parte que não precisa de swap."
+   ],
+   [
+    "20 GB",
+    "A reserva é subtraída da memória configurada, e não somada."
+   ]
+  ],
+  "resolver": "A reserva é memória física garantida, portanto só o restante pode ir para swap: 16 - 4 = 12.",
+  "executar": [
+   "Abra Edit Settings > Memory e veja o valor em Reservation",
+   "Ligue a VM e localize o arquivo `.vswp` pelo datastore browser",
+   "Aumente a reserva em uma VM de teste e compare o tamanho após religar"
+  ]
+ }
+]

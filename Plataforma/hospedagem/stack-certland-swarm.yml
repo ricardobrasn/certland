@@ -1,0 +1,75 @@
+version: "3.8"
+# Certland no Portainer da FAC (Docker Swarm + Traefik), no mesmo modelo da stack app-chat.
+# Uma réplica só, e a versão antiga para antes de a nova subir: o banco é SQLite.
+services:
+  certland:
+    image: certland:8 # a versão fica fixa aqui; não depende de variável
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    stop_grace_period: 15s
+    networks:
+      - traefik_public
+    environment:
+      URL_PUBLICA: https://certland.com.br
+      IP_CABECALHO: x-forwarded-for
+      REDE_INTERNA: "sim"
+      INDEXAR: ${INDEXAR:-nao}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      RESPONSAVEL: ${RESPONSAVEL:-}
+      CONTATO: ${CONTATO:-}
+      DONO_EMAIL: ${DONO_EMAIL:-}
+    volumes:
+      - dados:/dados
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      mode: replicated
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+      update_config:
+        order: stop-first
+        failure_action: rollback
+      rollback_config:
+        order: stop-first
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+      placement:
+        constraints:
+          - node.role == manager
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=traefik_public
+        - traefik.http.routers.certland.rule=Host(`certland.com.br`) || Host(`www.certland.com.br`)
+        - traefik.http.routers.certland.entrypoints=websecure
+        - traefik.http.routers.certland.tls.certresolver=le
+        - traefik.http.routers.certland.service=certland
+        - traefik.http.routers.certland.middlewares=certland-www
+        - traefik.http.middlewares.certland-www.redirectregex.regex=^https?://www\.certland\.com\.br/(.*)
+        - traefik.http.middlewares.certland-www.redirectregex.replacement=https://certland.com.br/$${1}
+        - traefik.http.middlewares.certland-www.redirectregex.permanent=true
+        - traefik.http.services.certland.loadbalancer.server.port=8770
+
+networks:
+  traefik_public:
+    external: true
+
+# O banco mora aqui. O volume é externo: atualizar, recriar ou excluir a stack nunca apaga nem troca este volume.
+# Só para instalar em um servidor novo: crie antes o volume certland_dados em Volumes > Add volume.
+volumes:
+  dados:
+    external: true
+    name: certland_dados

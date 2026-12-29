@@ -1,0 +1,422 @@
+{
+ "1": {
+  "r": "C",
+  "problema": ""
+ },
+ "2": {
+  "r": "A",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "D",
+  "problema": ""
+ },
+ "7": {
+  "r": "C",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "B",
+  "problema": ""
+ },
+ "10": {
+  "r": "C",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "C",
+  "problema": ""
+ },
+ "13": {
+  "r": "A",
+  "problema": ""
+ },
+ "14": {
+  "r": "A",
+  "problema": ""
+ },
+ "15": {
+  "r": "AE",
+  "problema": ""
+ },
+ "16": {
+  "r": "B",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "C",
+  "problema": ""
+ },
+ "21": {
+  "r": "A",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "BC",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "B",
+  "problema": ""
+ },
+ "30": {
+  "r": "D",
+  "problema": ""
+ },
+ "31": {
+  "r": "B",
+  "problema": ""
+ },
+ "32": {
+  "r": "C",
+  "problema": ""
+ },
+ "33": {
+  "r": "A",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": ""
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "D",
+  "problema": ""
+ },
+ "40": {
+  "r": "A",
+  "problema": ""
+ },
+ "41": {
+  "r": "D",
+  "problema": "Leve: a consulta DNS ao Collaborator normalmente chega do IP do resolvedor DNS usado pelo servidor, não do IP do próprio servidor. A resposta D continua sendo a única correta. Correção: 'registrou uma consulta DNS e, em seguida, uma requisição HTTP vinda do IP do servidor'. (Observação técnica, sem fonte consultada.)"
+ },
+ "42": {
+  "r": "AB",
+  "problema": ""
+ },
+ "43": {
+  "r": "D",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": ""
+ },
+ "46": {
+  "r": "BD",
+  "problema": ""
+ },
+ "47": {
+  "r": "B",
+  "problema": ""
+ },
+ "48": {
+  "r": "C",
+  "problema": ""
+ },
+ "49": {
+  "r": "B",
+  "problema": ""
+ },
+ "50": {
+  "r": "B",
+  "problema": ""
+ },
+ "51": {
+  "r": "C",
+  "problema": ""
+ },
+ "52": {
+  "r": "C",
+  "problema": ""
+ },
+ "53": {
+  "r": "C",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": ""
+ },
+ "55": {
+  "r": "C",
+  "problema": ""
+ },
+ "56": {
+  "r": "B",
+  "problema": ""
+ },
+ "57": {
+  "r": "AC",
+  "problema": "Leve: o enunciado fala em dez habilidades, mas a alternativa C conclui sobre 'oito das técnicas'. No Caldera, várias habilidades podem implementar a mesma técnica ATT&CK, então a contagem não se sustenta. Correção: 'executou dez habilidades, cada uma de uma técnica diferente do ATT&CK' ou, em C, 'oito das habilidades executadas'. (Observação técnica, sem fonte consultada.)"
+ },
+ "58": {
+  "r": "A",
+  "problema": ""
+ },
+ "59": {
+  "r": "C",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "B",
+  "problema": ""
+ },
+ "63": {
+  "r": "A",
+  "problema": ""
+ },
+ "64": {
+  "r": "C",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "AC",
+  "problema": ""
+ },
+ "67": {
+  "r": "AB",
+  "problema": ""
+ },
+ "68": {
+  "r": "B",
+  "problema": ""
+ },
+ "69": {
+  "r": "A",
+  "problema": "Leve: um scanner de rede não alcançaria uma estação sem placa de rede conectada, o que torna o cenário incoerente. A ordem de A continua correta. Correção: 'em uma estação de laboratório isolada, sem conexão com outras redes, avaliada por um scanner local'."
+ },
+ "70": {
+  "r": "C",
+  "problema": ""
+ },
+ "71": {
+  "r": "C",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "D",
+  "problema": ""
+ },
+ "74": {
+  "r": "D",
+  "problema": ""
+ },
+ "75": {
+  "r": "CE",
+  "problema": ""
+ },
+ "76": {
+  "r": "C",
+  "problema": ""
+ },
+ "77": {
+  "r": "C",
+  "problema": ""
+ },
+ "78": {
+  "r": "AB",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "BD",
+  "problema": ""
+ },
+ "81": {
+  "r": "AB",
+  "problema": ""
+ },
+ "82": {
+  "r": "C",
+  "problema": ""
+ },
+ "83": {
+  "r": "C",
+  "problema": ""
+ },
+ "84": {
+  "r": "C",
+  "problema": ""
+ },
+ "85": {
+  "r": "D",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "A",
+  "problema": ""
+ },
+ "89": {
+  "r": "AC",
+  "problema": ""
+ },
+ "90": {
+  "r": "A",
+  "problema": ""
+ },
+ "91": {
+  "r": "A",
+  "problema": ""
+ },
+ "92": {
+  "r": "C",
+  "problema": ""
+ },
+ "93": {
+  "r": "B",
+  "problema": ""
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "B",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "C",
+  "problema": ""
+ },
+ "99": {
+  "r": "C",
+  "problema": ""
+ },
+ "100": {
+  "r": "B",
+  "problema": ""
+ },
+ "101": {
+  "r": "D",
+  "problema": ""
+ },
+ "102": {
+  "r": "D",
+  "problema": ""
+ },
+ "103": {
+  "r": "BD",
+  "problema": ""
+ },
+ "104": {
+  "r": "BC",
+  "problema": ""
+ },
+ "105": {
+  "r": "AB",
+  "problema": ""
+ }
+}

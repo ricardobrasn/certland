@@ -1,0 +1,582 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "BC",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": "Fato frágil: o enunciado diz que o IP 'muda com frequência', mas a documentação desaconselha objetos FQDN para registros A com TTL abaixo de 90 s ou resposta DNS muito variável, e cada objeto guarda no máximo 32 IPv4. D segue a melhor opção. Correção sugerida: trocar por 'cujo IP muda algumas vezes por ano, com TTL de uma hora'. Fonte: https://docs.cloud.google.com/firewall/docs/fqdn-objects-overview"
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "C",
+  "problema": ""
+ },
+ "14": {
+  "r": "D",
+  "problema": ""
+ },
+ "15": {
+  "r": "BD",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "B",
+  "problema": ""
+ },
+ "18": {
+  "r": "D",
+  "problema": ""
+ },
+ "19": {
+  "r": "A",
+  "problema": ""
+ },
+ "20": {
+  "r": "A",
+  "problema": ""
+ },
+ "21": {
+  "r": "A",
+  "problema": ""
+ },
+ "22": {
+  "r": "B",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "B",
+  "problema": ""
+ },
+ "25": {
+  "r": "C",
+  "problema": ""
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "AB",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "B",
+  "problema": ""
+ },
+ "31": {
+  "r": "A",
+  "problema": ""
+ },
+ "32": {
+  "r": "D",
+  "problema": ""
+ },
+ "33": {
+  "r": "A",
+  "problema": ""
+ },
+ "34": {
+  "r": "C",
+  "problema": ""
+ },
+ "35": {
+  "r": "B",
+  "problema": "Nome desatualizado na alternativa B: o Anywhere Cache agora se chama Rapid Cache (algumas ferramentas ainda mostram o nome antigo). Correção sugerida: 'Rapid Cache (antigo Anywhere Cache) na zona das VMs'. O gabarito não muda. Fonte: https://docs.cloud.google.com/storage/docs/anywhere-cache"
+ },
+ "36": {
+  "r": "D",
+  "problema": ""
+ },
+ "37": {
+  "r": "C",
+  "problema": ""
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "DE",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": ""
+ },
+ "41": {
+  "r": "B",
+  "problema": "Redação confusa: 'na semana da Black Friday, hoje daqui a dois dias'. Correção sugerida: 'na semana da Black Friday, que começa em dois dias'. A resposta B continua única."
+ },
+ "42": {
+  "r": "C",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "A",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "A",
+  "problema": ""
+ },
+ "47": {
+  "r": "C",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "D",
+  "problema": ""
+ },
+ "50": {
+  "r": "AB",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "BE",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "C",
+  "problema": ""
+ },
+ "55": {
+  "r": "B",
+  "problema": ""
+ },
+ "56": {
+  "r": "BE",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "AD",
+  "problema": ""
+ },
+ "59": {
+  "r": "C",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "A",
+  "problema": ""
+ },
+ "63": {
+  "r": "B",
+  "problema": ""
+ },
+ "64": {
+  "r": "CE",
+  "problema": ""
+ },
+ "65": {
+  "r": "C",
+  "problema": ""
+ },
+ "66": {
+  "r": "C",
+  "problema": ""
+ },
+ "67": {
+  "r": "B",
+  "problema": ""
+ },
+ "68": {
+  "r": "B",
+  "problema": ""
+ },
+ "69": {
+  "r": "D",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "B",
+  "problema": ""
+ },
+ "72": {
+  "r": "AC",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "D",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": "Nomenclatura (leve): a documentação trata o Dialogflow CX como 'Conversational Agents (Dialogflow CX)' e apresenta o CX Agent Studio como sua evolução. O lote usa 'Conversational Agents' na questão 70 e 'Dialogflow CX' aqui. Correção sugerida: 'Conversational Agents (Dialogflow CX)' nas duas. O gabarito não muda. Fonte: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio"
+ },
+ "76": {
+  "r": "C",
+  "problema": ""
+ },
+ "77": {
+  "r": "B",
+  "problema": ""
+ },
+ "78": {
+  "r": "D",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "B",
+  "problema": ""
+ },
+ "82": {
+  "r": "AB",
+  "problema": ""
+ },
+ "83": {
+  "r": "A",
+  "problema": ""
+ },
+ "84": {
+  "r": "C",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "BE",
+  "problema": ""
+ },
+ "89": {
+  "r": "D",
+  "problema": ""
+ },
+ "90": {
+  "r": "A",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "D",
+  "problema": ""
+ },
+ "94": {
+  "r": "B",
+  "problema": ""
+ },
+ "95": {
+  "r": "B",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "D",
+  "problema": ""
+ },
+ "98": {
+  "r": "CD",
+  "problema": ""
+ },
+ "99": {
+  "r": "B",
+  "problema": ""
+ },
+ "100": {
+  "r": "D",
+  "problema": ""
+ },
+ "101": {
+  "r": "D",
+  "problema": ""
+ },
+ "102": {
+  "r": "B",
+  "problema": ""
+ },
+ "103": {
+  "r": "C",
+  "problema": ""
+ },
+ "104": {
+  "r": "D",
+  "problema": ""
+ },
+ "105": {
+  "r": "B",
+  "problema": ""
+ },
+ "106": {
+  "r": "A",
+  "problema": ""
+ },
+ "107": {
+  "r": "BE",
+  "problema": ""
+ },
+ "108": {
+  "r": "BC",
+  "problema": ""
+ },
+ "109": {
+  "r": "D",
+  "problema": ""
+ },
+ "110": {
+  "r": "C",
+  "problema": ""
+ },
+ "111": {
+  "r": "C",
+  "problema": ""
+ },
+ "112": {
+  "r": "D",
+  "problema": ""
+ },
+ "113": {
+  "r": "A",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "AC",
+  "problema": ""
+ },
+ "116": {
+  "r": "A",
+  "problema": ""
+ },
+ "117": {
+  "r": "C",
+  "problema": ""
+ },
+ "118": {
+  "r": "D",
+  "problema": ""
+ },
+ "119": {
+  "r": "A",
+  "problema": ""
+ },
+ "120": {
+  "r": "C",
+  "problema": ""
+ },
+ "121": {
+  "r": "CD",
+  "problema": ""
+ },
+ "122": {
+  "r": "A",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "AD",
+  "problema": ""
+ },
+ "125": {
+  "r": "C",
+  "problema": ""
+ },
+ "126": {
+  "r": "A",
+  "problema": ""
+ },
+ "127": {
+  "r": "D",
+  "problema": ""
+ },
+ "128": {
+  "r": "D",
+  "problema": ""
+ },
+ "129": {
+  "r": "A",
+  "problema": ""
+ },
+ "130": {
+  "r": "C",
+  "problema": ""
+ },
+ "131": {
+  "r": "A",
+  "problema": ""
+ },
+ "132": {
+  "r": "D",
+  "problema": ""
+ },
+ "133": {
+  "r": "AC",
+  "problema": ""
+ },
+ "134": {
+  "r": "C",
+  "problema": ""
+ },
+ "135": {
+  "r": "B",
+  "problema": ""
+ },
+ "136": {
+  "r": "C",
+  "problema": ""
+ },
+ "137": {
+  "r": "C",
+  "problema": ""
+ },
+ "138": {
+  "r": "AD",
+  "problema": ""
+ },
+ "139": {
+  "r": "B",
+  "problema": ""
+ },
+ "140": {
+  "r": "B",
+  "problema": ""
+ },
+ "141": {
+  "r": "A",
+  "problema": ""
+ },
+ "142": {
+  "r": "A",
+  "problema": ""
+ },
+ "143": {
+  "r": "B",
+  "problema": ""
+ },
+ "144": {
+  "r": "D",
+  "problema": ""
+ },
+ "145": {
+  "r": "C",
+  "problema": ""
+ }
+}

@@ -1,0 +1,13 @@
+# Segredos e dados de clientes: nunca enviar
+privado/
+*.env
+*.db
+*.db-shm
+*.db-wal
+segredo.bin
+
+# Programas e pacotes gerados (pesados)
+Plataforma/ferramentas/
+*.tar
+*.zip
+*.log

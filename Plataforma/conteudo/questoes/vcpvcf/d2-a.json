@@ -1,0 +1,893 @@
+[
+  {
+    "dominio": 2,
+    "enunciado": "Uma LUN usa a política de caminhos Fixed, com um caminho preferencial definido. Esse caminho falha e, uma hora depois, volta a funcionar. O que o host ESX faz?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Retorna ao caminho preferencial assim que ele fica disponível",
+        "Certa: a política Fixed sempre volta ao caminho preferencial quando ele se recupera."
+      ],
+      [
+        "Continua no caminho alternativo até ser reiniciado",
+        "Não reverter é o comportamento da política Most Recently Used."
+      ],
+      [
+        "Passa a alternar as E/S entre os dois caminhos",
+        "A alternância entre caminhos é a política Round Robin."
+      ],
+      [
+        "Marca a LUN como perdida até a intervenção do administrador",
+        "Havendo outro caminho ativo, a LUN não é perdida."
+      ]
+    ],
+    "resolver": "Compare as três políticas: Fixed volta ao preferido, MRU fica onde está e Round Robin distribui.",
+    "executar": [
+      "Veja a política com `esxcli storage nmp device list`",
+      "No vSphere Client, abra Configure > Storage Devices > Properties > Edit Multipathing",
+      "Siga a recomendação do fabricante da cabine antes de mudar a política"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um datastore NFS precisa de vários caminhos de rede até o servidor de arquivos, com o recurso do próprio protocolo. O servidor aceita as versões 3 e 4.1. O que o administrador deve escolher ao montar o datastore?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "NFS 4.1, informando os vários endereços do servidor",
+        "Certa: a versão 4.1 tem multipathing por session trunking."
+      ],
+      [
+        "NFS 3, com a política Round Robin no datastore",
+        "As políticas de caminho valem para dispositivos de bloco, e não para NFS."
+      ],
+      [
+        "NFS 3, montando o mesmo volume também como NFS 4.1",
+        "O mesmo datastore não pode ser montado pelos dois protocolos ao mesmo tempo."
+      ],
+      [
+        "NFS 4.1, com port binding dos adaptadores iSCSI",
+        "Port binding pertence ao iSCSI por software, e não ao NFS."
+      ]
+    ],
+    "resolver": "Entre as versões do protocolo aceitas pelo ESX, só uma oferece multipathing próprio.",
+    "executar": [
+      "Clique com o botão direito no host e escolha Storage > New Datastore > NFS",
+      "Selecione NFS 4.1 e informe os endereços do servidor",
+      "Monte com as mesmas opções em todos os hosts do cluster",
+      "Confira com `esxcli storage nfs41 list`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "A empresa quer trocar um datastore NFS 3 por NFS 4.1 sem parar as VMs. Qual procedimento é adequado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar um datastore NFS 4.1 e mover as VMs com Storage vMotion",
+        "Certa: não há conversão automática, e o Storage vMotion move os discos com a VM ligada."
+      ],
+      [
+        "Editar o datastore atual e mudar a versão do protocolo para 4.1",
+        "O ESX não oferece conversão da versão em um datastore já montado."
+      ],
+      [
+        "Montar o volume com 4.1 em metade dos hosts e manter 3 nos demais",
+        "Os mecanismos de bloqueio são diferentes, e misturá-los pode corromper dados."
+      ],
+      [
+        "Atualizar o ESX, que converte sozinho os datastores NFS 3 antigos",
+        "A atualização do ESX não converte NFS 3 em NFS 4.1."
+      ]
+    ],
+    "resolver": "As VMs não podem parar, e não existe conversão automática. Sobra criar o destino e migrar.",
+    "executar": [
+      "Crie um volume novo no servidor e monte-o como NFS 4.1 em todos os hosts",
+      "Migre as VMs com Migrate > Change storage only",
+      "Desmonte o datastore antigo depois de confirmar que está vazio"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "A segurança exige que o tráfego entre os hosts ESX 9.0 e um servidor NFS seja autenticado e também cifrado na rede. Qual combinação atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "NFS 4.1 com Kerberos krb5p",
+        "Certa: o krb5p, aceito a partir da versão 9.0, soma cifra à identidade e à integridade."
+      ],
+      [
+        "NFS 4.1 com Kerberos krb5i",
+        "O krb5i garante identidade e integridade, mas não cifra os dados."
+      ],
+      [
+        "NFS 3 com autenticação AUTH_SYS",
+        "O AUTH_SYS não oferece autenticação forte nem criptografia."
+      ],
+      [
+        "NFS 3 com Kerberos krb5",
+        "O cliente NFS 3 do ESX não trabalha com Kerberos."
+      ]
+    ],
+    "resolver": "A letra final resume a proteção: i é integridade, p é privacidade. Só a segunda cifra os dados.",
+    "executar": [
+      "Ingresse os hosts no Active Directory e sincronize os relógios por NTP",
+      "Defina a credencial NFS Kerberos do host em Configure > Authentication Services",
+      "Monte o datastore como NFS 4.1 e escolha Kerberos5p"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Depois de excluir muitas VMs, a cabine com LUNs thin continua mostrando o espaço como ocupado. O datastore é VMFS5. Qual mudança faz a devolução do espaço ocorrer automaticamente?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Migrar as VMs para um datastore VMFS6",
+        "Certa: o VMFS6 envia o comando unmap à cabine de forma automática."
+      ],
+      [
+        "Converter os discos das VMs em thick eager zeroed",
+        "Isso ocuparia ainda mais espaço na cabine."
+      ],
+      [
+        "Aumentar o tamanho da LUN apresentada aos hosts",
+        "Mais capacidade não informa à cabine quais blocos estão livres."
+      ],
+      [
+        "Ativar o vSphere HA no cluster que usa o datastore",
+        "O HA religa VMs e não recupera espaço de armazenamento."
+      ]
+    ],
+    "resolver": "No VMFS5 a recuperação é manual. Como não há conversão no local, é preciso criar um VMFS6 e migrar.",
+    "executar": [
+      "Crie um datastore VMFS6 e mova as VMs com Storage vMotion",
+      "Confira Space Reclamation nas propriedades do datastore",
+      "No VMFS5, recupere manualmente com `esxcli storage vmfs unmap -l NOME_DO_DATASTORE`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa quer armazenamento NVMe compartilhado para seus hosts ESX, usando os switches Ethernet e as placas de rede que já possui, sem RDMA e sem Fibre Channel. Qual transporte escolher?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "NVMe over TCP",
+        "Certa: usa a rede Ethernet comum, sem exigir placas com RDMA nem malha FC."
+      ],
+      [
+        "NVMe over RDMA",
+        "Depende de RoCE v2, com placas e rede preparadas para isso."
+      ],
+      [
+        "NVMe over Fibre Channel",
+        "Exige uma malha Fibre Channel, que a empresa não tem."
+      ],
+      [
+        "NVMe over PCIe",
+        "Atende dispositivos locais do host, e não armazenamento compartilhado."
+      ]
+    ],
+    "resolver": "Elimine pelos requisitos: compartilhado tira PCIe, e a falta de RDMA e de FC deixa só um.",
+    "executar": [
+      "Crie um VMkernel com o serviço NVMe over TCP",
+      "Em Configure > Storage Adapters, adicione o Software NVMe over TCP adapter",
+      "Inclua o controlador em Controllers > Add Controller",
+      "Confira os dispositivos com `esxcli nvme namespace list`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um cluster de datastores atualizado para o vCenter 9.0 tinha o Storage DRS balanceando por latência de E/S. O que muda após a atualização?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Só o balanceamento por latência some; o balanceamento por espaço continua",
+        "Certa: a versão 9.0 retirou o balanceador por E/S e o SIOC, e manteve o posicionamento inicial e o critério de espaço."
+      ],
+      [
+        "O Storage DRS inteiro foi removido, e os clusters de datastores viram pastas",
+        "O posicionamento inicial e o balanceamento por espaço continuam disponíveis."
+      ],
+      [
+        "Nada muda, porque o critério de latência apenas trocou de nome no menu",
+        "O recurso perdeu o suporte na versão 9.0, e não foi só renomeado."
+      ],
+      [
+        "O critério de latência passa a exigir uma licença de vSAN por TiB",
+        "Não há licença que devolva o recurso, pois ele foi removido."
+      ]
+    ],
+    "resolver": "Lembre o que saiu na versão 9.0: Storage I/O Control e os balanceadores do Storage DRS baseados em E/S. O restante permanece.",
+    "executar": [
+      "Abra o cluster de datastores em Configure > Storage DRS",
+      "Revise o limite de espaço que dispara recomendações",
+      "Acompanhe a latência por alarmes ou por métricas do VCF Operations"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma cabine Fibre Channel oferece três datastores VMFS com desempenhos diferentes, sem provedor VASA. O administrador quer que as VMs escolham o nível certo por uma política de armazenamento. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Política de armazenamento com regras baseadas em tags",
+        "Certa: as tags descrevem os datastores quando não há capacidades anunciadas por um provedor."
+      ],
+      [
+        "Política com regras de vSAN, como Failures to tolerate",
+        "Essas regras só combinam com datastores vSAN."
+      ],
+      [
+        "Cluster de datastores com os três níveis misturados",
+        "Misturar níveis impede que a VM escolha o desempenho desejado."
+      ],
+      [
+        "Permissões diferentes por equipe em cada datastore",
+        "Permissões limitam o acesso, mas não indicam o nível de serviço."
+      ]
+    ],
+    "resolver": "Sem VASA, o vCenter não conhece as capacidades da cabine. As tags preenchem essa lacuna.",
+    "executar": [
+      "Crie a categoria e as tags Ouro, Prata e Bronze em Tags & Custom Attributes",
+      "Associe uma tag a cada datastore",
+      "Abra Policies and Profiles > VM Storage Policies > Create e ative Tag based placement rules",
+      "Crie uma VM e veja os datastores marcados como compatíveis"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Os hosts disponíveis para um cluster vSAN têm um SSD SAS de cache e quatro SSDs SATA de capacidade cada um. A empresa não vai comprar discos. Qual arquitetura é possível?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vSAN OSA, com grupos de discos de cache e capacidade",
+        "Certa: a OSA aceita SAS e SATA e trabalha em duas camadas."
+      ],
+      [
+        "vSAN ESA, com todos os discos em um storage pool",
+        "A ESA exige dispositivos NVMe certificados no storage pool."
+      ],
+      [
+        "vSAN ESA, usando o SSD SAS só como cache",
+        "A ESA tem camada única e não usa disco de cache dedicado."
+      ],
+      [
+        "vSAN storage cluster, com os hosts atuais",
+        "Esse modelo depende da ESA e de nós certificados para ele."
+      ]
+    ],
+    "resolver": "Olhe o tipo de disco: sem NVMe, a ESA e tudo o que depende dela ficam de fora.",
+    "executar": [
+      "Liste os discos com `esxcli storage core device list`",
+      "Verifique cada modelo no Broadcom Compatibility Guide, na seção vSAN",
+      "No Quickstart do cluster, mantenha vSAN ESA desmarcado e forme os grupos de discos"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um cluster vSAN OSA all-flash usa deduplicação e compressão. Um único disco de capacidade de um host falha. Qual é o impacto nesse host?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Todo o grupo de discos ao qual ele pertence falha",
+        "Certa: com deduplicação, os dados se espalham pelo grupo, e a perda de um disco derruba o conjunto."
+      ],
+      [
+        "Só o disco afetado sai, e o grupo continua ativo",
+        "Isso vale para um disco de capacidade sem a deduplicação ativada."
+      ],
+      [
+        "O host inteiro deixa o cluster vSAN",
+        "Outros grupos de discos do host continuam funcionando."
+      ],
+      [
+        "A deduplicação é desativada em todo o cluster",
+        "A falha não altera a configuração do cluster."
+      ]
+    ],
+    "resolver": "A deduplicação da OSA trabalha por grupo de discos. Por isso, o grupo passa a ser a unidade de falha.",
+    "executar": [
+      "Veja os discos em Configure > vSAN > Disk Management",
+      "Acompanhe a reconstrução em Monitor > vSAN > Resyncing Objects",
+      "Troque o disco e recrie o grupo inteiro"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um arquiteto valida servidores para um cluster vSAN ESA. Quais dois itens são exigências da arquitetura? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Ao menos 128 GB de memória em cada host",
+        "Certa: é o mínimo de memória por host para a ESA."
+      ],
+      [
+        "Rede de pelo menos 10 GbE para o tráfego vSAN",
+        "Certa: 10 GbE é o piso, e 25 GbE ou mais é o recomendado."
+      ],
+      [
+        "Um SSD de cache dedicado para cada grupo de discos",
+        "Cache e grupos de discos pertencem à OSA."
+      ],
+      [
+        "Um controlador RAID configurado em RAID 5",
+        "Quem oferece a proteção é o vSAN, por política, e os discos NVMe dispensam o RAID do controlador."
+      ],
+      [
+        "Um adaptador Fibre Channel por host",
+        "O vSAN usa rede IP entre os hosts, e não malha FC."
+      ]
+    ],
+    "resolver": "Separe o que é da ESA, com NVMe em camada única, do que é da OSA ou de cabines externas.",
+    "executar": [
+      "Prefira modelos listados como vSAN ESA ReadyNode",
+      "Confirme a velocidade dos uplinks com `esxcli network nic list`",
+      "Confira a memória com `esxcli hardware memory get`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um cluster vSAN tem três hosts e VMs com FTT=1 em RAID-1. Um host quebra e ficará duas semanas fora. O que ocorre com os dados?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Continuam acessíveis, mas sem reconstrução da redundância até o host voltar",
+        "Certa: não existe um quarto host onde recriar os componentes perdidos."
+      ],
+      [
+        "Ficam inacessíveis, porque o cluster precisa dos três hosts para operar",
+        "Com FTT=1, a perda de um host é tolerada."
+      ],
+      [
+        "São reconstruídos nos dois hosts restantes, e a redundância volta em uma hora",
+        "Réplicas e witness precisam ficar em três hosts distintos."
+      ],
+      [
+        "São convertidos automaticamente para FTT=0, e a política da VM é alterada",
+        "O vSAN não muda a política; os objetos ficam com redundância reduzida."
+      ]
+    ],
+    "resolver": "Três hosts é o mínimo para tolerar uma falha, mas não para se recuperar dela. Por isso se recomendam quatro.",
+    "executar": [
+      "Verifique em Monitor > vSAN > Virtual Objects os objetos com redundância reduzida",
+      "Rode os testes de Monitor > vSAN > Skyline Health",
+      "Planeje um quarto host para permitir a reconstrução automática"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma rede de lojas precisa de alta disponibilidade local com o menor hardware possível: dois hosts por loja. O data center central tem espaço para VMs de apoio. Qual implantação de vSAN atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Cluster de dois nós, com o witness no data center central",
+        "Certa: os dois hosts guardam os dados, e a testemunha remota garante o quórum."
+      ],
+      [
+        "Cluster padrão de dois nós, sem testemunha",
+        "Sem witness, não há como decidir qual lado continua após uma falha."
+      ],
+      [
+        "Cluster estendido, com um host em cada duas lojas",
+        "Ele pede dois sites com latência baixa e deixaria cada loja sem redundância local."
+      ],
+      [
+        "Compute cluster que monta um datastore vSAN do data center",
+        "A loja dependeria da rede até a matriz para todo o armazenamento."
+      ]
+    ],
+    "resolver": "Dois hosts por local e um ponto central para a testemunha formam o desenho clássico de filial.",
+    "executar": [
+      "Implante o vSAN Witness Appliance no data center central",
+      "Ligue os dois hosts da loja ao mesmo switch ou direto entre si",
+      "No Quickstart do cluster, escolha Two node vSAN cluster e informe o witness"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa avalia um vSAN stretched cluster com quatro hosts em cada site de dados. Entre os sites A e B a latência é de 3 ms RTT. O site C, candidato a hospedar o witness, está a 120 ms RTT dos outros dois. O desenho é suportado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Sim, pois os dois limites de latência foram respeitados",
+        "Certa: até 5 ms RTT entre os sites de dados e até 200 ms RTT até o witness, com até 10 hosts por site."
+      ],
+      [
+        "Não, pois o witness precisa ficar a no máximo 5 ms RTT",
+        "Esse limite vale para os sites de dados, e o witness tolera bem mais."
+      ],
+      [
+        "Não, pois os sites de dados precisam de no máximo 1 ms RTT",
+        "1 ms é o limite entre hosts de um cluster em um único site."
+      ],
+      [
+        "Sim, desde que o witness também armazene uma cópia dos dados",
+        "O witness guarda só metadados, nunca as cópias."
+      ]
+    ],
+    "resolver": "São dois limites: um rígido entre os sites de dados e um folgado até o terceiro site.",
+    "executar": [
+      "Meça a latência com `vmkping -I vmkN IP_DO_HOST_REMOTO` durante o dia todo",
+      "Registre o pior valor, e não a média",
+      "Coloque o witness em um terceiro local, com energia e rede independentes"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um cluster vSAN de 16 hosts ocupa quatro racks, com quatro hosts em cada. As VMs usam FTT=1 em RAID-1. O que garante que a perda de um rack inteiro não derrube os objetos?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar um fault domain para cada rack",
+        "Certa: o vSAN passa a colocar réplicas e witness em racks distintos."
+      ],
+      [
+        "Subir o FTT das VMs para 3 e manter o resto como está",
+        "Sem fault domains, várias cópias ainda podem cair no mesmo rack."
+      ],
+      [
+        "Colocar os quatro racks em um único fault domain",
+        "Um domínio só não separa as cópias entre os racks."
+      ],
+      [
+        "Criar uma regra de antiafinidade do DRS para as VMs",
+        "O DRS define onde a VM executa, e não onde ficam seus dados."
+      ]
+    ],
+    "resolver": "O vSAN só conhece hosts até que alguém informe quais compartilham o rack. Esse é o papel dos fault domains.",
+    "executar": [
+      "Abra Configure > vSAN > Fault Domains",
+      "Crie quatro domínios e arraste os hosts do rack correspondente",
+      "Mantenha o mesmo número de hosts em cada domínio",
+      "Confira em Monitor > vSAN > Virtual Objects > View Placement Details"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um cluster vSAN ESA de cinco hosts usa uma política FTT=1 com RAID-5. A equipe acrescenta dois hosts. O que acontece com os objetos RAID-5?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O vSAN muda o formato de 2+1 para 4+1, cerca de 24 horas depois",
+        "Certa: com seis hosts ou mais, a ESA usa 4+1 e ajusta os objetos sozinha."
+      ],
+      [
+        "Nada muda, pois o formato 3+1 é usado em qualquer tamanho de cluster",
+        "O 3+1 pertence à OSA, e a ESA adapta o formato."
+      ],
+      [
+        "Viram RAID-6 na hora, pois há mais de seis hosts disponíveis",
+        "RAID-6 exige FTT=2, e a política não foi alterada."
+      ],
+      [
+        "Ficam fora de conformidade até o administrador criar outra política",
+        "A mesma política continua válida, e o ajuste é automático."
+      ]
+    ],
+    "resolver": "RAID-5 na ESA é adaptável: menos de seis hosts usa 2+1, seis ou mais usa 4+1. A política não precisa mudar.",
+    "executar": [
+      "Antes da expansão, anote a capacidade usada em Monitor > vSAN > Capacity",
+      "Adicione os hosts e aguarde o ajuste",
+      "Confira os componentes em Virtual Objects > View Placement Details"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma VM com 10 TB de dados precisa tolerar duas falhas de host. O cluster vSAN ESA tem oito hosts, e a prioridade é gastar menos capacidade. Qual política e qual consumo bruto aproximado estão corretos?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "RAID-6 com FTT=2, cerca de 15 TB",
+        "Certa: o esquema 4+2 consome 1,5 vez os dados e tolera duas falhas."
+      ],
+      [
+        "RAID-1 com FTT=2, cerca de 30 TB",
+        "Tolera duas falhas, mas gasta três cópias completas."
+      ],
+      [
+        "RAID-5 com FTT=1, cerca de 12,5 TB",
+        "Gasta menos, mas tolera apenas uma falha."
+      ],
+      [
+        "RAID-1 com FTT=1, cerca de 20 TB",
+        "Tolera só uma falha e ainda gasta mais que RAID-6."
+      ]
+    ],
+    "resolver": "Primeiro filtre por resiliência, duas falhas, e só então compare o consumo: 1,5 vez contra 3 vezes.",
+    "executar": [
+      "Crie a política em Policies and Profiles > VM Storage Policies",
+      "Em vSAN > Availability, escolha 2 failures - RAID-6 (Erasure Coding)",
+      "Compare o consumo na guia Storage rules",
+      "Aplique à VM e confira a conformidade"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Em um cluster vSAN ESA, uma aplicação grava dados que já chegam cifrados, e a compressão não traz ganho para ela. Como desativar a compressão só para essas VMs?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Aplicar a elas uma política com a opção No space efficiency",
+        "Certa: na ESA, a compressão é controlada por política, objeto a objeto."
+      ],
+      [
+        "Desligar a compressão nas configurações do cluster inteiro",
+        "Isso afetaria todas as outras VMs, sem necessidade."
+      ],
+      [
+        "Mover as VMs para um grupo de discos sem compressão",
+        "A ESA não tem grupos de discos."
+      ],
+      [
+        "Marcar Force provisioning na política dessas VMs",
+        "Essa opção trata de criar objetos sem recursos suficientes."
+      ]
+    ],
+    "resolver": "Na OSA, a eficiência é do cluster; na ESA 9.0, a compressão vem ligada e obedece à política da VM.",
+    "executar": [
+      "Clone a política em uso em VM Storage Policies",
+      "Em Storage rules > Space efficiency, escolha No space efficiency",
+      "Aplique a nova política às VMs",
+      "Lembre que a mudança vale só para gravações novas"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um cluster vSAN OSA all-flash hospeda bancos transacionais com poucos blocos repetidos. A equipe quer economizar espaço com o menor impacto no desempenho. O que ativar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Compression-only",
+        "Certa: a documentação indica esse modo para cargas que não ganham com deduplicação, como OLTP."
+      ],
+      [
+        "Deduplicação e compressão",
+        "A deduplicação acrescentaria custo de processamento quase sem retorno nessa carga."
+      ],
+      [
+        "Object space reservation em 100%",
+        "Reserva espaço inteiro e anula a economia."
+      ],
+      [
+        "Flash read cache reservation",
+        "Vale para clusters híbridos e trata de leitura, e não de espaço."
+      ]
+    ],
+    "resolver": "Poucos blocos repetidos significa pouca deduplicação. Fique só com a parte que ajuda.",
+    "executar": [
+      "Abra Configure > vSAN > Services > Data Services > Edit",
+      "Selecione Compression only em Space efficiency",
+      "Acompanhe a reformatação gradual dos discos",
+      "Compare Used Before e Used After em Monitor > vSAN > Capacity"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um cluster vSAN ESA padrão, em um só site e com quatro hosts, tem o Auto-Policy Management ativado e não usa Host Rebuild Reserve. Que proteção a política padrão gerada aplica?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "FTT=1 com RAID-5",
+        "Certa: com quatro hosts, o gerenciamento automático já escolhe RAID-5."
+      ],
+      [
+        "FTT=2 com RAID-6",
+        "A política automática só usa RAID-6 a partir de seis hosts."
+      ],
+      [
+        "FTT=0, sem redundância",
+        "A política automática busca o melhor nível de proteção possível para o cluster."
+      ],
+      [
+        "FTT=3 com RAID-1",
+        "Precisaria de sete hosts ou domínios de falha."
+      ]
+    ],
+    "resolver": "Decore os dois degraus do modo automático: quatro hosts para RAID-5, seis para RAID-6.",
+    "executar": [
+      "Abra Configure > vSAN > Services > Storage > Edit",
+      "Ative Auto-Policy management",
+      "Procure a política com o nome do cluster seguido de Optimal Default Datastore Policy"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Durante uma pane, sobraram dois hosts de um cluster vSAN de quatro. É urgente criar uma VM temporária com a política padrão, FTT=1, mas o provisionamento falha. Qual regra de política permite criá-la mesmo assim?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Force provisioning em Yes",
+        "Certa: cria o objeto mesmo que o cluster não consiga cumprir a política no momento."
+      ],
+      [
+        "Number of disk stripes em 12",
+        "Mais faixas exigem mais recursos, e não menos."
+      ],
+      [
+        "Object space reservation em Thick provisioning",
+        "Exige reservar mais espaço, sem resolver a falta de hosts."
+      ],
+      [
+        "Disable object checksum em Yes",
+        "Retira a verificação de integridade e não muda o número de hosts exigido."
+      ]
+    ],
+    "resolver": "A falha ocorre porque a política não pode ser atendida agora. Só uma regra manda provisionar assim mesmo.",
+    "executar": [
+      "Clone a política padrão e marque Force provisioning como Yes",
+      "Crie a VM com a política clonada",
+      "Quando os hosts voltarem, reaplique a política padrão e confira a conformidade"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma política vSAN tem IOPS limit for object igual a 1.000. A aplicação da VM só faz operações de 64 KB. Quantas dessas operações por segundo o disco consegue fazer antes de ser limitado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "500",
+        "Certa: a conta usa blocos de 32 KB, e cada operação de 64 KB vale duas."
+      ],
+      [
+        "1.000",
+        "Só valeria para operações de até 32 KB."
+      ],
+      [
+        "2.000",
+        "Inverte a ponderação: operações maiores gastam mais do limite."
+      ],
+      [
+        "250",
+        "Seria o resultado para operações de 128 KB."
+      ]
+    ],
+    "resolver": "O limite é ponderado pelo tamanho, com base de 32 KB. Divida 64 por 32 e aplique ao limite.",
+    "executar": [
+      "Descubra o tamanho médio de E/S em Monitor > vSAN > Performance da VM",
+      "Calcule o limite com base em blocos de 32 KB",
+      "Ajuste IOPS limit for object em Advanced Policy Rules"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Para ganhar desempenho, um analista sugere desligar o checksum de objetos em um cluster vSAN ESA. O que responder?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Na ESA o checksum está sempre ativo e não pode ser desligado",
+        "Certa: a opção da política só tem efeito em clusters OSA."
+      ],
+      [
+        "Na ESA o checksum vem desligado e pode ser ativado por política",
+        "É o contrário: ele vem ativo e não há como desativá-lo."
+      ],
+      [
+        "Ele pode ser desligado só nas VMs que usam RAID-1",
+        "O tipo de proteção não altera essa regra."
+      ],
+      [
+        "Ele pode ser desligado depois de remover a criptografia",
+        "Os dois recursos são independentes."
+      ]
+    ],
+    "resolver": "Diferença entre arquiteturas: na OSA há escolha, embora se recomende manter ativo; na ESA, não.",
+    "executar": [
+      "Veja a regra Disable object checksum em Advanced Policy Rules",
+      "Confirme a arquitetura em Configure > vSAN > Services",
+      "Investigue rede e latência em Monitor > vSAN > Performance antes de mexer em integridade"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um host de um cluster vSAN de seis nós será devolvido ao fabricante e não voltará. Os dados precisam manter a proteção completa durante a saída. Qual opção escolher no modo de manutenção?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Full data migration",
+        "Certa: move todos os componentes do host e mantém a conformidade com a política."
+      ],
+      [
+        "Ensure accessibility",
+        "Move só o necessário para as VMs seguirem acessíveis, com redundância reduzida."
+      ],
+      [
+        "No data migration",
+        "Nada é movido, e alguns objetos podem ficar inacessíveis."
+      ],
+      [
+        "Quarantine mode",
+        "É uma resposta do Proactive HA, e não uma opção de evacuação do vSAN."
+      ]
+    ],
+    "resolver": "Saída definitiva mais proteção mantida pedem levar todos os dados embora. A opção rápida serve para paradas curtas.",
+    "executar": [
+      "Rode Monitor > vSAN > Data Migration Pre-check para o host",
+      "Escolha Enter Maintenance Mode > Full data migration",
+      "Acompanhe a movimentação em Resyncing Objects",
+      "Remova o host do cluster depois da conclusão"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "O vSphere HA e o vSAN estão ativos no mesmo cluster. A equipe revisa os endereços de isolamento. Qual rede os agentes do HA usam para se comunicar nesse cluster?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A rede do vSAN",
+        "Certa: com o vSAN ligado, o tráfego entre agentes do HA passa pela rede de armazenamento."
+      ],
+      [
+        "A rede de gerenciamento",
+        "É a usada pelo HA somente quando o vSAN está desligado."
+      ],
+      [
+        "A rede de vMotion",
+        "Ela transporta a memória das VMs em migração, e não os agentes do HA."
+      ],
+      [
+        "A rede de provisionamento",
+        "Serve para migração a frio, clones e snapshots."
+      ]
+    ],
+    "resolver": "Se o HA usasse outra rede, poderia enxergar uma partição diferente da que o vSAN vê. Por isso os dois seguem juntos.",
+    "executar": [
+      "Escolha um IP que responda a ping na rede vSAN",
+      "Em vSphere Availability > Advanced Options, defina `das.usedefaultisolationaddress` como false",
+      "Defina `das.isolationaddress0` com o IP escolhido",
+      "Em cada host, execute Reconfigure for vSphere HA"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Um cluster vSAN HCI com ESA, em produção, deve virar um vSAN storage cluster para servir outros clusters. Como fazer a mudança?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Desativar o vSAN e reconfigurar o cluster como storage cluster",
+        "Certa: não há conversão direta, porque o tipo é definido na criação do cluster vSAN."
+      ],
+      [
+        "Editar os serviços do vSAN e trocar o tipo com as VMs ligadas",
+        "A troca de tipo em um cluster ativo não existe."
+      ],
+      [
+        "Retirar todas as VMs, que o tipo muda sozinho em 24 horas",
+        "O tipo não depende de haver VMs no cluster."
+      ],
+      [
+        "Aplicar uma licença adicional de vSAN por TiB ao cluster",
+        "A licença trata de capacidade contratada, e não do tipo de cluster."
+      ]
+    ],
+    "resolver": "O tipo é escolhido só na criação. Qualquer mudança passa por esvaziar, desativar e configurar de novo.",
+    "executar": [
+      "Mova as VMs e os dados para outro datastore",
+      "Desative o vSAN em Configure > vSAN > Services",
+      "Reconfigure escolhendo vSAN storage cluster, com pelo menos quatro hosts certificados",
+      "Monte o datastore nos clusters clientes em Remote Datastores"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "No vSAN 9.0, um cluster já monta um datastore remoto de um cluster vSAN OSA. A equipe tenta montar também o datastore de um vSAN storage cluster e recebe um erro. Qual é o motivo?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "OSA e ESA não podem ser combinadas no mesmo cluster cliente",
+        "Certa: o storage cluster é ESA, e o cliente que já usa OSA não pode montá-lo."
+      ],
+      [
+        "Um cluster cliente só pode montar um datastore remoto por vez",
+        "O limite é de cinco datastores remotos por cluster cliente."
+      ],
+      [
+        "Um storage cluster só atende clusters com o próprio vSAN desativado",
+        "Clusters vSAN HCI com ESA também podem ser clientes."
+      ],
+      [
+        "Datastores remotos exigem Fibre Channel entre os clusters",
+        "O acesso é por rede IP, no tráfego do vSAN."
+      ]
+    ],
+    "resolver": "O storage cluster é sempre ESA. Descubra a arquitetura do outro datastore e a incompatibilidade aparece.",
+    "executar": [
+      "Veja os datastores montados em Configure > vSAN > Remote Datastores",
+      "Identifique a arquitetura de cada cluster servidor",
+      "Desmonte o datastore OSA depois de mover as VMs, ou use outro cluster cliente"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma auditoria pede dois controles no vSAN: cifrar o tráfego entre hosts e proteger os dados caso um disco seja levado do data center. Quais duas afirmações estão corretas? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "A criptografia em trânsito dispensa um servidor de chaves",
+        "Certa: os próprios hosts geram as chaves simétricas de forma dinâmica."
+      ],
+      [
+        "A criptografia em repouso exige um provedor de chaves",
+        "Certa: ela usa um KMS externo ou o vSphere Native Key Provider."
+      ],
+      [
+        "As duas precisam ser ativadas juntas no cluster",
+        "São independentes e podem ser ligadas separadamente."
+      ],
+      [
+        "A criptografia em trânsito protege o disco removido",
+        "Ela só cobre a rede; o disco é protegido pela cifra em repouso."
+      ],
+      [
+        "A criptografia em repouso é aplicada antes da deduplicação da OSA",
+        "A OSA deduplica e comprime primeiro, e só depois cifra."
+      ]
+    ],
+    "resolver": "Dois riscos, dois recursos: rede e disco. O que persiste no disco precisa de chaves administradas fora do datastore.",
+    "executar": [
+      "Crie um provedor em Configure > Key Providers no vCenter e faça o backup dele",
+      "Abra Configure > vSAN > Services > Data Services > Edit",
+      "Ative Data-At-Rest Encryption e Data-In-Transit Encryption",
+      "Confira em Skyline Health os testes de criptografia"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Uma empresa com vSAN quer oferecer pastas compartilhadas SMB a usuários e NFS a servidores Linux, sem manter VMs de servidor de arquivos. Qual recurso usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vSAN File Service",
+        "Certa: publica compartilhamentos SMB e NFS diretamente sobre o datastore vSAN."
+      ],
+      [
+        "vSAN iSCSI Target Service",
+        "Entrega blocos por iSCSI, e não compartilhamentos de arquivos."
+      ],
+      [
+        "vSAN remote datastore sharing",
+        "Compartilha o datastore com outros clusters, e não com usuários."
+      ],
+      [
+        "Biblioteca de conteúdo publicada",
+        "Distribui modelos e ISOs entre vCenters."
+      ]
+    ],
+    "resolver": "SMB e NFS são protocolos de arquivo. Entre os serviços do vSAN, só um atende por arquivo.",
+    "executar": [
+      "Abra Configure > vSAN > Services > File Service > Enable",
+      "Informe domínio, DNS e um IP por host do cluster",
+      "Em File Shares, crie um compartilhamento SMB e um NFS",
+      "Monte no Linux com `mount -t nfs4 SERVIDOR:/CAMINHO /mnt/DIR`"
+    ]
+  },
+  {
+    "dominio": 2,
+    "enunciado": "Em um cluster vSAN ESA, a equipe quer proteger VMs com snapshots locais agendados e recuperação rápida depois de um ransomware, sem outro site. Qual recurso atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vSAN Data Protection",
+        "Certa: usa os snapshots nativos da ESA, guardados no próprio cluster, para recuperar VMs."
+      ],
+      [
+        "vSAN stretched cluster",
+        "Protege contra a perda de um site, mas replica também a alteração maliciosa."
+      ],
+      [
+        "FTT=2 na política das VMs",
+        "Mais cópias sincronizadas não permitem voltar no tempo."
+      ],
+      [
+        "vSphere HA com VM Monitoring",
+        "Reinicia VMs travadas, sem restaurar dados anteriores."
+      ]
+    ],
+    "resolver": "Ransomware exige voltar a um ponto anterior. Redundância síncrona copia o dano na mesma hora.",
+    "executar": [
+      "Implante o appliance do VMware Live Recovery e registre-o no vCenter",
+      "Crie um grupo de proteção com as VMs e a agenda de snapshots",
+      "Ative a imutabilidade dos snapshots, se a política permitir",
+      "Teste a restauração de uma VM"
+    ]
+  }
+]

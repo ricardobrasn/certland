@@ -1,0 +1,77 @@
+- d3-a#0: `gcloud config get-value project` ; `gcloud compute instances list --filter="status=RUNNING"`
+- d3-a#1: `gcloud compute instances stop VM --zone=ZONA` ; `gcloud compute images create IMAGEM --source-disk=DISCO --source-disk-zone=ZONA --family=FAMILIA`
+- d3-a#2: `gcloud compute images list --filter="family=web-app"` ; `gcloud compute images deprecate IMAGEM_RUIM --state=DEPRECATED` ; `gcloud compute images describe-from-family web-app`
+- d3-a#3: `gcloud compute snapshots create SNAP --source-disk=DISCO --source-disk-zone=us-central1-a` ; `gcloud compute disks create NOVO --source-snapshot=SNAP --zone=southamerica-east1-b`
+- d3-a#4: `gcloud projects add-iam-policy-binding imagens --member=group:GRUPO --role=roles/compute.imageUser`
+- d3-a#5: `gcloud compute disks resize DISCO --size=500GB --zone=ZONA`
+- d3-a#6: `gcloud compute instances add-metadata VM --metadata=serial-port-enable=TRUE --zone=ZONA` ; `gcloud compute connect-to-serial-port VM --zone=ZONA`
+- d3-a#7: `gcloud compute instances stop VM --zone=ZONA` ; `gcloud compute instances set-machine-type VM --machine-type=e2-standard-8 --zone=ZONA` ; `gcloud compute instances start VM --zone=ZONA`
+- d3-a#8: `gcloud compute instance-groups managed rolling-action start-update GRUPO --version=template=NOVO --max-surge=3 --max-unavailable=0 --region=REGIAO` ; `gcloud compute instance-groups managed list-instances GRUPO --region=REGIAO`
+- d3-a#9: `gcloud compute instance-groups managed rolling-action start-update GRUPO --version=template=ATUAL --canary-version=template=NOVO,target-size=20% --region=REGIAO`
+- d3-a#11: `gcloud compute instances update VM --deletion-protection --zone=ZONA`
+- d3-a#12: `gcloud compute instances set-scheduling VM --maintenance-policy=TERMINATE --restart-on-failure --zone=ZONA` ; `gcloud compute instances set-machine-resources VM --accelerator-type=TIPO --accelerator-count=1 --zone=ZONA`
+- d3-a#14: `gcloud compute reset-windows-password VM --user=USUARIO --zone=ZONA`
+- d3-a#15: `gcloud compute snapshots list --filter="sourceDisk~DISCO"` ; `gcloud compute snapshots delete SNAPSHOT_2`
+- d3-a#16: `gcloud compute instances set-disk-auto-delete VM --disk=DISCO --no-auto-delete --zone=ZONA` ; `gcloud compute disks list`
+- d3-a#17: `gcloud compute instance-groups managed abandon-instances GRUPO --instances=VM --zone=ZONA` ; `gcloud compute instance-groups managed resize GRUPO --size=N --zone=ZONA`
+- d3-a#18: `gcloud compute instances suspend VM --zone=ZONA` ; `gcloud compute instances resume VM --zone=ZONA`
+- d3-a#19: `gcloud compute resource-policies create instance-schedule dev --region=REGIAO --vm-start-schedule="0 8 * * 1-5" --vm-stop-schedule="0 19 * * 1-5" --timezone=America/Sao_Paulo` ; `gcloud compute instances add-resource-policies VM --resource-policies=dev --zone=ZONA`
+- d3-a#20: `gcloud compute machine-images create backup-vm --source-instance=VM --source-instance-zone=ZONA`
+- d3-a#21: `gcloud compute tpus tpu-vm list --zone=ZONA` ; `gcloud compute tpus tpu-vm ssh NOME --zone=ZONA --worker=all --command="pip install PACOTE"`
+- d3-b#0: `gcloud components install gke-gcloud-auth-plugin` ; `gcloud container clusters get-credentials prod --region=REGIAO` ; `kubectl config current-context` ; `kubectl get nodes`
+- d3-b#1: `kubectl get pods --all-namespaces -o wide` ; `kubectl describe node NO`
+- d3-b#2: `kubectl describe pod POD` ; `gcloud container clusters update CLUSTER --enable-autoscaling --node-pool=POOL --min-nodes=1 --max-nodes=6 --region=REGIAO` ; `kubectl get nodes -w`
+- d3-b#3: `kubectl logs POD --previous` ; `kubectl describe pod POD`
+- d3-b#4: `kubectl get nodes -l cloud.google.com/gke-nodepool=ANTIGO` ; `kubectl cordon NO` ; `kubectl drain NO --ignore-daemonsets --delete-emptydir-data` ; `gcloud container node-pools delete ANTIGO --cluster=CLUSTER`
+- d3-b#5: `gcloud container clusters update CLUSTER --enable-vertical-pod-autoscaling` ; `kubectl describe vpa NOME`
+- d3-b#6: `kubectl describe hpa NOME`
+- d3-b#7: `kubectl apply -f ARQUIVO`
+- d3-b#8: `kubectl get statefulset,pvc`
+- d3-b#9: `kubectl expose deployment API --port=80 --target-port=8080` ; `kubectl get service API`
+- d3-b#10: `kubectl rollout history deployment/APP` ; `kubectl rollout undo deployment/APP` ; `kubectl rollout status deployment/APP`
+- d3-b#11: `kubectl get pdb` ; `kubectl drain`
+- d3-b#12: `kubectl describe node NO_GPU` ; `kubectl exec POD -- nvidia-smi`
+- d3-b#13: `kubectl apply -f rota.yaml`
+- d3-b#14: `gcloud run revisions list --service=SERVICO --region=REGIAO` ; `gcloud run services update-traffic SERVICO --to-revisions=REVISAO_ANTERIOR=100 --region=REGIAO`
+- d3-b#15: `gcloud run services update SERVICO --max-instances=N --region=REGIAO`
+- d3-b#16: `gcloud run services update SERVICO --concurrency=1 --region=REGIAO`
+- d3-b#17: `gcloud run deploy SERVICO --image=IMAGEM --no-traffic --tag=teste --region=REGIAO` ; `gcloud run services update-traffic`
+- d3-b#20: `gcloud auth application-default login` ; `adk deploy agent_engine --project=PROJETO --region=REGIAO PASTA_DO_AGENTE`
+- d3-b#21: `gcloud run jobs create lote --image=IMAGEM --tasks=50 --parallelism=10 --region=REGIAO` ; `gcloud run jobs execute lote --region=REGIAO`
+- d3-c#0: `gcloud storage buckets update gs://BUCKET --lifecycle-file=regra.json` ; `gcloud storage ls --all-versions gs://BUCKET`
+- d3-c#1: `gcloud storage ls --soft-deleted gs://BUCKET/CAMINHO` ; `gcloud storage restore gs://BUCKET/OBJETO#GERACAO`
+- d3-c#2: `gcloud storage buckets update gs://BUCKET --retention-period=5y` ; `gcloud storage buckets update gs://BUCKET --lock-retention-period`
+- d3-c#3: `gcloud storage buckets update gs://BUCKET --uniform-bucket-level-access`
+- d3-c#4: `gcloud storage buckets update gs://BUCKET --enable-autoclass` ; `gcloud storage buckets describe gs://BUCKET`
+- d3-c#5: `gcloud storage buckets update gs://BUCKET --default-storage-class=STANDARD`
+- d3-c#6: `gcloud storage rsync PASTA gs://BUCKET/PREFIXO --recursive --delete-unmatched-destination-objects --dry-run`
+- d3-c#8: `bq query --use_legacy_sql=false --maximum_bytes_billed=100000000000 'SELECT ...'`
+- d3-c#10: `bq show -j ID_DO_JOB`
+- d3-c#11: `gcloud sql instances patch INSTANCIA --backup-start-time=03:00 --enable-bin-log` ; `gcloud sql backups list --instance=INSTANCIA` ; `gcloud sql instances clone INSTANCIA TESTE --point-in-time=HORARIO`
+- d3-c#12: `gcloud sql instances describe INSTANCIA --format="value(serviceAccountEmailAddress)"` ; `gcloud storage buckets add-iam-policy-binding gs://exportacoes --member=serviceAccount:CONTA --role=roles/storage.objectAdmin`
+- d3-c#13: `gcloud sql instances promote-replica REPLICA`
+- d3-c#14: `gcloud firestore backups schedules create --database='BANCO' --recurrence=daily --retention=4w` ; `gcloud firestore backups list` ; `gcloud firestore databases restore --source-backup=BACKUP --destination-database='NOVO'`
+- d3-c#15: `gcloud firestore indexes composite create --collection-group=COLECAO --field-config=field-path=status,order=ascending --field-config=field-path=criado_em,order=descending`
+- d3-c#16: `gcloud components install cbt`
+- d3-c#17: `gcloud dataflow jobs list --region=REGIAO --status=active` ; `gcloud dataflow jobs drain ID --region=REGIAO`
+- d3-c#19: `gcloud storage objects describe gs://BUCKET/OBJETO` ; `gcloud kms keys versions list --key=CHAVE --keyring=CHAVEIRO --location=LOCAL` ; `gcloud kms keys versions enable VERSAO --key=CHAVE --keyring=CHAVEIRO --location=LOCAL`
+- d3-d#0: `gcloud compute addresses create app-legado --region=REGIAO --subnet=SUBREDE --addresses=10.10.0.15`
+- d3-d#1: `gcloud compute routes create via-fw --network=VPC --destination-range=172.16.0.0/12 --next-hop-instance=VM --next-hop-instance-zone=ZONA`
+- d3-d#2: `gcloud dns managed-zones create interno --dns-name=interno.exemplo. --visibility=private --networks=VPC --description="nomes internos"` ; `gcloud dns record-sets create pedidos.interno.exemplo. --zone=interno --type=A --ttl=300 --rrdatas=10.0.0.5`
+- d3-d#3: `gcloud dns managed-zones create corp --dns-name=corp.exemplo. --visibility=private --networks=VPC --forwarding-targets=IP1,IP2 --description="dns local"`
+- d3-d#4: `gcloud compute routers nats update NAT --router=ROTEADOR --region=REGIAO --enable-dynamic-port-allocation --min-ports-per-vm=128 --max-ports-per-vm=4096`
+- d3-d#5: `gcloud compute addresses create nat-1 --region=REGIAO` ; `gcloud compute routers nats update NAT --router=ROTEADOR --region=REGIAO --nat-external-ip-pool=nat-1`
+- d3-d#6: `gcloud compute firewall-rules create bloqueia-origem --network=VPC --direction=INGRESS --action=DENY --rules=tcp:22 --source-ranges=203.0.113.0/24 --priority=900` ; `gcloud compute firewall-rules list --sort-by=priority`
+- d3-d#7: `gcloud compute firewall-policies create --short-name=bloqueio --folder=PASTA` ; `gcloud compute firewall-policies rules create` ; `gcloud compute firewall-policies associations create --firewall-policy=bloqueio --folder=PASTA`
+- d3-d#9: `gcloud compute networks subnets update SUBREDE --region=REGIAO --enable-private-ip-google-access` ; `gcloud storage ls`
+- d3-d#11: `gcloud logging metrics create pagamentos_recusados --description="recusas" --log-filter='textPayload:"PAGAMENTO_RECUSADO"'`
+- d3-d#14: `gcloud compute networks subnets update SUBREDE --region=REGIAO --enable-flow-logs`
+- d3-d#15: `gcloud compute firewall-rules update REGRA --enable-logging`
+- d3-d#16: `gcloud logging sinks create siem pubsub.googleapis.com/projects/PROJETO/topics/TOPICO --log-filter='severity>=NOTICE'`
+- d3-d#17: `gcloud logging sinks create auditoria bigquery.googleapis.com/projects/CENTRAL/datasets/logs --organization=ID --include-children --log-filter='logName:"cloudaudit.googleapis.com"'`
+- d3-d#18: `gcloud logging buckets update _Default --location=global --retention-days=180` ; `gcloud logging buckets describe _Default --location=global`
+- d3-d#19: `gcloud logging buckets update BUCKET --location=LOCAL --enable-analytics`
+- d3-d#21: `gcloud logging read 'CONSULTA' --limit=20`
+- d3-d#23: `gcloud sql instances patch INSTANCIA --insights-config-query-insights-enabled`
+- d3-d#24: `kubectl apply -n NAMESPACE -f podmonitoring.yaml`
+- d3-d#25: `gcloud recommender recommendations list --recommender=google.compute.instance.MachineTypeRecommender --location=ZONA --project=PROJETO`

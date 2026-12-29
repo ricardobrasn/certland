@@ -1,0 +1,908 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "Uma desenvolvedora empacota em um notebook com macOS uma função Lambda em Python que usa uma biblioteca com extensões em C. Na nuvem, a função `x86_64` falha ao importar a biblioteca com erro de formato binário. O projeto usa AWS SAM. Qual é a correção mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar o pacote com `sam build --use-container`",
+    "O build ocorre em um contêiner semelhante ao ambiente do Lambda, e as extensões são compiladas para Linux."
+   ],
+   [
+    "Aumentar a memória da função para carregar a biblioteca nativa",
+    "O erro é de formato do binário, e não de falta de recursos."
+   ],
+   [
+    "Mover a mesma pasta de dependências para uma camada do Lambda",
+    "A camada levaria os mesmos binários de macOS e o erro continuaria."
+   ],
+   [
+    "Definir `PYTHONPATH` com o caminho da biblioteca nas variáveis de ambiente",
+    "A biblioteca já é encontrada; o problema é que o binário é incompatível com o Linux."
+   ]
+  ],
+  "resolver": "A pista é a compilação em outro sistema operacional. Dependências nativas precisam ser construídas para o sistema e a arquitetura do Lambda.",
+  "executar": [
+   "Inicie o Docker na máquina de desenvolvimento.",
+   "Execute `sam build --use-container` na pasta do template.",
+   "Teste com `sam local invoke NOME_LOGICO_DA_FUNCAO`.",
+   "Publique com `sam deploy --guided`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um pipeline publica imagens no Amazon ECR com o número da versão como tag. Um reenvio acidental trocou o conteúdo da tag `2.4.1`, já em produção. A equipe quer impedir isso para as versões, mas ainda precisa mover a tag `latest`. O que configurar no repositório?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Imutabilidade de tags com um filtro de exclusão para `latest`",
+    "O ECR rejeita o reenvio de tags existentes, exceto das que correspondem ao filtro de exclusão."
+   ],
+   [
+    "Imutabilidade de tags sem exclusões, com `latest` recriada a cada envio",
+    "Sem a exclusão, o segundo envio de `latest` seria recusado porque a tag já existe."
+   ],
+   [
+    "Uma política de ciclo de vida que preserve as imagens com tag de versão",
+    "Essa política controla a expiração de imagens, e não a sobrescrita de tags."
+   ],
+   [
+    "A verificação de imagens no envio, com alerta para tags que já existem",
+    "A verificação procura vulnerabilidades e não avalia a reutilização de tags."
+   ]
+  ],
+  "resolver": "São duas exigências: versões fixas e uma tag móvel. A imutabilidade com exclusão cobre as duas no próprio repositório.",
+  "executar": [
+   "Execute `aws ecr put-image-tag-mutability --repository-name REPOSITORIO --image-tag-mutability IMMUTABLE_WITH_EXCLUSION --image-tag-mutability-exclusion-filters filterType=WILDCARD,filter=latest`.",
+   "Reenvie uma versão existente e confirme o erro `ImageTagAlreadyExistsException`.",
+   "Reenvie `latest` e confirme que a tag foi atualizada."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Cada build move a tag `dev` para a imagem nova em um repositório do Amazon ECR. As imagens antigas ficam sem tag e já ocupam centenas de gigabytes. A equipe quer removê-las 14 dias após o envio, sem manter código. Qual é a solução?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política de ciclo de vida que expire imagens `untagged` com mais de 14 dias",
+    "A regra `sinceImagePushed` aplicada a imagens sem tag faz a limpeza de forma gerenciada."
+   ],
+   [
+    "Uma regra de ciclo de vida do Amazon S3 no bucket em que o ECR guarda as camadas",
+    "As camadas ficam em armazenamento gerenciado pelo ECR, sem um bucket acessível ao cliente."
+   ],
+   [
+    "Uma função Lambda agendada que liste as imagens e chame `BatchDeleteImage`",
+    "Funciona, mas cria código para manter, o que o enunciado quer evitar."
+   ],
+   [
+    "Uma política de repositório que negue o acesso a imagens com mais de 14 dias",
+    "A política de repositório controla permissões e não apaga imagens."
+   ]
+  ],
+  "resolver": "O ECR tem expiração nativa por idade e por estado da tag. Isso elimina a necessidade de rotina própria.",
+  "executar": [
+   "No console do ECR, abra o repositório e escolha Lifecycle Policy.",
+   "Crie a regra com Image status Untagged e Since image pushed de 14 dias.",
+   "Use a prévia da política para ver quais imagens seriam expiradas.",
+   "Salve a regra."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A imagem de um serviço em Go tem 1,2 GB porque inclui o compilador e o código-fonte. Em execução, só o binário é usado. Qual mudança no Dockerfile reduz o tamanho da imagem final com um único comando de build?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Build em múltiplos estágios, copiando o binário para uma imagem base mínima",
+    "`COPY --from` leva só o artefato para o estágio final; o compilador fica no estágio descartado."
+   ],
+   [
+    "Uma instrução `RUN rm -rf` no fim do arquivo para apagar o compilador e as fontes",
+    "A remoção cria uma nova camada, e as anteriores continuam ocupando espaço na imagem."
+   ],
+   [
+    "Uma instrução `EXPOSE` apenas com a porta que o binário usa em execução",
+    "`EXPOSE` documenta portas e não altera o conteúdo da imagem."
+   ],
+   [
+    "Uma instrução `ENTRYPOINT` que aponte diretamente para o binário compilado",
+    "Muda o que é executado, mas todas as camadas do build permanecem."
+   ]
+  ],
+  "resolver": "É preciso separar o ambiente de compilação do de execução. Os múltiplos estágios fazem isso em um só Dockerfile.",
+  "executar": [
+   "Nomeie o primeiro estágio com `FROM golang AS build` e compile o binário nele.",
+   "Inicie um segundo estágio com uma base mínima e use `COPY --from=build ORIGEM DESTINO`.",
+   "Gere a imagem com `docker build -t NOME:TAG .`.",
+   "Compare os tamanhos com `docker images`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um Dockerfile em Node.js faz `COPY . .` e depois `RUN npm ci`. Qualquer alteração no código obriga a reinstalar todas as dependências, que mudam raramente. Como aproveitar melhor o cache de camadas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Copiar `package.json` e o arquivo de lock, rodar `npm ci` e só então copiar o código",
+    "A camada de dependências só é invalidada quando os arquivos de pacote mudam."
+   ],
+   [
+    "Unir as instruções `COPY` e `RUN` em um estágio separado e copiar todo o resultado dele",
+    "O estágio ainda seria invalidado por qualquer mudança no código, pois a ordem é a mesma."
+   ],
+   [
+    "Trocar `npm ci` por `npm install`, que reaproveita os pacotes já instalados",
+    "A camada anterior mudou, então o comando roda de novo a partir de um sistema de arquivos sem os pacotes."
+   ],
+   [
+    "Adicionar `package.json` ao `.dockerignore` para que ele não invalide o cache",
+    "Sem esse arquivo no contexto, a instalação das dependências falha."
+   ]
+  ],
+  "resolver": "O Docker reexecuta todas as instruções a partir da primeira camada alterada. O que muda pouco deve vir antes.",
+  "executar": [
+   "Escreva `COPY package.json package-lock.json ./` antes de `RUN npm ci`.",
+   "Coloque `COPY . .` depois da instalação.",
+   "Altere um arquivo de código e repita `docker build`.",
+   "Confira na saída que a instalação aparece como CACHED."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma auditoria exige provar que produção executa exatamente os mesmos bytes de imagem aprovados em homologação, mesmo que alguém mova uma tag no Amazon ECR. Como a definição de tarefa do Amazon ECS deve referenciar a imagem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pelo digest, no formato `repositorio@sha256:...`",
+    "O digest é calculado a partir do conteúdo, então identifica uma única imagem."
+   ],
+   [
+    "Pela tag com o hash do commit do Git",
+    "Facilita o rastreio, mas a tag ainda pode ser movida para outra imagem se for mutável."
+   ],
+   [
+    "Pela tag `latest` com implantação forçada",
+    "A tag muda a cada build, o que é o oposto de fixar a imagem aprovada."
+   ],
+   [
+    "Pela tag semântica, com o número da compilação como sufixo",
+    "Continua sendo um rótulo, sem garantia de que o conteúdo não mudou."
+   ]
+  ],
+  "resolver": "A pista é a prova de conteúdo mesmo que a tag seja movida. Só o digest está ligado aos bytes da imagem.",
+  "executar": [
+   "Obtenha o digest com `aws ecr describe-images --repository-name REPOSITORIO --image-ids imageTag=TAG`.",
+   "Use `CONTA.dkr.ecr.REGIAO.amazonaws.com/REPOSITORIO@sha256:DIGEST` no campo `image`.",
+   "Registre a revisão com `aws ecs register-task-definition --cli-input-json file://ARQUIVO.json`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto do AWS CodeBuild em instância Linux executa `docker build` e falha com a mensagem de que não consegue se conectar ao daemon do Docker. O buildspec funciona na máquina do desenvolvedor. O que deve ser ajustado no projeto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Habilitar o modo privilegiado do ambiente",
+    "O daemon do Docker só roda dentro do contêiner de build quando ele tem privilégios elevados."
+   ],
+   [
+    "Conceder `ecr:PutImage` ao papel do CodeBuild",
+    "A permissão é necessária para enviar a imagem, mas a falha ocorre antes, na construção."
+   ],
+   [
+    "Associar o projeto a uma VPC com NAT gateway",
+    "O daemon é local; a falha não está ligada ao acesso à rede."
+   ],
+   [
+    "Aumentar o tempo limite do build no projeto",
+    "A conexão com o daemon é recusada de imediato, sem esgotar o tempo."
+   ]
+  ],
+  "resolver": "A mensagem aponta para o daemon local, e não para o ECR. Construir imagens nesse tipo de ambiente requer o modo privilegiado.",
+  "executar": [
+   "Abra o projeto no CodeBuild e edite Environment.",
+   "Em Additional configuration, marque Privileged.",
+   "Execute o build de novo e confira a etapa `docker build` nos logs."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A mesma imagem de contêiner deve rodar em tarefas do AWS Fargate `X86_64` e `ARM64`. Os desenvolvedores querem uma só tag, e cada tarefa deve receber a variante certa. O que publicar no Amazon ECR?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma lista de manifestos que aponte para a variante de cada arquitetura",
+    "Quem baixa a tag recebe a imagem compatível com a própria arquitetura."
+   ],
+   [
+    "Uma imagem `amd64`, que o Fargate converte ao iniciar tarefas `ARM64`",
+    "O Fargate não converte imagens; a tarefa falharia com erro de formato do executável."
+   ],
+   [
+    "Duas imagens enviadas em sequência com a mesma tag, uma por arquitetura",
+    "O segundo envio move a tag, e a primeira variante deixa de ser encontrada por ela."
+   ],
+   [
+    "Uma imagem com os dois binários e a variável `RUNTIME_PLATFORM` na tarefa",
+    "A imagem base continua sendo de uma arquitetura; essa variável não troca o sistema de arquivos."
+   ]
+  ],
+  "resolver": "Uma tag para várias arquiteturas é o papel da imagem multiarquitetura. A lista de manifestos faz a seleção.",
+  "executar": [
+   "Crie um builder com `docker buildx create --use`.",
+   "Execute `docker buildx build --platform linux/amd64,linux/arm64 -t URI_DO_REPOSITORIO:TAG --push .`.",
+   "Confira com `docker buildx imagetools inspect URI_DO_REPOSITORIO:TAG`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Os builds de uma empresa falham de vez em quando por limite de downloads do Docker Hub. A equipe quer continuar usando as imagens públicas, mas obtê-las pelo Amazon ECR, com atualização automática e sem scripts de cópia. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra de pull through cache no registro privado do ECR",
+    "O ECR guarda a imagem no primeiro download e verifica periodicamente se há versão nova na origem."
+   ],
+   [
+    "A replicação entre Regiões do registro privado do ECR",
+    "Copia imagens entre registros do ECR, e não de registros externos."
+   ],
+   [
+    "Um repositório no ECR Public com o mesmo nome da imagem",
+    "Seria preciso copiar e atualizar cada imagem por conta própria."
+   ],
+   [
+    "O cache local de camadas do Docker no projeto do CodeBuild",
+    "Reduz parte dos downloads, mas é temporário e não elimina a dependência direta da origem."
+   ]
+  ],
+  "resolver": "O pedido é um intermediário gerenciado para um registro externo. É para isso que serve o pull through cache.",
+  "executar": [
+   "Guarde a credencial do Docker Hub no Secrets Manager com o prefixo `ecr-pullthroughcache/`.",
+   "No console do ECR, crie uma regra em Private registry, Pull through cache.",
+   "Escolha Docker Hub, o segredo e um prefixo de repositório.",
+   "No Dockerfile, use `CONTA.dkr.ecr.REGIAO.amazonaws.com/PREFIXO/library/IMAGEM:TAG`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Várias equipes publicam bibliotecas npm internas e também consomem pacotes públicos. A empresa quer um endereço único para os dois casos, autenticação com IAM e cópia dos pacotes públicos já usados. Qual solução atende com menos operação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS CodeArtifact com uma conexão externa ao registro público do npm",
+    "O repositório serve os pacotes internos e armazena os públicos que forem solicitados."
+   ],
+   [
+    "Um bucket do Amazon S3 com os pacotes compactados e uma política por equipe",
+    "O S3 não oferece a API do npm nem busca pacotes no registro público."
+   ],
+   [
+    "Um servidor Verdaccio no Amazon ECS com autenticação federada",
+    "Atende ao protocolo, mas exige operar servidor, armazenamento e atualizações."
+   ],
+   [
+    "Um repositório do Amazon ECR com uma tag para cada versão de biblioteca",
+    "O ECR guarda imagens e artefatos OCI, e o cliente npm não o usa como registro de pacotes."
+   ]
+  ],
+  "resolver": "Repositório de pacotes gerenciado, com IAM e origem pública, descreve o CodeArtifact.",
+  "executar": [
+   "Crie um domínio e um repositório no CodeArtifact.",
+   "Associe a conexão externa com `aws codeartifact associate-external-connection --domain DOMINIO --repository REPOSITORIO --external-connection public:npmjs`.",
+   "Configure o cliente com `aws codeartifact login --tool npm --domain DOMINIO --repository REPOSITORIO`.",
+   "Rode `npm install PACOTE` e veja o pacote no console."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto do CodeBuild executa `aws codeartifact login` para instalar pacotes de um repositório do CodeArtifact e recebe acesso negado. O papel de serviço já permite ler o endpoint e os pacotes. Quais permissões ainda faltam para obter o token? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "`codeartifact:GetAuthorizationToken` no domínio",
+    "É a chamada que devolve o token temporário usado pelo cliente de pacotes."
+   ],
+   [
+    "`sts:GetServiceBearerToken` para o serviço CodeArtifact",
+    "A emissão do token depende também dessa permissão do STS."
+   ],
+   [
+    "`codeartifact:PublishPackageVersion` no repositório",
+    "Só é necessária para publicar pacotes, e o projeto apenas os instala."
+   ],
+   [
+    "`secretsmanager:GetSecretValue` no segredo do token",
+    "O token é gerado sob demanda e não fica guardado em um segredo."
+   ],
+   [
+    "`iam:PassRole` no papel de serviço do CodeArtifact",
+    "Nenhum papel é repassado ao CodeArtifact durante a autenticação do cliente."
+   ]
+  ],
+  "resolver": "O comando de login pede um token temporário. Essa operação envolve uma permissão do CodeArtifact e outra do STS.",
+  "executar": [
+   "Abra o papel de serviço do projeto no console do IAM.",
+   "Permita `codeartifact:GetAuthorizationToken` no ARN do domínio.",
+   "Permita `sts:GetServiceBearerToken` com a condição `sts:AWSServiceName` igual a `codeartifact.amazonaws.com`.",
+   "Repita o build."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe gera um arquivo ZIP diferente para cada ambiente porque os endereços dos serviços estão no código. Um erro só apareceu em produção, no pacote que não havia sido testado. Qual prática corrige a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar um único artefato e ler a configuração do ambiente em tempo de execução",
+    "O pacote testado é o mesmo que chega à produção; só os valores externos mudam."
+   ],
+   [
+    "Gerar os pacotes de todos os ambientes no mesmo build e testar cada um deles",
+    "Diminui a diferença, mas mantém vários artefatos e multiplica os testes."
+   ],
+   [
+    "Manter uma branch por ambiente com o endereço correto gravado no código",
+    "Os artefatos continuam distintos, e as branches tendem a divergir."
+   ],
+   [
+    "Repetir os testes unitários no momento da implantação em produção",
+    "Testes unitários não validam os endereços e não eliminam o pacote diferente."
+   ]
+  ],
+  "resolver": "O defeito está em promover algo que não foi testado. Separar a configuração do pacote permite construir uma vez e implantar muitas.",
+  "executar": [
+   "Substitua os endereços fixos por leitura de variáveis de ambiente ou do Parameter Store.",
+   "Defina os valores por ambiente no template de infraestrutura.",
+   "Configure o pipeline para repassar o mesmo artefato a todos os estágios."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um time quer ligar uma funcionalidade nova para os usuários aos poucos, durante 30 minutos, e desligá-la na hora em caso de problema, sem implantar código de novo. A aplicação roda em contêineres e em funções Lambda. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma feature flag no AWS AppConfig com estratégia de implantação linear",
+    "A flag é distribuída de forma gradual e pode ser revertida sem nova versão do código."
+   ],
+   [
+    "Uma variável de ambiente em cada função Lambda e em cada definição de tarefa",
+    "A mudança atinge todos de uma vez e exige atualizar as funções e trocar as tarefas."
+   ],
+   [
+    "Um parâmetro `String` no Parameter Store lido a cada requisição",
+    "Desliga sem deploy, mas não há liberação gradual da mudança."
+   ],
+   [
+    "Uma nova versão publicada com o AWS CodeDeploy em modo canário",
+    "Desloca o tráfego entre versões, o que exige implantar código."
+   ]
+  ],
+  "resolver": "Ativação gradual e reversão sem deploy apontam para feature flags. O AppConfig soma a isso estratégias de implantação da configuração.",
+  "executar": [
+   "Crie a aplicação e o ambiente no AWS AppConfig.",
+   "Crie um perfil de configuração do tipo Feature flag.",
+   "Crie uma estratégia linear com duração de 30 minutos.",
+   "Inicie a implantação e leia a flag pelo AWS AppConfig Agent."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um arquivo JSON inválido foi publicado pelo AWS AppConfig e derrubou a aplicação. A equipe quer que configurações fora do formato esperado sejam recusadas antes de chegar a qualquer cliente. O que deve ser adicionado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um validador com JSON Schema no perfil de configuração",
+    "O AppConfig valida a versão antes da implantação e a impede se o formato estiver errado."
+   ],
+   [
+    "Um alarme do CloudWatch no ambiente do AppConfig",
+    "O alarme reage durante a implantação, quando parte dos clientes já recebeu o erro."
+   ],
+   [
+    "Uma estratégia de implantação com intervalo de bake maior",
+    "Prolonga a observação após a entrega, mas não verifica o conteúdo antes dela."
+   ],
+   [
+    "Um bloco `try/catch` na leitura da configuração em cada cliente",
+    "Atenua o impacto, porém a configuração inválida continua sendo distribuída."
+   ]
+  ],
+  "resolver": "A exigência é bloquear antes da entrega. Validadores atuam nesse ponto; alarmes e bake atuam depois.",
+  "executar": [
+   "Abra o perfil de configuração no console do AWS AppConfig.",
+   "Em Validators, adicione um JSON Schema com os campos obrigatórios.",
+   "Crie uma versão com um campo faltando e tente implantá-la.",
+   "Confirme que a implantação é recusada."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa publica configurações pelo AWS AppConfig ao longo de 20 minutos. Se a taxa de erros da API subir nesse período, a configuração anterior deve voltar sem ação humana. Já existe um alarme do CloudWatch para os erros. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Associar o alarme ao ambiente do AppConfig",
+    "O AppConfig monitora os alarmes do ambiente durante a implantação e reverte se um deles disparar."
+   ],
+   [
+    "Assinar o alarme em um tópico SNS que avise o plantão",
+    "A reversão dependeria de uma pessoa, o que o enunciado descarta."
+   ],
+   [
+    "Associar o alarme a um grupo de implantação do CodeDeploy",
+    "O CodeDeploy reverte versões de aplicação, e não configurações do AppConfig."
+   ],
+   [
+    "Adicionar uma função Lambda como validador do perfil de configuração",
+    "O validador roda antes da implantação e não acompanha a taxa de erros."
+   ]
+  ],
+  "resolver": "A reversão automática já existe no AppConfig. Basta informar quais alarmes ele deve observar no ambiente.",
+  "executar": [
+   "Abra o ambiente no console do AWS AppConfig e escolha Edit.",
+   "Em Monitors, selecione o alarme e o papel do IAM que permite consultá-lo.",
+   "Inicie uma implantação com a estratégia de 20 minutos.",
+   "Force o alarme com `aws cloudwatch set-alarm-state --alarm-name ALARME --state-value ALARM --state-reason teste` e veja a reversão."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma função Lambda lê configurações do AWS AppConfig chamando a API em cada invocação, o que aumenta a latência e o número de chamadas. A equipe quer cache local com pouco código. O que recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar a extensão do AWS AppConfig Agent e ler de `localhost:2772`",
+    "O agente busca a configuração, mantém o cache e a entrega por HTTP local."
+   ],
+   [
+    "Gravar a configuração em `/tmp` durante o build do pacote da função",
+    "O diretório `/tmp` só existe na execução e não é preenchido pelo pacote."
+   ],
+   [
+    "Copiar a configuração para variáveis de ambiente a cada implantação",
+    "Elimina as chamadas, mas mudar a configuração passaria a exigir atualização da função."
+   ],
+   [
+    "Colocar um cluster do ElastiCache na VPC entre a função e o AppConfig",
+    "Reduz as chamadas, mas acrescenta infraestrutura, rede e código."
+   ]
+  ],
+  "resolver": "Cache local e pouco código são o propósito do agente. No Lambda, ele é fornecido como extensão, em uma camada.",
+  "executar": [
+   "Consulte na documentação do AppConfig o ARN da camada para a Região e a arquitetura.",
+   "Adicione a camada à função.",
+   "Permita `appconfig:StartConfigurationSession` e `appconfig:GetLatestConfiguration` no papel da função.",
+   "Leia `http://localhost:2772/applications/APP/environments/AMBIENTE/configurations/PERFIL`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma aplicação guarda parâmetros como `/loja/prod/db/host` e `/loja/prod/db/senha` no Parameter Store, alguns do tipo `SecureString`. Ela precisa carregar todos os valores do ambiente com poucas chamadas e já decifrados. O que é necessário? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Chamar `GetParametersByPath` em `/loja/prod` com `Recursive` e `WithDecryption`",
+    "A chamada percorre a hierarquia e devolve os valores cifrados já em texto claro."
+   ],
+   [
+    "Permitir ao papel da aplicação `kms:Decrypt` na chave usada nos parâmetros",
+    "Ler um `SecureString` decifrado com chave gerenciada pelo cliente exige acesso a essa chave."
+   ],
+   [
+    "Chamar `DescribeParameters` com um filtro pelo caminho `/loja/prod`",
+    "Essa operação devolve metadados, sem os valores dos parâmetros."
+   ],
+   [
+    "Converter os parâmetros `SecureString` para o tipo `StringList`",
+    "Deixaria a senha sem cifra e não ajuda a percorrer a hierarquia."
+   ],
+   [
+    "Permitir ao papel da aplicação `kms:GenerateDataKey` na chave usada nos parâmetros",
+    "Serve para cifrar dados novos; a leitura precisa da operação de decifrar."
+   ]
+  ],
+  "resolver": "A hierarquia permite buscar por caminho em vez de um nome por vez. Como há valores cifrados, a leitura também depende da chave do KMS.",
+  "executar": [
+   "Execute `aws ssm get-parameters-by-path --path /loja/prod --recursive --with-decryption`.",
+   "Conceda `ssm:GetParametersByPath` no caminho e `kms:Decrypt` na chave.",
+   "Trate a paginação com `NextToken`.",
+   "Troque o caminho por uma variável de ambiente para usar o mesmo código em outros ambientes."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Cada ambiente criado por um template do CloudFormation precisa de um token interno próprio, aleatório e com 40 caracteres. Ninguém deve digitar o valor, e ele não pode aparecer no template nem nos parâmetros. Como obter isso sem código adicional?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Declarar um `AWS::SecretsManager::Secret` com `GenerateSecretString`",
+    "O Secrets Manager gera o valor na criação do recurso e o guarda cifrado."
+   ],
+   [
+    "Declarar um `AWS::SSM::Parameter` com o valor vindo de um parâmetro `NoEcho`",
+    "Alguém ainda teria de informar o valor, que passaria pelos parâmetros."
+   ],
+   [
+    "Declarar em `Mappings` um token diferente para cada ambiente da empresa",
+    "Os tokens ficariam em texto claro no template e no repositório."
+   ],
+   [
+    "Declarar a função `Fn::Base64` sobre o nome da stack na propriedade do token",
+    "Base64 só codifica um valor previsível, e não gera nada aleatório."
+   ]
+  ],
+  "resolver": "O valor deve nascer dentro da AWS, sem passar por pessoas ou pelo template. `GenerateSecretString` descreve o formato, e não o conteúdo.",
+  "executar": [
+   "Declare o segredo com `GenerateSecretString` e `PasswordLength: 40`; use `ExcludePunctuation: true` se precisar.",
+   "Entregue à aplicação só o ARN, obtido com `!Ref`.",
+   "Implante com `aws cloudformation deploy --template-file ARQUIVO.yaml --stack-name STACK`.",
+   "Dê ao papel da aplicação `secretsmanager:GetSecretValue` nesse ARN."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma API REST pública do API Gateway, implantada em uma única Região, atende clientes espalhados por vários continentes. A equipe quer reduzir o tempo de conexão desses clientes sem criar nem administrar uma distribuição própria do CloudFront. Qual tipo de endpoint escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Endpoint otimizado para borda (edge-optimized)",
+    "As requisições entram pelo ponto de presença mais próximo, em uma distribuição gerida pela AWS."
+   ],
+   [
+    "Endpoint regional com um domínio personalizado",
+    "Os clientes distantes se conectam direto à Região, sem passar pela rede de borda."
+   ],
+   [
+    "Endpoint privado com um VPC endpoint por continente",
+    "Só aceita tráfego vindo de VPCs, e a API atende clientes públicos."
+   ],
+   [
+    "Endpoint regional com cache ativado no estágio",
+    "O cache fica na Região e não encurta a conexão de quem está longe."
+   ]
+  ],
+  "resolver": "Clientes geograficamente dispersos e nenhuma distribuição própria indicam o endpoint otimizado para borda.",
+  "executar": [
+   "Crie a API com `aws apigateway create-rest-api --name NOME --endpoint-configuration types=EDGE`.",
+   "Implante com `aws apigateway create-deployment --rest-api-id ID_DA_API --stage-name prod`.",
+   "Meça a latência a partir de locais distantes.",
+   "Se precisar controlar a distribuição, use endpoint regional com um CloudFront seu."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um desenvolvedor adicionou um recurso a uma API REST no console do API Gateway. O teste no console funciona, mas a URL do estágio `prod` devolve erro para o novo caminho. O que falta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Implantar a API no estágio `prod`",
+    "O estágio serve um retrato da API; mudanças só aparecem depois de uma nova implantação."
+   ],
+   [
+    "Limpar o cache do estágio `prod`",
+    "Um caminho que não existe no estágio não passa a existir com a limpeza do cache."
+   ],
+   [
+    "Criar um plano de uso para o novo recurso",
+    "Planos de uso controlam cotas por chave de API, e não a publicação de recursos."
+   ],
+   [
+    "Habilitar CORS no novo recurso da API",
+    "CORS afeta chamadas entre origens feitas pelo navegador, e não a existência do caminho."
+   ]
+  ],
+  "resolver": "O teste do console usa a configuração em edição. A URL do estágio usa a última implantação, que ainda não tem o recurso.",
+  "executar": [
+   "No console do API Gateway, abra a API e escolha Deploy API.",
+   "Selecione o estágio `prod` e confirme.",
+   "Pela CLI, use `aws apigateway create-deployment --rest-api-id ID_DA_API --stage-name prod`.",
+   "Chame de novo a URL do estágio."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe quer enviar 5% das requisições do estágio `prod` de uma API REST para uma nova implantação da API, comparar os logs das duas e depois promover ou descartar a mudança. A URL não pode mudar. Qual recurso usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Implantação canário no estágio `prod` do API Gateway",
+    "Uma fração do tráfego do estágio vai para a nova implantação, com logs e métricas separados."
+   ],
+   [
+    "Um segundo estágio `prod-novo` com limitação de 5% das requisições",
+    "Outro estágio tem outra URL, e a limitação rejeita chamadas em vez de dividi-las."
+   ],
+   [
+    "Uma chave de API entregue a 5% dos clientes com um plano de uso próprio",
+    "Planos de uso controlam cota e taxa, e não a implantação que atende a chamada."
+   ],
+   [
+    "Um validador de requisições que aceite 5% das chamadas na nova versão",
+    "O validador confere parâmetros e corpo; ele não distribui tráfego."
+   ]
+  ],
+  "resolver": "Divisão percentual dentro do mesmo estágio, com promoção ao fim, é a definição do canário do API Gateway.",
+  "executar": [
+   "Abra o estágio `prod` e crie um canário com 5% das requisições.",
+   "Implante a nova versão da API no estágio, que a envia ao canário.",
+   "Compare os logs de execução do canário com os do estágio.",
+   "Escolha Promote canary ou exclua o canário."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa mantém duas versões de uma API em APIs REST separadas. Os clientes devem acessar `api.exemplo.com/v1` e `api.exemplo.com/v2`, sem conhecer os endereços gerados pelo API Gateway. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um domínio personalizado com mapeamentos de caminho para o estágio de cada API",
+    "Cada caminho base aponta para uma API e um estágio sob o mesmo nome."
+   ],
+   [
+    "Dois registros CNAME no Route 53, um para `/v1` e outro para `/v2`",
+    "O DNS resolve nomes de host e não considera o caminho da URL."
+   ],
+   [
+    "Uma variável de estágio com o número da versão em cada uma das APIs",
+    "A variável muda valores dentro do estágio, e não o endereço público."
+   ],
+   [
+    "Dois estágios chamados `v1` e `v2` na API mais recente",
+    "O nome do estágio entraria na URL padrão, e a API antiga ficaria de fora."
+   ]
+  ],
+  "resolver": "São duas APIs sob um único nome, separadas pelo caminho. O domínio personalizado faz essa associação.",
+  "executar": [
+   "Emita um certificado para `api.exemplo.com` no ACM.",
+   "Crie o domínio em API Gateway, Custom domain names.",
+   "Adicione os mapeamentos `v1` e `v2`, cada um com sua API e seu estágio.",
+   "Crie no Route 53 um registro alias para o domínio de destino informado."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma API REST interna deve ser acessível somente a partir de uma VPC, sem passar pela internet pública. Os clientes são instâncias em sub-redes privadas. Quais configurações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Criar a API com tipo de endpoint privado e um endpoint de interface `execute-api`",
+    "As chamadas chegam ao API Gateway pela rede da AWS, por meio do PrivateLink."
+   ],
+   [
+    "Anexar à API uma política de recursos que permita acesso pelo endpoint da VPC",
+    "Uma API privada só pode ser invocada quando a política libera a VPC ou o endpoint de origem."
+   ],
+   [
+    "Criar a API com tipo de endpoint regional e um grupo de segurança que aceite só a VPC",
+    "O endpoint regional é público, e grupos de segurança não se aplicam a ele."
+   ],
+   [
+    "Criar um VPC link que conecte a API ao Network Load Balancer das instâncias",
+    "O VPC link leva a API até recursos privados; aqui o sentido da chamada é o oposto."
+   ],
+   [
+    "Colocar a API otimizada para borda atrás de um peering com a VPC dos clientes",
+    "O peering liga VPCs, e o endpoint de borda continua sendo público."
+   ]
+  ],
+  "resolver": "O acesso parte da VPC para a API. Isso pede um endpoint privado, e o acesso fica bloqueado até a política de recursos permiti-lo.",
+  "executar": [
+   "Crie um endpoint de interface para `com.amazonaws.REGIAO.execute-api` nas sub-redes privadas.",
+   "Crie a API com o tipo Private e associe o endpoint.",
+   "Adicione uma política de recursos com a condição `aws:SourceVpce`.",
+   "Implante a API e chame a URL a partir de uma instância da VPC."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um pipeline do CodePipeline deve usar como origem um repositório no GitHub. A equipe de segurança não aceita tokens pessoais guardados na conta e quer que o pipeline inicie a cada push. Qual é a configuração indicada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma conexão do AWS CodeConnections usada na ação de origem",
+    "A autorização é feita com o aplicativo instalado no GitHub, e os pushes iniciam o pipeline."
+   ],
+   [
+    "Um token pessoal no Secrets Manager referenciado na ação de origem",
+    "O token fica cifrado, mas continua sendo uma credencial pessoal armazenada na conta."
+   ],
+   [
+    "Uma cópia do repositório no Amazon S3 atualizada por uma tarefa agendada",
+    "A sincronização periódica atrasa o início e cria mais um componente."
+   ],
+   [
+    "Uma chave SSH de um desenvolvedor registrada no usuário do IAM do pipeline",
+    "Chaves SSH no IAM servem ao CodeCommit e não autenticam no GitHub."
+   ]
+  ],
+  "resolver": "A restrição é não guardar tokens pessoais. A conexão usa a autorização do aplicativo da AWS no provedor de código.",
+  "executar": [
+   "Abra Developer Tools, Settings, Connections e crie uma conexão com o GitHub.",
+   "Autorize o aplicativo somente nos repositórios necessários.",
+   "Na ação de origem, escolha GitHub (via GitHub App) e a conexão.",
+   "Faça um push e confira o início da execução."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto do CodeBuild ligado ao GitHub deve rodar testes quando um pull request para a branch `main` é aberto ou atualizado, e ignorar os demais eventos. Como configurar sem escrever código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um webhook com filtros para eventos de pull request e a branch base `main`",
+    "O grupo de filtros só inicia o build quando o evento e a branch de destino correspondem."
+   ],
+   [
+    "Um webhook sem filtros e um teste da branch no início do `buildspec.yml`",
+    "O build seria iniciado, e cobrado, para todos os eventos."
+   ],
+   [
+    "Uma regra agendada do EventBridge que consulte os pull requests abertos",
+    "Consultas periódicas atrasam o retorno e exigem código para ler o GitHub."
+   ],
+   [
+    "Um gatilho agendado do CodeBuild com a branch `main` como versão de origem",
+    "Testaria a própria `main` em horários fixos, e não o conteúdo do pull request."
+   ]
+  ],
+  "resolver": "O CodeBuild filtra eventos do repositório no próprio webhook. Um grupo combina o tipo de evento e a branch base.",
+  "executar": [
+   "Edite a origem do projeto e ative a reconstrução a cada mudança enviada ao repositório.",
+   "No grupo de filtros, escolha `PULL_REQUEST_CREATED` e `PULL_REQUEST_UPDATED`.",
+   "Adicione a condição `BASE_REF` com `^refs/heads/main$`.",
+   "Abra um pull request de teste e veja o status no GitHub."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Ao atualizar uma função Lambda, a implantação falha porque as variáveis de ambiente, com muitas regras de negócio em JSON, somam mais de 4 KB. As regras mudam toda semana. Qual é a melhor correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Guardar as regras no AWS AppConfig e só os identificadores na função",
+    "Retira o conteúdo grande das variáveis e permite mudar as regras sem alterar a função."
+   ],
+   [
+    "Pedir ao suporte o aumento da cota de variáveis de ambiente da função",
+    "O limite de 4 KB para o conjunto de variáveis não pode ser aumentado."
+   ],
+   [
+    "Dividir o JSON em várias variáveis de ambiente menores",
+    "O limite vale para a soma de todas as variáveis da função."
+   ],
+   [
+    "Incluir o JSON no pacote da função e publicar uma versão por semana",
+    "Evita o limite, mas cada mudança de regra passa a exigir uma implantação."
+   ]
+  ],
+  "resolver": "São duas pistas: o limite é fixo e as regras mudam com frequência. Um serviço de configuração resolve as duas.",
+  "executar": [
+   "Crie no AppConfig um perfil de configuração em formato livre com as regras.",
+   "Mantenha nas variáveis só os nomes da aplicação, do ambiente e do perfil.",
+   "Leia a configuração pela extensão do AWS AppConfig Agent.",
+   "Atualize as regras com uma nova implantação de configuração."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe quer usar no Lambda uma imagem de contêiner baseada em uma distribuição Linux corporativa, em vez das imagens base da AWS. A imagem inicia, mas a função não recebe eventos. O que falta na imagem?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O cliente de interface de runtime do Lambda para a linguagem usada",
+    "Ele faz a comunicação entre o código e a Runtime API; as imagens base da AWS já o incluem."
+   ],
+   [
+    "Um servidor HTTP que escute na porta 8080 e receba os eventos do Lambda",
+    "A função busca os eventos na Runtime API; o serviço não os envia a uma porta do contêiner."
+   ],
+   [
+    "O agente do Amazon ECS configurado com o nome do cluster de destino",
+    "O agente do ECS é usado em instâncias de contêiner, e não no Lambda."
+   ],
+   [
+    "A instrução `EXPOSE 443` para liberar a entrada de eventos no contêiner",
+    "`EXPOSE` só documenta portas e não estabelece a entrega de eventos."
+   ]
+  ],
+  "resolver": "A diferença está na imagem base. Fora das imagens da AWS, é preciso incluir o componente que conversa com a Runtime API.",
+  "executar": [
+   "Instale o cliente, por exemplo com `pip install awslambdaric`.",
+   "Defina `ENTRYPOINT [\"/usr/bin/python3\", \"-m\", \"awslambdaric\"]` com o caminho do Python da imagem.",
+   "Defina `CMD [\"app.handler\"]`.",
+   "Teste localmente com o Runtime Interface Emulator antes de enviar ao ECR."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto do CodeBuild baixa as mesmas dependências do Maven em todos os builds. Os builds ocorrem poucas vezes por dia, em hosts diferentes, e a equipe quer reaproveitar os downloads. Qual opção é a mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cache no Amazon S3 com o diretório `.m2` listado em `cache/paths` do buildspec",
+    "O cache fica fora do host e está disponível para qualquer build posterior."
+   ],
+   [
+    "Cache local de origem, com todos os arquivos `.m2` incluídos no próprio repositório",
+    "O cache local de origem guarda metadados do Git, e versionar dependências incha o repositório."
+   ],
+   [
+    "Artefatos secundários com a pasta `.m2` publicados ao fim de cada build",
+    "Artefatos são saídas do build e não são restaurados sozinhos no build seguinte."
+   ],
+   [
+    "Cache local personalizado com o diretório `.m2` no host do build",
+    "Depende de cair no mesmo host, o que é improvável com builds espaçados."
+   ]
+  ],
+  "resolver": "Builds espaçados e hosts diferentes tornam o cache local pouco útil. O cache no S3 persiste entre hosts.",
+  "executar": [
+   "Edite o projeto e, em Artifacts, Additional configuration, escolha Cache type Amazon S3.",
+   "Informe o bucket e um prefixo.",
+   "No buildspec, adicione `cache: paths: - '/root/.m2/**/*'`.",
+   "Rode dois builds e compare a duração da fase de instalação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O pacote ZIP de uma função Lambda tem 80 MB compactado e 190 MB descompactado. O envio direto com `aws lambda update-function-code --zip-file` é recusado. Como publicar o pacote sem mudar a aplicação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar o ZIP ao Amazon S3 e informar o bucket e a chave na atualização",
+    "O limite de 50 MB vale para o envio direto; pelo S3 conta o de 250 MB descompactados."
+   ],
+   [
+    "Dividir o ZIP em duas partes e enviá-las com chamadas sucessivas",
+    "Cada chamada substitui o código inteiro da função, sem juntar partes."
+   ],
+   [
+    "Aumentar o armazenamento efêmero `/tmp` da função para 1 GB",
+    "`/tmp` é usado durante a execução e não altera o limite do pacote."
+   ],
+   [
+    "Usar o editor de código do console do Lambda, que aceita pacotes bem maiores",
+    "O envio pelo console também é limitado a 50 MB."
+   ]
+  ],
+  "resolver": "O tamanho descompactado está dentro do limite. Só o caminho de envio precisa mudar.",
+  "executar": [
+   "Execute `aws s3 cp funcao.zip s3://BUCKET/funcao.zip`.",
+   "Execute `aws lambda update-function-code --function-name FUNCAO --s3-bucket BUCKET --s3-key funcao.zip`.",
+   "Aguarde com `aws lambda wait function-updated --function-name FUNCAO`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Imagens no Amazon ECR passam por varredura básica só no envio. Uma imagem publicada há quatro meses, ainda em produção, tinha uma vulnerabilidade divulgada depois do envio, e ninguém foi avisado. A equipe também quer cobrir pacotes de linguagem. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Varredura aprimorada com o Amazon Inspector em modo contínuo",
+    "Reavalia as imagens quando surgem novas vulnerabilidades e cobre sistema operacional e linguagens."
+   ],
+   [
+    "Varredura básica no envio, com imutabilidade de tags no repositório",
+    "A imagem antiga seguiria sem nova análise depois do envio."
+   ],
+   [
+    "Uma política de ciclo de vida que expire imagens com mais de 90 dias",
+    "Apaga imagens por idade, inclusive em uso, e não encontra vulnerabilidades."
+   ],
+   [
+    "Replicação do repositório para uma segunda Região, com varredura no envio",
+    "Analisa a cópia uma única vez, sem acompanhar divulgações futuras."
+   ]
+  ],
+  "resolver": "O problema surgiu depois do envio, então a análise precisa ser contínua, o que a varredura aprimorada faz com o Amazon Inspector. Ao ativá-la, só imagens enviadas há poucos dias são reconhecidas: as antigas precisam ser reenviadas.",
+  "executar": [
+   "Execute `aws ecr put-registry-scanning-configuration --scan-type ENHANCED --rules file://regras.json`, com `scanFrequency` igual a `CONTINUOUS_SCAN`.",
+   "Reenvie as imagens antigas ainda em uso, que aparecem como `SCAN_ELIGIBILITY_EXPIRED`, e ajuste no console do Inspector por quanto tempo as imagens são monitoradas.",
+   "Veja os achados com `aws ecr describe-image-scan-findings --repository-name REPOSITORIO --image-id imageTag=TAG`.",
+   "Crie uma regra do EventBridge para avisar sobre achados críticos."
+  ]
+ }
+]

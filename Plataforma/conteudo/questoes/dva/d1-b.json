@@ -1,0 +1,901 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Um fluxo do Step Functions deve processar 3 milhões de objetos de um bucket S3, com milhares de itens em paralelo. A versão atual usa um estado `Map` comum e falha pelo limite de 25 mil eventos do histórico. Qual mudança atende com menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o `Map` em modo distribuído, com um `ItemReader` que liste os objetos do bucket",
+    "Cada item ou lote roda em uma execução filha com histórico próprio e alto paralelismo."
+   ],
+   [
+    "Manter o `Map` em modo inline e elevar o `MaxConcurrency` para o maior valor aceito",
+    "O modo inline usa o histórico da própria execução, e o limite continuaria."
+   ],
+   [
+    "Trocar o `Map` por um estado `Parallel` com uma ramificação para cada objeto do bucket",
+    "As ramificações são fixas na definição e usam o mesmo histórico."
+   ],
+   [
+    "Converter o fluxo para o tipo Express e manter o `Map` em modo inline sobre os objetos",
+    "A execução Express dura no máximo 5 minutos, pouco para esse volume."
+   ]
+  ],
+  "resolver": "O limite é do histórico de uma única execução. O modo distribuído divide o trabalho em execuções filhas e lê a lista direto do S3.",
+  "executar": [
+   "No `ItemProcessor`, defina `ProcessorConfig` com `Mode` igual a `DISTRIBUTED` e `ExecutionType`.",
+   "No `ItemReader`, use `arn:aws:states:::s3:listObjectsV2` com o bucket e o prefixo.",
+   "Configure `ItemBatcher` e `ToleratedFailurePercentage`.",
+   "Acompanhe com `aws stepfunctions list-map-runs --execution-arn ARN_DA_EXECUCAO`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Trabalhadores em ECS processam vídeos a partir de uma fila SQS com tempo limite de visibilidade de 5 minutos. A maioria leva 3 minutos, mas alguns chegam a 40 e acabam processados por dois trabalhadores. A equipe quer que falhas reais voltem rápido à fila. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Renovar o prazo com `ChangeMessageVisibility` periodicamente enquanto o trabalho estiver em andamento",
+    "O trabalhador ativo mantém a mensagem oculta; se ele cair, ela reaparece em poucos minutos."
+   ],
+   [
+    "Aumentar o tempo limite de visibilidade da fila para uma hora e manter o código atual",
+    "Evita a duplicação, mas uma mensagem de um trabalhador que caiu só voltaria após uma hora."
+   ],
+   [
+    "Apagar a mensagem assim que for recebida e só então iniciar o processamento do vídeo",
+    "Se o trabalhador falhar, a mensagem já não existe e o vídeo é perdido."
+   ],
+   [
+    "Aumentar o período de retenção da fila para o máximo de 14 dias",
+    "A retenção não afeta a visibilidade nem impede o segundo processamento."
+   ]
+  ],
+  "resolver": "São dois requisitos em conflito: duração variável e recuperação rápida. O sinal periódico de renovação atende aos dois.",
+  "executar": [
+   "Em uma thread separada, chame `ChangeMessageVisibility` a cada 2 minutos com o novo prazo.",
+   "Na CLI: `aws sqs change-message-visibility --queue-url URL_DA_FILA --receipt-handle RECIBO --visibility-timeout 300`.",
+   "Pare a renovação e chame `DeleteMessage` ao concluir.",
+   "Lembre que uma mensagem pode ficar oculta por no máximo 12 horas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Algumas mensagens malformadas fazem o consumidor de uma fila SQS falhar sempre, e elas voltam à fila sem parar. A equipe quer isolá-las após 5 tentativas e, depois de corrigir o código, reprocessá-las. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma fila de mensagens mortas com `maxReceiveCount` igual a 5 e, após a correção, o redrive para a origem",
+    "A política de redrive move a mensagem após 5 recebimentos, e o redrive a devolve sem código próprio."
+   ],
+   [
+    "Uma retenção de mensagens igual a 5 minutos na fila e o reenvio manual a partir dos registros de log",
+    "A retenção curta apagaria também mensagens válidas que ainda aguardam."
+   ],
+   [
+    "Uma fila de atraso com `DelaySeconds` igual a 5 e um segundo consumidor para as mensagens atrasadas",
+    "O atraso só posterga a primeira entrega; não separa as mensagens com erro."
+   ],
+   [
+    "Um tempo de visibilidade cinco vezes maior na fila original",
+    "As mensagens ruins voltariam com menos frequência, mas para sempre."
+   ]
+  ],
+  "resolver": "Isolar após N recebimentos é a função da fila de mensagens mortas, e o redrive permite reprocessar depois.",
+  "executar": [
+   "Crie a fila de mensagens mortas do mesmo tipo da original.",
+   "Aplique a política: `aws sqs set-queue-attributes --queue-url URL_DA_FILA --attributes file://redrive.json`, com `deadLetterTargetArn` e `maxReceiveCount`.",
+   "Após a correção, execute `aws sqs start-message-move-task --source-arn ARN_DA_DLQ`.",
+   "Crie um alarme em `ApproximateNumberOfMessagesVisible` da fila de mensagens mortas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um serviço Java precisa enviar por SQS documentos de até 50 MB, preservando a semântica de fila. A equipe quer mudar o mínimo de código no produtor e no consumidor. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A SQS Extended Client Library, que guarda o conteúdo no S3 e envia uma referência",
+    "A biblioteca faz o envio e a leitura no S3 de forma transparente para quem usa a fila."
+   ],
+   [
+    "A compactação gzip do documento, com o corpo da mensagem codificado em base64",
+    "Não há garantia de que 50 MB caibam em 1 MiB, e o base64 ainda aumenta o tamanho."
+   ],
+   [
+    "O envio em lote com `SendMessageBatch`, dividindo o documento em dez mensagens",
+    "O limite de 1 MiB também vale para o lote, e remontar as partes exigiria muito código."
+   ],
+   [
+    "Uma solicitação de aumento da cota de tamanho de mensagem",
+    "O máximo de 1 MiB por mensagem não é ajustável."
+   ]
+  ],
+  "resolver": "O conteúdo passa muito do máximo da mensagem. O padrão é guardar no S3 e enfileirar a referência, e a biblioteca estendida já o implementa.",
+  "executar": [
+   "Adicione a dependência `amazon-sqs-java-extended-client-lib` ao projeto.",
+   "Crie `AmazonSQSExtendedClient` com `ExtendedClientConfiguration` apontando para um bucket.",
+   "Conceda acesso ao bucket para produtor e consumidor.",
+   "Crie uma regra de ciclo de vida para limpar objetos órfãos."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Ao criar um pedido, a aplicação coloca uma mensagem em uma fila SQS padrão para cancelar a reserva não paga. O cancelamento deve ser avaliado 10 minutos depois, mas outras mensagens da mesma fila são imediatas. Qual é a forma mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar somente essa mensagem com `DelaySeconds` igual a 600",
+    "O temporizador por mensagem a esconde por 10 minutos e não afeta as demais."
+   ],
+   [
+    "Configurar `DelaySeconds` igual a 600 como atributo da fila",
+    "O atraso padrão atingiria todas as mensagens que não definem um valor próprio."
+   ],
+   [
+    "Enviar somente essa mensagem com `VisibilityTimeout` igual a 600",
+    "A visibilidade é definida no recebimento, e não no envio da mensagem."
+   ],
+   [
+    "Fazer o consumidor receber a mensagem e aguardar 600 segundos",
+    "Prende um trabalhador durante a espera e exige ampliar a visibilidade."
+   ]
+  ],
+  "resolver": "Atraso de até 15 minutos em mensagens específicas de uma fila padrão é o caso do temporizador de mensagem.",
+  "executar": [
+   "Execute `aws sqs send-message --queue-url URL_DA_FILA --message-body file://cancelamento.json --delay-seconds 600`.",
+   "Verifique `ApproximateNumberOfMessagesDelayed` nos atributos da fila.",
+   "Para atrasos maiores que 15 minutos, use o EventBridge Scheduler."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um produtor envia a uma fila SQS FIFO e, por falhas de rede, repete o envio segundos depois. A repetição tem o corpo idêntico, e o consumidor não deve recebê-la. O produtor não gera identificadores. O que fazer com menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a deduplicação baseada em conteúdo na fila",
+    "O SQS calcula um hash do corpo e descarta repetições dentro de 5 minutos."
+   ],
+   [
+    "Gerar um `MessageDeduplicationId` aleatório em cada envio",
+    "Um identificador novo a cada tentativa faz a repetição parecer outra mensagem."
+   ],
+   [
+    "Ativar o modo de alta vazão da fila FIFO",
+    "Aumenta as transações por segundo, sem mudar o que é considerado duplicado."
+   ],
+   [
+    "Usar o mesmo `MessageGroupId` em todos os envios do produtor",
+    "Define ordem de entrega; mensagens iguais do mesmo grupo ainda seriam aceitas."
+   ]
+  ],
+  "resolver": "Corpo idêntico, repetição em segundos e nenhum identificador disponível: a deduplicação por conteúdo resolve apenas com configuração.",
+  "executar": [
+   "Execute `aws sqs set-queue-attributes --queue-url URL_DA_FILA --attributes ContentBasedDeduplication=true`.",
+   "Envie duas vezes o mesmo corpo com o mesmo grupo.",
+   "Receba as mensagens e confirme que só uma foi entregue."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma regra do EventBridge envia eventos de pedidos a um sistema que espera um JSON pequeno, com nomes de campos diferentes dos originais. Não há necessidade de lógica nem de consulta externa. Como adaptar o conteúdo com menos componentes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configurar um transformador de entrada no destino da regra",
+    "Ele extrai campos por caminho JSON e monta um novo texto a partir de um modelo."
+   ],
+   [
+    "Alterar o padrão de evento da regra para selecionar só os campos necessários",
+    "O padrão decide quais eventos passam, sem modificar o conteúdo enviado."
+   ],
+   [
+    "Adicionar uma função Lambda entre a regra e o sistema de destino",
+    "Funciona, mas é um componente a mais para uma simples troca de campos."
+   ],
+   [
+    "Criar um segundo barramento de eventos dedicado ao sistema de destino",
+    "O barramento repassa o evento original, sem renomear campos."
+   ]
+  ],
+  "resolver": "Reformatar sem lógica é tarefa do input transformer, configurado no próprio destino.",
+  "executar": [
+   "No destino da regra, abra Additional settings e escolha Input transformer.",
+   "Defina o mapa, por exemplo `{\"id\": \"$.detail.pedidoId\"}`, e o modelo `{\"order\": <id>}`.",
+   "Use o Sandbox do console para testar.",
+   "Na CLI, inclua `InputTransformer` em `destinos.json` e execute `aws events put-targets --rule NOME_DA_REGRA --event-bus-name NOME_DO_BARRAMENTO --targets file://destinos.json`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um aplicativo precisa enviar um lembrete a cada usuário no horário que ele escolher, uma única vez e no fuso horário dele. São milhões de lembretes por mês. Qual serviço usar com menos operação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Programações únicas do EventBridge Scheduler, com o fuso horário de cada usuário",
+    "O Scheduler foi feito para milhões de programações, aceita expressão `at()` e fuso horário."
+   ],
+   [
+    "Uma regra agendada do EventBridge por usuário, com expressão cron em UTC",
+    "Barramentos têm poucas regras por padrão, e elas não aceitam fuso nem execução única."
+   ],
+   [
+    "Uma fila SQS padrão com `DelaySeconds` calculado até o horário do lembrete",
+    "O atraso máximo do SQS é de 15 minutos."
+   ],
+   [
+    "Uma função Lambda executada a cada minuto que varre todos os lembretes da tabela",
+    "Funciona, mas exige código próprio e muitas leituras desnecessárias."
+   ]
+  ],
+  "resolver": "Horário individual, execução única, fuso próprio e grande volume apontam para o EventBridge Scheduler.",
+  "executar": [
+   "Execute `aws scheduler create-schedule --name NOME --schedule-expression 'at(2027-03-01T09:00:00)' --schedule-expression-timezone America/Sao_Paulo --flexible-time-window Mode=OFF --target file://destino.json --action-after-completion DELETE`.",
+   "No arquivo do destino, informe `Arn`, `RoleArn` e `Input`.",
+   "Confira com `aws scheduler get-schedule --name NOME`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação publica lotes de eventos com `PutEvents`. A chamada devolve HTTP 200 e não gera exceção, mas às vezes alguns eventos se perdem. O que falta no código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Verificar `FailedEntryCount` e reenviar apenas as entradas com `ErrorCode`",
+    "A chamada pode ter sucesso parcial, e cada entrada da resposta indica o próprio resultado."
+   ],
+   [
+    "Reenviar o lote inteiro sempre que a resposta demorar mais que o normal",
+    "Duplica eventos já aceitos e não identifica quais falharam."
+   ],
+   [
+    "Capturar a exceção de limitação do SDK e aumentar o número de tentativas",
+    "Não há exceção no sucesso parcial, então o SDK não repete nada."
+   ],
+   [
+    "Enviar os eventos um a um para que a chamada tenha uma única entrada",
+    "Mesmo com uma entrada, seria preciso ler a resposta; e o custo de chamadas aumenta."
+   ]
+  ],
+  "resolver": "Operações em lote podem falhar em parte e ainda responder 200. O código precisa inspecionar o resultado por entrada.",
+  "executar": [
+   "Leia `resposta['FailedEntryCount']` após cada chamada.",
+   "Percorra `Entries` na mesma ordem do pedido e separe as que trazem `ErrorCode`.",
+   "Reenvie só essas, com espera exponencial.",
+   "Confirme também que o nome do barramento existe: um nome errado descarta o evento sem erro."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um defeito em um consumidor de eventos do EventBridge ficou 6 horas em produção e gravou dados errados. Depois da correção, a equipe quer processar de novo os eventos daquele período, sem pedir nada aos produtores. O que precisava estar configurado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um arquivo (archive) no barramento, para fazer o replay do intervalo",
+    "O arquivo guarda os eventos, e o replay os reenvia ao barramento por período e por regra."
+   ],
+   [
+    "Uma fila de mensagens mortas no destino da regra, para reler as mensagens",
+    "A fila só recebe eventos que não puderam ser entregues; aqui a entrega deu certo."
+   ],
+   [
+    "Um registro do CloudTrail com eventos de gerenciamento, para reconstruí-los",
+    "O CloudTrail registra chamadas de API, e não o conteúdo dos eventos de negócio."
+   ],
+   [
+    "Um número maior de novas tentativas no destino da regra",
+    "As tentativas valem para falhas de entrega, e o consumidor respondeu com sucesso."
+   ]
+  ],
+  "resolver": "Eventos entregues com sucesso, mas mal processados, só podem ser recuperados se foram arquivados.",
+  "executar": [
+   "Crie o arquivo: `aws events create-archive --archive-name NOME --event-source-arn ARN_DO_BARRAMENTO --retention-days 30`.",
+   "Inicie a repetição: `aws events start-replay --replay-name NOME --event-source-arn ARN_DO_ARQUIVO --event-start-time INICIO --event-end-time FIM --destination Arn=ARN_DO_BARRAMENTO`.",
+   "Garanta que o consumidor seja idempotente antes de repetir."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um tópico SNS distribui pedidos para várias filas SQS. A fila de fraude só deve receber pedidos com valor acima de 1000, campo que está no corpo JSON da mensagem. O produtor não pode ser alterado. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aplicar à assinatura uma política de filtro com escopo `MessageBody`",
+    "O SNS avalia o corpo JSON e só entrega à fila o que atende à condição."
+   ],
+   [
+    "Aplicar à assinatura uma política de filtro com escopo `MessageAttributes`",
+    "Exigiria que o produtor enviasse o valor como atributo, e ele não pode mudar."
+   ],
+   [
+    "Aplicar à fila uma política de acesso com condição sobre o valor do pedido",
+    "Políticas de acesso não leem o corpo da mensagem."
+   ],
+   [
+    "Criar um tópico separado e pedir que os pedidos de alto valor sejam publicados nele",
+    "Obriga o produtor a decidir o destino, o que foi descartado."
+   ]
+  ],
+  "resolver": "O campo está no corpo e o produtor é fixo, então o filtro da assinatura precisa olhar para o corpo.",
+  "executar": [
+   "Defina o escopo: `aws sns set-subscription-attributes --subscription-arn ARN --attribute-name FilterPolicyScope --attribute-value MessageBody`.",
+   "Defina o filtro: `aws sns set-subscription-attributes --subscription-arn ARN --attribute-name FilterPolicy --attribute-value '{\"valor\":[{\"numeric\":[\">\",1000]}]}'`.",
+   "Publique dois pedidos e confira a fila. A mudança pode levar alguns minutos."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Objetos enviados ao prefixo `fotos/` de um bucket precisam acionar três consumidores independentes, com filtros diferentes, inclusive por tamanho do objeto. Notificações diretas do S3 com prefixos sobrepostos foram recusadas. Quais ações resolvem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar o envio de eventos do bucket para o Amazon EventBridge",
+    "Com isso, todos os eventos do bucket chegam ao barramento padrão, sem limite de prefixos sobrepostos."
+   ],
+   [
+    "Criar uma regra do EventBridge por consumidor, com o próprio filtro",
+    "Os padrões aceitam chave, tamanho e outros campos, e várias regras podem coincidir."
+   ],
+   [
+    "Criar três notificações do S3 com o mesmo prefixo e destinos diferentes",
+    "O S3 recusa configurações sobrepostas para o mesmo tipo de evento."
+   ],
+   [
+    "Ativar o log de acesso ao servidor do S3 e ler os arquivos gerados",
+    "Os logs chegam com atraso e sem garantia de entrega completa."
+   ],
+   [
+    "Ativar o S3 Inventory diário e comparar as listas de objetos",
+    "O inventário é periódico e não reage a cada envio."
+   ]
+  ],
+  "resolver": "Vários destinos para o mesmo prefixo e filtro por tamanho vão além das notificações nativas. O caminho é S3 com EventBridge.",
+  "executar": [
+   "Ative: `aws s3api put-bucket-notification-configuration --bucket BUCKET --notification-configuration '{\"EventBridgeConfiguration\":{}}'`. Atenção: o comando substitui a configuração existente.",
+   "Crie regras com `source` igual a `aws.s3` e `detail-type` igual a `Object Created`.",
+   "Filtre por `detail.object.key` e `detail.object.size`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda é acionada por `s3:ObjectCreated:*`, cria uma miniatura e a grava no mesmo bucket. Em minutos, a função passa a ser invocada sem parar e a fatura dispara. Qual é a melhor correção definitiva?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar as miniaturas em outro bucket, que não tenha gatilho para a função",
+    "A saída deixa de gerar o evento que aciona a própria função."
+   ],
+   [
+    "Definir a concorrência reservada da função como 1",
+    "O laço continua, apenas mais devagar, e novas imagens passam a esperar."
+   ],
+   [
+    "Reduzir para zero as novas tentativas da invocação assíncrona",
+    "As invocações não vêm de erros; cada gravação gera um evento novo."
+   ],
+   [
+    "Trocar o evento por `s3:ObjectCreated:Put` na notificação do bucket",
+    "A miniatura também é gravada com `PutObject`, então o laço permanece."
+   ]
+  ],
+  "resolver": "A função produz o mesmo tipo de evento que a aciona. Separe entrada e saída, de preferência em buckets distintos.",
+  "executar": [
+   "Interrompa o laço com `aws lambda put-function-concurrency --function-name NOME --reserved-concurrent-executions 0`.",
+   "Altere a função para gravar no bucket de saída.",
+   "Atualize a permissão de gravação da role.",
+   "Remova a restrição com `aws lambda delete-function-concurrency --function-name NOME`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função acionada por eventos do S3 funciona com `relatorio.pdf`, mas falha com `NoSuchKey` para `relatório final.pdf`. O objeto existe no bucket. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A chave chega codificada para URL no evento e precisa ser decodificada",
+    "Espaços viram `+` e acentos viram sequências `%`, então a chave literal não existe."
+   ],
+   [
+    "O S3 leva alguns segundos para tornar visível um objeto recém-criado",
+    "O S3 tem consistência forte de leitura após gravação."
+   ],
+   [
+    "A role da função não tem `s3:GetObject` para nomes com acento",
+    "As políticas usam o ARN, e a mesma permissão já funciona para outros objetos."
+   ],
+   [
+    "O S3 não aceita acentos nem espaços em nomes de objetos",
+    "Aceita caracteres UTF-8, tanto que o objeto foi criado."
+   ]
+  ],
+  "resolver": "A falha só ocorre com caracteres especiais, sinal de que falta desserializar corretamente a chave do evento.",
+  "executar": [
+   "Em Python: `chave = urllib.parse.unquote_plus(evento['Records'][0]['s3']['object']['key'])`.",
+   "Em Node.js: `decodeURIComponent(chave.replace(/\\+/g, ' '))`.",
+   "Teste com um arquivo que tenha espaço e acento no nome."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Mensagens de uma fila SQS devem ser filtradas, enriquecidas por uma consulta e enviadas a um fluxo do Step Functions. Hoje uma função Lambda faz tudo, e a maior parte do código é só integração. Como reduzir esse código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um pipe do EventBridge Pipes com filtro, etapa de enriquecimento e o fluxo como destino",
+    "O Pipes cuida de leitura, filtro e entrega; só a consulta fica na etapa de enriquecimento."
+   ],
+   [
+    "Criar uma regra do EventBridge com a fila SQS como origem e o fluxo do Step Functions como destino",
+    "Regras recebem eventos de um barramento e não leem mensagens de uma fila."
+   ],
+   [
+    "Criar uma assinatura do SNS que leia a fila SQS e publique no fluxo do Step Functions",
+    "O SNS não consome filas nem inicia fluxos do Step Functions diretamente."
+   ],
+   [
+    "Dividir a função Lambda em três funções ligadas por filas",
+    "Aumenta a quantidade de código de integração e de recursos."
+   ]
+  ],
+  "resolver": "Origem ponto a ponto com filtro, enriquecimento e destino descreve exatamente o EventBridge Pipes.",
+  "executar": [
+   "No console do EventBridge, abra Pipes e escolha Create pipe.",
+   "Selecione a fila como origem e defina o filtro.",
+   "Em Enrichment, escolha a função ou API que faz a consulta.",
+   "Escolha o fluxo como destino, ative o pipe e envie uma mensagem de teste."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma regra do EventBridge entrega eventos a um destino que ficou indisponível por mais de um dia. Alguns eventos se perderam depois que as novas tentativas acabaram. Como evitar isso daqui em diante?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configurar uma fila SQS padrão como fila de mensagens mortas do destino da regra",
+    "Eventos não entregues ao fim da política de repetição são guardados na fila."
+   ],
+   [
+    "Configurar uma fila SQS FIFO como fila de mensagens mortas do barramento de eventos",
+    "A configuração é por destino, e filas FIFO não são aceitas para esse uso."
+   ],
+   [
+    "Aumentar o número de novas tentativas do destino para mil em 7 dias",
+    "A política aceita no máximo 185 tentativas e 24 horas."
+   ],
+   [
+    "Ativar as métricas detalhadas da regra no Amazon CloudWatch",
+    "As métricas revelam a falha, mas não guardam os eventos."
+   ]
+  ],
+  "resolver": "As tentativas do EventBridge têm limite de 24 horas. Para não perder o evento depois disso, é preciso uma fila de mensagens mortas por destino.",
+  "executar": [
+   "Execute `aws events put-targets --rule NOME_DA_REGRA --event-bus-name NOME_DO_BARRAMENTO --targets file://destinos.json`, com `\"DeadLetterConfig\": {\"Arn\": \"ARN_DA_FILA\"}` no destino.",
+   "Na política da fila, permita `sqs:SendMessage` para `events.amazonaws.com`.",
+   "Crie um alarme para `InvocationsSentToDlq`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Dados de cliques precisam ser lidos por três aplicações independentes, em ordem por usuário, e reprocessados por até 7 dias após uma correção. Quais características do Kinesis Data Streams atendem a esses requisitos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "A ordem dos registros dentro do shard, definida pela chave de partição",
+    "Com o usuário como chave, os registros dele ficam no mesmo shard e em sequência."
+   ],
+   [
+    "A retenção configurável, que permite reler registros já consumidos",
+    "Ler não apaga o registro; o padrão é 24 horas e pode ser ampliado para 7 dias."
+   ],
+   [
+    "A exclusão do registro logo após a confirmação da leitura",
+    "O Kinesis não apaga ao ler; esse é o modelo de uma fila SQS."
+   ],
+   [
+    "O armazenamento permanente dos registros sem configuração adicional",
+    "A retenção é limitada, com padrão de 24 horas."
+   ],
+   [
+    "A ordem global de todos os registros entre todos os shards do stream",
+    "A ordem só vale dentro de cada shard."
+   ]
+  ],
+  "resolver": "Vários leitores, ordem por chave e releitura são os três sinais de streaming, em vez de fila.",
+  "executar": [
+   "Crie o stream: `aws kinesis create-stream --stream-name NOME --stream-mode-details StreamMode=ON_DEMAND`.",
+   "Amplie a retenção: `aws kinesis increase-stream-retention-period --stream-name NOME --retention-period-hours 168`.",
+   "Grave com a chave: `aws kinesis put-record --stream-name NOME --partition-key ID_DO_USUARIO --data DADOS_EM_BASE64`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um stream provisionado do Kinesis com 10 shards recebe `ProvisionedThroughputExceededException`, embora o tráfego total use só 20% da capacidade. A chave de partição é o país, e 85% dos dados vêm do Brasil. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar uma chave de partição de alta cardinalidade, como o ID do dispositivo",
+    "Os registros se espalham pelos shards em vez de se concentrarem em um só."
+   ],
+   [
+    "Dobrar o número de shards mantendo o país como chave de partição",
+    "Todos os registros do Brasil ainda iriam para um único shard."
+   ],
+   [
+    "Aumentar o período de retenção do stream para 7 dias",
+    "A retenção não altera a capacidade de gravação por shard."
+   ],
+   [
+    "Registrar os consumidores com enhanced fan-out",
+    "Isso aumenta a vazão de leitura, e o erro ocorre na gravação."
+   ]
+  ],
+  "resolver": "Sobra capacidade total e falta em um shard: é um shard quente, causado por chave de partição com poucos valores.",
+  "executar": [
+   "Ative as métricas por shard: `aws kinesis enable-enhanced-monitoring --stream-name NOME --shard-level-metrics IncomingBytes IncomingRecords`.",
+   "Mude a chave usada em `PutRecords`.",
+   "Compare a distribuição por shard antes e depois."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Cinco aplicações leem o mesmo stream do Kinesis com `GetRecords` e passaram a ter atraso e limitação de leitura. Cada uma precisa de vazão própria e de latência próxima de 70 ms. O que mudar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Registrar cada aplicação como consumidora com enhanced fan-out",
+    "Cada consumidor registrado recebe até 2 MB/s por shard, com os dados enviados por push."
+   ],
+   [
+    "Aumentar o parâmetro `Limit` das chamadas `GetRecords`",
+    "As aplicações continuariam dividindo os mesmos 2 MB/s de cada shard."
+   ],
+   [
+    "Usar a mesma aplicação da KCL nas cinco leitoras",
+    "Elas dividiriam os shards entre si, e cada uma veria só parte dos dados."
+   ],
+   [
+    "Reduzir o intervalo entre as chamadas `GetRecords` das aplicações",
+    "Há um teto de 5 leituras por segundo por shard, o que agravaria a limitação."
+   ]
+  ],
+  "resolver": "No modo padrão, os leitores compartilham a vazão do shard. Com vazão dedicada e baixa latência, a resposta é enhanced fan-out.",
+  "executar": [
+   "Registre: `aws kinesis register-stream-consumer --stream-arn ARN_DO_STREAM --consumer-name NOME`.",
+   "Use `SubscribeToShard`, já adotado pela KCL 2 e posteriores.",
+   "No Lambda, informe o ARN do consumidor como origem do evento."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Eventos JSON chegam continuamente e precisam ser gravados no S3 em formato Parquet, com atraso aceitável de alguns minutos. A equipe não quer escrever nem operar consumidores. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Data Firehose com conversão de formato de registro",
+    "O Firehose agrupa, converte para Parquet com um esquema do Glue e grava no S3."
+   ],
+   [
+    "Amazon Kinesis Data Streams com uma aplicação da KCL",
+    "Atende, mas exige escrever e operar o consumidor."
+   ],
+   [
+    "Amazon SQS com uma função Lambda que converta cada mensagem",
+    "Há código a manter, e uma mensagem por arquivo geraria muitos arquivos pequenos."
+   ],
+   [
+    "Amazon SNS com entrega direta a um bucket do S3",
+    "O SNS não tem o S3 como assinante direto nem converte formatos."
+   ]
+  ],
+  "resolver": "Entrega gerenciada no S3, em quase tempo real, com conversão para formato colunar é o papel do Data Firehose.",
+  "executar": [
+   "Crie a tabela com o esquema no Glue Data Catalog.",
+   "No console do Firehose, crie o stream com destino S3 e ative Record format conversion para Parquet.",
+   "Ajuste tamanho e intervalo do buffer.",
+   "Envie um teste com `aws firehose put-record --delivery-stream-name NOME --record file://registro.json`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação da KCL lê um stream do Kinesis com 4 shards e roda em 4 instâncias. Para acelerar, a equipe subiu para 8 instâncias, mas o atraso não mudou, e 4 delas ficam ociosas. Por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cada shard é processado por um único trabalhador da aplicação por vez",
+    "Com 4 shards, só 4 trabalhadores recebem concessões; é preciso aumentar os shards."
+   ],
+   [
+    "A tabela de concessões do DynamoDB ficou sem capacidade de leitura para 8 trabalhadores",
+    "Isso causaria erros e trocas de concessão, e não ociosidade estável de metade."
+   ],
+   [
+    "A KCL precisa de uma tabela de concessões separada para cada instância da aplicação",
+    "A tabela é única por aplicação, e é por ela que os trabalhadores se coordenam."
+   ],
+   [
+    "As novas instâncias precisam usar outro nome de aplicação para receber registros",
+    "Outro nome criaria uma aplicação independente, que reprocessaria tudo."
+   ]
+  ],
+  "resolver": "Na KCL, o número de shards limita o paralelismo entre trabalhadores. Mais instâncias que shards significa instâncias paradas.",
+  "executar": [
+   "Aumente os shards: `aws kinesis update-shard-count --stream-name NOME --target-shard-count 8 --scaling-type UNIFORM_SCALING`.",
+   "Verifique a tabela de concessões, que leva o nome da aplicação, no DynamoDB.",
+   "Acompanhe `MillisBehindLatest` até o atraso cair."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda em Python acionada pelo Kinesis falha em `json.loads(registro['kinesis']['data'])`, embora o produtor envie JSON válido. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Decodificar o campo de base64 antes de interpretar o JSON",
+    "O Lambda entrega os dados do Kinesis em base64 dentro do evento."
+   ],
+   [
+    "Descompactar o campo com gzip antes de interpretar o JSON",
+    "O Kinesis não compacta dados; isso só valeria se o produtor compactasse."
+   ],
+   [
+    "Descriptografar o campo com o KMS antes de interpretar o JSON",
+    "A criptografia do stream é transparente para o consumidor."
+   ],
+   [
+    "Ler o campo `body` do registro em vez do campo `data`",
+    "`body` é o nome usado nos eventos do SQS."
+   ]
+  ],
+  "resolver": "Cada origem tem um formato de evento. No Kinesis, os dados são binários e viajam em base64 no JSON do evento.",
+  "executar": [
+   "Use `json.loads(base64.b64decode(registro['kinesis']['data']))`.",
+   "Teste com `sam local generate-event kinesis get-records`.",
+   "Avalie as classes de dados do Powertools for AWS Lambda, que já decodificam."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um código Python com o recurso `Table` do boto3 falha ao gravar `{'preco': 19.9}` no DynamoDB com a mensagem `Float types are not supported`. Qual é a correção, sem perder a precisão nem o tipo numérico?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um `Decimal` a partir do texto `'19.9'`",
+    "O boto3 mapeia `Decimal` para o tipo Number, evitando o arredondamento binário do float."
+   ],
+   [
+    "Criar um `Decimal` a partir do float `19.9`",
+    "Parte do float já impreciso, e o contexto do boto3 pode recusar o excesso de dígitos."
+   ],
+   [
+    "Converter o número em texto com `str()`",
+    "Seria gravado como String, perdendo comparação e soma numéricas."
+   ],
+   [
+    "Converter o número em inteiro com `int()`",
+    "Descarta os centavos e grava 19."
+   ]
+  ],
+  "resolver": "O tipo Number do DynamoDB é decimal exato. Crie o `Decimal` a partir de texto, para não herdar o erro do float.",
+  "executar": [
+   "Importe `from decimal import Decimal`.",
+   "Grave com `tabela.put_item(Item={'id': 'A1', 'preco': Decimal('19.9')})`.",
+   "Ao ler JSON, use `json.loads(texto, parse_float=Decimal)`.",
+   "Ao devolver JSON, informe um conversor para `Decimal`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Várias equipes consomem eventos personalizados do EventBridge e escrevem à mão as classes que representam cada evento, com erros frequentes. Como obter classes tipadas a partir dos eventos reais do barramento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a descoberta de esquemas no barramento e baixar as vinculações de código",
+    "O registro de esquemas infere a estrutura dos eventos e gera classes para linguagens comuns."
+   ],
+   [
+    "Ativar o arquivo de eventos no barramento e gerar as classes durante o replay",
+    "O arquivo guarda e reenvia eventos; não infere esquemas nem gera código."
+   ],
+   [
+    "Criar uma regra com padrão de evento para cada classe e exportá-la como código",
+    "Padrões servem para filtrar e não descrevem a estrutura completa."
+   ],
+   [
+    "Ativar o rastreamento do X-Ray e gerar as classes pelo mapa de serviços",
+    "O X-Ray mostra o caminho das requisições, e não o formato dos eventos."
+   ]
+  ],
+  "resolver": "Descobrir a estrutura dos eventos e gerar código tipado é a função do EventBridge Schema Registry.",
+  "executar": [
+   "Crie o descobridor: `aws schemas create-discoverer --source-arn ARN_DO_BARRAMENTO`.",
+   "Publique eventos e veja o registro `discovered-schemas`.",
+   "Baixe o código pelo console em Schemas ou com o AWS Toolkit na IDE.",
+   "Desative a descoberta em produção se ela não for mais necessária."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe usa o Kiro para criar uma funcionalidade complexa. Pedidos soltos no chat geraram código que não cobria casos de borda. A equipe quer requisitos, desenho e tarefas revisáveis antes da implementação. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma spec, com `requirements.md`, `design.md` e `tasks.md`",
+    "O fluxo de especificação registra critérios de aceitação, desenho e um plano executável de tarefas."
+   ],
+   [
+    "Um hook do agente disparado ao salvar cada arquivo do projeto",
+    "Automatiza uma ação após um evento; não planeja a funcionalidade."
+   ],
+   [
+    "Um arquivo de steering com as convenções de código do time",
+    "Dá contexto permanente ao agente, sem definir requisitos da funcionalidade."
+   ],
+   [
+    "Um servidor MCP que exponha a documentação interna do produto",
+    "Amplia as fontes do agente, mas não cria um plano revisável."
+   ]
+  ],
+  "resolver": "Requisitos, desenho e tarefas antes do código descrevem o desenvolvimento orientado por especificação, feito com specs no Kiro.",
+  "executar": [
+   "No painel do Kiro, crie uma spec e descreva a funcionalidade.",
+   "Revise os critérios de aceitação em `.kiro/specs/NOME/requirements.md`.",
+   "Aprove o desenho e depois a lista de tarefas.",
+   "Execute as tarefas uma a uma e revise cada diferença."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O assistente do Kiro gera testes com uma biblioteca que a equipe não usa, e cada pessoa repete as mesmas instruções em toda conversa. Como fornecer essas convenções a todos que abrirem o repositório?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Versionar arquivos de steering na pasta `.kiro/steering/` do projeto",
+    "Eles são carregados como contexto do espaço de trabalho para qualquer pessoa da equipe."
+   ],
+   [
+    "Criar arquivos de steering na pasta `~/.kiro/steering/` de uma das máquinas",
+    "A pasta pessoal vale só para aquele usuário e não acompanha o repositório."
+   ],
+   [
+    "Escrever as convenções em `tasks.md` dentro da última spec implementada",
+    "As tarefas orientam uma funcionalidade específica, e não toda conversa."
+   ],
+   [
+    "Colar as convenções no início de cada nova conversa do chat",
+    "É a repetição manual que a equipe quer eliminar."
+   ]
+  ],
+  "resolver": "Convenções persistentes e compartilhadas por repositório ficam em steering do espaço de trabalho, versionado no Git.",
+  "executar": [
+   "Crie `.kiro/steering/testes.md` com a biblioteca e o padrão de nomes.",
+   "No cabeçalho YAML, use `inclusion: fileMatch` e `fileMatchPattern` se quiser limitar aos arquivos de teste.",
+   "Faça o commit da pasta `.kiro/steering`.",
+   "Peça um teste em uma conversa nova e confira o resultado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe quer que, sempre que o agente do Kiro salvar um arquivo Python, o analisador de estilo seja executado automaticamente, sem ninguém pedir. Qual recurso usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um hook com gatilho de arquivo salvo e ação de comando de shell",
+    "O hook reage ao evento, filtra pelo caminho e executa o comando definido."
+   ],
+   [
+    "Um arquivo de steering que peça ao agente para rodar o analisador",
+    "É só uma instrução de contexto; a execução dependeria do agente em cada caso."
+   ],
+   [
+    "Uma tarefa opcional no `tasks.md` de cada especificação",
+    "Só vale durante aquela spec e precisa ser acionada."
+   ],
+   [
+    "Um servidor MCP que publique as regras de estilo do Python",
+    "Disponibiliza ferramentas e dados, mas não dispara nada ao salvar."
+   ]
+  ],
+  "resolver": "A palavra-chave é automaticamente, em resposta a um evento: isso é um hook.",
+  "executar": [
+   "No Kiro, crie um hook na pasta `.kiro/hooks/` do projeto.",
+   "Escolha o gatilho de arquivo salvo e um filtro como `\\.py$`.",
+   "Defina o comando, por exemplo `ruff check .`.",
+   "Peça uma alteração ao agente e confira a execução."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um assistente de IA gerou uma função que consulta um banco de dados, e o desenvolvedor vai abrir o pull request. Quais práticas reduzem o risco de levar defeitos e vulnerabilidades à produção? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Submeter o código à análise de segurança e à revisão humana",
+    "Código gerado pode conter injeção de SQL ou segredos, e alguém deve responder pela mudança."
+   ],
+   [
+    "Escrever testes a partir dos requisitos, incluindo casos de borda",
+    "Testes derivados do requisito verificam o comportamento esperado, e não o que o código já faz."
+   ],
+   [
+    "Aceitar o código se ele compilar e passar no formatador",
+    "Compilar e estar formatado nada diz sobre lógica ou segurança."
+   ],
+   [
+    "Pedir ao mesmo assistente que declare se o código é seguro",
+    "A autoavaliação do modelo não substitui uma verificação independente."
+   ],
+   [
+    "Colar credenciais reais no prompt para testar a consulta gerada",
+    "Expõe segredos e não melhora a qualidade do código."
+   ]
+  ],
+  "resolver": "Código gerado por IA passa pelos mesmos controles que qualquer outro: análise, revisão e testes ligados aos requisitos.",
+  "executar": [
+   "Execute um analisador estático e um detector de segredos no pipeline.",
+   "Confirme que a consulta usa parâmetros, e não concatenação de texto.",
+   "Escreva os testes a partir dos critérios de aceitação.",
+   "Registre a revisão no pull request."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação de chat usa o Amazon Bedrock e monta o corpo JSON específico de cada fornecedor de modelo com `InvokeModel`. Trocar de modelo exige reescrever código. Qual mudança reduz esse trabalho?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Migrar as chamadas para a API `Converse`",
+    "Ela usa um formato único de mensagens para os modelos que aceitam conversas; troca-se só o ID."
+   ],
+   [
+    "Migrar as chamadas para `InvokeModelWithResponseStream`",
+    "Entrega a resposta em partes, mas o corpo continua específico de cada modelo."
+   ],
+   [
+    "Migrar as chamadas para `CreateModelInvocationJob`",
+    "É inferência em lote com arquivos no S3, inadequada para chat interativo."
+   ],
+   [
+    "Migrar as chamadas para `ApplyGuardrail`",
+    "Avalia conteúdo contra uma proteção e não gera respostas do modelo."
+   ]
+  ],
+  "resolver": "O problema é o formato diferente por modelo. A API Converse padroniza mensagens, parâmetros e uso de ferramentas.",
+  "executar": [
+   "Em Python: `bedrock.converse(modelId='ID_DO_MODELO', messages=[{'role': 'user', 'content': [{'text': 'PERGUNTA'}]}])`.",
+   "Leia `resposta['output']['message']['content'][0]['text']`.",
+   "Parâmetros exclusivos de um modelo vão em `additionalModelRequestFields`.",
+   "Troque o `modelId` e repita o teste."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um chat com o Amazon Bedrock leva 12 segundos para mostrar qualquer texto, pois as respostas são longas. Os usuários querem ver o texto aparecer logo, com a mesma qualidade e o mesmo modelo. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trocar `Converse` por `ConverseStream` e exibir os trechos conforme chegam",
+    "O primeiro trecho aparece rapidamente, embora o tempo total seja parecido."
+   ],
+   [
+    "Reduzir `maxTokens` de forma que a resposta termine em menos tempo",
+    "Corta respostas longas no meio e prejudica a qualidade."
+   ],
+   [
+    "Aumentar o tempo limite de leitura do cliente do SDK para 60 segundos",
+    "Evita erros de espera, mas o usuário continua olhando para uma tela vazia."
+   ],
+   [
+    "Aumentar o parâmetro `temperature` da chamada de inferência ao modelo",
+    "Muda a aleatoriedade do texto, e não a velocidade."
+   ]
+  ],
+  "resolver": "O incômodo é o tempo até o primeiro texto, e não o tempo total. A resposta em fluxo ataca exatamente isso.",
+  "executar": [
+   "Chame `resposta = bedrock.converse_stream(modelId='ID_DO_MODELO', messages=MENSAGENS)`.",
+   "Percorra `resposta['stream']` e exiba `contentBlockDelta`.",
+   "Conceda `bedrock:InvokeModelWithResponseStream` à role.",
+   "Garanta que a API entre o backend e o navegador também transmita em fluxo."
+  ]
+ }
+]

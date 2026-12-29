@@ -1,0 +1,44 @@
+# Certland atrás de um proxy que já existe (Nginx Proxy Manager, Traefik, Caddy, Cloudflare Tunnel...).
+# No proxy, aponte o domínio para http://certland:8770. Nenhuma porta é aberta aqui, de propósito.
+services:
+  certland:
+    image: certland:${VERSAO:-1}
+    pull_policy: never          # a imagem é criada no próprio Portainer, não vem da internet
+    container_name: certland
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      URL_PUBLICA: https://${DOMINIO:?Informe o DOMINIO}
+      IP_CABECALHO: ${IP_CABECALHO:-x-forwarded-for}
+      INDEXAR: ${INDEXAR:-nao}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      RESPONSAVEL: ${RESPONSAVEL:-}
+      CONTATO: ${CONTATO:-}
+    volumes:
+      - dados:/dados
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${REDE_PROXY:?Informe a rede do proxy}
+
+volumes:
+  dados:
+    name: certland_dados

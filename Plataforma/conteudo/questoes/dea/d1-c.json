@@ -1,0 +1,838 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Tarefas do Amazon ECS no Fargate convertem lotes de arquivos por cerca de 40 minutos. O trabalho tolera interrupções, e a equipe quer reduzir o custo com o Fargate Spot sem perder progresso. O que fazer? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Gravar o progresso no S3 em intervalos regulares, para retomar de onde parou",
+    "A tarefa substituta continua do último ponto salvo, sem repetir os 40 minutos."
+   ],
+   [
+    "Tratar o sinal `SIGTERM` no contêiner para encerrar e salvar o estado",
+    "No Spot, há um aviso de dois minutos antes da parada, com o envio desse sinal."
+   ],
+   [
+    "Definir `stopTimeout` como 40 minutos, para concluir o lote antes da parada",
+    "O Fargate aceita no máximo 120 segundos para esse parâmetro."
+   ],
+   [
+    "Ativar a proteção contra redução de escala para impedir interrupções do Spot",
+    "Essa proteção trata do escalonamento do serviço, não da retomada de capacidade Spot."
+   ],
+   [
+    "Guardar o progresso no armazenamento efêmero da própria tarefa em execução",
+    "O armazenamento efêmero é apagado junto com a tarefa interrompida."
+   ]
+  ],
+  "resolver": "No Spot, a parada é certa em algum momento. Salve o progresso fora da tarefa e use o aviso para encerrar de forma limpa.",
+  "executar": [
+   "Configure o serviço ou a tarefa com `capacityProviderStrategy` usando `FARGATE_SPOT`.",
+   "Registre um tratador de `SIGTERM` que envie o último estado ao S3.",
+   "Teste com `aws ecs stop-task --cluster CLUSTER --task TAREFA` e confirme a retomada."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um pod de transformação no Amazon EKS é encerrado várias vezes com o motivo `OOMKilled`. O nó tem memória livre. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O limite de memória do contêiner, ajustado ao consumo medido",
+    "O contêiner é encerrado ao ultrapassar o próprio limite, mesmo com memória livre no nó."
+   ],
+   [
+    "O limite de CPU do contêiner, ajustado ao consumo medido",
+    "Passar do limite de CPU causa lentidão, não encerramento por memória."
+   ],
+   [
+    "A quantidade de nós do cluster, com o escalonamento automático",
+    "O nó tem memória livre; mais nós não mudam o limite do contêiner."
+   ],
+   [
+    "A quantidade de réplicas do pod, com o escalonamento horizontal",
+    "Cada réplica teria o mesmo limite e falharia com a mesma carga."
+   ]
+  ],
+  "resolver": "`OOMKilled` com memória livre no nó aponta para o limite definido no manifesto, não para falta de recurso no cluster.",
+  "executar": [
+   "Veja o motivo: `kubectl describe pod NOME_DO_POD`.",
+   "Meça o consumo: `kubectl top pod NOME_DO_POD --containers`.",
+   "Ajuste `resources.requests.memory` e `resources.limits.memory` e aplique o manifesto."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa já opera um cluster do Amazon EKS com capacidade ociosa e uma equipe experiente em Kubernetes. Ela quer executar jobs Spark com o ambiente otimizado do Amazon EMR nesse mesmo cluster. Qual opção usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon EMR no EKS, com um cluster virtual ligado a um namespace",
+    "Os jobs usam o runtime do EMR e compartilham os nós do cluster existente."
+   ],
+   [
+    "Amazon EMR Serverless, com uma aplicação Spark ligada ao cluster do EKS",
+    "O EMR Serverless usa capacidade própria do serviço, não a do cluster da empresa."
+   ],
+   [
+    "Amazon EMR no EC2, com grupos de instâncias registrados como nós do EKS",
+    "Cria um cluster separado e não aproveita a capacidade ociosa do EKS."
+   ],
+   [
+    "AWS Glue, com os workers configurados para usar os nós gerenciados do EKS",
+    "O Glue é serverless e não executa seus workers em nós do cliente."
+   ]
+  ],
+  "resolver": "A pista é aproveitar o cluster de Kubernetes que já existe e, ainda assim, usar o runtime do EMR.",
+  "executar": [
+   "Crie o cluster virtual: `aws emr-containers create-virtual-cluster --name NOME --container-provider '{\"id\":\"CLUSTER_EKS\",\"type\":\"EKS\",\"info\":{\"eksInfo\":{\"namespace\":\"NAMESPACE\"}}}'`.",
+   "Configure a função de execução com IRSA ou EKS Pod Identity.",
+   "Envie o job com `aws emr-containers start-job-run`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um binário em contêiner processa imagens de satélite sob demanda. Cada execução dura três horas e usa 40 GB de memória. A equipe não quer administrar instâncias. Onde executar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em uma tarefa do Amazon ECS no AWS Fargate",
+    "O Fargate aceita essa memória, não limita a execução a minutos e dispensa instâncias."
+   ],
+   [
+    "Em uma função do AWS Lambda com imagem de contêiner",
+    "O Lambda aceita no máximo 10.240 MB de memória, bem menos que 40 GB."
+   ],
+   [
+    "Em um job Python shell do AWS Glue com 1 DPU",
+    "Esse tipo de job tem no máximo 16 GB de memória e roda scripts Python."
+   ],
+   [
+    "Em uma instância do Amazon EC2 com Docker instalado",
+    "Comporta a carga, mas a equipe teria de administrar a instância."
+   ]
+  ],
+  "resolver": "Memória de 40 GB e três horas eliminam as opções de curta duração. Sem instâncias para cuidar, resta o contêiner serverless.",
+  "executar": [
+   "Registre a definição da tarefa com, por exemplo, 8 vCPU e 48 GB.",
+   "Execute: `aws ecs run-task --cluster CLUSTER --launch-type FARGATE --task-definition TAREFA --network-configuration file://rede.json`.",
+   "Meça o uso no Container Insights e reduza os recursos se sobrar."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma simulação em contêiner precisa rodar 5.000 vezes por noite, cada vez com um índice diferente como parâmetro. As execuções são independentes, e um trabalho seguinte só começa quando todas terminam. O que usar com menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Batch com um job array de 5.000 filhos e um job dependente",
+    "Cada filho recebe `AWS_BATCH_JOB_ARRAY_INDEX`, e a dependência espera o array inteiro."
+   ],
+   [
+    "AWS Batch com 5.000 jobs avulsos e um script que consulte o estado de cada um",
+    "Funciona, mas exige criar e acompanhar cada job por código próprio."
+   ],
+   [
+    "Um serviço do Amazon ECS com 5.000 tarefas desejadas e balanceador de carga",
+    "Serviços mantêm tarefas sempre em execução e as reiniciam quando terminam."
+   ],
+   [
+    "Uma instância grande do Amazon EC2 com um laço que execute as simulações em série",
+    "Em série, o trabalho dificilmente termina na noite, e a máquina é um ponto único de falha."
+   ]
+  ],
+  "resolver": "Muitas cópias independentes, diferenciadas por um índice, seguidas de uma etapa final: é o caso do array com dependência.",
+  "executar": [
+   "Envie: `aws batch submit-job --job-name simula --job-queue FILA --job-definition DEFINICAO --array-properties size=5000`.",
+   "Envie a etapa final com `--depends-on jobId=ID_DO_ARRAY`.",
+   "No contêiner, leia `AWS_BATCH_JOB_ARRAY_INDEX` para escolher o parâmetro."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job do AWS Glue lê por JDBC uma tabela de 200 milhões de linhas do PostgreSQL. Só um executor trabalha na leitura, que leva horas. A tabela tem `cliente_id` numérico e bem distribuído. Como paralelizar a leitura?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Informar `hashexpression` com `cliente_id` e definir `hashpartitions`",
+    "O Glue gera várias consultas simultâneas, cada uma com uma parte das linhas."
+   ],
+   [
+    "Informar `groupFiles` com `inPartition` e definir `groupSize`",
+    "Essas opções agrupam arquivos pequenos do S3 e não afetam o JDBC."
+   ],
+   [
+    "Aumentar o número de workers e manter a leitura como está",
+    "Sem dividir a consulta, os novos workers também ficam ociosos na leitura."
+   ],
+   [
+    "Aplicar `repartition(100)` logo depois da leitura da tabela",
+    "Redistribui os dados só depois que a consulta única terminou."
+   ]
+  ],
+  "resolver": "Sem uma coluna de divisão, o JDBC lê tudo em uma consulta. É preciso dizer como repartir a tabela na origem.",
+  "executar": [
+   "Em `create_dynamic_frame.from_catalog`, passe `additional_options={\"hashexpression\": \"cliente_id\", \"hashpartitions\": \"20\"}`.",
+   "Confira no banco se surgem 20 consultas simultâneas.",
+   "Limite o número de partições ao que o banco suporta."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma ferramenta de análise no Windows só se conecta a fontes ODBC. Ela precisa consultar com SQL as tabelas do data lake no S3 já registradas no Glue Data Catalog, sem carregar os dados em um banco. Como conectar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Driver ODBC do Amazon Athena, com um local de saída no S3",
+    "O Athena consulta as tabelas do catálogo, e o driver o apresenta como fonte ODBC."
+   ],
+   [
+    "Driver JDBC do Amazon Athena, com um local de saída no S3",
+    "O Athena atende, mas a ferramenta não aceita JDBC."
+   ],
+   [
+    "Driver ODBC do Amazon RDS, com o catálogo como banco",
+    "O RDS não consulta tabelas do Glue Data Catalog no S3."
+   ],
+   [
+    "Driver ODBC do Amazon S3, com o bucket como banco",
+    "O S3 é armazenamento de objetos e não oferece uma interface ODBC."
+   ]
+  ],
+  "resolver": "São dois filtros: o protocolo aceito pela ferramenta e um motor SQL que leia o lago pelo catálogo.",
+  "executar": [
+   "Instale o driver ODBC do Amazon Athena na estação.",
+   "No DSN, informe a região, o grupo de trabalho e o local de saída no S3.",
+   "Dê à identidade acesso ao Athena, ao Glue Data Catalog e aos buckets.",
+   "Teste a conexão no administrador de fontes ODBC."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job do AWS Glue precisa ler um banco relacional pouco comum, para o qual o Glue não tem conexão nativa nem conector no AWS Marketplace. O fabricante fornece um driver JDBC em um arquivo JAR. Qual é o caminho recomendado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um conector personalizado do tipo JDBC no Glue Studio com o JAR no S3",
+    "O conector usa o driver do fabricante e pode ser reutilizado em conexões e jobs."
+   ],
+   [
+    "Enviar o JAR a uma camada do Lambda e associar a camada ao job do Glue",
+    "Camadas são do Lambda e não podem ser associadas a jobs do Glue."
+   ],
+   [
+    "Criar um classificador personalizado do Glue que aponte para o JAR no S3",
+    "Classificadores reconhecem formatos de dados e não carregam drivers."
+   ],
+   [
+    "Converter o JAR em um pacote wheel e informá-lo em `--additional-python-modules`",
+    "Um driver Java não vira módulo Python, e o Spark precisa da classe no classpath."
+   ]
+  ],
+  "resolver": "Já existe um driver JDBC; falta apresentá-lo ao Glue de forma reutilizável. Para isso serve o conector personalizado.",
+  "executar": [
+   "Envie o JAR ao S3.",
+   "Em AWS Glue > Data connections, escolha Create custom connector, tipo JDBC, e informe a classe do driver e o modelo da URL.",
+   "Crie uma conexão a partir do conector, com o segredo do Secrets Manager.",
+   "Use a conexão como origem no job."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job Spark junta uma tabela de fatos de 2 TB com uma de lojas de 8 MB. A etapa de junção embaralha os 2 TB pela rede e domina o tempo do job. Qual mudança elimina esse embaralhamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar broadcast da tabela de lojas na junção",
+    "Cada executor recebe a tabela pequena inteira, e os fatos não saem do lugar."
+   ],
+   [
+    "Usar broadcast da tabela de fatos na junção",
+    "Os 2 TB não cabem na memória de cada executor, e o job falharia."
+   ],
+   [
+    "Aumentar `spark.sql.shuffle.partitions` para 2.000",
+    "Muda o tamanho das partições, mas os 2 TB seguem trafegando pela rede."
+   ],
+   [
+    "Reparticionar as duas tabelas pela coluna da loja",
+    "O próprio reparticionamento embaralha os 2 TB."
+   ]
+  ],
+  "resolver": "Um lado é pequeno o bastante para caber em cada executor. Copiá-lo para todos evita mover o lado grande.",
+  "executar": [
+   "Em PySpark, use `fatos.join(broadcast(lojas), 'loja_id')`.",
+   "Confirme `BroadcastHashJoin` no plano com `df.explain()`.",
+   "Compare a leitura de shuffle na Spark UI antes e depois."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Jobs Spark do AWS Glue recalculam o histórico nos fins de semana. Não há prazo rígido, e o início pode atrasar. A equipe quer pagar menos sem alterar o código. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Executar os jobs com a classe de execução Flex",
+    "Usa capacidade excedente por um preço menor, com início e duração variáveis."
+   ],
+   [
+    "Executar os jobs com a classe padrão e o dobro de workers",
+    "O tempo cai, mas o gasto por DPU-hora tende a ficar igual ou maior."
+   ],
+   [
+    "Executar os jobs em sessões interativas abertas todo o sábado",
+    "A sessão cobra enquanto está ativa, inclusive ociosa."
+   ],
+   [
+    "Executar os jobs como Python shell, que usam uma fração de DPU",
+    "Python shell não executa Spark; seria preciso reescrever os jobs."
+   ]
+  ],
+  "resolver": "Sem prazo e sem mudança de código, a economia vem de aceitar capacidade variável.",
+  "executar": [
+   "Inicie com `aws glue start-job-run --job-name NOME --execution-class FLEX`.",
+   "Confirme que o job usa Glue 3.0 ou superior e um tipo de worker aceito, como G.1X.",
+   "Defina um tempo limite maior para acomodar variações."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um cluster do Amazon EMR no EC2 executa Spark com dados no HDFS e no S3. A equipe quer usar instâncias Spot para baixar o custo sem arriscar a perda de blocos do HDFS nem a queda do cluster. Como distribuir as compras? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Nós de tarefa em Spot, com vários tipos de instância",
+    "Eles só processam; sua perda não remove blocos do HDFS, e a variedade melhora a oferta."
+   ],
+   [
+    "Nós primário e centrais sob demanda",
+    "O primário coordena o cluster e os centrais guardam o HDFS, por isso precisam de estabilidade."
+   ],
+   [
+    "Nós centrais em Spot, com fator de replicação 1",
+    "A retomada de um nó apagaria blocos que não têm outra cópia."
+   ],
+   [
+    "Nó primário em Spot e nós de tarefa sob demanda",
+    "A perda do nó primário encerra o cluster."
+   ],
+   [
+    "Todos os nós em Spot, em uma única zona",
+    "Concentra o risco e expõe tanto o HDFS quanto o nó primário."
+   ]
+  ],
+  "resolver": "Separe por papel: quem coordena ou guarda dados fica estável, e quem só calcula pode ser interrompido.",
+  "executar": [
+   "Ao criar o cluster, use frotas de instâncias com capacidade Spot só no grupo de tarefa.",
+   "Inclua pelo menos cinco tipos de instância e a estratégia de alocação por capacidade.",
+   "Ative o managed scaling com limite para nós centrais."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe pequena executa jobs Spark irregulares, que ora usam 10, ora usam 500 vCPUs. Ela não quer escolher instâncias nem ajustar regras de escalonamento e quer manter o código Spark aberto e os parâmetros do `spark-submit`. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon EMR Serverless",
+    "Calcula, obtém e libera os recursos por job, sem cluster para configurar."
+   ],
+   [
+    "Amazon EMR no EC2 com managed scaling",
+    "Ajusta o tamanho do cluster, mas a equipe ainda escolhe instâncias e limites."
+   ],
+   [
+    "AWS Lambda com camadas do PySpark",
+    "Não comporta jobs distribuídos em centenas de vCPUs."
+   ],
+   [
+    "Amazon Redshift Serverless com procedimentos",
+    "Escala sozinho, mas exigiria reescrever os jobs em SQL."
+   ]
+  ],
+  "resolver": "Carga irregular, código Spark mantido e nada de instâncias ou regras: descreve o modo serverless do EMR.",
+  "executar": [
+   "Crie: `aws emr-serverless create-application --name NOME --type SPARK --release-label VERSAO_DO_EMR`.",
+   "Envie: `aws emr-serverless start-job-run --application-id ID --execution-role-arn ARN --job-driver file://job.json`.",
+   "Defina `maximumCapacity` como teto de custo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um script em Python com pandas consolida um arquivo CSV de 50 MB por dia em cinco minutos. Ele roda como job Spark do AWS Glue com dois workers G.1X. Como reduzir o custo, mantendo o Glue e quase todo o código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar um job Python shell com 0,0625 DPU",
+    "O tipo Python shell roda scripts comuns em uma fração de DPU, sem cluster Spark."
+   ],
+   [
+    "Usar um job Spark com um worker G.4X no lugar dos dois",
+    "Um worker desse tipo já custa 4 DPUs, mais que os dois atuais."
+   ],
+   [
+    "Usar um job de streaming com dois workers G.025X",
+    "Jobs de streaming ficam em execução contínua, o que não combina com uma carga diária."
+   ],
+   [
+    "Usar o mesmo job com o escalonamento automático ativado",
+    "O script com pandas roda só no driver, e o piso de workers do Spark continua cobrado."
+   ]
+  ],
+  "resolver": "São 50 MB e pandas: não há processamento distribuído. O custo está em manter um cluster Spark que o script não usa.",
+  "executar": [
+   "Crie: `aws glue create-job --name NOME --role FUNCAO --command Name=pythonshell,ScriptLocation=s3://BUCKET/script.py,PythonVersion=3.9 --max-capacity 0.0625`.",
+   "Verifique a memória; se faltar, use 1 DPU.",
+   "Compare o custo das execuções em AWS Glue > Job run monitoring."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe tem código em PySpark Structured Streaming e quer gravar no S3, com atraso de até dois minutos, dados do Kinesis enriquecidos com tabelas do Glue Data Catalog. Ela quer um serviço gerenciado e pouca reescrita. Qual opção é a mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Job de streaming do AWS Glue",
+    "Executa Structured Streaming em microlotes e usa o catálogo de forma nativa."
+   ],
+   [
+    "Managed Service para Apache Flink",
+    "Atende à latência, mas exigiria reescrever o código para o Flink."
+   ],
+   [
+    "Amazon Data Firehose com Lambda",
+    "Exigiria trocar o código PySpark por uma função de transformação."
+   ],
+   [
+    "Job em lote do AWS Glue a cada hora",
+    "O atraso de até uma hora não atende aos dois minutos."
+   ]
+  ],
+  "resolver": "O que decide é o código existente em Structured Streaming. Dois minutos de atraso são compatíveis com microlotes.",
+  "executar": [
+   "Crie um job do tipo Spark Streaming e leia o Kinesis com `create_data_frame.from_options`.",
+   "Processe com `glueContext.forEachBatch` e `windowSize` de 60 segundos.",
+   "Defina `checkpointLocation` em um prefixo próprio no S3."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Consultas no Athena leem logs em CSV sem compressão, usam 4 das 60 colunas e filtram sempre por dia. O custo por volume lido está alto. Quais mudanças na transformação reduzem mais os dados lidos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Converter os arquivos para Parquet com compressão",
+    "No formato colunar, a consulta lê só as quatro colunas pedidas."
+   ],
+   [
+    "Particionar os dados por data",
+    "O filtro por dia faz o Athena ler somente as partições necessárias."
+   ],
+   [
+    "Converter os arquivos para JSON com um objeto por linha",
+    "JSON é orientado a linhas e ainda repete os nomes dos campos."
+   ],
+   [
+    "Dividir os arquivos CSV em partes de 1 MB",
+    "A quantidade lida não muda, e muitos arquivos pequenos atrasam a consulta."
+   ],
+   [
+    "Ordenar as colunas do CSV pela frequência de uso",
+    "O CSV é lido linha a linha por inteiro, seja qual for a ordem."
+   ]
+  ],
+  "resolver": "Poucas colunas pedem formato colunar; filtro constante pede partição. Os dois reduzem os bytes lidos, que são a base da cobrança.",
+  "executar": [
+   "Converta: `CREATE TABLE logs_pq WITH (format='PARQUET', write_compression='SNAPPY', partitioned_by=ARRAY['dia'], external_location='s3://BUCKET/logs_pq/') AS SELECT campo1, campo2, dia FROM logs_csv WHERE dia >= '2026-01-01' AND dia < '2026-03-01'`.",
+   "Deixe a coluna de partição por último no `SELECT`.",
+   "Compare o campo Data scanned das duas consultas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Vários produtores do Apache Kafka mudam a estrutura das mensagens sem aviso e quebram os consumidores. A equipe quer mensagens binárias compactas, esquema versionado e a recusa de mudanças incompatíveis já no produtor. O que adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avro com o AWS Glue Schema Registry e uma regra de compatibilidade",
+    "O registro versiona o esquema, e o serializador recusa versões incompatíveis."
+   ],
+   [
+    "Parquet com o AWS Glue Data Catalog e um crawler a cada hora",
+    "Parquet serve para arquivos analíticos, e o crawler só percebe a mudança depois."
+   ],
+   [
+    "JSON com validação de esquema em cada um dos consumidores",
+    "As mensagens são textuais, e o erro só aparece depois da publicação."
+   ],
+   [
+    "CSV com um cabeçalho de versão no início de cada mensagem",
+    "Não há controle de compatibilidade nem formato binário."
+   ]
+  ],
+  "resolver": "A recusa deve ocorrer antes da publicação, com versões controladas. Isso pede um registro de esquemas e um formato binário por linha.",
+  "executar": [
+   "Crie: `aws glue create-schema --registry-id RegistryName=REGISTRO --schema-name pedidos --data-format AVRO --compatibility BACKWARD --schema-definition file://pedido.avsc`.",
+   "Configure o serializador do Glue Schema Registry nos produtores.",
+   "Tente publicar uma versão incompatível e confirme a recusa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job do AWS Glue lê 40.000 arquivos JSON de 20 KB de um prefixo do S3. O driver fica sem memória ao controlar tantas tarefas. Os arquivos não podem ser alterados na origem. O que ajustar na leitura com DynamicFrame?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `groupFiles` igual a `inPartition` e definir `groupSize`",
+    "Cada tarefa lê um grupo de arquivos, o que reduz as tarefas que o driver controla."
+   ],
+   [
+    "Usar `recurse` igual a `False` e manter a mesma quantidade de arquivos",
+    "Apenas deixa de ler subpastas e não agrupa os arquivos."
+   ],
+   [
+    "Usar `repartition` com 40.000 partições logo após a leitura",
+    "Mantém ou aumenta a quantidade de tarefas controladas pelo driver."
+   ],
+   [
+    "Usar `useS3ListImplementation` e uma partição para cada arquivo lido",
+    "Alivia a listagem, mas o driver segue com uma tarefa por arquivo pequeno."
+   ]
+  ],
+  "resolver": "O problema é a quantidade de arquivos, não o volume, que soma menos de 1 GB. Agrupe na leitura para gerar menos tarefas.",
+  "executar": [
+   "Passe `connection_options={\"paths\": [\"s3://BUCKET/PREFIXO/\"], \"recurse\": True, \"groupFiles\": \"inPartition\", \"groupSize\": \"134217728\"}` com `format=\"json\"`.",
+   "Compare a contagem de tarefas na Spark UI.",
+   "Grave a saída em Parquet com arquivos maiores."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job PySpark termina com falta de memória no driver, enquanto os executores usam pouca. No código, um resultado de 30 milhões de linhas passa por `collect()` e é gravado com um laço em Python. Qual é a correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar o DataFrame direto com `df.write`, sem trazer as linhas ao driver",
+    "Os executores gravam em paralelo, e o driver só coordena."
+   ],
+   [
+    "Trocar `collect()` por `toPandas()` e gravar o resultado com o pandas",
+    "`toPandas()` também carrega todas as linhas na memória do driver."
+   ],
+   [
+    "Aumentar a memória dos executores e manter a gravação feita pelo laço",
+    "Os executores não estão no limite; a falha é no driver."
+   ],
+   [
+    "Executar `cache()` no DataFrame antes de chamar `collect()` no laço",
+    "O cache guarda os dados nos executores, mas o driver recebe tudo do mesmo jeito."
+   ]
+  ],
+  "resolver": "Driver cheio com executores folgados indica dados trazidos para um único processo. Mantenha a gravação distribuída.",
+  "executar": [
+   "Substitua o laço por `df.write.mode('overwrite').parquet('s3://BUCKET/SAIDA/')`.",
+   "Procure no código outros usos de `collect()` e `toPandas()`.",
+   "Confira a métrica de memória do driver no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Na Spark UI, 199 das 200 tarefas de uma junção terminam em um minuto, e uma leva 50 minutos. Uma única chave, `cliente=0`, concentra 40% das linhas, e nenhuma das tabelas cabe em memória. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar um sal à chave concentrada e replicar o outro lado da junção",
+    "A chave dominante é dividida em várias partições, processadas em paralelo."
+   ],
+   [
+    "Aumentar o número de partições de shuffle de 200 para 2.000 na junção",
+    "Todas as linhas da mesma chave ainda cairiam em uma só partição."
+   ],
+   [
+    "Forçar o broadcast de uma das duas tabelas para todos os executores",
+    "O enunciado diz que nenhuma delas cabe em memória."
+   ],
+   [
+    "Adicionar mais executores com a mesma quantidade de memória e de núcleos",
+    "A tarefa lenta não se divide, e os novos executores ficam ociosos."
+   ]
+  ],
+  "resolver": "Uma tarefa muito mais lenta que as outras indica assimetria de dados. A solução precisa dividir a chave dominante.",
+  "executar": [
+   "Confirme: `df.groupBy('cliente').count().orderBy('count', ascending=False).show()`.",
+   "Teste antes `spark.sql.adaptive.skewJoin.enabled=true`, que divide partições assimétricas.",
+   "Se não bastar, acrescente `floor(rand()*N)` à chave e replique o outro lado N vezes."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job do AWS Glue com workers G.1X falha com `No space left on device` durante uma agregação ampla. A memória não está esgotada. Quais medidas tratam a causa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Gravar os dados de shuffle no Amazon S3 com o plugin do Glue",
+    "Tira o embaralhamento do disco local, que é o recurso esgotado."
+   ],
+   [
+    "Usar um tipo de worker com disco maior, como o G.2X",
+    "Cada executor passa a ter mais espaço local para o shuffle."
+   ],
+   [
+    "Aumentar o tempo limite do job e o número de novas tentativas",
+    "O disco encheria outra vez em cada tentativa."
+   ],
+   [
+    "Aumentar a cota de armazenamento do bucket de saída",
+    "O S3 não tem esse limite, e a mensagem se refere ao disco do worker."
+   ],
+   [
+    "Executar `collect()` antes da agregação para liberar o disco",
+    "Leva os dados ao driver e pode causar falta de memória."
+   ]
+  ],
+  "resolver": "Agregações amplas gravam dados intermediários no disco local. Ou o disco cresce, ou o shuffle vai para outro lugar.",
+  "executar": [
+   "Adicione o parâmetro `--write-shuffle-files-to-s3` com valor `true`.",
+   "Ou troque o worker: `aws glue start-job-run --job-name NOME --worker-type G.2X --number-of-workers 10`.",
+   "Filtre linhas e colunas antes da agregação para diminuir o shuffle."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Os job bookmarks estão ativados em um job do AWS Glue, mas cada execução processa de novo todos os arquivos do S3. O que verificar no script? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Se `job.commit()` é chamado ao final do script",
+    "É nessa chamada que o estado do bookmark é gravado."
+   ],
+   [
+    "Se a leitura informa um `transformation_ctx` fixo e único",
+    "O Glue usa esse valor como identificador do estado de cada origem."
+   ],
+   [
+    "Se a saída é gravada em Parquet, e não em CSV",
+    "O formato de saída não interfere no controle dos arquivos lidos."
+   ],
+   [
+    "Se o job usa no mínimo dez workers do tipo G.1X",
+    "A quantidade de workers não tem relação com o bookmark."
+   ],
+   [
+    "Se a tabela de origem foi criada por um crawler",
+    "O bookmark funciona também com leitura direta do S3, sem crawler."
+   ]
+  ],
+  "resolver": "O bookmark precisa de duas peças no código: um nome estável para cada origem e a gravação do estado ao final.",
+  "executar": [
+   "Inclua `job.init(args['JOB_NAME'], args)` no início e `job.commit()` no fim.",
+   "Passe `transformation_ctx=\"origem_vendas\"` na leitura.",
+   "Confira o estado: `aws glue get-job-bookmark --job-name NOME`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job do AWS Glue com bookmarks processou de forma errada os arquivos das duas últimas execuções. A regra foi corrigida, e só esses arquivos devem ser relidos, sem voltar ao início do histórico. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Retroceder o bookmark à última execução correta e rodar o job de novo",
+    "O próximo processamento relê apenas o que chegou depois daquela execução."
+   ],
+   [
+    "Redefinir o bookmark por completo e rodar o job mais uma vez",
+    "Apaga todo o estado e reprocessa o histórico inteiro."
+   ],
+   [
+    "Pausar o bookmark e rodar o job outras duas vezes em seguida",
+    "A pausa não atualiza o estado e parte do ponto atual, depois dos arquivos com erro."
+   ],
+   [
+    "Desativar o bookmark e rodar o job mais uma vez com os mesmos dados",
+    "Sem bookmark, o job lê todos os arquivos da origem."
+   ]
+  ],
+  "resolver": "A pista é reler só o trecho com erro. O bookmark pode voltar a uma execução específica, em vez de ser zerado.",
+  "executar": [
+   "Liste as execuções: `aws glue get-job-runs --job-name NOME`.",
+   "Retroceda: `aws glue reset-job-bookmark --job-name NOME --run-id ID_DA_ULTIMA_CORRETA`.",
+   "Limpe ou sobrescreva a saída errada, pois o Glue não apaga o destino.",
+   "Execute o job."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Arquivos JSON trazem pedidos com um vetor de itens aninhado. O destino é um banco relacional, que precisa de uma tabela de pedidos e outra de itens, ligadas por chave. Qual transformação do AWS Glue faz isso com menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`Relationalize`",
+    "Achata as estruturas e separa os vetores em tabelas relacionadas por chaves geradas."
+   ],
+   [
+    "`ResolveChoice`",
+    "Resolve colunas com tipos ambíguos e não separa vetores."
+   ],
+   [
+    "`SplitFields`",
+    "Divide as colunas em dois conjuntos, sem expandir vetores."
+   ],
+   [
+    "`DropNullFields`",
+    "Remove campos nulos e mantém a estrutura aninhada."
+   ]
+  ],
+  "resolver": "Dados aninhados que viram várias tabelas ligadas por chave são o propósito de uma transformação específica do DynamicFrame.",
+  "executar": [
+   "Use `dfc = dyf.relationalize(\"raiz\", \"s3://BUCKET/temp/\")`.",
+   "Liste as tabelas geradas com `dfc.keys()`.",
+   "Grave `dfc.select(\"raiz\")` e a coleção dos itens com `write_dynamic_frame.from_jdbc_conf`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em um job do AWS Glue, a coluna `preco` aparece como `choice` porque parte dos arquivos traz texto e parte traz número decimal. A gravação falha. É preciso ter uma única coluna numérica. O que aplicar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`resolveChoice` com `cast:double` na coluna `preco`",
+    "Converte todos os valores para um só tipo na mesma coluna."
+   ],
+   [
+    "`resolveChoice` com `make_cols` na coluna `preco`",
+    "Cria uma coluna para cada tipo, e não uma única."
+   ],
+   [
+    "`resolveChoice` com `make_struct` na coluna `preco`",
+    "Cria uma estrutura com os dois tipos, que o destino não espera."
+   ],
+   [
+    "`resolveChoice` com `project:string` na coluna `preco`",
+    "Resulta em uma coluna de texto, e o pedido é por valores numéricos."
+   ]
+  ],
+  "resolver": "O tipo `choice` indica ambiguidade. A ação escolhida define o resultado: uma coluna, várias ou uma estrutura.",
+  "executar": [
+   "Veja os tipos com `dyf.printSchema()`.",
+   "Aplique `dyf.resolveChoice(specs=[('preco', 'cast:double')])`.",
+   "Conte os nulos gerados, que correspondem a textos impossíveis de converter."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Duas empresas se fundiram e precisam unir seus cadastros. Não há identificador comum, e os nomes e endereços têm grafias diferentes. A equipe quer achar os registros da mesma pessoa sem escrever regras de comparação. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A transformação FindMatches do AWS Glue, treinada com pares rotulados",
+    "Usa aprendizado de máquina para achar registros equivalentes sem chave comum."
+   ],
+   [
+    "A função `dropDuplicates` do Spark aplicada ao nome e ao endereço",
+    "Só remove linhas idênticas nas colunas, e as grafias são diferentes."
+   ],
+   [
+    "Uma junção `FULL OUTER JOIN` pelo nome completo no Amazon Athena",
+    "A igualdade exata não encontra nomes escritos de outra forma."
+   ],
+   [
+    "Um crawler do AWS Glue com a opção de esquema único para os dois cadastros",
+    "O crawler combina esquemas de tabelas, não registros de pessoas."
+   ]
+  ],
+  "resolver": "Sem chave comum, com grafias diferentes e sem regras próprias, é preciso uma correspondência aproximada aprendida por exemplos.",
+  "executar": [
+   "Em AWS Glue > Record matching, crie a transformação sobre o cadastro unificado.",
+   "Gere o arquivo de rotulagem, marque os pares e envie de volta.",
+   "Estime a qualidade e ajuste o equilíbrio entre precisão e recall.",
+   "Use a transformação em um job."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job Spark filtra 1 TB e sobra 1 GB, distribuído em 8.000 partições. A gravação gera 8.000 arquivos minúsculos no S3. Como gerar cerca de 8 arquivos com o menor movimento de dados, sem alterar a etapa de filtro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Forçar a materialização do filtro e usar `coalesce(8)` na gravação",
+    "`coalesce` junta partições sem shuffle completo, e a materialização mantém o filtro paralelo."
+   ],
+   [
+    "Usar `repartition(8)` antes do filtro e gravar o resultado",
+    "Embaralharia 1 TB pela rede antes de reduzir o volume."
+   ],
+   [
+    "Usar `repartition(8000)` depois do filtro e gravar o resultado",
+    "Embaralha os dados e mantém os 8.000 arquivos pequenos."
+   ],
+   [
+    "Usar `partitionBy` com a coluna de identificador na gravação",
+    "Criaria uma pasta por identificador, com ainda mais arquivos."
+   ]
+  ],
+  "resolver": "Para diminuir partições, `coalesce` evita o shuffle completo. Materialize antes, pois ele pode reduzir também o paralelismo das etapas anteriores.",
+  "executar": [
+   "Execute `f = df.filter(condicao).cache(); f.count()`.",
+   "Grave com `f.coalesce(8).write.parquet('s3://BUCKET/SAIDA/')`.",
+   "Confira os tamanhos: `aws s3 ls s3://BUCKET/SAIDA/ --human-readable`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job Spark do AWS Glue usa 50 workers fixos. As métricas mostram que ele aproveita todos na leitura, mas só 5 durante as duas horas seguintes. Como pagar apenas pelo necessário, sem dividir o job?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o escalonamento automático de workers no job",
+    "O Glue remove os workers ociosos durante a execução e cobra só pelos ativos."
+   ],
+   [
+    "Fixar o job em 5 workers durante toda a execução",
+    "Reduz a sobra, mas a leitura, que usa 50, ficaria muito mais lenta."
+   ],
+   [
+    "Ativar o enfileiramento de execuções no job",
+    "O enfileiramento espera cotas livres e não altera os workers em uso."
+   ],
+   [
+    "Fixar o job em 50 workers com um tempo limite de uma hora",
+    "O job seria interrompido antes de terminar."
+   ]
+  ],
+  "resolver": "A necessidade varia dentro da mesma execução. O ajuste também precisa ocorrer durante a execução.",
+  "executar": [
+   "Em Job details, ative Automatically scale the number of workers, ou use o parâmetro `--enable-auto-scaling` igual a `true`.",
+   "Mantenha 50 como número máximo de workers.",
+   "Compare `glue.driver.ExecutorAllocationManager.executors.numberAllExecutors` antes e depois."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job PySpark lê arquivos CSV e gera linhas quebradas e colunas deslocadas. A análise mostra que o campo `comentario`, entre aspas, contém quebras de linha. O que corrigir na leitura?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a opção `multiLine` na leitura do CSV",
+    "O leitor passa a tratar a quebra dentro das aspas como parte do campo."
+   ],
+   [
+    "Ativar a opção `inferSchema` na leitura do CSV",
+    "A inferência define os tipos das colunas e não o fim de cada registro."
+   ],
+   [
+    "Trocar a opção `sep` de vírgula para ponto e vírgula",
+    "O delimitador do arquivo é a vírgula; a troca quebraria todas as linhas."
+   ],
+   [
+    "Definir a opção `mode` como `DROPMALFORMED`",
+    "Descarta as linhas quebradas e perde registros válidos."
+   ]
+  ],
+  "resolver": "Por padrão, o Spark considera cada linha física um registro. Quebras dentro de aspas exigem avisar o leitor.",
+  "executar": [
+   "Use `spark.read.option('header', True).option('multiLine', True).option('escape', '\"').csv(CAMINHO)`.",
+   "Compare a contagem de registros com a da origem.",
+   "Lembre que arquivos multilinha não são divididos entre tarefas; evite arquivos enormes."
+  ]
+ }
+]

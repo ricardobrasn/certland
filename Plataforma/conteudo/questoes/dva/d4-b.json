@@ -1,0 +1,905 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Um alarme do CloudWatch indica aumento de erros em uma API. O desenvolvedor de plantão não conhece bem o sistema e quer que uma IA correlacione métricas, logs e eventos de deploy e proponha hipóteses de causa raiz, direto no console e sem configuração prévia. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Iniciar uma investigação do CloudWatch a partir do alarme",
+    "O assistente analisa a telemetria com as permissões do usuário e sugere hipóteses."
+   ],
+   [
+    "Criar um detector de anomalias no log group da aplicação",
+    "Aponta padrões incomuns nos logs, mas não correlaciona fontes nem propõe causa raiz."
+   ],
+   [
+    "Criar um canário do CloudWatch Synthetics para o endpoint",
+    "Simula usuários para detectar falhas, porém não explica o motivo delas."
+   ],
+   [
+    "Pedir ao CloudWatch uma consulta gerada em linguagem natural",
+    "Ajuda a escrever uma consulta, e a análise e a correlação ficam com a pessoa."
+   ]
+  ],
+  "resolver": "A pista é correlacionar várias fontes e obter hipóteses de causa raiz a partir do alarme. Isso é o papel do CloudWatch investigations, que também funciona sem configuração adicional.",
+  "executar": [
+   "Abra o alarme no console do CloudWatch.",
+   "Escolha a opção de investigar e aguarde as observações.",
+   "Compare cada hipótese com métricas e logs.",
+   "Valide a causa antes de aplicar a correção."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe quer que incidentes comecem a ser investigados de forma autônoma quando um alerta chega, cruzando telemetria, repositório de código e deploys, com plano de mitigação e avisos no Slack. Qual serviço atende com menos desenvolvimento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Ops Agent, com um espaço de agente conectado às ferramentas da equipe",
+    "O antigo DevOps Agent investiga alertas de forma autônoma, propõe mitigação e avisa os canais."
+   ],
+   [
+    "AWS Compute Optimizer, com as recomendações exportadas para o canal da equipe",
+    "Recomenda dimensionamento de recursos e não investiga incidentes."
+   ],
+   [
+    "Amazon EventBridge, com uma regra que envia o texto do alarme ao Slack",
+    "Encaminha o aviso, mas não analisa código, telemetria nem deploys."
+   ],
+   [
+    "AWS X-Ray, com grupos de rastreamento criados para cada serviço monitorado",
+    "Oferece dados de rastreamento, e a investigação continua manual."
+   ]
+  ],
+  "resolver": "O cenário pede investigação autônoma com correlação entre código, deploy e telemetria. É o que o AWS Ops Agent, novo nome do AWS DevOps Agent, oferece.",
+  "executar": [
+   "Crie um agent space no console do serviço.",
+   "Conecte observabilidade, repositório e pipeline.",
+   "Conecte o canal do Slack.",
+   "Dispare um alarme de teste e avalie a causa raiz e o plano propostos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um defeito complexo no cálculo de frete já foi corrigido duas vezes, e cada correção quebrou outro comportamento. A equipe usa o Kiro e quer que a causa raiz seja analisada e que o comportamento que não pode mudar fique registrado antes de alterar o código. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma bugfix spec, que registra defeito, comportamento esperado e o que deve ser mantido",
+    "O fluxo passa por análise, projeto com causa raiz e tarefas com testes contra regressão."
+   ],
+   [
+    "Um hook de salvamento, que executa o linter a cada arquivo alterado pelo agente",
+    "Automatiza a checagem de estilo, mas não analisa causa raiz nem preserva comportamento."
+   ],
+   [
+    "Um arquivo de steering, que descreve a pilha de tecnologia e as convenções do projeto",
+    "Dá contexto permanente ao agente, sem estruturar a correção de um defeito."
+   ],
+   [
+    "Um servidor MCP de documentação, que permite ao agente consultar as páginas da AWS",
+    "Traz conhecimento externo, porém não documenta o defeito nem evita regressões."
+   ]
+  ],
+  "resolver": "Regressões repetidas pedem um processo que registre defeito, resultado esperado e comportamento inalterado. A bugfix spec do Kiro tem exatamente essa estrutura.",
+  "executar": [
+   "Inicie uma sessão no Kiro e escolha Bug Fix.",
+   "Descreva os passos de reprodução e as restrições.",
+   "Revise o `bugfix.md` e a causa raiz no `design.md`.",
+   "Execute as tarefas e confira os testes gerados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma analista precisa consultar logs de produção no CloudWatch Logs Insights para achar as dez requisições mais lentas, mas não domina a linguagem de consulta. Os dados devem ficar no CloudWatch. Qual é o caminho mais rápido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Descrever a pergunta em linguagem natural no editor e revisar a consulta gerada",
+    "O recurso gera a consulta e explica cada linha, sem mover os dados."
+   ],
+   [
+    "Exportar os logs para o Amazon S3 e consultar os arquivos com SQL no Athena",
+    "Move os dados e exige exportação, criação de tabela e conhecimento de SQL."
+   ],
+   [
+    "Criar uma assinatura do log group e indexar os eventos no OpenSearch Service",
+    "Exige um domínio próprio e aprendizado de outra ferramenta de pesquisa."
+   ],
+   [
+    "Criar um filtro de métrica para a latência e ler o maior valor em um painel",
+    "Daria um valor agregado, e não a lista das requisições mais lentas."
+   ]
+  ],
+  "resolver": "A barreira é a sintaxe, não os dados. A geração de consultas por linguagem natural resolve isso no próprio Logs Insights.",
+  "executar": [
+   "Abra Logs Insights e selecione o log group.",
+   "Escolha Generate query e descreva a pergunta.",
+   "Leia a explicação da consulta e ajuste filtros e período.",
+   "Execute e confira uma amostra dos resultados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma ferramenta de IA analisou um erro de acesso negado e sugeriu trocar a política da role da função por `Action: \"*\"` e `Resource: \"*\"`. O log mostra que falhou apenas `dynamodb:Query` em um índice secundário. Como o desenvolvedor deve usar a sugestão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conferir a causa no log e conceder só `dynamodb:Query` no ARN do índice",
+    "Mantém o diagnóstico útil e aplica o privilégio mínimo ao recurso que falhou."
+   ],
+   [
+    "Aplicar a política sugerida em produção e reduzi-la na próxima revisão",
+    "Expõe todos os recursos da conta por tempo indeterminado sem necessidade."
+   ],
+   [
+    "Conceder `dynamodb:*` em todas as tabelas para evitar novos erros parecidos",
+    "Ainda concede ações e tabelas que a função não usa."
+   ],
+   [
+    "Descartar o diagnóstico e recriar a tabela com o índice em outra chave",
+    "O problema é de autorização, e recriar a tabela não o resolve."
+   ]
+  ],
+  "resolver": "Sugestões de IA são hipóteses a validar com evidências. O log já mostra a ação e o recurso exatos, e o ARN do índice é diferente do ARN da tabela.",
+  "executar": [
+   "Leia no log a ação e o recurso negados.",
+   "Permita `dynamodb:Query` em `arn:aws:dynamodb:REGIAO:CONTA:table/TABELA/index/INDICE`.",
+   "Teste com `aws iam simulate-principal-policy --policy-source-arn ARN_ROLE --action-names dynamodb:Query --resource-arns ARN_INDICE`.",
+   "Repita a consulta da aplicação."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma execução de um fluxo Standard do AWS Step Functions falhou no oitavo de dez passos por indisponibilidade de um serviço externo, já normalizado. Os sete primeiros passos são caros e não devem ser repetidos. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o redrive da execução para retomar a partir do passo que falhou",
+    "O redrive continua a mesma execução e reaproveita os passos concluídos."
+   ],
+   [
+    "Iniciar uma nova execução informando a mesma entrada da que falhou",
+    "Uma nova execução começa do primeiro estado e repete os passos caros."
+   ],
+   [
+    "Adicionar um bloco `Retry` ao oitavo passo e aguardar a nova tentativa",
+    "A alteração vale para execuções futuras e não reabre a que já falhou."
+   ],
+   [
+    "Converter o fluxo para o tipo Express e iniciar de novo a execução",
+    "O tipo não pode ser trocado, e fluxos Express recomeçariam do início."
+   ]
+  ],
+  "resolver": "A causa externa já passou e só o passo 8 em diante precisa rodar. O redrive de execuções Standard retoma do ponto de falha.",
+  "executar": [
+   "Abra a execução e confirme o estado com falha.",
+   "Execute `aws stepfunctions redrive-execution --execution-arn ARN_EXECUCAO`.",
+   "Acompanhe a retomada no histórico.",
+   "Adicione `Retry` com recuo exponencial ao estado para o futuro."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Funções Lambda em Python gravam logs em texto com a biblioteca `logging`. A equipe quer logs JSON pesquisáveis por nível, incluindo os logs de sistema da Lambda, sem mudar o código. Qual ação atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Alterar o formato de log da função para JSON na configuração",
+    "Lambda passa a emitir logs de sistema e de aplicação em JSON nos runtimes compatíveis."
+   ],
+   [
+    "Alterar a classe do log group da função para Essentials",
+    "A classe define custo e recursos disponíveis e não o formato dos eventos."
+   ],
+   [
+    "Adicionar uma assinatura que converta os eventos em JSON",
+    "Exige outra função, e os eventos originais continuariam em texto."
+   ],
+   [
+    "Adicionar uma camada com biblioteca própria de formatação",
+    "Seria preciso importá-la no código, e os logs de sistema não mudariam."
+   ]
+  ],
+  "resolver": "Os controles avançados de log da Lambda convertem logs de sistema e de bibliotecas compatíveis em JSON só com configuração.",
+  "executar": [
+   "Execute `aws lambda update-function-configuration --function-name NOME_FUNCAO --logging-config LogFormat=JSON,ApplicationLogLevel=INFO,SystemLogLevel=WARN`.",
+   "Invoque a função e veja os eventos.",
+   "Consulte com `filter level = \"ERROR\"` no Logs Insights."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um pedido passa por API Gateway, três funções Lambda e uma fila SQS. Ao investigar uma falha, a equipe não consegue reunir as linhas de log de um mesmo pedido. Qual prática de logging resolve isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Propagar um id de correlação e gravá-lo como campo em todo log estruturado",
+    "Uma única consulta pelo id reúne os eventos de todos os componentes."
+   ],
+   [
+    "Gravar os logs das três funções em um mesmo log group compartilhado por elas",
+    "Os eventos ficam juntos, mas nada indica quais pertencem ao mesmo pedido."
+   ],
+   [
+    "Gravar todos os logs no nível DEBUG para registrar mais detalhes do pedido",
+    "Aumenta volume e custo sem criar uma ligação entre os serviços."
+   ],
+   [
+    "Gravar em cada log o id da requisição gerado pela própria invocação da Lambda",
+    "Esse id muda a cada invocação e não acompanha o pedido pela fila."
+   ]
+  ],
+  "resolver": "Falta uma chave comum que atravesse os serviços. O id de correlação vai em cabeçalhos HTTP e atributos de mensagem e aparece como campo JSON.",
+  "executar": [
+   "Gere ou leia o id na entrada, por exemplo `x-correlation-id`.",
+   "Repasse-o como atributo da mensagem SQS.",
+   "Configure o logger para incluir `correlation_id` sempre.",
+   "Pesquise nos log groups com `filter correlation_id = \"VALOR\"`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda usa formato de log JSON e emite muitas mensagens DEBUG, que respondem pela maior parte do custo do CloudWatch Logs em produção. No ambiente de testes elas são úteis. Como cortar o custo em produção sem alterar o código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir o nível de log da aplicação como INFO na função de produção",
+    "Lambda deixa de enviar eventos abaixo do nível, evitando a cobrança de ingestão."
+   ],
+   [
+    "Definir a retenção do log group de produção para o prazo de um dia",
+    "A retenção reduz armazenamento, mas a ingestão das mensagens continua cobrada."
+   ],
+   [
+    "Criar um filtro de métrica que ignore as mensagens de nível DEBUG",
+    "Filtros de métrica leem logs já ingeridos e não os impedem de chegar."
+   ],
+   [
+    "Criar uma assinatura que descarte as mensagens de nível DEBUG",
+    "A assinatura age depois da ingestão no log group, que já foi cobrada."
+   ]
+  ],
+  "resolver": "O custo dominante é a ingestão, logo a filtragem tem de ocorrer antes do envio. O nível de log configurado na função faz isso por ambiente.",
+  "executar": [
+   "Execute `aws lambda update-function-configuration --function-name NOME_FUNCAO --logging-config LogFormat=JSON,ApplicationLogLevel=INFO`.",
+   "Mantenha DEBUG na função de testes.",
+   "Compare a métrica `IncomingBytes` do log group antes e depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um serviço gera grande volume de logs que só são lidos em investigações raras, sempre por consultas no Logs Insights. A equipe não usa assinaturas, Live Tail nem filtros de métrica. Como reduzir o custo de ingestão mantendo os logs no CloudWatch?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um log group na classe Essentials e direcionar o serviço a ele",
+    "A antiga classe Infrequent Access tem menor preço de ingestão e aceita o Logs Insights."
+   ],
+   [
+    "Alterar para Essentials a classe do log group que o serviço já utiliza",
+    "A classe não pode ser modificada depois que o log group é criado."
+   ],
+   [
+    "Reduzir para sete dias a retenção do log group que o serviço já utiliza",
+    "Diminui o armazenamento, enquanto o preço de ingestão permanece igual."
+   ],
+   [
+    "Criar índices de campo no log group para diminuir os dados consultados",
+    "Afeta a varredura das consultas, não o preço da ingestão."
+   ]
+  ],
+  "resolver": "Leitura rara e nenhum recurso avançado apontam para a classe Essentials. Como a classe é fixa, é preciso criar outro log group.",
+  "executar": [
+   "Execute `aws logs create-log-group --log-group-name NOME --log-group-class INFREQUENT_ACCESS`; o valor `ESSENTIALS` também é aceito.",
+   "Aponte o driver ou agente de logs para o novo grupo.",
+   "Defina a retenção.",
+   "Compare o custo após alguns dias."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma função Lambda de alto volume chama `PutMetricData` a cada pedido para publicar o valor da venda, o que aumenta a latência e às vezes sofre limitação. A métrica precisa continuar por pedido. Qual mudança é a melhor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar a métrica nos logs no formato de métrica incorporada (EMF)",
+    "O CloudWatch extrai a métrica do log de forma assíncrona, sem chamada de API no código."
+   ],
+   [
+    "Gravar a métrica em uma tabela do DynamoDB lida por um painel próprio",
+    "Troca uma chamada síncrona por outra e exige construir a visualização."
+   ],
+   [
+    "Chamar `PutMetricData` com alta resolução para agrupar os pedidos",
+    "Alta resolução muda a granularidade e mantém a mesma quantidade de chamadas."
+   ],
+   [
+    "Chamar `PutMetricData` em uma segunda função invocada de forma síncrona",
+    "A invocação síncrona soma latência e as chamadas à API continuam iguais."
+   ]
+  ],
+  "resolver": "O problema é a chamada síncrona no caminho da requisição. Com EMF, basta escrever um JSON na saída padrão, e o CloudWatch cria a métrica.",
+  "executar": [
+   "Use o recurso de métricas do Powertools for AWS Lambda ou monte o objeto `_aws`.",
+   "Defina namespace, dimensões e unidade.",
+   "Remova a chamada `PutMetricData`.",
+   "Confira a métrica no namespace e o evento no Logs Insights."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Após adotar o EMF, a conta de métricas personalizadas do CloudWatch disparou. O código define `clienteId`, com 200 mil valores, como dimensão. A equipe só cria gráficos por `operacao`, mas às vezes pesquisa um cliente. O que mudar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Manter `operacao` como dimensão e gravar `clienteId` como propriedade do log",
+    "Cada combinação de dimensões é uma métrica cobrada; a propriedade segue pesquisável."
+   ],
+   [
+    "Manter as duas dimensões e publicar os valores com a resolução padrão",
+    "A resolução não reduz a quantidade de métricas únicas geradas."
+   ],
+   [
+    "Manter as duas dimensões e encurtar a retenção do log group da função",
+    "A cobrança vem das métricas criadas e não do armazenamento dos logs."
+   ],
+   [
+    "Manter `clienteId` como dimensão e remover `operacao` dos eventos do log",
+    "Preserva a dimensão de alta cardinalidade e perde a que a equipe utiliza."
+   ]
+  ],
+  "resolver": "Dimensões de alta cardinalidade multiplicam métricas. No EMF, campos fora das dimensões ficam no log e podem ser consultados no Logs Insights.",
+  "executar": [
+   "Retire `clienteId` do conjunto `Dimensions` do EMF.",
+   "Inclua-o como propriedade no nó raiz do JSON.",
+   "Consulte com `filter clienteId = \"VALOR\"`.",
+   "Acompanhe o custo no Cost Explorer."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um sistema de negociação precisa detectar em até 10 segundos a queda na taxa de ordens processadas, usando uma métrica própria. Como configurar a métrica e o alarme no CloudWatch?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Métrica com `StorageResolution` 1 e alarme com período de 10 segundos",
+    "Só métricas de alta resolução aceitam alarmes com períodos inferiores a um minuto."
+   ],
+   [
+    "Métrica com `StorageResolution` 60 e alarme com período de 10 segundos",
+    "Com resolução padrão os dados têm granularidade de um minuto, insuficiente para isso."
+   ],
+   [
+    "Métrica com `StorageResolution` 60 e alarme avaliado em 1 de 1 período",
+    "O menor período útil seria de 60 segundos, acima do prazo exigido."
+   ],
+   [
+    "Métrica com `StorageResolution` 1 e alarme com período de 60 segundos",
+    "A coleta é fina, mas o alarme avalia uma vez por minuto."
+   ]
+  ],
+  "resolver": "Dez segundos exigem alta resolução nas duas pontas: na publicação e no período do alarme. Alarmes desse tipo custam mais.",
+  "executar": [
+   "Publique com `aws cloudwatch put-metric-data --namespace NAMESPACE --metric-name Ordens --value VALOR --storage-resolution 1`.",
+   "Crie o alarme com `--period 10`.",
+   "Envie a notificação a um tópico SNS.",
+   "Simule a queda e meça o tempo de alerta."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma aplicação de terceiros, cujo código não pode ser alterado, já envia logs ao CloudWatch Logs. A equipe quer um alarme quando a frase `falha no pagamento` aparecer mais de 10 vezes em 5 minutos. Qual solução exige menos esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um filtro de métrica no log group e um alarme sobre a métrica criada",
+    "Transforma ocorrências do texto em métrica, sem tocar na aplicação."
+   ],
+   [
+    "Uma função Lambda agendada que consulte os logs e envie e-mails",
+    "Atende, mas exige código, agendamento e manutenção desnecessários."
+   ],
+   [
+    "Uma assinatura para o Amazon Data Firehose e uma consulta no Athena",
+    "Serve para análise posterior e não produz alarme por si só."
+   ],
+   [
+    "Uma sessão do Live Tail filtrada pela frase, observada pela equipe",
+    "Depende de uma pessoa olhando a tela o tempo todo."
+   ]
+  ],
+  "resolver": "Os logs já chegam e o código é fixo. O filtro de métrica conta o texto e alimenta o alarme; ele vale para eventos ingeridos após a criação.",
+  "executar": [
+   "Execute `aws logs put-metric-filter --log-group-name NOME --filter-name FalhaPagamento --filter-pattern '\"falha no pagamento\"' --metric-transformations metricName=FalhaPagamento,metricNamespace=App,metricValue=1,defaultValue=0`.",
+   "Crie o alarme com Sum, período de 300 segundos e limite 10.",
+   "Associe um tópico SNS."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um desenvolvedor quer um alarme quando a memória de instâncias EC2 passar de 85%, mas não encontra a métrica no namespace `AWS/EC2`. O que deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Instalar o agente do CloudWatch e configurar a coleta de memória",
+    "O uso de memória é visto só pelo sistema operacional e precisa do agente."
+   ],
+   [
+    "Ativar o monitoramento detalhado nas instâncias do serviço",
+    "Reduz o intervalo das métricas existentes para 1 minuto, sem incluir memória."
+   ],
+   [
+    "Ativar os logs do console serial e criar um filtro de métrica",
+    "O console serial serve a diagnóstico de inicialização, não ao uso de memória."
+   ],
+   [
+    "Consultar a métrica `StatusCheckFailed` de cada instância",
+    "Indica falha de verificação do sistema ou da instância, não consumo de memória."
+   ]
+  ],
+  "resolver": "O hipervisor não enxerga a memória usada pelo sistema convidado. O agente do CloudWatch publica essa métrica no namespace `CWAgent`.",
+  "executar": [
+   "Associe à instância uma role com `CloudWatchAgentServerPolicy`.",
+   "Instale o agente com o documento `AWS-ConfigureAWSPackage` do Systems Manager.",
+   "Inclua `mem_used_percent` na configuração do agente.",
+   "Crie o alarme no namespace `CWAgent`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "A simultaneidade de Lambda da conta já chegou ao limite uma vez e derrubou várias APIs. A equipe quer ser avisada por e-mail quando o uso atingir 80% da cota, sem escrever código. Como fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar no Service Quotas um alarme de 80% para a cota e notificar via SNS",
+    "Cotas com métrica de uso aceitam alarmes por percentual, ligados ao CloudWatch."
+   ],
+   [
+    "Criar no AWS Budgets um alerta de 80% do custo do serviço e notificar por e-mail",
+    "Orçamentos acompanham gasto ou uso faturado, não a simultaneidade do momento."
+   ],
+   [
+    "Criar no CloudTrail uma trilha de chamadas `Invoke` e notificar por tópico SNS",
+    "Registra chamadas, mas não calcula a simultaneidade frente à cota."
+   ],
+   [
+    "Criar no EventBridge uma regra agendada que leia a cota e notifique via SNS",
+    "A regra sozinha não lê nem compara valores; exigiria uma função."
+   ]
+  ],
+  "resolver": "O aviso é sobre a proximidade de uma cota de serviço. O console do Service Quotas cria o alarme do CloudWatch com limite percentual.",
+  "executar": [
+   "Abra Service Quotas > AWS Lambda > Concurrent executions.",
+   "Em Amazon CloudWatch alarms, crie o alarme com 80%.",
+   "No CloudWatch, adicione ao alarme uma ação com o tópico SNS.",
+   "Confirme a inscrição do e-mail."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "A equipe quer receber no e-mail um aviso sempre que uma execução de um pipeline do CodePipeline falhar ou terminar com sucesso, com a menor configuração possível. O que criar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra de notificação no pipeline com um tópico SNS como destino",
+    "O recurso nativo permite escolher os eventos de sucesso e falha e publicar no SNS."
+   ],
+   [
+    "Uma ação de aprovação manual no último estágio com um tópico SNS",
+    "Pausa o pipeline à espera de resposta e não avisa quando um estágio falha."
+   ],
+   [
+    "Um alarme do CloudWatch sobre a duração do pipeline com um tópico SNS",
+    "Duração não informa o resultado de cada execução."
+   ],
+   [
+    "Uma função Lambda no último estágio que publique em um tópico SNS",
+    "Não seria executada nas falhas, pois a execução para antes do último estágio."
+   ]
+  ],
+  "resolver": "Notificar mudanças de estado do pipeline é função das regras de notificação das ferramentas de desenvolvedor, sem código nem mudança nos estágios.",
+  "executar": [
+   "No pipeline, escolha Notify > Create notification rule.",
+   "Marque Failed e Succeeded em Pipeline execution.",
+   "Escolha um tópico SNS que permita publicação de `codestar-notifications.amazonaws.com`.",
+   "Execute o pipeline e confira o e-mail."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um serviço do Amazon ECS usa atualização contínua com deployment circuit breaker. A equipe quer abrir um chamado automaticamente, por uma função Lambda já existente, quando um deployment falhar. Qual gatilho usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra do EventBridge para o evento `SERVICE_DEPLOYMENT_FAILED`",
+    "O ECS publica mudanças de estado do deployment, e a regra aciona a função."
+   ],
+   [
+    "Uma regra do EventBridge agendada para consultar o serviço a cada hora",
+    "Pode demorar até uma hora e requer código para verificar o estado."
+   ],
+   [
+    "Um alarme do CloudWatch sobre a métrica `CPUUtilization` do serviço",
+    "Uso de CPU não indica se o deployment falhou."
+   ],
+   [
+    "Um filtro de métrica para a palavra `failed` nos logs da aplicação",
+    "Os logs do contêiner não registram o estado do deployment do ECS."
+   ]
+  ],
+  "resolver": "A reação é a uma mudança de estado emitida pelo próprio ECS. O EventBridge entrega esse evento sem consulta periódica.",
+  "executar": [
+   "Crie uma regra com `source` igual a `aws.ecs` e `detail-type` igual a `ECS Deployment State Change`.",
+   "Filtre `detail.eventName` por `SERVICE_DEPLOYMENT_FAILED`.",
+   "Defina a função Lambda como destino.",
+   "Teste com uma imagem que falha ao iniciar."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O plantão recebe dezenas de avisos por noite: o alarme de CPU dispara sozinho em rotinas normais. Só há problema real quando CPU e taxa de erros ficam altas ao mesmo tempo. Como reduzir o ruído no CloudWatch mantendo os dois alarmes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um alarme composto com `AND` e notificar somente por ele",
+    "Só entra em alarme quando os dois alarmes estão ativos, e as ações saem dos individuais."
+   ],
+   [
+    "Criar um alarme composto com `OR` e notificar somente por ele",
+    "Bastaria a CPU alta para disparar, mantendo o ruído atual."
+   ],
+   [
+    "Criar um painel com os dois alarmes e retirar todas as notificações",
+    "O plantão deixaria de ser avisado quando houvesse problema real."
+   ],
+   [
+    "Criar um filtro na inscrição do tópico SNS para o alarme de erros",
+    "A CPU pararia de avisar, mas erros sem CPU alta continuariam notificando."
+   ]
+  ],
+  "resolver": "A condição real combina dois sinais simultâneos. O alarme composto avalia o estado de outros alarmes com lógica booleana.",
+  "executar": [
+   "Remova as ações de notificação dos dois alarmes.",
+   "Execute `aws cloudwatch put-composite-alarm --alarm-name Incidente --alarm-rule 'ALARM(CpuAlta) AND ALARM(ErrosAltos)' --alarm-actions ARN_TOPICO`.",
+   "Teste cada alarme com `aws cloudwatch set-alarm-state --alarm-name NOME_ALARME --state-value ALARM --state-reason teste`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um job agendado publica a métrica `JobConcluido` com valor 1 ao terminar, uma vez por hora. Quando o job não roda, nenhum dado é publicado e o alarme `menor que 1` fica em `INSUFFICIENT_DATA`, sem avisar. O que alterar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tratar dados ausentes como violação na configuração do alarme",
+    "Com `breaching`, a falta do sinal passa a contar como limite violado."
+   ],
+   [
+    "Tratar dados ausentes como dentro do limite no mesmo alarme",
+    "Com `notBreaching`, a ausência deixaria o alarme em `OK`, escondendo a falha."
+   ],
+   [
+    "Trocar a estatística do alarme de Sum para Average no mesmo período",
+    "Sem pontos de dados, nenhuma estatística pode ser calculada."
+   ],
+   [
+    "Publicar a métrica em alta resolução e reduzir o período do alarme",
+    "O job que não roda segue sem publicar, qualquer que seja a resolução."
+   ]
+  ],
+  "resolver": "É um sinal de vida: a ausência é o próprio problema. O tratamento de dados ausentes como `breaching` leva o alarme a `ALARM`.",
+  "executar": [
+   "Edite o alarme e abra Additional configuration.",
+   "Em Missing data treatment, escolha Treat missing data as bad.",
+   "Na CLI, use `--treat-missing-data breaching`.",
+   "Suspenda o agendamento em teste e confira o aviso."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O volume de pedidos varia muito conforme a hora e o dia da semana, então limites fixos geram alarmes falsos à noite e perdem quedas durante o dia. Qual tipo de alarme do CloudWatch se adapta a esse padrão com menos manutenção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um alarme baseado em detecção de anomalias da métrica de pedidos",
+    "O modelo aprende sazonalidade e tendência e cria uma faixa de valores esperados."
+   ],
+   [
+    "Um alarme de limite estático com o valor médio de pedidos da semana",
+    "Um valor único não acompanha as diferenças entre noite e dia."
+   ],
+   [
+    "Um conjunto de alarmes estáticos ativados por agendamento de hora em hora",
+    "Funcionaria em parte, mas com muita configuração para manter."
+   ],
+   [
+    "Um alarme composto que una limites estáticos de várias métricas",
+    "Combina estados de alarmes, porém os limites continuam fixos."
+   ]
+  ],
+  "resolver": "O comportamento é sazonal e o pedido é de pouca manutenção. A banda de anomalia do CloudWatch se ajusta às variações por hora e dia.",
+  "executar": [
+   "Abra a métrica e ative a detecção de anomalias.",
+   "Crie o alarme com a condição Lower than the band.",
+   "Ajuste a largura da banda para calibrar a sensibilidade.",
+   "Exclua do treinamento períodos de incidentes."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um time vai instrumentar novos serviços com rastreamento distribuído e quer enviar os dados ao AWS X-Ray usando a opção que a AWS recomenda para o futuro. O que deve adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "OpenTelemetry, por exemplo com o AWS Distro for OpenTelemetry",
+    "Os SDKs e o daemon do X-Ray estão em modo de manutenção, e a AWS indica a migração."
+   ],
+   [
+    "AWS X-Ray SDK, junto com o daemon do X-Ray em cada servidor",
+    "Desde fevereiro de 2026 recebem apenas correções de segurança."
+   ],
+   [
+    "CloudWatch agent, coletando somente os arquivos de log dos serviços",
+    "Arquivos de log não criam segmentos nem propagam o contexto do rastreamento."
+   ],
+   [
+    "AWS CloudTrail, registrando os eventos de dados de cada serviço",
+    "Audita chamadas de API da AWS e não rastreia requisições da aplicação."
+   ]
+  ],
+  "resolver": "O serviço X-Ray continua, mas seus SDKs entraram em manutenção em 25/02/2026. Instrumentação nova deve usar OpenTelemetry.",
+  "executar": [
+   "Instale o SDK do ADOT para a linguagem do serviço.",
+   "Defina `OTEL_SERVICE_NAME` e o endpoint do exportador.",
+   "Conceda à role a política `AWSXRayDaemonWriteAccess`.",
+   "Confira o mapa de rastreamento no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um desenvolvedor quer ver no AWS X-Ray as invocações de uma função Lambda definida em um template do AWS SAM e também as chamadas que ela faz ao DynamoDB. Quais ações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Definir `Tracing: Active` nas propriedades da função no template",
+    "Faz a Lambda criar segmentos das invocações amostradas e enviá-los ao X-Ray."
+   ],
+   [
+    "Instrumentar no código o cliente do SDK da AWS usado pela função",
+    "Gera subsegmentos das chamadas feitas ao DynamoDB."
+   ],
+   [
+    "Definir `Tracing: PassThrough` nas propriedades da função no template",
+    "Só repassa o contexto; a função não inicia o rastreamento por conta própria."
+   ],
+   [
+    "Executar o daemon do X-Ray em uma instância na mesma VPC da função",
+    "A Lambda já cuida do envio dos dados, sem daemon mantido pelo cliente."
+   ],
+   [
+    "Criar um filtro de métrica no log group para o texto `XRAY TraceId`",
+    "Conta linhas de log e não cria segmentos nem subsegmentos."
+   ]
+  ],
+  "resolver": "São dois níveis: a invocação vem do rastreamento ativo, e as chamadas internas dependem da instrumentação do cliente. O SAM acrescenta a permissão de envio à role que ele cria.",
+  "executar": [
+   "Adicione `Tracing: Active` ao recurso `AWS::Serverless::Function`.",
+   "Instrumente o cliente com o Tracer do Powertools ou com a camada do ADOT.",
+   "Execute `sam deploy` e invoque a função.",
+   "Abra o rastreamento e confira o subsegmento do DynamoDB."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "A equipe precisa localizar no X-Ray os rastreamentos de um determinado `plano` de assinatura e também guardar em cada um o JSON completo da resposta de um parceiro, que nunca será usado em buscas. Como registrar os dados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`plano` como anotação e o JSON do parceiro como metadado",
+    "Anotações são indexadas para expressões de filtro; metadados só ficam armazenados."
+   ],
+   [
+    "`plano` como metadado e o JSON do parceiro como anotação",
+    "Inverte os papéis: metadado não é pesquisável e anotação não aceita objetos."
+   ],
+   [
+    "`plano` e o JSON do parceiro como anotações no mesmo segmento",
+    "Anotações aceitam texto, número ou booleano, não um objeto completo."
+   ],
+   [
+    "`plano` e o JSON do parceiro como metadados no mesmo segmento",
+    "O plano não poderia ser usado em expressões de filtro."
+   ]
+  ],
+  "resolver": "O que será pesquisado vira anotação, que é indexada. O que serve só para consulta posterior vira metadado.",
+  "executar": [
+   "No Tracer do Powertools, use `put_annotation(\"plano\", valor)`.",
+   "Use `put_metadata(\"resposta\", objeto)` para o JSON, sem dados sensíveis.",
+   "Filtre com `annotation[plano] = \"VALOR\"` no console de rastreamentos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um serviço instrumentado com X-Ray recebe chamadas de health check a cada poucos segundos, que dominam os rastreamentos e o custo. As requisições de `/checkout`, raras, precisam ser rastreadas com taxa alta. Qual é a solução sem novo deploy?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar regras de amostragem por caminho, com taxas distintas, no X-Ray",
+    "As regras centralizadas são aplicadas pelo SDK sem mudar o código do serviço."
+   ],
+   [
+    "Criar grupos por caminho com expressões de filtro próprias no X-Ray",
+    "Grupos organizam rastreamentos já coletados e não reduzem a coleta."
+   ],
+   [
+    "Criar índices de campo por caminho no log group da aplicação",
+    "Índices aceleram consultas a logs e não influenciam o rastreamento."
+   ],
+   [
+    "Criar anotações por caminho nos segmentos enviados ao X-Ray",
+    "Ajudam a buscar, exigem mudança de código e não alteram o volume."
+   ]
+  ],
+  "resolver": "É preciso decidir o que coletar, e não como pesquisar. Regras de amostragem definem reservatório e taxa por serviço, método e caminho.",
+  "executar": [
+   "Abra CloudWatch > Settings > Traces > Sampling rules.",
+   "Crie uma regra para `/health` com taxa próxima de zero.",
+   "Crie uma regra para `/checkout` com taxa alta e prioridade definida.",
+   "Confira a proporção de rastreamentos após alguns minutos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa quer definir para seus serviços objetivos como `99,9% das requisições abaixo de 300 ms`, acompanhar o orçamento de erro e ver o mapa de dependências, com pouco código e sem montar painéis. Qual recurso do CloudWatch usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Application Signals, com SLOs criados para cada serviço",
+    "Coleta métricas padrão das aplicações, descobre a topologia e acompanha SLOs."
+   ],
+   [
+    "Container Insights, com um painel criado para cada cluster",
+    "Mostra uso de recursos de contêineres, não objetivos de serviço."
+   ],
+   [
+    "Contributor Insights, com uma regra criada para cada log group",
+    "Identifica os maiores contribuintes em logs, sem controlar SLOs."
+   ],
+   [
+    "Metrics Insights, com uma consulta criada para cada serviço",
+    "Consulta métricas com SQL, mas não gerencia orçamento de erro nem topologia."
+   ]
+  ],
+  "resolver": "SLO, orçamento de erro e mapa descoberto automaticamente são as marcas do Application Signals.",
+  "executar": [
+   "Ative o Application Signals para o serviço em EC2, ECS, EKS ou Lambda.",
+   "Aguarde os serviços aparecerem na lista.",
+   "Crie o SLO com métrica de latência, meta e intervalo.",
+   "Crie um alarme sobre o consumo do orçamento de erro."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um site de vendas quase não tem acessos de madrugada, e falhas nesse horário só são percebidas pela manhã. A equipe quer verificar a cada 5 minutos o fluxo de login e busca, mesmo sem usuários. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um canário do CloudWatch Synthetics que execute o fluxo em intervalos",
+    "Scripts agendados simulam o usuário e detectam falhas sem tráfego real."
+   ],
+   [
+    "O CloudWatch RUM com um trecho de código instalado nas páginas do site",
+    "Mede sessões de usuários reais, que quase não existem nesse horário."
+   ],
+   [
+    "Uma verificação de integridade do ALB na página inicial do site",
+    "Confirma uma resposta HTTP, mas não percorre login e busca."
+   ],
+   [
+    "Um alarme do CloudWatch para a métrica de erros 5xx do ALB",
+    "Sem requisições não há erros a contar, e o problema segue oculto."
+   ]
+  ],
+  "resolver": "Sem tráfego real, é preciso gerar tráfego sintético. Canários executam o roteiro no intervalo definido e publicam métricas e capturas de tela.",
+  "executar": [
+   "Abra CloudWatch > Synthetics Canaries > Create canary.",
+   "Grave ou escreva o roteiro de login e busca.",
+   "Agende a execução a cada 5 minutos.",
+   "Crie um alarme sobre `SuccessPercent`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "No Amazon EKS, um serviço leva alguns segundos para recarregar o cache e, nesse período, não deve receber requisições. Reiniciar o contêiner só piora a situação, pois o cache recomeça do zero. Qual verificação deve falhar durante a recarga?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A readiness probe, que retira o pod dos endpoints do Service",
+    "O pod deixa de receber tráfego, mas continua em execução até voltar a responder."
+   ],
+   [
+    "A liveness probe, que indica ao kubelet que o contêiner travou",
+    "A falha faz o kubelet reiniciar o contêiner, o efeito a evitar."
+   ],
+   [
+    "A startup probe, que atrasa as demais verificações do contêiner",
+    "Atua só na inicialização e não volta a ser avaliada nas recargas."
+   ],
+   [
+    "A verificação de status do EC2, que avalia o nó onde está o pod",
+    "Avalia a máquina inteira e desconhece o estado da aplicação."
+   ]
+  ],
+  "resolver": "A condição é temporária e pede parar de receber tráfego sem reiniciar. Esse é o papel da readiness; a liveness serve para travamentos irrecuperáveis.",
+  "executar": [
+   "Crie um endpoint `/ready` que retorne 503 durante a recarga.",
+   "Declare `readinessProbe` com `httpGet` nesse caminho.",
+   "Mantenha em `/live` uma checagem simples para a `livenessProbe`.",
+   "Observe com `kubectl get endpointslices -l kubernetes.io/service-name=NOME_SERVICO`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um serviço do ECS tem `HEALTHCHECK` definido no Dockerfile, mas o console mostra a integridade das tasks como `UNKNOWN`, e contêineres travados não são substituídos. Além disso, a aplicação leva 60 segundos para iniciar. O que o desenvolvedor deve fazer? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Declarar o health check do contêiner na definição de task",
+    "O ECS só monitora verificações declaradas ali, não as embutidas na imagem."
+   ],
+   [
+    "Definir `startPeriod` que cubra o tempo de inicialização da aplicação",
+    "Falhas nesse período não contam para o limite de tentativas."
+   ],
+   [
+    "Aumentar o limite de CPU do contêiner para que a verificação seja lida",
+    "O estado `UNKNOWN` vem da falta de verificação declarada, não de CPU."
+   ],
+   [
+    "Mover o `HEALTHCHECK` para a primeira linha do Dockerfile da imagem",
+    "A posição não importa, pois o ECS não considera essa instrução."
+   ],
+   [
+    "Definir `essential` como falso no contêiner principal da task",
+    "A parada do contêiner deixaria de parar a task, dificultando a substituição."
+   ]
+  ],
+  "resolver": "O agente do ECS ignora a verificação da imagem quando ela não está na definição de task. O período inicial evita reinícios durante os 60 segundos de carga.",
+  "executar": [
+   "Adicione `healthCheck` com `command`, `interval`, `timeout`, `retries` e `startPeriod` ao contêiner.",
+   "Garanta que o comando, como `curl`, exista na imagem.",
+   "Registre a revisão e atualize o serviço.",
+   "Confira `healthStatus` em `aws ecs describe-tasks --cluster NOME_CLUSTER --tasks ARN_TASK`."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um agente de IA no Amazon Bedrock AgentCore às vezes demora muito e devolve respostas erradas. O desenvolvedor precisa ver cada etapa da execução, como chamadas ao modelo e a ferramentas, com latência e uso de tokens. O que deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O AgentCore Observability, com os dados exibidos no Amazon CloudWatch",
+    "Mostra o caminho de execução, com saídas intermediárias, latência, tokens e erros."
+   ],
+   [
+    "O histórico de eventos do AWS CloudTrail, filtrado pela role do agente",
+    "Registra chamadas de API para auditoria, sem detalhar as etapas do raciocínio."
+   ],
+   [
+    "O AWS Compute Optimizer, com as recomendações geradas para a conta",
+    "Sugere tamanhos de recursos e não rastreia execuções de agentes."
+   ],
+   [
+    "O AWS AppConfig, com um perfil de configuração próprio para o agente",
+    "Distribui configurações para a aplicação e não coleta telemetria."
+   ]
+  ],
+  "resolver": "Depurar um agente exige rastrear cada etapa, não só a chamada final. O AgentCore emite telemetria compatível com OpenTelemetry, visível em painéis do CloudWatch.",
+  "executar": [
+   "Ative a pesquisa de transações do X-Ray no CloudWatch da conta.",
+   "Instrumente o código do agente com o ADOT, quando necessário.",
+   "Abra o painel de observabilidade de IA generativa no CloudWatch.",
+   "Compare no rastreamento a duração de cada chamada a ferramenta e ao modelo."
+  ]
+ }
+]

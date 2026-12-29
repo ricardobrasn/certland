@@ -1,0 +1,522 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "A",
+  "problema": ""
+ },
+ "3": {
+  "r": "BE",
+  "problema": ""
+ },
+ "4": {
+  "r": "B",
+  "problema": ""
+ },
+ "5": {
+  "r": "C",
+  "problema": ""
+ },
+ "6": {
+  "r": "A",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "CD",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "B",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "C",
+  "problema": ""
+ },
+ "14": {
+  "r": "B",
+  "problema": ""
+ },
+ "15": {
+  "r": "D",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "BD",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": ""
+ },
+ "22": {
+  "r": "B",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "D",
+  "problema": ""
+ },
+ "25": {
+  "r": "A",
+  "problema": ""
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "AB",
+  "problema": ""
+ },
+ "28": {
+  "r": "D",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "BE",
+  "problema": ""
+ },
+ "32": {
+  "r": "D",
+  "problema": ""
+ },
+ "33": {
+  "r": "C",
+  "problema": ""
+ },
+ "34": {
+  "r": "B",
+  "problema": ""
+ },
+ "35": {
+  "r": "D",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": ""
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "AE",
+  "problema": ""
+ },
+ "40": {
+  "r": "A",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "C",
+  "problema": ""
+ },
+ "44": {
+  "r": "C",
+  "problema": ""
+ },
+ "45": {
+  "r": "C",
+  "problema": "Resposta única e correta, mas `externalIPs` está obsoleto desde o Kubernetes v1.36. Sugestão: citar na explicação a obsolescência e o plugin DenyServiceExternalIPs. https://kubernetes.io/docs/concepts/services-networking/service/#external-ips"
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "D",
+  "problema": ""
+ },
+ "48": {
+  "r": "BC",
+  "problema": ""
+ },
+ "49": {
+  "r": "A",
+  "problema": ""
+ },
+ "50": {
+  "r": "D",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "C",
+  "problema": ""
+ },
+ "53": {
+  "r": "A",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": "O enunciado só concede VolumeSnapshots e PVCs, mas a resposta D exige também criar pods para montar o volume. Além disso, 'no namespace dele' é ambíguo. Sugestão: 'Uma conta sem acesso ao banco de dados pode criar VolumeSnapshots, PVCs e pods no namespace em que o banco roda.' https://kubernetes.io/docs/concepts/storage/volume-snapshots/"
+ },
+ "55": {
+  "r": "C",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "A",
+  "problema": ""
+ },
+ "58": {
+  "r": "BC",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "D",
+  "problema": ""
+ },
+ "61": {
+  "r": "B",
+  "problema": ""
+ },
+ "62": {
+  "r": "C",
+  "problema": ""
+ },
+ "63": {
+  "r": "BD",
+  "problema": ""
+ },
+ "64": {
+  "r": "AC",
+  "problema": ""
+ },
+ "65": {
+  "r": "C",
+  "problema": ""
+ },
+ "66": {
+  "r": "AD",
+  "problema": ""
+ },
+ "67": {
+  "r": "D",
+  "problema": ""
+ },
+ "68": {
+  "r": "B",
+  "problema": ""
+ },
+ "69": {
+  "r": "A",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "A",
+  "problema": ""
+ },
+ "72": {
+  "r": "BC",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": ""
+ },
+ "75": {
+  "r": "C",
+  "problema": ""
+ },
+ "76": {
+  "r": "C",
+  "problema": ""
+ },
+ "77": {
+  "r": "A",
+  "problema": ""
+ },
+ "78": {
+  "r": "C",
+  "problema": "`docker-registry` não é o tipo do Secret, e sim o subcomando de `kubectl create secret docker-registry`; o tipo é `kubernetes.io/dockerconfigjson`. Sugestão para C: 'Um Secret do tipo `kubernetes.io/dockerconfigjson` citado em `imagePullSecrets`'. https://kubernetes.io/docs/concepts/configuration/secret/#docker-config-secrets"
+ },
+ "79": {
+  "r": "B",
+  "problema": "Premissa dependente da versão: desde o v1.35 o recurso KubeletEnsureSecretPulledImages é beta e ativo por padrão, e o kubelet já verifica a credencial de imagens baixadas por ele, mesmo com IfNotPresent. B continua sendo o único plugin de admissão correto. Sugestão: acrescentar 'com a verificação de credenciais do kubelet (KubeletEnsureSecretPulledImages) desativada' ou explicar a mudança. https://kubernetes.io/docs/concepts/containers/images/#ensureimagepullcredentialverification"
+ },
+ "80": {
+  "r": "C",
+  "problema": ""
+ },
+ "81": {
+  "r": "D",
+  "problema": ""
+ },
+ "82": {
+  "r": "C",
+  "problema": ""
+ },
+ "83": {
+  "r": "B",
+  "problema": ""
+ },
+ "84": {
+  "r": "BE",
+  "problema": ""
+ },
+ "85": {
+  "r": "B",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "BC",
+  "problema": ""
+ },
+ "88": {
+  "r": "D",
+  "problema": ""
+ },
+ "89": {
+  "r": "D",
+  "problema": ""
+ },
+ "90": {
+  "r": "C",
+  "problema": ""
+ },
+ "91": {
+  "r": "A",
+  "problema": ""
+ },
+ "92": {
+  "r": "B",
+  "problema": ""
+ },
+ "93": {
+  "r": "B",
+  "problema": ""
+ },
+ "94": {
+  "r": "A",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "C",
+  "problema": ""
+ },
+ "97": {
+  "r": "C",
+  "problema": ""
+ },
+ "98": {
+  "r": "D",
+  "problema": ""
+ },
+ "99": {
+  "r": "C",
+  "problema": ""
+ },
+ "100": {
+  "r": "AB",
+  "problema": ""
+ },
+ "101": {
+  "r": "C",
+  "problema": ""
+ },
+ "102": {
+  "r": "A",
+  "problema": ""
+ },
+ "103": {
+  "r": "C",
+  "problema": ""
+ },
+ "104": {
+  "r": "B",
+  "problema": ""
+ },
+ "105": {
+  "r": "A",
+  "problema": ""
+ },
+ "106": {
+  "r": "C",
+  "problema": ""
+ },
+ "107": {
+  "r": "A",
+  "problema": ""
+ },
+ "108": {
+  "r": "D",
+  "problema": ""
+ },
+ "109": {
+  "r": "A",
+  "problema": ""
+ },
+ "110": {
+  "r": "B",
+  "problema": ""
+ },
+ "111": {
+  "r": "C",
+  "problema": ""
+ },
+ "112": {
+  "r": "A",
+  "problema": ""
+ },
+ "113": {
+  "r": "C",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "D",
+  "problema": ""
+ },
+ "116": {
+  "r": "D",
+  "problema": ""
+ },
+ "117": {
+  "r": "C",
+  "problema": ""
+ },
+ "118": {
+  "r": "D",
+  "problema": ""
+ },
+ "119": {
+  "r": "D",
+  "problema": ""
+ },
+ "120": {
+  "r": "A",
+  "problema": ""
+ },
+ "121": {
+  "r": "C",
+  "problema": ""
+ },
+ "122": {
+  "r": "A",
+  "problema": ""
+ },
+ "123": {
+  "r": "A",
+  "problema": ""
+ },
+ "124": {
+  "r": "C",
+  "problema": ""
+ },
+ "125": {
+  "r": "D",
+  "problema": ""
+ },
+ "126": {
+  "r": "AB",
+  "problema": ""
+ },
+ "127": {
+  "r": "A",
+  "problema": ""
+ },
+ "128": {
+  "r": "D",
+  "problema": ""
+ },
+ "129": {
+  "r": "B",
+  "problema": ""
+ },
+ "130": {
+  "r": "AB",
+  "problema": ""
+ }
+}

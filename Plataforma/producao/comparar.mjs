@@ -1,0 +1,3 @@
+import {readFileSync as R} from "node:fs";const c=process.argv[2],M=import.meta.dirname,g=JSON.parse(R(M+"/gabarito/"+c+".json")),r=JSON.parse(R(M+"/cega/"+c+"-respostas.json"));let ok=0,t=0;
+for(const k in g){t++;const a=(r[k]?.r||"").split("").sort().join("");if(a===g[k].r)ok++;if(a!==g[k].r||r[k]?.problema){const q=JSON.parse(R(`conteudo/questoes/${g[k].c||c}/${g[k].f}`))[g[k].i];console.log(`\n#${k} ${g[k].f}[${g[k].i}] gabarito ${g[k].r} resposta ${a}\n${q.enunciado}\n${q.alternativas.map((x,i)=>(i<q.nCorretas?"* ":"- ")+x.join(" => ")).join("\n")}\nRESOLVER: ${q.resolver}\nEXEC: ${q.executar.join(" | ")}\nPROBLEMA: ${r[k]?.problema}`)}}
+console.log(`\n${ok} de ${t} iguais`);

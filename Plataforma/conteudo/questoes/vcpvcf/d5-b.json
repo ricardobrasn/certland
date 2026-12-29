@@ -1,0 +1,759 @@
+[
+  {
+    "dominio": 5,
+    "enunciado": "Um workload domain precisa trocar rotas dinamicamente por BGP com os roteadores do data center. No assistente `Configure Network Connectivity` do vCenter, qual tipo de gateway escolher?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Centralized Connectivity",
+        "Certa: nesse tipo, o tráfego passa por um gateway em nós NSX Edge, com roteamento estático ou BGP."
+      ],
+      [
+        "Distributed Connectivity",
+        "Errada: ela liga o transit gateway a uma VLAN diretamente nos hosts, sem roteamento dinâmico."
+      ],
+      [
+        "VLAN Connection adicional",
+        "Errada: esse item acrescenta uma VLAN à conectividade distribuída e não estabelece BGP."
+      ],
+      [
+        "NSX Global Manager",
+        "Errada: ele administra a federação de NSX e não é um tipo de gateway do assistente."
+      ]
+    ],
+    "resolver": "BGP com a rede física exige tier-0 em Edge, ou seja, conectividade centralizada.",
+    "executar": [
+      "No vSphere Client, selecione o vCenter do workload domain",
+      "Abra `Networks > Network Connectivity`",
+      "Clique em `Configure Network Connectivity` e escolha `Centralized Connectivity`",
+      "Informe o ASN local e os peers BGP"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um cliente quer dar saída externa a VPCs sem implantar nós NSX Edge e sem configurar roteamento dinâmico. Existe uma VLAN dedicada disponível em todos os hosts. Qual opção atende com o menor esforço?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Distributed Connectivity",
+        "Certa: o transit gateway se liga à VLAN diretamente nos hosts, sem nós Edge."
+      ],
+      [
+        "Centralized Connectivity com um único nó Edge",
+        "Errada: o assistente exige ao menos dois nós Edge, e o cliente não quer nenhum."
+      ],
+      [
+        "Centralized Connectivity com rotas estáticas e HA VIP",
+        "Errada: dispensa o BGP, mas continua exigindo nós Edge."
+      ],
+      [
+        "Edge em servidor bare metal fora do cluster",
+        "Errada: também é um nó Edge, e ainda acrescenta hardware."
+      ]
+    ],
+    "resolver": "Sem Edge e sem BGP, com VLAN em todos os hosts: são os sinais da conectividade distribuída.",
+    "executar": [
+      "Abra `Networks > Network Connectivity` no vCenter do workload domain",
+      "Escolha `Distributed Connectivity`",
+      "Informe VLAN ID e `Gateway CIDR IPv4 Address`",
+      "Defina os blocos de IP externo e privado"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Ao montar um NSX Edge cluster pelo fluxo simplificado do vCenter, quantos nós Edge são exigidos no mínimo?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Dois",
+        "Certa: o mínimo do fluxo são dois nós, e o cluster pode crescer até dez."
+      ],
+      [
+        "Um",
+        "Errada: o fluxo não aceita um único nó, que seria ponto único de falha."
+      ],
+      [
+        "Três",
+        "Errada: três é o número de nós de um NSX Manager em alta disponibilidade."
+      ],
+      [
+        "Quatro",
+        "Errada: quatro nós são permitidos, mas não exigidos."
+      ]
+    ],
+    "resolver": "Não confunda: três nós são do NSX Manager; no Edge cluster, o mínimo é dois.",
+    "executar": [
+      "Abra `Networks > Network Connectivity` no vCenter",
+      "Adicione o primeiro nó em `Edge Cluster`",
+      "Use `Clone` para criar o segundo nó no mesmo cluster vSphere",
+      "Troque o FQDN e aplique"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A equipe vai configurar conectividade centralizada com rotas estáticas entre o tier-0 e o switch de topo de rack. Qual desenho a documentação recomenda para o próximo salto no switch?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Tier-0 active/standby, com um HA VIP como próximo salto",
+        "Certa: o VIP acompanha o nó ativo, e a rota estática do switch não precisa mudar em um failover."
+      ],
+      [
+        "Tier-0 active/active, com o IP de gestão de cada Edge como próximo salto",
+        "Errada: o IP de gestão não encaminha o tráfego dos workloads."
+      ],
+      [
+        "Tier-0 active/standby, com o VIP do NSX Manager como próximo salto",
+        "Errada: esse VIP atende à interface e à API de gestão, não ao tráfego de dados."
+      ],
+      [
+        "Tier-0 active/active, com o TEP dos hosts como próximo salto",
+        "Errada: o TEP serve ao encapsulamento overlay e não recebe rotas do switch físico."
+      ]
+    ],
+    "resolver": "Rota estática aponta para um endereço fixo. Só o HA VIP em active/standby garante um endereço que sobrevive ao failover.",
+    "executar": [
+      "Em `Workload Domain Connectivity`, selecione o tipo de roteamento `Static`",
+      "Escolha o modo active/standby",
+      "Configure o HA VIP no tier-0",
+      "No switch, crie a rota estática para o VIP"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Na conectividade distribuída, o administrador informou o gateway `10.20.30.1/24` da VLAN externa. Qual bloco externo é válido para as VPCs?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "`10.20.30.128/25`",
+        "Certa: o bloco externo deve ser igual ao CIDR do gateway ou parte dele, e este está contido em `10.20.30.0/24`."
+      ],
+      [
+        "`10.20.31.0/25`",
+        "Errada: esse bloco está fora da sub-rede da VLAN informada."
+      ],
+      [
+        "`10.20.0.0/16`",
+        "Errada: o bloco é maior que o CIDR do gateway e não está contido nele."
+      ],
+      [
+        "`192.168.30.0/24`",
+        "Errada: é outra rede, sem relação com a VLAN externa."
+      ]
+    ],
+    "resolver": "O bloco externo tem de caber no CIDR do gateway. Só uma sub-rede de `10.20.30.0/24` serve.",
+    "executar": [
+      "Calcule a sub-rede da VLAN externa",
+      "Reserve nela uma faixa não usada pela rede física",
+      "Informe a faixa em `VPC External IPv4 Blocks`",
+      "Crie uma VPC de teste com sub-rede pública"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Várias VPCs do mesmo workload domain precisam conversar entre si, mas seus endereços não podem ser anunciados à rede física. Qual parâmetro recebe essa faixa de endereços?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Private - Transit Gateway IP Blocks",
+        "Certa: esses blocos servem à comunicação entre VPCs e não são anunciados pelo transit gateway para fora."
+      ],
+      [
+        "External IP Blocks",
+        "Errada: esses blocos dão acesso externo e são anunciados."
+      ],
+      [
+        "Edge TEP IP Pool",
+        "Errada: o pool endereça os túneis overlay dos Edges, não as cargas."
+      ],
+      [
+        "Service CIDR",
+        "Errada: essa faixa é usada pelos serviços do Kubernetes no Supervisor."
+      ]
+    ],
+    "resolver": "Entre VPCs e sem anúncio externo descreve o bloco privado do transit gateway.",
+    "executar": [
+      "No vCenter, abra `Networks > Network Connectivity`",
+      "Localize a seção `VPC configuration`",
+      "Preencha `Private - Transit Gateway IP Blocks` com uma faixa sem sobreposição"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Quais dois serviços continuam disponíveis para VPCs quando o workload domain usa somente conectividade distribuída? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "External IPs, com NAT um para um",
+        "Certa: a documentação cita esse serviço entre os da conexão distribuída."
+      ],
+      [
+        "DHCP distribuído",
+        "Certa: ele também está disponível, sem nós Edge."
+      ],
+      [
+        "Peering BGP entre o tier-0 e os roteadores",
+        "Errada: exige um gateway centralizado em nós Edge."
+      ],
+      [
+        "Gateway tier-0 com HA VIP",
+        "Errada: o tier-0 com VIP é do desenho centralizado."
+      ],
+      [
+        "Uplinks de gateway em cada nó Edge",
+        "Errada: na conectividade distribuída não há nós Edge."
+      ]
+    ],
+    "resolver": "Tudo o que depende de um Edge fica de fora. Restam as funções executadas nos próprios hosts.",
+    "executar": [
+      "Leia `Configure Distributed Network Connectivity` na documentação",
+      "Crie uma VPC com DHCP",
+      "Associe um External IP a uma VM e teste o acesso"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Durante a criação de um workload domain novo, a validação recusa o IP do vCenter porque ele está na sub-rede dos hosts do novo domínio. Qual endereço deve ser usado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um IP da rede VM management do management domain",
+        "Certa: o vCenter de um workload domain novo fica no management domain, nessa rede, e a validação cobra isso."
+      ],
+      [
+        "Um IP da rede de vMotion do workload domain",
+        "Errada: a rede de vMotion não hospeda appliances de gestão."
+      ],
+      [
+        "Um IP da rede overlay dos hosts do workload domain",
+        "Errada: essa rede é dos TEPs do NSX."
+      ],
+      [
+        "Qualquer IP, desde que haja rota entre as sub-redes",
+        "Errada: a rota não basta, porque a validação falha se o IP estiver em outra sub-rede."
+      ]
+    ],
+    "resolver": "O vCenter do workload domain roda no management domain; por isso usa a rede de gestão de VMs de lá.",
+    "executar": [
+      "Reserve um IP livre na rede VM management do management domain",
+      "Crie os registros DNS direto e reverso",
+      "Informe FQDN, IP, máscara e gateway dessa rede no assistente"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma instância do VCF 9.0 tem o management domain e um workload domain com NSX Manager próprio. Para economizar recursos, a equipe quer criar o segundo workload domain sem implantar outro NSX Manager. O que é permitido?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Compartilhar o NSX Manager do primeiro workload domain",
+        "Certa: workload domains novos podem usar o NSX Manager de outro workload domain."
+      ],
+      [
+        "Compartilhar o NSX Manager do management domain",
+        "Errada: no VCF 9.0, workload domains não podem usar o NSX Manager do management domain."
+      ],
+      [
+        "Criar o domínio sem nenhum NSX Manager associado",
+        "Errada: todo domínio tem um NSX Manager, dedicado ou compartilhado."
+      ],
+      [
+        "Usar o NSX Manager de outra VCF Instance da fleet",
+        "Errada: o compartilhamento é oferecido entre workload domains da mesma instância."
+      ]
+    ],
+    "resolver": "O compartilhamento vale entre workload domains. O NSX do management domain fica reservado a ele.",
+    "executar": [
+      "Em `Inventory > Detailed View`, escolha a VCF Instance",
+      "Clique em `Add Workload Domain > Create New`",
+      "Na etapa do NSX Manager, opte por associar a uma instância existente",
+      "Avalie o impacto de uma atualização conjunta dos dois domínios"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Hosts novos ficam em outro rack, com rede de camada 2 diferente da do management domain. O que deve existir antes do commissioning desses hosts?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um network pool novo, com as faixas dessa rede",
+        "Certa: o pool padrão pertence ao management domain, e hosts em outro domínio de camada 2 exigem um pool próprio."
+      ],
+      [
+        "Um NSX Edge cluster nesse rack",
+        "Errada: o Edge cluster só é acrescentado depois da criação do domínio."
+      ],
+      [
+        "Um workload domain vazio que receba os hosts",
+        "Errada: a ordem é inversa; os hosts são comissionados para depois formar o domínio."
+      ],
+      [
+        "Um segundo SDDC Manager para o rack",
+        "Errada: a instância tem um único SDDC Manager."
+      ]
+    ],
+    "resolver": "No commissioning, o host é associado a um network pool. Outra rede de camada 2 pede outro pool.",
+    "executar": [
+      "Liste as VLANs de vMotion e de armazenamento do rack",
+      "Crie o network pool com essas redes e faixas de IP",
+      "Faça o commissioning escolhendo o pool novo"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um lote de hosts foi comissionado com o tipo vSAN HCI com ESA ativado. A equipe tenta usá-los em um cluster novo de vSAN OSA e eles não aparecem para seleção. Qual é a causa?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Hosts comissionados para ESA só podem formar clusters ESA",
+        "Certa: o tipo de armazenamento escolhido no commissioning define em quais clusters o host pode entrar."
+      ],
+      [
+        "O network pool deles não contém uma rede de NFS",
+        "Errada: clusters vSAN precisam das redes de vMotion e vSAN, não de NFS."
+      ],
+      [
+        "O vSAN OSA deixou de ser aceito em workload domains do VCF 9.0",
+        "Errada: o OSA continua disponível como armazenamento principal."
+      ],
+      [
+        "Falta atribuir a licença de vSAN a cada host antes da criação do cluster",
+        "Errada: no VCF 9, a licença é atribuída ao vCenter, e não a cada host."
+      ]
+    ],
+    "resolver": "O tipo de armazenamento é definido no commissioning e tem de coincidir com o do cluster.",
+    "executar": [
+      "Localize os hosts em `Global Inventory Lists > Hosts > Unassigned Hosts`",
+      "Faça o decommission dos hosts selecionados",
+      "Reinstale o ESX e repita o commissioning com o tipo correto"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um workload domain usará vSAN como armazenamento principal. Quais duas redes o network pool dos hosts precisa conter? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "vMotion",
+        "Certa: a rede de vMotion é exigida no pool para hosts com vSAN."
+      ],
+      [
+        "vSAN",
+        "Certa: o pool atribui os IPs dos VMkernels de vSAN."
+      ],
+      [
+        "Overlay do NSX",
+        "Errada: os TEPs recebem IP de um pool estático ou de DHCP, fora do network pool."
+      ],
+      [
+        "VM management",
+        "Errada: essa rede endereça appliances e não faz parte do network pool."
+      ],
+      [
+        "Uplink BGP dos Edges",
+        "Errada: os uplinks são configurados no fluxo de conectividade do NSX."
+      ]
+    ],
+    "resolver": "O network pool serve aos VMkernels de vMotion e de armazenamento. O overlay e a gestão são tratados à parte.",
+    "executar": [
+      "Crie o network pool com o tipo de armazenamento vSAN",
+      "Informe VLAN, MTU, sub-rede e gateway das duas redes",
+      "Defina faixas com pelo menos um IP por host"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A equipe de storage quer um cluster dedicado apenas a fornecer capacidade vSAN a outros clusters do mesmo workload domain, sem rodar VMs nele. O que selecionar na etapa de armazenamento?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vSAN com ESA ativado e o tipo de cluster vSAN Storage",
+        "Certa: esse tipo oferece só armazenamento, e requer a arquitetura ESA."
+      ],
+      [
+        "vSAN sem ESA, com deduplicação e compressão ativadas",
+        "Errada: isso cria um cluster OSA, e clusters só de armazenamento exigem ESA."
+      ],
+      [
+        "vSAN com ESA ativado e o tipo de cluster vSAN HCI",
+        "Errada: esse tipo une computação e armazenamento."
+      ],
+      [
+        "NFS v3, com exportação feita pelo vSAN File Services",
+        "Errada: seria outro protocolo de armazenamento, e não um cluster vSAN dedicado."
+      ]
+    ],
+    "resolver": "Capacidade separada da computação é o vSAN Storage Cluster, antigo vSAN Max, disponível somente em ESA.",
+    "executar": [
+      "Comissione os hosts com o tipo vSAN Storage",
+      "Na etapa de armazenamento, marque `Enable vSAN ESA`",
+      "Em `vSAN Cluster Type`, escolha `vSAN Storage`",
+      "Monte o datastore remoto nos clusters de computação"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Cada host do novo workload domain tem seis placas de rede. A política exige switches distribuídos separados para armazenamento, para NSX e para os demais tráfegos. Qual perfil pronto atende sem configuração manual?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Storage Traffic and NSX Traffic Separation",
+        "Certa: esse perfil cria três switches: um para NSX, um para armazenamento e um para o restante."
+      ],
+      [
+        "Default",
+        "Errada: esse perfil coloca todo o tráfego em um único switch."
+      ],
+      [
+        "Storage Traffic Separation",
+        "Errada: esse perfil cria dois switches e isola apenas o armazenamento."
+      ],
+      [
+        "NSX Traffic Separation",
+        "Errada: esse perfil cria dois switches e isola apenas o NSX."
+      ]
+    ],
+    "resolver": "Três grupos de tráfego pedem três switches, o que só o perfil combinado entrega.",
+    "executar": [
+      "Na etapa `Distributed Switch`, escolha o perfil combinado",
+      "Associe um par de placas físicas a cada switch",
+      "Revise as VLANs de cada tipo de tráfego antes de concluir"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um workload domain foi criado com `Enable vSphere Supervisor` ativado e um NSX Manager novo. O domínio está pronto, mas a ativação do Supervisor não terminou. O que falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Implantar um NSX Edge cluster com gateway tier-0 em active-standby",
+        "Certa: o Supervisor criado nesse fluxo depende da conectividade centralizada para concluir a ativação."
+      ],
+      [
+        "Trocar a conectividade para o modo distribuído",
+        "Errada: nesse fluxo, o Supervisor exige conectividade centralizada."
+      ],
+      [
+        "Adicionar outros dois clusters para formar três vSphere Zones",
+        "Errada: o fluxo cria uma única zona, e as outras são opcionais."
+      ],
+      [
+        "Instalar o VCF Automation e criar uma organização",
+        "Errada: o VCF Automation consome o Supervisor, mas não é requisito da ativação."
+      ]
+    ],
+    "resolver": "A opção cria o Supervisor com VPC do NSX, que só fica completo com o tier-0 em um Edge cluster.",
+    "executar": [
+      "No vCenter do domínio, abra `Networks > Network Connectivity`",
+      "Escolha `Centralized Connectivity` e adicione dois nós Edge",
+      "Selecione o modo active-standby para o gateway",
+      "Acompanhe o estado do Supervisor no vSphere Client"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Ao ativar o Supervisor na criação de um workload domain pelo VCF Operations, o que o fluxo cria inicialmente?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma VM de control plane e uma vSphere Zone",
+        "Certa: o fluxo cria uma implantação enxuta, que pode ser ampliada depois pelo vSphere Client."
+      ],
+      [
+        "Três VMs de control plane, distribuídas em três vSphere Zones",
+        "Errada: esse é um desenho ampliado, não o resultado inicial do fluxo."
+      ],
+      [
+        "Duas VMs de control plane em par ativo e reserva, em uma vSphere Zone",
+        "Errada: não existe control plane do Supervisor com duas VMs em par."
+      ],
+      [
+        "Um cluster VKS com três nós workers em cada host",
+        "Errada: clusters VKS são criados depois, pelos consumidores do Supervisor."
+      ]
+    ],
+    "resolver": "O fluxo do domínio privilegia pouco consumo: uma zona e uma VM de control plane. O crescimento vem depois.",
+    "executar": [
+      "No vSphere Client, abra `Supervisor Management`",
+      "Verifique o número de VMs de control plane",
+      "Planeje a ampliação se precisar de alta disponibilidade"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Na etapa do Supervisor do assistente de workload domain, o administrador preenche o Control Plane IP Range e o Service CIDR. Quais duas regras ele deve respeitar? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "O Control Plane IP Range deve ter no mínimo cinco endereços",
+        "Certa: a faixa atende às VMs do control plane e ao tráfego de gestão, com mínimo de cinco endereços."
+      ],
+      [
+        "O Service CIDR não pode se sobrepor a redes roteáveis do Supervisor",
+        "Certa: a faixa é usada pelos serviços do Kubernetes e não pode colidir com essas redes."
+      ],
+      [
+        "O Service CIDR deve ser igual ao bloco de IP externo das VPCs",
+        "Errada: são faixas com finalidades distintas, e a igualdade causaria sobreposição."
+      ],
+      [
+        "O Control Plane IP Range deve estar na rede de vMotion",
+        "Errada: ele pertence à rede de gestão do Supervisor."
+      ],
+      [
+        "O Control Plane IP Range deve ter um endereço para cada host ESX",
+        "Errada: o tamanho não depende da quantidade de hosts."
+      ]
+    ],
+    "resolver": "Uma faixa é da gestão, com tamanho mínimo; a outra é interna ao Kubernetes e não pode colidir com nada roteável.",
+    "executar": [
+      "Reserve cinco IPs seguidos na rede de gestão",
+      "Escolha um Service CIDR fora do plano de endereçamento da empresa",
+      "Informe também DNS e NTP das cargas",
+      "Rode a validação do assistente"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "O datastore VMFS de uma cabine Fibre Channel será o armazenamento principal de um workload domain. O que precisa estar pronto antes do commissioning dos hosts?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O datastore VMFS montado em todos os hosts",
+        "Certa: o fluxo não provisiona o armazenamento FC, que deve estar criado e montado nos hosts."
+      ],
+      [
+        "Uma LUN crua, que o SDDC Manager formata durante a criação do cluster",
+        "Errada: a configuração de FC não é feita pela automação do VCF."
+      ],
+      [
+        "Uma VASA provider cadastrada no inventário",
+        "Errada: esse requisito é dos vVols, não de VMFS em FC."
+      ],
+      [
+        "Um datastore vSAN temporário para copiar os metadados",
+        "Errada: não há dependência de vSAN em clusters VMFS em FC."
+      ]
+    ],
+    "resolver": "FC e NFS usam armazenamento externo, preparado fora da automação do VCF. No FC, o datastore já deve estar montado.",
+    "executar": [
+      "Faça o zoning e o mapeamento da LUN para todos os hosts",
+      "Crie o VMFS no primeiro host e atualize os demais",
+      "Confirme em cada host com `esxcli storage filesystem list`",
+      "Faça o commissioning com o tipo VMFS on FC"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um workload domain antigo será excluído pelo VCF Operations. Ele compartilha o NSX Manager com outro workload domain ativo. O que acontece com esse NSX Manager?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ele é mantido, porque ainda atende a outro domínio",
+        "Certa: o vCenter do domínio excluído é removido, mas o NSX Manager compartilhado não é."
+      ],
+      [
+        "Ele é excluído, e o outro domínio perde a gestão de rede",
+        "Errada: o fluxo preserva um NSX Manager ainda em uso."
+      ],
+      [
+        "Ele é convertido em NSX Manager do management domain",
+        "Errada: o management domain tem o próprio NSX Manager, e não há essa conversão."
+      ],
+      [
+        "Ele impede a exclusão até o outro domínio ser removido",
+        "Errada: o compartilhamento, por si só, não impede a exclusão."
+      ]
+    ],
+    "resolver": "Na exclusão, só os componentes exclusivos do domínio são removidos. O que é compartilhado permanece.",
+    "executar": [
+      "Migre as VMs que devem ser mantidas",
+      "Exclua os Edge clusters hospedados no domínio",
+      "Em `Inventory > Detailed View`, selecione o domínio e use `Actions > Delete Domain`",
+      "Faça o decommission dos hosts devolvidos"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Hosts liberados de um workload domain excluído serão usados em outro domínio. Qual sequência está correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Decommission, reinstalação do ESX e commissioning",
+        "Certa: o host sai do inventário, é reinstalado e só então volta como host disponível."
+      ],
+      [
+        "Commissioning, decommission e reinstalação do ESX",
+        "Errada: o host precisa ser retirado e reinstalado antes do novo commissioning."
+      ],
+      [
+        "Reinstalação do ESX e inclusão direta no novo cluster",
+        "Errada: sem commissioning, o host não está disponível no inventário global."
+      ],
+      [
+        "Troca do network pool e inclusão direta no novo cluster",
+        "Errada: a troca de pool não limpa a configuração anterior do host."
+      ]
+    ],
+    "resolver": "Para reaproveitar um host em outro domínio: retirar, reinstalar e comissionar de novo.",
+    "executar": [
+      "Abra `Global Inventory Lists > Hosts > Unassigned Hosts` no vSphere Client",
+      "Selecione os hosts e clique em `Decommission Selected Hosts`",
+      "Reinstale o ESX e refaça DNS, NTP e certificado",
+      "Comissione com o network pool e o tipo de armazenamento corretos"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa tem três VCF Instances e quer um só VCF Identity Broker para todas, tolerando a perda de um nó. Qual modo de implantação é o recomendado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Appliance, com um cluster de três nós",
+        "Certa: esse modo suporta a falha de um nó e pode atender até cinco instâncias."
+      ],
+      [
+        "Embedded, no vCenter do management domain",
+        "Errada: esse modo é recomendado para uma instância por broker e depende de um único vCenter."
+      ],
+      [
+        "Embedded, em cada vCenter de workload domain",
+        "Errada: o modo embutido fica no vCenter do management domain."
+      ],
+      [
+        "Appliance, com um nó protegido por vSphere HA",
+        "Errada: o broker em modo appliance é implantado como cluster de três nós."
+      ]
+    ],
+    "resolver": "Várias instâncias e tolerância a falha de nó apontam para o modo appliance.",
+    "executar": [
+      "Baixe o binário do VCF Identity Broker em `Fleet Management > Lifecycle`",
+      "Implante o cluster de três nós",
+      "Em `Fleet Management > Identity & Access`, escolha a instância e o modo appliance",
+      "Conecte as outras instâncias à configuração existente"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Depois de configurar o VCF Single Sign-On, a equipe quer saber quais acessos ainda dependerão de contas locais. Quais dois componentes ficam fora do login único na interface? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "SDDC Manager",
+        "Certa: a interface dele passa a aceitar somente contas administrativas locais."
+      ],
+      [
+        "ESX",
+        "Certa: os hosts não participam do VCF Single Sign-On."
+      ],
+      [
+        "NSX",
+        "Errada: o NSX é um dos componentes suportados."
+      ],
+      [
+        "VCF Automation",
+        "Errada: ele pode ser conectado ao VCF Identity Broker."
+      ],
+      [
+        "vCenter",
+        "Errada: o vCenter é conectado já na configuração inicial."
+      ]
+    ],
+    "resolver": "O login único cobre os componentes do VCF, com exceção do SDDC Manager e do ESX.",
+    "executar": [
+      "Guarde em cofre as credenciais locais de SDDC Manager e ESX",
+      "Conecte vCenter e NSX em `Fleet Management > Identity & Access`",
+      "Teste o login de um usuário corporativo em cada componente"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um administrador concluiu o VCF Single Sign-On e conectou o vCenter e o NSX. Os usuários do Entra ID são provisionados, mas não conseguem trabalhar no NSX. Qual é o passo que falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Atribuir funções a esses usuários ou grupos dentro do NSX",
+        "Certa: autenticar não concede permissão; as funções são atribuídas em cada componente."
+      ],
+      [
+        "Criar um segundo provedor de identidade no mesmo VCF Identity Broker",
+        "Errada: cada broker aceita um único provedor, e o provisionamento já funciona."
+      ],
+      [
+        "Ativar o Enhanced Linked Mode entre os vCenters participantes",
+        "Errada: o ELM é incompatível com o VCF Single Sign-On."
+      ],
+      [
+        "Copiar as senhas do Entra ID para o VCF Identity Broker",
+        "Errada: a autenticação ocorre no provedor, e senhas não são copiadas."
+      ]
+    ],
+    "resolver": "O broker resolve a autenticação. A autorização continua em cada componente, por funções.",
+    "executar": [
+      "Entre no NSX com a conta local `admin`",
+      "Abra a administração de usuários e funções",
+      "Associe o grupo do provedor a uma função, como Network Admin",
+      "Repita a atribuição no vCenter e no VCF Operations"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Dois vCenters participam de um grupo de Enhanced Linked Mode, e a empresa quer adotar o VCF Single Sign-On. O que fazer antes da configuração?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Desativar o ELM nos vCenters participantes",
+        "Certa: o VCF Single Sign-On não é compatível com o ELM, que precisa ser desfeito antes."
+      ],
+      [
+        "Incluir no mesmo grupo de ELM os vCenters que faltam",
+        "Errada: ampliar o ELM aumenta o obstáculo."
+      ],
+      [
+        "Trocar o modo do broker para appliance, mantendo o ELM",
+        "Errada: mesmo com o broker em appliance, um vCenter em ELM não pode ser integrado."
+      ],
+      [
+        "Atualizar apenas o NSX e deixar os vCenters como estão",
+        "Errada: a incompatibilidade está nos vCenters ligados por ELM."
+      ]
+    ],
+    "resolver": "ELM e VCF Single Sign-On não convivem. O vCenter linking do VCF Operations substitui a visão unificada.",
+    "executar": [
+      "Faça backup dos vCenters",
+      "Desfaça o ELM com o utilitário `cmsso-util break-elm`, conforme a documentação",
+      "Configure o VCF Single Sign-On",
+      "Recrie a visão única com `vCenter Linking` no VCF Operations"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "O VCF Single Sign-On foi configurado no modo embutido, e agora a empresa quer migrar para o modo appliance no VCF 9.0. O que essa mudança implica?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Redefinir o SSO e refazer provedor, usuários, componentes e funções",
+        "Certa: a mudança de modo exige a redefinição, que apaga a configuração do provedor, os usuários provisionados e as conexões."
+      ],
+      [
+        "Apenas implantar o appliance, que importa toda a configuração sozinho",
+        "Errada: no 9.0, a troca de modo não preserva a configuração."
+      ],
+      [
+        "Reinstalar o vCenter do management domain com outro domínio de SSO",
+        "Errada: a mudança é feita no VCF Operations, sem reinstalar o vCenter."
+      ],
+      [
+        "Abrir mão do modo appliance, pois a escolha inicial é definitiva",
+        "Errada: o modo pode ser trocado nos dois sentidos, após a redefinição."
+      ]
+    ],
+    "resolver": "No 9.0, trocar o modo significa `Reset SSO` e nova configuração. Planeje uma janela e tenha as contas locais à mão.",
+    "executar": [
+      "Teste as contas locais de todos os componentes",
+      "Em `Fleet Management > Identity & Access`, escolha a instância em `VCF Instances`, abra a aba `Identity Source` e clique em `Reset SSO`",
+      "Refaça a configuração no modo appliance",
+      "Atribua novamente as funções em cada componente"
+    ]
+  }
+]

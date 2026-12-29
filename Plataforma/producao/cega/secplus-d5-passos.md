@@ -1,0 +1,2 @@
+d5-a.json 5: Disable-ADAccount -Identity USUARIO   <<No Active Directory, use `Disable-ADAccount -Identity USUARIO`.>>
+d5-a.json 17: openssl s_client -connect SERVIDOR:443   <<Verifique uma conexão com `openssl s_client -connect SERVIDOR:443`.>>

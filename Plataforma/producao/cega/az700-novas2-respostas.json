@@ -1,0 +1,54 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "CD",
+  "problema": ""
+ },
+ "4": {
+  "r": "C",
+  "problema": ""
+ },
+ "5": {
+  "r": "C",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "B",
+  "problema": ""
+ },
+ "8": {
+  "r": "CD",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": "Gabarito tecnicamente certo (a documentação pede um par de appliances por sub-rede; 180 IPs cabem no limite de 250), mas a Microsoft avisa que a extensão Azure Extended Network (msft.sme.subnet-stretch) não está disponível no feed do Windows Admin Center versão 2410, então o desenho pode não ser implantável hoje. Sugestão: manter só se o tópico constar do guia atual da prova e citar a ressalva na explicação; senão, trocar por pergunta conceitual sobre extensão de sub-rede com NVA/VXLAN. Fonte: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network"
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "A",
+  "problema": ""
+ }
+}

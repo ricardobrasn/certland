@@ -1,0 +1,782 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "AB",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "D",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "D",
+  "problema": ""
+ },
+ "13": {
+  "r": "AB",
+  "problema": ""
+ },
+ "14": {
+  "r": "B",
+  "problema": ""
+ },
+ "15": {
+  "r": "D",
+  "problema": ""
+ },
+ "16": {
+  "r": "D",
+  "problema": ""
+ },
+ "17": {
+  "r": "B",
+  "problema": ""
+ },
+ "18": {
+  "r": "B",
+  "problema": ""
+ },
+ "19": {
+  "r": "D",
+  "problema": ""
+ },
+ "20": {
+  "r": "C",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "A",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "A",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "A",
+  "problema": ""
+ },
+ "30": {
+  "r": "AB",
+  "problema": ""
+ },
+ "31": {
+  "r": "D",
+  "problema": ""
+ },
+ "32": {
+  "r": "B",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "C",
+  "problema": ""
+ },
+ "35": {
+  "r": "B",
+  "problema": ""
+ },
+ "36": {
+  "r": "A",
+  "problema": ""
+ },
+ "37": {
+  "r": "C",
+  "problema": ""
+ },
+ "38": {
+  "r": "AC",
+  "problema": ""
+ },
+ "39": {
+  "r": "D",
+  "problema": ""
+ },
+ "40": {
+  "r": "B",
+  "problema": ""
+ },
+ "41": {
+  "r": "B",
+  "problema": ""
+ },
+ "42": {
+  "r": "AC",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "D",
+  "problema": ""
+ },
+ "45": {
+  "r": "A",
+  "problema": ""
+ },
+ "46": {
+  "r": "C",
+  "problema": ""
+ },
+ "47": {
+  "r": "A",
+  "problema": ""
+ },
+ "48": {
+  "r": "AD",
+  "problema": ""
+ },
+ "49": {
+  "r": "C",
+  "problema": ""
+ },
+ "50": {
+  "r": "D",
+  "problema": ""
+ },
+ "51": {
+  "r": "A",
+  "problema": ""
+ },
+ "52": {
+  "r": "A",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "C",
+  "problema": ""
+ },
+ "55": {
+  "r": "AD",
+  "problema": ""
+ },
+ "56": {
+  "r": "A",
+  "problema": ""
+ },
+ "57": {
+  "r": "A",
+  "problema": ""
+ },
+ "58": {
+  "r": "A",
+  "problema": ""
+ },
+ "59": {
+  "r": "A",
+  "problema": ""
+ },
+ "60": {
+  "r": "A",
+  "problema": ""
+ },
+ "61": {
+  "r": "A",
+  "problema": ""
+ },
+ "62": {
+  "r": "C",
+  "problema": ""
+ },
+ "63": {
+  "r": "B",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "C",
+  "problema": ""
+ },
+ "66": {
+  "r": "C",
+  "problema": ""
+ },
+ "67": {
+  "r": "C",
+  "problema": ""
+ },
+ "68": {
+  "r": "A",
+  "problema": ""
+ },
+ "69": {
+  "r": "DE",
+  "problema": ""
+ },
+ "70": {
+  "r": "D",
+  "problema": ""
+ },
+ "71": {
+  "r": "D",
+  "problema": ""
+ },
+ "72": {
+  "r": "C",
+  "problema": ""
+ },
+ "73": {
+  "r": "AD",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": "Questão essencialmente igual à 123 (senha do Secrets Manager em template do CloudFormation via referência dinâmica resolve:secretsmanager, com os mesmos distratores NoEcho, saída exportada e Mappings). A resposta A está correta. Correção sugerida: manter só uma das duas ou mudar o cenário de uma delas (ex.: ssm-secure). Fonte: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html"
+ },
+ "75": {
+  "r": "A",
+  "problema": ""
+ },
+ "76": {
+  "r": "C",
+  "problema": ""
+ },
+ "77": {
+  "r": "A",
+  "problema": ""
+ },
+ "78": {
+  "r": "B",
+  "problema": ""
+ },
+ "79": {
+  "r": "C",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "D",
+  "problema": ""
+ },
+ "82": {
+  "r": "BD",
+  "problema": ""
+ },
+ "83": {
+  "r": "A",
+  "problema": ""
+ },
+ "84": {
+  "r": "D",
+  "problema": ""
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "A",
+  "problema": ""
+ },
+ "87": {
+  "r": "B",
+  "problema": ""
+ },
+ "88": {
+  "r": "B",
+  "problema": ""
+ },
+ "89": {
+  "r": "C",
+  "problema": ""
+ },
+ "90": {
+  "r": "B",
+  "problema": ""
+ },
+ "91": {
+  "r": "B",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "A",
+  "problema": ""
+ },
+ "94": {
+  "r": "B",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "B",
+  "problema": ""
+ },
+ "98": {
+  "r": "A",
+  "problema": ""
+ },
+ "99": {
+  "r": "C",
+  "problema": ""
+ },
+ "100": {
+  "r": "B",
+  "problema": ""
+ },
+ "101": {
+  "r": "AB",
+  "problema": ""
+ },
+ "102": {
+  "r": "B",
+  "problema": ""
+ },
+ "103": {
+  "r": "AB",
+  "problema": ""
+ },
+ "104": {
+  "r": "C",
+  "problema": ""
+ },
+ "105": {
+  "r": "B",
+  "problema": ""
+ },
+ "106": {
+  "r": "C",
+  "problema": ""
+ },
+ "107": {
+  "r": "C",
+  "problema": ""
+ },
+ "108": {
+  "r": "B",
+  "problema": ""
+ },
+ "109": {
+  "r": "C",
+  "problema": ""
+ },
+ "110": {
+  "r": "A",
+  "problema": ""
+ },
+ "111": {
+  "r": "C",
+  "problema": ""
+ },
+ "112": {
+  "r": "A",
+  "problema": ""
+ },
+ "113": {
+  "r": "D",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "A",
+  "problema": ""
+ },
+ "116": {
+  "r": "AD",
+  "problema": ""
+ },
+ "117": {
+  "r": "C",
+  "problema": ""
+ },
+ "118": {
+  "r": "A",
+  "problema": ""
+ },
+ "119": {
+  "r": "B",
+  "problema": ""
+ },
+ "120": {
+  "r": "B",
+  "problema": ""
+ },
+ "121": {
+  "r": "B",
+  "problema": ""
+ },
+ "122": {
+  "r": "AB",
+  "problema": ""
+ },
+ "123": {
+  "r": "B",
+  "problema": "Questão essencialmente igual à 74 (mesmo problema, mesma resposta e mesmos distratores). A resposta B está correta. Correção sugerida: substituir esta por outro tema, ex.: gerar a senha com AWS::SecretsManager::Secret e GenerateSecretString. Fonte: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html"
+ },
+ "124": {
+  "r": "AC",
+  "problema": ""
+ },
+ "125": {
+  "r": "A",
+  "problema": ""
+ },
+ "126": {
+  "r": "B",
+  "problema": ""
+ },
+ "127": {
+  "r": "C",
+  "problema": ""
+ },
+ "128": {
+  "r": "BD",
+  "problema": ""
+ },
+ "129": {
+  "r": "A",
+  "problema": ""
+ },
+ "130": {
+  "r": "A",
+  "problema": ""
+ },
+ "131": {
+  "r": "A",
+  "problema": ""
+ },
+ "132": {
+  "r": "A",
+  "problema": ""
+ },
+ "133": {
+  "r": "C",
+  "problema": ""
+ },
+ "134": {
+  "r": "A",
+  "problema": ""
+ },
+ "135": {
+  "r": "C",
+  "problema": ""
+ },
+ "136": {
+  "r": "B",
+  "problema": ""
+ },
+ "137": {
+  "r": "C",
+  "problema": ""
+ },
+ "138": {
+  "r": "B",
+  "problema": ""
+ },
+ "139": {
+  "r": "A",
+  "problema": ""
+ },
+ "140": {
+  "r": "B",
+  "problema": ""
+ },
+ "141": {
+  "r": "D",
+  "problema": ""
+ },
+ "142": {
+  "r": "D",
+  "problema": ""
+ },
+ "143": {
+  "r": "C",
+  "problema": ""
+ },
+ "144": {
+  "r": "A",
+  "problema": ""
+ },
+ "145": {
+  "r": "A",
+  "problema": ""
+ },
+ "146": {
+  "r": "C",
+  "problema": ""
+ },
+ "147": {
+  "r": "C",
+  "problema": ""
+ },
+ "148": {
+  "r": "C",
+  "problema": ""
+ },
+ "149": {
+  "r": "D",
+  "problema": ""
+ },
+ "150": {
+  "r": "AB",
+  "problema": ""
+ },
+ "151": {
+  "r": "D",
+  "problema": ""
+ },
+ "152": {
+  "r": "C",
+  "problema": ""
+ },
+ "153": {
+  "r": "C",
+  "problema": ""
+ },
+ "154": {
+  "r": "BC",
+  "problema": ""
+ },
+ "155": {
+  "r": "B",
+  "problema": ""
+ },
+ "156": {
+  "r": "CE",
+  "problema": ""
+ },
+ "157": {
+  "r": "A",
+  "problema": ""
+ },
+ "158": {
+  "r": "A",
+  "problema": ""
+ },
+ "159": {
+  "r": "AD",
+  "problema": ""
+ },
+ "160": {
+  "r": "A",
+  "problema": ""
+ },
+ "161": {
+  "r": "A",
+  "problema": ""
+ },
+ "162": {
+  "r": "B",
+  "problema": ""
+ },
+ "163": {
+  "r": "B",
+  "problema": ""
+ },
+ "164": {
+  "r": "C",
+  "problema": ""
+ },
+ "165": {
+  "r": "D",
+  "problema": ""
+ },
+ "166": {
+  "r": "B",
+  "problema": ""
+ },
+ "167": {
+  "r": "B",
+  "problema": ""
+ },
+ "168": {
+  "r": "A",
+  "problema": ""
+ },
+ "169": {
+  "r": "BD",
+  "problema": ""
+ },
+ "170": {
+  "r": "C",
+  "problema": ""
+ },
+ "171": {
+  "r": "D",
+  "problema": ""
+ },
+ "172": {
+  "r": "CD",
+  "problema": ""
+ },
+ "173": {
+  "r": "A",
+  "problema": ""
+ },
+ "174": {
+  "r": "B",
+  "problema": ""
+ },
+ "175": {
+  "r": "C",
+  "problema": ""
+ },
+ "176": {
+  "r": "D",
+  "problema": ""
+ },
+ "177": {
+  "r": "AC",
+  "problema": ""
+ },
+ "178": {
+  "r": "B",
+  "problema": ""
+ },
+ "179": {
+  "r": "A",
+  "problema": ""
+ },
+ "180": {
+  "r": "D",
+  "problema": ""
+ },
+ "181": {
+  "r": "AB",
+  "problema": ""
+ },
+ "182": {
+  "r": "A",
+  "problema": ""
+ },
+ "183": {
+  "r": "B",
+  "problema": ""
+ },
+ "184": {
+  "r": "B",
+  "problema": ""
+ },
+ "185": {
+  "r": "B",
+  "problema": ""
+ },
+ "186": {
+  "r": "C",
+  "problema": ""
+ },
+ "187": {
+  "r": "C",
+  "problema": ""
+ },
+ "188": {
+  "r": "D",
+  "problema": ""
+ },
+ "189": {
+  "r": "A",
+  "problema": ""
+ },
+ "190": {
+  "r": "B",
+  "problema": ""
+ },
+ "191": {
+  "r": "B",
+  "problema": ""
+ },
+ "192": {
+  "r": "BE",
+  "problema": ""
+ },
+ "193": {
+  "r": "D",
+  "problema": ""
+ },
+ "194": {
+  "r": "B",
+  "problema": ""
+ },
+ "195": {
+  "r": "B",
+  "problema": ""
+ }
+}

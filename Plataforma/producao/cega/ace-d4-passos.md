@@ -1,0 +1,46 @@
+- d4-a#3: `gcloud iam policies create NOME --attachment-point=cloudresourcemanager.googleapis.com/folders/ID --kind=denypolicies --policy-file=negar.json`
+- d4-a#4: `gcloud iam policies list --attachment-point=cloudresourcemanager.googleapis.com/projects/ID --kind=denypolicies`
+- d4-a#5: `gcloud iam roles create operadorVm --organization=ID_ORG --file=funcao.yaml`
+- d4-a#6: `gcloud iam roles update NOME --project=ID --stage=DISABLED`
+- d4-a#7: `gcloud iam roles describe roles/NOME` ; `gcloud iam roles update NOME --project=ID --add-permissions=PERMISSAO`
+- d4-a#8: `gcloud iam roles copy --source=roles/compute.instanceAdmin.v1 --destination=instanciasRestrito --dest-project=ID` ; `gcloud iam roles update instanciasRestrito --project=ID --remove-permissions=PERM1,PERM2`
+- d4-a#9: `gcloud iam roles describe roles/run.developer`
+- d4-a#10: `gcloud projects get-iam-policy ID --format=json > politica.json` ; `gcloud projects set-iam-policy ID politica.json`
+- d4-a#11: `gcloud projects add-iam-policy-binding ID --member=group:GRUPO --role=roles/logging.viewer` ; `gcloud projects get-iam-policy ID`
+- d4-a#12: `terraform plan`
+- d4-a#13: `gcloud storage buckets add-iam-policy-binding gs://BUCKET --member=group:GRUPO --role=roles/storage.objectViewer --condition=...`
+- d4-a#18: `gcloud storage buckets add-iam-policy-binding gs://BUCKET --member=allUsers --role=roles/storage.objectViewer`
+- d4-a#20: `gcloud organizations add-iam-policy-binding ID_ORG --member=user:AUDITOR --role=roles/iam.securityReviewer` ; `gcloud projects get-iam-policy`
+- d4-a#21: `gcloud projects remove-iam-policy-binding ID --member='deleted:serviceAccount:EMAIL?uid=NUM' --role=FUNCAO`
+- d4-b#0: `gcloud resource-manager folders add-iam-policy-binding ID_DA_PASTA --member=group:GRUPO --role=roles/logging.viewer`
+- d4-b#1: `gcloud projects add-iam-policy-binding ID --member=user:EMAIL --role=roles/logging.privateLogViewer`
+- d4-b#2: `gcloud secrets add-iam-policy-binding db-prod --member=serviceAccount:EMAIL --role=roles/secretmanager.secretAccessor` ; `gcloud secrets versions access latest --secret=db-prod`
+- d4-b#3: `gcloud run services add-iam-policy-binding SERVICO --member=serviceAccount:EMAIL --role=roles/run.invoker`
+- d4-b#4: `gcloud pubsub topics add-iam-policy-binding TOPICO --member=serviceAccount:EMAIL --role=roles/pubsub.publisher`
+- d4-b#7: `gcloud kms keys add-iam-policy-binding CHAVE --keyring=CHAVEIRO --location=LOCAL --member=serviceAccount:EMAIL --role=roles/cloudkms.cryptoKeyEncrypterDecrypter`
+- d4-b#11: `gcloud iam service-accounts create leitor-relatorios --display-name='Leitor de relatórios'` ; `gcloud storage buckets add-iam-policy-binding gs://BUCKET --member=serviceAccount:EMAIL --role=roles/storage.objectViewer`
+- d4-b#12: `gcloud compute instances stop VM` ; `gcloud compute instances set-service-account VM --service-account=EMAIL --scopes=cloud-platform`
+- d4-b#13: `gcloud compute instances stop VM --zone=ZONA` ; `gcloud compute instances set-service-account VM --service-account=EMAIL --scopes=cloud-platform --zone=ZONA`
+- d4-b#14: `gcloud run services update SERVICO --service-account=EMAIL --region=REGIAO`
+- d4-b#15: `gcloud beta iam service-accounts undelete ID_NUMERICO`
+- d4-b#16: `gcloud iam service-accounts disable EMAIL` ; `gcloud iam service-accounts enable EMAIL`
+- d4-b#17: `gcloud recommender insights list --insight-type=google.iam.serviceAccount.Insight --location=global --project=ID`
+- d4-b#18: `gcloud iam service-accounts keys create nova.json --iam-account=EMAIL` ; `gcloud iam service-accounts keys disable ID_DA_CHAVE --iam-account=EMAIL`
+- d4-b#19: `gcloud iam service-accounts keys disable ID_DA_CHAVE --iam-account=EMAIL`
+- d4-b#20: `gcloud iam service-accounts keys list --iam-account=EMAIL`
+- d4-b#21: `gcloud auth application-default login --impersonate-service-account=EMAIL` ; `gcloud auth application-default revoke`
+- d4-c#0: `gcloud auth print-access-token --impersonate-service-account=EMAIL`
+- d4-c#2: `gcloud iam service-accounts add-iam-policy-binding EMAIL --member=PRINCIPAL --role=roles/iam.serviceAccountOpenIdTokenCreator`
+- d4-c#3: `gcloud iam service-accounts add-iam-policy-binding`
+- d4-c#4: `gcloud container clusters update CLUSTER --location=LOCAL --workload-pool=PROJETO.svc.id.goog` ; `gcloud container node-pools update POOL --cluster=CLUSTER --location=LOCAL --workload-metadata=GKE_METADATA`
+- d4-c#5: `gcloud iam service-accounts add-iam-policy-binding EMAIL --role=roles/iam.workloadIdentityUser --member='serviceAccount:PROJETO.svc.id.goog[NAMESPACE/KSA]'` ; `kubectl annotate serviceaccount KSA -n NAMESPACE iam.gke.io/gcp-service-account=EMAIL`
+- d4-c#6: `gcloud iam service-accounts create gke-nos` ; `gcloud container node-pools create POOL --cluster=CLUSTER --service-account=EMAIL`
+- d4-c#8: `gcloud iam workload-identity-pools create` ; `gcloud iam workload-identity-pools providers create-aws --account-id=CONTA` ; `gcloud iam workload-identity-pools create-cred-config`
+- d4-c#9: `gcloud storage service-agent --project=ID`
+- d4-c#10: `gcloud compute ssh VM --tunnel-through-iap`
+- d4-c#11: `gcloud organizations add-iam-policy-binding ID_ORG --member=user:EMAIL --role=roles/browser`
+- d4-c#12: `gcloud projects get-iam-policy ID` ; `gcloud iam service-accounts get-iam-policy EMAIL`
+- d4-c#13: `gcloud iam service-accounts get-iam-policy EMAIL --format=json`
+- d4-c#17: `gcloud iam service-accounts keys list --iam-account=EMAIL --managed-by=user`
+- d4-c#19: `gcloud run deploy`
+- d4-c#20: `bq query --project_id=PROJETO_DO_SERVICO`

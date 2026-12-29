@@ -1,0 +1,710 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa quer seguir uma transformação iterativa com IA, em fases. Qual ordem corresponde ao modelo de adoção de IA generativa da AWS?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Envision, Experiment, Launch e Scale",
+    "A organização imagina e escolhe casos, testa em pilotos, lança em produção e amplia o uso."
+   ],
+   [
+    "Experiment, Envision, Scale e Launch",
+    "Testaria antes de definir a visão e ampliaria antes de ter uma solução lançada."
+   ],
+   [
+    "Launch, Scale, Envision e Experiment",
+    "Começaria pela produção, sem visão nem teste que mostrem o que vale lançar."
+   ],
+   [
+    "Scale, Launch, Experiment e Envision",
+    "Inverte a sequência inteira: a escala é a última etapa, não a primeira."
+   ]
+  ],
+  "resolver": "A lógica é imaginar, experimentar, lançar e escalar. Cada fase produz a evidência que a seguinte exige.",
+  "executar": [
+   "Leia o guia de maturidade em IA generativa na AWS Prescriptive Guidance.",
+   "Posicione cada iniciativa da empresa em uma das fases.",
+   "Defina a evidência exigida para passar à fase seguinte."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe na fase de visão (Envision) já quer contratar capacidade de produção para um caso de uso que ninguém testou. Qual deve ser a próxima atividade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rodar uma prova de conceito limitada, com critérios de sucesso",
+    "A fase de experimento valida valor e viabilidade antes de compromissos maiores."
+   ],
+   [
+    "Contratar a capacidade para o dobro do uso previsto, por segurança",
+    "Aumenta o gasto em algo que ainda não mostrou funcionar nem gerar valor."
+   ],
+   [
+    "Publicar a solução para todos e corrigir conforme surgirem queixas",
+    "Pula a validação e expõe usuários e clientes a um resultado desconhecido."
+   ],
+   [
+    "Criar componentes reutilizáveis para que outras áreas usem a solução",
+    "Reúso é etapa de escala; ainda não há nada validado para reaproveitar."
+   ]
+  ],
+  "resolver": "A equipe quer saltar da ideia para a produção. O passo que falta é o experimento com critérios.",
+  "executar": [
+   "Escreva a hipótese de valor em uma frase.",
+   "Limite usuários, dados e prazo da prova de conceito.",
+   "Defina antes qual resultado leva a avançar, ajustar ou parar."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma seguradora planejou 18 meses de transformação com IA em um cronograma fixo. No terceiro mês, um piloto mostra que os corretores preferem um fluxo diferente do previsto. O que uma abordagem iterativa recomenda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o aprendizado para rever as próximas etapas do plano",
+    "Ciclos curtos existem para que as evidências mudem o rumo antes de o custo crescer."
+   ],
+   [
+    "Seguir o cronograma aprovado e registrar a preferência para depois",
+    "Mantém o esforço em um fluxo que os usuários já indicaram que não atende."
+   ],
+   [
+    "Encerrar a transformação, pois a hipótese do plano estava incorreta",
+    "Um ajuste de fluxo é aprendizado normal, não motivo para abandonar o objetivo."
+   ],
+   [
+    "Treinar os corretores para que aceitem o fluxo original do cronograma",
+    "Ignora a evidência do piloto e transfere o problema aos usuários."
+   ]
+  ],
+  "resolver": "Planos longos e fixos não absorvem descobertas. O modelo iterativo replaneja a cada ciclo.",
+  "executar": [
+   "Encerre cada ciclo com uma revisão de aprendizados.",
+   "Atualize a lista de prioridades conforme as evidências.",
+   "Comunique ao patrocinador o que mudou e por quê."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Segundo o AWS CAF, o que caracteriza a fase Launch de uma transformação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Levar iniciativas piloto à produção e demonstrar valor incremental",
+    "Nessa fase, pilotos de impacto em produção geram aprendizado para ajustar a rota antes da escala."
+   ],
+   [
+    "Ampliar as soluções a toda a organização e sustentar os benefícios obtidos",
+    "Essa é a descrição da fase Scale, que vem depois."
+   ],
+   [
+    "Associar oportunidades de transformação aos objetivos estratégicos da empresa",
+    "Isso ocorre na fase Envision, no início da jornada."
+   ],
+   [
+    "Descobrir dependências entre áreas e lacunas nas seis perspectivas",
+    "Isso é feito na fase Align, antes do lançamento."
+   ]
+  ],
+  "resolver": "Launch entrega pilotos em produção e prova valor aos poucos. Escalar, imaginar e alinhar são as outras fases.",
+  "executar": [
+   "Consulte a seção da jornada de transformação no documento de visão geral do AWS CAF.",
+   "Escolha um piloto de alto impacto e escopo controlado.",
+   "Registre os aprendizados que mudam o plano de escala."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais práticas são coerentes com uma transformação de IA iterativa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Definir critérios de passagem entre as fases",
+    "Critérios claros evitam avançar por entusiasmo e mostram quando parar."
+   ],
+   [
+    "Levar os aprendizados de cada ciclo ao seguinte",
+    "Cada fase melhora a próxima; é o que torna o processo iterativo."
+   ],
+   [
+    "Aprovar todo o orçamento de uma vez, sem revisões",
+    "Retira os pontos de decisão e mantém gastos mesmo quando a evidência é ruim."
+   ],
+   [
+    "Avaliar os resultados somente ao fim da transformação",
+    "A avaliação tardia impede corrigir o rumo durante o percurso."
+   ],
+   [
+    "Lançar em todas as unidades no mesmo dia",
+    "É uma implantação única, sem ciclos que permitam aprender e ajustar."
+   ]
+  ],
+  "resolver": "Iterar é avançar por etapas com critério e aprendizado. Verba sem revisão, avaliação final e lançamento único são o oposto.",
+  "executar": [
+   "Defina de duas a quatro evidências para cada passagem de fase.",
+   "Libere a verba por etapa.",
+   "Registre aprendizados em um repositório comum."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma prefeitura quer construir apoio à IA em toda a administração. Qual iniciativa é a melhor vitória de curto prazo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Triar pedidos de poda, um serviço frequente, medido e com equipe interessada",
+    "Volume, medida clara e equipe disposta permitem mostrar resultado visível em pouco tempo."
+   ],
+   [
+    "Substituir o sistema tributário inteiro por uma solução com agentes de IA autônomos",
+    "Prazo longo e risco alto não combinam com uma primeira vitória."
+   ],
+   [
+    "Criar uma imagem de IA para decorar a página inicial do site da prefeitura",
+    "É rápido, mas não resolve problema nem produz evidência para a expansão."
+   ],
+   [
+    "Automatizar uma tarefa feita uma vez por ano por um único servidor do arquivo",
+    "O baixo volume dá pouco impacto e quase nenhuma visibilidade."
+   ]
+  ],
+  "resolver": "Uma boa vitória inicial é rápida, visível, mensurável e útil a um problema real.",
+  "executar": [
+   "Liste serviços de alto volume e baixo risco.",
+   "Escolha um com medida atual e gestor interessado.",
+   "Divulgue o resultado com números e depoimentos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um piloto de IA deu certo na filial de Recife, que tem equipe experiente e dados organizados. A empresa quer levá-lo a 40 filiais. Qual método reduz o risco de expansão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Expandir em ondas, começando por filiais de perfis diferentes",
+    "Testa a solução em condições variadas e corrige problemas antes das ondas seguintes."
+   ],
+   [
+    "Ativar as 40 filiais juntas, já que o piloto de Recife deu certo",
+    "Supõe que todas têm a equipe e os dados de Recife, o que o cenário não garante."
+   ],
+   [
+    "Expandir apenas para filiais tão maduras quanto a de Recife",
+    "Mostra bons números, mas esconde as dificuldades que as demais vão enfrentar."
+   ],
+   [
+    "Repetir o piloto em Recife por mais um ano, com o mesmo escopo",
+    "Não traz informação nova sobre como a solução se comporta em outro contexto."
+   ]
+  ],
+  "resolver": "O piloto ocorreu em condições favoráveis. Ondas com perfis variados revelam o que precisa mudar antes da expansão total.",
+  "executar": [
+   "Agrupe as filiais por maturidade de dados e de equipe.",
+   "Monte a primeira onda com uma filial de cada grupo.",
+   "Só libere a próxima onda após revisar os resultados."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quatro equipes construíram, cada uma do zero, um assistente para consultar documentos. O próximo passo é atender mais dez áreas. O que mais acelera essa expansão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Transformar o que há em comum em um modelo reutilizável com padrões",
+    "As novas áreas partem de algo testado, com menos custo e com os mesmos controles."
+   ],
+   [
+    "Pedir às dez áreas que criem versões próprias e comparar no fim",
+    "Multiplica o retrabalho que já ocorreu com as quatro primeiras equipes."
+   ],
+   [
+    "Escolher a melhor das quatro soluções e congelar suas funções",
+    "Reaproveita algo, mas impede as adaptações de que novas áreas precisam."
+   ],
+   [
+    "Contratar dez fornecedores diferentes, um para cada área nova",
+    "Aumenta a variedade de padrões, contratos e controles a administrar."
+   ]
+  ],
+  "resolver": "Quatro soluções parecidas mostram um padrão. Escalar é padronizar o comum e deixar cada área configurar o específico.",
+  "executar": [
+   "Compare as quatro soluções e destaque as partes repetidas.",
+   "Publique o modelo comum com instruções e responsável.",
+   "Meça o tempo da próxima área com e sem o modelo."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa coleciona vitórias rápidas com IA, mas elas são desconexas, e a diretoria pergunta quando haverá impacto na organização inteira. O que está faltando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um roteiro que ligue as vitórias a uma visão corporativa",
+    "As vitórias só se acumulam quando constroem capacidades para o objetivo maior."
+   ],
+   [
+    "Mais vitórias rápidas, até que o impacto apareça por acúmulo",
+    "Somar iniciativas sem ligação mantém os ganhos locais e isolados."
+   ],
+   [
+    "Um projeto único de grande porte no lugar das vitórias rápidas",
+    "Perde o aprendizado e concentra o risco em uma aposta demorada."
+   ],
+   [
+    "Uma campanha interna para divulgar melhor as vitórias já obtidas",
+    "Divulgar ajuda no apoio, mas não conecta as iniciativas entre si."
+   ]
+  ],
+  "resolver": "Curto prazo e visão corporativa precisam andar juntos. Falta o roteiro que conecta uma coisa à outra.",
+  "executar": [
+   "Escreva a visão de impacto corporativo em uma frase.",
+   "Mostre qual capacidade cada vitória deixou pronta.",
+   "Ordene as próximas iniciativas pelo que elas permitem construir."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa criou um centro de excelência (COE) de IA. Qual atuação reflete melhor esse papel no apoio à escala?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reunir padrões, orientar as áreas e difundir boas práticas",
+    "O COE concentra conhecimento e o distribui, para que as áreas avancem com consistência."
+   ],
+   [
+    "Executar sozinho todos os projetos de IA pedidos pelas áreas",
+    "Vira uma fábrica central e um gargalo, sem desenvolver capacidade nas áreas."
+   ],
+   [
+    "Avaliar o desempenho individual de quem usa ferramentas de IA",
+    "Avaliação de pessoas cabe aos gestores e ao RH, não ao centro."
+   ],
+   [
+    "Comprar licenças pelo menor preço, sem outra atribuição definida",
+    "É uma função de compras, que não cria padrões nem competência."
+   ]
+  ],
+  "resolver": "O COE capacita e padroniza. Se ele fizer tudo sozinho, a escala fica limitada ao tamanho dele.",
+  "executar": [
+   "Escreva a missão do centro em uma frase voltada a capacitar as áreas.",
+   "Defina três serviços iniciais: padrões, orientação e formação.",
+   "Meça quantas áreas avançam com autonomia."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um centro de excelência de IA ganhou reputação de 'torre de marfim': publica padrões que as áreas ignoram por não refletirem a rotina delas. Qual mudança ataca a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Incluir pessoas das áreas no centro e criar os padrões com elas",
+    "A participação de quem aplica os padrões os torna viáveis e aumenta a adesão."
+   ],
+   [
+    "Tornar os padrões mais detalhados, com mais exceções previstas",
+    "Aumenta o volume de regras escritas longe da rotina, que é o problema."
+   ],
+   [
+    "Punir com corte de verba as áreas que não seguirem os padrões",
+    "Força a obediência a regras inadequadas e desgasta a colaboração."
+   ],
+   [
+    "Trocar os especialistas do centro por outros com mais títulos",
+    "Muda as pessoas, mas mantém o distanciamento das áreas de negócio."
+   ]
+  ],
+  "resolver": "O padrão é ignorado porque nasce longe do uso. A correção é a construção conjunta com as áreas.",
+  "executar": [
+   "Convide representantes das áreas em rodízio para o centro.",
+   "Teste cada padrão em um projeto real antes de publicar.",
+   "Recolha críticas e publique uma revisão por trimestre."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um centro de excelência atende 25 áreas com seis especialistas, e a demanda dobra a cada semestre. A empresa quer autonomia nas áreas sem perder os controles comuns. Qual modelo é o mais adequado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Centro que define a base comum e núcleos nas áreas que executam",
+    "O modelo hub-and-spoke distribui a execução e mantém padrões e controles no centro."
+   ],
+   [
+    "Centro que passa a executar tudo, com o dobro de especialistas",
+    "Adia o gargalo por um semestre, pois a demanda continua a dobrar."
+   ],
+   [
+    "Áreas totalmente independentes, com o encerramento do centro",
+    "Dá autonomia, mas perde os controles e padrões que a empresa quer manter."
+   ],
+   [
+    "Fila única por ordem de chegada, sem mudança na forma de atuar",
+    "Organiza a espera, mas não aumenta a capacidade nem a autonomia."
+   ]
+  ],
+  "resolver": "Duas exigências: autonomia e controle comum. Centro com núcleos nas áreas atende a ambas.",
+  "executar": [
+   "Defina o que fica no centro: padrões, plataforma e riscos altos.",
+   "Forme um núcleo nas duas áreas com mais demanda.",
+   "Transfira a execução por etapas, com mentoria do centro."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Duas áreas de uma empresa descobriram, por acaso, que resolveram o mesmo problema com IA. Quais mecanismos de colaboração evitam que isso se repita? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um registro comum de iniciativas de IA, aberto a todas as áreas",
+    "Permite ver o que já existe antes de iniciar um trabalho novo."
+   ],
+   [
+    "Uma comunidade de prática com encontros regulares entre as áreas",
+    "Cria o hábito de trocar soluções e dificuldades entre pares."
+   ],
+   [
+    "Um bônus para a área que mantiver suas soluções em sigilo",
+    "Recompensa o isolamento, que é a causa da duplicação."
+   ],
+   [
+    "Uma regra que dê a cada área um fornecedor de IA diferente",
+    "Aumenta a fragmentação e dificulta o reaproveitamento."
+   ],
+   [
+    "Um relatório individual entregue apenas ao gestor de cada área",
+    "A informação continua restrita à própria área."
+   ]
+  ],
+  "resolver": "A duplicação nasce da falta de visibilidade. Registro compartilhado e troca regular a reduzem.",
+  "executar": [
+   "Crie um registro com problema, solução, dono e estágio.",
+   "Exija a consulta a ele antes de aprovar novos projetos.",
+   "Organize um encontro mensal com demonstrações curtas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma solução de IA foi lançada com boa avaliação. Meses depois, os usuários acham as respostas menos úteis, mas a equipe só descobre isso na pesquisa anual. O que deveria existir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um canal contínuo de retorno dos usuários, com dono e rotina de análise",
+    "O retorno frequente revela a queda de utilidade cedo e gera correção."
+   ],
+   [
+    "Uma pesquisa anual mais longa, com perguntas abertas e fechadas",
+    "Aprofunda a consulta, mas mantém um ano de demora para agir."
+   ],
+   [
+    "Um segundo lançamento, para renovar o interesse dos usuários",
+    "Gera atenção momentânea sem descobrir por que as respostas pioraram."
+   ],
+   [
+    "Um painel com a disponibilidade dos servidores em tempo real",
+    "O serviço pode estar disponível e, ainda assim, dar respostas pouco úteis."
+   ]
+  ],
+  "resolver": "O problema é a demora para saber. Retorno contínuo, com alguém que o analise e aja, fecha o ciclo.",
+  "executar": [
+   "Inclua uma avaliação rápida ao fim de cada resposta.",
+   "Nomeie quem analisa os retornos toda semana.",
+   "Informe aos usuários o que mudou por causa deles."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O programa de IA de uma empresa apresenta ao conselho só o número de modelos criados e de pilotos iniciados. Qual conjunto acompanha melhor o progresso e o valor de longo prazo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uso recorrente, resultado de negócio, qualidade e riscos",
+    "Combina adoção, efeito e sustentação, em vez de contar apenas atividades."
+   ],
+   [
+    "Modelos criados, pilotos iniciados e reuniões do comitê",
+    "Continua medindo atividade, sem dizer se houve uso nem resultado."
+   ],
+   [
+    "Gasto total em IA e número de fornecedores contratados",
+    "Mostra o que entrou no programa, não o valor que saiu dele."
+   ],
+   [
+    "Citações na imprensa e visitas à página de inovação",
+    "Mede visibilidade externa, sem relação direta com o benefício."
+   ]
+  ],
+  "resolver": "Contar pilotos mede esforço. Para o longo prazo, acompanhe adoção, resultado, qualidade e risco em conjunto.",
+  "executar": [
+   "Escolha um indicador para cada um dos quatro grupos.",
+   "Defina dono, meta e frequência de cada um.",
+   "Apresente a tendência ao conselho, não só o número do mês."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Usuários de um assistente de IA enviam centenas de comentários por mês. Eles são armazenados, mas nada muda, e o número de comentários caiu 80%. Qual parte do ciclo de feedback falhou?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A ação sobre o retorno e a resposta a quem contribuiu",
+    "Sem priorização, correção e devolutiva, as pessoas concluem que não vale a pena comentar."
+   ],
+   [
+    "A coleta, que deveria ter usado formulários mais longos",
+    "A coleta funcionava, com centenas de comentários; alongá-la reduziria a participação."
+   ],
+   [
+    "O armazenamento, que precisa de um banco de dados maior",
+    "Os comentários estão guardados; mais espaço não os transforma em melhoria."
+   ],
+   [
+    "O volume, pois mais usuários deveriam ser obrigados a comentar",
+    "Obrigar gera respostas vazias e não corrige a falta de ação."
+   ]
+  ],
+  "resolver": "Coletar sem agir encerra a participação. O ciclo só se completa com decisão, mudança e devolutiva.",
+  "executar": [
+   "Agrupe os comentários por tema toda semana.",
+   "Escolha uma correção por ciclo e atribua um dono.",
+   "Publique uma nota curta: 'vocês disseram, nós fizemos'."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um programa de IA atingiu todas as metas do primeiro ano. No segundo, a estratégia da empresa mudou de redução de custos para fidelização, mas as métricas do programa continuam só de custo. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rever as métricas para refletir a nova estratégia",
+    "Indicadores precisam acompanhar o objetivo; senão o programa otimiza algo que perdeu prioridade."
+   ],
+   [
+    "Manter as métricas para preservar a série histórica intacta",
+    "A comparação histórica é útil, mas não pode guiar decisões para o objetivo antigo."
+   ],
+   [
+    "Suspender a medição até a nova estratégia se estabilizar",
+    "Deixa o programa sem direção justamente no momento da mudança."
+   ],
+   [
+    "Elevar as metas de custo, já que todas foram atingidas",
+    "Reforça o objetivo anterior e ignora a fidelização."
+   ]
+  ],
+  "resolver": "O valor de longo prazo depende de métricas ligadas à estratégia vigente. Mudou a estratégia, mudam os indicadores.",
+  "executar": [
+   "Revise os indicadores a cada ciclo de planejamento.",
+   "Mantenha alguns antigos como referência, sem que guiem as metas.",
+   "Valide os novos com o patrocinador do programa."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um protótipo de IA feito por duas analistas funciona bem no notebook de uma delas. A diretoria quer colocá-lo em produção na segunda-feira. Quais itens são indispensáveis antes disso? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Aprovação de segurança e governança para o uso real",
+    "Dados reais e decisões reais exigem revisão de riscos, acessos e conformidade."
+   ],
+   [
+    "Suporte definido, com monitoramento e resposta a falhas",
+    "Um serviço em produção precisa de alguém que perceba e corrija problemas."
+   ],
+   [
+    "Um nome comercial para o protótipo e um logotipo próprio",
+    "Ajuda na divulgação, mas não afeta a segurança nem a operação."
+   ],
+   [
+    "Uma patente registrada para o método usado no protótipo",
+    "Não é requisito para uso interno em produção."
+   ],
+   [
+    "Uma versão do protótipo no notebook de cada funcionário",
+    "Espalha cópias sem controle, em vez de criar um serviço confiável."
+   ]
+  ],
+  "resolver": "Funcionar no notebook não é estar pronto para produção. Faltam aprovação de riscos e capacidade de operar.",
+  "executar": [
+   "Crie uma lista de verificação para entrada em produção.",
+   "Inclua segurança, dados, monitoramento, suporte e plano de retorno.",
+   "Só marque a data depois de todos os itens terem dono."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um piloto usou uma cópia limpa dos dados, preparada à mão uma única vez. Em produção, a solução receberá dados novos todos os dias. Qual risco a passagem para produção precisa resolver?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A qualidade cair porque o preparo dos dados não é contínuo",
+    "O resultado do piloto dependia de um trabalho manual que não existirá na rotina."
+   ],
+   [
+    "O piloto perder a validade porque os dados estavam limpos",
+    "O piloto ainda informa sobre o potencial; falta garantir as mesmas condições na operação."
+   ],
+   [
+    "O modelo ficar lento porque dados diários ocupam mais espaço",
+    "Volume diário pode ser dimensionado; o ponto crítico é quem prepara os dados."
+   ],
+   [
+    "Os usuários perceberem que o piloto teve preparo manual dos dados",
+    "A percepção dos usuários não é o risco operacional central."
+   ]
+  ],
+  "resolver": "Compare as condições do piloto com as da rotina. O preparo manual e único precisa virar um processo contínuo.",
+  "executar": [
+   "Liste tudo o que foi feito à mão no piloto.",
+   "Automatize ou atribua cada tarefa a uma equipe.",
+   "Teste a solução com dados reais do dia antes de lançar."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "A equipe de inovação que criou uma solução de IA vai passar para outro projeto uma semana após o lançamento. A operação não conhece a solução. O que deveria constar do plano de transição?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Passagem de conhecimento, documentação e período de apoio conjunto",
+    "A operação assume com preparo e com a equipe criadora ainda disponível para dúvidas."
+   ],
+   [
+    "Permanência definitiva da equipe de inovação na operação da solução",
+    "Resolve o suporte, mas prende a equipe e impede novos projetos."
+   ],
+   [
+    "Um telefone de emergência da equipe de inovação, sem documentação",
+    "Cria dependência de pessoas que já estarão ocupadas com outro projeto."
+   ],
+   [
+    "Congelamento da solução, para que a operação não precise alterá-la",
+    "Soluções de IA exigem acompanhamento e ajustes; congelar não elimina os incidentes."
+   ]
+  ],
+  "resolver": "O risco é uma solução sem quem saiba mantê-la. A transição exige documentos, treinamento e apoio por um período.",
+  "executar": [
+   "Escreva guias de operação e de solução de problemas.",
+   "Treine a operação com simulações de falha.",
+   "Defina a data e os critérios de encerramento do apoio conjunto."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um assistente experimental atendia 20 voluntários, sem horário garantido. Agora ele apoiará a central de emergência de uma concessionária. Qual requisito operacional muda de forma decisiva?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Nível de serviço acordado, com suporte e alternativa se ele falhar",
+    "Um uso crítico exige disponibilidade combinada e um modo de trabalhar durante a queda."
+   ],
+   [
+    "Quantidade de prompts de exemplo mostrados na tela inicial",
+    "Melhora a experiência, mas não assegura o serviço em uma emergência."
+   ],
+   [
+    "Frequência das reuniões de brainstorming da equipe do projeto",
+    "Diz respeito à criação de ideias, não à operação de um serviço crítico."
+   ],
+   [
+    "Variedade de modelos de IA testados durante a experimentação",
+    "Testar modelos foi útil no experimento; agora o foco é a confiabilidade."
+   ]
+  ],
+  "resolver": "O uso passou a ser crítico. Isso traz exigências de disponibilidade, suporte e contingência que não valiam para voluntários.",
+  "executar": [
+   "Combine com a central a disponibilidade e o tempo de resposta mínimos.",
+   "Defina o atendimento de suporte e os contatos.",
+   "Ensaie o trabalho sem o assistente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa com 30 soluções de IA em produção mantém a aprovação de cada mudança em uma reunião mensal. Mudanças simples atrasam semanas. Qual evolução da governança sustenta a escala?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Automatizar verificações padrão e reservar a reunião às mudanças críticas",
+    "A verificação automática mantém o controle no volume, e as pessoas focam o que exige julgamento."
+   ],
+   [
+    "Aumentar a reunião mensal para um dia inteiro, com mais participantes",
+    "Atende mais itens, mas mantém a espera de até um mês e gasta mais horas."
+   ],
+   [
+    "Dispensar a aprovação das mudanças nas soluções que têm mais de um ano",
+    "Tempo em produção não garante que a mudança seja segura."
+   ],
+   [
+    "Limitar cada solução a uma mudança por ano, para caber na reunião",
+    "Protege a reunião à custa de soluções desatualizadas e problemas sem correção."
+   ]
+  ],
+  "resolver": "Um controle manual que servia a poucas soluções não acompanha trinta. Automatize o comum e concentre pessoas no crítico.",
+  "executar": [
+   "Classifique as mudanças dos últimos meses por risco.",
+   "Defina testes automáticos para as de baixo risco.",
+   "Compare o prazo médio e os incidentes antes e depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Ao escalar de 3 para 60 processos com IA, uma empresa percebe que quase todos dependem de um único fornecedor de modelo e de uma única especialista. Qual avaliação deve ser feita?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Riscos de concentração, com alternativas para ambos",
+    "Uma falha do fornecedor ou a saída da especialista afetaria dezenas de processos ao mesmo tempo."
+   ],
+   [
+    "Potencial de desconto, já que a concentração aumenta o volume",
+    "O desconto pode existir, mas não reduz o risco à continuidade."
+   ],
+   [
+    "Satisfação da especialista, para que ela aceite mais processos",
+    "Sobrecarregar a mesma pessoa agrava a dependência."
+   ],
+   [
+    "Velocidade da expansão, para chegar logo a cem processos",
+    "Acelerar amplia a exposição antes de tratar os pontos únicos de falha."
+   ]
+  ],
+  "resolver": "Em pequena escala, a dependência era tolerável; com 60 processos, virou ponto único de falha.",
+  "executar": [
+   "Mapeie quais processos param se cada dependência falhar.",
+   "Forme substitutos e documente o conhecimento da especialista.",
+   "Teste um segundo modelo nos processos mais críticos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Durante a expansão de uma solução de IA, a adoção cresce, mas o custo mensal sobe mais rápido que o uso, e o tempo de resposta piora. A direção olha só a adoção. O que o líder do programa deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar adoção, custo e desempenho juntos antes da próxima onda",
+    "A escala saudável exige equilíbrio entre os fatores; um deles isolado esconde a deterioração."
+   ],
+   [
+    "Acelerar a próxima onda, pois a adoção é o que comprova o valor",
+    "Amplia um problema de custo e de lentidão que ainda não foi entendido."
+   ],
+   [
+    "Cortar o acesso da metade dos usuários para reduzir o gasto mensal",
+    "Reduz o custo, mas destrói o valor sem investigar a causa."
+   ],
+   [
+    "Retirar o custo do relatório para não prejudicar o apoio da direção",
+    "Esconde da direção uma informação necessária para decidir."
+   ]
+  ],
+  "resolver": "Escalar pede visão de vários fatores. Adoção em alta com custo e lentidão crescentes é sinal para investigar antes de avançar.",
+  "executar": [
+   "Calcule o custo por uso a cada mês no AWS Cost Explorer.",
+   "Acompanhe o tempo de resposta por onda.",
+   "Defina limites dos três fatores que pausam a expansão."
+  ]
+ }
+]

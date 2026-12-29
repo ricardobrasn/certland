@@ -1,0 +1,852 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo móvel precisa oferecer cadastro próprio e entrada com contas Google e Apple. O back-end deve receber sempre o mesmo formato de token, seja qual for a origem do usuário. Qual solução exige menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um user pool do Amazon Cognito com os provedores sociais configurados",
+    "O user pool federa os provedores e emite os próprios JWTs, iguais para todos os usuários."
+   ],
+   [
+    "Um identity pool do Amazon Cognito com os provedores sociais configurados",
+    "O identity pool troca tokens por credenciais temporárias da AWS; não oferece cadastro nem emite JWT padronizado para a API."
+   ],
+   [
+    "O IAM Identity Center com os provedores sociais como fonte de identidade",
+    "O Identity Center atende funcionários que acessam contas e aplicações da empresa, não clientes de um aplicativo."
+   ],
+   [
+    "Provedores OIDC no IAM e um papel assumido por cada usuário do aplicativo",
+    "Dá acesso a APIs da AWS, sem cadastro próprio e sem token único para o back-end."
+   ]
+  ],
+  "resolver": "Cadastro de clientes e JWT uniforme descrevem um diretório que também federa: o user pool. O identity pool só entraria se o aplicativo precisasse de credenciais da AWS.",
+  "executar": [
+   "No console do Cognito, crie um user pool e um app client.",
+   "Em Social and external providers, adicione Google e Apple com o ID e o segredo de cada um.",
+   "Entre pelos três caminhos e compare as claims `iss` dos tokens: todas apontam para o user pool."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo já autentica clientes em um user pool do Cognito. Agora o próprio aplicativo deve gravar fotos direto no Amazon S3, usando o AWS SDK e sem passar por um servidor. O que falta configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um identity pool que aceite o token do user pool e entregue credenciais temporárias de um papel",
+    "O identity pool chama o STS e devolve credenciais limitadas, que o SDK usa para assinar as chamadas ao S3."
+   ],
+   [
+    "Uma política de bucket que aceite como principal o ID do app client do user pool do aplicativo em produção",
+    "App clients não são principais do IAM e não podem aparecer em políticas de bucket."
+   ],
+   [
+    "Um escopo personalizado no user pool com permissão de gravação no bucket",
+    "Escopos valem para APIs que leem o JWT; o S3 não autoriza chamadas por escopos OAuth."
+   ],
+   [
+    "Um usuário do IAM com chave de acesso distribuída na configuração do aplicativo",
+    "Chave de longa duração em aplicativo pode ser extraída e vale para todos os clientes."
+   ]
+  ],
+  "resolver": "JWT de user pool não assina chamadas ao S3. Quem converte o token em credenciais da AWS é o identity pool.",
+  "executar": [
+   "Crie o identity pool e associe o user pool como provedor autenticado.",
+   "Dê ao papel autenticado apenas `s3:PutObject` no prefixo necessário.",
+   "No aplicativo, use o provedor de credenciais do Cognito do SDK e envie um arquivo de teste."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Usuários autenticados por um identity pool do Cognito gravam arquivos em um único bucket. Cada um só pode ler e gravar os próprios arquivos, e há milhões de usuários em um único papel do IAM. Como escrever a permissão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `${cognito-identity.amazonaws.com:sub}` no prefixo do ARN do objeto",
+    "A variável é trocada pelo ID da identidade em cada chamada, e uma só política isola todos os usuários."
+   ],
+   [
+    "Usar `${aws:username}` no prefixo do ARN do objeto na política do papel",
+    "Essa variável existe para usuários do IAM; em sessões de papel ela não tem valor."
+   ],
+   [
+    "Criar um grupo do IAM por usuário e associar cada grupo a um prefixo do bucket",
+    "Usuários federados não entram em grupos do IAM, e o modelo não escala para milhões."
+   ],
+   [
+    "Conceder acesso ao bucket inteiro e filtrar os prefixos no código do aplicativo",
+    "O controle no cliente pode ser burlado com as mesmas credenciais fora do aplicativo."
+   ]
+  ],
+  "resolver": "Um papel só, com limite por usuário, pede variável de política. A que identifica o usuário do identity pool é a claim `sub` de `cognito-identity.amazonaws.com`.",
+  "executar": [
+   "Escreva `Resource` como `arn:aws:s3:::BUCKET/${cognito-identity.amazonaws.com:sub}/*`.",
+   "Limite `s3:ListBucket` com a condição `s3:prefix` usando a mesma variável.",
+   "Com dois usuários de teste, tente ler o arquivo do outro e confirme o AccessDenied."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo de catálogo deve permitir que visitantes sem conta leiam uma tabela do DynamoDB pelo SDK, com credenciais temporárias e permissão só de leitura. Qual recurso atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acesso de convidado em um identity pool, com papel próprio para não autenticados",
+    "O identity pool entrega credenciais temporárias a visitantes, limitadas pelo papel de não autenticados."
+   ],
+   [
+    "Um usuário genérico em um user pool, com a senha gravada no aplicativo",
+    "Exige compartilhar uma senha e ainda não produz credenciais da AWS para o SDK."
+   ],
+   [
+    "Uma chave de API do API Gateway distribuída junto com o aplicativo aos visitantes",
+    "A chave de API identifica consumo no API Gateway; não assina chamadas ao DynamoDB."
+   ],
+   [
+    "Uma política baseada em recurso na tabela com `Principal` igual a `*`",
+    "Abriria a tabela ao público, prática bloqueada ou desaconselhada, e não gera credenciais."
+   ]
+  ],
+  "resolver": "Visitante sem login e credencial temporária da AWS: é o acesso de convidado do identity pool.",
+  "executar": [
+   "No identity pool, ative Guest access e escolha o papel de não autenticados.",
+   "Permita só `dynamodb:GetItem` e `dynamodb:Query` no ARN da tabela.",
+   "Chame `aws cognito-identity get-id --identity-pool-id ID_DO_POOL` e depois `aws cognito-identity get-credentials-for-identity --identity-id ID`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um fluxo do GitHub Actions publica uma aplicação na AWS usando chaves de acesso guardadas nos segredos do repositório. A segurança proibiu credenciais de longa duração. Quais são os dois passos corretos? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Cadastrar o provedor OIDC do GitHub no IAM da conta de destino",
+    "O provedor OIDC permite que o STS confie nos tokens assinados pelo GitHub."
+   ],
+   [
+    "Criar um papel cuja confiança exija a claim `sub` do repositório autorizado",
+    "A condição impede que outros repositórios do GitHub assumam o papel."
+   ],
+   [
+    "Rotacionar as chaves de acesso do usuário do IAM a cada execução do fluxo",
+    "As chaves continuam sendo credenciais de longa duração guardadas fora da AWS."
+   ],
+   [
+    "Trocar as chaves por um token do `GetSessionToken` salvo no repositório",
+    "O token expira em horas e precisaria ser renovado com a mesma chave de longa duração."
+   ],
+   [
+    "Cadastrar o GitHub como provedor SAML em um user pool do Cognito",
+    "O fluxo não é um usuário fazendo login, e o user pool não entrega credenciais da AWS."
+   ]
+  ],
+  "resolver": "Pipeline externo sem chave fixa usa federação OIDC com `AssumeRoleWithWebIdentity`. São necessárias a confiança no provedor e a restrição ao repositório certo.",
+  "executar": [
+   "Crie o provedor: `aws iam create-open-id-connect-provider --url https://token.actions.githubusercontent.com --client-id-list sts.amazonaws.com`.",
+   "Na confiança do papel, use `token.actions.githubusercontent.com:sub` com `repo:ORG/REPO:*` e `aud` igual a `sts.amazonaws.com`.",
+   "No fluxo, conceda `id-token: write` e use a ação oficial `aws-actions/configure-aws-credentials`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma API REST do API Gateway usa um autorizador do Cognito. Clientes com o escopo `pedidos/ler` devem acessar `GET /pedidos`, e só quem tem `pedidos/gravar` pode usar `POST /pedidos`. Como fazer isso sem código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir o escopo exigido em cada método e enviar o access token",
+    "Com escopos configurados no método, o autorizador valida a claim `scope` do access token."
+   ],
+   [
+    "Definir o escopo exigido em cada método e enviar o ID token",
+    "O ID token traz atributos do usuário e não carrega os escopos personalizados."
+   ],
+   [
+    "Criar dois autorizadores, um para cada método, com o mesmo user pool",
+    "Sem escopo configurado, ambos aceitariam qualquer usuário válido do mesmo user pool."
+   ],
+   [
+    "Criar duas chaves de API e associar cada uma a um plano de uso",
+    "Chaves de API servem a cotas e medição, e não representam autorização do usuário."
+   ]
+  ],
+  "resolver": "Escopos vivem no access token. Ao informar o escopo no método, o próprio API Gateway faz a comparação.",
+  "executar": [
+   "Em Resource servers do user pool, crie `pedidos` com os escopos `ler` e `gravar`.",
+   "No método da API, em Method request, informe o autorizador e o escopo OAuth.",
+   "Implante o estágio e teste `POST` com um token que só tenha `pedidos/ler`: a resposta deve ser negada."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa já emite JWTs em um provedor OIDC de terceiros. Ela publicará uma HTTP API no API Gateway e quer validar assinatura, emissor e público dos tokens sem escrever nem manter funções. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um autorizador JWT com o emissor e o público do provedor",
+    "A HTTP API valida nativamente JWTs de qualquer provedor OIDC compatível."
+   ],
+   [
+    "Um autorizador Lambda que baixe as chaves públicas do provedor",
+    "Funciona, mas obriga a escrever, implantar e manter código."
+   ],
+   [
+    "Um autorizador IAM com o provedor cadastrado no IAM da conta",
+    "O autorizador IAM exige requisições assinadas com SigV4, e não aceita bearer token."
+   ],
+   [
+    "Uma política de recurso que confira a claim `iss` do cabeçalho",
+    "Políticas de recurso não leem claims de um JWT, e HTTP APIs não as oferecem."
+   ]
+  ],
+  "resolver": "Provedor OIDC padrão, HTTP API e nenhum código a manter indicam o autorizador JWT nativo.",
+  "executar": [
+   "Crie: `aws apigatewayv2 create-authorizer --api-id API_ID --name oidc --authorizer-type JWT --identity-source '$request.header.Authorization' --jwt-configuration Audience=PUBLICO,Issuer=https://EMISSOR`.",
+   "Associe o autorizador à rota em Routes > Authorization.",
+   "Teste com um token vencido e confirme o 401."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um parceiro envia, em um cabeçalho, um token em formato proprietário que só pode ser validado consultando um serviço interno. A API REST no API Gateway deve recusar tokens inválidos antes de chegar ao back-end e evitar uma consulta por requisição. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um autorizador Lambda com cache do resultado ativado",
+    "A função consulta o serviço interno e devolve uma política, que o API Gateway guarda pelo tempo configurado."
+   ],
+   [
+    "Um autorizador do Cognito com o parceiro como app client",
+    "O autorizador do Cognito só aceita JWTs emitidos por um user pool."
+   ],
+   [
+    "Uma regra do AWS WAF que compare o cabeçalho com uma regex",
+    "O WAF confere o formato, mas não sabe se o token é válido no serviço interno."
+   ],
+   [
+    "Um modelo de mapeamento que verifique o token no corpo da integração",
+    "Modelos transformam a mensagem e não consultam serviços para autorizar a chamada."
+   ]
+  ],
+  "resolver": "Formato proprietário e consulta externa exigem lógica própria: autorizador Lambda. O cache evita repetir a consulta.",
+  "executar": [
+   "Crie a função que devolve `principalId` e `policyDocument`.",
+   "Registre-a em Authorizers, escolha o cabeçalho como origem do token e defina o TTL do cache.",
+   "Faça duas chamadas com o mesmo token e confira nos logs que a função rodou só uma vez."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação de página única (SPA) usa o managed login do Cognito. Não há servidor que guarde segredos, e a equipe quer impedir que um código de autorização interceptado seja trocado por tokens. Qual configuração usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Authorization code com PKCE em um app client sem segredo",
+    "O PKCE exige o verificador criado pelo próprio cliente para trocar o código, sem depender de segredo fixo."
+   ],
+   [
+    "Authorization code em um app client com segredo embutido no JavaScript",
+    "Qualquer visitante lê o segredo no navegador, o que anula a proteção."
+   ],
+   [
+    "Implicit grant em um app client sem segredo, com tokens de curta duração",
+    "O implicit entrega tokens pela URL do navegador e não é compatível com PKCE."
+   ],
+   [
+    "Client credentials em um app client com escopos restritos à SPA",
+    "Esse fluxo é entre máquinas, exige segredo e não identifica o usuário."
+   ]
+  ],
+  "resolver": "Cliente público não guarda segredo. PKCE existe justamente para proteger a troca do código nesse caso.",
+  "executar": [
+   "Crie o app client do tipo Single-page application, sem client secret.",
+   "Deixe ativo só Authorization code grant.",
+   "Na biblioteca OIDC da SPA, use `code_challenge_method=S256` e confira o parâmetro na chamada a `/oauth2/authorize`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um serviço noturno, sem usuário envolvido, chama uma API protegida por tokens do Cognito. O serviço roda em servidor próprio e precisa de escopos limitados. Qual fluxo OAuth configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Client credentials com escopos personalizados",
+    "O serviço se autentica com ID e segredo próprios e recebe um access token com os escopos do resource server."
+   ],
+   [
+    "Authorization code com um usuário técnico",
+    "Exige login interativo e trata um serviço como se fosse uma pessoa."
+   ],
+   [
+    "Implicit grant com o escopo padrão `openid`, sem segredo",
+    "Entrega tokens a um navegador após login; não serve a processos sem usuário."
+   ],
+   [
+    "Refresh token gerado por um administrador",
+    "Depende de um login inicial de usuário e deixa um token de longa duração no servidor."
+   ]
+  ],
+  "resolver": "Máquina para máquina, sem pessoa: client credentials. O fluxo só aceita escopos personalizados e exige app client com segredo.",
+  "executar": [
+   "Crie um resource server com os escopos e um app client do tipo Machine-to-machine.",
+   "Peça o token com `POST /oauth2/token` e `grant_type=client_credentials`.",
+   "Decodifique o token e confira a claim `scope`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo mantém o usuário conectado por 30 dias com refresh tokens do Cognito. A segurança quer que um refresh token copiado de um aparelho deixe de servir logo após o próximo uso legítimo. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a rotação de refresh tokens no app client",
+    "Cada renovação emite um novo refresh token e invalida o anterior, após no máximo uma curta tolerância."
+   ],
+   [
+    "Reduzir a validade do access token para cinco minutos",
+    "Encurta o uso do access token, mas o refresh token copiado continua renovando por 30 dias."
+   ],
+   [
+    "Exigir MFA por aplicativo autenticador para todos os usuários",
+    "A MFA vale no login; renovar com refresh token não pede novo fator."
+   ],
+   [
+    "Trocar o segredo do app client a cada nova versão publicada",
+    "Não invalida refresh tokens já emitidos, e segredo em aplicativo móvel não é confiável."
+   ]
+  ],
+  "resolver": "O que precisa mudar a cada uso é o refresh token, e isso é a rotação. Ela não é compatível com o fluxo `REFRESH_TOKEN_AUTH`; a renovação usa `GetTokensFromRefreshToken`.",
+  "executar": [
+   "No app client, em Advanced security configurations, marque Enable refresh token rotation.",
+   "Remova `ALLOW_REFRESH_TOKEN_AUTH` dos fluxos do app client.",
+   "Renove com `aws cognito-idp get-tokens-from-refresh-token --refresh-token TOKEN --client-id CLIENT_ID` e tente reutilizar o token antigo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma API precisa ler, no access token do Cognito, o plano contratado pelo cliente, que está em uma tabela do DynamoDB. A consulta não pode ser repetida em cada chamada da API. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um gatilho de pre token generation que acrescente a claim ao token",
+    "A função roda na emissão do token, consulta a tabela uma vez e personaliza as claims."
+   ],
+   [
+    "Um gatilho de post confirmation que grave o plano no perfil do usuário",
+    "Roda só na confirmação do cadastro; mudanças de plano posteriores não apareceriam."
+   ],
+   [
+    "Um gatilho de pre sign-up que devolva o plano na resposta do cadastro",
+    "Serve para validar ou aprovar o cadastro e não altera tokens."
+   ],
+   [
+    "Um escopo personalizado com o nome de cada plano em um resource server",
+    "O app client pede escopos fixos; o user pool não escolhe o escopo pelo plano do cliente."
+   ]
+  ],
+  "resolver": "Dado dinâmico que deve viajar dentro do token pede o gatilho executado no momento da emissão.",
+  "executar": [
+   "Crie a função e devolva as claims em `claimsAndScopeOverrideDetails` (evento V2, necessário para o access token).",
+   "Associe-a em Extensions > Add Lambda trigger > Pre token generation.",
+   "Entre de novo e confira a claim no token decodificado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma política do IAM só deve permitir apagar objetos de um bucket quando o desenvolvedor tiver usado MFA. Os desenvolvedores são usuários do IAM e trabalham pela AWS CLI com chaves de acesso. Quais ações são necessárias? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Exigir `aws:MultiFactorAuthPresent` igual a `true` na política",
+    "A condição só é satisfeita por credenciais temporárias obtidas com MFA."
+   ],
+   [
+    "Obter credenciais com `GetSessionToken`, informando o código da MFA",
+    "O STS devolve credenciais temporárias que carregam a informação de MFA."
+   ],
+   [
+    "Associar o dispositivo MFA ao bucket com a opção MFA Delete",
+    "MFA Delete protege a exclusão de versões, só é ativado pelo usuário root e não usa a política do IAM."
+   ],
+   [
+    "Enviar o código da MFA no parâmetro `--mfa` de `aws s3 rm`",
+    "O comando `aws s3 rm` não tem esse parâmetro."
+   ],
+   [
+    "Assinar as chamadas com a chave de acesso e a data atual",
+    "Chaves de longa duração não carregam o contexto de MFA."
+   ]
+  ],
+  "resolver": "A chave de acesso pura nunca prova MFA. É preciso uma sessão do STS criada com o código e uma política que exija esse contexto.",
+  "executar": [
+   "Adicione `Bool` com `aws:MultiFactorAuthPresent` na instrução de `s3:DeleteObject`.",
+   "Rode `aws sts get-session-token --serial-number arn:aws:iam::CONTA:mfa/USUARIO --token-code CODIGO`.",
+   "Configure as três credenciais em um perfil e repita a exclusão."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um site de comércio usa user pool do Cognito. A equipe quer pedir um segundo fator só quando o login parecer arriscado, por exemplo de dispositivo e local novos, sem incomodar os demais clientes. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "MFA opcional com autenticação adaptativa da proteção contra ameaças",
+    "O Cognito calcula o risco de cada login e pode exigir MFA conforme o nível."
+   ],
+   [
+    "MFA obrigatória com lembrança de dispositivos no user pool",
+    "Obriga todos a cadastrar um segundo fator, o que o enunciado quer evitar."
+   ],
+   [
+    "Uma web ACL do AWS WAF com limite de requisições por endereço IP",
+    "Freia volume de tentativas, mas não avalia o risco de um login nem pede MFA."
+   ],
+   [
+    "Um gatilho de pre authentication que recuse logins de outros países",
+    "Bloquearia clientes legítimos em viagem, em vez de pedir um segundo fator."
+   ]
+  ],
+  "resolver": "Segundo fator conforme o risco é autenticação adaptativa. O recurso faz parte da proteção contra ameaças, disponível no plano Plus.",
+  "executar": [
+   "Mude o user pool para o plano Plus em Settings.",
+   "Em Threat protection, ative Full function e defina a ação por nível de risco.",
+   "Deixe a MFA como opcional e entre a partir de outra rede para ver o evento de risco."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Desenvolvedores acessam cinco contas da AWS pelo portal do IAM Identity Center. Hoje eles copiam credenciais do portal e colam no terminal várias vezes ao dia. Qual alternativa é segura e mais prática para a CLI e os SDKs?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configurar perfis com `aws configure sso` e entrar com `aws sso login`",
+    "Os perfis usam a sessão do Identity Center e renovam credenciais temporárias por conta e papel."
+   ],
+   [
+    "Criar um usuário do IAM em cada conta e gravar as chaves com `aws configure`",
+    "Volta às chaves de longa duração e multiplica credenciais a proteger."
+   ],
+   [
+    "Exportar as chaves do usuário root como variáveis de ambiente do sistema",
+    "O usuário root não deve ter chaves de acesso nem ser usado no dia a dia."
+   ],
+   [
+    "Guardar as credenciais copiadas do portal em um arquivo no repositório",
+    "Credenciais no repositório podem vazar e ainda expiram em poucas horas."
+   ]
+  ],
+  "resolver": "Se a identidade já está no Identity Center, a CLI tem suporte nativo a ele e dispensa copiar credenciais.",
+  "executar": [
+   "Rode `aws configure sso` e informe a Start URL, a Região, a conta e o papel.",
+   "Entre com `aws sso login --profile dev`.",
+   "Confira com `aws sts get-caller-identity --profile dev`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma pequena equipe não usa o IAM Identity Center: cada pessoa entra no console com um usuário do IAM. Elas precisam da AWS CLI na própria máquina, sem criar chaves de acesso. Qual opção atende com menos esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `aws login`, que gera credenciais temporárias a partir do login no console",
+    "O comando autentica no navegador e renova credenciais de curta duração por até 12 horas."
+   ],
+   [
+    "Usar `aws configure` com uma chave de acesso que expire em 24 horas",
+    "Chaves de acesso do IAM não têm validade programada; ficam ativas até serem desativadas."
+   ],
+   [
+    "Usar `aws sso login` com o nome do usuário do IAM como perfil",
+    "Esse comando depende do IAM Identity Center, que a equipe não tem."
+   ],
+   [
+    "Usar `aws sts get-session-token` sem nenhuma credencial configurada",
+    "A chamada precisa ser assinada por uma chave de acesso já existente."
+   ]
+  ],
+  "resolver": "Login no console aproveitado na CLI, sem chave fixa, é o papel do `aws login`, disponível a partir da versão 2.32.0.",
+  "executar": [
+   "Anexe a política gerenciada `SignInLocalDevelopmentAccess` ao grupo de desenvolvedores.",
+   "Rode `aws login --profile dev` e conclua no navegador.",
+   "Confira com `aws sts get-caller-identity --profile dev` e, ao terminar, use `aws logout --profile dev`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma função Lambda lê uma tabela do DynamoDB usando uma chave de acesso gravada em variável de ambiente. Uma auditoria pediu a remoção da chave. Qual é a correção recomendada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conceder a leitura da tabela ao papel de execução e criar o cliente sem credenciais",
+    "O Lambda fornece credenciais temporárias do papel, que o SDK encontra sozinho."
+   ],
+   [
+    "Mover a chave de acesso para o Secrets Manager e lê-la no início de cada execução da função",
+    "Melhora o armazenamento, mas mantém uma chave de longa duração desnecessária."
+   ],
+   [
+    "Criptografar a variável de ambiente com uma chave do KMS gerenciada pelo cliente",
+    "A chave de acesso continua existindo e em uso pela função."
+   ],
+   [
+    "Chamar `GetSessionToken` com a chave e guardar o resultado em memória",
+    "A chave de longa duração ainda é necessária para obter cada sessão."
+   ]
+  ],
+  "resolver": "Dentro da AWS, o código deve usar o papel do serviço. Basta não informar credenciais no cliente do SDK.",
+  "executar": [
+   "Adicione ao papel de execução `dynamodb:GetItem` e `dynamodb:Query` no ARN da tabela.",
+   "Remova as chaves do código e das variáveis de ambiente.",
+   "Teste a função e depois desative a chave: `aws iam update-access-key --user-name USUARIO --access-key-id ID --status Inactive`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tarefa do Amazon ECS no Fargate inicia normalmente, mas o código recebe AccessDenied ao gravar no S3. A permissão `s3:PutObject` foi adicionada ao papel de execução da tarefa. Qual é a correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mover a permissão para o papel da tarefa (`taskRoleArn`)",
+    "O código do contêiner usa o papel da tarefa; o de execução serve ao agente do ECS."
+   ],
+   [
+    "Adicionar `s3:PutObject` ao papel vinculado ao serviço do ECS",
+    "O papel vinculado ao serviço cuida da operação do ECS e não é entregue ao código."
+   ],
+   [
+    "Adicionar a permissão ao usuário que registrou a definição da tarefa",
+    "A tarefa não herda permissões de quem a registrou ou iniciou."
+   ],
+   [
+    "Trocar o modo de rede da tarefa para que ela alcance o S3",
+    "AccessDenied é falta de autorização; problema de rede apareceria como tempo esgotado."
+   ]
+  ],
+  "resolver": "O papel de execução baixa a imagem e envia logs. Chamadas feitas pela aplicação usam o papel da tarefa.",
+  "executar": [
+   "Crie um papel com confiança em `ecs-tasks.amazonaws.com` e a permissão no bucket.",
+   "Informe-o em `taskRoleArn` e registre a definição: `aws ecs register-task-definition --cli-input-json file://tarefa.json`.",
+   "Atualize o serviço e repita a gravação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Vários microsserviços rodam no mesmo cluster do Amazon EKS. Cada um precisa de permissões distintas na AWS, e a equipe não quer cadastrar um provedor OIDC do IAM para cada cluster. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "EKS Pod Identity, associando papéis a contas de serviço",
+    "A associação liga uma conta de serviço do Kubernetes a um papel, por meio de um agente no nó, sem provedor OIDC."
+   ],
+   [
+    "O papel do IAM dos nós, com a soma das permissões de todos os serviços",
+    "Todo pod do nó teria acesso a tudo, o que quebra o menor privilégio."
+   ],
+   [
+    "Segredos do Kubernetes com uma chave de acesso para cada microsserviço",
+    "Espalha chaves de longa duração que precisam de rotação manual."
+   ],
+   [
+    "IAM roles for service accounts, com uma anotação em cada conta de serviço",
+    "Isola permissões, mas depende de um provedor OIDC do IAM por cluster."
+   ]
+  ],
+  "resolver": "Tanto IRSA quanto Pod Identity isolam por conta de serviço; a restrição sobre o provedor OIDC elimina o primeiro.",
+  "executar": [
+   "Instale o complemento: `aws eks create-addon --cluster-name CLUSTER --addon-name eks-pod-identity-agent`.",
+   "Crie o papel com confiança em `pods.eks.amazonaws.com` para `sts:AssumeRole` e `sts:TagSession`.",
+   "Associe: `aws eks create-pod-identity-association --cluster-name CLUSTER --namespace NS --service-account SA --role-arn ARN`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um contêiner Docker em rede bridge, dentro de uma instância EC2 que exige IMDSv2, não consegue obter as credenciais do papel da instância. O mesmo código funciona direto na instância. Qual ajuste resolve e mantém o IMDSv2 obrigatório?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar para 2 o limite de saltos da resposta do serviço de metadados",
+    "A rede bridge acrescenta um salto, e a resposta do token expira antes de chegar ao contêiner."
+   ],
+   [
+    "Tornar o IMDSv2 opcional nas opções de metadados da instância que executa o Docker",
+    "Reabre o IMDSv1, que o enunciado quer manter bloqueado."
+   ],
+   [
+    "Abrir a porta 80 para `169.254.169.254` no grupo de segurança",
+    "Grupos de segurança não filtram o tráfego para o serviço de metadados."
+   ],
+   [
+    "Anexar o perfil da instância diretamente à definição do contêiner",
+    "O Docker em uma instância comum não tem esse conceito de perfil por contêiner."
+   ]
+  ],
+  "resolver": "O limite padrão de um salto protege contra repasse do token. Contêiner em bridge fica a um salto a mais.",
+  "executar": [
+   "Rode `aws ec2 modify-instance-metadata-options --instance-id ID --http-tokens required --http-put-response-hop-limit 2`.",
+   "No contêiner, peça o token com `PUT http://169.254.169.254/latest/api/token`.",
+   "Execute `aws sts get-caller-identity` no contêiner e confira o papel."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação em uma instância EC2 tem um papel com acesso ao S3, mas suas chamadas falham como se viessem de um antigo usuário do IAM. O código cria o cliente do SDK sem informar credenciais. Qual é a causa mais provável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Variáveis de ambiente com chaves antigas têm precedência sobre o papel",
+    "A cadeia padrão do SDK consulta as variáveis de ambiente antes dos metadados da instância."
+   ],
+   [
+    "O papel da instância só é usado quando o seu ARN é informado no código",
+    "O SDK obtém as credenciais do papel sozinho, sem ARN no código."
+   ],
+   [
+    "O SDK usa primeiro as credenciais de quem iniciou a instância no console",
+    "As credenciais de quem iniciou a instância nunca são repassadas a ela."
+   ],
+   [
+    "A política do bucket substitui o papel da instância pelo dono do bucket",
+    "Políticas de bucket autorizam ou negam, mas não trocam a identidade de quem chama."
+   ]
+  ],
+  "resolver": "A identidade errada indica que outra fonte da cadeia de credenciais respondeu primeiro. O papel da instância fica entre as últimas.",
+  "executar": [
+   "Rode `aws sts get-caller-identity` com o mesmo usuário do processo.",
+   "Rode `aws configure list` para ver a origem das credenciais.",
+   "Remova `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` e o arquivo de credenciais antigo, e reinicie o processo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um script usa um cliente HTTP comum, sem SDK, para chamar uma API do API Gateway cujo método exige autorização IAM. As requisições retornam 403 por falta de token de autenticação. O que o script deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Assinar a requisição com Signature Version 4 para o serviço `execute-api`",
+    "A autorização IAM valida a assinatura SigV4 calculada com as credenciais de quem chama."
+   ],
+   [
+    "Enviar a chave de acesso e a chave secreta juntas no cabeçalho `x-api-key`",
+    "Esse cabeçalho leva chaves de API; e a chave secreta nunca deve trafegar na requisição."
+   ],
+   [
+    "Enviar no cabeçalho `Authorization` um JWT emitido pelo AWS STS",
+    "O STS não emite JWT para esse tipo de autorização, que espera uma assinatura."
+   ],
+   [
+    "Incluir o ARN do papel de quem chama como parâmetro da URL",
+    "Um ARN não prova identidade; qualquer um poderia enviá-lo."
+   ]
+  ],
+  "resolver": "Chamada autenticada a uma API com IAM é uma requisição assinada. O SDK faz isso sozinho; fora dele, é preciso assinar.",
+  "executar": [
+   "Dê ao principal `execute-api:Invoke` no ARN do método.",
+   "Teste com `curl --aws-sigv4 \"aws:amz:REGIAO:execute-api\" --user \"$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY\" -H \"x-amz-security-token: $AWS_SESSION_TOKEN\" URL`.",
+   "No código, use o assinador SigV4 do SDK da linguagem."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo usa um user pool do Cognito ligado a um identity pool. Usuários do grupo `editores` devem receber credenciais da AWS com permissão de gravação, e os do grupo `leitores`, só de leitura. A equipe não quer código próprio para escolher o papel. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Associar um papel do IAM a cada grupo e fazer o identity pool escolher o papel pelo token",
+    "O token leva a claim `cognito:preferred_role`, que o identity pool usa para definir as credenciais."
+   ],
+   [
+    "Criar um app client para cada grupo e definir nele os escopos de leitura ou de gravação",
+    "Escopos autorizam chamadas a APIs com tokens, e não definem credenciais da AWS."
+   ],
+   [
+    "Criar um usuário do IAM para cada grupo e guardar as chaves de acesso no aplicativo",
+    "Expõe chaves de longa duração, e o papel deixaria de seguir o usuário autenticado."
+   ],
+   [
+    "Dar ao papel autenticado padrão a permissão de gravação e ocultar os botões dos leitores",
+    "Os leitores receberiam credenciais de gravação e poderiam usá-las fora da tela."
+   ]
+  ],
+  "resolver": "A decisão deve sair do grupo do usuário, sem código. Grupos do user pool aceitam um papel do IAM, e o identity pool pode obtê-lo do token.",
+  "executar": [
+   "Crie os grupos: `aws cognito-idp create-group --user-pool-id ID_DO_POOL --group-name editores --role-arn ARN_DO_PAPEL --precedence 1`.",
+   "No identity pool, escolha a opção de papel a partir da claim `preferred_role` do token.",
+   "Na confiança dos papéis, aceite `cognito-identity.amazonaws.com` com o `aud` do identity pool.",
+   "Teste com um usuário de cada grupo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma função Lambda gera URLs pré-assinadas do S3 com `ExpiresIn` de 7 dias, mas os clientes relatam que elas param de funcionar no mesmo dia. O bucket não mudou. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As URLs foram assinadas com credenciais temporárias, que vencem antes",
+    "A URL deixa de valer quando expira a credencial que a assinou, mesmo com prazo maior."
+   ],
+   [
+    "O limite máximo de qualquer URL pré-assinada do S3 é de 12 horas",
+    "Esse é o limite do console; pela CLI ou SDK é possível chegar a 7 dias."
+   ],
+   [
+    "A URL pré-assinada deixa de valer depois do primeiro download",
+    "Ela pode ser usada várias vezes até expirar."
+   ],
+   [
+    "O S3 invalida as URLs sempre que o objeto recebe uma nova versão",
+    "Nova versão não invalida a assinatura; a URL passa a entregar a versão atual."
+   ]
+  ],
+  "resolver": "Papel de função significa sessão temporária. O prazo real da URL é o menor entre o configurado e o da credencial.",
+  "executar": [
+   "Confira na URL o parâmetro `X-Amz-Security-Token`, sinal de credencial temporária.",
+   "Prefira prazos curtos e um endpoint que gere uma nova URL a cada pedido.",
+   "Para links de vários dias, avalie URLs assinadas do CloudFront, que usam um par de chaves próprio."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma plataforma de cursos entrega vídeo em centenas de segmentos pelo CloudFront. Só assinantes podem assistir, e o reprodutor não permite alterar a URL de cada segmento. Como restringir o acesso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cookies assinados do CloudFront com política para o caminho do curso",
+    "Um conjunto de cookies autoriza muitos arquivos sem mudar as URLs."
+   ],
+   [
+    "URLs assinadas do CloudFront geradas no login para cada segmento do vídeo",
+    "Exigiria reescrever cada URL, o que o reprodutor não permite."
+   ],
+   [
+    "URLs pré-assinadas do S3 com prazo igual à duração do vídeo",
+    "Também mudam cada URL e fazem o cliente contornar a distribuição."
+   ],
+   [
+    "Restrição geográfica do CloudFront para os países dos assinantes",
+    "Filtra por país e deixaria passar qualquer não assinante daquele local."
+   ]
+  ],
+  "resolver": "Muitos arquivos e URLs que não podem mudar são o caso clássico de cookies assinados.",
+  "executar": [
+   "Crie um par de chaves, envie a chave pública ao CloudFront e monte um key group.",
+   "No comportamento de cache, ative Restrict viewer access com esse key group.",
+   "No login, envie os cookies `CloudFront-Policy`, `CloudFront-Signature` e `CloudFront-Key-Pair-Id`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma distribuição do CloudFront exige URLs assinadas, mas um usuário descobriu o endereço do bucket S3 de origem e baixa os arquivos direto. Como garantir que o conteúdo só saia pelo CloudFront?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar origin access control e liberar o bucket só para a distribuição",
+    "O CloudFront assina as chamadas à origem, e a política do bucket aceita apenas o ARN daquela distribuição."
+   ],
+   [
+    "Encurtar a validade das URLs assinadas geradas pela aplicação",
+    "O acesso direto ao bucket não passa pelas URLs assinadas do CloudFront."
+   ],
+   [
+    "Ativar a aceleração de transferência no bucket de origem",
+    "Melhora a velocidade de envio e recebimento, sem controlar quem acessa."
+   ],
+   [
+    "Exigir HTTPS entre os visitantes e a distribuição do CloudFront",
+    "Protege o transporte até o CloudFront e não fecha o acesso direto ao bucket."
+   ]
+  ],
+  "resolver": "O furo está na origem aberta. OAC mais bloqueio de acesso público deixa o CloudFront como único caminho.",
+  "executar": [
+   "Crie o OAC em CloudFront > Origin access e associe-o à origem.",
+   "Na política do bucket, permita `s3:GetObject` ao serviço `cloudfront.amazonaws.com` com `AWS:SourceArn` igual ao ARN da distribuição.",
+   "Ative Block Public Access e confirme o 403 no endereço direto do bucket."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um formulário HTML envia imagens direto ao S3. A autorização temporária deve recusar arquivos acima de 5 MB e tipos que não sejam `image/`. A regra tem de ser aplicada pelo próprio S3. O que gerar no servidor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um POST pré-assinado com condições de tamanho e de `Content-Type`",
+    "A política do POST aceita `content-length-range` e `starts-with`, conferidas pelo S3 no envio."
+   ],
+   [
+    "Uma URL pré-assinada de `PUT` com prazo de poucos minutos",
+    "A URL de `PUT` não permite definir uma faixa de tamanho como condição."
+   ],
+   [
+    "Uma URL pré-assinada de `GET` com o tipo de conteúdo na resposta",
+    "`GET` serve para baixar; não autoriza envio de arquivos."
+   ],
+   [
+    "Uma validação em JavaScript do tamanho e do tipo antes do envio",
+    "A validação no navegador pode ser contornada por quem chama o S3 direto."
+   ]
+  ],
+  "resolver": "Condições sobre o conteúdo enviado, impostas pelo S3, existem na política do POST pré-assinado.",
+  "executar": [
+   "Gere com `generate_presigned_post(Bucket=B, Key=K, Fields={'Content-Type':'image/png'}, Conditions=[['content-length-range',1,5242880],['starts-with','$Content-Type','image/']])`.",
+   "Coloque os campos devolvidos no formulário antes do campo `file`.",
+   "Envie um arquivo de 6 MB e confirme o erro EntityTooLarge."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Várias equipes geram URLs pré-assinadas para o mesmo bucket, algumas com prazo de dias. A segurança quer que nenhuma assinatura com mais de 10 minutos seja aceita, seja qual for o prazo escolhido no código. Como impor isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Negar na política do bucket quando `s3:signatureAge` passar de 600000",
+    "A condição compara a idade da assinatura, em milissegundos, e vale para todas as URLs."
+   ],
+   [
+    "Negar na política do bucket quando `aws:TokenIssueTime` for antigo",
+    "Avalia a emissão da credencial temporária, e não a idade de cada assinatura."
+   ],
+   [
+    "Criar uma regra de ciclo de vida que expire os objetos em 10 minutos",
+    "Ciclo de vida apaga objetos em dias e não controla assinaturas."
+   ],
+   [
+    "Reduzir a duração máxima da sessão dos papéis para 10 minutos",
+    "O mínimo de uma sessão é 15 minutos, e chaves de usuários não seriam afetadas."
+   ]
+  ],
+  "resolver": "O controle central, independente do código, fica na política do bucket, com a chave de condição feita para a idade da assinatura.",
+  "executar": [
+   "Adicione um `Deny` em `s3:*` com `NumericGreaterThan` e `s3:signatureAge` igual a `600000`.",
+   "Gere uma URL de uma hora com `aws s3 presign s3://BUCKET/arquivo --expires-in 3600`.",
+   "Use-a depois de 11 minutos e confirme o 403."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um portal distribui relatórios pelo CloudFront. Cada link deve servir a um único arquivo, valer só a partir de uma data futura e funcionar apenas na faixa de IP do cliente. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "URL assinada do CloudFront com política personalizada",
+    "A política personalizada aceita data de início, data de fim e faixa de endereços IP."
+   ],
+   [
+    "URL assinada do CloudFront com política predefinida (canned)",
+    "A política predefinida só define a data de expiração."
+   ],
+   [
+    "URL pré-assinada do S3 gerada na data de início do acesso",
+    "Não passa pelo CloudFront e não tem opção de data de início ou de IP na própria URL."
+   ],
+   [
+    "Lista de permissões por país nas configurações da distribuição",
+    "Restringe por país para toda a distribuição, e não por link ou por IP."
+   ]
+  ],
+  "resolver": "Um arquivo por link indica URL assinada; início futuro e IP exigem política personalizada.",
+  "executar": [
+   "Escreva a política com `DateGreaterThan`, `DateLessThan` e `IpAddress`.",
+   "Assine: `aws cloudfront sign --url URL --key-pair-id ID --private-key file://privada.pem --date-less-than DATA --date-greater-than DATA --ip-address FAIXA`.",
+   "Teste o link de uma rede fora da faixa."
+  ]
+ }
+]

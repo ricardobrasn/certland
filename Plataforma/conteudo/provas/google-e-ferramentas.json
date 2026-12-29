@@ -1,0 +1,650 @@
+[
+  {
+    "id": "cdl",
+    "codigo": "CDL",
+    "nome": "Cloud Digital Leader",
+    "fornecedor": "google",
+    "nivel": "Fundamentos",
+    "questoes": 55,
+    "minutos": 90,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial.",
+    "fonte": "https://cloud.google.com/learn/certification/cloud-digital-leader",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Transformação digital com o Google Cloud",
+        "peso": 18
+      },
+      {
+        "nome": "Exploração da transformação de dados com o Google Cloud",
+        "peso": 18
+      },
+      {
+        "nome": "Inovação com a inteligência artificial do Google Cloud",
+        "peso": 18
+      },
+      {
+        "nome": "Modernização de infraestrutura e aplicações com o Google Cloud",
+        "peso": 18
+      },
+      {
+        "nome": "Confiança e segurança com o Google Cloud",
+        "peso": 18
+      },
+      {
+        "nome": "Escalonamento com as operações do Google Cloud",
+        "peso": 10
+      }
+    ]
+  },
+  {
+    "id": "gail",
+    "codigo": "GAIL",
+    "nome": "Generative AI Leader",
+    "fornecedor": "google",
+    "nivel": "Fundamentos",
+    "questoes": 55,
+    "minutos": 90,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial.",
+    "fonte": "https://cloud.google.com/learn/certification/generative-ai-leader",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Fundamentos de IA generativa",
+        "peso": 30
+      },
+      {
+        "nome": "Ofertas de IA generativa do Google Cloud",
+        "peso": 35
+      },
+      {
+        "nome": "Técnicas para melhorar os resultados de modelos de IA generativa",
+        "peso": 20
+      },
+      {
+        "nome": "Estratégias de negócio para uma solução de IA generativa bem-sucedida",
+        "peso": 15
+      }
+    ]
+  },
+  {
+    "id": "ace",
+    "codigo": "ACE",
+    "nome": "Associate Cloud Engineer",
+    "fornecedor": "google",
+    "nivel": "Associado",
+    "questoes": 55,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial.",
+    "fonte": "https://cloud.google.com/learn/certification/cloud-engineer",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Configuração de um ambiente de solução em nuvem",
+        "peso": 20
+      },
+      {
+        "nome": "Planejamento e implementação de uma solução em nuvem",
+        "peso": 30
+      },
+      {
+        "nome": "Garantia da operação bem-sucedida de uma solução em nuvem",
+        "peso": 30
+      },
+      {
+        "nome": "Configuração de acesso e segurança",
+        "peso": 20
+      }
+    ]
+  },
+  {
+    "id": "adp",
+    "codigo": "ADP",
+    "nome": "Associate Data Practitioner",
+    "fornecedor": "google",
+    "nivel": "Associado",
+    "questoes": 55,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial.",
+    "fonte": "https://cloud.google.com/learn/certification/data-practitioner",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Preparação e ingestão de dados",
+        "peso": 30
+      },
+      {
+        "nome": "Análise e apresentação de dados",
+        "peso": 27
+      },
+      {
+        "nome": "Orquestração de pipelines de dados",
+        "peso": 18
+      },
+      {
+        "nome": "Gerenciamento de dados",
+        "peso": 25
+      }
+    ]
+  },
+  {
+    "id": "pca",
+    "codigo": "PCA",
+    "nome": "Professional Cloud Architect",
+    "fornecedor": "google",
+    "nivel": "Profissional",
+    "questoes": 55,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial. Pesos oficiais 25/17,5/17,5/15/12,5/12,5 arredondados para inteiros somando 100. A prova inclui 2 estudos de caso (20 a 30% das questões).",
+    "fonte": "https://cloud.google.com/learn/certification/cloud-architect",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Projeto e planejamento da arquitetura de uma solução em nuvem",
+        "peso": 25
+      },
+      {
+        "nome": "Gerenciamento e provisionamento da infraestrutura da solução",
+        "peso": 18
+      },
+      {
+        "nome": "Projeto voltado à segurança e conformidade",
+        "peso": 17
+      },
+      {
+        "nome": "Análise e otimização de processos técnicos e de negócios",
+        "peso": 15
+      },
+      {
+        "nome": "Gerenciamento da implementação",
+        "peso": 13
+      },
+      {
+        "nome": "Garantia da excelência da solução e das operações",
+        "peso": 12
+      }
+    ]
+  },
+  {
+    "id": "pde",
+    "codigo": "PDE",
+    "nome": "Professional Data Engineer",
+    "fornecedor": "google",
+    "nivel": "Profissional",
+    "questoes": 45,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 40 a 50 questões; usado o ponto médio (45). Pesos aproximados no guia oficial.",
+    "fonte": "https://cloud.google.com/learn/certification/data-engineer",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Projeto de sistemas de processamento de dados",
+        "peso": 22
+      },
+      {
+        "nome": "Ingestão e processamento dos dados",
+        "peso": 25
+      },
+      {
+        "nome": "Armazenamento dos dados",
+        "peso": 20
+      },
+      {
+        "nome": "Preparação e uso dos dados para análise",
+        "peso": 15
+      },
+      {
+        "nome": "Manutenção e automação de cargas de trabalho de dados",
+        "peso": 18
+      }
+    ]
+  },
+  {
+    "id": "pcdoe",
+    "codigo": "PCDOE",
+    "nome": "Professional Cloud DevOps Engineer",
+    "fornecedor": "google",
+    "nivel": "Profissional",
+    "questoes": 55,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial. Guia da nova versão, em vigor desde 23/11/2026 (em inglês).",
+    "fonte": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Estabelecimento da infraestrutura básica e da governança organizacional",
+        "peso": 18
+      },
+      {
+        "nome": "Criação, implementação e manutenção de pipelines de CI/CD com testes contínuos",
+        "peso": 30
+      },
+      {
+        "nome": "Aplicação de práticas de engenharia de confiabilidade de sites (SRE)",
+        "peso": 18
+      },
+      {
+        "nome": "Implementação de práticas de observabilidade e solução de problemas",
+        "peso": 22
+      },
+      {
+        "nome": "Otimização de desempenho e custo",
+        "peso": 12
+      }
+    ]
+  },
+  {
+    "id": "pcse",
+    "codigo": "PCSE",
+    "nome": "Professional Cloud Security Engineer",
+    "fornecedor": "google",
+    "nivel": "Profissional",
+    "questoes": 55,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial.",
+    "fonte": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Configuração de acesso",
+        "peso": 25
+      },
+      {
+        "nome": "Proteção das comunicações e estabelecimento de proteção de perímetro",
+        "peso": 22
+      },
+      {
+        "nome": "Garantia da proteção de dados",
+        "peso": 23
+      },
+      {
+        "nome": "Gerenciamento de operações",
+        "peso": 19
+      },
+      {
+        "nome": "Atendimento a requisitos de conformidade",
+        "peso": 11
+      }
+    ]
+  },
+  {
+    "id": "pcne",
+    "codigo": "PCNE",
+    "nome": "Professional Cloud Network Engineer",
+    "fornecedor": "google",
+    "nivel": "Profissional",
+    "questoes": 55,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial.",
+    "fonte": "https://cloud.google.com/learn/certification/cloud-network-engineer",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/042426_professional_cloud_network_engineer_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Projeto e planejamento de uma rede VPC do Google Cloud",
+        "peso": 21
+      },
+      {
+        "nome": "Implementação de uma rede VPC",
+        "peso": 20
+      },
+      {
+        "nome": "Configuração de serviços de rede gerenciados",
+        "peso": 16
+      },
+      {
+        "nome": "Configuração e implementação de interconectividade híbrida e multicloud",
+        "peso": 16
+      },
+      {
+        "nome": "Gerenciamento, monitoramento e solução de problemas das operações de rede",
+        "peso": 14
+      },
+      {
+        "nome": "Configuração, implementação e gerenciamento de uma solução de segurança de rede na nuvem",
+        "peso": 13
+      }
+    ]
+  },
+  {
+    "id": "pcd",
+    "codigo": "PCD",
+    "nome": "Professional Cloud Developer",
+    "fornecedor": "google",
+    "nivel": "Profissional",
+    "questoes": 55,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial.",
+    "fonte": "https://cloud.google.com/learn/certification/cloud-developer",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/professional_cloud_developer_exam_guide_english.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Projeto de aplicações nativas da nuvem escaláveis, seguras e confiáveis",
+        "peso": 32
+      },
+      {
+        "nome": "Criação e teste de aplicações",
+        "peso": 23
+      },
+      {
+        "nome": "Configuração de aplicações nativas da nuvem para implantação",
+        "peso": 24
+      },
+      {
+        "nome": "Integração de aplicações com os serviços do Google Cloud",
+        "peso": 21
+      }
+    ]
+  },
+  {
+    "id": "pmle",
+    "codigo": "PMLE",
+    "nome": "Professional Machine Learning Engineer",
+    "fornecedor": "google",
+    "nivel": "Profissional",
+    "questoes": 55,
+    "minutos": 120,
+    "corte": "não divulgado",
+    "questoes_nota": "O Google publica a faixa de 50 a 60 questões; usado o ponto médio (55). Pesos aproximados no guia oficial. Os pesos oficiais somam 101%; o último domínio foi ajustado de 13 para 12. Guia vigente a partir de 01/06/2026.",
+    "fonte": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+    "fonte_secundaria": "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Arquitetura de soluções de IA com pouco código (low-code)",
+        "peso": 13
+      },
+      {
+        "nome": "Colaboração entre equipes para gerenciar dados e modelos",
+        "peso": 16
+      },
+      {
+        "nome": "Escalonamento de protótipos para modelos de ML",
+        "peso": 21
+      },
+      {
+        "nome": "Disponibilização e escalonamento de modelos",
+        "peso": 20
+      },
+      {
+        "nome": "Automação e orquestração de pipelines de ML",
+        "peso": 18
+      },
+      {
+        "nome": "Monitoramento de soluções de IA",
+        "peso": 12
+      }
+    ]
+  },
+  {
+    "id": "tfa",
+    "codigo": "TA-004",
+    "nome": "Terraform Associate (004)",
+    "fornecedor": "hashicorp",
+    "nivel": "Associado",
+    "questoes": 57,
+    "minutos": 60,
+    "corte": "não divulgado",
+    "questoes_nota": "A HashiCorp não publica o número de questões nem os pesos: 57 é estimativa de fontes de terceiros e o peso foi dividido igualmente. Só a duração (1 hora) é oficial.",
+    "fonte": "https://developer.hashicorp.com/certifications/infrastructure-automation",
+    "fonte_secundaria": "https://open-exam-prep.com/study-guides/terraform-associate/introduction/exam-facts",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Infraestrutura como código (IaC) com Terraform",
+        "peso": 13
+      },
+      {
+        "nome": "Fundamentos do Terraform",
+        "peso": 13
+      },
+      {
+        "nome": "Fluxo de trabalho principal do Terraform",
+        "peso": 13
+      },
+      {
+        "nome": "Configuração do Terraform",
+        "peso": 13
+      },
+      {
+        "nome": "Módulos do Terraform",
+        "peso": 12
+      },
+      {
+        "nome": "Gerenciamento de estado do Terraform",
+        "peso": 12
+      },
+      {
+        "nome": "Manutenção de infraestrutura com Terraform",
+        "peso": 12
+      },
+      {
+        "nome": "HCP Terraform",
+        "peso": 12
+      }
+    ]
+  },
+  {
+    "id": "va",
+    "codigo": "VA-003",
+    "nome": "Vault Associate (003)",
+    "fornecedor": "hashicorp",
+    "nivel": "Associado",
+    "questoes": 57,
+    "minutos": 60,
+    "corte": "não divulgado",
+    "questoes_nota": "A HashiCorp não publica o número de questões nem os pesos: 57 é estimativa de fontes de terceiros e o peso foi dividido igualmente. Só a duração (1 hora) é oficial.",
+    "fonte": "https://developer.hashicorp.com/certifications/security-automation",
+    "fonte_secundaria": "https://developer.hashicorp.com/vault/tutorials/associate-cert-003/associate-review-003",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Métodos de autenticação",
+        "peso": 12
+      },
+      {
+        "nome": "Políticas do Vault",
+        "peso": 11
+      },
+      {
+        "nome": "Tokens do Vault",
+        "peso": 11
+      },
+      {
+        "nome": "Leases (concessões) do Vault",
+        "peso": 11
+      },
+      {
+        "nome": "Mecanismos de segredos",
+        "peso": 11
+      },
+      {
+        "nome": "Criptografia como serviço",
+        "peso": 11
+      },
+      {
+        "nome": "Fundamentos da arquitetura do Vault",
+        "peso": 11
+      },
+      {
+        "nome": "Arquitetura de implantação do Vault",
+        "peso": 11
+      },
+      {
+        "nome": "Arquitetura de gerenciamento de acesso",
+        "peso": 11
+      }
+    ]
+  },
+  {
+    "id": "kcna",
+    "codigo": "KCNA",
+    "nome": "Kubernetes and Cloud Native Associate",
+    "fornecedor": "cncf",
+    "nivel": "Associado",
+    "questoes": 60,
+    "minutos": 90,
+    "corte": "75%",
+    "questoes_nota": "Duração (90 min) e pesos são oficiais. O total de 60 questões não está na página da prova; vem de artigo no blog oficial da CNCF (2024). Nota de corte de 75% conforme o FAQ de provas de múltipla escolha da Linux Foundation.",
+    "fonte": "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/",
+    "fonte_secundaria": "https://www.cncf.io/blog/2024/10/23/how-to-ace-kcna-kubernetes-and-cloud-native-associate-exam/",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Fundamentos do Kubernetes",
+        "peso": 44
+      },
+      {
+        "nome": "Orquestração de contêineres",
+        "peso": 28
+      },
+      {
+        "nome": "Entrega de aplicações nativas da nuvem",
+        "peso": 16
+      },
+      {
+        "nome": "Arquitetura nativa da nuvem",
+        "peso": 12
+      }
+    ]
+  },
+  {
+    "id": "kcsa",
+    "codigo": "KCSA",
+    "nome": "Kubernetes and Cloud Native Security Associate",
+    "fornecedor": "cncf",
+    "nivel": "Associado",
+    "questoes": 60,
+    "minutos": 90,
+    "corte": "75%",
+    "questoes_nota": "Duração (90 min) e pesos são oficiais. O total de 60 questões não está na página da prova; vem de artigo no blog oficial da CNCF (2024). Nota de corte de 75% conforme o FAQ de provas de múltipla escolha da Linux Foundation.",
+    "fonte": "https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/",
+    "fonte_secundaria": "https://www.cncf.io/blog/2024/10/14/how-to-ace-the-kubernetes-and-cloud-native-security-associate-kcsa-exam/",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Visão geral da segurança nativa da nuvem",
+        "peso": 14
+      },
+      {
+        "nome": "Segurança dos componentes do cluster Kubernetes",
+        "peso": 22
+      },
+      {
+        "nome": "Fundamentos de segurança do Kubernetes",
+        "peso": 22
+      },
+      {
+        "nome": "Modelo de ameaças do Kubernetes",
+        "peso": 16
+      },
+      {
+        "nome": "Segurança da plataforma",
+        "peso": 16
+      },
+      {
+        "nome": "Conformidade e frameworks de segurança",
+        "peso": 10
+      }
+    ]
+  },
+  {
+    "id": "dbdea",
+    "codigo": "DEA",
+    "nome": "Databricks Certified Data Engineer Associate",
+    "fornecedor": "databricks",
+    "nivel": "Associado",
+    "questoes": 50,
+    "minutos": 90,
+    "corte": "não divulgado",
+    "questoes_nota": "45 questões pontuadas mais até 10 não pontuadas (45 a 55 no total); usado o ponto médio (50). Guia atualizado em 06/08/2026.",
+    "fonte": "https://www.databricks.com/learn/certification/data-engineer-associate",
+    "fonte_secundaria": "https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf",
+    "conferido": true,
+    "dominios": [
+      {
+        "nome": "Databricks Intelligence Platform (plataforma)",
+        "peso": 6
+      },
+      {
+        "nome": "Ingestão e carga de dados",
+        "peso": 21
+      },
+      {
+        "nome": "Transformação e modelagem de dados",
+        "peso": 22
+      },
+      {
+        "nome": "Trabalho com Lakeflow Jobs",
+        "peso": 16
+      },
+      {
+        "nome": "Implementação de CI/CD",
+        "peso": 10
+      },
+      {
+        "nome": "Solução de problemas, monitoramento e otimização",
+        "peso": 10
+      },
+      {
+        "nome": "Governança e segurança",
+        "peso": 15
+      }
+    ]
+  },
+  {
+    "id": "cof",
+    "codigo": "COF-C03",
+    "nome": "SnowPro Core Certification",
+    "fornecedor": "snowflake",
+    "nivel": "Associado",
+    "questoes": 100,
+    "minutos": 115,
+    "corte": "750/1000",
+    "questoes_nota": "A página oficial confirma a prova COF-C03, mas o guia exige formulário com dados pessoais. Questões, tempo, corte e pesos vêm de fontes de terceiros concordantes.",
+    "fonte": "https://learn.snowflake.com/en/certifications/snowpro-core-c03",
+    "fonte_secundaria": "https://github.com/jsaproject/snowflake-snowpro-core-cof-c03-study-guide",
+    "conferido": false,
+    "dominios": [
+      {
+        "nome": "Recursos e arquitetura do Snowflake AI Data Cloud",
+        "peso": 31
+      },
+      {
+        "nome": "Gerenciamento de conta e governança de dados",
+        "peso": 20
+      },
+      {
+        "nome": "Carga, descarga e conectividade de dados",
+        "peso": 18
+      },
+      {
+        "nome": "Otimização de desempenho, consultas e transformação",
+        "peso": 21
+      },
+      {
+        "nome": "Colaboração de dados",
+        "peso": 10
+      }
+    ]
+  }
+]

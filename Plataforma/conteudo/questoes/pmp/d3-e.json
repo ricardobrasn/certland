@@ -1,0 +1,900 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa em que toda decisão passa pela chefia vai receber um projeto com equipes ágeis autônomas. O que o gerente deve fazer antes de definir a forma de trabalho?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar a cultura da empresa e adaptar o grau de autonomia ao que ela suporta hoje",
+    "A cultura influencia o sucesso do método; a autonomia pode crescer por etapas."
+   ],
+   [
+    "Implantar a autonomia total no primeiro dia, para que a cultura mude com o exemplo",
+    "Ignora a cultura e tende a provocar bloqueios e retrocesso."
+   ],
+   [
+    "Manter todas as decisões na chefia e chamar as reuniões de cerimônias ágeis",
+    "Muda os nomes sem mudar a forma de trabalho."
+   ],
+   [
+    "Esperar que a empresa mude sua cultura para só então dar início ao projeto",
+    "Mudança cultural leva anos, e o projeto pode contribuir para ela."
+   ]
+  ],
+  "resolver": "Há um choque entre método e cultura. Avaliar primeiro permite escolher um caminho gradual e realista.",
+  "executar": [
+   "Observe como as decisões são tomadas e como os erros são tratados.",
+   "Escolha com a chefia duas ou três decisões para delegar já.",
+   "Amplie a autonomia conforme a confiança crescer."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Para avaliar a cultura de uma organização onde o projeto será implantado, que fontes revelam melhor como as pessoas realmente agem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Observação de como as reuniões chegam a decisões",
+    "Mostra o comportamento real diante de poder e divergência."
+   ],
+   [
+    "Conversas reservadas com pessoas de vários níveis",
+    "Trazem percepções que não aparecem nos documentos."
+   ],
+   [
+    "Leitura dos valores publicados no site institucional",
+    "Mostra a cultura declarada, que pode diferir da praticada."
+   ],
+   [
+    "Análise do organograma e da descrição dos cargos",
+    "Mostra a estrutura formal, não os comportamentos."
+   ],
+   [
+    "Consulta ao faturamento da empresa por região",
+    "É dado financeiro, sem relação com a cultura."
+   ]
+  ],
+  "resolver": "A palavra-chave é \"realmente\". Prefira fontes que mostram comportamento a documentos que mostram intenção.",
+  "executar": [
+   "Assista a duas reuniões de áreas diferentes.",
+   "Converse com cinco a oito pessoas de níveis distintos.",
+   "Compare o que viu com os valores declarados e ajuste o plano."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "No meio do projeto, a empresa é comprada por outra. A nova direção ainda não se pronunciou sobre os projetos em curso. O que o gerente deve fazer primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar como a compra pode afetar o projeto e levar opções ao patrocinador",
+    "Entender o impacto permite agir de modo informado e coordenado."
+   ],
+   [
+    "Suspender o trabalho até que a nova direção envie orientações formais",
+    "Parar sem decisão gera custo e pode ser desnecessário."
+   ],
+   [
+    "Continuar como se nada tivesse mudado, até receber uma ordem contrária",
+    "Ignora efeitos prováveis em objetivos, recursos e decisores."
+   ],
+   [
+    "Refazer o caso de negócio conforme a estratégia que se supõe ser a nova",
+    "Baseia uma mudança grande em suposições."
+   ]
+  ],
+  "resolver": "Mudança organizacional relevante pede avaliação de impacto antes de parar, ignorar ou refazer.",
+  "executar": [
+   "Liste objetivos, recursos, contratos e decisores que podem mudar.",
+   "Monte cenários com as ações necessárias em cada um.",
+   "Revise a análise quando a nova direção se manifestar."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um novo sistema será implantado na segunda-feira. Uma pesquisa mostra que os usuários sabem que a mudança virá e por quê, mas a maioria não quer participar, pois acredita que perderá autonomia. No modelo ADKAR, que etapa precisa de atenção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Desejo",
+    "As pessoas entendem a mudança, mas não querem apoiá-la."
+   ],
+   [
+    "Consciência",
+    "Elas já sabem o que vai mudar e o motivo."
+   ],
+   [
+    "Conhecimento",
+    "Saber como usar o sistema vem depois de querer usá-lo."
+   ],
+   [
+    "Reforço",
+    "Reforçar serve para sustentar uma mudança já adotada."
+   ]
+  ],
+  "resolver": "ADKAR: consciência, desejo, conhecimento, habilidade, reforço. A primeira está atendida; a barreira é a segunda.",
+  "executar": [
+   "Ouça quais decisões os usuários temem perder.",
+   "Mostre o que permanece com eles e ajuste o que for possível.",
+   "Envolva usuários respeitados na preparação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Três meses após a implantação, todos foram treinados e aprovados no teste, mas a metade ainda usa as planilhas antigas. Os gestores não comentam o assunto. Que ações sustentam a mudança? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Fazer com que os gestores usem e cobrem os dados do novo sistema",
+    "O exemplo e a cobrança da liderança reforçam a prática."
+   ],
+   [
+    "Combinar uma data para retirar as planilhas, com apoio na transição",
+    "Elimina o caminho antigo sem abandonar quem tem dificuldade."
+   ],
+   [
+    "Repetir para todos o mesmo treinamento já realizado e aprovado",
+    "O conhecimento foi comprovado; a barreira é outra."
+   ],
+   [
+    "Aguardar que o costume se forme sozinho ao longo dos meses",
+    "Três meses sem reforço já mostraram que isso não ocorre."
+   ],
+   [
+    "Declarar a mudança concluída, porque a implantação terminou",
+    "Entregar o sistema não é o mesmo que ter a mudança adotada."
+   ]
+  ],
+  "resolver": "As pessoas sabem usar, mas voltam ao hábito. Falta reforço: liderança visível e fim da alternativa antiga.",
+  "executar": [
+   "Peça que as reuniões usem somente relatórios do novo sistema.",
+   "Marque a data de retirada das planilhas.",
+   "Acompanhe o uso semanal por setor."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A área de atendimento receberá, no mesmo trimestre, um novo sistema, uma nova estrutura e uma nova sede. Seu projeto é o do sistema. Os supervisores relatam cansaço. O que o gerente deve propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Coordenar com os outros projetos a sequência e a carga de mudanças na área",
+    "A saturação vem do conjunto; é preciso tratá-la de forma conjunta."
+   ],
+   [
+    "Antecipar o sistema, para que a área se adapte a ele antes das outras",
+    "Decide isoladamente e pode aumentar a sobrecarga."
+   ],
+   [
+    "Intensificar a comunicação sobre os benefícios do novo sistema na área",
+    "Mais mensagens não reduzem a carga que causa o cansaço."
+   ],
+   [
+    "Manter a data, já que as outras mudanças pertencem a outros gerentes",
+    "A adoção do sistema será prejudicada pela saturação, seja de quem for."
+   ]
+  ],
+  "resolver": "O sinal é o acúmulo sobre as mesmas pessoas. A solução é olhar a carga total e combinar uma sequência.",
+  "executar": [
+   "Monte um calendário único das mudanças por área.",
+   "Identifique as semanas de maior carga.",
+   "Negocie com os outros gerentes e com a direção uma nova ordem."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um hospital vai trocar os prontuários de papel por digitais. O projeto precisa de apoio próximo e contínuo em 20 setores, mas a equipe tem apenas cinco pessoas. Qual estratégia ajuda mais a adoção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Formar em cada setor pessoas de referência, respeitadas pelos colegas",
+    "Agentes de mudança ampliam o alcance e têm a confiança local."
+   ],
+   [
+    "Enviar aos setores um manual completo e um número de telefone de apoio",
+    "Oferece informação, mas não o apoio próximo de que precisam."
+   ],
+   [
+    "Visitar um setor por mês com a equipe toda, até completar os 20 setores",
+    "Levaria 20 meses, com longos períodos sem apoio."
+   ],
+   [
+    "Pedir à direção uma norma que obrigue o uso a partir do primeiro dia",
+    "A obrigação não ensina nem apoia quem tem dificuldade."
+   ]
+  ],
+  "resolver": "Poucas pessoas e muitos setores: multiplique o apoio com agentes de mudança locais.",
+  "executar": [
+   "Escolha com cada chefia uma ou duas pessoas de referência.",
+   "Treine-as antes e reserve tempo na escala delas.",
+   "Reúna o grupo toda semana para trocar dificuldades."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A empresa passou da estrutura funcional para a matricial. Os integrantes do seu projeto agora respondem a dois chefes e recebem prioridades diferentes. Que ação reduz o impacto no projeto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Combinar com os gerentes funcionais a dedicação e a regra de prioridade",
+    "Trata o conflito na origem, entre os dois responsáveis."
+   ],
+   [
+    "Orientar os integrantes a atender sempre primeiro ao gerente do projeto",
+    "Coloca as pessoas no meio do conflito e desgasta os gerentes."
+   ],
+   [
+    "Deixar que cada integrante decida a cada dia qual chefe deve atender",
+    "Transfere a quem tem menos autoridade um conflito dos gestores."
+   ],
+   [
+    "Pedir que a empresa retorne à estrutura funcional até o fim do projeto",
+    "É desproporcional reverter a organização por causa de um projeto."
+   ]
+  ],
+  "resolver": "Na matriz, a autoridade é compartilhada. O acordo precisa ser feito entre os gestores, e não por cada integrante.",
+  "executar": [
+   "Reúna-se com cada gerente funcional.",
+   "Registre percentual de dedicação e quem decide em caso de conflito.",
+   "Reveja o acordo todo mês."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A direção anunciou uma nova estratégia: sair do varejo e focar clientes corporativos. Seu projeto, 60% concluído, melhora o aplicativo do varejo. O que recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rever com o patrocinador se o projeto ainda se justifica na nova estratégia",
+    "A mudança estratégica pode exigir ajuste, redução ou encerramento."
+   ],
+   [
+    "Concluir o projeto, já que mais da metade do trabalho planejado está pronta",
+    "O que foi gasto não justifica continuar sem valor futuro."
+   ],
+   [
+    "Encerrar o projeto hoje, já que o varejo deixou de ser um foco da empresa",
+    "A decisão cabe à governança e exige análise antes."
+   ],
+   [
+    "Trocar o público do aplicativo por conta própria e manter o resto do plano",
+    "Muda o objetivo do projeto sem aprovação."
+   ]
+  ],
+  "resolver": "Quando a estratégia muda, a pergunta é se o projeto ainda contribui para ela. Quem decide é a governança, com análise.",
+  "executar": [
+   "Identifique que partes do trabalho servem ao novo foco.",
+   "Compare os cenários de concluir, redirecionar e encerrar.",
+   "Leve a recomendação ao patrocinador."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Antes de lançar um novo processo em cinco unidades, o gerente quer saber quais delas estão preparadas para mudar. Que avaliação responde melhor a isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Análise de prontidão, com liderança, capacidade e disposição por unidade",
+    "Mostra onde é possível começar e onde é preciso preparar antes."
+   ],
+   [
+    "Análise de desempenho financeiro, com receita, custo e lucro por unidade",
+    "Uma unidade lucrativa pode não estar pronta para mudar."
+   ],
+   [
+    "Análise de satisfação dos clientes, com a nota média geral por unidade",
+    "Avalia o serviço atual, não a preparação interna."
+   ],
+   [
+    "Análise do histórico de projetos, com a quantidade concluída por unidade",
+    "A quantidade passada não indica a disposição atual."
+   ]
+  ],
+  "resolver": "\"Preparadas para mudar\" remete à prontidão: apoio da liderança, recursos, competências e disposição.",
+  "executar": [
+   "Aplique um questionário curto e entreviste as lideranças locais.",
+   "Classifique as unidades por prontidão.",
+   "Comece por uma preparada e use o tempo para preparar as demais."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O patrocinador do projeto saiu da empresa, e uma nova diretora assumiu a função. Ela não participou da aprovação e tem dúvidas sobre o valor do projeto. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reunir-se com ela para rever objetivos, benefícios e decisões e ouvir suas dúvidas",
+    "Reconstrói o patrocínio e revela ajustes necessários."
+   ],
+   [
+    "Enviar-lhe o termo de abertura assinado, para mostrar que o projeto já foi aprovado",
+    "Usa um documento como defesa e não trata das dúvidas dela."
+   ],
+   [
+    "Pedir orientação ao patrocinador anterior sempre que surgir uma decisão importante",
+    "Ele já não tem autoridade nem vínculo com a empresa."
+   ],
+   [
+    "Evitar levar problemas a ela nos primeiros meses, para preservar o apoio ao projeto",
+    "Omitir informação prejudica a confiança e as decisões."
+   ]
+  ],
+  "resolver": "Aprovação passada não garante patrocínio atual. É preciso construir o compromisso com a nova responsável.",
+  "executar": [
+   "Prepare um resumo de uma página: valor, situação, riscos e decisões próximas.",
+   "Pergunte que resultado seria sucesso para ela.",
+   "Atualize a governança com o nome e as preferências dela."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto de mudança de processo mede somente o número de pessoas treinadas. Quais indicadores mostram se a mudança foi adotada? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Percentual de casos concluídos pelo novo processo",
+    "Mostra o uso real da nova forma de trabalho."
+   ],
+   [
+    "Quantidade de retornos ao processo antigo por semana",
+    "Mostra onde a mudança não se sustentou."
+   ],
+   [
+    "Quantidade de comunicados enviados sobre a mudança",
+    "Mede o esforço de comunicação, não o comportamento."
+   ],
+   [
+    "Percentual da verba de treinamento que foi utilizado",
+    "Mede gasto, sem relação direta com o uso."
+   ],
+   [
+    "Quantidade de reuniões da equipe de gestão da mudança",
+    "Mede atividade da equipe, não a adoção pelos usuários."
+   ]
+  ],
+  "resolver": "Adoção é comportamento. Procure medidas do que as pessoas fazem depois da mudança, e não do que a equipe fez.",
+  "executar": [
+   "Escolha uma fonte automática de dados de uso.",
+   "Acompanhe por setor nas primeiras oito semanas.",
+   "Aja onde os retornos ao processo antigo se concentram."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Em uma organização, quem traz más notícias costuma ser criticado em público. Você percebe que a equipe só relata riscos depois que eles ocorrem. Que ação está ao seu alcance e trata melhor a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reagir bem aos relatos, agradecer e agir, protegendo quem trouxe o alerta",
+    "Cria no projeto um ambiente seguro, mesmo com uma cultura adversa."
+   ],
+   [
+    "Exigir, por norma escrita, que todos relatem os riscos em até 24 horas",
+    "A regra não elimina o medo que causa o silêncio."
+   ],
+   [
+    "Punir quem deixar de relatar um risco que mais tarde venha a ocorrer",
+    "Aumenta o medo, que já é a causa do problema."
+   ],
+   [
+    "Identificar os riscos sozinho, sem depender dos relatos da sua equipe",
+    "O gerente perde o conhecimento de quem executa o trabalho."
+   ]
+  ],
+  "resolver": "A cultura ensinou o silêncio. O gerente não muda a empresa inteira, mas pode mudar a reação dentro do projeto.",
+  "executar": [
+   "Agradeça em público o primeiro alerta que receber.",
+   "Mostre que ação resultou dele.",
+   "Combine com o patrocinador não expor quem relata."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A empresa congelou contratações por seis meses. Seu projeto contava com duas contratações no próximo mês. O que fazer primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar o efeito no plano e estudar alternativas, como remanejar ou reordenar o trabalho",
+    "A restrição é da organização; cabe ao gerente dimensionar o efeito e propor opções."
+   ],
+   [
+    "Contratar pessoas por meio de um fornecedor, sem avisar, para não atrasar o cronograma",
+    "Contorna a decisão da empresa sem transparência."
+   ],
+   [
+    "Distribuir o trabalho das duas vagas entre os atuais integrantes, em horas extras",
+    "Sobrecarrega a equipe por seis meses, sem analisar opções."
+   ],
+   [
+    "Informar que o projeto será atrasado em seis meses, tempo que durará o congelamento",
+    "O efeito real pode ser menor e precisa ser calculado."
+   ]
+  ],
+  "resolver": "Decisão organizacional com efeito no projeto: medir o impacto e propor alternativas antes de agir ou anunciar atraso.",
+  "executar": [
+   "Identifique que entregas dependem das duas vagas.",
+   "Consulte outras áreas sobre pessoas disponíveis.",
+   "Leve ao patrocinador as opções com prazo e custo."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O projeto entregará um novo processo de compras a uma área que trabalha com metas individuais por volume. O novo processo exige cooperação e pode reduzir o volume individual. Que barreira deve ser tratada antes da implantação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O sistema de metas, que premia um comportamento contrário ao novo processo",
+    "As pessoas tendem a agir conforme o que é medido e recompensado."
+   ],
+   [
+    "A falta de um manual do processo, com a descrição das telas e das etapas",
+    "O manual ajuda, mas não elimina o incentivo contrário."
+   ],
+   [
+    "O tamanho da área, que deveria ser reduzido antes de o processo mudar",
+    "O enunciado não indica excesso de pessoas."
+   ],
+   [
+    "A data da implantação, que deveria coincidir com o início do ano fiscal",
+    "Mudar a data não altera o conflito entre metas e processo."
+   ]
+  ],
+  "resolver": "Procure o que empurra as pessoas na direção oposta. Metas individuais incentivam justamente o que o processo quer mudar.",
+  "executar": [
+   "Mostre ao gestor da área e a recursos humanos o conflito.",
+   "Proponha uma meta de equipe ligada ao novo processo.",
+   "Combine uma regra de transição para o primeiro trimestre."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um gerente quer examinar de forma organizada os fatores externos que podem afetar um projeto de três anos: governo, economia, sociedade, tecnologia, leis e ambiente. Que ferramenta usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Análise PESTLE",
+    "Cobre exatamente essas seis categorias externas."
+   ],
+   [
+    "Matriz RACI",
+    "Distribui responsabilidades entre pessoas."
+   ],
+   [
+    "Diagrama de Ishikawa",
+    "Organiza as causas de um problema específico."
+   ],
+   [
+    "Análise de valor agregado",
+    "Mede o desempenho de prazo e custo do projeto."
+   ]
+  ],
+  "resolver": "As seis categorias citadas formam a sigla PESTLE: política, econômica, social, tecnológica, legal e ambiental.",
+  "executar": [
+   "Escreva um ou dois fatores por categoria.",
+   "Avalie o efeito provável no escopo ou no backlog.",
+   "Leve os mais relevantes ao registro de riscos e defina quando revisar."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto de lei em debate pode exigir um novo tipo de criptografia no seu produto. A votação é incerta e deve ocorrer em quatro meses. O que fazer agora? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Registrar o risco e acompanhar a tramitação",
+    "Mantém o projeto informado sobre um evento provável, mas incerto."
+   ],
+   [
+    "Estimar de forma preliminar o esforço de adaptação",
+    "Prepara a decisão sem gastar em algo que pode não ocorrer."
+   ],
+   [
+    "Implementar já a nova criptografia, para ficar à frente dos concorrentes",
+    "Investe antes da decisão, com regras que ainda podem mudar."
+   ],
+   [
+    "Ignorar o assunto até a publicação, já que o projeto ainda não é uma lei",
+    "Perde quatro meses de preparação para algo já visível."
+   ],
+   [
+    "Suspender o desenvolvimento do produto até que a votação seja concluída",
+    "Para o trabalho por causa de um evento incerto."
+   ]
+  ],
+  "resolver": "Mudança externa provável, mas não certa, pede monitoramento e preparação proporcional.",
+  "executar": [
+   "Nomeie quem acompanhará a tramitação.",
+   "Peça à equipe uma estimativa preliminar e as partes afetadas.",
+   "Defina o evento que dispara a implementação, como a aprovação do texto."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A norma técnica do setor foi alterada e publicada, com vigência em 90 dias. Seu produto é desenvolvido com backlog priorizado e será lançado em 120 dias. O que o gerente e o product owner devem fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar os itens afetados e priorizar a adequação para antes do lançamento",
+    "A norma já valerá no lançamento, portanto afeta o backlog atual."
+   ],
+   [
+    "Lançar conforme a norma antiga, já que o desenvolvimento começou antes dela",
+    "A data que importa é a do lançamento, posterior à vigência."
+   ],
+   [
+    "Antecipar o lançamento para antes dos 90 dias e deixar a adequação para depois",
+    "Adia a obrigação e o produto ficaria irregular logo em seguida."
+   ],
+   [
+    "Colocar a adequação no fim do backlog, pois ela não acrescenta novas funções",
+    "Sem a adequação, o produto não poderia ser oferecido regularmente."
+   ]
+  ],
+  "resolver": "Compare as datas: vigência em 90 dias e lançamento em 120. A exigência precisa estar atendida no lançamento.",
+  "executar": [
+   "Compare a norma nova com os itens existentes.",
+   "Crie os itens que faltam, com critérios de aceitação ligados à norma.",
+   "Reordene o backlog e comunique o que será adiado."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um concorrente lançou ontem uma função muito parecida com a principal novidade do seu produto, prevista para daqui a três meses. Qual é a melhor reação do product owner e do gerente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Analisar a reação dos clientes e rever prioridades conforme o que ainda diferencia",
+    "Usa a informação do mercado para manter o valor do produto."
+   ],
+   [
+    "Lançar imediatamente a função como está, para não perder espaço para o concorrente",
+    "Uma versão incompleta pode prejudicar a imagem do produto."
+   ],
+   [
+    "Manter o plano sem alteração, porque o backlog já foi aprovado pelo patrocinador",
+    "Ignora um fato que pode reduzir o valor do que está planejado."
+   ],
+   [
+    "Copiar as demais funções do concorrente, para que os dois produtos fiquem iguais",
+    "Seguir o outro elimina a diferenciação e desvia recursos."
+   ]
+  ],
+  "resolver": "Fato externo relevante: avaliar o impacto no valor e só então reordenar o backlog.",
+  "executar": [
+   "Converse com alguns clientes sobre a função concorrente.",
+   "Liste o que seu produto oferece de diferente.",
+   "Reordene o backlog e revise a meta da próxima versão."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto de 18 meses fez uma boa análise do ambiente externo no início. No décimo mês, a equipe descobriu que uma taxa de importação tinha mudado meio ano antes. Que prática corrige a falha?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rever o ambiente externo em intervalos definidos, com responsável por tema",
+    "O ambiente muda ao longo do projeto; a análise única envelhece."
+   ],
+   [
+    "Fazer uma análise inicial mais longa, com previsão para os 18 meses do projeto",
+    "Nenhuma análise inicial prevê todas as mudanças futuras."
+   ],
+   [
+    "Contratar uma consultoria no encerramento, para avaliar o que mudou no período",
+    "Chega tarde para que o projeto possa reagir."
+   ],
+   [
+    "Comprar todos os materiais no início, para que as taxas não afetem o projeto",
+    "Trata um só fator, com alto custo, e não a falta de vigilância."
+   ]
+  ],
+  "resolver": "A análise foi boa, mas única. O que faltou foi continuidade.",
+  "executar": [
+   "Escolha os fatores externos que mais afetam o projeto.",
+   "Dê a cada um responsável, fonte e frequência.",
+   "Inclua cinco minutos sobre eles na reunião mensal."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O gerente quer montar uma rotina para perceber cedo mudanças externas que afetem um projeto na área de energia. Que fontes atendem a esse objetivo? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Consultas públicas e boletins do órgão regulador do setor",
+    "Mostram regras em preparação, antes de entrarem em vigor."
+   ],
+   [
+    "Conversas periódicas com fornecedores e associações do setor",
+    "Trazem sinais de preço, oferta e tecnologia."
+   ],
+   [
+    "Relatórios de horas trabalhadas pelos integrantes da equipe",
+    "São dados internos do projeto."
+   ],
+   [
+    "Registro de defeitos encontrados nos testes do equipamento",
+    "Trata da qualidade interna do produto."
+   ],
+   [
+    "Pesquisa de clima realizada com os funcionários da empresa",
+    "Avalia o ambiente interno da organização."
+   ]
+  ],
+  "resolver": "O filtro é \"externas\" e \"cedo\". Regulador e setor antecipam mudanças; as demais fontes olham para dentro.",
+  "executar": [
+   "Assine os boletins do regulador e das associações.",
+   "Marque uma conversa bimestral com os principais fornecedores.",
+   "Registre os sinais e decida quais merecem análise."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Sanções internacionais recentes proibiram negócios com o país do fornecedor do seu principal equipamento, que ainda não foi embarcado. O contrato está assinado. Qual é a primeira ação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Consultar jurídico e compras sobre o que é permitido e avaliar outros fornecedores",
+    "Define os limites legais e abre uma alternativa de fornecimento."
+   ],
+   [
+    "Pedir ao fornecedor que embarque por um terceiro país, para que a entrega aconteça",
+    "Contornar sanções pode ser ilegal."
+   ],
+   [
+    "Manter o pedido, já que o contrato foi assinado antes da publicação das sanções",
+    "A data do contrato pode não autorizar a transação."
+   ],
+   [
+    "Cancelar o projeto, já que o equipamento principal não poderá mais ser entregue",
+    "Ainda não se avaliou nenhuma alternativa."
+   ]
+  ],
+  "resolver": "Evento geopolítico com efeito legal imediato: primeiro o que é permitido, depois a alternativa.",
+  "executar": [
+   "Suspenda pagamentos e embarques até a orientação jurídica.",
+   "Levante fornecedores equivalentes em outros países.",
+   "Atualize prazo, custo e riscos e informe o patrocinador."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A equipe identificou quatro mudanças externas no mesmo mês e não consegue analisar todas ao mesmo tempo. Quais critérios definem melhor a ordem da análise? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O tamanho do efeito sobre os objetivos e o escopo",
+    "As de maior efeito merecem atenção antes."
+   ],
+   [
+    "O tempo disponível até que a mudança passe a valer",
+    "As mais próximas deixam menos margem para reagir."
+   ],
+   [
+    "O destaque que cada mudança recebeu nos jornais",
+    "Repercussão não equivale a impacto no projeto."
+   ],
+   [
+    "A facilidade de explicar cada mudança ao cliente",
+    "Ajuda na comunicação, mas não mostra a importância."
+   ],
+   [
+    "A ordem em que cada mudança foi citada na reunião",
+    "É casual e não indica prioridade."
+   ]
+  ],
+  "resolver": "Assim como nos riscos, a prioridade vem do impacto e da urgência.",
+  "executar": [
+   "Dê a cada mudança uma nota de impacto e uma data de vigência.",
+   "Analise primeiro as de maior nota e menor prazo.",
+   "Atualize o escopo ou o backlog conforme o resultado."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O fabricante anunciou que encerrará em dez meses o suporte da plataforma em que seu sistema está sendo construído. O lançamento será em seis meses, e o sistema deve operar por cinco anos. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Comparar já o custo de migrar antes do lançamento com o de migrar depois",
+    "O suporte acaba quatro meses após o lançamento; a decisão não pode esperar."
+   ],
+   [
+    "Lançar na plataforma atual e deixar que a operação trate do fim do suporte",
+    "Transfere um problema conhecido sem análise nem decisão."
+   ],
+   [
+    "Continuar sem alteração, já que o suporte cobre todo o período do projeto",
+    "Considera só o projeto e ignora os cinco anos de operação."
+   ],
+   [
+    "Recomeçar imediatamente em outra plataforma, descartando o que está pronto",
+    "É uma decisão cara tomada sem comparar alternativas."
+   ]
+  ],
+  "resolver": "Compare três prazos: lançamento em 6 meses, suporte até 10 e operação de 60. A mudança tecnológica exige decisão agora.",
+  "executar": [
+   "Peça ao fabricante as opções de extensão e de migração.",
+   "Estime custo e risco de migrar antes e depois.",
+   "Leve a recomendação ao patrocinador, com a operação presente."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O governo criou um incentivo fiscal para construções com energia solar, válido para obras aprovadas até dezembro. Seu projeto de prédio não prevê painéis. Como reagir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar o ganho e o efeito no projeto e propor a mudança, se for vantajosa",
+    "Mudanças externas também trazem oportunidades, que precisam de análise."
+   ],
+   [
+    "Incluir os painéis no projeto de imediato, para garantir o prazo do incentivo",
+    "Altera o escopo sem análise nem aprovação."
+   ],
+   [
+    "Desconsiderar o incentivo, já que o escopo do prédio está aprovado",
+    "Perde um possível ganho sem sequer avaliá-lo."
+   ],
+   [
+    "Registrar o incentivo como lição aprendida, para os próximos prédios",
+    "O prazo se encerra em dezembro, e o ganho pode ser deste projeto."
+   ]
+  ],
+  "resolver": "Vigiar o ambiente externo não serve só para ameaças. Avalie a oportunidade dentro do prazo e siga o controle de mudanças.",
+  "executar": [
+   "Confirme as condições do incentivo com a área fiscal.",
+   "Calcule custo, prazo e ganho dos painéis.",
+   "Submeta a proposta a tempo da aprovação até dezembro."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma análise SWOT de um projeto de comércio eletrônico contém quatro itens. Qual deles está no quadrante correto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ameaça: um novo imposto sobre entregas em discussão",
+    "É fator externo e desfavorável, como pede o quadrante."
+   ],
+   [
+    "Oportunidade: a equipe experiente em meios de pagamento",
+    "É interno e favorável, portanto força."
+   ],
+   [
+    "Fraqueza: a chegada de um concorrente estrangeiro",
+    "É externo e desfavorável, portanto ameaça."
+   ],
+   [
+    "Força: o crescimento do hábito de comprar pelo celular",
+    "É externo e favorável, portanto oportunidade."
+   ]
+  ],
+  "resolver": "Forças e fraquezas são internas; oportunidades e ameaças vêm de fora. Pergunte primeiro se o fator é interno ou externo.",
+  "executar": [
+   "Classifique cada fator como interno ou externo.",
+   "Depois, como favorável ou desfavorável.",
+   "Transforme os fatores externos em itens do registro de riscos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um projeto depende de um financiamento com juros variáveis. O banco central sinalizou altas seguidas. O caso de negócio foi feito com a taxa antiga. Que análise ajuda o comitê a decidir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cenários de retorno com taxas diferentes e o ponto em que o projeto deixa de compensar",
+    "Mostra a sensibilidade do valor à mudança econômica."
+   ],
+   [
+    "Um relatório do valor agregado até o momento, com os desvios de prazo e de custo",
+    "Mede a execução, não o efeito dos juros no retorno."
+   ],
+   [
+    "Uma previsão única, com a taxa mais alta que já foi registrada no país até hoje",
+    "Um só cenário extremo não mostra a faixa provável."
+   ],
+   [
+    "Uma comparação com os juros que foram pagos nos projetos concluídos na década",
+    "O passado não mostra o efeito da alta sobre este retorno."
+   ]
+  ],
+  "resolver": "A variável externa é incerta. Cenários com ponto de equilíbrio mostram até onde o projeto suporta a alta.",
+  "executar": [
+   "Recalcule o retorno com três taxas possíveis.",
+   "Encontre a taxa em que o retorno se anula.",
+   "Defina com o comitê um limite que provoque nova decisão."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um novo hábito de consumo surgiu rapidamente, e o contrato preditivo de um cliente prevê uma loja física com 40 caixas. Dados do setor mostram que metade dos compradores já prefere autoatendimento. O escopo ainda não foi construído. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Apresentar os dados ao cliente e propor avaliar uma mudança formal no escopo",
+    "Dá ao cliente a chance de ajustar antes da construção, pela via do contrato."
+   ],
+   [
+    "Construir os 40 caixas, já que o contrato define com clareza o que será entregue",
+    "Cumpre o texto, mas omite uma informação relevante ao valor."
+   ],
+   [
+    "Reduzir para 20 caixas e avisar o cliente na próxima entrega prevista no contrato",
+    "Altera o escopo contratado sem autorização."
+   ],
+   [
+    "Esperar a loja abrir e medir a preferência, para propor a mudança em uma reforma",
+    "Mudar depois de construir custa muito mais."
+   ]
+  ],
+  "resolver": "A mudança externa afeta o valor do escopo, e ainda há tempo. Informe e use o controle de mudanças do contrato.",
+  "executar": [
+   "Reúna os dados e a fonte em uma página.",
+   "Estime o efeito em custo e prazo de duas ou três combinações.",
+   "Encaminhe a proposta pelo processo contratual de mudanças."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Durante a revisão mensal do ambiente externo, a equipe conclui que uma nova regra de rotulagem não afeta o projeto, porque o produto é vendido só a empresas. O que fazer com essa conclusão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Registrá-la com o motivo e definir o que levaria a uma reavaliação",
+    "Se o produto passar a ser vendido ao consumidor, a conclusão muda."
+   ],
+   [
+    "Descartá-la, já que a regra não gera nenhum trabalho para a equipe",
+    "Sem registro, a análise se perde e pode ser refeita ou esquecida."
+   ],
+   [
+    "Adequar o produto mesmo assim, para o caso de a regra mudar depois",
+    "Gasta com uma exigência que não se aplica."
+   ],
+   [
+    "Encerrar as revisões mensais, porque o risco regulatório foi eliminado",
+    "Uma regra sem efeito não elimina futuras mudanças externas."
+   ]
+  ],
+  "resolver": "A conclusão depende de uma premissa: venda só a empresas. Registre-a e vigie a premissa.",
+  "executar": [
+   "Anote a regra, a conclusão, a premissa e a data.",
+   "Defina o gatilho, como a entrada no varejo.",
+   "Mantenha a revisão no calendário mensal."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Seu comitê reconhece que as respostas a mudanças de mercado chegam tarde: a informação existe nas áreas de vendas e jurídico, mas o projeto não a recebe. Quais medidas resolvem isso? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Combinar com vendas e jurídico um aviso rápido com critérios claros",
+    "Cria o canal que falta entre quem sabe e quem precisa agir."
+   ],
+   [
+    "Reservar um momento fixo na revisão do backlog para sinais externos",
+    "Garante que a informação recebida se transforme em decisão."
+   ],
+   [
+    "Pedir ao comitê que decida sobre o mercado sem ouvir o projeto",
+    "Afasta ainda mais o projeto da informação e da resposta."
+   ],
+   [
+    "Ampliar a reserva de contingência para absorver as surpresas",
+    "Paga o efeito do atraso em vez de eliminar sua causa."
+   ],
+   [
+    "Fixar o escopo até o lançamento para evitar novas alterações",
+    "Impede a resposta em vez de torná-la mais rápida."
+   ]
+  ],
+  "resolver": "A informação existe, mas não circula. É preciso um canal para recebê-la e um momento para usá-la.",
+  "executar": [
+   "Defina que tipos de sinal merecem aviso imediato.",
+   "Convide vendas e jurídico para a revisão do backlog uma vez por mês.",
+   "Meça o tempo entre o sinal e a decisão."
+  ]
+ }
+]

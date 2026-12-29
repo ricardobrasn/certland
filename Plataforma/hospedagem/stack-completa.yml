@@ -1,0 +1,59 @@
+# Certland + Caddy (HTTPS automático). Use quando NADA mais ocupa as portas 80 e 443 do servidor.
+services:
+  certland:
+    image: certland:${VERSAO:-1}
+    pull_policy: never          # a imagem é criada no próprio Portainer, não vem da internet
+    container_name: certland
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      URL_PUBLICA: https://${DOMINIO:?Informe o DOMINIO}
+      IP_CABECALHO: ${IP_CABECALHO:-x-forwarded-for}
+      INDEXAR: ${INDEXAR:-nao}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      RESPONSAVEL: ${RESPONSAVEL:-}
+      CONTATO: ${CONTATO:-}
+    volumes:
+      - dados:/dados
+    networks:
+      - interna
+
+  caddy:
+    image: caddy:2.11.9
+    container_name: certland-https
+    restart: unless-stopped
+    command: ["caddy", "reverse-proxy", "--from", "${DOMINIO:?Informe o DOMINIO}", "--to", "certland:8770"]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - certificados:/data
+    networks:
+      - interna
+    depends_on:
+      - certland
+
+networks:
+  interna:
+
+volumes:
+  dados:
+    name: certland_dados
+  certificados:
+    name: certland_certificados

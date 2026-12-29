@@ -1,0 +1,889 @@
+[
+  {
+    "dominio": 6,
+    "enunciado": "Uma administradora abre a página Network Operations do VCF Operations 9.0 e vê inventário, alertas e a saúde do NSX, mas os painéis de aplicações com fluxos e de resumo de tráfego não trazem dados. O que falta no ambiente?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Implantar o appliance do VCF Operations for networks",
+        "Sem esse appliance, a página fica restrita a inventário, alertas e saúde do NSX; a análise de fluxos vem dele."
+      ],
+      [
+        "Implantar o appliance do VCF Operations for logs",
+        "Esse appliance guarda e pesquisa eventos de log; os fluxos de rede não vêm dele."
+      ],
+      [
+        "Adicionar outro nó de dados ao cluster do VCF Operations",
+        "Um nó de dados amplia a capacidade de análise, mas não cria uma fonte de fluxos."
+      ],
+      [
+        "Converter o cluster para o modelo de disponibilidade contínua",
+        "Isso protege o cluster contra a perda de um local e não acrescenta dados de tráfego."
+      ]
+    ],
+    "resolver": "Inventário e saúde do NSX aparecem sem componentes extras. Fluxos e resumo de tráfego dependem do VCF Operations for networks.",
+    "executar": [
+      "Abra `Infrastructure Operations > Network Operations`",
+      "Clique em `Install Operations Network Appliance` e conclua a implantação",
+      "Cadastre vCenter e NSX como fontes de dados e volte à página para ver o tráfego das últimas 24 horas"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma equipe de segurança precisa descobrir quais VMs conversam entre si, com base no tráfego real, e receber sugestões de regras para planejar a microssegmentação. Qual componente atende a esse caso de uso?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "VCF Operations for networks",
+        "Ele analisa os fluxos, agrupa as cargas em segmentos e recomenda regras de firewall a partir do tráfego visto."
+      ],
+      [
+        "VCF Operations for logs",
+        "Ele centraliza e pesquisa mensagens de log, sem montar um plano de microssegmentação por fluxos."
+      ],
+      [
+        "VCF Operations HCX",
+        "Seu foco é mobilidade de cargas e extensão de redes entre ambientes."
+      ],
+      [
+        "VCF Operations orchestrator",
+        "Ele executa workflows de automação e não faz análise de fluxos."
+      ]
+    ],
+    "resolver": "As pistas são `tráfego real` e `sugestões de regras`: planejamento de segurança por fluxos é papel do VCF Operations for networks.",
+    "executar": [
+      "No VCF Operations for networks, abra `Plan & Assess > Security Planning`",
+      "Escolha o escopo, por exemplo uma aplicação",
+      "Clique em um segmento do diagrama e abra `Recommended Firewall Rules`"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Depois de uma falha intermitente, o time quer pesquisar em um só lugar as mensagens geradas por vCenter, ESX e NSX no mesmo intervalo e comparar a quantidade de erros com a de outro período. Qual recurso usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "VCF Operations for logs, integrado ao VCF Operations",
+        "Ele centraliza os logs dos componentes, e a página Analyze permite pesquisar e comparar períodos."
+      ],
+      [
+        "VCF Operations for networks, com a coleta de fluxos ativa",
+        "Fluxos mostram origem, destino e volume de tráfego, e não as mensagens geradas pelos componentes."
+      ],
+      [
+        "Um super metric que some os erros de todos os objetos",
+        "Um super metric combina métricas ou propriedades numéricas; não pesquisa o texto das mensagens."
+      ],
+      [
+        "Um relatório agendado com as visões de capacidade",
+        "O relatório é um retrato de visões e dashboards, sem busca livre em eventos de log."
+      ]
+    ],
+    "resolver": "Pesquisar mensagens de vários componentes por intervalo é o caso de uso clássico de logs centralizados.",
+    "executar": [
+      "Confirme em `Fleet Management > Lifecycle` que o componente operations-logs está implantado",
+      "Abra `Infrastructure Operations > Analyze` e filtre pelo intervalo da falha",
+      "Compare o resultado com o de um período normal"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um arquiteto compara os complementos de observabilidade do VCF 9.0. Quais dois objetivos justificam o VCF Operations for networks, e não o VCF Operations for logs? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Descobrir aplicações e suas camadas a partir dos fluxos",
+        "A descoberta de aplicações por fluxos é recurso do VCF Operations for networks."
+      ],
+      [
+        "Ver o caminho de rede entre duas máquinas virtuais",
+        "A visibilidade de caminho entre VMs faz parte da análise de rede desse componente."
+      ],
+      [
+        "Extrair campos de mensagens geradas pelos hosts ESX",
+        "Extração de campos em mensagens é análise de log, tarefa do VCF Operations for logs."
+      ],
+      [
+        "Consultar as tentativas de login que falharam no vCenter",
+        "Os dados de autenticação da área de segurança dependem da integração com o VCF Operations for logs."
+      ],
+      [
+        "Criar alertas disparados por uma consulta de eventos",
+        "Alertas baseados em log usam sintomas de log, que vêm da integração com o VCF Operations for logs."
+      ]
+    ],
+    "resolver": "Separe pelo tipo de dado: fluxos e caminhos são rede; mensagens, logins e consultas de eventos são log.",
+    "executar": [
+      "No VCF Operations for networks, abra a descoberta de aplicações e escolha `Flows`",
+      "Pesquise o caminho entre duas VMs para ver os saltos físicos e virtuais",
+      "Para mensagens e eventos, use `Infrastructure Operations > Analyze` no VCF Operations"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Na implantação de uma nova frota VCF 9.0, a equipe escolhe o modelo High Availability para o VCF Operations. Quais funções compõem o cluster de análise inicial?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um nó primário, um nó réplica e um nó de dados",
+        "O modelo de alta disponibilidade nasce com três nós, cada um com uma dessas funções."
+      ],
+      [
+        "Um nó primário, um nó réplica e um nó witness",
+        "O witness só existe em clusters com disponibilidade contínua, em um terceiro domínio de falha."
+      ],
+      [
+        "Um nó primário e dois nós worker com um VIP",
+        "Primário com workers e VIP de cluster descreve o modelo do VCF Operations for logs."
+      ],
+      [
+        "Dois nós primários e um nó coletor remoto",
+        "O cluster tem um só primário, e o coletor é um appliance à parte, fora do cluster de análise."
+      ]
+    ],
+    "resolver": "Alta disponibilidade no VCF Operations significa primário, réplica e dados. Witness é sinal de disponibilidade contínua.",
+    "executar": [
+      "Abra `Administration > Control Panel > Cluster Management`",
+      "Confira a coluna `Cluster Role` de cada nó",
+      "Verifique se o campo `High Availability` aparece como ativado"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um laboratório usa o VCF Operations no modelo Simple. O host ESX que executa o nó falha. O que acontece com o serviço de monitoramento?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Fica interrompido até o vSphere HA reiniciar o nó em outro host",
+        "O modelo de nó único não tem redundância de aplicação e depende do vSphere HA para voltar."
+      ],
+      [
+        "Continua no nó réplica, que assume a função de nó primário",
+        "O modelo Simple não tem réplica; ela existe a partir do modelo de alta disponibilidade."
+      ],
+      [
+        "Continua no coletor, que guarda os dados e serve a interface",
+        "O coletor reúne e envia dados, mas não hospeda a interface nem a análise do cluster."
+      ],
+      [
+        "Fica interrompido até que o nó seja restaurado de um backup",
+        "O backup serve para perda do nó; numa falha de host, o vSphere HA reinicia a mesma VM."
+      ]
+    ],
+    "resolver": "Nó único quer dizer sem redundância na aplicação: a recuperação vem da plataforma, pelo vSphere HA, com uma parada no intervalo.",
+    "executar": [
+      "Confirme que o cluster de gerenciamento tem vSphere HA ativo",
+      "Em `Cluster Management`, veja se há apenas um nó",
+      "Se a parada não for aceitável, planeje expandir para o modelo de três nós"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa precisa que o VCF Operations continue ativo mesmo com a perda de um datacenter inteiro. Além dos nós espalhados entre dois locais, o que o desenho de Continuous Availability exige?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um nó witness em um terceiro domínio de falha",
+        "O witness, em um terceiro local, define qual domínio de falha segue ativo se a comunicação entre eles cair."
+      ],
+      [
+        "Um segundo nó primário ativo no outro datacenter",
+        "Só há um primário; no outro domínio fica o par dele, que é o nó réplica."
+      ],
+      [
+        "Um nó de dados sem par em um terceiro datacenter",
+        "Na disponibilidade contínua os nós de análise trabalham em pares, distribuídos em dois domínios."
+      ],
+      [
+        "Um balanceador externo instalado em cada datacenter",
+        "O balanceador externo é opcional e trata do acesso à interface, sem decidir qual domínio sobrevive."
+      ]
+    ],
+    "resolver": "Dois domínios de falha com nós em pares, mais um árbitro fora de ambos: esse árbitro é o witness, que não guarda dados de monitoramento.",
+    "executar": [
+      "Implante o OVA do VCF Operations e escolha a configuração `Witness` no terceiro local",
+      "No console de administração, adicione o witness ao cluster",
+      "Associe os pares de nós aos dois domínios de falha e ative a CA"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um cluster do VCF Operations foi implantado no modelo High Availability e agora será convertido para Continuous Availability. Qual ação faz parte dessa conversão?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Desativar a alta disponibilidade no console de administração",
+        "Em um cluster que nasceu com HA, é preciso desativá-la antes de montar os pares e ativar a CA."
+      ],
+      [
+        "Reexecutar o VCF Installer e escolher o modelo de CA",
+        "O VCF Installer oferece apenas os modos Simple e High Availability na implantação inicial."
+      ],
+      [
+        "Remover o nó primário e promover o witness em seu lugar",
+        "O witness não coleta nem armazena dados de monitoramento e não pode virar nó primário."
+      ],
+      [
+        "Trocar os nós de dados por nós worker com VIP integrado",
+        "Nós worker e VIP integrado pertencem ao VCF Operations for logs, e não a este cluster."
+      ]
+    ],
+    "resolver": "HA e CA são modos distintos do mesmo cluster. Para passar de um ao outro, a HA sai de cena e os nós são reorganizados em pares.",
+    "executar": [
+      "Implante e adicione o nó witness ao cluster",
+      "No console de administração, desative a alta disponibilidade",
+      "Acrescente os nós necessários para formar pares e ative a disponibilidade contínua"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um cluster do VCF Operations já opera com um nó primário e vários nós de dados, todos perto da capacidade. A equipe quer ativar a alta disponibilidade (HA). Quais dois efeitos precisam entrar no planejamento? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Os dados passam a ser guardados em dobro no cluster",
+        "Com HA, cada dado tem uma cópia em outro nó, o que reduz a capacidade útil e pede redimensionamento."
+      ],
+      [
+        "Um nó passa a atuar como réplica do nó primário",
+        "A réplica mantém uma cópia do primário e assume a função dele em caso de falha."
+      ],
+      [
+        "O cluster passa a tolerar a perda de um datacenter inteiro",
+        "Isso é papel do Continuous Availability, que usa dois domínios de falha e um witness."
+      ],
+      [
+        "As cópias de segurança do cluster deixam de ser necessárias",
+        "HA protege contra a falha de um nó, e não contra corrupção, exclusão ou perda de todo o cluster."
+      ],
+      [
+        "Os coletores remotos assumem o papel de nós de dados",
+        "Coletores só recolhem e encaminham dados; não guardam dados nem substituem nós de análise."
+      ]
+    ],
+    "resolver": "HA protege contra a perda de um nó guardando cópias, e cópia custa capacidade. Um cluster já cheio precisa crescer antes.",
+    "executar": [
+      "Confira o uso atual de recursos de cada nó do cluster",
+      "Recalcule o tamanho com a ferramenta oficial de dimensionamento, com HA marcada",
+      "Acrescente os nós que faltarem e só depois ative a HA na administração do cluster",
+      "Use regra de antiafinidade do DRS para manter os nós em hosts diferentes"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um datacenter remoto usa um único cloud proxy para coletar dados. Quando ele cai, a coleta para. A equipe quer que outro proxy assuma automaticamente, sem mexer nas contas de nuvem a cada falha. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar um collector group com dois proxies e associar as contas a ele",
+        "Contas associadas ao grupo podem usar qualquer coletor dele, e a falha de um dispara a redistribuição automática."
+      ],
+      [
+        "Adicionar um nó réplica ao cluster e apontar as contas para ele",
+        "A réplica protege os dados do cluster de análise; ela não substitui um coletor no local remoto."
+      ],
+      [
+        "Dobrar a CPU e a memória do cloud proxy atual e reiniciá-lo",
+        "Mais recursos aumentam a escala, mas o proxy continua sendo um ponto único de falha."
+      ],
+      [
+        "Cadastrar cada vCenter duas vezes, uma vez em cada cloud proxy",
+        "Contas duplicadas não formam failover; o recurso previsto para isso é o grupo de coletores."
+      ]
+    ],
+    "resolver": "Failover de coleta é função do collector group: a conta aponta para o grupo, e não para um proxy específico.",
+    "executar": [
+      "Implante o segundo proxy em `Administration > Cloud Proxies`",
+      "Na aba `Collector Groups`, crie o grupo com os dois proxies",
+      "Edite as contas de nuvem e selecione o grupo como coletor"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um site remoto precisa, além de métricas, encaminhar logs ao cluster de logs e enviar pacotes de suporte pelo Log Assist. Qual tipo de cloud proxy deve ser implantado ali?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Unified cloud proxy",
+        "É o tipo indicado quando o proxy também fará coleta de logs ou Log Assist."
+      ],
+      [
+        "Classic cloud proxy",
+        "Ele é voltado à coleta de dados de monitoramento de datacenters remotos."
+      ],
+      [
+        "Witness node",
+        "O witness participa da arbitragem da disponibilidade contínua e não coleta dados."
+      ],
+      [
+        "Data node",
+        "Ele armazena e analisa dados no cluster, sem ser o coletor do site remoto."
+      ]
+    ],
+    "resolver": "O requisito extra é log e Log Assist. Isso pede o proxy unificado, que exige mais CPU e memória do que o clássico.",
+    "executar": [
+      "Em `Administration > Cloud Proxies`, clique em `Add` e baixe o proxy unificado",
+      "Dimensione conforme a quantidade de VMs do site",
+      "Em `Infrastructure Operations > Configurations > Log Collection`, ative a coleta"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um analista precisa de duas informações sobre os hosts: a versão do ESX instalada e o percentual de uso de CPU a cada coleta. Como o VCF Operations classifica esses dados?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A versão é uma propriedade, e o uso de CPU é uma métrica",
+        "Propriedades guardam valores de configuração estáveis; métricas medem desempenho ao longo do tempo."
+      ],
+      [
+        "A versão é uma métrica, e o uso de CPU é uma propriedade",
+        "Está invertido: o uso de CPU varia a cada coleta e a versão quase nunca muda."
+      ],
+      [
+        "Os dois são métricas, porque pertencem ao mesmo objeto",
+        "O objeto pode ter os dois tipos; o que define o tipo é a natureza do dado."
+      ],
+      [
+        "Os dois são propriedades, porque vêm do mesmo adaptador",
+        "O adaptador do vCenter coleta métricas e propriedades, então a origem não define o tipo."
+      ]
+    ],
+    "resolver": "Pergunte se o valor descreve configuração ou mede comportamento. Versão descreve; uso de CPU mede.",
+    "executar": [
+      "Selecione um host no inventário do VCF Operations",
+      "Na aba `Metrics`, abra o grupo de CPU e veja o gráfico no tempo",
+      "Mude para as propriedades e localize a versão do ESX"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma equipe cria um management pack próprio e decide como modelar os dados de um storage. Quais dois itens devem ser modelados como propriedades? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Versão do firmware da controladora",
+        "É um valor de configuração estável, com poucas mudanças entre coletas."
+      ],
+      [
+        "Estado de energia do equipamento",
+        "Tem poucos valores possíveis e muda raramente, como se recomenda para propriedades."
+      ],
+      [
+        "Latência média de leitura",
+        "É medida de desempenho que varia a cada coleta, portanto é métrica."
+      ],
+      [
+        "Vazão total em MB por segundo",
+        "Vazão é característica mensurável de desempenho e deve ser métrica."
+      ],
+      [
+        "Quantidade de operações por segundo",
+        "O valor muda o tempo todo; como propriedade, geraria mudanças em excesso."
+      ]
+    ],
+    "resolver": "Boas propriedades têm poucos valores possíveis e quase não mudam entre coletas. Medidas de desempenho são métricas.",
+    "executar": [
+      "Liste os dados que a API do storage entrega",
+      "Marque como propriedade os que descrevem configuração",
+      "Defina os numéricos de desempenho como métricas, com unidade adequada"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Nenhuma métrica pronta mostra a média de uso de CPU das VMs de cada cluster do jeito que a gerência quer. O administrador deseja um único valor por cluster, disponível em dashboards e alertas. O que ele deve criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um super metric atribuído ao tipo de objeto cluster e ativado na política",
+        "O super metric é uma fórmula sobre métricas ou propriedades, calculada para o tipo de objeto indicado."
+      ],
+      [
+        "Uma propriedade personalizada preenchida em cada uma das VMs do cluster",
+        "Propriedades descrevem configuração e não calculam a média de outros objetos."
+      ],
+      [
+        "Um limite dinâmico recalculado fora do horário para cada cluster",
+        "O limite dinâmico define a faixa normal de uma métrica que já existe; ele não cria outra."
+      ],
+      [
+        "Um sintoma negado sobre a métrica de CPU de cada uma das VMs",
+        "Um sintoma avalia uma condição para gerar alertas e não produz um valor agregado."
+      ]
+    ],
+    "resolver": "Valor novo, calculado a partir de outras métricas, é super metric. Ele só é coletado depois de atribuído a um tipo de objeto e ativado na política.",
+    "executar": [
+      "Em `Infrastructure Operations > Configurations`, abra `Super Metrics` e crie a fórmula",
+      "Atribua o super metric ao tipo `Cluster Compute Resource`",
+      "Ative-o na política em `Metrics and Properties`"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um serviço tem uso de memória alto toda segunda-feira e baixo nos outros dias. O time quer que o VCF Operations reconheça o que é normal para essa métrica, sem definir um valor fixo. Qual recurso faz isso?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Os limites dinâmicos",
+        "Eles são calculados com base em dados históricos e nos que chegam, marcando a faixa normal da métrica."
+      ],
+      [
+        "Os payload templates",
+        "Eles definem o conteúdo das notificações enviadas para fora, sem relação com o normal da métrica."
+      ],
+      [
+        "As propriedades",
+        "Elas guardam valores de configuração e não aprendem o padrão de uma métrica."
+      ],
+      [
+        "Os collector groups",
+        "Eles dão resiliência à coleta, mas não analisam o comportamento dos valores."
+      ]
+    ],
+    "resolver": "Aprender o padrão a partir do histórico, em vez de fixar um número, é a definição de limite dinâmico.",
+    "executar": [
+      "Abra `Administration > Global Settings`",
+      "Clique no bloco `Dynamic Thresholds`",
+      "Confirme que o cálculo está ativo e veja quando será o próximo"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A gerência quer um gráfico de pizza que mostre quantas VMs usam cada sistema operacional, para abrir a lista de VMs ao clicar em uma fatia no dashboard. Que tipo de visão deve ser criado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Distribution View",
+        "Ela agrega os objetos em faixas ou valores e, no dashboard, permite abrir a lista de cada segmento."
+      ],
+      [
+        "Trend View",
+        "Ela traça linhas de histórico, tendência e previsão, sem agrupar objetos por valor."
+      ],
+      [
+        "List View",
+        "Ela mostra uma tabela com uma linha por objeto, e não um gráfico de proporções."
+      ],
+      [
+        "Text View",
+        "Ela serve para inserir texto, sem calcular quantos objetos há em cada grupo."
+      ]
+    ],
+    "resolver": "Quantidade de objetos por categoria, em pizza ou barras, é distribuição. O clique no segmento confirma a escolha.",
+    "executar": [
+      "Em `Infrastructure Operations > Views > Create`, escolha `Distribution`",
+      "Defina VM como assunto e adicione a propriedade do sistema operacional",
+      "Use a distribuição discreta e libere a visão para dashboards"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um analista de capacidade precisa mostrar, para cada datastore, o histórico de uso e a estimativa para os próximos meses, na mesma visão. Qual tipo de visão atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Trend View, com as linhas de histórico, tendência e previsão",
+        "Essa visão usa dados históricos para gerar tendências e previsões de uso e disponibilidade."
+      ],
+      [
+        "Summary View, com o total de espaço usado nos datastores",
+        "A visão de resumo traz dados tabulares sobre o uso de recursos, sem linhas de previsão."
+      ],
+      [
+        "Distribution View, com os datastores separados por faixa de uso",
+        "Ela mostra como os objetos se distribuem no momento, sem projetar o futuro."
+      ],
+      [
+        "Image View, com um gráfico exportado de uma planilha externa",
+        "Ela apenas insere uma imagem estática e não calcula previsão a partir das coletas."
+      ]
+    ],
+    "resolver": "A palavra-chave é previsão a partir do histórico, que corresponde à visão de tendência.",
+    "executar": [
+      "Crie a visão em `Infrastructure Operations > Views > Create > Trend`",
+      "Escolha datastore como assunto e adicione a métrica de uso de espaço",
+      "Marque histórico, tendência e previsão e informe o número de dias"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Ao montar um modelo de relatório, o administrador não encontra na lista a visão personalizada que criou ontem. No dashboard, porém, ela aparece normalmente. Qual é a causa provável?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A opção de disponibilizar a visão para modelos de relatório não foi marcada",
+        "Cada visão tem opções separadas para uso em dashboards e em modelos de relatório."
+      ],
+      [
+        "A visão precisa ser exportada em XML e importada outra vez como relatório",
+        "Exportar e importar serve para levar visões a outra instância, e não para liberar o uso em relatórios."
+      ],
+      [
+        "Relatórios aceitam somente dashboards, então a visão tem de virar um widget",
+        "Um modelo de relatório pode combinar visões e dashboards."
+      ],
+      [
+        "Só as visões predefinidas, que pertencem ao System, entram em relatórios",
+        "Visões personalizadas também entram, desde que estejam liberadas para isso."
+      ]
+    ],
+    "resolver": "Se a visão aparece no dashboard e não no relatório, compare as opções de disponibilidade nas configurações dela.",
+    "executar": [
+      "Abra `Infrastructure Operations > Views > Manage` e edite a visão",
+      "Na aba de nome e configuração, marque `Report template creation and modification`",
+      "Salve e procure de novo a visão ao editar o modelo de relatório"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A diretoria quer receber toda segunda-feira, por e-mail, um relatório de capacidade. O modelo já existe. O que precisa ser configurado? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Um agendamento semanal para o modelo do relatório",
+        "O agendamento define objeto, horário, recorrência e a opção de envio por e-mail."
+      ],
+      [
+        "Um plug-in de e-mail nas configurações de saída",
+        "O envio depende de uma regra de saída com servidor SMTP configurado."
+      ],
+      [
+        "Uma regra de notificação com filtro de criticidade",
+        "Regras de notificação filtram alertas; o relatório é enviado pelo próprio agendamento."
+      ],
+      [
+        "Um payload template com o relatório como anexo",
+        "Modelos de payload tratam do conteúdo de notificações de alerta, e não de relatórios."
+      ],
+      [
+        "Um dashboard compartilhado por URL sem expiração",
+        "O link dá acesso ao dashboard, mas não gera nem envia o relatório semanal."
+      ]
+    ],
+    "resolver": "São duas peças: quando gerar, no agendamento, e por onde enviar, no plug-in de e-mail.",
+    "executar": [
+      "Em `Infrastructure Operations > Configurations > Outbound Settings`, adicione o `Standard Email Plugin`",
+      "Em `Dashboards & Reports > Reports`, abra o menu do modelo e escolha `Schedule`",
+      "Defina recorrência semanal na segunda-feira, marque `Email report` e selecione a regra de saída"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma analista quer adaptar uma visão predefinida do VCF Operations, mas a original deve continuar intacta e pertencer ao System. Qual é o procedimento correto?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Clonar a visão e editar o clone",
+        "O clone passa a ser da analista, e a visão predefinida continua como estava."
+      ],
+      [
+        "Editar a visão e trocar o nome",
+        "Editar uma visão predefinida altera a original e transfere a propriedade para quem editou."
+      ],
+      [
+        "Exportar a visão e excluir a original",
+        "Excluir a original contraria o requisito de mantê-la disponível e intacta."
+      ],
+      [
+        "Editar a visão e compartilhar a URL",
+        "Compartilhar a URL dá acesso aos dados, mas a original já terá sido modificada."
+      ]
+    ],
+    "resolver": "Quem edita uma visão predefinida vira dono dela. Para preservar a original, a cópia vem antes da edição.",
+    "executar": [
+      "Abra `Infrastructure Operations > Views > Manage`",
+      "No menu de reticências da visão, escolha `Clone`",
+      "Edite o clone e confira o seu usuário em `Modified By`"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O time de BI usa o Microsoft Power BI e precisa consumir os dados de uma visão do VCF Operations sem baixar arquivos a cada atualização. Qual opção usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A opção Share View, com a URL da API e um token de autorização",
+        "A URL é uma chamada REST que devolve os dados da visão para ferramentas externas de relatório."
+      ],
+      [
+        "A opção Export da visão, com o arquivo de configuração em XML",
+        "A exportação leva a configuração da visão, e não os dados atualizados para consumo."
+      ],
+      [
+        "O plug-in de SNMP Trap, com o Power BI como servidor de destino",
+        "Esse plug-in envia alertas a um servidor de traps; ele não fornece os dados de uma visão."
+      ],
+      [
+        "O widget View em um dashboard, com a rotação automática ligada",
+        "A rotação troca o dashboard exibido na tela, sem entregar dados a outra ferramenta."
+      ]
+    ],
+    "resolver": "Consumo recorrente por ferramenta externa pede a URL da visão com autenticação por token.",
+    "executar": [
+      "Em `Infrastructure Operations > Views > Manage`, abra a visão e selecione a origem de pré-visualização",
+      "Clique em `Share View` e copie a URL",
+      "Gere o token com usuário e senha e use os dois no conector da ferramenta de BI"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um dashboard tem um widget Object List com clusters e um widget Top-N. O operador quer que, ao selecionar um cluster na lista, o Top-N mostre só os dados daquele cluster. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma interação em que a lista é o widget provedor e o Top-N é o receptor",
+        "As interações passam a seleção de um widget para filtrar os dados do outro."
+      ],
+      [
+        "Uma navegação que abra outro dashboard quando um cluster for selecionado",
+        "A navegação leva a outro dashboard, enquanto o pedido é filtrar o widget na mesma tela."
+      ],
+      [
+        "Um intervalo de atualização menor nos dois widgets do dashboard",
+        "Atualizar com mais frequência renova os dados, mas não cria relação entre os widgets."
+      ],
+      [
+        "Uma política própria para cada cluster, com o Top-N associado a ela",
+        "Políticas controlam coleta, limites e alertas, e não o filtro entre widgets."
+      ]
+    ],
+    "resolver": "Selecionar em um lugar e filtrar em outro é interação entre widgets, com um provedor e um receptor.",
+    "executar": [
+      "Abra o dashboard e clique em `Actions > Edit Dashboard`",
+      "Em `Interactions`, defina o Object List como provedor do Top-N",
+      "Salve e teste selecionando um cluster na lista"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O dono de um dashboard quer que o grupo Operadores o veja no VCF Operations, com a própria conta de cada um, mas sem poder alterá-lo. Como compartilhar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Compartilhar com o grupo e deixar Allow Editing desmarcado",
+        "O compartilhamento interno por grupo dá acesso de leitura quando a edição não é permitida."
+      ],
+      [
+        "Copiar o link por URL com expiração definida em um dia",
+        "O link abre o dashboard sem autenticação, o que não vincula o acesso à conta de cada pessoa."
+      ],
+      [
+        "Transferir a propriedade do dashboard para um dos operadores",
+        "A transferência tira o dashboard da lista do dono atual e dá o controle a outra pessoa."
+      ],
+      [
+        "Exportar o dashboard em JSON e pedir que cada um o importe",
+        "Cada operador teria uma cópia própria e editável, sem ligação com a original."
+      ]
+    ],
+    "resolver": "Conta própria indica compartilhamento interno por grupo; não alterar indica edição desmarcada, com o ícone de cadeado fechado.",
+    "executar": [
+      "Abra `Infrastructure Operations > Dashboards & Reports > Dashboards > Manage`",
+      "Clique no ícone da coluna `Shared` e inclua o grupo",
+      "Deixe `Allow Editing` desmarcado e confira o cadeado fechado com um usuário do grupo"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um painel de disponibilidade deve aparecer em uma TV da recepção, sem login, durante uma semana. Depois disso, o acesso tem de cessar sozinho. Qual forma de compartilhamento atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Link por URL com prazo de expiração de uma semana",
+        "O link compartilhado abre o dashboard sem autenticação e deixa de valer no prazo escolhido."
+      ],
+      [
+        "Compartilhamento com um grupo que contém a conta da TV",
+        "O acesso por grupo exige login e não termina sozinho ao fim da semana."
+      ],
+      [
+        "Relatório em PDF gerado diariamente durante uma semana",
+        "O PDF é um retrato do momento, e não um painel que se atualiza na tela."
+      ],
+      [
+        "Exportação em JSON aberta no navegador da TV da recepção",
+        "O JSON guarda a definição do dashboard para importação e não exibe o painel."
+      ]
+    ],
+    "resolver": "As pistas são sem login e prazo: o link por URL permite expirar em 1 dia, 1 semana, 1 mês, 3 meses ou nunca.",
+    "executar": [
+      "Abra o dashboard e clique em `Share Dashboard`",
+      "Na aba de URL, escolha o prazo `1 week` e copie o link",
+      "Abra o link na TV, em uma sessão sem login no VCF Operations"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um analista saiu da empresa e sua conta foi excluída do VCF Operations. Os dashboards e agendamentos de relatório dele ainda são úteis. Onde o administrador os passa para outra pessoa?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Na página Orphaned and Unassigned do painel de controle",
+        "Ali ficam dashboards, agendamentos e credenciais de usuários excluídos, com opção de assumir ou atribuir."
+      ],
+      [
+        "Na lista de dashboards favoritos do usuário administrador",
+        "Favoritos são atalhos de navegação de cada usuário e não reúnem itens sem dono."
+      ],
+      [
+        "Na página Maintenance Schedules, dentro das configurações",
+        "Ela trata de janelas de manutenção de objetos, sem relação com a propriedade de conteúdo."
+      ],
+      [
+        "Na tela Access Control, ao recriar um usuário de mesmo nome",
+        "A atribuição do conteúdo órfão é feita na página própria, e não pela recriação da conta."
+      ]
+    ],
+    "resolver": "Conteúdo de usuário excluído fica órfão. A página dedicada permite assumir, atribuir ou descartar cada item.",
+    "executar": [
+      "Abra `Administration > Control Panel > Orphaned and Unassigned`",
+      "Selecione o usuário excluído em `Deleted Users`",
+      "Em `Actions`, use `Assign Ownership` para os dashboards e agendamentos"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um volume deve gerar alerta de aviso perto do limite e alerta crítico quando o limite é atingido, usando uma única definição de alerta. Como configurá-la?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Incluir os dois sintomas com a condição Any e usar criticidade Symptom Based",
+        "Qualquer um dos sintomas dispara o alerta, que assume a criticidade do sintoma ativo."
+      ],
+      [
+        "Incluir os dois sintomas com a condição All e fixar a criticidade em Critical",
+        "Com All, o aviso antecipado não sairia, e a criticidade fixa elimina a graduação."
+      ],
+      [
+        "Incluir só o sintoma de limite atingido e aumentar o ciclo de espera",
+        "Sem o sintoma de proximidade não há aviso prévio, e a espera ainda atrasa o alerta."
+      ],
+      [
+        "Incluir só o sintoma de proximidade e negar o sintoma de limite atingido",
+        "O sintoma negado não leva criticidade ao alerta, então o nível crítico não apareceria."
+      ]
+    ],
+    "resolver": "Níveis graduais em uma definição pedem vários sintomas em Any e criticidade herdada do sintoma.",
+    "executar": [
+      "Crie os sintomas de volume com severidade `Warning` e `Critical`",
+      "Na definição de alerta, junte os dois e escolha `Any`",
+      "Em `Advanced Settings`, defina a criticidade como baseada no sintoma"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um alerta de latência dispara e cancela várias vezes por causa de picos muito curtos. O time quer que ele só apareça se a condição persistir por algumas coletas. O que a boa prática recomenda ajustar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O ciclo de espera do sintoma, mantendo o do alerta em 1",
+        "A sensibilidade costuma ser regulada no sintoma; o alerta fica em 1 para sair assim que ele disparar."
+      ],
+      [
+        "O nome e a descrição do alerta, para informar que há picos",
+        "Textos claros ajudam quem lê, mas não alteram quando o alerta é gerado."
+      ],
+      [
+        "O tipo de impacto do alerta, trocando Health por Efficiency",
+        "O impacto define qual indicador é afetado, sem mudar a sensibilidade aos picos."
+      ],
+      [
+        "O plug-in de saída, para mandar menos mensagens por hora",
+        "O plug-in define o canal de envio, e o alerta continuaria oscilando na interface."
+      ]
+    ],
+    "resolver": "Persistência por algumas coletas é o ciclo de espera. O lugar recomendado para regulá-lo é o sintoma.",
+    "executar": [
+      "Abra `Infrastructure Operations > Configurations > Symptom Definitions` e edite o sintoma",
+      "Aumente o `Wait Cycle` e, se preciso, o `Cancel Cycle`",
+      "Confirme que a definição de alerta mantém os dois ciclos em 1"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O plug-in de e-mail já funciona no VCF Operations. O time de storage quer receber apenas alertas críticos de datastores, e não todos os alertas. O que criar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma regra de notificação com filtros de objeto e criticidade",
+        "A regra filtra quais alertas saem pelo plug-in; sem filtros, todos seriam enviados."
+      ],
+      [
+        "Uma política nova com todos os alertas de VM desativados",
+        "Isso impediria a geração dos alertas para os objetos da política, inclusive para outros times."
+      ],
+      [
+        "Uma segunda instância do plug-in com o mesmo servidor SMTP",
+        "Outra instância repete o canal de envio, mas não filtra quais alertas são enviados."
+      ],
+      [
+        "Uma recomendação com o endereço de e-mail do time de storage",
+        "A recomendação orienta a solução do problema e não direciona mensagens."
+      ]
+    ],
+    "resolver": "O canal já existe; falta o filtro. No VCF Operations, quem decide o que sai é a regra de notificação.",
+    "executar": [
+      "Abra `Infrastructure Operations > Configurations > Notifications` e clique em `Add`",
+      "Defina o critério com o tipo de objeto datastore e a criticidade `Critical`",
+      "Escolha a instância de e-mail e informe os destinatários do time"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um administrador cria uma definição de alerta para avisar que um cluster ficará sem capacidade em algumas semanas. Ainda não há degradação. Em qual impacto ela deve ser classificada?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Risk",
+        "Alertas de risco indicam problemas a tratar em breve, antes que afetem a saúde do ambiente."
+      ],
+      [
+        "Health",
+        "Alertas de saúde apontam problemas atuais, que pedem avaliação e solução imediatas."
+      ],
+      [
+        "Efficiency",
+        "Alertas de eficiência tratam de desperdício e de melhor uso dos recursos."
+      ],
+      [
+        "Compliance",
+        "Compliance é um subtipo de alerta para benchmarks, e não um dos três impactos."
+      ]
+    ],
+    "resolver": "Problema futuro, ainda sem efeito, é risco. Problema atual é saúde, e desperdício é eficiência.",
+    "executar": [
+      "Em `Alert Definitions`, clique em `Add` e escolha o tipo de objeto",
+      "Em `Advanced Settings`, defina `Impact` como `Risk`",
+      "Adicione o sintoma de capacidade restante e salve"
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um arquiteto expande o VCF Operations for networks para um cluster de três nós de plataforma e afirma que ganhou alta disponibilidade. Qual é a avaliação correta desse desenho no VCF 9.0?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O cluster traz escala e desempenho, mas não alta disponibilidade",
+        "A documentação informa que esse cluster existe para desempenho e não fornece alta disponibilidade."
+      ],
+      [
+        "O cluster traz alta disponibilidade se houver um nó witness",
+        "O witness pertence à disponibilidade contínua do VCF Operations, e não a este componente."
+      ],
+      [
+        "O cluster traz alta disponibilidade se tiver três coletores",
+        "Mais coletores ampliam a coleta de dados e não tornam redundantes os nós de plataforma."
+      ],
+      [
+        "O cluster traz réplica dos dados, mas reduz a escala máxima",
+        "É o contrário: o ganho é de escala, e a perda de um nó não é coberta pelo cluster."
+      ]
+    ],
+    "resolver": "Três nós não significam a mesma coisa em todos os componentes. No VCF Operations e no de logs há redundância; no de redes, o objetivo é desempenho.",
+    "executar": [
+      "Dimensione o cluster pela quantidade de VMs e fluxos",
+      "Mantenha os nós protegidos pelo vSphere HA",
+      "Configure o backup do VCF Operations for networks para a recuperação"
+    ]
+  }
+]

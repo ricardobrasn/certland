@@ -1,0 +1,789 @@
+[
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Durante um incidente, a equipe de plantão alterou pelo console um security group e um grupo de parâmetros gerenciados por uma stack do CloudFormation. O próximo deploy dessa stack está marcado para amanhã. A equipe quer ver, antes de aplicar, quais dessas alterações manuais seriam desfeitas. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um change set com reconhecimento de drift, que compara o estado real, o último deploy e o novo template",
+    "A comparação de três vias mostra quais valores alterados fora da stack seriam sobrescritos."
+   ],
+   [
+    "Um change set padrão, revisado por uma segunda pessoa da equipe antes da execução no pipeline de produção",
+    "O change set padrão compara o template novo com o anterior e não enxerga o que mudou fora da stack."
+   ],
+   [
+    "Uma política de stack que negue a atualização dos dois recursos até a conclusão da análise do incidente",
+    "Bloqueia a atualização, mas não mostra a diferença entre o estado real e o template."
+   ],
+   [
+    "Uma validação do template novo com `validate-template` e com as regras do `cfn-lint` no pipeline",
+    "Verifica a sintaxe e as boas práticas do template, sem ler o estado dos recursos na conta."
+   ]
+  ],
+  "resolver": "A pista é a mudança feita fora do CloudFormation somada ao desejo de prever o efeito do deploy. O change set padrão compara só templates; o modo com reconhecimento de drift inclui o estado real dos recursos.",
+  "executar": [
+   "Crie o change set com `aws cloudformation create-change-set --deployment-mode REVERT_DRIFT`.",
+   "Consulte com `describe-change-set` os campos `ResourceDriftStatus` e `BeforeValueFrom`.",
+   "Leve ao template as mudanças manuais que devem permanecer.",
+   "Gere o change set de novo e execute-o."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Uma organização usa StackSets com implantação automática. O StackSet de monitoramento depende de papéis do IAM criados por outro StackSet. Quando uma conta entra na OU, às vezes o de monitoramento roda primeiro e falha. Como corrigir com o menor esforço operacional?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Declarar no StackSet de monitoramento a dependência do StackSet de papéis",
+    "A configuração de implantação automática aceita dependências entre StackSets e respeita essa ordem nas contas novas."
+   ],
+   [
+    "Unir os dois templates em um só StackSet e ordenar os recursos com o atributo `DependsOn` em cada um",
+    "Funciona, mas obriga a reescrever e reimplantar templates que podem ter donos e ciclos de vida diferentes."
+   ],
+   [
+    "Agendar uma função Lambda que detecta as stacks com falha e repete a operação a cada hora",
+    "Contorna o sintoma com código próprio e deixa a conta sem monitoramento até a próxima execução."
+   ],
+   [
+    "Desativar a implantação automática e executar os dois StackSets manualmente a cada conta nova",
+    "Garante a ordem, mas troca a automação por uma tarefa manual recorrente."
+   ]
+  ],
+  "resolver": "O problema é apenas a ordem entre dois StackSets na chegada de contas. Existe um recurso nativo para isso, na própria configuração de implantação automática.",
+  "executar": [
+   "Copie o ARN do StackSet de papéis.",
+   "No StackSet de monitoramento, abra Actions, Edit automatic deployment.",
+   "Adicione o ARN em dependências, ou use `--auto-deployment Enabled=true,RetainStacksOnAccountRemoval=false,DependsOn=ARN`.",
+   "Mova uma conta de teste para a OU e confira a ordem das operações."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Um StackSet com permissões gerenciadas pelo serviço cria buckets de auditoria nas contas de uma OU. Em uma reorganização, 12 contas serão movidas para outra OU que não é alvo do StackSet. Os buckets e as stacks devem continuar existindo nessas contas, que precisam sair do StackSet sem operações com falha. O que fazer antes da mudança?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configurar o comportamento de remoção de contas do StackSet para reter as stacks",
+    "Com a retenção, a stack sai do StackSet, mas permanece na conta com os seus recursos."
+   ],
+   [
+    "Ativar a proteção contra encerramento em cada stack das 12 contas afetadas pela mudança",
+    "Precisa ser aplicada conta a conta e faria a operação de remoção falhar, em vez de separar a stack do StackSet."
+   ],
+   [
+    "Desativar o acesso confiável do CloudFormation no AWS Organizations durante a reorganização",
+    "Interrompe a gestão de todos os StackSets da organização, um efeito muito maior que o necessário."
+   ],
+   [
+    "Exportar os templates das stacks e recriá-las nas contas depois da mudança de OU",
+    "As stacks e os buckets vazios seriam excluídos primeiro, o que contraria o requisito."
+   ]
+  ],
+  "resolver": "Com implantação automática, sair da OU de destino dispara a exclusão da stack. O ajuste está no comportamento de remoção de contas do próprio StackSet.",
+  "executar": [
+   "Abra o StackSet e escolha Actions, Edit automatic deployment.",
+   "Em Account removal behavior, selecione Retain stacks.",
+   "Mova primeiro uma conta e confirme que a stack permaneceu.",
+   "Decida quem passa a administrar as stacks retidas, que deixam de receber atualizações do StackSet."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Uma stack de rede exporta os IDs das sub-redes, e 25 stacks de aplicação os usam com `Fn::ImportValue`. A equipe de rede precisa trocar uma sub-rede, mas a atualização falha porque a exportação está em uso. Qual mudança de projeto dá às stacks ciclos de atualização independentes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Publicar os IDs no Parameter Store e fazer as aplicações lerem os parâmetros",
+    "A referência deixa de travar a stack de origem, e cada aplicação adota o valor novo na própria atualização."
+   ],
+   [
+    "Transformar as 25 stacks em stacks aninhadas sob a stack de rede, com os IDs passados como parâmetros",
+    "Aumenta o acoplamento: toda mudança de rede passaria a envolver uma única árvore com todas as aplicações."
+   ],
+   [
+    "Gravar os IDs como texto fixo em cada template e abrir um chamado para cada time quando houver mudança",
+    "Remove a trava, mas cria trabalho manual e risco de valores desatualizados."
+   ],
+   [
+    "Criar uma segunda exportação com o mesmo nome em outra stack e apagar a primeira quando possível",
+    "O nome de uma exportação é único por conta e Região, então a criação falharia."
+   ]
+  ],
+  "resolver": "`Fn::ImportValue` cria uma dependência rígida: o valor não muda enquanto alguém o importa. Um repositório intermediário de parâmetros desfaz esse vínculo.",
+  "executar": [
+   "Crie recursos `AWS::SSM::Parameter`, como `/rede/prod/subnet-a`, na stack de rede.",
+   "Troque `Fn::ImportValue` por um parâmetro do tipo `AWS::SSM::Parameter::Value<AWS::EC2::Subnet::Id>`.",
+   "Atualize as aplicações em ondas.",
+   "Remova a exportação quando `aws cloudformation list-imports` não listar mais ninguém."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Um pipeline na conta de ferramentas vai implantar aplicações do AWS CDK em 15 contas. A segurança exige que o CloudFormation não tenha permissão de administrador nas contas de destino. Quais ações preparam essas contas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Fazer o bootstrap de cada conta com `--trust` apontando para a conta de ferramentas",
+    "Os papéis de implantação criados pelo bootstrap passam a confiar na conta do pipeline."
+   ],
+   [
+    "Informar no bootstrap uma política restrita em `--cloudformation-execution-policies`",
+    "Define o que o papel de execução do CloudFormation pode fazer, no lugar da política de administrador."
+   ],
+   [
+    "Criar em cada conta um usuário do IAM e guardar as chaves de acesso no pipeline",
+    "Introduz credenciais permanentes, desnecessárias quando há papéis entre contas."
+   ],
+   [
+    "Fazer o bootstrap somente na conta de ferramentas e compartilhar o bucket de ativos",
+    "Cada par de conta e Região de destino precisa dos próprios papéis e recursos de bootstrap."
+   ],
+   [
+    "Executar `cdk synth` em cada conta de destino com o perfil local de um desenvolvedor",
+    "A síntese gera templates; ela não cria papéis nem relação de confiança."
+   ]
+  ],
+  "resolver": "São dois requisitos: confiança entre contas e privilégio mínimo na execução. Os dois são opções do comando de bootstrap do CDK.",
+  "executar": [
+   "Crie em cada conta a política gerenciada com as ações permitidas.",
+   "Execute `cdk bootstrap aws://CONTA/REGIAO --trust ID_FERRAMENTAS --cloudformation-execution-policies ARN_DA_POLITICA`.",
+   "Defina `env` com conta e Região em cada stack do CDK.",
+   "Implante em uma conta de teste e revise os erros de permissão."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Uma empresa cria monitores em uma ferramenta SaaS por meio de uma função Lambda ligada a recursos personalizados do CloudFormation. Ela quer que esses monitores apareçam na detecção de drift e possam ser importados para stacks, como os recursos nativos, e sejam usados por várias equipes. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Registrar um tipo de recurso privado no registro do CloudFormation",
+    "Os manipuladores de criação, leitura, atualização e exclusão habilitam drift e importação para o tipo."
+   ],
+   [
+    "Trocar a função Lambda por um tópico do SNS como destino do recurso personalizado das stacks",
+    "Muda apenas quem recebe a solicitação; recursos personalizados continuam sem detecção de drift."
+   ],
+   [
+    "Colocar o recurso personalizado em um módulo do CloudFormation publicado para todas as equipes",
+    "O módulo facilita o reuso, mas o recurso interno continua sendo um recurso personalizado."
+   ],
+   [
+    "Usar uma macro do CloudFormation que converte a definição do monitor durante a criação da stack",
+    "Macros transformam o template; não gerenciam o ciclo de vida de recursos externos."
+   ]
+  ],
+  "resolver": "A pista é 'como os recursos nativos', com drift e importação. Isso exige um tipo de recurso com manipulador de leitura, publicado no registro. Verifique antes se já existe uma extensão pública do fornecedor.",
+  "executar": [
+   "Procure uma extensão pública do fornecedor em CloudFormation, Registry, Public extensions.",
+   "Se não houver, gere o projeto com `cfn init` e implemente os manipuladores.",
+   "Publique com `cfn submit --set-default`.",
+   "Importe os monitores atuais para uma stack com um change set do tipo `IMPORT`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Um operador quase excluiu por engano a stack de produção. Na mesma semana, uma atualização quase substituiu o banco que faz parte dela. A equipe quer que o próprio CloudFormation recuse essas duas operações, sem impedir as demais atualizações. Quais configurações aplicar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar a proteção contra encerramento na stack de produção",
+    "Qualquer tentativa de excluir a stack falha enquanto a proteção estiver ativa."
+   ],
+   [
+    "Definir uma política de stack que negue `Update:Replace` e `Update:Delete` no banco",
+    "A atualização que substituiria ou removeria o recurso protegido é recusada, e as outras seguem."
+   ],
+   [
+    "Agendar a detecção de drift da stack a cada hora com aviso por e-mail",
+    "Informa divergências depois do fato e não recusa nenhuma operação."
+   ],
+   [
+    "Adicionar `DependsOn` ao banco apontando para todos os outros recursos da stack",
+    "Controla a ordem de criação e exclusão, sem impedir nenhuma das duas."
+   ],
+   [
+    "Aumentar o tempo de monitoramento dos gatilhos de reversão da stack para três horas",
+    "Reage a alarmes após a atualização; não impede a substituição do banco nem a exclusão da stack."
+   ]
+  ],
+  "resolver": "São dois riscos com dois controles: excluir a stack inteira e alterar um recurso específico em uma atualização. Cada um tem uma trava própria no CloudFormation.",
+  "executar": [
+   "Execute `aws cloudformation update-termination-protection --enable-termination-protection --stack-name prod`.",
+   "Escreva a política permitindo `Update:*` em tudo e negando substituição e exclusão no ID lógico do banco.",
+   "Aplique com `aws cloudformation set-stack-policy`.",
+   "Restrinja no IAM quem pode desligar as duas proteções."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Em contas de produção, administradores locais ainda alteram rotas e security groups pelo console, o que gera divergência com o código. A empresa quer impedir essas mudanças em toda a OU e manter apenas a implantação pelo papel usado pelo pipeline. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma SCP que negue as ações de mudança de rede, exceto quando `aws:PrincipalArn` for o do papel do pipeline",
+    "A negação alcança até administradores da conta e deixa passar só o papel previsto na condição."
+   ],
+   [
+    "Uma regra do AWS Config em todas as contas que marque como não conforme o recurso alterado pelo console",
+    "Detecta a mudança depois de feita, sem impedi-la."
+   ],
+   [
+    "Uma política de stack em todas as stacks da OU que negue atualizações feitas pelos administradores",
+    "A política de stack só vale para atualizações da própria stack, não para chamadas diretas ao EC2."
+   ],
+   [
+    "Uma permissions boundary anexada ao papel do pipeline, que permita somente as ações de alteração de rede",
+    "Limita o pipeline e não restringe os administradores locais."
+   ]
+  ],
+  "resolver": "A palavra decisiva é 'impedir', em toda uma OU e até para administradores. Isso pede controle preventivo do Organizations, com exceção para a identidade do pipeline.",
+  "executar": [
+   "Liste as ações de escrita, como `ec2:AuthorizeSecurityGroupIngress` e `ec2:ReplaceRoute`.",
+   "Escreva a SCP com `Deny` e `ArnNotLike` em `aws:PrincipalArn` para o papel de implantação.",
+   "Inclua um papel de emergência com uso monitorado.",
+   "Teste em uma OU de homologação antes de anexar à de produção."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Um template define a variável de ambiente de uma função Lambda com uma referência dinâmica ao Secrets Manager. Depois que a rotação automática da senha foi ativada, a função começa a falhar ao se conectar ao banco a cada 30 dias, até alguém alterar a função no template e atualizar a stack. Qual é a correção mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ler o segredo em tempo de execução, com cache curto e nova leitura quando a autenticação falhar",
+    "A função passa a acompanhar a rotação, sem depender de deploy, e deixa de guardar a senha na configuração."
+   ],
+   [
+    "Agendar uma atualização da stack no pipeline todos os dias para resolver a referência novamente",
+    "Ainda deixa uma janela de falha após a rotação, e a atualização pode nem detectar mudança no template."
+   ],
+   [
+    "Ampliar o intervalo de rotação do segredo para um ano e avisar a equipe antes de cada troca",
+    "Reduz a frequência do problema à custa da segurança, sem resolver a causa."
+   ],
+   [
+    "Mover a senha para um parâmetro do CloudFormation com `NoEcho` e atualizar esse valor na rotação",
+    "Continua sendo um valor fixado no deploy e volta a expor a senha no processo de implantação."
+   ]
+  ],
+  "resolver": "A referência dinâmica é resolvida só na operação da stack. Valor que muda entre deploys precisa ser lido pela aplicação durante a execução.",
+  "executar": [
+   "Passe apenas o ARN do segredo como variável de ambiente.",
+   "Dê ao papel da função `secretsmanager:GetSecretValue` nesse ARN.",
+   "Use a extensão de parâmetros e segredos da AWS para o Lambda, com TTL curto.",
+   "Force uma rotação com `aws secretsmanager rotate-secret` e confirme que não há falhas."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "O time de plataforma publica toda semana uma AMI aprovada. Hoje, 60 templates do CloudFormation têm o ID da AMI fixo, e muitos ficam desatualizados. A empresa quer que cada atualização de stack use a AMI aprovada mais recente, sem editar os templates. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar um parâmetro do tipo `AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>` com um nome fixo no Parameter Store",
+    "O CloudFormation busca o valor atual a cada operação, e a plataforma atualiza só o parâmetro."
+   ],
+   [
+    "Manter em cada template um `Mapping` com os IDs de AMI por Região e atualizá-lo por pull request automático",
+    "Ainda é preciso alterar 60 templates toda semana."
+   ],
+   [
+    "Substituir a AMI aprovada anterior mantendo o mesmo ID, para que os templates atuais continuem válidos",
+    "Uma AMI nova sempre recebe um ID novo; não há como reaproveitar o anterior."
+   ],
+   [
+    "Criar a exportação do ID em uma stack da plataforma e importar o valor com `Fn::ImportValue` nas 60 stacks",
+    "A exportação não pode mudar enquanto estiver em uso, o que impede a publicação semanal."
+   ]
+  ],
+  "resolver": "Procure uma indireção resolvida em cada operação da stack: nome fixo no template e valor variável fora dele.",
+  "executar": [
+   "No pipeline da imagem, grave o ID em `/plataforma/ami/al2023` em cada conta e Região.",
+   "Declare o parâmetro no template com o tipo do SSM e o nome como `Default`.",
+   "Atualize a stack mantendo o template e confira a troca no launch template.",
+   "Defina como as instâncias em execução serão renovadas, por exemplo com instance refresh."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Uma empresa com 90 contas exige que todo bucket S3 tenha versionamento e que nenhum security group libere SSH para a internet. Recursos fora do padrão devem ser corrigidos automaticamente, mesmo quando criados pelo console, e a conformidade deve ser vista em um só lugar. O que implantar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um pacote de conformidade do AWS Config para a organização, com regras e ações de remediação",
+    "Avalia os recursos de qualquer origem, aplica runbooks de correção e é distribuído a todas as contas."
+   ],
+   [
+    "CloudFormation Hooks em modo de falha nas 90 contas, com regras do Guard para os dois requisitos exigidos",
+    "Os Hooks avaliam operações do CloudFormation e não alcançam o que é criado diretamente no console."
+   ],
+   [
+    "O AWS Trusted Advisor com relatório semanal enviado aos responsáveis de cada conta para correção manual",
+    "Oferece recomendações e depende de uma pessoa para corrigir."
+   ],
+   [
+    "Um aspect do CDK em biblioteca comum, com uma verificação obrigatória no pipeline de cada aplicação da empresa",
+    "Só cobre recursos definidos em projetos do CDK."
+   ]
+  ],
+  "resolver": "'Mesmo quando criados pelo console' elimina os controles ligados à IaC. 'Corrigidos automaticamente' em muitas contas aponta para regras do Config com remediação, empacotadas para a organização.",
+  "executar": [
+   "Ative o gravador do Config nas contas e crie um agregador na conta de segurança.",
+   "Monte o pacote com `s3-bucket-versioning-enabled` e `restricted-ssh`, mais as remediações do Systems Manager Automation.",
+   "Distribua os papéis de remediação com StackSets.",
+   "Implante com `aws configservice put-organization-conformance-pack`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "Uma consultoria precisa implantar a mesma stack de coleta em contas AWS de 20 clientes. Essas contas pertencem às organizações dos próprios clientes e não entrarão na da consultoria. Ela quer continuar usando CloudFormation StackSets. Como configurar as permissões?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Permissões autogerenciadas, com um papel de execução em cada cliente que confie na conta da consultoria",
+    "É o modelo que atende contas fora da organização, por meio de papéis criados previamente."
+   ],
+   [
+    "Permissões gerenciadas pelo serviço, com o acesso confiável ativado na organização da consultoria",
+    "Esse modelo só implanta em contas da mesma organização."
+   ],
+   [
+    "Permissões gerenciadas pelo serviço, com uma conta de cada cliente como administrador delegado do StackSets",
+    "O administrador delegado precisa ser membro da organização da consultoria."
+   ],
+   [
+    "Permissões autogerenciadas, com as chaves de acesso do usuário raiz de cada cliente guardadas no Secrets Manager",
+    "StackSets usa papéis, não chaves; e a chave do usuário raiz nunca deve ser compartilhada."
+   ]
+  ],
+  "resolver": "O fato decisivo é que as contas ficam fora da organização. Isso exclui o modelo gerenciado pelo serviço e leva ao modelo com papéis de administração e execução.",
+  "executar": [
+   "Crie `AWSCloudFormationStackSetAdministrationRole` na conta da consultoria.",
+   "Peça a cada cliente que crie `AWSCloudFormationStackSetExecutionRole`, com confiança no papel de administração e permissões mínimas.",
+   "Crie o StackSet com `--permission-model SELF_MANAGED`.",
+   "Implante com `create-stack-instances --accounts` em um cliente e depois nos demais."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.1",
+  "enunciado": "As atualizações de uma stack terminam com sucesso, mas em duas ocasiões a taxa de erros da aplicação subiu 10 minutos depois. A equipe quer que o CloudFormation desfaça a atualização sozinho nesse caso, sem criar automação própria. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gatilhos de reversão com o alarme de erros e um tempo de monitoramento de 20 minutos",
+    "O CloudFormation observa o alarme durante a operação e após ela, e reverte se ele disparar."
+   ],
+   [
+    "Uma regra do EventBridge que avisa a equipe quando a stack chega a `UPDATE_COMPLETE`",
+    "Gera uma notificação, e a reversão continua manual."
+   ],
+   [
+    "A opção de preservar os recursos provisionados com sucesso quando ocorrer uma falha na stack",
+    "Ajuda a depurar falhas de provisionamento e faz o oposto de reverter."
+   ],
+   [
+    "Uma `CreationPolicy` com sinal de sucesso enviado pelas instâncias ao final da inicialização",
+    "Vale para a criação do recurso e não observa a aplicação depois da atualização."
+   ]
+  ],
+  "resolver": "O provisionamento deu certo; quem indica o problema é um alarme posterior. A configuração de reversão da stack une alarme e período de observação.",
+  "executar": [
+   "Crie o alarme do CloudWatch sobre a taxa de erros.",
+   "Na atualização, abra Stack failure e Rollback configuration e adicione o ARN do alarme.",
+   "Defina o tempo de monitoramento, `MonitoringTimeInMinutes`, em 20.",
+   "Teste em homologação com uma versão que gere erros."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Uma empresa regulada exige que cada versão aprovada passe por produção, na ordem em que foi confirmada. No CodePipeline atual, quando três commits chegam enquanto o estágio de produção está ocupado, só o último é implantado. Qual é a correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar um pipeline do tipo V2 no modo de execução `QUEUED`",
+    "As execuções esperam na ordem de chegada, e nenhuma ultrapassa ou substitui a anterior."
+   ],
+   [
+    "Mudar o pipeline para o modo de execução `PARALLEL`, para que cada commit tenha a própria execução",
+    "As execuções correm de forma independente, sem garantia de ordem na chegada à produção."
+   ],
+   [
+    "Colocar uma aprovação manual antes de produção, para que cada versão aguarde a liberação",
+    "No modo padrão, uma execução que espera entre estágios ainda pode ser substituída por outra mais nova."
+   ],
+   [
+    "Reduzir o número de estágios do pipeline para diminuir o tempo de bloqueio em produção",
+    "Diminui a chance do problema, sem garantir que todas as versões sejam implantadas."
+   ]
+  ],
+  "resolver": "O modo padrão, `SUPERSEDED`, descarta execuções em espera quando surge outra mais recente. Ordem com todas as versões exige fila.",
+  "executar": [
+   "Abra o pipeline, escolha Edit e depois Edit pipeline properties.",
+   "Confirme o tipo V2 e selecione Queued em Execution mode.",
+   "Envie três commits seguidos em um pipeline de teste.",
+   "Verifique no histórico que as três execuções foram concluídas em ordem."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Um pipeline V2 do CodePipeline só pode entrar em produção de terça a quinta, das 9h às 16h. Se um alarme de erros disparar logo após o deploy bem-sucedido, o estágio deve voltar à última versão boa. A equipe quer usar só recursos do próprio pipeline. O que configurar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma condição de entrada no estágio com a regra `DeploymentWindow`",
+    "Verifica a janela por uma expressão cron antes de deixar a execução entrar no estágio."
+   ],
+   [
+    "Uma condição de sucesso no estágio com a regra `CloudWatchAlarm` e resultado de reversão",
+    "Após o deploy, observa o alarme e reverte o estágio se ele entrar em `ALARM`."
+   ],
+   [
+    "Uma transição desativada, que o líder técnico reativa durante a janela permitida",
+    "Depende de ação manual e não trata da reversão."
+   ],
+   [
+    "Uma ação de aprovação manual com prazo de sete dias no início do estágio",
+    "Não valida o horário nem reage ao alarme depois do deploy."
+   ],
+   [
+    "Uma regra do EventBridge que inicia o pipeline somente nos horários da janela",
+    "Controla o início do pipeline, mas os estágios anteriores podem terminar fora da janela."
+   ]
+  ],
+  "resolver": "Separe os dois momentos: antes de entrar no estágio e depois que ele termina bem. O CodePipeline tem condições para cada um, com regras gerenciadas.",
+  "executar": [
+   "Edite o estágio de produção e adicione a condição Entry com `DeploymentWindow` e a expressão cron.",
+   "Escolha o resultado Fail para execuções fora da janela.",
+   "Adicione a condição On success com `CloudWatchAlarm`, o tempo de espera e o resultado Rollback.",
+   "Teste com um alarme forçado por `aws cloudwatch set-alarm-state`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Um pipeline do CodePipeline em `sa-east-1` implanta templates do CloudFormation na mesma Região. Agora ele também deve implantar em `us-east-1` e `eu-west-1`, com uma única execução e o mesmo artefato. O que é necessário?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar ações com a Região de destino e um bucket de artefatos em cada uma delas",
+    "O CodePipeline copia o artefato para o bucket da Região da ação antes de executá-la."
+   ],
+   [
+    "Criar um pipeline em cada Região e iniciar os três com o mesmo gatilho do repositório",
+    "São três execuções independentes, que podem construir e promover versões diferentes."
+   ],
+   [
+    "Tornar público o bucket de artefatos de `sa-east-1` para que as outras Regiões o leiam",
+    "Expõe os artefatos e não atende à exigência de um bucket na Região da ação."
+   ],
+   [
+    "Ativar as três Regiões na conta e usar o mesmo papel do IAM em todas as ações existentes",
+    "O IAM é global, mas isso não cria as ações nem os repositórios de artefatos regionais."
+   ]
+  ],
+  "resolver": "O pipeline continua único; o que muda é a Região de cada ação. Ações entre Regiões exigem um repositório de artefatos na Região em que rodam.",
+  "executar": [
+   "No estágio de produção, adicione uma ação do CloudFormation e escolha a Região `us-east-1`.",
+   "Repita para `eu-west-1`.",
+   "Pela CLI, liste os buckets em `artifactStores`, um por Região, com a respectiva chave do KMS.",
+   "Use `runOrder` para implantar uma Região por vez."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Um pipeline na conta de ferramentas assume um papel na conta de produção para implantar um artefato. O papel tem acesso de leitura ao bucket e a política do bucket o autoriza, mas a ação falha com acesso negado ao KMS. O bucket usa a chave gerenciada pela AWS `aws/s3`. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criptografar os artefatos com uma chave gerenciada pelo cliente cuja política autorize a conta de produção",
+    "Só esse tipo de chave aceita uma política que permita o uso por outra conta."
+   ],
+   [
+    "Adicionar o papel de produção à política da chave `aws/s3` na conta de ferramentas",
+    "A política de uma chave gerenciada pela AWS não pode ser editada."
+   ],
+   [
+    "Dar ao papel de produção a permissão `kms:*` sobre todos os recursos da própria conta",
+    "A permissão no IAM não basta: a política da chave na outra conta também precisa autorizar."
+   ],
+   [
+    "Copiar o artefato para um bucket sem criptografia na conta de produção antes da implantação",
+    "Contorna o erro com uma cópia desprotegida e um passo a mais no pipeline."
+   ]
+  ],
+  "resolver": "O S3 já está liberado; o bloqueio é na chave. Chaves gerenciadas pela AWS não podem ser usadas por outras contas, porque a política delas é fixa.",
+  "executar": [
+   "Crie a chave do KMS na conta de ferramentas.",
+   "Na política, permita `kms:Decrypt` e `kms:DescribeKey` ao papel de produção e o uso completo ao papel do pipeline.",
+   "Configure a chave em `encryptionKey` no repositório de artefatos.",
+   "Inclua `kms:Decrypt` na política do papel de produção e gere um novo artefato."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Uma auditoria encontrou funções Lambda em produção cujo pacote .zip não veio do pipeline. A empresa quer que o próprio Lambda recuse, na criação e na atualização, qualquer pacote que não tenha sido assinado pelo pipeline. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma configuração de assinatura de código no modo `Enforce`, com o perfil do AWS Signer do pipeline",
+    "O Lambda valida a assinatura no deploy e bloqueia pacotes de perfis não permitidos ou alterados."
+   ],
+   [
+    "Uma varredura do Amazon Inspector nas funções, com aviso ao time quando houver achado",
+    "Aponta vulnerabilidades e não comprova a origem do pacote."
+   ],
+   [
+    "Um registro dos hashes dos pacotes no DynamoDB, conferido por uma função agendada",
+    "Detecta depois do deploy e exige código próprio."
+   ],
+   [
+    "Uma chave do KMS do cliente para criptografar o pacote e as variáveis de ambiente",
+    "Protege a confidencialidade, sem dizer quem produziu o pacote."
+   ]
+  ],
+  "resolver": "'O próprio Lambda recuse' pede um controle nativo no deploy. Origem e integridade são comprovadas por assinatura, não por varredura ou criptografia.",
+  "executar": [
+   "Crie o perfil com `aws signer put-signing-profile --platform-id AWSLambda-SHA384-ECDSA`.",
+   "Assine o pacote no pipeline com `start-signing-job`.",
+   "Crie a configuração com `UntrustedArtifactOnDeployment=Enforce` e associe-a às funções.",
+   "Impeça a remoção da configuração com uma política do IAM ou SCP."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Uma empresa tem 40 pipelines, em ferramentas diferentes, que enviam imagens ao Amazon ECR. A segurança quer que todas as imagens novas sejam assinadas, sem instalar clientes de assinatura nem alterar cada pipeline, e com governança central. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A assinatura gerenciada do ECR, com regras no registro ligadas a um perfil do AWS Signer",
+    "O registro assina cada imagem no envio, conforme a regra, sem ferramentas no cliente."
+   ],
+   [
+    "Tags imutáveis em todos os repositórios, com o hash do commit usado como nome da tag da imagem",
+    "Impede a sobrescrita da tag, mas não gera nenhuma assinatura criptográfica."
+   ],
+   [
+    "Uma etapa com a CLI do Notation em cada pipeline, distribuída como modelo pela equipe de segurança",
+    "Assina as imagens, porém exige instalar a ferramenta e alterar os 40 pipelines."
+   ],
+   [
+    "A replicação do ECR para uma conta central, com uma política de repositório restrita à segurança",
+    "Centraliza as cópias sem comprovar quem as produziu."
+   ]
+  ],
+  "resolver": "A restrição é não mexer nos pipelines. A assinatura precisa acontecer no registro, no momento do push. Depois, ainda é preciso verificar a assinatura na implantação.",
+  "executar": [
+   "Crie um perfil de assinatura no AWS Signer na mesma Região do registro.",
+   "No ECR, abra Private registry, Features & settings, Managed signing e crie a regra com o filtro de repositórios.",
+   "Dê `signer:SignPayload` a quem envia imagens.",
+   "Confirme com `aws ecr describe-image-signing-status`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Foi divulgada uma falha grave em uma biblioteca de código aberto. A diretoria pergunta em quais das 3.000 imagens e instâncias da empresa ela está presente e em que versão. O Amazon Inspector já está ativo em toda a organização. Como preparar uma resposta rápida para este e os próximos casos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Exportar os SBOMs do Inspector para o S3 e consultá-los com o Athena",
+    "O inventário de componentes permite buscar qualquer pacote e versão, mesmo sem um achado associado."
+   ],
+   [
+    "Executar um inventário manual dos arquivos de dependências em cada repositório de código",
+    "É lento e não reflete o que está de fato nas imagens e instâncias."
+   ],
+   [
+    "Ativar o Amazon Macie nas contas para localizar os arquivos da biblioteca nos buckets",
+    "O Macie descobre dados sensíveis no S3, não componentes de software."
+   ],
+   [
+    "Consultar no CloudTrail quais usuários instalaram a biblioteca nos últimos 90 dias",
+    "O CloudTrail registra chamadas de API da AWS, não a instalação de pacotes no sistema."
+   ]
+  ],
+  "resolver": "A pergunta é sobre composição de software: onde está o pacote X e em qual versão. Esse é o papel do SBOM, que o Inspector já consegue gerar.",
+  "executar": [
+   "Crie um bucket e uma chave do KMS com permissão para o Inspector.",
+   "No console do Inspector, abra Export SBOMs e escolha CycloneDX ou SPDX.",
+   "Crie a tabela no Athena sobre os arquivos exportados.",
+   "Automatize a exportação com `aws inspector2 create-sbom-export` em um agendamento."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Uma frota de 200 instâncias EC2 em um grupo do Auto Scaling precisa receber uma AMI nova. A equipe quer trocar 10%, parar uma hora para validar, seguir com o restante e voltar sozinha à AMI anterior se um alarme disparar. Não há orçamento para duplicar a frota. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um instance refresh com ponto de verificação em 10%, alarme do CloudWatch e reversão automática",
+    "Substitui em etapas, pausa no ponto definido e restaura a configuração anterior se o alarme disparar."
+   ],
+   [
+    "Um segundo grupo do Auto Scaling do mesmo tamanho com a AMI nova e troca do target group no ALB",
+    "É um blue/green completo, que duplica a frota durante a mudança."
+   ],
+   [
+    "Uma alteração da versão do launch template, com encerramento manual das instâncias antigas aos poucos",
+    "Exige acompanhamento humano e não tem reversão automática."
+   ],
+   [
+    "Um comando do Run Command que atualiza os pacotes nas 200 instâncias em execução, em lotes de 20",
+    "Altera as instâncias no lugar, sem usar a AMI, e as novas instâncias nasceriam com a versão antiga."
+   ]
+  ],
+  "resolver": "A pista está na sequência: troca parcial, pausa, continuação e reversão por alarme, dentro do mesmo grupo. São opções do instance refresh.",
+  "executar": [
+   "Deixe o grupo em uma versão numerada do launch template, pois a reversão não funciona com `$Latest` ou `$Default`.",
+   "Crie a versão nova com a AMI e o alarme de erros.",
+   "Inicie com `CheckpointPercentages` em 10 e 100, `CheckpointDelay` de 3600, `AutoRollback` e `AlarmSpecification`.",
+   "Acompanhe com `aws autoscaling describe-instance-refreshes`."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Um serviço interno do Amazon ECS usa atualização gradual (rolling). Quando uma imagem com defeito é publicada, as tarefas novas falham ao iniciar e o ECS tenta de novo por horas, até alguém perceber. A equipe quer voltar sozinha à última versão estável com a menor mudança possível. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o circuit breaker de implantação com reversão no serviço",
+    "O ECS detecta que as tarefas não estabilizam, encerra a implantação e retorna à última concluída."
+   ],
+   [
+    "Trocar a estratégia por blue/green, com um ALB, dois target groups e testes em cada etapa da mudança",
+    "Resolve, mas acrescenta infraestrutura e trabalho além do pedido."
+   ],
+   [
+    "Aumentar o número desejado de tarefas para que sempre haja cópias da versão antiga em execução",
+    "Não interrompe a implantação com defeito nem volta à versão anterior."
+   ],
+   [
+    "Reduzir o percentual mínimo saudável para zero, para que a implantação termine mais depressa",
+    "Permite derrubar as tarefas boas antes de as novas funcionarem."
+   ]
+  ],
+  "resolver": "Falha ao iniciar tarefas em atualização gradual, com reversão e mínima mudança: é o caso do circuit breaker de implantação, uma opção do próprio serviço.",
+  "executar": [
+   "Atualize o serviço com `deploymentCircuitBreaker={enable=true,rollback=true}`.",
+   "Mantenha `minimumHealthyPercent` em 100.",
+   "Crie uma regra do EventBridge para o evento `SERVICE_DEPLOYMENT_FAILED`.",
+   "Teste com uma imagem que encerre na inicialização."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Um assistente usa um Knowledge Base do Amazon Bedrock. Após uma mudança na divisão dos documentos em trechos, as respostas pioraram. O time quer que o pipeline indique se a causa está na busca dos trechos ou na geração do texto. Que avaliação incluir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliações de RAG do Bedrock, uma só de recuperação e outra de recuperação com geração",
+    "As métricas de cada tipo separam a qualidade dos trechos trazidos da qualidade da resposta final."
+   ],
+   [
+    "Uma avaliação automática do modelo base com um conjunto público de perguntas gerais",
+    "Mede o modelo isolado e ignora a base de conhecimento, que foi o que mudou."
+   ],
+   [
+    "Um teste de carga do Knowledge Base com medição de latência e de erros por requisição",
+    "Mostra desempenho técnico, não relevância nem fidelidade."
+   ],
+   [
+    "Uma análise de sentimento das conversas de produção com o Amazon Comprehend a cada semana",
+    "É tardia e indica insatisfação, sem apontar o componente responsável."
+   ]
+  ],
+  "resolver": "O requisito é isolar o componente com defeito. Em RAG, avalia-se a recuperação (relevância e cobertura do contexto) separada da geração (correção e fidelidade).",
+  "executar": [
+   "Monte um conjunto em JSONL com perguntas e respostas de referência e grave no S3.",
+   "No Bedrock, abra Evaluations e crie um trabalho de RAG do tipo Retrieval only.",
+   "Crie outro do tipo Retrieval and response generation.",
+   "Compare com a versão anterior e reprove o pipeline abaixo dos limites definidos."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Um modelo novo passou nos testes offline. Antes de promovê-lo em um endpoint em tempo real do SageMaker AI, a empresa quer medir latência e erros com o tráfego real de produção, sem que nenhum cliente receba respostas dele. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um teste sombra, com o modelo novo como variante sombra do endpoint",
+    "A variante recebe uma cópia das requisições, e só a de produção responde ao cliente."
+   ],
+   [
+    "Uma variante de produção nova com 5% do peso do tráfego e alarmes do CloudWatch no endpoint",
+    "É um canary: 5% dos clientes receberiam respostas do modelo novo."
+   ],
+   [
+    "Um trabalho de Batch Transform com as requisições gravadas na semana anterior em produção",
+    "Processa dados em lote e não mede o comportamento em tempo real."
+   ],
+   [
+    "Uma implantação blue/green com deslocamento de todo o tráfego e reversão automática por alarme",
+    "Expõe todos os clientes ao modelo novo até uma eventual reversão."
+   ]
+  ],
+  "resolver": "Tráfego real com zero exposição ao cliente é a definição de teste sombra. Canary e blue/green sempre expõem alguém.",
+  "executar": [
+   "No SageMaker AI, abra Inference, Shadow tests e crie o teste sobre a variante atual.",
+   "Escolha o percentual de requisições copiadas e a duração.",
+   "Compare `ModelLatency` e os erros das duas variantes no painel.",
+   "Se os resultados forem bons, promova a variante sombra."
+  ]
+ },
+ {
+  "dominio": 5,
+  "tarefa": "5.2",
+  "enunciado": "Uma empresa hospeda o código no GitLab Self-Managed e quer analisar, a cada envio à branch padrão, vulnerabilidades no código próprio, nas dependências de terceiros e nos templates de IaC. Ela prefere um serviço gerenciado da AWS e os achados junto dos de EC2 e ECR. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Inspector Code Security, integrado ao GitLab Self-Managed",
+    "Reúne análise estática, de dependências e de IaC no mesmo serviço que já avalia EC2 e ECR."
+   ],
+   [
+    "Amazon CodeGuru Reviewer, associado a cada repositório do GitLab como revisor dos merge requests",
+    "O serviço não aceita novas associações de repositório e não atendia ao GitLab."
+   ],
+   [
+    "Amazon GuardDuty com todos os planos de proteção ativados nas contas de desenvolvimento e produção",
+    "Detecta ameaças em execução a partir de logs e eventos, sem analisar código-fonte."
+   ],
+   [
+    "AWS Security Hub CSPM com o padrão de boas práticas da AWS ativado em toda a organização",
+    "Verifica a configuração de recursos implantados e agrega achados; não examina repositórios."
+   ]
+  ],
+  "resolver": "São três análises no repositório e achados ao lado dos de EC2 e ECR. Esse conjunto corresponde ao Inspector, com a segurança de código ativada.",
+  "executar": [
+   "No Amazon Inspector, ative Code Security e crie a integração com o GitLab.",
+   "Crie a configuração com SAST, SCA e IaC e o gatilho por envio (push) à branch padrão.",
+   "Associe-a aos repositórios.",
+   "Encaminhe os achados críticos pelo EventBridge e use-os como critério de aprovação."
+  ]
+ }
+]

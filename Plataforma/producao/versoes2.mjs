@@ -1,0 +1,3 @@
+process.env.CUMULO_PRIVADO=process.argv[2];const {pathToFileURL:u}=await import("node:url");const b=await import(u(process.cwd()+"/servidor/base.mjs").href);
+for(const c of process.argv.slice(3)){const v=b.VERSOES[c],s=v.map(x=>new Set(x)),usos={};v.flat().forEach(i=>usos[i]=(usos[i]||0)+1);let m=0;for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++)m=Math.max(m,[...s[i]].filter(x=>s[j].has(x)).length);const k=b.CURSOS.find(x=>x.id===c);console.log(c,"total",k.total,"simulados",v.length,"questões",v.map(x=>x.length).join("/"),"sem repetição interna",s.every((x,i)=>x.size===v[i].length),"maior repetição entre dois",m,"questões usadas",Object.keys(usos).length)}
+process.exit(0)

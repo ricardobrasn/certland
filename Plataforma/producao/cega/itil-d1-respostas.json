@@ -1,0 +1,482 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "A",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": ""
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "C",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "B",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "AB",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "C",
+  "problema": ""
+ },
+ "14": {
+  "r": "D",
+  "problema": ""
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "C",
+  "problema": ""
+ },
+ "17": {
+  "r": "B",
+  "problema": ""
+ },
+ "18": {
+  "r": "D",
+  "problema": ""
+ },
+ "19": {
+  "r": "AB",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "A",
+  "problema": ""
+ },
+ "22": {
+  "r": "C",
+  "problema": ""
+ },
+ "23": {
+  "r": "D",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "D",
+  "problema": ""
+ },
+ "27": {
+  "r": "AE",
+  "problema": ""
+ },
+ "28": {
+  "r": "D",
+  "problema": ""
+ },
+ "29": {
+  "r": "C",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de experiência digital só achada em sites de treinamento. Gabarito C continua defensável; não apresentar como citação literal do glossário. Fonte secundária: https://hdaa.com.au/human-centred-design/"
+ },
+ "31": {
+  "r": "C",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de XLA só achada em sites de treinamento. Gabarito C continua defensável; não apresentar como citação literal. Fonte secundária: https://nex-arc-learning.com/peoplecert/itilfnd-v5/study-guide/key-itil-terms/experience-strategy-transformation/"
+ },
+ "32": {
+  "r": "C",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "A",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de confiança. As fontes secundárias divergem: uma fala em confiabilidade, integridade e capacidade; outra, em confiança de que o produto ou serviço entregará o prometido. Gabarito A é o único defensável; sugestão: 'A crença de uma parte na confiabilidade, na integridade e na capacidade da outra'. Fonte secundária: https://nex-arc-learning.com/peoplecert/itilfnd-v5/study-guide/key-itil-terms/experience-strategy-transformation/"
+ },
+ "36": {
+  "r": "A",
+  "problema": ""
+ },
+ "37": {
+  "r": "A",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de estratégia. Gabarito A continua defensável; sugestão: 'Um curso de ação definido para alcançar seus objetivos'. Fonte secundária: https://nex-arc-learning.com/peoplecert/itilfnd-v5/study-guide/key-itil-terms/experience-strategy-transformation/"
+ },
+ "38": {
+  "r": "B",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "C",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de estratégia de negócio como a forma de definir e alcançar o propósito; a redação lembra a do ITIL 4 (Digital and IT Strategy), que não consegui abrir. Gabarito C é o único defensável. Fonte secundária: https://nex-arc-learning.com/peoplecert/itilfnd-v5/study-guide/key-itil-terms/experience-strategy-transformation/"
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "C",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de missão. Gabarito C é o único defensável: A é visão. Fonte secundária: https://nex-arc-learning.com/peoplecert/itilfnd-v5/study-guide/key-itil-terms/experience-strategy-transformation/"
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "A",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de liderança. Gabarito B é o único defensável. Fonte secundária: https://nex-arc-learning.com/peoplecert/itilfnd-v5/study-guide/key-itil-terms/experience-strategy-transformation/"
+ },
+ "47": {
+  "r": "D",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de transformação. Gabarito D é o único defensável. Fonte secundária: https://nex-arc-learning.com/peoplecert/itilfnd-v5/study-guide/key-itil-terms/experience-strategy-transformation/"
+ },
+ "48": {
+  "r": "D",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO em fonte oficial da v5: definição de BAU. Gabarito D é o único defensável. Fonte secundária: https://nex-arc-learning.com/peoplecert/itilfnd-v5/study-guide/key-itil-terms/experience-strategy-transformation/"
+ },
+ "49": {
+  "r": "A",
+  "problema": ""
+ },
+ "50": {
+  "r": "BC",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "D",
+  "problema": ""
+ },
+ "53": {
+  "r": "D",
+  "problema": ""
+ },
+ "54": {
+  "r": "D",
+  "problema": ""
+ },
+ "55": {
+  "r": "A",
+  "problema": ""
+ },
+ "56": {
+  "r": "C",
+  "problema": ""
+ },
+ "57": {
+  "r": "C",
+  "problema": ""
+ },
+ "58": {
+  "r": "BE",
+  "problema": ""
+ },
+ "59": {
+  "r": "B",
+  "problema": ""
+ },
+ "60": {
+  "r": "B",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "C",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "CD",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "A",
+  "problema": ""
+ },
+ "68": {
+  "r": "B",
+  "problema": ""
+ },
+ "69": {
+  "r": "B",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "B",
+  "problema": ""
+ },
+ "72": {
+  "r": "D",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "AC",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": ""
+ },
+ "76": {
+  "r": "B",
+  "problema": ""
+ },
+ "77": {
+  "r": "C",
+  "problema": ""
+ },
+ "78": {
+  "r": "BD",
+  "problema": ""
+ },
+ "79": {
+  "r": "B",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "C",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "AB",
+  "problema": ""
+ },
+ "84": {
+  "r": "B",
+  "problema": ""
+ },
+ "85": {
+  "r": "D",
+  "problema": ""
+ },
+ "86": {
+  "r": "C",
+  "problema": ""
+ },
+ "87": {
+  "r": "BC",
+  "problema": ""
+ },
+ "88": {
+  "r": "D",
+  "problema": ""
+ },
+ "89": {
+  "r": "C",
+  "problema": ""
+ },
+ "90": {
+  "r": "C",
+  "problema": ""
+ },
+ "91": {
+  "r": "D",
+  "problema": ""
+ },
+ "92": {
+  "r": "A",
+  "problema": ""
+ },
+ "93": {
+  "r": "D",
+  "problema": "Sem erro conhecido, mas NÃO CONFIRMADO literalmente: o material oficial consultado só diz que o fornecedor (product vendor) cria e melhora produtos digitais; o trecho 'e as ofertas ligadas a eles' não foi conferido. Sugestão: retirar esse trecho. Gabarito D continua o único defensável. Fonte: https://www.mitsm.de/wp-content/uploads/2026/03/ITIL_FND_Bridge_SP2_Rationales_EN_v5.0.pdf (questão 4, alternativa D)"
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "B",
+  "problema": ""
+ },
+ "97": {
+  "r": "C",
+  "problema": ""
+ },
+ "98": {
+  "r": "B",
+  "problema": ""
+ },
+ "99": {
+  "r": "A",
+  "problema": ""
+ },
+ "100": {
+  "r": "D",
+  "problema": ""
+ },
+ "101": {
+  "r": "A",
+  "problema": ""
+ },
+ "102": {
+  "r": "A",
+  "problema": ""
+ },
+ "103": {
+  "r": "AB",
+  "problema": ""
+ },
+ "104": {
+  "r": "A",
+  "problema": ""
+ },
+ "105": {
+  "r": "B",
+  "problema": ""
+ },
+ "106": {
+  "r": "B",
+  "problema": ""
+ },
+ "107": {
+  "r": "A",
+  "problema": ""
+ },
+ "108": {
+  "r": "D",
+  "problema": ""
+ },
+ "109": {
+  "r": "DE",
+  "problema": ""
+ },
+ "110": {
+  "r": "A",
+  "problema": ""
+ },
+ "111": {
+  "r": "B",
+  "problema": ""
+ },
+ "112": {
+  "r": "A",
+  "problema": ""
+ },
+ "113": {
+  "r": "C",
+  "problema": ""
+ },
+ "114": {
+  "r": "C",
+  "problema": ""
+ },
+ "115": {
+  "r": "B",
+  "problema": ""
+ },
+ "116": {
+  "r": "B",
+  "problema": ""
+ },
+ "117": {
+  "r": "C",
+  "problema": ""
+ },
+ "118": {
+  "r": "D",
+  "problema": ""
+ },
+ "119": {
+  "r": "AB",
+  "problema": ""
+ },
+ "120": {
+  "r": "AD",
+  "problema": ""
+ }
+}

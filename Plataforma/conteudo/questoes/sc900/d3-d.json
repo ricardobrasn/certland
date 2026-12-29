@@ -1,0 +1,855 @@
+[
+ {
+  "dominio": 3,
+  "enunciado": "Para que serve a página de cobertura MITRE ATT&CK do Microsoft Sentinel?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mostrar quais táticas e técnicas as detecções cobrem",
+    "Certa: ajuda a enxergar lacunas de detecção em relação ao framework."
+   ],
+   [
+    "Calcular o preço da ingestão de dados por conector",
+    "Custos são vistos em ferramentas de cobrança e uso."
+   ],
+   [
+    "Listar quais usuários estão sem autenticação multifator",
+    "Isso é visto no Microsoft Entra."
+   ],
+   [
+    "Aplicar correções de sistema nos servidores monitorados",
+    "O Sentinel não instala atualizações."
+   ]
+  ],
+  "resolver": "MITRE ATT&CK cataloga comportamentos de invasores; mapear as regras a ele revela o que falta detectar.",
+  "executar": [
+   "No Sentinel, abra MITRE ATT&CK.",
+   "Escolha uma técnica sem cobertura e procure um modelo de regra para ela."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A equipe quer que incidentes de um tipo específico sejam atribuídos a um analista e tenham a severidade alterada automaticamente, sem criar um fluxo no Logic Apps. O que usar no Microsoft Sentinel?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Regras de automação",
+    "Certa: tratam incidentes de forma central, como atribuir, marcar e mudar severidade."
+   ],
+   [
+    "Conectores de dados",
+    "Cuidam da entrada de dados, não do tratamento de incidentes."
+   ],
+   [
+    "Notebooks Jupyter",
+    "Servem a análises avançadas feitas por pessoas."
+   ],
+   [
+    "Pastas de trabalho",
+    "Apresentam dados em painéis."
+   ]
+  ],
+  "resolver": "Ações simples sobre o incidente cabem em regras de automação; fluxos com outros sistemas pedem playbooks.",
+  "executar": [
+   "Em Automação, crie uma regra com gatilho de criação de incidente.",
+   "Adicione as ações de atribuir proprietário e alterar severidade."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O Sentinel recebeu dezenas de alertas relacionados ao mesmo ataque. Como a solução ajuda o analista a não tratar cada um isoladamente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Agrupando alertas relacionados em um incidente",
+    "Certa: o incidente reúne alertas, entidades e evidências em um só caso."
+   ],
+   [
+    "Apagando os alertas repetidos depois de uma hora",
+    "Os alertas são preservados como evidência."
+   ],
+   [
+    "Enviando cada alerta por e-mail a um analista diferente",
+    "Isso fragmentaria a investigação."
+   ],
+   [
+    "Suspendendo a coleta de dados até o fim do ataque",
+    "Interromper a coleta deixaria a equipe sem visibilidade."
+   ]
+  ],
+  "resolver": "Incidente é a unidade de investigação, formada por um ou mais alertas relacionados.",
+  "executar": [
+   "Abra a fila de incidentes no portal do Defender.",
+   "Selecione um incidente e explore a história do ataque e as entidades."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um analista quer cruzar eventos de logon com uma lista própria de ex-funcionários no Microsoft Sentinel. Qual recurso atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Lista de observação (watchlist)",
+    "Certa: guarda dados fornecidos pela empresa para correlacionar com eventos."
+   ],
+   [
+    "Link compartilhável do Bastion",
+    "Permite conectar a uma VM sem usar o portal."
+   ],
+   [
+    "Rótulo de confidencialidade",
+    "Classifica documentos e mensagens."
+   ],
+   [
+    "Grupo de segurança de aplicativo",
+    "Agrupa interfaces de VMs em regras de rede."
+   ]
+  ],
+  "resolver": "Lista própria usada em consultas e regras é a watchlist.",
+  "executar": [
+   "No Sentinel, crie uma watchlist a partir de um arquivo CSV.",
+   "Use a função `_GetWatchlist('NOME')` em uma consulta KQL."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais duas atividades fazem parte das capacidades do Microsoft Sentinel? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Investigar incidentes com um grafo de entidades",
+    "Certa: o grafo mostra relações entre usuários, dispositivos e endereços."
+   ],
+   [
+    "Coletar logs de várias nuvens e de ambientes locais",
+    "Certa: conectores trazem dados de fontes Microsoft e de terceiros."
+   ],
+   [
+    "Emitir certificados TLS para sites públicos",
+    "Certificados são geridos em serviços como o Key Vault."
+   ],
+   [
+    "Aplicar rótulos de retenção a documentos",
+    "É recurso do Microsoft Purview."
+   ],
+   [
+    "Conceder funções administrativas temporárias",
+    "É recurso do Privileged Identity Management."
+   ]
+  ],
+  "resolver": "Lembre as quatro etapas: coletar, detectar, investigar e responder.",
+  "executar": [
+   "Leia a visão geral do Sentinel e associe cada recurso a uma das quatro etapas."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Qual linguagem é usada para consultar logs e criar regras de detecção no Microsoft Sentinel?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Kusto Query Language (KQL)",
+    "Certa: é a linguagem de consulta do Azure Monitor Logs, do Sentinel e da busca avançada do Defender."
+   ],
+   [
+    "Transact-SQL (T-SQL)",
+    "É usada no SQL Server e no Azure SQL."
+   ],
+   [
+    "PowerShell",
+    "É linguagem de script e automação, não a de consulta de logs do Sentinel."
+   ],
+   [
+    "HTML",
+    "É linguagem de marcação de páginas."
+   ]
+  ],
+  "resolver": "KQL é comum às ferramentas de log e busca da Microsoft.",
+  "executar": [
+   "Abra os logs do workspace.",
+   "Execute `SecurityIncident | summarize count() by Severity`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Onde o Microsoft Sentinel guarda os dados de log ingeridos para análise?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Em um workspace do Log Analytics",
+    "Certa: o Sentinel é habilitado sobre um workspace do Azure Monitor."
+   ],
+   [
+    "Em um cofre do Azure Key Vault",
+    "O cofre guarda segredos, chaves e certificados, não logs."
+   ],
+   [
+    "Em caixas de correio do Exchange",
+    "Caixas de correio podem ser fonte de eventos, não o repositório."
+   ],
+   [
+    "Na memória do navegador do analista",
+    "Os dados ficam no serviço de nuvem."
+   ]
+  ],
+  "resolver": "O Sentinel é ativado em um workspace do Log Analytics, que armazena os dados.",
+  "executar": [
+   "Crie um workspace: `az monitor log-analytics workspace create --resource-group GRUPO --workspace-name WORKSPACE`.",
+   "Habilite o Sentinel nesse workspace."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma empresa nova no Microsoft Sentinel pergunta em qual portal deve planejar sua operação, já que o suporte no portal do Azure tem data para terminar. Qual é a orientação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Portal do Microsoft Defender",
+    "Certa: a Microsoft consolida ali o Sentinel, e o portal do Azure deixa de ter suporte após 31 de março de 2027."
+   ],
+   [
+    "Portal do Microsoft Purview",
+    "Reúne soluções de conformidade e dados, não a operação do Sentinel."
+   ],
+   [
+    "Centro de administração do Microsoft Entra",
+    "Administra identidades e acesso."
+   ],
+   [
+    "Centro de administração do Intune",
+    "Administra dispositivos e aplicativos."
+   ]
+  ],
+  "resolver": "As operações de segurança estão sendo unificadas em security.microsoft.com, inclusive o Sentinel.",
+  "executar": [
+   "Acesse security.microsoft.com e abra Microsoft Sentinel.",
+   "Leia o guia de transição em learn.microsoft.com/azure/sentinel/move-to-defender."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um usuário que costuma trabalhar no Brasil em horário comercial passa a baixar grandes volumes de dados de madrugada. Qual capacidade do Microsoft Sentinel compara isso ao comportamento habitual?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Análise de comportamento de usuários e entidades (UEBA)",
+    "Certa: cria perfis de comportamento e destaca anomalias."
+   ],
+   [
+    "Hub de conteúdo com soluções prontas",
+    "Distribui conectores, regras e painéis."
+   ],
+   [
+    "Normalização de dados com ASIM",
+    "Padroniza formatos de log, sem avaliar comportamento."
+   ],
+   [
+    "Integração com sistemas de tíquetes",
+    "Abre chamados, mas não identifica desvios."
+   ]
+  ],
+  "resolver": "Desvio em relação à linha de base de um usuário é análise comportamental.",
+  "executar": [
+   "Nas configurações do Sentinel, abra a análise de comportamento de entidades.",
+   "Ative as fontes de dados e abra a página de um usuário."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um cientista de dados quer usar bibliotecas de aprendizado de máquina em Python para investigar dados do Microsoft Sentinel. Qual recurso é apropriado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Notebooks Jupyter",
+    "Certa: permitem análises e visualizações que não existem prontas no Sentinel."
+   ],
+   [
+    "Regras de automação",
+    "Executam ações simples sobre incidentes."
+   ],
+   [
+    "Listas de observação",
+    "Só armazenam dados para correlação."
+   ],
+   [
+    "Modelos de pastas de trabalho",
+    "Criam painéis, sem executar código Python livre."
+   ]
+  ],
+  "resolver": "Python com bibliotecas de análise é o território dos notebooks.",
+  "executar": [
+   "No Sentinel, abra Notebooks.",
+   "Escolha um modelo de introdução e siga as instruções de ambiente."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "O que é o hub de conteúdo do Microsoft Sentinel?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um catálogo de soluções com conectores, regras e painéis prontos",
+    "Certa: permite instalar pacotes de conteúdo por produto ou cenário."
+   ],
+   [
+    "Um repositório de documentos confidenciais da organização",
+    "Documentos ficam em serviços como o SharePoint."
+   ],
+   [
+    "Uma rede de entrega que acelera páginas da web",
+    "Isso é uma CDN, como a do Azure Front Door."
+   ],
+   [
+    "Um arquivo morto de logs antigos com baixo custo",
+    "Isso trata de retenção de dados, não de conteúdo de segurança."
+   ]
+  ],
+  "resolver": "O hub acelera a implantação com conteúdo pronto para uso.",
+  "executar": [
+   "Abra o Hub de conteúdo no Sentinel.",
+   "Instale a solução do Microsoft Entra ID e veja os itens incluídos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A equipe adiciona ao Microsoft Sentinel uma lista de IPs e domínios maliciosos conhecidos. Qual é o benefício?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Detectar eventos nos logs que correspondam a esses indicadores",
+    "Certa: a inteligência contra ameaças é cruzada com os dados coletados."
+   ],
+   [
+    "Bloquear automaticamente esses endereços em todo firewall",
+    "O cruzamento gera detecções; o bloqueio exige uma ação de resposta."
+   ],
+   [
+    "Reduzir a zero a chance de falsos positivos nos alertas",
+    "Indicadores ajudam, mas não eliminam falsos positivos."
+   ],
+   [
+    "Dispensar a coleta de logs de rede e de identidade",
+    "Sem logs não há com o que comparar os indicadores."
+   ]
+  ],
+  "resolver": "Indicadores de comprometimento só têm valor quando comparados aos eventos do ambiente.",
+  "executar": [
+   "Ative o conector de inteligência contra ameaças da Microsoft.",
+   "Habilite uma regra de análise que cruze indicadores com seus logs."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um ataque começou com um e-mail de phishing, comprometeu um notebook e depois uma conta. Qual solução correlaciona automaticamente os sinais desses domínios em um único incidente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Defender XDR",
+    "Certa: coordena detecção e resposta entre e-mail, dispositivos, identidades e aplicativos."
+   ],
+   [
+    "Azure DDoS Protection",
+    "Trata apenas de ataques de negação de serviço."
+   ],
+   [
+    "Microsoft Purview eDiscovery",
+    "Localiza e preserva conteúdo para casos legais."
+   ],
+   [
+    "Azure Policy",
+    "Avalia a conformidade de recursos do Azure."
+   ]
+  ],
+  "resolver": "Vários domínios em uma só história de ataque é a ideia de XDR, detecção e resposta estendidas.",
+  "executar": [
+   "Em security.microsoft.com, abra Incidentes.",
+   "Veja em um incidente os alertas vindos de serviços diferentes."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Quais dois produtos são serviços cujos sinais compõem o Microsoft Defender XDR? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Microsoft Defender para Ponto de Extremidade",
+    "Certa: fornece os sinais de dispositivos."
+   ],
+   [
+    "Microsoft Defender para Office 365",
+    "Certa: fornece os sinais de e-mail e colaboração."
+   ],
+   [
+    "Azure Bastion",
+    "É um serviço de acesso remoto a VMs."
+   ],
+   [
+    "Azure Key Vault",
+    "É um cofre de segredos, não um componente do XDR."
+   ],
+   [
+    "Portal de Confiança do Serviço",
+    "Publica relatórios de auditoria e conformidade da Microsoft."
+   ]
+  ],
+  "resolver": "Os pilares são ponto de extremidade, Office 365, identidade e aplicativos de nuvem.",
+  "executar": [
+   "Leia learn.microsoft.com/defender-xdr/microsoft-365-defender.",
+   "Associe cada produto ao ativo que ele protege."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um ransomware começa a se espalhar às 3h da manhã. Qual recurso do Microsoft Defender XDR pode conter automaticamente os ativos comprometidos enquanto o ataque ocorre?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Interrupção automática de ataques",
+    "Certa: usa sinais de alta confiança para conter dispositivos e usuários e limitar o avanço."
+   ],
+   [
+    "Classificação de segurança da Microsoft",
+    "Mede a postura, sem agir durante um ataque."
+   ],
+   [
+    "Treinamento de simulação de ataque",
+    "Educa usuários com phishing simulado."
+   ],
+   [
+    "Relatórios de análise de ameaças",
+    "Informam sobre ameaças, mas não contêm ativos."
+   ]
+  ],
+  "resolver": "Conter em andamento, sem intervenção humana, é a interrupção automática (attack disruption).",
+  "executar": [
+   "Leia learn.microsoft.com/defender-xdr/automatic-attack-disruption.",
+   "No portal, veja as ações executadas na Central de Ações."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um analista quer escrever consultas sobre dados brutos de dispositivos, e-mails, identidades e aplicativos no Defender XDR. Qual ferramenta usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Busca avançada (advanced hunting)",
+    "Certa: permite consultas em KQL sobre dados de vários domínios."
+   ],
+   [
+    "Central de Ações",
+    "Mostra ações de correção pendentes e concluídas."
+   ],
+   [
+    "Página de envios",
+    "Envia arquivos, URLs e e-mails para análise da Microsoft."
+   ],
+   [
+    "Configurações de notificação",
+    "Definem quem recebe avisos por e-mail."
+   ]
+  ],
+  "resolver": "Consulta livre sobre dados brutos é a busca avançada.",
+  "executar": [
+   "No portal do Defender, abra Investigação e resposta > Busca > Busca avançada.",
+   "Execute `EmailEvents | where ThreatTypes has 'Phish' | take 10`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Qual comparação entre Microsoft Sentinel e Microsoft Defender XDR está correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Sentinel reúne dados de qualquer fonte; o XDR foca sinais do Defender",
+    "Certa: o SIEM tem alcance amplo e o XDR tem integração profunda com os produtos."
+   ],
+   [
+    "O Sentinel protege só e-mails; o XDR protege somente redes virtuais",
+    "Nenhuma das descrições corresponde aos produtos."
+   ],
+   [
+    "O Sentinel é local; o XDR é a versão em nuvem do mesmo produto",
+    "Ambos são serviços de nuvem, com finalidades distintas."
+   ],
+   [
+    "Os dois não podem ser usados juntos na mesma organização",
+    "São complementares e aparecem unidos no portal do Defender."
+   ]
+  ],
+  "resolver": "SIEM oferece amplitude de fontes; XDR oferece profundidade e resposta coordenada nos produtos Defender.",
+  "executar": [
+   "Leia sobre as operações de segurança unificadas no portal do Defender.",
+   "Compare as fontes de dados de cada produto."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Qual produto Defender é indicado para proteger notebooks, celulares e servidores contra ameaças avançadas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Defender para Ponto de Extremidade",
+    "Certa: previne, detecta, investiga e responde a ameaças em dispositivos."
+   ],
+   [
+    "Defender para Aplicativos de Nuvem",
+    "Controla o uso de aplicativos SaaS."
+   ],
+   [
+    "Defender para Office 365",
+    "Protege e-mail e colaboração."
+   ],
+   [
+    "Defender para Identidade",
+    "Detecta ataques a identidades."
+   ]
+  ],
+  "resolver": "Ponto de extremidade (endpoint) é o dispositivo: notebook, celular ou servidor.",
+  "executar": [
+   "No portal do Defender, abra Ativos > Dispositivos.",
+   "Veja a página de integração em Configurações > Pontos de extremidade."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "No Defender para Ponto de Extremidade, qual capacidade registra o comportamento do dispositivo para detectar e investigar ataques que passaram pela prevenção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Detecção e resposta de ponto de extremidade (EDR)",
+    "Certa: dá visibilidade pós-violação e permite responder."
+   ],
+   [
+    "Redução da superfície de ataque",
+    "Diminui as formas de entrada, antes do ataque."
+   ],
+   [
+    "Filtragem de conteúdo da web",
+    "Restringe o acesso a categorias de sites."
+   ],
+   [
+    "Treinamento de simulação de ataque",
+    "É recurso do Defender para Office 365, voltado a pessoas."
+   ]
+  ],
+  "resolver": "Prevenção vem antes; EDR cuida do que ocorre depois que algo passou.",
+  "executar": [
+   "Abra a página de um dispositivo no portal do Defender.",
+   "Explore a guia Linha do tempo com os eventos registrados."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A empresa quer impedir que aplicativos do Office criem processos filhos, um comportamento comum em malware. Qual recurso do Defender para Ponto de Extremidade usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Regras de redução da superfície de ataque",
+    "Certa: bloqueiam comportamentos de software frequentemente explorados."
+   ],
+   [
+    "Isolamento de dispositivo da rede",
+    "É uma resposta a um dispositivo já suspeito."
+   ],
+   [
+    "Inventário de software",
+    "Mostra o que está instalado, sem bloquear comportamentos."
+   ],
+   [
+    "Pacote de investigação",
+    "Coleta dados para análise forense."
+   ]
+  ],
+  "resolver": "Bloquear um comportamento de risco antes do ataque é reduzir a superfície de ataque.",
+  "executar": [
+   "No Intune, abra Segurança do ponto de extremidade > Redução da superfície de ataque.",
+   "Crie uma política e ative a regra primeiro em modo de auditoria."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um notebook apresenta sinais claros de invasão. Qual ação do Defender para Ponto de Extremidade corta a comunicação dele com a rede, mas mantém o contato com o serviço Defender?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Isolar o dispositivo",
+    "Certa: impede a comunicação de rede e preserva a conexão com o serviço para investigação."
+   ],
+   [
+    "Executar uma verificação antivírus",
+    "Procura malware, mas não corta a rede."
+   ],
+   [
+    "Marcar o dispositivo com uma etiqueta",
+    "Só ajuda a organizar e filtrar dispositivos."
+   ],
+   [
+    "Excluir o alerta relacionado",
+    "Eliminaria a pista sem conter a ameaça."
+   ]
+  ],
+  "resolver": "Conter sem perder a visibilidade é a finalidade do isolamento.",
+  "executar": [
+   "Abra a página do dispositivo no portal do Defender.",
+   "No menu de ações, escolha Isolar dispositivo e registre o motivo.",
+   "Acompanhe o status na Central de Ações."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Uma equipe pequena recebe muitos alertas de phishing e quer que o Defender para Office 365 Plano 2 analise as evidências sozinho e indique as ações de correção. Qual capacidade usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Investigação e resposta automatizadas (AIR)",
+    "Certa: investiga os alertas de e-mail automaticamente e prepara as ações de correção."
+   ],
+   [
+    "Treinamento de simulação de ataque",
+    "Envia phishing falso para treinar usuários; não investiga alertas reais."
+   ],
+   [
+    "Relatório de status da proteção contra ameaças",
+    "Mostra números sobre as detecções, sem investigar cada alerta."
+   ],
+   [
+    "Políticas de Links Seguros",
+    "Verificam links no momento do clique, sem analisar os alertas gerados."
+   ]
+  ],
+  "resolver": "Analisar alertas e propor a correção sem trabalho manual é a função da investigação e resposta automatizadas, incluída no Plano 2.",
+  "executar": [
+   "Leia learn.microsoft.com/defender-office-365/air-about.",
+   "No portal do Defender, abra a página Investigações em https://security.microsoft.com/airinvestigation.",
+   "Consulte as ações que aguardam aprovação na Central de Ações."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Em quais sistemas o Microsoft Defender para Ponto de Extremidade pode ser usado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Windows, macOS, Linux, Android e iOS",
+    "Certa: há suporte a computadores, servidores e dispositivos móveis."
+   ],
+   [
+    "Somente Windows 11 e Windows Server",
+    "O suporte vai além do Windows."
+   ],
+   [
+    "Somente dispositivos móveis Android e iOS",
+    "Computadores e servidores também são cobertos."
+   ],
+   [
+    "Somente máquinas virtuais no Azure",
+    "Protege dispositivos onde quer que estejam."
+   ]
+  ],
+  "resolver": "A proteção é multiplataforma, ainda que os recursos variem por sistema.",
+  "executar": [
+   "Consulte os requisitos mínimos do Defender for Endpoint no Microsoft Learn.",
+   "Compare os recursos disponíveis em cada plataforma."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Qual característica descreve a proteção de última geração do Defender para Ponto de Extremidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usa aprendizado de máquina e nuvem para barrar malware novo",
+    "Certa: vai além de assinaturas e identifica ameaças emergentes."
+   ],
+   [
+    "Depende apenas de assinaturas atualizadas uma vez por mês",
+    "A proteção é atualizada continuamente e usa análise comportamental."
+   ],
+   [
+    "Exige que o usuário aprove cada arquivo antes de abrir",
+    "A análise é automática e em tempo real."
+   ],
+   [
+    "Só funciona depois que o dispositivo já foi comprometido",
+    "A proteção atua de forma preventiva."
+   ]
+  ],
+  "resolver": "Última geração significa antivírus com comportamento, heurística, aprendizado de máquina e nuvem.",
+  "executar": [
+   "No Windows, abra Segurança do Windows > Proteção contra vírus e ameaças.",
+   "Pelo PowerShell, rode `Get-MpComputerStatus` e veja o estado da proteção."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Usuários recebem e-mails com links que parecem inofensivos na entrega, mas passam a apontar para sites maliciosos depois. Qual recurso do Defender para Office 365 protege no momento do clique?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Links Seguros (Safe Links)",
+    "Certa: verifica a URL quando o usuário clica."
+   ],
+   [
+    "Anexos Seguros (Safe Attachments)",
+    "Analisa arquivos anexados, não links."
+   ],
+   [
+    "Rastreamento de mensagens",
+    "Mostra o caminho de um e-mail, sem proteger o clique."
+   ],
+   [
+    "Filtro de spam de saída",
+    "Controla mensagens enviadas pela organização."
+   ]
+  ],
+  "resolver": "Proteção no momento do clique é a marca do Safe Links.",
+  "executar": [
+   "No portal do Defender, abra E-mail e colaboração > Políticas e regras > Políticas de ameaça.",
+   "Abra Links seguros e revise a política aplicada."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um anexo de e-mail contém malware ainda desconhecido pelos antivírus. Qual recurso do Defender para Office 365 abre o arquivo em um ambiente virtual isolado antes da entrega?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Anexos Seguros (Safe Attachments)",
+    "Certa: detona o anexo em ambiente isolado para observar o comportamento."
+   ],
+   [
+    "Links Seguros (Safe Links)",
+    "Verifica URLs em mensagens e documentos."
+   ],
+   [
+    "Filtro de conexão",
+    "Avalia o IP do servidor remetente."
+   ],
+   [
+    "Lista de bloqueios do locatário",
+    "Bloqueia itens já conhecidos, o que não é o caso."
+   ]
+  ],
+  "resolver": "Malware desconhecido em anexo pede análise de comportamento em área isolada.",
+  "executar": [
+   "Em Políticas de ameaça, abra Anexos seguros.",
+   "Compare as ações Bloquear e Entrega dinâmica."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "A empresa quer enviar campanhas de phishing falsas aos funcionários e oferecer treinamento a quem cair. Qual opção oferece isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Defender para Office 365 Plano 2",
+    "Certa: inclui o Treinamento de simulação de ataque."
+   ],
+   [
+    "Defender para Office 365 Plano 1",
+    "Traz Links e Anexos Seguros, mas não as simulações."
+   ],
+   [
+    "Proteção interna das caixas de correio na nuvem",
+    "Cobre spam e malware conhecidos, sem simulações."
+   ],
+   [
+    "Defender para Identidade",
+    "Protege identidades e não envia campanhas de treinamento."
+   ]
+  ],
+  "resolver": "Simulação de ataque, Explorador de Ameaças e investigação automatizada distinguem o Plano 2.",
+  "executar": [
+   "No portal do Defender, abra E-mail e colaboração > Treinamento de simulação de ataque.",
+   "Crie uma simulação para um grupo pequeno de teste."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Além do e-mail, quais dois locais podem ser protegidos pelos Anexos Seguros do Defender para Office 365? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Arquivos no SharePoint e no OneDrive",
+    "Certa: arquivos maliciosos nesses serviços são identificados e bloqueados."
+   ],
+   [
+    "Arquivos no Microsoft Teams",
+    "Certa: a proteção cobre também arquivos compartilhados no Teams."
+   ],
+   [
+    "Discos de máquinas virtuais na AWS",
+    "São tema do Defender para Nuvem."
+   ],
+   [
+    "Segredos do Azure Key Vault",
+    "O cofre não armazena anexos, e seu plano de proteção é outro."
+   ],
+   [
+    "Regras do Azure Firewall",
+    "Regras de rede não são arquivos a verificar."
+   ]
+  ],
+  "resolver": "O produto protege e-mail e colaboração; colaboração inclui SharePoint, OneDrive e Teams.",
+  "executar": [
+   "Em Anexos seguros, abra Configurações globais.",
+   "Ative a proteção para SharePoint, OneDrive e Microsoft Teams."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Um golpista envia mensagens com nome e endereço muito parecidos com os da diretora financeira. Qual proteção do Defender para Office 365 foi feita para esse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Proteção contra representação nas políticas antiphishing",
+    "Certa: detecta remetentes que imitam usuários ou domínios protegidos."
+   ],
+   [
+    "Verificação de anexos em ambiente isolado",
+    "A mensagem pode nem ter anexo."
+   ],
+   [
+    "Limpeza automática de mensagens já entregues",
+    "Remove mensagens depois da entrega, mas não identifica a imitação por si."
+   ],
+   [
+    "Filtro de mensagens enviadas em massa",
+    "Trata de e-mail em volume, não de um golpe direcionado."
+   ]
+  ],
+  "resolver": "Imitar pessoa ou domínio é representação (impersonation), coberta pelas políticas antiphishing.",
+  "executar": [
+   "Em Políticas de ameaça, abra Antiphishing.",
+   "Adicione a diretora como usuária a proteger e defina a ação."
+  ]
+ },
+ {
+  "dominio": 3,
+  "enunciado": "Depois da entrega, a Microsoft descobre que uma mensagem era phishing. Qual recurso a remove automaticamente das caixas de entrada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Limpeza automática de hora zero (ZAP)",
+    "Certa: age sobre mensagens já entregues quando o veredito muda."
+   ],
+   [
+    "Rastreamento de mensagens",
+    "Permite localizar mensagens, sem removê-las."
+   ],
+   [
+    "Autenticação SPF do domínio",
+    "Ajuda a validar remetentes na chegada."
+   ],
+   [
+    "Relatório de mensagens suspeitas pelo usuário",
+    "Depende de uma pessoa reportar, não é automático."
+   ]
+  ],
+  "resolver": "Ação retroativa sobre mensagens entregues é o ZAP.",
+  "executar": [
+   "Leia learn.microsoft.com/defender-office-365/zero-hour-auto-purge.",
+   "Verifique na política antispam se o ZAP está habilitado."
+  ]
+ }
+]

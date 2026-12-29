@@ -1,0 +1,803 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa usa AWS e Azure, e cada equipe aprendeu uma ferramenta diferente de provisionamento. A direção quer um único fluxo de trabalho para as duas nuvens. Por que o Terraform atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usa a mesma linguagem e os mesmos comandos com providers de cada nuvem",
+    "Escrever, planejar e aplicar funciona igual; o que muda são os providers e os recursos."
+   ],
+   [
+    "Converte os modelos do CloudFormation em modelos equivalentes do Azure",
+    "O Terraform não traduz modelos de uma ferramenta para outra."
+   ],
+   [
+    "Oferece recursos genéricos que funcionam em qualquer nuvem sem alteração",
+    "Cada provider tem tipos próprios, como `aws_instance` e `azurerm_linux_virtual_machine`."
+   ],
+   [
+    "Une as duas contas em uma só, com cobrança e credenciais compartilhadas",
+    "As contas seguem separadas, cada uma com suas credenciais e sua fatura."
+   ]
+  ],
+  "resolver": "O que se unifica é o fluxo e a linguagem, e não os recursos. Essa é a vantagem multinuvem do Terraform.",
+  "executar": [
+   "Declare os providers `aws` e `azurerm` em `required_providers`",
+   "Escreva um recurso simples de cada nuvem",
+   "Rode `terraform init`, `terraform plan` e `terraform apply` uma única vez para os dois"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um gerente acredita que basta trocar o provider de `aws` para `google` para que a mesma configuração rode no Google Cloud. O que você responde?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os recursos são próprios de cada provider e precisam ser reescritos",
+    "O fluxo é o mesmo, mas `aws_instance` não existe no provider do Google."
+   ],
+   [
+    "Funciona, desde que as credenciais do Google Cloud estejam configuradas",
+    "Credenciais não fazem o provider do Google entender recursos da AWS."
+   ],
+   [
+    "Funciona, mas só para recursos de rede, computação e armazenamento",
+    "Nem esses recursos são portáveis; os tipos e argumentos são diferentes."
+   ],
+   [
+    "Não é possível, pois o Terraform só aceita uma nuvem por empresa",
+    "O Terraform trabalha com várias nuvens, até na mesma configuração."
+   ]
+  ],
+  "resolver": "Agnóstico quanto à plataforma não quer dizer portável sem mudanças. O conhecimento do fluxo é reaproveitado; os blocos de recurso, não.",
+  "executar": [
+   "Abra registry.terraform.io e compare `aws_instance` com `google_compute_instance`",
+   "Observe os argumentos obrigatórios de cada um",
+   "Reescreva um recurso pequeno para a outra nuvem e rode `terraform validate`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação tem um balanceador no Azure, e o registro DNS dela fica na Cloudflare. O registro precisa apontar para o IP criado. Como o Terraform trata isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os dois recursos ficam na mesma configuração, e o DNS referencia o IP",
+    "O Terraform resolve a dependência entre providers e cria o registro depois do IP."
+   ],
+   [
+    "É preciso aplicar o Azure, copiar o IP e digitá-lo na outra ferramenta",
+    "A cópia manual é desnecessária, pois uma referência leva o valor de um recurso ao outro."
+   ],
+   [
+    "O provider do Azure passa a criar também registros na conta da Cloudflare",
+    "Cada provider fala só com a própria API; o da Cloudflare cria o registro."
+   ],
+   [
+    "O DNS precisa ir para o Azure, pois dependências só existem na mesma nuvem",
+    "O grafo de dependências não se limita a um provider."
+   ]
+  ],
+  "resolver": "Dependências entre plataformas diferentes são resolvidas pelo mesmo grafo. Esse é um ganho concreto do uso multinuvem.",
+  "executar": [
+   "Declare `azurerm_public_ip` e `cloudflare_dns_record` na mesma configuração",
+   "No registro, use a referência ao IP, como `azurerm_public_ip.app.ip_address`",
+   "Rode `terraform plan` e veja o valor do registro como `(known after apply)`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa mantém máquinas virtuais em VMware vSphere no próprio datacenter e bancos gerenciados na AWS. Ela quer um só processo de provisionamento. O que é correto afirmar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Terraform gerencia ambos, com um provider para cada plataforma",
+    "Existe provider para vSphere, então recursos locais e de nuvem seguem o mesmo fluxo."
+   ],
+   [
+    "O Terraform gerencia só a AWS, pois exige uma API de nuvem pública",
+    "Basta haver uma API e um provider; a plataforma pode ser local."
+   ],
+   [
+    "O Terraform gerencia ambos, desde que as máquinas migrem para a AWS",
+    "Não é preciso migrar nada para usar o mesmo processo."
+   ],
+   [
+    "O Terraform gerencia só o vSphere, por ser instalado no datacenter",
+    "O local de instalação não limita as plataformas acessíveis pela rede."
+   ]
+  ],
+  "resolver": "O cenário é de nuvem híbrida. O que importa é existir um provider capaz de falar com a API de cada lado.",
+  "executar": [
+   "Procure os providers `vsphere` e `aws` em registry.terraform.io",
+   "Declare os dois em `required_providers`",
+   "Execute o Terraform em uma máquina que alcance o vCenter e a internet"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Além de nuvens públicas, uma equipe quer gerenciar por código repositórios do GitHub, monitores do Datadog e registros DNS. O Terraform serve para isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sim, desde que exista um provider para a API de cada serviço",
+    "O Terraform não se limita a servidores; ele gerencia o que um provider expõe como recurso."
+   ],
+   [
+    "Sim, mas só dentro de máquinas virtuais que ele tenha criado",
+    "Esses serviços são SaaS, acessados por API, sem relação com máquinas virtuais."
+   ],
+   [
+    "Não, porque o Terraform só cria computação, rede e armazenamento",
+    "Ele também gerencia componentes de alto nível, como DNS e recursos de SaaS."
+   ],
+   [
+    "Não, porque serviços SaaS só podem ser configurados pelo navegador",
+    "Os serviços citados têm APIs e providers publicados."
+   ]
+  ],
+  "resolver": "Ser agnóstico quanto ao serviço significa que qualquer coisa com API e provider pode virar recurso gerenciado.",
+  "executar": [
+   "Procure `integrations/github` e `DataDog/datadog` em registry.terraform.io",
+   "Veja a lista de recursos de cada provider",
+   "Crie um repositório de teste com o recurso `github_repository`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa que só usa AWS compara CloudFormation e Terraform. Ela prevê contratar serviços de outros fornecedores no próximo ano. Qual diferença pesa a favor do Terraform?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele não é ligado a um fornecedor e cobre diversas plataformas",
+    "Um único fluxo atenderá a AWS e os futuros serviços que tenham provider."
+   ],
+   [
+    "Ele é declarativo, enquanto o CloudFormation é imperativo",
+    "As duas ferramentas são declarativas, então isso não as diferencia."
+   ],
+   [
+    "Ele permite versionar as definições, o que o CloudFormation impede",
+    "Modelos do CloudFormation também são arquivos e podem ficar no Git."
+   ],
+   [
+    "Ele dispensa credenciais da AWS, exigidas no CloudFormation",
+    "O Terraform também precisa de credenciais com permissão na conta."
+   ]
+  ],
+  "resolver": "Ambas são IaC declarativa e versionável. O que muda com novos fornecedores é a cobertura além da AWS.",
+  "executar": [
+   "Liste os fornecedores previstos para o próximo ano",
+   "Confira em registry.terraform.io se cada um tem provider mantido",
+   "Faça um piloto pequeno que use a AWS e um deles"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa tem uma plataforma interna com API própria e quer gerenciá-la com o mesmo fluxo do Terraform usado nas nuvens. Não há provider publicado. Qual é a saída?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Desenvolver um provider próprio para a API da plataforma",
+    "Providers são plugins, e qualquer organização pode escrever o seu."
+   ],
+   [
+    "Pedir à HashiCorp que inclua a API no binário do Terraform",
+    "As integrações ficam em providers separados, e não no binário principal."
+   ],
+   [
+    "Usar o provider da AWS e apontá-lo para a API interna",
+    "Esse provider só entende as APIs da AWS e não a de outra plataforma."
+   ],
+   [
+    "Migrar a plataforma para uma nuvem que já tenha provider",
+    "É um esforço desproporcional, já que dá para escrever o provider."
+   ]
+  ],
+  "resolver": "O Terraform é extensível por plugins. Sem provider público, a empresa pode criar um e usar internamente.",
+  "executar": [
+   "Leia o guia do Terraform Plugin Framework em developer.hashicorp.com/terraform/plugin/framework",
+   "Parta do repositório modelo `hashicorp/terraform-provider-scaffolding-framework`",
+   "Implemente um recurso simples com criar, ler, atualizar e excluir"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma organização avalia distribuir uma aplicação em duas nuvens gerenciadas com Terraform. Quais são dois motivos válidos para isso? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Aumentar a tolerância à falha de um provedor inteiro",
+    "Com a aplicação em duas nuvens, a queda de uma não precisa tirar tudo do ar."
+   ],
+   [
+    "Gerenciar as duas com um fluxo de trabalho consistente",
+    "O mesmo ciclo de escrita, plano e aplicação vale para ambas."
+   ],
+   [
+    "Replicar os dados entre nuvens sem outra ferramenta",
+    "O Terraform provisiona recursos; a replicação de dados precisa ser projetada à parte."
+   ],
+   [
+    "Eliminar as diferenças entre os serviços das nuvens",
+    "Cada nuvem mantém seus serviços, limites e tipos de recurso."
+   ],
+   [
+    "Reduzir o número de credenciais que a equipe mantém",
+    "Duas nuvens significam mais credenciais, e não menos."
+   ]
+  ],
+  "resolver": "Separe o que a arquitetura multinuvem dá, tolerância a falhas, do que o Terraform dá, consistência de fluxo. O restante não é entregue por nenhum dos dois.",
+  "executar": [
+   "Leia o caso Multi-Cloud Deployment em developer.hashicorp.com/terraform/intro/use-cases",
+   "Desenhe quais partes da aplicação ficariam em cada nuvem",
+   "Descreva um componente em cada uma e rode `terraform plan`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe já usa Terraform para criar o cluster Kubernetes gerenciado e quer aplicar o mesmo fluxo aos namespaces e deployments dentro dele. O que é correto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Há um provider de Kubernetes que gerencia objetos do cluster",
+    "O Terraform pode criar tanto o cluster quanto os recursos dentro dele."
+   ],
+   [
+    "O provider da nuvem cria também todos os objetos do cluster",
+    "Ele cuida do serviço de cluster; os objetos internos ficam na API do Kubernetes."
+   ],
+   [
+    "Objetos do cluster só podem ser criados pelo `kubectl`",
+    "O `kubectl` é um cliente da API, e outras ferramentas também podem usá-la."
+   ],
+   [
+    "O Terraform precisa ser instalado como pod no cluster",
+    "Ele pode rodar fora do cluster e acessar a API pela rede."
+   ]
+  ],
+  "resolver": "O Kubernetes tem uma API e um provider. Para o Terraform, é mais uma plataforma gerenciada pelo mesmo fluxo.",
+  "executar": [
+   "Adicione `hashicorp/kubernetes` em `required_providers`",
+   "Configure o acesso, por exemplo com `config_path = \"~/.kube/config\"`",
+   "Crie um `kubernetes_namespace_v1` e rode `terraform apply`",
+   "Confira com `kubectl get namespaces`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma profissional domina Terraform na AWS e vai assumir um projeto no Google Cloud. O que ela precisará aprender de novo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os serviços da nova nuvem e os recursos do provider dela",
+    "Os tipos de recurso, argumentos e conceitos da plataforma são específicos."
+   ],
+   [
+    "Os comandos do fluxo, porque mudam conforme a nuvem usada",
+    "`init`, `plan` e `apply` são os mesmos em qualquer provider."
+   ],
+   [
+    "A linguagem de configuração, trocada pela nativa do Google",
+    "A linguagem continua sendo a do Terraform."
+   ],
+   [
+    "O conceito de estado, que só existe quando se usa a AWS",
+    "O Terraform mantém estado com qualquer provider."
+   ]
+  ],
+  "resolver": "Linguagem, comandos e conceitos do Terraform são reaproveitados. O específico está no provider e na plataforma.",
+  "executar": [
+   "Leia a documentação do provider `hashicorp/google` em registry.terraform.io",
+   "Crie um `google_storage_bucket` de teste",
+   "Compare com o recurso equivalente que você já usa na AWS"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Duas equipes discutem dependência de fornecedor. Uma afirma que usar Terraform elimina o aprisionamento à nuvem. Qual avaliação é a mais correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Terraform reduz a dependência da ferramenta, mas não dos serviços usados",
+    "O fluxo vale para outras nuvens, porém a aplicação ainda depende dos serviços específicos."
+   ],
+   [
+    "O Terraform elimina a dependência, pois move os recursos entre as nuvens",
+    "Ele não migra recursos nem dados de uma nuvem para outra."
+   ],
+   [
+    "O Terraform aumenta a dependência, pois só há providers das nuvens maiores",
+    "Há milhares de providers, inclusive de plataformas locais e SaaS."
+   ],
+   [
+    "O Terraform não influencia, pois a linguagem dele muda em cada fornecedor",
+    "A linguagem é a mesma; só mudam os recursos disponíveis."
+   ]
+  ],
+  "resolver": "Evite extremos. A ferramenta é neutra, mas usar um banco proprietário de uma nuvem continua criando dependência dela.",
+  "executar": [
+   "Liste os serviços exclusivos da nuvem que sua aplicação usa",
+   "Marque quais têm equivalente em outra plataforma",
+   "Estime o que seria reescrito e o que seria migrado em uma troca"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe vai migrar da AWS para o Azure. Toda a infraestrutura atual está em Terraform. O que essa condição traz de útil para a migração?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um inventário preciso do que existe e um fluxo que a equipe já domina",
+    "A configuração mostra o que recriar, e o processo de trabalho continua o mesmo."
+   ],
+   [
+    "A troca automática das máquinas da AWS por máquinas do Azure no plano",
+    "O Terraform não converte recursos; é preciso escrever os do Azure."
+   ],
+   [
+    "A cópia dos bancos para o Azure ao executar `terraform apply`",
+    "O apply provisiona recursos, e a migração de dados é feita por outros meios."
+   ],
+   [
+    "A manutenção dos endereços IP públicos da AWS nos recursos do Azure",
+    "Os endereços pertencem ao provedor e não são levados pelo Terraform."
+   ]
+  ],
+  "resolver": "IaC ajuda por documentar e padronizar, e não por migrar sozinha. Recursos precisam ser reescritos e dados precisam ser movidos.",
+  "executar": [
+   "Extraia o inventário atual com `terraform state list`",
+   "Mapeie cada recurso para o equivalente em `azurerm`",
+   "Escreva e aplique os novos recursos em paralelo aos antigos",
+   "Mova os dados e só então destrua o ambiente antigo"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Onde uma equipe deve procurar para saber se já existe um provider público para um serviço que ela pretende gerenciar com Terraform?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "No Terraform Registry, que lista providers e a documentação deles",
+    "O Registry é o catálogo público de providers e módulos."
+   ],
+   [
+    "No Docker Hub, que distribui os providers em imagens de contêiner",
+    "Providers são plugins distribuídos por registries do Terraform, e não imagens."
+   ],
+   [
+    "No site de cada nuvem, pois é ela que hospeda todos os providers",
+    "Mesmo quando a nuvem mantém o provider, a publicação ocorre no Registry."
+   ],
+   [
+    "Na saída de `terraform version`, que lista os providers existentes",
+    "O comando mostra a versão e os providers do diretório atual, e não um catálogo."
+   ]
+  ],
+  "resolver": "A procura é por um catálogo público. O endereço registry.terraform.io reúne providers, módulos e sua documentação.",
+  "executar": [
+   "Acesse registry.terraform.io e abra Browse Providers",
+   "Pesquise pelo nome do serviço",
+   "Verifique quem publica, a data da última versão e a documentação"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe quer gerar imagens de máquina com o agente de segurança já instalado e depois criar servidores a partir delas. Como dividir o trabalho entre as ferramentas da HashiCorp?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Packer constrói a imagem, e Terraform cria os servidores com ela",
+    "O Packer é voltado a imagens; o Terraform provisiona a infraestrutura que as usa."
+   ],
+   [
+    "Terraform constrói a imagem, e Packer cria os servidores com ela",
+    "Os papéis estão invertidos em relação à finalidade de cada ferramenta."
+   ],
+   [
+    "Vault constrói a imagem, e Terraform cria os servidores com ela",
+    "O Vault gerencia segredos e não gera imagens de máquina."
+   ],
+   [
+    "Packer constrói a imagem, e Consul cria os servidores com ela",
+    "O Consul cuida de rede e descoberta de serviços, e não de provisionamento."
+   ]
+  ],
+  "resolver": "Imagem pronta mais provisionamento por código é a base da infraestrutura imutável. Packer produz a imagem e Terraform a consome.",
+  "executar": [
+   "Escreva um modelo `imagem.pkr.hcl` e rode `packer init .` e `packer build .`",
+   "Consulte a imagem gerada com uma fonte de dados, como `aws_ami`",
+   "Use o identificador na instância e rode `terraform apply`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma configuração cria dez buckets independentes e uma rede com três sub-redes. A equipe nota que vários recursos são criados ao mesmo tempo. Por que isso é possível?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O grafo de dependências mostra o que pode ser criado em paralelo",
+    "Recursos sem relação entre si são processados juntos; os dependentes esperam."
+   ],
+   [
+    "Os providers ignoram as dependências para ganhar velocidade",
+    "As sub-redes ainda aguardam a rede; as dependências são respeitadas."
+   ],
+   [
+    "O Terraform reúne todos os recursos em uma única chamada de API",
+    "Cada recurso gera suas próprias chamadas à API do provedor."
+   ],
+   [
+    "Os arquivos `.tf` são divididos entre vários processos de apply",
+    "Há uma só execução, que percorre um grafo formado por todos os arquivos."
+   ]
+  ],
+  "resolver": "Descrever o estado final, sem impor ordem, deixa a ferramenta livre para paralelizar o que é independente.",
+  "executar": [
+   "Aplique uma configuração com vários recursos independentes",
+   "Observe as mensagens `Creating...` simultâneas",
+   "Compare com `terraform apply -parallelism=1` em um ambiente de teste"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um projeto foi encerrado e a empresa quer remover tudo o que ele criou, sem deixar discos e endereços esquecidos gerando custo. Por que ter usado Terraform facilita?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os recursos do projeto são conhecidos e podem ser removidos em conjunto",
+    "A ferramenta sabe o que criou e destrói na ordem correta, sem busca manual."
+   ],
+   [
+    "Os recursos têm validade e são apagados quando o repositório é arquivado",
+    "Arquivar o repositório não afeta a infraestrutura em execução."
+   ],
+   [
+    "Os recursos param de ser cobrados quando ninguém roda apply neles por um mês",
+    "A cobrança segue enquanto o recurso existir no provedor."
+   ],
+   [
+    "Os recursos criados à mão no projeto também são localizados e removidos",
+    "O que não é gerenciado pelo Terraform fica de fora e precisa ser tratado à parte."
+   ]
+  ],
+  "resolver": "Desativar com segurança depende de saber o que existe. A IaC mantém essa relação do começo ao fim da vida dos recursos.",
+  "executar": [
+   "Veja os recursos com `terraform state list`",
+   "Revise a remoção com `terraform plan -destroy`",
+   "Salve os dados necessários e execute `terraform destroy`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Depois da adoção do Terraform, engenheiros continuam mudando recursos pelo console, e os planos aparecem com diferenças inesperadas. Quais duas medidas combatem a causa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Restringir a escrita no console em recursos gerenciados",
+    "Com permissão só de leitura no dia a dia, a mudança passa a ocorrer pelo código."
+   ],
+   [
+    "Estabelecer o repositório como único caminho de mudança",
+    "Um processo claro evita que a realidade se afaste da configuração."
+   ],
+   [
+    "Trocar `terraform apply` por scripts que chamam a API",
+    "Isso abandonaria o plano e o modelo declarativo, sem conter o uso do console."
+   ],
+   [
+    "Remover do repositório os recursos que aparecem com diferenças",
+    "Tirar o bloco levaria o Terraform a propor a destruição do recurso."
+   ],
+   [
+    "Rodar `terraform plan` com menos frequência no ambiente",
+    "As diferenças continuariam existindo, só que descobertas mais tarde."
+   ]
+  ],
+  "resolver": "A causa é haver dois caminhos de mudança. A solução combina processo e permissão, mantendo o código como fonte da definição.",
+  "executar": [
+   "Dê às pessoas uma função somente de leitura no console de produção",
+   "Reserve a escrita para a identidade usada pelo pipeline",
+   "Defina um acesso de emergência, com registro e ajuste posterior no código"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Apenas uma pessoa sabe montar o ambiente de produção, seguindo passos que ela guarda de memória. Que risco a adoção de IaC reduz diretamente nesse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A dependência do conhecimento de uma única pessoa",
+    "O processo passa a estar em código compartilhado, que outros leem e executam."
+   ],
+   [
+    "A possibilidade de o provedor de nuvem ficar indisponível",
+    "A IaC não muda a disponibilidade do provedor."
+   ],
+   [
+    "A chance de a aplicação ter falhas no código de negócio",
+    "Defeitos da aplicação são tratados com testes de software."
+   ],
+   [
+    "A perda dos registros gravados no banco de produção",
+    "Isso é papel do backup, e não da definição da infraestrutura."
+   ]
+  ],
+  "resolver": "O problema descrito é conhecimento concentrado. Codificar o ambiente transforma memória individual em ativo da equipe.",
+  "executar": [
+   "Peça à pessoa que descreva um componente em Terraform com um colega",
+   "Guarde a configuração no repositório da equipe",
+   "Faça outra pessoa recriar o componente em um ambiente de teste"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe quer que a infraestrutura seja atualizada sempre que uma mudança for aprovada no Git, sem alguém digitar comandos na própria máquina. O que torna isso possível com o Terraform?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A definição em arquivos, que um pipeline pode planejar e aplicar",
+    "Como tudo está em código e a CLI roda sem interação, a execução é automatizável."
+   ],
+   [
+    "Um agente nos recursos, que lê o Git e aplica as mudanças sozinho",
+    "O Terraform não instala agentes nos recursos que gerencia."
+   ],
+   [
+    "O comando `terraform fmt`, que envia as mudanças ao provedor",
+    "Esse comando apenas ajusta a formatação dos arquivos locais."
+   ],
+   [
+    "O próprio Git, que executa os arquivos `.tf` ao receber um merge",
+    "O Git só guarda versões; quem executa é um pipeline ou uma plataforma."
+   ]
+  ],
+  "resolver": "IaC permite aplicar CI/CD à infraestrutura. Falta só um executor que reaja à aprovação e rode o fluxo.",
+  "executar": [
+   "No pipeline, rode `terraform init -input=false`",
+   "Gere o plano com `terraform plan -input=false -out=plano.bin`",
+   "Após o merge, aplique com `terraform apply -input=false plano.bin`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um arquiteto compara duas abordagens para manter 200 servidores: atualizar cada um no lugar ou substituí-los por versões novas. Qual é uma vantagem da substituição?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Todos passam a partir da mesma versão conhecida e testada",
+    "Não há acúmulo de atualizações parciais que deixem servidores diferentes entre si."
+   ],
+   [
+    "Os dados locais dos servidores antigos passam para os novos",
+    "Dados locais se perdem na troca, e por isso devem ficar fora do servidor."
+   ],
+   [
+    "A troca ocorre sem planejar a transferência do tráfego",
+    "Ainda é preciso planejar a troca para não interromper o serviço."
+   ],
+   [
+    "Cada servidor pode manter ajustes próprios feitos à mão",
+    "A substituição descarta ajustes manuais, justamente para manter a uniformidade."
+   ]
+  ],
+  "resolver": "Atualizar no lugar pode falhar em alguns servidores e gerar versões intermediárias. Substituir troca um estado conhecido por outro.",
+  "executar": [
+   "Leia o artigo sobre infraestrutura mutável e imutável em hashicorp.com/resources",
+   "Use `lifecycle { create_before_destroy = true }` em um recurso de teste",
+   "Troque a imagem e observe a ordem de criação e remoção"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe quer testar mudanças de infraestrutura antes da produção, assim como já faz com software. Como a IaC viabiliza isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um ambiente temporário é criado com o mesmo código, testado e removido",
+    "A mesma definição gera um ambiente equivalente, onde o erro não afeta usuários."
+   ],
+   [
+    "O Terraform simula o comportamento da aplicação durante o `plan`",
+    "O plano prevê ações sobre recursos, e não o funcionamento da aplicação."
+   ],
+   [
+    "Cada mudança é aplicada na produção e desfeita se houver reclamação",
+    "Isso usa os usuários como teste e não valida nada com antecedência."
+   ],
+   [
+    "O provedor mantém uma cópia gratuita da produção para fazer testes",
+    "Nenhum provedor oferece isso; ambientes de teste precisam ser criados."
+   ]
+  ],
+  "resolver": "O reúso da definição permite ensaiar em um ambiente descartável. O plano ajuda, mas não substitui um teste real.",
+  "executar": [
+   "Crie o ambiente de teste com `terraform apply -var-file=teste.tfvars`, em um estado separado",
+   "Rode os testes automatizados contra ele",
+   "Remova com `terraform destroy -var-file=teste.tfvars`"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A área financeira exige a etiqueta `centro_custo` em todos os recursos AWS de uma configuração, inclusive nos que forem criados depois. O que atende com menos repetição no código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Declarar a etiqueta em `default_tags`, no bloco `provider`",
+    "O provider AWS acrescenta essas etiquetas aos recursos que ele gerencia e que aceitam `tags`, atuais e futuros."
+   ],
+   [
+    "Escrever a etiqueta em `tags`, em cada um dos recursos",
+    "Funciona, mas repete o código e depende de ninguém esquecer nos recursos novos."
+   ],
+   [
+    "Incluir a etiqueta pelo console, no fim de cada mês",
+    "É um trabalho manual, sujeito a falhas e fora do controle do código."
+   ],
+   [
+    "Informar a etiqueta em `required_providers`, junto da versão",
+    "Esse bloco declara origem e versão dos providers, e não etiquetas de recursos."
+   ]
+  ],
+  "resolver": "O requisito vale para todos os recursos, até os futuros. Um padrão definido uma única vez no provider evita a repetição e o esquecimento.",
+  "executar": [
+   "No bloco `provider \"aws\"`, acrescente `default_tags { tags = { centro_custo = \"CODIGO\" } }`, com uma quebra de linha por bloco ou argumento",
+   "Rode `terraform plan` e procure a etiqueta em `tags_all`",
+   "Confira exceções, como `aws_autoscaling_group`, na documentação do provider"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma loja tem picos de acesso imprevisíveis, que duram poucos minutos. Alguém propõe rodar `terraform apply` com mais servidores a cada pico. Qual é o melhor uso da IaC nesse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Descrever no código um grupo com escalonamento automático",
+    "A regra fica versionada, e o próprio serviço da nuvem reage aos picos em tempo real."
+   ],
+   [
+    "Deixar um `terraform apply` rodando em ciclo a cada minuto",
+    "O Terraform aplica uma configuração; ele não observa a carga nem decide a capacidade."
+   ],
+   [
+    "Manter no código, o ano todo, a capacidade do maior pico",
+    "Atende à demanda, mas paga por servidores ociosos na maior parte do tempo."
+   ],
+   [
+    "Tirar os servidores do código e ajustá-los pelo console",
+    "Perde os benefícios da IaC e ainda depende de alguém reagir a tempo."
+   ]
+  ],
+  "resolver": "A reação precisa ocorrer em minutos e sem pessoas. A IaC define a política de escalonamento, e a nuvem a executa.",
+  "executar": [
+   "Declare o grupo de escalonamento com capacidade mínima e máxima",
+   "Declare a política de escalonamento, por exemplo por uso de CPU",
+   "Gere carga em um ambiente de teste e observe a criação de servidores"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa vai operar em duas nuvens com Terraform. Quais dois cuidados continuam por conta da equipe? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Fornecer credenciais válidas para cada uma das nuvens",
+    "Cada provider se autentica na própria plataforma, com as credenciais que a equipe fornece."
+   ],
+   [
+    "Planejar a conectividade de rede entre as duas nuvens",
+    "O Terraform pode criar as conexões, mas o desenho da rede é decisão da equipe."
+   ],
+   [
+    "Instalar um executável do Terraform para cada nuvem",
+    "O mesmo executável trabalha com vários providers."
+   ],
+   [
+    "Adotar uma linguagem de configuração em cada nuvem",
+    "A HCL é a mesma; mudam os tipos de recurso e seus argumentos."
+   ],
+   [
+    "Rodar um agente do Terraform em cada servidor criado",
+    "O Terraform usa as APIs das nuvens e não exige agente nos servidores."
+   ]
+  ],
+  "resolver": "O Terraform unifica a linguagem e o fluxo. Autenticação e arquitetura continuam sendo responsabilidade de quem projeta.",
+  "executar": [
+   "Configure a autenticação de cada provider por variáveis de ambiente ou identidade federada",
+   "Desenhe as faixas de IP das duas nuvens sem sobreposição",
+   "Rode `terraform plan` e confirme que os dois providers se autenticam"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma empresa em nuvem híbrida mantém uma equipe com scripts para o datacenter e outra com Terraform para a nuvem. Quais dois ganhos ela teria ao adotar Terraform nos dois lados? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um só processo de revisão e plano para as mudanças",
+    "As mudanças locais e de nuvem passam a seguir o mesmo ciclo e a mesma linguagem."
+   ],
+   [
+    "Referências diretas entre recursos locais e de nuvem",
+    "Um valor criado em um lado pode alimentar o outro, com a ordem correta."
+   ],
+   [
+    "Menor latência de rede entre o datacenter e a nuvem",
+    "A latência depende das conexões, e não da ferramenta de provisionamento."
+   ],
+   [
+    "Fim da necessidade de manter o datacenter atualizado",
+    "O hardware e o software locais continuam exigindo manutenção."
+   ],
+   [
+    "Conversão dos servidores físicos em instâncias de nuvem",
+    "O Terraform não converte nem migra servidores."
+   ]
+  ],
+  "resolver": "Em ambiente híbrido, o ganho está na operação unificada e nas dependências entre plataformas. Rede, hardware e migração são outros assuntos.",
+  "executar": [
+   "Escolha uma mudança que hoje envolve as duas equipes",
+   "Descreva os dois lados na mesma configuração, com um provider para cada",
+   "Faça um único `terraform plan` e revise em conjunto"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Times de produto pedem um cluster Kubernetes ora na AWS, ora no Google Cloud, e outros módulos só precisam do endereço do cluster. O Terraform não converte recursos entre nuvens. Como dar aos times uma forma parecida de uso nas duas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um módulo por nuvem, com saídas de mesmo nome",
+    "Cada módulo usa os recursos da própria nuvem, e quem consome a saída não precisa saber qual foi usado."
+   ],
+   [
+    "Criar um recurso genérico, traduzido para cada nuvem",
+    "O Terraform não tem um recurso universal de cluster que se converta entre fornecedores."
+   ],
+   [
+    "Trocar só o bloco `provider`, com os mesmos recursos",
+    "Os tipos de recurso pertencem a cada provider e não funcionam no outro."
+   ],
+   [
+    "Manter o código de uma nuvem e copiar o estado para a outra",
+    "O estado aponta para objetos reais de uma nuvem; copiá-lo não cria nada na outra."
+   ]
+  ],
+  "resolver": "A documentação sugere abstrações leves por composição: implementações separadas, com uma interface comum para quem consome.",
+  "executar": [
+   "Crie `modules/cluster-aws` e `modules/cluster-gcp`",
+   "Declare em ambos um `output \"endereco\"`",
+   "Na raiz, chame o módulo desejado e passe a saída aos módulos consumidores"
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em uma equipe que adota IaC, alguém pergunta o que deve ser tratado como a definição oficial de como a infraestrutura deve ser. Qual é a resposta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A configuração versionada no repositório da equipe",
+    "É ela que expressa a intenção aprovada e serve de base para cada plano."
+   ],
+   [
+    "O que estiver no console da nuvem no momento",
+    "O console mostra a situação atual, que pode incluir mudanças não aprovadas."
+   ],
+   [
+    "A última saída de `terraform plan` salva em texto",
+    "O plano é uma prévia pontual, que perde a validade quando algo muda."
+   ],
+   [
+    "A memória das pessoas que montaram o ambiente",
+    "O conhecimento informal é o que a IaC procura substituir."
+   ]
+  ],
+  "resolver": "Separe o desejado do observado. A configuração diz como deve ser; o console diz como está agora.",
+  "executar": [
+   "Proteja o branch principal e exija revisão",
+   "Rode `terraform plan` a partir dele com frequência",
+   "Quando houver diferença, corrija o ambiente ou atualize o código de propósito"
+  ]
+ }
+]

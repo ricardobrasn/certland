@@ -1,0 +1,561 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Uma distribuição do CloudFront usará o domínio `www.loja.example`. O certificado público do ACM foi emitido em `sa-east-1`, onde está a aplicação, mas não aparece na lista do CloudFront. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Solicitar o certificado no ACM em `us-east-1`",
+    "O CloudFront só usa certificados do ACM da Região Norte da Virgínia para o domínio dos visitantes."
+   ],
+   [
+    "Mudar a validação do certificado para e-mail",
+    "O método de validação não influi na Região em que o certificado pode ser usado."
+   ],
+   [
+    "Copiar o certificado do ACM para o bucket de origem",
+    "O CloudFront não lê certificados do S3."
+   ],
+   [
+    "Criar a distribuição em `sa-east-1`",
+    "O CloudFront é um serviço global; não se escolhe Região para a distribuição."
+   ]
+  ],
+  "resolver": "Certificado regional e serviço global: o CloudFront busca certificados do ACM em uma Região fixa.",
+  "executar": [
+   "Rode `aws acm request-certificate --domain-name www.loja.example --validation-method DNS --region us-east-1`.",
+   "Crie o registro CNAME de validação no DNS.",
+   "Em Settings da distribuição, informe o domínio alternativo e escolha o certificado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O certificado público de um Application Load Balancer venceu porque ninguém respondeu ao e-mail de validação do ACM. A equipe quer que as próximas renovações ocorram sem nenhuma ação humana. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Emitir um certificado do ACM com validação por DNS e manter o CNAME",
+    "Enquanto o registro existir e o certificado estiver em uso, o ACM renova sozinho."
+   ],
+   [
+    "Emitir um certificado do ACM por e-mail com mais destinatários no domínio",
+    "A renovação continuaria dependendo de alguém clicar no link."
+   ],
+   [
+    "Importar no ACM um certificado comprado de uma autoridade externa",
+    "O ACM não renova certificados importados; é preciso reimportar."
+   ],
+   [
+    "Agendar uma função Lambda que solicite outro certificado por e-mail",
+    "Cada certificado novo por e-mail também exigiria aprovação manual."
+   ]
+  ],
+  "resolver": "Renovação sem gente envolvida depende da validação por DNS com o registro mantido na zona.",
+  "executar": [
+   "Solicite com `aws acm request-certificate --domain-name DOMINIO --validation-method DNS`.",
+   "Se a zona estiver no Route 53, use Create records in Route 53 no console do ACM.",
+   "Troque o certificado no listener e acompanhe `RenewalEligibility` com `aws acm describe-certificate --certificate-arn ARN`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um servidor NGINX em uma instância EC2, sem balanceador, precisa de um certificado público do ACM. A equipe usou a opção de exportação e quer evitar interrupção quando o certificado for renovado. O que ainda precisa ser feito?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Automatizar a exportação e a instalação da nova versão, acionadas pelo EventBridge",
+    "O ACM renova o certificado, mas instalar a cópia exportada é tarefa do cliente."
+   ],
+   [
+    "Nada, pois o ACM atualiza o certificado dentro da instância quando ele é renovado",
+    "O ACM só atualiza sozinho os serviços integrados, como balanceadores e CloudFront."
+   ],
+   [
+    "Solicitar outro certificado a cada mês e trocar o nome do domínio no servidor",
+    "A renovação já é feita pelo ACM; mudar o domínio quebraria o acesso dos clientes."
+   ],
+   [
+    "Associar o certificado ao perfil da instância para que o NGINX o leia do IAM",
+    "Perfis de instância entregam credenciais, e não certificados, ao servidor web."
+   ]
+  ],
+  "resolver": "Certificado exportado sai do controle do ACM. A renovação é automática, mas a implantação não.",
+  "executar": [
+   "Exporte: `aws acm export-certificate --certificate-arn ARN --passphrase fileb://senha.txt`.",
+   "Crie uma regra do EventBridge para o evento de certificado renovado e acione um documento do Systems Manager.",
+   "No documento, instale os arquivos e rode `nginx -s reload`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Microsserviços internos precisam se autenticar entre si com certificados TLS para nomes privados, como `pedidos.interno`. Os clientes são controlados pela empresa. Qual serviço deve emitir os certificados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Private CA, com a raiz instalada nos clientes",
+    "Emite certificados para nomes privados, aceitos por quem confia na raiz da empresa."
+   ],
+   [
+    "AWS Certificate Manager, com certificados públicos",
+    "Certificados públicos exigem domínio público validável, e `.interno` não é."
+   ],
+   [
+    "AWS KMS, com uma chave assimétrica por serviço",
+    "O KMS guarda chaves e assina dados, mas não é uma autoridade certificadora."
+   ],
+   [
+    "AWS Secrets Manager, com um certificado por segredo",
+    "Armazena e rotaciona segredos, sem emitir nem assinar certificados."
+   ]
+  ],
+  "resolver": "Nome privado e confiança restrita à empresa pedem uma autoridade certificadora própria e gerenciada.",
+  "executar": [
+   "Crie a CA em AWS Private CA > Create a private CA e instale o certificado raiz.",
+   "Emita: `aws acm request-certificate --domain-name pedidos.interno --certificate-authority-arn ARN_DA_CA`.",
+   "Distribua a raiz aos contêineres e teste com `curl --cacert raiz.pem https://pedidos.interno`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma API REST no API Gateway atenderá parceiros que devem apresentar um certificado de cliente X.509 durante a conexão TLS. Certificados de outras autoridades devem ser recusados. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "TLS mútuo em um domínio personalizado, com truststore no S3",
+    "O API Gateway valida o certificado do cliente contra as CAs do arquivo guardado no S3."
+   ],
+   [
+    "Certificado de cliente gerado pelo API Gateway no estágio",
+    "Esse certificado autentica o API Gateway diante do back-end, e não os parceiros."
+   ],
+   [
+    "Autorizador Lambda que leia o certificado enviado no corpo",
+    "Um certificado no corpo não prova a posse da chave privada na conexão TLS."
+   ],
+   [
+    "Regra do AWS WAF que aceite só os endereços dos parceiros",
+    "Filtra por endereço IP e não verifica certificado algum."
+   ]
+  ],
+  "resolver": "Certificado apresentado na conexão significa mTLS. No API Gateway ele depende de domínio personalizado e truststore.",
+  "executar": [
+   "Junte as CAs aceitas em `truststore.pem` e envie ao S3, com versionamento.",
+   "No domínio personalizado, ative Mutual TLS e informe a URI do S3; desative o endpoint padrão `execute-api`.",
+   "Teste com `curl --cert cliente.pem --key cliente.key https://api.empresa.example/pedidos`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma desenvolvedora precisa testar HTTPS em `localhost` na própria máquina, por alguns dias, sem custo e sem domínio público. O que ela deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um certificado autoassinado gerado com OpenSSL na máquina",
+    "Serve ao teste local, desde que ela confie nele só no próprio ambiente."
+   ],
+   [
+    "Um certificado público do ACM solicitado para `localhost`",
+    "Não é possível validar a posse de `localhost`, então nenhuma CA pública o emite."
+   ],
+   [
+    "Uma autoridade própria no AWS Private CA só para o teste",
+    "Funciona, mas a CA é cobrada e exagerada para uma máquina de testes."
+   ],
+   [
+    "O certificado de produção copiado do servidor web da empresa",
+    "Expõe a chave privada de produção e nem cobre o nome `localhost`."
+   ]
+  ],
+  "resolver": "Uso local, curto e sem custo aponta para um certificado autoassinado. Ele nunca deve ir para produção.",
+  "executar": [
+   "Rode `openssl req -x509 -newkey rsa:2048 -nodes -days 30 -keyout local.key -out local.crt -subj \"/CN=localhost\" -addext \"subjectAltName=DNS:localhost\"`.",
+   "Configure o servidor de desenvolvimento com os dois arquivos.",
+   "Teste com `curl --cacert local.crt https://localhost:8443` e adicione `*.key` ao `.gitignore`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Desenvolvedores acessam por SSH instâncias de teste com IP público, todos com a mesma chave privada, que já circulou por e-mail. A equipe quer acesso SSH controlado pelo IAM, sem chaves permanentes nas instâncias. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "EC2 Instance Connect, que envia uma chave pública temporária",
+    "A chave vale 60 segundos na instância, e o IAM decide quem pode enviá-la."
+   ],
+   [
+    "Um novo par de chaves do EC2, trocado todo mês pela equipe",
+    "A chave nova continuaria compartilhada e permanente nas instâncias."
+   ],
+   [
+    "O papel da instância com acesso ao segredo que guarda a chave",
+    "A chave compartilhada continua existindo, só que em outro lugar."
+   ],
+   [
+    "Um certificado público do ACM instalado no servidor SSH",
+    "O ACM emite certificados TLS X.509, que o OpenSSH não usa para login."
+   ]
+  ],
+  "resolver": "Chave de curta duração e autorização pelo IAM descrevem o EC2 Instance Connect. O Session Manager seria a opção para dispensar SSH.",
+  "executar": [
+   "Permita `ec2-instance-connect:SendSSHPublicKey` nas instâncias de teste.",
+   "Conecte com `aws ec2-instance-connect ssh --instance-id ID`.",
+   "Remova a chave antiga de `~/.ssh/authorized_keys` e veja os envios no CloudTrail."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um banco Amazon RDS para MySQL novo precisa de uma senha mestra criada, guardada e rotacionada sem que a equipe mantenha funções de rotação. O que escolher na criação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerenciar as credenciais mestras no AWS Secrets Manager",
+    "O RDS cria o segredo e faz a rotação gerenciada, sem função Lambda do cliente."
+   ],
+   [
+    "Guardar a senha como SecureString no Parameter Store",
+    "O Parameter Store protege o valor, mas não rotaciona senhas."
+   ],
+   [
+    "Guardar a senha em um segredo com rotação por função Lambda",
+    "Atende à rotação, mas a função precisa ser mantida e ter acesso ao banco."
+   ],
+   [
+    "Definir a senha como parâmetro NoEcho no CloudFormation",
+    "NoEcho só oculta o valor na exibição; alguém ainda cria e troca a senha."
+   ]
+  ],
+  "resolver": "Rotação sem função própria aponta para a integração do RDS com o Secrets Manager, chamada de rotação gerenciada.",
+  "executar": [
+   "Crie com `aws rds create-db-instance --db-instance-identifier DB --engine mysql --db-instance-class CLASSE --allocated-storage 20 --master-username admin --manage-master-user-password`.",
+   "Veja o ARN com `aws rds describe-db-instances --db-instance-identifier DB --query 'DBInstances[0].MasterUserSecret'`.",
+   "Na aplicação, leia o segredo ao abrir conexões e refaça a leitura se a autenticação falhar."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação com alta disponibilidade lê a senha do banco no Secrets Manager. Na rotação com usuário único, algumas conexões falham por instantes. Como reduzir esse risco sem abandonar a rotação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar a estratégia de usuários alternados",
+    "A rotação troca a senha do usuário que não está em uso, e a credencial anterior segue válida."
+   ],
+   [
+    "Aumentar o cache do segredo para 24 horas",
+    "A aplicação passaria mais tempo com uma senha vencida, o que piora as falhas."
+   ],
+   [
+    "Ler sempre a versão marcada `AWSPREVIOUS`",
+    "Essa é a senha anterior, que já deixou de valer na rotação com usuário único."
+   ],
+   [
+    "Rotacionar o segredo a cada quatro horas",
+    "Rotações mais frequentes multiplicam os instantes de falha."
+   ]
+  ],
+  "resolver": "Com um usuário só, há uma janela entre trocar a senha e atualizar o segredo. Dois usuários alternados eliminam a janela.",
+  "executar": [
+   "Crie um segredo com credenciais de administrador, usado para clonar e atualizar os usuários.",
+   "Em Edit rotation, escolha a estratégia Alternating users.",
+   "Rode `aws secretsmanager rotate-secret --secret-id SEGREDO` sob carga e observe as conexões."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação pequena guarda dez valores de configuração, dos quais dois são chaves de API de terceiros. As chaves precisam ficar cifradas, não exigem rotação automática, e o custo deve ser o menor possível. Onde guardar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Parameter Store, com SecureString para as duas chaves",
+    "Parâmetros padrão não têm custo de armazenamento, e SecureString cifra com o KMS."
+   ],
+   [
+    "Secrets Manager, com um segredo para cada valor",
+    "Cobra por segredo e oferece rotação, que não é necessária aqui."
+   ],
+   [
+    "Parameter Store, com String para os dez valores",
+    "O tipo String grava em texto claro, inclusive as duas chaves."
+   ],
+   [
+    "Variáveis de ambiente definidas no modelo do CloudFormation",
+    "As chaves ficariam legíveis no modelo e no repositório."
+   ]
+  ],
+  "resolver": "Sem rotação e com foco em custo, o Parameter Store basta. O tipo do parâmetro é o que garante a cifra.",
+  "executar": [
+   "Grave: `aws ssm put-parameter --name /app/prod/api-x --type SecureString --value VALOR`.",
+   "Leia: `aws ssm get-parameter --name /app/prod/api-x --with-decryption`.",
+   "Restrinja `ssm:GetParameter` ao caminho `/app/prod/*`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma função Lambda chama o Secrets Manager a cada invocação, o que soma latência e custo. A equipe quer cache local, sem escrever a lógica e sem depender da linguagem da função. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A extensão Lambda da AWS para parâmetros e segredos",
+    "Oferece um endpoint HTTP local com cache, acessível de qualquer runtime."
+   ],
+   [
+    "Uma variável de ambiente preenchida na implantação",
+    "O segredo ficaria exposto na configuração e desatualizado após a rotação."
+   ],
+   [
+    "Uma tabela do DynamoDB que replique os segredos",
+    "Cria outra cópia do segredo e troca uma chamada de rede por outra."
+   ],
+   [
+    "A simultaneidade provisionada com cinco ambientes prontos",
+    "Reduz a partida a frio, mas a chamada a cada invocação continua."
+   ]
+  ],
+  "resolver": "Cache pronto e independente da linguagem é o papel da extensão, que responde em `localhost`.",
+  "executar": [
+   "Adicione a camada AWS Parameters and Secrets Lambda Extension da sua Região.",
+   "Chame `http://localhost:2773/secretsmanager/get?secretId=SEGREDO` com o cabeçalho `X-Aws-Parameters-Secrets-Token` igual a `AWS_SESSION_TOKEN`.",
+   "Ajuste `SECRETS_MANAGER_TTL` conforme a rotação e compare a duração no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma função na conta A precisa ler um segredo do Secrets Manager da conta B. O papel da função já tem `secretsmanager:GetSecretValue`. O que falta na conta B? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma política de recurso no segredo que permita o papel da conta A",
+    "O segredo precisa autorizar explicitamente o principal externo."
+   ],
+   [
+    "Cifrar o segredo com chave gerenciada pelo cliente que permita o papel da conta A",
+    "A chave padrão `aws/secretsmanager` não pode ser usada por outra conta."
+   ],
+   [
+    "Uma réplica do segredo na Região em que a função da conta A é executada",
+    "Replicação é entre Regiões da mesma conta e não concede acesso externo."
+   ],
+   [
+    "A rotação automática ativada no segredo com intervalo de até trinta dias",
+    "Rotação não interfere em quem pode ler o segredo."
+   ],
+   [
+    "Um VPC endpoint do Secrets Manager compartilhado com a rede da conta A",
+    "Endpoint trata do caminho de rede; a autorização continuaria faltando."
+   ]
+  ],
+  "resolver": "Entre contas, segredo e chave são dois recursos com políticas próprias, e os dois precisam liberar o acesso.",
+  "executar": [
+   "Rode `aws secretsmanager put-resource-policy --secret-id SEGREDO --resource-policy file://politica.json`.",
+   "Troque a chave: `aws secretsmanager update-secret --secret-id SEGREDO --kms-key-id ARN_DA_CMK` e libere `kms:Decrypt` na política dela.",
+   "No papel da conta A, permita `kms:Decrypt` e leia o segredo pelo ARN completo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma definição de tarefa do ECS traz a senha do banco em texto claro no campo `environment`. O valor já está no Secrets Manager. Como entregar a senha ao contêiner sem mudar o código, que lê uma variável de ambiente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o campo `secrets` com `valueFrom` e autorizar o papel de execução",
+    "O ECS busca o segredo ao iniciar a tarefa e o injeta como variável de ambiente."
+   ],
+   [
+    "Usar o campo `secrets` com `valueFrom` e autorizar só o papel da tarefa",
+    "Quem busca o segredo na partida é o agente, com o papel de execução."
+   ],
+   [
+    "Usar o campo `environment` com o ARN do segredo como valor da variável",
+    "O contêiner receberia o texto do ARN, e não a senha."
+   ],
+   [
+    "Usar um arquivo `.env` com a senha gravado dentro da imagem do contêiner",
+    "Qualquer pessoa que baixe a imagem consegue ler a senha."
+   ]
+  ],
+  "resolver": "Injeção na partida é feita pelo agente do ECS. Por isso o papel certo é o de execução.",
+  "executar": [
+   "No contêiner, defina `\"secrets\": [{\"name\":\"DB_SENHA\",\"valueFrom\":\"ARN_DO_SEGREDO\"}]`.",
+   "Dê `secretsmanager:GetSecretValue` ao papel de execução.",
+   "Após uma rotação, force nova implantação: `aws ecs update-service --cluster C --service S --force-new-deployment`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Logs de uma aplicação no CloudWatch Logs às vezes trazem números de cartão. Eles devem aparecer mascarados para todos, exceto para uma pequena equipe de fraude. A aplicação não pode ser alterada agora. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma política de proteção de dados e dar `logs:Unmask` à equipe",
+    "Os dados são detectados na ingestão e mascarados na leitura para quem não tem a permissão."
+   ],
+   [
+    "Cifrar o grupo de logs com uma chave do KMS liberada só para a equipe",
+    "Os demais perderiam o acesso a todos os logs, e não só aos cartões."
+   ],
+   [
+    "Criar um filtro de métrica que conte os números de cartão encontrados",
+    "Conta ocorrências, mas o conteúdo continua visível."
+   ],
+   [
+    "Reduzir a retenção do grupo para um dia e exportar os logs para a equipe",
+    "Os cartões ficariam visíveis a todos durante esse dia."
+   ]
+  ],
+  "resolver": "Mascarar por padrão e revelar só a quem tem permissão é a proteção de dados do CloudWatch Logs. Eventos ingeridos antes da política não são mascarados.",
+  "executar": [
+   "No grupo de logs, abra Data protection > Create policy e escolha CreditCardNumber.",
+   "Conceda `logs:Unmask` apenas ao papel da equipe de fraude.",
+   "Grave um log de teste e crie um alarme na métrica `LogEventsWithFindings`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa herdou centenas de buckets S3 e não sabe quais guardam dados pessoais, como nomes e documentos. Ela quer descobrir e classificar esses objetos de forma gerenciada. Qual serviço usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Macie",
+    "Descobre e classifica dados sensíveis em objetos do S3 com identificadores gerenciados e personalizados."
+   ],
+   [
+    "Amazon GuardDuty",
+    "Detecta ameaças e comportamento suspeito, sem inventariar dados pessoais."
+   ],
+   [
+    "Amazon Inspector",
+    "Procura vulnerabilidades em instâncias, imagens de contêiner e funções."
+   ],
+   [
+    "AWS Config",
+    "Avalia a configuração dos buckets, e não o conteúdo dos objetos."
+   ]
+  ],
+  "resolver": "A pista é olhar dentro dos objetos do S3 em busca de dados pessoais. Entre as opções, só o Macie faz isso.",
+  "executar": [
+   "Ative: `aws macie2 enable-macie`.",
+   "Crie uma tarefa de descoberta em Jobs > Create job para os buckets de maior risco.",
+   "Acrescente um custom data identifier para formatos próprios da empresa, como o código de matrícula, e trate os achados."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação em EC2 acessa um Amazon RDS para PostgreSQL. A equipe quer eliminar a senha do banco e autorizar conexões pelo papel da instância. Quais passos são necessários? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar a autenticação IAM no banco e conceder `rds_iam` ao usuário",
+    "O banco passa a aceitar tokens do IAM para aquele usuário."
+   ],
+   [
+    "Permitir `rds-db:connect` ao papel e usar um token como senha",
+    "O token é gerado pelo SDK, vale 15 minutos e exige conexão TLS."
+   ],
+   [
+    "Permitir `rds:DescribeDBInstances` ao papel e omitir a senha",
+    "Essa ação só lê metadados da instância e não autentica no banco."
+   ],
+   [
+    "Gravar as chaves de acesso do papel no arquivo `pg_hba.conf`",
+    "O RDS não expõe esse arquivo, e ele não aceita chaves da AWS."
+   ],
+   [
+    "Trocar o grupo de segurança do banco pelo papel da instância",
+    "Grupos de segurança filtram rede e não aceitam papéis como origem."
+   ]
+  ],
+  "resolver": "Autenticação IAM no RDS tem duas metades: o usuário do banco preparado e o papel autorizado a conectar.",
+  "executar": [
+   "Rode `aws rds modify-db-instance --db-instance-identifier DB --enable-iam-database-authentication --apply-immediately`.",
+   "No banco, execute `CREATE USER app; GRANT rds_iam TO app;`.",
+   "Gere o token: `aws rds generate-db-auth-token --hostname HOST --port 5432 --username app` e conecte com `sslmode=verify-full`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um modelo do CloudFormation cria um recurso que precisa de uma senha guardada no Secrets Manager. A senha não pode aparecer no modelo, nos parâmetros nem no console do CloudFormation. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma referência dinâmica `resolve:secretsmanager` na propriedade",
+    "O CloudFormation busca o valor durante a operação e não o grava no modelo."
+   ],
+   [
+    "Um parâmetro com `NoEcho` preenchido pelo operador",
+    "O valor fica oculto na tela, mas passa pelas mãos do operador a cada implantação."
+   ],
+   [
+    "Uma saída da pilha exportada por outra pilha de segredos",
+    "Saídas são exibidas em texto claro no console e na API."
+   ],
+   [
+    "Um mapeamento com a senha de cada ambiente no próprio modelo",
+    "A senha ficaria gravada no modelo e no controle de versão."
+   ]
+  ],
+  "resolver": "Buscar o segredo na hora, sem trafegar pelo modelo, é a função da referência dinâmica.",
+  "executar": [
+   "Escreva `{{resolve:secretsmanager:SEGREDO:SecretString:password}}` na propriedade do recurso.",
+   "Dê `secretsmanager:GetSecretValue` ao papel usado pelo CloudFormation.",
+   "Implante com `aws cloudformation deploy --template-file modelo.yaml --stack-name PILHA` e confira que o valor não aparece."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Notificações do S3 para uma fila SQS pararam depois que a fila passou a usar SSE-KMS com a chave gerenciada pela AWS `aws/sqs`. A política da fila permite o S3. Como corrigir e manter SSE-KMS?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar chave gerenciada pelo cliente que permita o serviço S3",
+    "O S3 precisa de `kms:GenerateDataKey` e `kms:Decrypt`, e a política de `aws/sqs` não pode ser editada."
+   ],
+   [
+    "Adicionar o S3 à política da chave gerenciada pela AWS `aws/sqs`",
+    "A política de chaves gerenciadas pela AWS não pode ser alterada."
+   ],
+   [
+    "Cifrar o bucket de origem com a mesma chave `aws/sqs`",
+    "A cifra do bucket não dá ao S3 permissão de usar a chave da fila."
+   ],
+   [
+    "Trocar a fila padrão por uma fila FIFO com a mesma chave",
+    "O destino direto de notificações do S3 não pode ser FIFO, e a permissão seguiria faltando."
+   ]
+  ],
+  "resolver": "Um serviço que grava em fila cifrada precisa usar a chave. Só a chave gerenciada pelo cliente aceita essa permissão.",
+  "executar": [
+   "Na política da chave, permita ao principal `s3.amazonaws.com` as ações `kms:GenerateDataKey` e `kms:Decrypt`.",
+   "Restrinja com `aws:SourceAccount` e `aws:SourceArn` do bucket.",
+   "Associe a chave: `aws sqs set-queue-attributes --queue-url URL --attributes KmsMasterKeyId=ID` e envie um objeto de teste."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma aplicação recebe comentários de clientes em inglês e deve trocar nomes, e-mails e telefones por marcadores antes de gravar o texto. A equipe não quer treinar modelos nem manter expressões regulares. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A detecção de PII do Amazon Comprehend",
+    "Devolve tipo e posição de cada dado pessoal, e a função substitui os trechos antes de gravar."
+   ],
+   [
+    "Um job de descoberta do Amazon Macie",
+    "Analisa objetos já gravados no S3, quando o texto deveria ter sido tratado antes."
+   ],
+   [
+    "A análise de sentimento do Amazon Comprehend",
+    "Classifica o tom do comentário e não localiza dados pessoais."
+   ],
+   [
+    "A criptografia do lado do servidor no destino",
+    "Protege o armazenamento, mas o texto gravado continuaria com os dados pessoais."
+   ]
+  ],
+  "resolver": "O tratamento é antes de gravar, em texto livre e sem modelo próprio: detecção de PII do Comprehend.",
+  "executar": [
+   "Chame `aws comprehend detect-pii-entities --language-code en --text \"TEXTO\"`.",
+   "Substitua cada trecho entre `BeginOffset` e `EndOffset` pelo valor de `Type`.",
+   "Grave só a versão tratada e não registre o texto original nos logs."
+  ]
+ }
+]

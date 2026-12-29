@@ -1,0 +1,856 @@
+[
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma SCP na raiz da organização nega `cloudtrail:StopLogging`. Em um teste, a ação foi bloqueada em todas as contas, exceto na conta de gerenciamento, onde ainda rodam duas aplicações antigas. A empresa quer que o bloqueio valha também para elas. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Migrar as aplicações para uma conta-membro da organização",
+    "SCPs só afetam contas-membro; tirar as cargas da conta de gerenciamento é a prática recomendada e coloca seus papéis sob a SCP."
+   ],
+   [
+    "Anexar a mesma SCP diretamente à conta de gerenciamento",
+    "A anexação é aceita, mas não tem efeito sobre usuários e papéis da conta de gerenciamento."
+   ],
+   [
+    "Substituir a SCP por uma RCP equivalente anexada à raiz",
+    "RCPs também não afetam recursos da conta de gerenciamento."
+   ],
+   [
+    "Registrar a conta de gerenciamento como administradora delegada do CloudTrail",
+    "Administração delegada é para contas-membro e não muda o alcance das SCPs."
+   ]
+  ],
+  "resolver": "A exceção observada não é falha de herança: a conta de gerenciamento fica fora do alcance de qualquer SCP. O caminho é deixá-la sem cargas de trabalho.",
+  "executar": [
+   "Crie ou escolha uma conta-membro em uma UO que herde a SCP.",
+   "Reimplante as aplicações nela com CloudFormation.",
+   "Tente `aws cloudtrail stop-logging` com um papel da nova conta e confirme a negação."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Equipes de 200 contas-membro escrevem as próprias políticas de bucket e de fila SQS. A segurança precisa garantir que nenhuma identidade de fora da organização acesse esses recursos, mesmo que uma equipe escreva uma política permissiva demais. Qual controle preventivo exige menos esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma RCP na raiz que negue o acesso a identidades cujo `aws:PrincipalOrgID` seja externo, com exceção para serviços da AWS",
+    "RCPs limitam o acesso aos recursos das contas-membro, inclusive quando quem chama é de fora."
+   ],
+   [
+    "Uma SCP na raiz que negue `s3:*` e `sqs:*` quando `aws:PrincipalOrgID` for diferente do ID da organização",
+    "SCPs só limitam identidades das contas-membro e não alcançam identidades externas."
+   ],
+   [
+    "Uma regra do AWS Config em todas as contas que marque como não conformes as políticas com principais externos",
+    "É um controle detectivo: o acesso externo funciona até alguém corrigir."
+   ],
+   [
+    "Uma permissions boundary obrigatória nos papéis das equipes que limite as ações de S3 e SQS à organização",
+    "A boundary limita os papéis da equipe, não quem é autorizado pela política do recurso."
+   ]
+  ],
+  "resolver": "A pista é limitar quem acessa o recurso, e não o que as identidades internas fazem. Esse é o papel das RCPs, que valem acima de qualquer política de recurso.",
+  "executar": [
+   "Em Organizations > Policies, ative Resource control policies.",
+   "Crie a RCP com `StringNotEqualsIfExists` em `aws:PrincipalOrgID` e `BoolIfExists` em `aws:PrincipalIsAWSService`.",
+   "Teste em uma UO pequena e procure erros AccessDenied no CloudTrail antes de anexar à raiz."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Um serviço de upload assume o papel `UploadRole`, com acesso ao bucket inteiro, e entrega credenciais temporárias ao navegador de cada cliente. Cada cliente só pode gravar no próprio prefixo. São milhares de clientes, e não se quer criar um papel para cada um. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Passar uma política de sessão restrita ao prefixo do cliente em `AssumeRole`",
+    "A sessão fica com a interseção entre a política do papel e a política passada na chamada."
+   ],
+   [
+    "Anexar uma permissions boundary diferente ao `UploadRole` antes de cada chamada",
+    "A boundary é do papel, e trocá-la afeta todas as sessões e gera condições de corrida."
+   ],
+   [
+    "Reduzir `DurationSeconds` para 15 minutos em cada chamada de `AssumeRole`",
+    "Diminui o tempo de exposição, mas a credencial continua alcançando todos os prefixos."
+   ],
+   [
+    "Informar um `ExternalId` por cliente e exigir esse valor na confiança do papel",
+    "O ExternalId protege quem pode assumir o papel e não reduz permissões da sessão."
+   ]
+  ],
+  "resolver": "Um único papel com permissões reduzidas por chamada é a definição de política de sessão. Ela só restringe, nunca amplia.",
+  "executar": [
+   "Monte a política com `Resource` igual a `arn:aws:s3:::bucket/cliente-123/*`.",
+   "Chame `aws sts assume-role --role-arn ... --role-session-name cliente-123 --policy file://sessao.json`.",
+   "Tente gravar em outro prefixo e confirme o AccessDenied."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Um fornecedor de monitoramento atende centenas de empresas com a própria conta AWS e pede um papel de leitura na sua. A segurança teme que outro cliente do fornecedor informe o ARN do seu papel e leia seus dados por meio dele. Como evitar isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Exigir na política de confiança a condição `sts:ExternalId` com o valor exclusivo gerado pelo fornecedor",
+    "O fornecedor envia o identificador de cada cliente, e um cliente que informe o seu ARN não terá o valor correspondente."
+   ],
+   [
+    "Exigir na política de confiança a condição `aws:PrincipalOrgID` com o ID da sua organização",
+    "O fornecedor está fora da sua organização, então o acesso legítimo também seria negado."
+   ],
+   [
+    "Exigir na política de confiança que o ARN do principal seja o papel exato usado pelo fornecedor",
+    "O mesmo papel do fornecedor atende todos os clientes, e a confusão entre eles continua possível."
+   ],
+   [
+    "Dar ao fornecedor um usuário IAM com chave de acesso e política restrita aos IPs dele",
+    "Cria credencial de longa duração, e o tráfego de todos os clientes sai dos mesmos IPs."
+   ]
+  ],
+  "resolver": "É o problema do representante confuso: o intermediário é confiável, mas pode ser induzido a agir em nome de outro. O ExternalId amarra a chamada ao cliente certo.",
+  "executar": [
+   "Obtenha o External ID no console do fornecedor.",
+   "Em IAM > Roles > Create role > AWS account, marque Require external ID.",
+   "Anexe somente permissões de leitura, como `ViewOnlyAccess`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Servidores em um data center próprio enviam relatórios ao S3 com chaves de acesso de usuários IAM. A empresa já tem uma autoridade certificadora interna que emite certificados X.509 para cada servidor. Como eliminar as chaves de longa duração reaproveitando essa estrutura?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o IAM Roles Anywhere com a autoridade interna como âncora de confiança",
+    "Troca o certificado do servidor por credenciais temporárias de um papel do IAM."
+   ],
+   [
+    "Registrar os servidores no AWS IoT Core e usar as políticas de IoT para gravar no S3",
+    "Políticas de IoT autorizam ações de IoT, e o serviço foi feito para dispositivos, não para servidores com relatórios."
+   ],
+   [
+    "Criar um provedor SAML no IAM e enviar os certificados em `AssumeRoleWithSAML`",
+    "A chamada exige uma asserção SAML emitida por um provedor de identidade, não um certificado."
+   ],
+   [
+    "Importar os certificados no ACM e associá-los aos usuários IAM existentes",
+    "O ACM fornece certificados TLS a serviços integrados e não autentica usuários IAM."
+   ]
+  ],
+  "resolver": "Carga fora da AWS com PKI própria é o caso do IAM Roles Anywhere: âncora de confiança, perfil e papel, com credenciais temporárias.",
+  "executar": [
+   "Em IAM > Roles, abra Roles Anywhere e crie a trust anchor com o certificado da CA.",
+   "Crie o papel com confiança em `rolesanywhere.amazonaws.com` e um profile.",
+   "No servidor, configure `credential_process` com `aws_signing_helper credential-process`.",
+   "Apague as chaves de acesso antigas."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma empresa tem 30 clusters EKS com nós EC2. Cada aplicação usa IRSA, e a política de confiança dos papéis precisa ser editada sempre que um cluster novo é criado, até atingir o limite de tamanho. Como dar permissões por pod sem mexer na confiança a cada cluster?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar EKS Pod Identity, com papéis que confiam em `pods.eks.amazonaws.com`",
+    "A confiança é no serviço e o vínculo é feito por associação no cluster, sem um provedor OIDC por cluster."
+   ],
+   [
+    "Mover as permissões para o papel de instância dos nós de cada cluster",
+    "Todos os pods do nó herdariam as mesmas permissões, quebrando o menor privilégio."
+   ],
+   [
+    "Compartilhar um único provedor OIDC do IAM entre todos os clusters da empresa",
+    "Cada cluster tem o próprio emissor OIDC, e um provedor não representa os demais."
+   ],
+   [
+    "Guardar chaves de um usuário IAM em um Secret do Kubernetes por aplicação",
+    "Traz de volta credenciais de longa duração e rotação manual."
+   ]
+  ],
+  "resolver": "O gargalo é a confiança por emissor OIDC do IRSA. No Pod Identity o mesmo papel serve a vários clusters sem alterar a política de confiança.",
+  "executar": [
+   "Instale o add-on: `aws eks create-addon --cluster-name c1 --addon-name eks-pod-identity-agent`.",
+   "No papel, permita `sts:AssumeRole` e `sts:TagSession` a `pods.eks.amazonaws.com`.",
+   "Crie o vínculo com `aws eks create-pod-identity-association`, informando namespace e service account."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma empresa usa o IAM Identity Center com um provedor externo que já conhece o centro de custo de cada pessoa. Hoje existem 45 conjuntos de permissões quase iguais, um por centro de custo. Como reduzir a um só, mantendo cada pessoa restrita aos recursos do próprio centro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar atributos para controle de acesso e comparar `aws:PrincipalTag` com a tag do recurso na política",
+    "O atributo chega à sessão como tag, e uma única política serve a todos os centros de custo."
+   ],
+   [
+    "Usar uma variável com o nome do grupo na política do conjunto de permissões, como `${aws:GroupName}`",
+    "Não existe variável de política com o grupo do Identity Center."
+   ],
+   [
+    "Criar uma SCP por centro de custo e deixar um conjunto de permissões de administrador para todos",
+    "SCPs valem por conta ou UO, não por pessoa, e multiplicariam políticas em outro lugar."
+   ],
+   [
+    "Definir a duração da sessão por grupo e aplicar políticas de tag na organização inteira",
+    "Políticas de tag padronizam valores de tags; não autorizam nem negam acesso conforme a pessoa."
+   ]
+  ],
+  "resolver": "Quando a única diferença entre as permissões é um atributo da pessoa, o padrão é ABAC. O Identity Center envia o atributo como tag de sessão.",
+  "executar": [
+   "Em IAM Identity Center > Settings, ative Attributes for access control.",
+   "Mapeie `CostCenter` para o atributo do usuário ou envie-o na asserção SAML.",
+   "No conjunto de permissões, use a condição `aws:ResourceTag/CostCenter` igual a `${aws:PrincipalTag/CostCenter}`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma função Lambda roda há três meses com `AdministratorAccess`, e ninguém sabe quais ações ela usa. Há uma trilha do CloudTrail ativa na conta. Qual é a forma mais rápida de chegar a uma política de menor privilégio baseada no uso real?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar uma política com o IAM Access Analyzer a partir dos eventos do CloudTrail",
+    "Ele analisa a atividade do papel em até 90 dias e monta um modelo de política para revisar."
+   ],
+   [
+    "Remover a política e adicionar ações conforme aparecerem erros de acesso negado",
+    "Causa falhas em produção e pode levar semanas até cobrir fluxos raros."
+   ],
+   [
+    "Usar o simulador de políticas do IAM para listar as ações que a função executou",
+    "O simulador avalia permissões hipotéticas e não conhece o histórico de uso."
+   ],
+   [
+    "Executar a validação de políticas do Access Analyzer sobre `AdministratorAccess`",
+    "A validação aponta erros e avisos de escrita, sem considerar o que foi usado."
+   ]
+  ],
+  "resolver": "Há histórico no CloudTrail e o pedido é partir do uso real: essa é a geração de políticas do Access Analyzer. O resultado deve ser revisado, sobretudo ações de dados.",
+  "executar": [
+   "Em IAM > Roles, abra o papel da função e vá a Generate policy based on CloudTrail events.",
+   "Escolha o período e a trilha e aguarde a geração.",
+   "Troque os espaços reservados de recursos pelos ARNs e substitua a política ampla."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma auditoria pede, para todas as contas da organização, uma lista sempre atualizada de papéis sem uso, chaves de acesso ociosas e permissões concedidas e nunca exercidas nos últimos 90 dias. Qual solução exige menos desenvolvimento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um analisador de acesso não utilizado do IAM Access Analyzer no nível da organização",
+    "Gera achados contínuos de papéis, chaves, senhas e permissões sem uso no período definido."
+   ],
+   [
+    "Um relatório de credenciais do IAM exportado de cada conta por uma função Lambda diária",
+    "O relatório cobre usuários e chaves, mas não papéis nem permissões sem uso."
+   ],
+   [
+    "Um analisador de acesso externo do IAM Access Analyzer com a organização como zona",
+    "Esse tipo de analisador mostra recursos compartilhados para fora, não permissões ociosas."
+   ],
+   [
+    "Um pacote de conformidade do AWS Config com regras sobre políticas amplas do IAM",
+    "As regras avaliam a escrita das políticas, e não quais permissões foram exercidas."
+   ]
+  ],
+  "resolver": "Palavras como ociosas e nunca exercidas apontam para o analisador de acesso não utilizado, que é diferente do analisador de acesso externo.",
+  "executar": [
+   "Na conta administradora delegada, abra IAM > Access Analyzer > Create analyzer.",
+   "Escolha Unused access, período de 90 dias e a organização como escopo.",
+   "Crie uma regra no EventBridge para enviar achados novos à fila das equipes."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Um pipeline implanta modelos do CloudFormation que contêm políticas do IAM. A segurança quer que a etapa falhe automaticamente se a nova versão de uma política conceder qualquer acesso que a versão de referência não concedia. O que incluir no pipeline?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma chamada a `CheckNoNewAccess` do Access Analyzer com a política de referência",
+    "Compara as duas políticas por raciocínio automatizado e retorna `FAIL` se houver acesso novo."
+   ],
+   [
+    "Uma chamada a `ValidatePolicy` do Access Analyzer para cada política do modelo",
+    "Verifica gramática e boas práticas, mas não compara com uma versão de referência."
+   ],
+   [
+    "Uma etapa com `cfn-lint` configurado para tratar todos os avisos como erros",
+    "Valida a sintaxe e os esquemas do modelo, sem avaliar o alcance das permissões."
+   ],
+   [
+    "Uma etapa que crie um change set e falhe se houver mudança em recursos do IAM",
+    "Bloquearia também mudanças que reduzem acesso e não diz se ele aumentou."
+   ]
+  ],
+  "resolver": "O requisito é comparar duas versões e detectar ampliação de acesso. Entre as verificações personalizadas do Access Analyzer, é a `CheckNoNewAccess`.",
+  "executar": [
+   "Guarde a política de referência no repositório.",
+   "No CodeBuild, rode `aws accessanalyzer check-no-new-access --existing-policy-document file://ref.json --new-policy-document file://nova.json --policy-type IDENTITY_POLICY`.",
+   "Encerre o build com erro quando `result` for `FAIL`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Desenvolvedores criam funções Lambda e podem escolher o papel de execução. Um deles escolheu um papel de administrador e, pela função, obteve acesso que não tinha. Como impedir essa escalada sem tirar deles a criação de funções?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Limitar `iam:PassRole` aos ARNs dos papéis aprovados, com `iam:PassedToService` do Lambda",
+    "Para associar um papel a um serviço é preciso ter permissão de passá-lo, e só os aprovados serão aceitos."
+   ],
+   [
+    "Negar `sts:AssumeRole` aos desenvolvedores para todos os papéis da conta",
+    "Quem assume o papel é o serviço Lambda, então a negação não impede a associação."
+   ],
+   [
+    "Exigir MFA dos desenvolvedores na ação `lambda:CreateFunction`",
+    "Reforça a autenticação, mas um desenvolvedor autenticado ainda escolheria o papel."
+   ],
+   [
+    "Remover o Lambda da política de confiança de todos os papéis que não sejam de administrador",
+    "Faria o contrário: quebraria as funções legítimas e manteria o papel perigoso utilizável."
+   ]
+  ],
+  "resolver": "Associar um papel a um serviço é controlado por `iam:PassRole`. Um `Resource` com asterisco nessa ação é um caminho clássico de escalada.",
+  "executar": [
+   "Crie os papéis de execução sob um caminho, como `/app/`.",
+   "Permita `iam:PassRole` só em `arn:aws:iam::123456789012:role/app/*` com `iam:PassedToService` igual a `lambda.amazonaws.com`.",
+   "Tente criar uma função com o papel de administrador e confirme a negação."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Um bucket central de artefatos deve ser lido por qualquer papel autorizado das 120 contas da organização. Contas novas surgem toda semana e devem funcionar sem edição da política do bucket. O que colocar nessa política?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`Allow` com principal `*` e condição de `aws:PrincipalOrgID` com o ID da organização",
+    "Qualquer conta que entre na organização passa a atender à condição, sem mudar a política."
+   ],
+   [
+    "`Allow` com a lista de contas em `Principal`, atualizada por uma função agendada",
+    "Atende, mas cria automação a manter, deixa atraso e esbarra no tamanho da política."
+   ],
+   [
+    "`Allow` com principal `*` e condição de `aws:SourceIp` com as faixas das VPCs",
+    "Endereços privados vistos por endpoint não são avaliados por essa chave, e a faixa não identifica a organização."
+   ],
+   [
+    "`Allow` com principal `*` e condição de `aws:SourceAccount` com o ID da conta central",
+    "A chave serve para chamadas feitas por serviços da AWS e apontaria só a uma conta."
+   ]
+  ],
+  "resolver": "Contas mudam sempre, mas o ID da organização é estável. A condição `aws:PrincipalOrgID` mantém o acesso restrito e sem manutenção.",
+  "executar": [
+   "Obtenha o ID com `aws organizations describe-organization`.",
+   "Na política do bucket, permita `s3:GetObject` com `StringEquals` em `aws:PrincipalOrgID`.",
+   "Confirme que o papel leitor também tem `s3:GetObject` na própria política de identidade."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Operadores entram com usuários IAM e assumem o papel `BreakGlass` em emergências. A política interna exige que a autenticação multifator tenha ocorrido há no máximo 15 minutos ao assumir o papel. Onde e como impor isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Na confiança do papel, com condição numérica em `aws:MultiFactorAuthAge` de até 900 segundos",
+    "A condição avalia há quanto tempo o MFA foi feito no momento de assumir o papel."
+   ],
+   [
+    "Na confiança do papel, com condição booleana em `aws:MultiFactorAuthPresent` igual a verdadeiro",
+    "Exige MFA, mas aceita uma sessão autenticada muitas horas antes."
+   ],
+   [
+    "No próprio papel, com duração máxima de sessão reduzida ao menor valor que o console aceita",
+    "Limita quanto dura a sessão depois de assumida, não a idade do MFA."
+   ],
+   [
+    "Na política de senhas da conta, com expiração curta e troca obrigatória para os operadores",
+    "Trata a senha de usuários IAM e não tem relação com o segundo fator."
+   ]
+  ],
+  "resolver": "Exigir MFA e exigir MFA recente são controles diferentes. O segundo usa a idade em segundos, com `NumericLessThanEquals`.",
+  "executar": [
+   "Edite Trust relationships do papel `BreakGlass`.",
+   "Adicione `NumericLessThanEquals` com `aws:MultiFactorAuthAge` igual a `900`.",
+   "Assuma com `aws sts assume-role --serial-number ... --token-code ...` e repita sem o código para ver a negação."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma organização tem 300 contas-membro, cada uma com senha e MFA de usuário raiz guardados em cofre físico. A segurança quer eliminar essas credenciais, mas às vezes precisa remover uma política de bucket que bloqueou todo mundo. O que adotar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O gerenciamento centralizado de acesso raiz do IAM, com ações privilegiadas por `AssumeRoot`",
+    "Permite apagar as credenciais das contas-membro e fazer tarefas específicas com sessões curtas."
+   ],
+   [
+    "Uma SCP que negue todas as ações do usuário raiz e a troca trimestral das senhas",
+    "As credenciais continuam existindo e a tarefa que exige raiz ficaria impossível."
+   ],
+   [
+    "Um conjunto de permissões de administrador do Identity Center atribuído a todas as contas",
+    "Um administrador comum também é barrado pela política de bucket que nega todos."
+   ],
+   [
+    "Um e-mail de raiz compartilhado pela segurança e a recuperação de senha quando necessário",
+    "Mantém o usuário raiz recuperável por e-mail e concentra o risco em uma caixa postal."
+   ]
+  ],
+  "resolver": "O pedido junta duas coisas: não ter credenciais de raiz e ainda executar tarefas de raiz pontuais. O gerenciamento centralizado cobre ambas.",
+  "executar": [
+   "Em IAM > Root access management, ative as duas capacidades e defina o administrador delegado.",
+   "Apague as credenciais de raiz de cada conta-membro.",
+   "Quando precisar, escolha a conta e Take privileged action > Delete S3 bucket policy."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Um segredo do Secrets Manager na conta A usa a chave padrão `aws/secretsmanager`. Um papel da conta B, que já tem `secretsmanager:GetSecretValue` e `kms:Decrypt` na política de identidade, recebe acesso negado. Quais ações na conta A resolvem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Anexar ao segredo uma política de recurso que permita a leitura pelo papel da conta B",
+    "No acesso entre contas, a conta dona do recurso também precisa autorizar."
+   ],
+   [
+    "Recriptografar o segredo com uma chave gerenciada pelo cliente cuja política autorize a conta B",
+    "A chave gerenciada pela AWS não pode ser compartilhada, pois sua política não é editável."
+   ],
+   [
+    "Editar a política da chave `aws/secretsmanager` para incluir o papel da conta B",
+    "Políticas de chaves gerenciadas pela AWS não podem ser alteradas pelo cliente."
+   ],
+   [
+    "Replicar o segredo para outra Região e apontar o papel da conta B para a réplica",
+    "A réplica continua na conta A e sujeita às mesmas exigências de acesso."
+   ],
+   [
+    "Ativar a rotação automática para que a conta B receba a próxima versão do segredo",
+    "A rotação troca o valor e não concede acesso a ninguém."
+   ]
+  ],
+  "resolver": "Acesso entre contas exige autorização dos dois lados, tanto no segredo quanto na chave. A chave padrão do serviço impede a segunda parte.",
+  "executar": [
+   "Crie a chave KMS e permita `kms:Decrypt` ao papel da conta B na política da chave.",
+   "Rode `aws secretsmanager update-secret --secret-id app --kms-key-id alias/segredos`.",
+   "Rode `aws secretsmanager put-resource-policy` com o papel da conta B.",
+   "Na conta B, leia o segredo informando o ARN completo."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma aplicação ativa em duas Regiões lê a mesma chave de API do Secrets Manager. Ela deve continuar lendo o segredo se a Região principal ficar indisponível, e a troca mensal do valor deve chegar às duas Regiões. Qual opção exige menos operação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Replicar o segredo para a segunda Região e manter a rotação só no primário",
+    "O novo valor é propagado às réplicas, que são lidas localmente em cada Região."
+   ],
+   [
+    "Criar dois segredos independentes, cada um com a própria rotação mensal",
+    "As rotações gerariam valores diferentes para a mesma chave de API."
+   ],
+   [
+    "Copiar o valor a cada hora com uma função acionada pelo EventBridge Scheduler",
+    "Funciona com atraso e exige manter código que o serviço já oferece pronto."
+   ],
+   [
+    "Manter um segredo e acessar o endpoint da Região principal a partir das duas",
+    "A leitura falharia justamente quando a Região principal estivesse indisponível."
+   ]
+  ],
+  "resolver": "Leitura local em cada Região com um único ponto de rotação descreve os segredos réplica do Secrets Manager.",
+  "executar": [
+   "Rode `aws secretsmanager replicate-secret-to-regions --secret-id api --add-replica-regions Region=us-west-2`.",
+   "Configure a rotação no segredo primário.",
+   "Em cada Região, leia o segredo pelo endpoint local e compare o valor após uma rotação."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma SCP deve impedir o uso de Regiões fora de `sa-east-1` e `us-east-1`. O primeiro rascunho nega todas as ações quando `aws:RequestedRegion` não está na lista. No teste, tarefas de alguns serviços globais com endpoint em outra Região falharam. Qual ajuste mantém a restrição?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Manter a negação e usar `NotAction` para excluir dela os serviços globais necessários",
+    "A negação passa a valer para tudo, menos para as ações globais listadas."
+   ],
+   [
+    "Trocar a negação por um `Allow` das duas Regiões e manter a `FullAWSAccess` ao lado",
+    "Com `FullAWSAccess` anexada, tudo segue permitido, e a restrição deixa de existir."
+   ],
+   [
+    "Acrescentar à lista de Regiões permitidas todas as que hospedam endpoints globais",
+    "Liberaria também os serviços regionais nessas Regiões, contra o objetivo."
+   ],
+   [
+    "Aplicar a SCP apenas ao usuário raiz de cada conta com uma condição de principal",
+    "Os demais usuários e papéis ficariam livres para usar qualquer Região."
+   ]
+  ],
+  "resolver": "O problema está em quais ações a negação alcança, não na lista de Regiões. `NotAction` com `Deny` isenta os serviços globais sem conceder nada.",
+  "executar": [
+   "Escreva a SCP com `Effect` `Deny`, `NotAction` com itens como `iam:*`, `organizations:*` e `route53:*`, e `StringNotEquals` em `aws:RequestedRegion`.",
+   "Anexe a uma UO de teste.",
+   "Tente criar uma instância em `eu-west-1` e confirme a negação."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma SCP deve impedir que administradores das contas-membro alterem recursos do GuardDuty e do Config. A automação central, que usa o papel `SecAutomation` presente em todas as contas, precisa continuar alterando esses recursos. Como escrever a política?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`Deny` das ações, com `ArnNotLike` em `aws:PrincipalArn` para o papel `SecAutomation`",
+    "A negação vale para todos, menos para o papel cujo ARN corresponde ao padrão."
+   ],
+   [
+    "`Deny` das ações e uma segunda SCP com `Allow` das mesmas ações para `SecAutomation`",
+    "Uma negação explícita sempre prevalece, então a automação também seria bloqueada."
+   ],
+   [
+    "`Deny` das ações com o elemento `Principal` listando todos os administradores locais",
+    "SCPs não aceitam o elemento `Principal`; a seleção é feita por condições."
+   ],
+   [
+    "`Deny` das ações nas contas e uma permissions boundary com `Allow` em `SecAutomation`",
+    "A boundary só limita permissões e não anula a negação da SCP."
+   ]
+  ],
+  "resolver": "Como a negação explícita vence sempre, a exceção tem de estar dentro da própria instrução de negação, por condição.",
+  "executar": [
+   "Escreva a condição com `arn:aws:iam::*:role/SecAutomation`.",
+   "Proteja o papel com outra instrução que negue sua alteração por terceiros.",
+   "Teste com um administrador local e com o papel de automação."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Um job de CI assume o papel `Hub` e, com essas credenciais, assume o papel `Deploy` em outra conta pedindo sessão de 4 horas. A chamada falha, embora `Deploy` tenha duração máxima de 12 horas. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O encadeamento de papéis limita a sessão resultante a uma hora",
+    "Ao assumir um papel com credenciais de outro papel, o máximo é uma hora, seja qual for a configuração."
+   ],
+   [
+    "A conta de destino precisa de uma SCP que permita sessões acima de uma hora",
+    "SCPs não definem a duração de sessões; quem define é o papel e a chamada."
+   ],
+   [
+    "O papel `Hub` também precisa ter a duração máxima ajustada para 12 horas",
+    "A configuração do papel de origem não altera o limite aplicado à segunda chamada."
+   ],
+   [
+    "A opção de 12 horas só vale para papéis assumidos com autenticação multifator",
+    "O MFA não é requisito para usar durações maiores que uma hora."
+   ]
+  ],
+  "resolver": "A pista é usar credenciais de um papel para assumir outro. O encadeamento tem teto fixo de uma hora; o job deve renovar a sessão ou assumir `Deploy` direto.",
+  "executar": [
+   "Repita a chamada com `--duration-seconds 3600` e veja que funciona.",
+   "Para jobs longos, configure o perfil da AWS CLI com `role_arn` e `source_profile`, que renova sozinho.",
+   "Como alternativa, faça `Deploy` confiar diretamente na identidade do CI."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Credenciais temporárias do papel de uma instância EC2 vazaram e ainda valem por algumas horas. O papel é usado por outras 50 instâncias que não podem parar. Qual ação corta o uso das credenciais vazadas com o menor impacto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Revogar as sessões ativas do papel, o que nega credenciais emitidas antes do horário atual",
+    "As instâncias passam a usar credenciais novas, e as vazadas ficam negadas pela condição de data."
+   ],
+   [
+    "Excluir o papel do IAM e criar outro com o mesmo nome e as mesmas políticas",
+    "O perfil das 50 instâncias perderia o papel, causando interrupção até a reassociação."
+   ],
+   [
+    "Desativar as chaves de acesso do papel na página de credenciais de segurança do IAM",
+    "Papéis não têm chaves de longa duração para desativar; isso vale para usuários."
+   ],
+   [
+    "Reduzir a duração máxima de sessão do papel para uma hora e aguardar a expiração",
+    "A mudança só afeta sessões futuras, e as credenciais vazadas continuariam válidas."
+   ]
+  ],
+  "resolver": "Credenciais temporárias não são apagadas, mas podem ser negadas por `aws:TokenIssueTime`. É o que faz a opção de revogar sessões.",
+  "executar": [
+   "Em IAM > Roles, abra o papel e a aba Revoke sessions > Revoke active sessions.",
+   "Confira a política em linha `AWSRevokeOlderSessions` criada.",
+   "Force a renovação nas aplicações que guardam credenciais em cache e isole a instância de origem."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.1",
+  "enunciado": "Uma empresa com 2.000 pessoas cria usuários manualmente no IAM Identity Center. Quem se desliga perde a conta no Microsoft Entra ID, mas às vezes mantém o acesso à AWS por dias. Quais ações corrigem isso com menos operação? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Configurar o Entra ID como origem de identidade externa por SAML 2.0",
+    "A autenticação passa a ocorrer no Entra ID, e uma conta desativada lá não consegue entrar."
+   ],
+   [
+    "Ativar o provisionamento automático de usuários e grupos por SCIM",
+    "Mudanças e desligamentos no diretório são refletidos no Identity Center sem ação manual."
+   ],
+   [
+    "Criar um provedor SAML do IAM em cada conta e desativar o Identity Center",
+    "Multiplica a configuração por conta e perde a gestão central de atribuições."
+   ],
+   [
+    "Reduzir para uma hora a duração da sessão de todos os conjuntos de permissões",
+    "Encurta sessões abertas, mas a pessoa com usuário ativo consegue entrar de novo."
+   ],
+   [
+    "Agendar uma função que compare a lista do RH com os usuários do Identity Center",
+    "Exige desenvolver e manter o que a integração nativa já faz."
+   ]
+  ],
+  "resolver": "São duas metades: onde a pessoa se autentica (SAML) e como o cadastro é sincronizado (SCIM). Juntas, o desligamento no diretório basta.",
+  "executar": [
+   "Em Settings > Identity source, escolha Change identity source > External identity provider e troque os metadados SAML.",
+   "Ative Automatic provisioning e copie o endpoint SCIM e o token para o Entra ID.",
+   "Desative um usuário de teste no diretório e confirme que ele perde o acesso."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma empresa quer impedir o compartilhamento público de snapshots do EBS em todas as contas, atuais e futuras. A configuração deve continuar valendo mesmo se a AWS lançar novas APIs, e os usuários bloqueados devem ver uma mensagem com o link do procedimento interno. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política declarativa do EC2 na raiz com o bloqueio de snapshots públicos",
+    "A configuração é imposta no próprio serviço, vale para contas novas e aceita mensagem de erro personalizada."
+   ],
+   [
+    "Uma SCP na raiz que negue `ec2:ModifySnapshotAttribute` para todos os papéis",
+    "Bloqueia uma API conhecida, sem cobrir APIs futuras."
+   ],
+   [
+    "Uma regra do AWS Config para toda a organização com remediação automática",
+    "Age depois do fato: o snapshot chega a ficar público antes da correção."
+   ],
+   [
+    "Uma pilha do StackSets que ative o bloqueio de acesso público em cada conta",
+    "Um administrador local ainda poderia desligar o bloqueio na conta."
+   ]
+  ],
+  "resolver": "Manter a configuração mesmo com novas APIs e mensagem personalizada são marcas das políticas declarativas, que atuam no plano de controle do serviço.",
+  "executar": [
+   "Em Organizations > Policies, ative Declarative policies for EC2.",
+   "Gere o Account status report para ver o estado atual.",
+   "Crie a política com o bloqueio de compartilhamento de snapshots e a mensagem, e anexe à raiz."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma organização usa o AWS Control Tower, e as equipes provisionam tudo com o CloudFormation. A segurança quer que um modelo com recurso fora do padrão seja recusado antes de o recurso existir. Que tipo de controle ativar na UO?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Controles proativos, que avaliam os recursos por meio de hooks do CloudFormation",
+    "A verificação ocorre antes do provisionamento e faz a operação da pilha falhar."
+   ],
+   [
+    "Controles detectivos, que avaliam os recursos por meio de regras do AWS Config",
+    "Apontam a não conformidade só depois que o recurso já foi criado."
+   ],
+   [
+    "Controles preventivos, que avaliam o conteúdo dos modelos por meio de SCPs",
+    "SCPs negam chamadas de API; não examinam as propriedades declaradas no modelo."
+   ],
+   [
+    "Controles obrigatórios, que verificam os modelos no registro inicial de cada conta",
+    "Obrigatório é um nível de orientação, não um momento de avaliação de modelos."
+   ]
+  ],
+  "resolver": "A pista é avaliar o conteúdo do recurso no CloudFormation antes de criá-lo. Esse é o comportamento dos controles proativos.",
+  "executar": [
+   "Em Control Tower > Controls, filtre por Behavior igual a Proactive.",
+   "Ative o controle desejado na UO de teste.",
+   "Implante um modelo fora do padrão e veja a falha do hook nos eventos da pilha."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "O Security Hub CSPM está ativo em 150 contas e 4 Regiões. Cada equipe liga e desliga controles por conta própria, e o resultado diverge. A segurança quer definir padrões e controles por UO a partir de um só lugar, valendo também para contas novas. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Políticas declarativas do Security Hub CSPM no Organizations, anexadas às UOs",
+    "Definem serviço, padrões e controles por Região para contas atuais e novas, que não podem mudá-los localmente."
+   ],
+   [
+    "Um StackSet com `AWS::SecurityHub::Standard` implantado em cada Região",
+    "Ativa os padrões, mas as equipes ainda poderiam desligar controles localmente."
+   ],
+   [
+    "Uma função Lambda que reaplique a lista de controles em cada conta à noite",
+    "Mantém divergência durante o dia e cria código para operar em 600 combinações."
+   ],
+   [
+    "A agregação entre Regiões, com a Região de origem definida na conta delegada",
+    "Reúne achados e pontuações, mas sozinha não impõe quais controles ficam ativos."
+   ]
+  ],
+  "resolver": "O pedido é governar configuração, e não reunir achados. As políticas do Organizations são herdadas por UO e hoje são a opção recomendada, no lugar da configuração central.",
+  "executar": [
+   "Defina o administrador delegado do Security Hub CSPM.",
+   "Em Organizations > Policies, ative o tipo Security Hub CSPM policies.",
+   "Crie uma política por UO, teste em uma UO pequena e confira a política efetiva de uma conta."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Um site usa o CloudFront com origem em um ALB em `sa-east-1`. O domínio está no Route 53. A equipe precisa de um certificado público do ACM no CloudFront que nunca exija renovação manual. Quais ações atendem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Solicitar o certificado na Região `us-east-1`",
+    "O CloudFront só usa certificados do ACM que estejam nessa Região."
+   ],
+   [
+    "Usar validação por DNS e manter o registro CNAME na zona",
+    "Enquanto o registro existir e o certificado estiver em uso, o ACM renova sem intervenção."
+   ],
+   [
+    "Solicitar o certificado na Região `sa-east-1`, a mesma do ALB",
+    "Serviria ao ALB, mas não aparece para a distribuição do CloudFront."
+   ],
+   [
+    "Usar validação por e-mail com o endereço do administrador",
+    "A renovação depende de alguém clicar no link recebido."
+   ],
+   [
+    "Importar no ACM um certificado emitido por outra autoridade",
+    "Certificados importados não entram na renovação gerenciada."
+   ]
+  ],
+  "resolver": "Duas armadilhas: a Região exigida pelo CloudFront e o método de validação que permite renovar sem ação humana.",
+  "executar": [
+   "Mude o console para `us-east-1` e abra ACM > Request.",
+   "Escolha DNS validation e clique em Create records in Route 53.",
+   "Associe o certificado à distribuição e nunca apague o CNAME de validação."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma empresa importa no ACM certificados comprados de uma autoridade externa. No mês passado, um deles venceu sem aviso e derrubou um portal. Como receber alertas a partir de 30 dias antes do vencimento de qualquer certificado importado, com pouca manutenção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar no EventBridge uma regra para eventos de expiração próxima do ACM, com destino SNS",
+    "O ACM publica eventos diários para certificados próximos do vencimento, inclusive os importados."
+   ],
+   [
+    "Ativar a renovação gerenciada do ACM nos certificados importados",
+    "Certificados importados não são elegíveis à renovação gerenciada."
+   ],
+   [
+    "Criar uma regra do WAF que bloqueie conexões feitas com certificado prestes a vencer",
+    "O WAF inspeciona requisições HTTP e não a validade do certificado do servidor."
+   ],
+   [
+    "Ativar os logs de acesso do ALB e procurar falhas de negociação TLS com o Athena",
+    "As falhas só aparecem depois do vencimento, quando o portal já caiu."
+   ]
+  ],
+  "resolver": "Se o ACM não pode renovar, ele ainda pode avisar. O evento ACM Certificate Approaching Expiration no EventBridge dispensa código.",
+  "executar": [
+   "Crie uma regra no EventBridge com origem `aws.acm` e detail-type `ACM Certificate Approaching Expiration`.",
+   "Use um tópico SNS da equipe como destino.",
+   "O padrão para importados é 45 dias; em cada conta e Região, ajuste com `aws acm put-account-configuration --expiry-events DaysBeforeExpiry=30`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma API atrás de um Application Load Balancer só deve aceitar conexões de parceiros que apresentem certificado de cliente emitido pela autoridade privada da empresa. A aplicação não pode ser alterada para validar certificados. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um ouvinte HTTPS com mTLS no modo de verificação e um trust store com a CA privada",
+    "O próprio ALB valida o certificado do cliente contra o trust store e recusa os demais."
+   ],
+   [
+    "Um ouvinte HTTPS com mTLS no modo de repasse e uma regra que exija o cabeçalho do certificado",
+    "No modo de repasse o ALB envia o certificado sem validá-lo, e a checagem caberia à aplicação."
+   ],
+   [
+    "Um ouvinte HTTPS com o certificado da autoridade privada instalado como certificado do servidor",
+    "Isso muda a identidade apresentada pelo ALB, sem exigir nada do cliente."
+   ],
+   [
+    "Uma regra do AWS WAF que compare o emissor do certificado de cliente com uma lista permitida",
+    "O WAF não faz a negociação TLS nem valida a cadeia de certificados."
+   ]
+  ],
+  "resolver": "A restrição de não alterar a aplicação elimina o repasse. No modo de verificação, o ALB faz toda a validação.",
+  "executar": [
+   "Envie o pacote PEM da CA ao S3 e crie o trust store em EC2 > Trust Stores.",
+   "No ouvinte HTTPS, em Client certificate handling, ative Mutual authentication com Verify with trust store.",
+   "Teste com `curl --cert cliente.pem --key cliente.key` e depois sem certificado."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma norma exige trocar a cada 180 dias o material das chaves KMS que protegem buckets S3 e volumes EBS. As chaves são simétricas, gerenciadas pelo cliente e com material gerado pelo KMS. Aplicações e ARNs não podem mudar. Qual é a solução mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a rotação automática das chaves com período de rotação de 180 dias",
+    "O período é configurável, e a chave mantém ID, ARN e capacidade de abrir dados antigos."
+   ],
+   [
+    "Criar chaves novas a cada 180 dias e apontar os aliases para elas com uma função Lambda",
+    "O ARN da chave muda e é preciso manter automação sem necessidade."
+   ],
+   [
+    "Trocar para a chave gerenciada pela AWS de cada serviço, que já tem rotação automática",
+    "Essas chaves rodam cerca de uma vez por ano, e o período não pode ser alterado."
+   ],
+   [
+    "Ativar a rotação automática padrão e recriptografar os objetos a cada 180 dias",
+    "O padrão é de 365 dias, e recriptografar dados não troca o material da chave."
+   ]
+  ],
+  "resolver": "A rotação automática deixou de ser só anual: `RotationPeriodInDays` aceita valores personalizados em chaves simétricas do tipo descrito.",
+  "executar": [
+   "Rode `aws kms enable-key-rotation --key-id <id> --rotation-period-in-days 180`.",
+   "Confira com `aws kms get-key-rotation-status --key-id <id>`.",
+   "Acompanhe o histórico com `aws kms list-key-rotations --key-id <id>`."
+  ]
+ }
+]

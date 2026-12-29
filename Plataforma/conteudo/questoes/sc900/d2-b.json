@@ -1,0 +1,883 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa mantém o Active Directory local e quer que os funcionários usem uma só identidade tanto nos sistemas internos quanto no Microsoft 365. Como se chama esse modelo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Identidade híbrida",
+    "Uma identidade comum é usada nos recursos locais e na nuvem, com base na sincronização entre os diretórios."
+   ],
+   [
+    "Identidade somente em nuvem",
+    "A conta existiria apenas no Entra ID, sem ligação com o Active Directory local."
+   ],
+   [
+    "Identidade gerenciada",
+    "É uma identidade de software para recursos do Azure."
+   ],
+   [
+    "Identidade descentralizada",
+    "É controlada pelo próprio titular por meio de credenciais verificáveis."
+   ]
+  ],
+  "resolver": "Local mais nuvem com uma única identidade é a definição de identidade híbrida.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/hybrid/whatis-hybrid-identity",
+   "No centro de administração do Entra, abra Entra ID > Entra Connect",
+   "Veja o estado da sincronização"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa quer que os usuários entrem no Microsoft 365 com a senha do Active Directory local, com o menor esforço de implantação e sem depender dos servidores locais na hora da entrada. Qual método deve escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sincronização de hash de senha",
+    "O Entra ID valida a senha na nuvem usando o hash sincronizado, sem outra infraestrutura."
+   ],
+   [
+    "Autenticação de passagem",
+    "Usa agentes locais que validam a senha no Active Directory; se eles param, a entrada falha."
+   ],
+   [
+    "Federação com o AD FS",
+    "Exige servidores locais de federação e é a opção mais complexa."
+   ],
+   [
+    "Contas somente em nuvem",
+    "Os usuários teriam outra senha, separada da local."
+   ]
+  ],
+  "resolver": "Menor esforço e independência dos servidores locais são as marcas da sincronização de hash de senha.",
+  "executar": [
+   "No assistente do Microsoft Entra Connect, abra a página Entrada do usuário",
+   "Observe a opção Sincronização de Hash de Senha",
+   "Compare com as demais opções da página"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma norma interna proíbe que hashes de senha saiam da rede local e exige que o horário de logon definido no Active Directory seja respeitado em cada entrada. A empresa não quer manter servidores de federação. Qual método atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Autenticação de passagem",
+    "Agentes locais leves validam a senha direto no Active Directory e aplicam suas políticas na hora."
+   ],
+   [
+    "Sincronização de hash de senha",
+    "Envia hashes derivados da senha para a nuvem, o que a norma proíbe."
+   ],
+   [
+    "Federação com o AD FS",
+    "Valida localmente, mas exige os servidores de federação que a empresa não quer."
+   ],
+   [
+    "Senha temporária (Temporary Access Pass)",
+    "É um código temporário para registro de métodos, não um método de identidade híbrida."
+   ]
+  ],
+  "resolver": "Validação local sem federação leva à autenticação de passagem, com seus agentes leves.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-pta",
+   "No centro de administração do Entra, abra Entra ID > Entra Connect",
+   "Veja o estado dos agentes de autenticação de passagem"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma organização já usa o AD FS com um provedor de MFA de terceiros que depende de federação e quer manter essa solução para entrar no Microsoft 365. O que acontece na entrada do usuário com autenticação federada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O Entra ID repassa a autenticação ao AD FS",
+    "Na federação, um sistema confiável externo ao Entra ID valida as credenciais do usuário."
+   ],
+   [
+    "O Entra ID compara o hash da senha armazenado na nuvem",
+    "Isso descreve a sincronização de hash de senha."
+   ],
+   [
+    "Um agente leve no servidor local valida a senha para o Entra ID",
+    "Isso descreve a autenticação de passagem."
+   ],
+   [
+    "O AD FS copia os usuários e as senhas para a nuvem",
+    "O AD FS autentica; ele não sincroniza contas."
+   ]
+  ],
+  "resolver": "Federação é confiança: o Entra ID delega a validação a outro sistema de autenticação.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+   "Compare as três colunas da tabela de métodos",
+   "Anote os servidores exigidos em cada um"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa adquiriu outra, cuja floresta do Active Directory é desconectada da sua. Ela quer sincronizar as duas florestas com um só locatário usando agentes leves e configuração feita na nuvem. Qual solução é indicada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Microsoft Entra Cloud Sync",
+    "Usa agentes leves de provisionamento, configurados na nuvem, e atende florestas desconectadas."
+   ],
+   [
+    "Microsoft Entra Connect Sync",
+    "A configuração fica em um servidor local mais completo, e não atende florestas desconectadas nesse modelo."
+   ],
+   [
+    "Microsoft Entra Domain Services",
+    "Cria um domínio gerenciado a partir do Entra ID, mas não sincroniza florestas locais."
+   ],
+   [
+    "Microsoft Entra Private Access",
+    "Dá acesso a aplicativos privados e não sincroniza identidades."
+   ]
+  ],
+  "resolver": "Agentes leves, configuração na nuvem e florestas desconectadas são as três pistas do Cloud Sync.",
+  "executar": [
+   "No centro de administração do Entra, abra Entra ID > Entra Connect > Cloud Sync",
+   "Observe as opções de nova configuração",
+   "Compare com o Connect Sync em https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/what-is-cloud-sync"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa usa autenticação de passagem. Todos os seus agentes e controladores de domínio ficam em um único prédio, que perdeu energia. O que acontece com quem tenta entrar no Microsoft 365 digitando a senha?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A senha não pode ser validada, e a entrada falha",
+    "A validação depende dos agentes e do Active Directory local, que estão fora do ar."
+   ],
+   [
+    "A entrada passa sozinha para a sincronização de hash de senha",
+    "Essa troca não é automática e só é possível se o recurso já estiver configurado."
+   ],
+   [
+    "A entrada funciona normalmente, pois o Entra ID guarda a senha",
+    "Na autenticação de passagem, a validação não é feita com dados guardados na nuvem."
+   ],
+   [
+    "O Entra ID dispensa a senha e pede apenas o segundo fator",
+    "A falha dos agentes não elimina a exigência de senha."
+   ]
+  ],
+  "resolver": "Quem valida a senha? Se é o ambiente local, a queda dele interrompe a entrada. Por isso se recomenda ter a sincronização de hash como reserva.",
+  "executar": [
+   "Leia a seção Business continuity em https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+   "Verifique quantos agentes existem em Entra ID > Entra Connect",
+   "Avalie ativar a sincronização de hash como reserva"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa híbrida quer que o Microsoft Entra ID Protection avise quando a senha de um usuário sincronizado do Active Directory aparecer em um vazamento. Qual configuração é necessária?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a sincronização de hash de senha",
+    "O ID Protection compara as credenciais vazadas com os hashes sincronizados."
+   ],
+   [
+    "Ativar a autenticação de passagem com três agentes",
+    "Sem o hash na nuvem, não há com o que comparar as senhas vazadas."
+   ],
+   [
+    "Instalar o AD FS com servidores de proxy",
+    "A federação sozinha não fornece os hashes usados na detecção."
+   ],
+   [
+    "Ingressar todos os computadores de forma híbrida",
+    "O estado dos dispositivos não interfere na detecção de credenciais vazadas."
+   ]
+  ],
+  "resolver": "Para comparar credenciais vazadas, o Entra ID precisa do hash, qualquer que seja o método de entrada principal.",
+  "executar": [
+   "Abra Entra ID > Entra Connect",
+   "Confira se a Sincronização de Hash de Senha está habilitada",
+   "Consulte o relatório Detecções de risco e filtre por credenciais vazadas"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais dois métodos de entrada para identidade híbrida mantêm a validação da senha no ambiente local da empresa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Autenticação de passagem",
+    "Um agente local valida a senha diretamente no Active Directory."
+   ],
+   [
+    "Federação com o AD FS",
+    "A autenticação é feita pela infraestrutura de federação local."
+   ],
+   [
+    "Sincronização de hash de senha",
+    "A validação é feita na nuvem, com o hash sincronizado."
+   ],
+   [
+    "Contas somente em nuvem",
+    "Nem existem no Active Directory local."
+   ],
+   [
+    "Senha temporária (Temporary Access Pass)",
+    "É um código temporário validado pelo Entra ID."
+   ]
+  ],
+  "resolver": "Pergunte onde a senha é conferida. Só a sincronização de hash confere na nuvem uma senha que veio do ambiente local.",
+  "executar": [
+   "Desenhe o caminho da senha em cada método",
+   "Compare com os diagramas de https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um usuário entra com senha e depois aprova uma notificação no celular. Quais categorias de fator ele usou?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Algo que ele sabe e algo que ele tem",
+    "A senha é conhecimento; o celular registrado é posse."
+   ],
+   [
+    "Algo que ele sabe e algo que ele é",
+    "Algo que ele é seria uma biometria exigida como fator."
+   ],
+   [
+    "Algo que ele tem e algo que ele é",
+    "A senha não é posse nem biometria."
+   ],
+   [
+    "Duas vezes algo que ele sabe",
+    "O celular é um objeto em poder do usuário, não um conhecimento."
+   ]
+  ],
+  "resolver": "Classifique cada item: senha é conhecimento, celular é posse, digital é biometria.",
+  "executar": [
+   "Acesse https://aka.ms/mysecurityinfo",
+   "Liste seus métodos registrados",
+   "Classifique cada um como algo que você sabe, tem ou é"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa exige senha e, em seguida, a resposta a uma pergunta secreta. O auditor afirma que isso não é autenticação multifator. Por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os dois itens são da mesma categoria de fator",
+    "Senha e pergunta secreta são algo que o usuário sabe; a MFA pede categorias diferentes."
+   ],
+   [
+    "A autenticação multifator exige no mínimo três verificações",
+    "Bastam dois fatores de categorias diferentes."
+   ],
+   [
+    "A MFA só é válida quando inclui biometria",
+    "A biometria é uma opção, não uma exigência."
+   ],
+   [
+    "A senha nunca pode fazer parte da MFA",
+    "A senha pode ser o primeiro fator."
+   ]
+  ],
+  "resolver": "Contar etapas não basta: é preciso contar categorias diferentes de fator.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/authentication/concept-mfa-howitworks",
+   "Liste combinações válidas de dois fatores",
+   "Confira os métodos permitidos em Entra ID > Métodos de autenticação > Políticas"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa sofreu um ataque em que um site falso capturou a senha e o código de uso único dos usuários. Qual método de autenticação resiste a esse tipo de ataque?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Chave de acesso (passkey) FIDO2",
+    "A credencial é criptográfica e vinculada ao site legítimo, então não funciona em um site falso."
+   ],
+   [
+    "Código gerado por um token OATH",
+    "O usuário pode digitar o código no site falso, que o repassa ao verdadeiro."
+   ],
+   [
+    "Código recebido por mensagem SMS",
+    "Também pode ser capturado e repassado por um site falso."
+   ],
+   [
+    "Senha longa com caracteres especiais",
+    "A complexidade não impede que o usuário a digite em um site falso."
+   ]
+  ],
+  "resolver": "Tudo o que o usuário lê e digita pode ser entregue a um site falso. FIDO2 não tem código para digitar.",
+  "executar": [
+   "Abra Entra ID > Métodos de autenticação > Políticas",
+   "Selecione Chave de acesso (FIDO2) e habilite para um grupo de teste",
+   "Registre uma chave em https://aka.ms/mysecurityinfo"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais dois métodos do Microsoft Entra ID são considerados resistentes a phishing? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Windows Hello para Empresas",
+    "Usa um par de chaves vinculado ao dispositivo, desbloqueado por PIN ou biometria."
+   ],
+   [
+    "Autenticação baseada em certificado",
+    "A prova é criptográfica, sem código que possa ser digitado em um site falso."
+   ],
+   [
+    "Chamada de voz para o telefone",
+    "Pode ser contornada por engenharia social."
+   ],
+   [
+    "Código de token OATH de software",
+    "O código pode ser digitado em um site falso e reutilizado na hora."
+   ],
+   [
+    "Notificação por push do Authenticator",
+    "Pode ser aprovada por engano durante um ataque de phishing em tempo real."
+   ]
+  ],
+  "resolver": "Procure credenciais criptográficas: Windows Hello, FIDO2 e certificados. Códigos e aprovações ficam de fora.",
+  "executar": [
+   "Abra Entra ID > Métodos de autenticação > Forças de autenticação",
+   "Selecione MFA resistente a phishing",
+   "Veja as combinações incluídas"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma funcionária desbloqueia o notebook corporativo com o rosto e já acessa o Microsoft 365, sem digitar senha. Que tecnologia ela está usando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Windows Hello para Empresas",
+    "Substitui a senha por uma credencial do dispositivo, desbloqueada por biometria ou PIN."
+   ],
+   [
+    "Token OATH de hardware",
+    "Gera um código numérico e não reconhece rostos."
+   ],
+   [
+    "Proteção de senha do Microsoft Entra",
+    "Bloqueia senhas fracas; não é um método de entrada."
+   ],
+   [
+    "Senha temporária (Temporary Access Pass)",
+    "É um código temporário emitido por um administrador."
+   ]
+  ],
+  "resolver": "Rosto ou PIN no próprio dispositivo Windows, sem senha, é Windows Hello para Empresas.",
+  "executar": [
+   "No Windows, abra Configurações > Contas > Opções de entrada",
+   "Veja as opções de reconhecimento facial, digital e PIN",
+   "Execute `dsregcmd /status` e confira o campo NgcSet"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Ao usar o reconhecimento facial do Windows Hello para Empresas, onde ficam guardados os dados biométricos do usuário?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Somente no próprio dispositivo",
+    "Os dados biométricos ficam locais e não são enviados aos servidores da Microsoft."
+   ],
+   [
+    "No perfil do usuário no Microsoft Entra ID",
+    "O diretório recebe a chave pública, não a biometria."
+   ],
+   [
+    "No Active Directory local, junto ao hash da senha",
+    "A biometria não é armazenada no Active Directory."
+   ],
+   [
+    "Em todos os dispositivos em que ele entra",
+    "Os dados não circulam entre dispositivos; cada um tem seu próprio registro."
+   ]
+  ],
+  "resolver": "A biometria só desbloqueia uma chave local; ela mesma nunca sai do equipamento.",
+  "executar": [
+   "Leia https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/",
+   "Procure a seção sobre armazenamento de dados biométricos",
+   "Registre dois dispositivos e note que cada um pede seu próprio cadastro"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um funcionário novo precisa registrar uma chave de acesso no primeiro dia, mas não tem nenhum método configurado, e a empresa não quer lhe dar uma senha. O que a TI deve emitir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma senha temporária (Temporary Access Pass)",
+    "É um código com validade limitada, usado para entrar e registrar métodos sem senha."
+   ],
+   [
+    "Um token OATH de hardware",
+    "Serve como segundo fator e não faz a primeira entrada sozinho."
+   ],
+   [
+    "Uma identidade gerenciada",
+    "É destinada a recursos do Azure, não a pessoas."
+   ],
+   [
+    "Um segredo do cliente",
+    "É credencial de aplicativo, criada no registro do aplicativo."
+   ]
+  ],
+  "resolver": "Primeiro acesso sem senha e por tempo limitado é o caso de uso do Temporary Access Pass.",
+  "executar": [
+   "Habilite Senha de Acesso Temporária em Entra ID > Métodos de autenticação > Políticas",
+   "Abra o usuário e selecione Métodos de autenticação > Adicionar método",
+   "Escolha o Temporary Access Pass e defina a duração"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Usuários recebem várias notificações falsas de MFA e às vezes aprovam uma por cansaço. Qual recurso do Microsoft Authenticator reduz esse risco ao exigir atenção à tela de entrada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Correspondência de números",
+    "O usuário precisa digitar no aplicativo o número mostrado na tela de entrada, que ele não vê se não iniciou o acesso."
+   ],
+   [
+    "Backup das contas na nuvem",
+    "Ajuda a recuperar o aplicativo em outro celular, sem afetar as aprovações."
+   ],
+   [
+    "Bloqueio inteligente",
+    "Bloqueia tentativas repetidas de senha, não aprovações por cansaço."
+   ],
+   [
+    "Logon único contínuo",
+    "Reduz pedidos de credencial em computadores do domínio."
+   ]
+  ],
+  "resolver": "Sem ver o número na tela, a vítima não consegue aprovar um pedido que não iniciou.",
+  "executar": [
+   "Entre em https://myapps.microsoft.com com MFA por notificação",
+   "Observe o número exibido na tela",
+   "Digite-o no Microsoft Authenticator"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa quer que os usuários entrem com o Microsoft Authenticator no celular, sem digitar senha em nenhum momento. Qual uso do aplicativo atende a esse pedido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Entrada por telefone sem senha",
+    "O usuário informa a conta, confirma o número e desbloqueia o celular com biometria ou PIN."
+   ],
+   [
+    "Notificação por push como segundo fator",
+    "Vem depois da senha, que continuaria sendo digitada."
+   ],
+   [
+    "Código de verificação de seis dígitos",
+    "Também é usado como segundo fator, depois da senha."
+   ],
+   [
+    "Aprovação da redefinição de senha",
+    "Serve para trocar uma senha esquecida, não para dispensá-la."
+   ]
+  ],
+  "resolver": "O mesmo aplicativo pode ser segundo fator ou credencial sem senha. A pista é não digitar senha em nenhum momento.",
+  "executar": [
+   "Abra Entra ID > Métodos de autenticação > Políticas > Microsoft Authenticator",
+   "Em Modo de autenticação, veja as opções Sem senha e Push",
+   "No aplicativo, configure a entrada por telefone"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Trabalhadores de uma fábrica não podem levar celular para a linha de produção, mas precisam de um segundo fator que gere códigos. Qual método é adequado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Token OATH de hardware",
+    "É um dispositivo físico que gera códigos de uso único sem depender de celular."
+   ],
+   [
+    "Token OATH de software",
+    "Normalmente é um aplicativo no celular, proibido no local."
+   ],
+   [
+    "Microsoft Authenticator",
+    "Também depende de um celular."
+   ],
+   [
+    "Senha temporária (Temporary Access Pass)",
+    "É emitida por um administrador por tempo limitado, não para uso diário."
+   ]
+  ],
+  "resolver": "A restrição é não usar celular; o requisito é gerar códigos. Sobra o token físico.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/authentication/concept-authentication-oath-tokens",
+   "Compare tokens de software e de hardware",
+   "Veja a política em Entra ID > Métodos de autenticação"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Qual é o principal benefício de adotar métodos sem senha no Microsoft Entra ID?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Eliminam a senha, que pode ser roubada, e simplificam a entrada",
+    "Combinam mais segurança e conveniência: não há senha para adivinhar, vazar ou digitar."
+   ],
+   [
+    "Dispensam qualquer verificação da identidade do usuário",
+    "A identidade continua sendo verificada, por posse e por biometria ou PIN."
+   ],
+   [
+    "Permitem que várias pessoas compartilhem a mesma conta",
+    "Cada credencial é vinculada a uma pessoa; compartilhar contas é má prática."
+   ],
+   [
+    "Substituem a autorização nos aplicativos",
+    "Autenticação não define o que cada pessoa pode fazer."
+   ]
+  ],
+  "resolver": "Sem senha não quer dizer sem autenticação: troca-se um segredo frágil por uma credencial mais forte.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/authentication/concept-authentication-passwordless",
+   "Compare Windows Hello, chaves de acesso e Authenticator",
+   "Defina um grupo piloto para testar"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um órgão público já distribui cartões inteligentes com certificados digitais X.509 e quer usá-los para entrar diretamente no Microsoft Entra ID, sem AD FS. Qual método deve habilitar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Autenticação baseada em certificado",
+    "O Entra ID valida o certificado X.509 diretamente, sem servidor de federação."
+   ],
+   [
+    "Token OATH de hardware",
+    "Usa códigos numéricos, não certificados."
+   ],
+   [
+    "Autenticação de passagem",
+    "Valida senhas no Active Directory por meio de agentes locais."
+   ],
+   [
+    "Microsoft Entra Verified ID",
+    "Verifica credenciais digitais, mas não é um método de entrada."
+   ]
+  ],
+  "resolver": "Certificado X.509 em cartão inteligente leva à autenticação baseada em certificado (CBA).",
+  "executar": [
+   "Abra Entra ID > Métodos de autenticação > Políticas",
+   "Selecione Autenticação baseada em certificado",
+   "Leia os requisitos de autoridade certificadora em https://learn.microsoft.com/entra/identity/authentication/concept-certificate-based-authentication"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A Microsoft marcou para 1º de fevereiro de 2027 o início da retirada gradual de um método de autenticação que ela fornece no Microsoft Entra ID. Qual método não deve entrar no plano de uma empresa que vai cadastrar novos usuários?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Códigos por SMS fornecidos pela Microsoft",
+    "A retirada do SMS e da voz fornecidos pela Microsoft foi anunciada com início em 1º de fevereiro de 2027, em etapas."
+   ],
+   [
+    "Chaves de segurança FIDO2",
+    "São recomendadas pela Microsoft por resistirem a phishing e não fazem parte dessa retirada."
+   ],
+   [
+    "Windows Hello para Empresas",
+    "É um método sem senha recomendado e não faz parte dessa retirada."
+   ],
+   [
+    "Chave de acesso no Microsoft Authenticator",
+    "É uma credencial resistente a phishing e recomendada, fora dessa retirada."
+   ]
+  ],
+  "resolver": "A retirada atinge o SMS e a voz fornecidos pela Microsoft, que também são métodos vulneráveis a phishing. Os outros três resistem a phishing e são recomendados.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/authentication/concept-sms-voice-retirement-experience",
+   "Abra Entra ID > Métodos de autenticação > Atividade",
+   "Veja se ainda há usuários que dependem de SMS ou voz"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma pequena empresa com o Microsoft Entra ID Free quer exigir MFA de todos e bloquear autenticação legada, sem custo e sem criar políticas. O que deve ativar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Padrões de segurança",
+    "São um conjunto básico e gratuito de proteções prontas, que se liga ou desliga por inteiro."
+   ],
+   [
+    "Acesso Condicional",
+    "Permite políticas personalizadas, mas exige pelo menos o P1."
+   ],
+   [
+    "Privileged Identity Management",
+    "Controla funções privilegiadas e exige licença superior."
+   ],
+   [
+    "Microsoft Entra ID Protection",
+    "As políticas de risco exigem o P2."
+   ]
+  ],
+  "resolver": "Gratuito, pronto e sem personalização: padrões de segurança.",
+  "executar": [
+   "Abra Entra ID > Visão geral > Propriedades",
+   "Selecione Gerenciar padrões de segurança",
+   "Confira se está Habilitado"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Quais duas proteções fazem parte dos padrões de segurança do Microsoft Entra ID? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Registro de MFA exigido de todos os usuários",
+    "Todos precisam se registrar para a autenticação multifator."
+   ],
+   [
+    "Bloqueio de protocolos de autenticação legada",
+    "Protocolos antigos não aceitam MFA e por isso são bloqueados."
+   ],
+   [
+    "Bloqueio de entradas por país de origem",
+    "Controle por localização exige Acesso Condicional."
+   ],
+   [
+    "Ativação de funções sob demanda",
+    "Isso é recurso do PIM."
+   ],
+   [
+    "Revisão trimestral dos participantes de grupos",
+    "Isso é feito com revisões de acesso."
+   ]
+  ],
+  "resolver": "Os padrões cobrem o básico: MFA e fim da autenticação legada. Nada neles é personalizável.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/fundamentals/security-defaults",
+   "Liste as políticas aplicadas",
+   "Compare com as necessidades da sua organização"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa usa padrões de segurança e agora precisa exigir MFA apenas quando o acesso vier de fora do escritório. O que ela deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Substituir os padrões de segurança pelo Acesso Condicional",
+    "Os padrões não são personalizáveis; condições como localização exigem Acesso Condicional, e os padrões devem ser desativados."
+   ],
+   [
+    "Editar os padrões de segurança e adicionar os IPs do escritório",
+    "Não há personalização: eles só podem ser ligados ou desligados."
+   ],
+   [
+    "Manter os padrões e criar uma revisão de acesso",
+    "Revisões avaliam permissões, não as condições da entrada."
+   ],
+   [
+    "Trocar os padrões pela proteção de senha",
+    "A proteção de senha só bloqueia senhas fracas."
+   ]
+  ],
+  "resolver": "Quando aparece uma condição, como local ou aplicativo, os padrões de segurança deixam de servir.",
+  "executar": [
+   "Crie a política em modo somente relatório em Entra ID > Acesso Condicional",
+   "Desative os padrões em Entra ID > Visão geral > Propriedades",
+   "Ative a política logo em seguida"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Por que a Microsoft recomenda bloquear a autenticação legada, usada por clientes antigos com protocolos como POP3 e IMAP?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ela não dá suporte à autenticação multifator",
+    "Com um protocolo antigo, um invasor que tenha a senha pode contornar a MFA."
+   ],
+   [
+    "Ela consome mais licenças do Microsoft Entra ID",
+    "A autenticação legada não altera o consumo de licenças."
+   ],
+   [
+    "Ela impede o uso de grupos de segurança",
+    "Os grupos continuam funcionando normalmente."
+   ],
+   [
+    "Ela obriga a empresa a manter um servidor AD FS",
+    "Protocolos legados não exigem federação."
+   ]
+  ],
+  "resolver": "O perigo é o desvio: não adianta exigir MFA se existe um caminho que não sabe pedi-la.",
+  "executar": [
+   "Abra Entra ID > Monitoramento e integridade > Logs de entrada",
+   "Filtre por Aplicativo cliente e marque os clientes de autenticação legada",
+   "Identifique quem ainda os usa antes de bloquear"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Muitos chamados do suporte são de usuários que esqueceram a senha. A empresa quer que eles mesmos a redefinam com segurança, sem ajuda da TI. Qual recurso deve habilitar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Redefinição de senha por autoatendimento (SSPR)",
+    "O usuário comprova a identidade com métodos registrados e cria uma nova senha."
+   ],
+   [
+    "Proteção de senha do Microsoft Entra",
+    "Impede a escolha de senhas fracas, mas não resolve o esquecimento."
+   ],
+   [
+    "Logon único contínuo",
+    "Reduz a digitação da senha, sem permitir redefini-la."
+   ],
+   [
+    "Bloqueio inteligente",
+    "Bloqueia tentativas repetidas de adivinhação."
+   ]
+  ],
+  "resolver": "Redução de chamados e autonomia do usuário apontam para a SSPR.",
+  "executar": [
+   "Abra Entra ID > Redefinição de senha",
+   "Em Propriedades, habilite para um grupo selecionado",
+   "Teste em https://aka.ms/sspr"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa habilitou a redefinição de senha por autoatendimento, mas um usuário recebe a mensagem para procurar o administrador, embora esteja no grupo habilitado. Qual é a causa mais provável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ele não registrou métodos de autenticação suficientes",
+    "Sem o número de métodos exigido pela política, a SSPR não consegue confirmar a identidade."
+   ],
+   [
+    "Ele não possui uma função administrativa no locatário",
+    "A SSPR é para usuários comuns e não exige função administrativa."
+   ],
+   [
+    "O dispositivo dele não está ingressado no Entra",
+    "A SSPR funciona em um navegador, sem depender do ingresso."
+   ],
+   [
+    "A senha dele não expirou",
+    "É possível redefinir a senha mesmo sem ela ter expirado."
+   ]
+  ],
+  "resolver": "A SSPR depende de registro prévio. Sem métodos registrados, não há como comprovar quem está pedindo.",
+  "executar": [
+   "Abra Entra ID > Redefinição de senha > Métodos de autenticação e veja quantos são exigidos",
+   "Em Registro, exija o registro na entrada",
+   "Peça ao usuário que acesse https://aka.ms/mysecurityinfo"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Em um ambiente híbrido, a redefinição de senha por autoatendimento está habilitada, mas usuários sincronizados do Active Directory local são orientados a procurar o administrador, pois a senha deles é gerenciada localmente. O que falta configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Write-back de senha",
+    "Grava no Active Directory local a senha redefinida na nuvem."
+   ],
+   [
+    "Lista personalizada de senhas proibidas",
+    "Restringe termos nas senhas, sem levá-las ao diretório local."
+   ],
+   [
+    "Grupo de associação dinâmica",
+    "Automatiza a participação em grupos."
+   ],
+   [
+    "Bloqueio inteligente",
+    "Protege contra adivinhação de senhas."
+   ]
+  ],
+  "resolver": "A senha é gerenciada no ambiente local, então a nuvem precisa de permissão e de um caminho para gravá-la lá: o write-back.",
+  "executar": [
+   "Abra Entra ID > Redefinição de senha > Integração local",
+   "Habilite o write-back de senhas para o diretório local",
+   "Confirme a licença P1 ou P2 dos usuários"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa chamada Aurora quer impedir senhas como `Aurora2026` e variações do nome de seus produtos. O que deve configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Lista personalizada de senhas proibidas",
+    "Recebe termos próprios da organização, e o algoritmo bloqueia também suas variações."
+   ],
+   [
+    "Lista global de senhas proibidas",
+    "É mantida pela Microsoft e não aceita termos da empresa."
+   ],
+   [
+    "Expiração de senha a cada 30 dias",
+    "Força trocas, mas não impede o uso desses termos."
+   ],
+   [
+    "Relatório de credenciais vazadas",
+    "Mostra senhas já expostas, sem bloquear termos na escolha."
+   ]
+  ],
+  "resolver": "Termos específicos da empresa vão na lista personalizada, que complementa a global.",
+  "executar": [
+   "Abra Entra ID > Métodos de autenticação > Proteção de senha",
+   "Em Senhas proibidas personalizadas, ative Impor lista personalizada",
+   "Inclua apenas os termos base, como o nome da empresa"
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O que um administrador precisa fazer para que a lista global de senhas proibidas seja aplicada aos usuários em nuvem do Microsoft Entra ID?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Nada, pois ela é aplicada automaticamente",
+    "A lista global vale para todos os usuários do locatário e não pode ser desativada."
+   ],
+   [
+    "Ativá-la e escolher os grupos que serão protegidos",
+    "Não existe ativação nem seleção de grupos para a lista global."
+   ],
+   [
+    "Importar um arquivo com senhas vazadas",
+    "A Microsoft mantém a lista com base na própria telemetria."
+   ],
+   [
+    "Comprar o Microsoft Entra ID P2",
+    "Para usuários somente em nuvem, a lista global está na edição gratuita."
+   ]
+  ],
+  "resolver": "Global é da Microsoft e automática; personalizada é da empresa e precisa ser configurada.",
+  "executar": [
+   "Leia https://learn.microsoft.com/entra/identity/authentication/concept-password-ban-bad",
+   "Com um usuário de teste, tente trocar a senha por um termo muito comum",
+   "Observe a mensagem de recusa"
+  ]
+ }
+]

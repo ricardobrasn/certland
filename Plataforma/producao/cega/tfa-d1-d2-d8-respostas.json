@@ -1,0 +1,642 @@
+{
+ "1": {
+  "r": "C",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "B",
+  "problema": ""
+ },
+ "5": {
+  "r": "D",
+  "problema": ""
+ },
+ "6": {
+  "r": "D",
+  "problema": ""
+ },
+ "7": {
+  "r": "C",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "D",
+  "problema": ""
+ },
+ "11": {
+  "r": "AC",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "C",
+  "problema": ""
+ },
+ "14": {
+  "r": "D",
+  "problema": ""
+ },
+ "15": {
+  "r": "B",
+  "problema": ""
+ },
+ "16": {
+  "r": "AB",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "A",
+  "problema": ""
+ },
+ "19": {
+  "r": "C",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "B",
+  "problema": ""
+ },
+ "22": {
+  "r": "D",
+  "problema": ""
+ },
+ "23": {
+  "r": "C",
+  "problema": ""
+ },
+ "24": {
+  "r": "AB",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "B",
+  "problema": ""
+ },
+ "30": {
+  "r": "A",
+  "problema": ""
+ },
+ "31": {
+  "r": "B",
+  "problema": ""
+ },
+ "32": {
+  "r": "C",
+  "problema": ""
+ },
+ "33": {
+  "r": "D",
+  "problema": ""
+ },
+ "34": {
+  "r": "D",
+  "problema": ""
+ },
+ "35": {
+  "r": "A",
+  "problema": ""
+ },
+ "36": {
+  "r": "AB",
+  "problema": ""
+ },
+ "37": {
+  "r": "D",
+  "problema": ""
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "C",
+  "problema": ""
+ },
+ "40": {
+  "r": "A",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "B",
+  "problema": ""
+ },
+ "44": {
+  "r": "B",
+  "problema": ""
+ },
+ "45": {
+  "r": "DE",
+  "problema": ""
+ },
+ "46": {
+  "r": "B",
+  "problema": ""
+ },
+ "47": {
+  "r": "D",
+  "problema": ""
+ },
+ "48": {
+  "r": "A",
+  "problema": ""
+ },
+ "49": {
+  "r": "D",
+  "problema": ""
+ },
+ "50": {
+  "r": "D",
+  "problema": "Quase duplicata da 21: ambas têm como resposta módulos padronizados/aprovados pela plataforma para uso autônomo das equipes. Correção: manter uma e trocar o foco da outra."
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "BE",
+  "problema": "Quase duplicata da 33: ambas testam que o Terraform gerencia qualquer serviço com API e provider, inclusive SaaS. Correção: manter uma ou trocar o foco da outra."
+ },
+ "53": {
+  "r": "CE",
+  "problema": ""
+ },
+ "54": {
+  "r": "B",
+  "problema": "Quase duplicata da 31: ambas testam gerenciar na mesma configuração uma aplicação e o DNS de outro fornecedor. Correção: manter a 31, que cobra a referência entre providers, e trocar o foco desta."
+ },
+ "55": {
+  "r": "A",
+  "problema": ""
+ },
+ "56": {
+  "r": "D",
+  "problema": ""
+ },
+ "57": {
+  "r": "B",
+  "problema": ""
+ },
+ "58": {
+  "r": "B",
+  "problema": ""
+ },
+ "59": {
+  "r": "D",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "AD",
+  "problema": ""
+ },
+ "62": {
+  "r": "A",
+  "problema": ""
+ },
+ "63": {
+  "r": "C",
+  "problema": ""
+ },
+ "64": {
+  "r": "B",
+  "problema": ""
+ },
+ "65": {
+  "r": "A",
+  "problema": ""
+ },
+ "66": {
+  "r": "A",
+  "problema": ""
+ },
+ "67": {
+  "r": "B",
+  "problema": ""
+ },
+ "68": {
+  "r": "C",
+  "problema": ""
+ },
+ "69": {
+  "r": "C",
+  "problema": ""
+ },
+ "70": {
+  "r": "A",
+  "problema": ""
+ },
+ "71": {
+  "r": "B",
+  "problema": ""
+ },
+ "72": {
+  "r": "B",
+  "problema": ""
+ },
+ "73": {
+  "r": "C",
+  "problema": ""
+ },
+ "74": {
+  "r": "A",
+  "problema": ""
+ },
+ "75": {
+  "r": "B",
+  "problema": ""
+ },
+ "76": {
+  "r": "C",
+  "problema": ""
+ },
+ "77": {
+  "r": "B",
+  "problema": ""
+ },
+ "78": {
+  "r": "D",
+  "problema": ""
+ },
+ "79": {
+  "r": "DE",
+  "problema": ""
+ },
+ "80": {
+  "r": "B",
+  "problema": ""
+ },
+ "81": {
+  "r": "C",
+  "problema": ""
+ },
+ "82": {
+  "r": "D",
+  "problema": ""
+ },
+ "83": {
+  "r": "C",
+  "problema": ""
+ },
+ "84": {
+  "r": "A",
+  "problema": "Parcialmente desatualizada (A continua a única opção correta): desde a versão 6 do provider AWS, a maioria dos recursos aceita o argumento `region`, e o alias deixou de ser necessário para várias regiões na mesma conta. Correção: fixar no enunciado o provider AWS 5.x ou pedir 'usando configurações distintas do provider'. Fonte: https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/main/website/docs/guides/enhanced-region-support.html.markdown"
+ },
+ "85": {
+  "r": "A",
+  "problema": ""
+ },
+ "86": {
+  "r": "B",
+  "problema": ""
+ },
+ "87": {
+  "r": "C",
+  "problema": ""
+ },
+ "88": {
+  "r": "C",
+  "problema": ""
+ },
+ "89": {
+  "r": "BD",
+  "problema": ""
+ },
+ "90": {
+  "r": "D",
+  "problema": ""
+ },
+ "91": {
+  "r": "A",
+  "problema": ""
+ },
+ "92": {
+  "r": "C",
+  "problema": ""
+ },
+ "93": {
+  "r": "C",
+  "problema": ""
+ },
+ "94": {
+  "r": "C",
+  "problema": ""
+ },
+ "95": {
+  "r": "C",
+  "problema": ""
+ },
+ "96": {
+  "r": "A",
+  "problema": ""
+ },
+ "97": {
+  "r": "B",
+  "problema": ""
+ },
+ "98": {
+  "r": "C",
+  "problema": ""
+ },
+ "99": {
+  "r": "B",
+  "problema": ""
+ },
+ "100": {
+  "r": "C",
+  "problema": ""
+ },
+ "101": {
+  "r": "C",
+  "problema": ""
+ },
+ "102": {
+  "r": "BD",
+  "problema": ""
+ },
+ "103": {
+  "r": "B",
+  "problema": ""
+ },
+ "104": {
+  "r": "A",
+  "problema": ""
+ },
+ "105": {
+  "r": "D",
+  "problema": ""
+ },
+ "106": {
+  "r": "CE",
+  "problema": ""
+ },
+ "107": {
+  "r": "B",
+  "problema": ""
+ },
+ "108": {
+  "r": "A",
+  "problema": ""
+ },
+ "109": {
+  "r": "C",
+  "problema": ""
+ },
+ "110": {
+  "r": "AB",
+  "problema": ""
+ },
+ "111": {
+  "r": "D",
+  "problema": ""
+ },
+ "112": {
+  "r": "B",
+  "problema": ""
+ },
+ "113": {
+  "r": "C",
+  "problema": ""
+ },
+ "114": {
+  "r": "D",
+  "problema": ""
+ },
+ "115": {
+  "r": "D",
+  "problema": ""
+ },
+ "116": {
+  "r": "A",
+  "problema": ""
+ },
+ "117": {
+  "r": "C",
+  "problema": ""
+ },
+ "118": {
+  "r": "C",
+  "problema": ""
+ },
+ "119": {
+  "r": "BC",
+  "problema": ""
+ },
+ "120": {
+  "r": "C",
+  "problema": ""
+ },
+ "121": {
+  "r": "D",
+  "problema": ""
+ },
+ "122": {
+  "r": "C",
+  "problema": ""
+ },
+ "123": {
+  "r": "C",
+  "problema": ""
+ },
+ "124": {
+  "r": "C",
+  "problema": ""
+ },
+ "125": {
+  "r": "C",
+  "problema": ""
+ },
+ "126": {
+  "r": "C",
+  "problema": ""
+ },
+ "127": {
+  "r": "B",
+  "problema": ""
+ },
+ "128": {
+  "r": "B",
+  "problema": ""
+ },
+ "129": {
+  "r": "A",
+  "problema": ""
+ },
+ "130": {
+  "r": "AB",
+  "problema": ""
+ },
+ "131": {
+  "r": "C",
+  "problema": ""
+ },
+ "132": {
+  "r": "D",
+  "problema": ""
+ },
+ "133": {
+  "r": "B",
+  "problema": ""
+ },
+ "134": {
+  "r": "DE",
+  "problema": ""
+ },
+ "135": {
+  "r": "B",
+  "problema": "Ressalva menor (B continua a melhor): em policy evaluations, soft-mandatory e hard-mandatory são convertidos em 'mandatory', e ambos podem ser liberados. Correção: especificar 'em um policy set no modo policy check'. Fonte: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/policy-enforcement/view-results"
+ },
+ "136": {
+  "r": "D",
+  "problema": ""
+ },
+ "137": {
+  "r": "A",
+  "problema": ""
+ },
+ "138": {
+  "r": "B",
+  "problema": ""
+ },
+ "139": {
+  "r": "A",
+  "problema": ""
+ },
+ "140": {
+  "r": "B",
+  "problema": ""
+ },
+ "141": {
+  "r": "D",
+  "problema": ""
+ },
+ "142": {
+  "r": "A",
+  "problema": ""
+ },
+ "143": {
+  "r": "B",
+  "problema": ""
+ },
+ "144": {
+  "r": "A",
+  "problema": ""
+ },
+ "145": {
+  "r": "B",
+  "problema": ""
+ },
+ "146": {
+  "r": "B",
+  "problema": ""
+ },
+ "147": {
+  "r": "A",
+  "problema": ""
+ },
+ "148": {
+  "r": "B",
+  "problema": ""
+ },
+ "149": {
+  "r": "D",
+  "problema": ""
+ },
+ "150": {
+  "r": "A",
+  "problema": ""
+ },
+ "151": {
+  "r": "B",
+  "problema": ""
+ },
+ "152": {
+  "r": "C",
+  "problema": ""
+ },
+ "153": {
+  "r": "B",
+  "problema": ""
+ },
+ "154": {
+  "r": "A",
+  "problema": ""
+ },
+ "155": {
+  "r": "B",
+  "problema": ""
+ },
+ "156": {
+  "r": "CD",
+  "problema": ""
+ },
+ "157": {
+  "r": "A",
+  "problema": ""
+ },
+ "158": {
+  "r": "C",
+  "problema": ""
+ },
+ "159": {
+  "r": "C",
+  "problema": ""
+ },
+ "160": {
+  "r": "C",
+  "problema": "Ambígua pela mudança de modelo: C vale para as verificações legadas (policy checks), em que o Sentinel roda após a estimativa de custo. Já nas policy evaluations, a documentação diz que o Sentinel roda logo após o plan e as run tasks, imediatamente antes da estimativa de custo, ordem que nenhuma opção traz. Correção: escrever no enunciado 'políticas Sentinel no modo policy check'. Fontes: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/policy-enforcement/view-results e https://developer.hashicorp.com/terraform/cloud-docs/run/states"
+ }
+}

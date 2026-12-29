@@ -1,0 +1,710 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "O que é um modelo operacional?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Representação de como a organização funciona e cocria valor com clientes e outras partes",
+    "Mostra como a organização se conduz e cria valor com as partes interessadas."
+   ],
+   [
+    "Lista de cargos e salários da organização, com a linha de subordinação de cada equipe",
+    "Descreve só parte da estrutura de pessoas."
+   ],
+   [
+    "Manual com as instruções técnicas para operar cada equipamento da organização",
+    "É documentação técnica, não modelo da organização."
+   ],
+   [
+    "Declaração do que a organização faz pelos consumidores e do motivo pelo qual existe",
+    "Isso é o propósito, que o modelo operacional ajuda a realizar."
+   ]
+  ],
+  "resolver": "Propósito diz \"o quê e por quê\"; modelo operacional mostra \"como\".",
+  "executar": [
+   "Desenhe em uma página como sua organização gera valor.",
+   "Inclua pessoas, tecnologia, parceiros e fluxos.",
+   "Mostre a um colega e corrija o que ele não reconhecer."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é a relação entre o propósito e o modelo operacional de uma organização?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O modelo operacional mostra como o propósito se realiza no trabalho",
+    "Ele traduz a intenção de valor em forma de funcionamento."
+   ],
+   [
+    "O propósito é definido depois que o modelo operacional está em uso",
+    "O propósito orienta o desenho do modelo, não o contrário."
+   ],
+   [
+    "O modelo operacional substitui o propósito em organizações digitais",
+    "Os dois são necessários e respondem a perguntas diferentes."
+   ],
+   [
+    "O propósito trata de clientes, e o modelo operacional, só de fornecedores",
+    "O modelo envolve clientes, equipes, parceiros e tecnologia."
+   ]
+  ],
+  "resolver": "Primeiro se define o valor pretendido; depois se organiza o funcionamento para entregá-lo.",
+  "executar": [
+   "Escreva o propósito em uma frase.",
+   "Aponte três partes do modelo operacional que o sustentam.",
+   "Sinalize uma que o prejudica."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa de aluguel de ferramentas decide oferecer assinatura digital em vez de lojas físicas, mas mantém equipes, sistemas e contratos do formato antigo, e nada funciona bem. O que precisa ser revisto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O modelo operacional",
+    "A forma de funcionar não acompanha a nova maneira de gerar valor."
+   ],
+   [
+    "O registro de erros conhecidos",
+    "Registra problemas analisados, sem relação com a mudança de formato."
+   ],
+   [
+    "O acordo de nível de serviço",
+    "Pode mudar depois, mas não resolve o desalinhamento de equipes e sistemas."
+   ],
+   [
+    "O protótipo do aplicativo",
+    "O caso mostra um desajuste geral, não falha de uma tela."
+   ]
+  ],
+  "resolver": "Equipes, sistemas e contratos ao mesmo tempo indicam o arranjo de funcionamento da organização.",
+  "executar": [
+   "Liste o que mudou no jeito de vender ou servir.",
+   "Verifique que equipe, sistema ou contrato ficou para trás.",
+   "Priorize o ajuste que mais trava o cliente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que o ITIL usa para estruturar um modelo operacional de forma equilibrada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As quatro dimensões da gestão de produtos e serviços",
+    "Elas garantem que pessoas, informação e tecnologia, parceiros e fluxos sejam considerados."
+   ],
+   [
+    "As quatro atividades de governança da tecnologia digital",
+    "Elas tratam de direção e supervisão."
+   ],
+   [
+    "Os sete passos do modelo de melhoria contínua",
+    "Servem para conduzir iniciativas de melhoria."
+   ],
+   [
+    "Os dois grupos de práticas de gestão",
+    "O agrupamento organiza a lista de práticas, não o modelo."
+   ]
+  ],
+  "resolver": "O modelo descreve a organização inteira. Quem dá essa visão equilibrada são as quatro dimensões.",
+  "executar": [
+   "Divida uma folha em quatro partes.",
+   "Descreva como sua organização trabalha em cada dimensão.",
+   "Verifique se a cadeia de valor aparece nos fluxos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual métrica é mais adequada para avaliar o sucesso da atividade \"suportar\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rapidez na restauração do serviço normal",
+    "Restaurar rapidamente e reduzir o impacto dos incidentes são sinais de sucesso do suporte."
+   ],
+   [
+    "Tempo de ciclo do projeto da solução",
+    "É medida ligada a desenhar."
+   ],
+   [
+    "Aderência ao roteiro de produto na contratação",
+    "Relaciona-se a adquirir."
+   ],
+   [
+    "Alinhamento do portfólio com a estratégia",
+    "Relaciona-se a descobrir."
+   ]
+  ],
+  "resolver": "Suporte lida com falhas. O sucesso aparece na velocidade de recuperação e na satisfação.",
+  "executar": [
+   "Calcule o tempo de restauração dos incidentes do mês.",
+   "Separe por serviço.",
+   "Investigue o serviço com maior tempo."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual conjunto de medidas indica o sucesso da atividade \"descobrir\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Relevância no mercado, alinhamento à estratégia e satisfação das partes interessadas",
+    "Descobrir mantém roteiros e ofertas alinhados a consumidores e estratégia, e as medidas refletem isso."
+   ],
+   [
+    "Cobertura do monitoramento, confiabilidade e impacto dos incidentes ocorridos em operação",
+    "São medidas da atividade operar."
+   ],
+   [
+    "Cumprimento de metas de nível de serviço e satisfação de usuários com a entrega",
+    "São medidas da atividade entregar."
+   ],
+   [
+    "Qualidade da solução construída e duração do ciclo de construção",
+    "São medidas da atividade construir."
+   ]
+  ],
+  "resolver": "Pergunte o que a atividade busca: escolher a direção certa. A medida deve mostrar se a direção foi acertada.",
+  "executar": [
+   "Reveja as três últimas decisões de roteiro.",
+   "Verifique se atenderam a uma necessidade real.",
+   "Registre evidências de mercado ou de clientes."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe de operações quer saber se sua atividade \"operar\" tem sucesso. O que ela deve acompanhar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Confiabilidade dos produtos e eficácia do monitoramento",
+    "Operar busca manter produtos monitorados e funcionando conforme acordado."
+   ],
+   [
+    "Quantidade de protótipos avaliados com os usuários do produto",
+    "É assunto de desenhar."
+   ],
+   [
+    "Tempo gasto na negociação com novos fornecedores",
+    "É assunto de adquirir."
+   ],
+   [
+    "Número de ideias incluídas no roteiro de produto",
+    "É assunto de descobrir, e volume não indica sucesso."
+   ]
+  ],
+  "resolver": "Relacione a medida à finalidade: manter funcionando e perceber desvios cedo.",
+  "executar": [
+   "Verifique quais componentes críticos não têm monitoramento.",
+   "Calcule a confiabilidade do último trimestre.",
+   "Trate primeiro a lacuna de maior risco."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "As mudanças de um serviço chegam rápido à produção, mas um terço delas provoca falhas. Que métrica da atividade \"fazer a transição\" revela essa fraqueza?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Impacto negativo das mudanças implantadas",
+    "Mostra o dano causado ao introduzir alterações no ambiente em uso."
+   ],
+   [
+    "Duração do ciclo de transição",
+    "Esse número está bom, pois as mudanças chegam rápido."
+   ],
+   [
+    "Qualidade das especificações",
+    "Avalia desenhar, e não a passagem para a produção."
+   ],
+   [
+    "Custo dos recursos adquiridos",
+    "Avalia adquirir, sem indicar falhas na produção."
+   ]
+  ],
+  "resolver": "Velocidade sozinha engana. É preciso uma medida do efeito indesejado para completar a visão.",
+  "executar": [
+   "Conte mudanças que geraram incidentes no mês.",
+   "Compare com o total de mudanças.",
+   "Analise o que as que falharam têm em comum."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais métricas ajudam a avaliar a atividade \"entregar\"? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Satisfação de clientes e usuários com o serviço",
+    "Entregar presta serviço a pessoas, e a percepção delas é medida central."
+   ],
+   [
+    "Alcance das metas de nível de serviço acordadas",
+    "Mostra se a entrega cumpre o que foi combinado."
+   ],
+   [
+    "Duração média do ciclo de projeto",
+    "Mede desenhar."
+   ],
+   [
+    "Qualidade dos recursos comprados",
+    "Mede adquirir."
+   ],
+   [
+    "Quantidade de defeitos corrigidos no código",
+    "Refere-se a construir."
+   ]
+  ],
+  "resolver": "Entregar é a face do serviço para o consumidor. As medidas são o acordo cumprido e a satisfação.",
+  "executar": [
+   "Pegue o último relatório de nível de serviço.",
+   "Junte a ele a pesquisa de satisfação.",
+   "Procure casos em que a meta foi atingida e o usuário ficou insatisfeito."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Que medida de sucesso é comum a praticamente todas as atividades da cadeia de valor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A satisfação das partes interessadas",
+    "Cada atividade atende a alguém, e a satisfação de quem depende dela indica se cumpriu seu papel."
+   ],
+   [
+    "A quantidade de incidentes resolvidos",
+    "Refere-se principalmente a suportar."
+   ],
+   [
+    "O número de linhas de código produzidas",
+    "Não indica valor e só caberia na construção."
+   ],
+   [
+    "O valor dos contratos com fornecedores",
+    "Relaciona-se a adquirir e não mede sucesso."
+   ]
+  ],
+  "resolver": "Busque algo que faça sentido de descobrir a suportar. Só a satisfação atende a todas.",
+  "executar": [
+   "Para cada atividade, escreva quem recebe seu resultado.",
+   "Pergunte a uma dessas pessoas se está satisfeita.",
+   "Compare com o indicador técnico usado hoje."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma área de compras quer medir a atividade \"adquirir\" apenas pelo menor preço obtido. Qual complemento está mais alinhado ao ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Qualidade dos recursos obtidos e duração do ciclo de aquisição",
+    "O sucesso envolve recursos adequados, no tempo necessário e com partes interessadas satisfeitas."
+   ],
+   [
+    "Quantidade de propostas recebidas e número de reuniões com fornecedores",
+    "São medidas de esforço, não de sucesso."
+   ],
+   [
+    "Total de contratos assinados e valor somado dos descontos",
+    "Continuam no preço e no volume."
+   ],
+   [
+    "Tempo de resposta do suporte e número de chamados abertos",
+    "Medem suportar."
+   ]
+  ],
+  "resolver": "Recurso barato que chega tarde ou não serve atrasa as atividades seguintes.",
+  "executar": [
+   "Escolha as cinco últimas compras.",
+   "Anote prazo real e adequação do que foi recebido.",
+   "Compare com o desconto obtido."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que é uma prática de gestão no ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conjunto de recursos organizacionais para realizar trabalho ou alcançar um objetivo",
+    "Reúne pessoas, processos, informação, tecnologia e parceiros em torno de um fim."
+   ],
+   [
+    "Sequência de atividades inter-relacionadas que transforma entradas em saídas definidas",
+    "Essa é a ideia de processo, que é apenas parte de uma prática."
+   ],
+   [
+    "Recomendação universal que orienta decisões em qualquer circunstância",
+    "Essa é a ideia de princípio orientador."
+   ],
+   [
+    "Departamento responsável por um serviço, com orçamento e chefia próprios",
+    "Uma prática não é unidade do organograma."
+   ]
+  ],
+  "resolver": "\"Conjunto de recursos\" distingue prática de processo. O processo é só um dos recursos.",
+  "executar": [
+   "Escolha a gestão de incidentes.",
+   "Liste pessoas, processos, ferramentas e parceiros envolvidos.",
+   "Veja qual desses recursos é mais fraco."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em quantos grupos as 34 práticas de gestão estão organizadas no ITIL (Versão 5)?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Dois: gerais e de gestão de produtos e serviços",
+    "A versão 5 deixou de ter o grupo técnico separado."
+   ],
+   [
+    "Três: gerais, de serviço e técnicas",
+    "Era a divisão da versão 4."
+   ],
+   [
+    "Quatro: um grupo para cada dimensão",
+    "As dimensões se aplicam a todas as práticas, sem formar grupos."
+   ],
+   [
+    "Oito: um grupo para cada atividade da cadeia de valor",
+    "Uma prática pode apoiar várias atividades."
+   ]
+  ],
+  "resolver": "É uma diferença importante entre as versões 4 e 5. As práticas técnicas passaram ao grupo de produtos e serviços.",
+  "executar": [
+   "Anote os dois grupos.",
+   "Classifique dez práticas de memória.",
+   "Confira na lista oficial, com atenção às que eram técnicas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "No ITIL (Versão 5), a que grupo pertence a prática de gerenciamento de implantação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Práticas de gestão de produtos e serviços",
+    "As antigas práticas técnicas foram incorporadas a esse grupo."
+   ],
+   [
+    "Práticas técnicas de gestão",
+    "Esse grupo existia na versão 4 e deixou de existir."
+   ],
+   [
+    "Práticas gerais de gestão",
+    "Esse grupo reúne práticas aplicáveis à gestão da organização como um todo."
+   ],
+   [
+    "Práticas de governança digital",
+    "Não existe esse grupo de práticas."
+   ]
+  ],
+  "resolver": "A alternativa sobre práticas técnicas é armadilha para quem estudou a versão 4.",
+  "executar": [
+   "Procure as três práticas que eram técnicas na versão 4.",
+   "Confirme o grupo atual de cada uma.",
+   "Atualize seus resumos antigos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais práticas fazem parte do grupo de práticas gerais de gestão no ITIL (Versão 5)? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Gestão do conhecimento",
+    "Aplica-se à organização toda, não só a produtos e serviços digitais."
+   ],
+   [
+    "Gestão de riscos",
+    "Vale para qualquer área da organização e integra o grupo geral."
+   ],
+   [
+    "Gestão de incidentes",
+    "Pertence ao grupo de gestão de produtos e serviços."
+   ],
+   [
+    "Gestão de liberação",
+    "Pertence ao grupo de gestão de produtos e serviços."
+   ],
+   [
+    "Gestão de infraestrutura e plataforma",
+    "Era técnica na versão 4 e hoje está no grupo de produtos e serviços."
+   ]
+  ],
+  "resolver": "Pergunte se a prática faria sentido em qualquer departamento. Se fizer, tende a ser geral.",
+  "executar": [
+   "Liste práticas usadas também por finanças ou RH.",
+   "Compare com o grupo geral.",
+   "Converse com essas áreas sobre como as aplicam."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual prática passou do grupo geral, na versão 4, para o grupo de gestão de produtos e serviços, na versão 5?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gestão de segurança da informação",
+    "Foi reclassificada para o grupo de gestão de produtos e serviços."
+   ],
+   [
+    "Gestão de projetos",
+    "Continua entre as práticas gerais."
+   ],
+   [
+    "Gestão de portfólio",
+    "Continua entre as práticas gerais."
+   ],
+   [
+    "Gestão de problemas",
+    "Já não era geral: vinha do grupo de práticas de serviço."
+   ]
+  ],
+  "resolver": "A mudança é de agrupamento, não de conteúdo essencial. A gestão financeira de serviços também mudou de grupo.",
+  "executar": [
+   "Compare as listas das duas versões.",
+   "Destaque as cinco que mudaram de grupo.",
+   "Faça um cartão de estudo com elas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é o objetivo de dividir as práticas de gestão em grupos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Organizar a apresentação da lista; as práticas trabalham juntas sem barreiras entre grupos",
+    "O agrupamento facilita a consulta e não limita a combinação das práticas."
+   ],
+   [
+    "Definir a ordem de adoção: primeiro as práticas gerais, depois as de produtos e serviços digitais",
+    "Não há ordem de adoção determinada pelos grupos."
+   ],
+   [
+    "Separar as obrigatórias das opcionais em uma auditoria de conformidade",
+    "O ITIL não classifica práticas como obrigatórias."
+   ],
+   [
+    "Indicar qual diretoria deve ser responsável por cada conjunto de práticas",
+    "A atribuição de responsabilidades cabe a cada organização."
+   ]
+  ],
+  "resolver": "Não atribua significado hierárquico aos grupos. O que importa é como as práticas se combinam.",
+  "executar": [
+   "Escolha um serviço e liste as práticas usadas nele.",
+   "Veja de quantos grupos elas vêm.",
+   "Note como dependem umas das outras."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma pequena empresa quer adotar as 34 práticas do ITIL de uma vez, para \"estar completa\". Qual orientação é mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Desenvolver as práticas necessárias aos objetivos, adaptando-as ao contexto",
+    "O ITIL é adaptável; cada organização usa e desenvolve o que precisa."
+   ],
+   [
+    "Adotar todas, pois a ausência de uma prática invalida o Sistema de Valor",
+    "O sistema não exige as 34 com o mesmo nível de desenvolvimento."
+   ],
+   [
+    "Adotar só as gerais, já que as demais se destinam a grandes empresas",
+    "O porte não define qual grupo usar."
+   ],
+   [
+    "Adiar o ITIL até que a empresa tenha uma equipe para cada prática",
+    "Uma pessoa pode atuar em várias práticas."
+   ]
+  ],
+  "resolver": "Adotar por completude não gera valor. Objetivos e contexto indicam as prioridades.",
+  "executar": [
+   "Escolha os dois maiores incômodos dos clientes.",
+   "Identifique as práticas ligadas a eles.",
+   "Comece por elas e reveja em três meses."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que são os Guias de Práticas do ITIL (ITIL Practice Guides)?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Publicações com orientação detalhada sobre cada prática de gestão",
+    "Cada guia aprofunda uma prática, em estrutura comum a todas."
+   ],
+   [
+    "Normas que uma organização deve cumprir para obter certificação",
+    "São orientação, não requisitos de certificação de empresas."
+   ],
+   [
+    "Contratos-modelo para acordos de nível de serviço com clientes externos",
+    "Podem ajudar em certos temas, mas não são contratos."
+   ],
+   [
+    "Relatórios que comparam o desempenho de empresas do mesmo setor",
+    "Isso seria um estudo comparativo de mercado."
+   ]
+  ],
+  "resolver": "O livro Foundation apresenta as práticas em resumo; os guias trazem o detalhe para aplicação.",
+  "executar": [
+   "Escolha a prática mais importante para seu trabalho.",
+   "Localize o guia dela no portal da PeopleCert.",
+   "Leia primeiro o propósito e os fatores de sucesso."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como a estrutura dos Guias de Práticas do ITIL ajuda quem consulta mais de um guia?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os guias seguem formato semelhante, o que facilita achar e comparar informações",
+    "A estrutura comum cobre termos, propósito, fatores de sucesso e as quatro dimensões."
+   ],
+   [
+    "Cada guia tem formato próprio, para refletir as particularidades da prática",
+    "O padrão é justamente comum a todas as práticas."
+   ],
+   [
+    "Os guias devem ser lidos em ordem numérica, pois cada um continua o anterior",
+    "Cada guia pode ser consultado de forma independente."
+   ],
+   [
+    "Os guias repetem o mesmo texto, com alteração apenas do nome da prática",
+    "O formato é comum, mas o conteúdo é específico."
+   ]
+  ],
+  "resolver": "Formato igual, conteúdo diferente. As erradas levam um dos lados ao extremo.",
+  "executar": [
+   "Abra dois guias lado a lado.",
+   "Localize a seção de papéis em ambos.",
+   "Monte um resumo comparando as duas práticas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais conteúdos são típicos de um Guia de Prática do ITIL? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Fatores de sucesso da prática e métricas associadas",
+    "Mostram o que a prática precisa alcançar e como medir."
+   ],
+   [
+    "Papéis e competências necessários à prática",
+    "Fazem parte da dimensão organizações e pessoas de cada guia."
+   ],
+   [
+    "Preços de ferramentas recomendadas pela PeopleCert",
+    "O guia não traz tabela de preços."
+   ],
+   [
+    "Lista de empresas certificadas em cada prática",
+    "Não é conteúdo de orientação."
+   ],
+   [
+    "Questões comentadas do exame ITIL Foundation",
+    "Preparação para exame fica em outros materiais."
+   ]
+  ],
+  "resolver": "O guia serve para compreender e aplicar a prática. Conteúdo comercial ou de exame não pertence a ele.",
+  "executar": [
+   "Abra um guia e leia os fatores de sucesso.",
+   "Avalie sua equipe em cada um, de um a cinco.",
+   "Escolha o mais baixo para melhorar."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe vai criar indicadores para a gestão de problemas e não sabe por onde começar. Que benefício os Guias de Práticas do ITIL oferecem nesse caso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Métricas de referência ligadas aos fatores de sucesso, para adaptar ao contexto",
+    "Dão um ponto de partida confiável, que a equipe ajusta à própria realidade."
+   ],
+   [
+    "Metas numéricas prontas, com valores obrigatórios para qualquer organização",
+    "O guia não impõe valores; cada organização define suas metas."
+   ],
+   [
+    "Painel de controle instalado, que coleta os dados das ferramentas em uso",
+    "Guias são publicações, não software."
+   ],
+   [
+    "Dispensa de definir objetivos, pois as métricas já determinam o que é valor",
+    "Os objetivos continuam sendo o ponto de partida."
+   ]
+  ],
+  "resolver": "O valor do guia está em poupar o começo do zero sem retirar a adaptação.",
+  "executar": [
+   "Copie do guia três métricas de um fator de sucesso.",
+   "Verifique se você tem os dados.",
+   "Adapte e teste por um mês."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que é um fator crítico de sucesso (CSF)?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Condição necessária para alcançar os resultados pretendidos",
+    "Sem ela, o resultado não é obtido, mesmo que outras condições estejam presentes."
+   ],
+   [
+    "Métrica usada para avaliar o alcance de um objetivo",
+    "Essa é a definição de indicador-chave de desempenho (KPI)."
+   ],
+   [
+    "Resultado final entregue ao consumidor pelo serviço",
+    "Confunde a condição com o resultado."
+   ],
+   [
+    "Evento possível que dificultaria o alcance de objetivos",
+    "Essa é a definição de risco."
+   ]
+  ],
+  "resolver": "CSF é pré-condição, e KPI é medida. Um diz o que precisa ser verdade; o outro, como verificar.",
+  "executar": [
+   "Escolha um objetivo.",
+   "Complete: \"isso só dará certo se...\".",
+   "Para cada resposta, defina um indicador."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Complete a frase. No ITIL, uma [ ? ] é uma medição ou um cálculo monitorado ou reportado para apoiar a gestão e a melhoria.",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "métrica",
+    "É a definição: algo medido ou calculado que se acompanha para gerir e melhorar."
+   ],
+   [
+    "meta",
+    "Meta é o valor que se deseja alcançar em uma métrica."
+   ],
+   [
+    "linha de base",
+    "É a referência inicial usada para comparações."
+   ],
+   [
+    "prática",
+    "Prática é um conjunto de recursos para realizar trabalho."
+   ]
+  ],
+  "resolver": "A métrica é o que se mede; a meta, o valor desejado; a linha de base, o valor inicial.",
+  "executar": [
+   "Escolha uma métrica do seu serviço.",
+   "Escreva a linha de base e a meta.",
+   "Diga que decisão ela apoia; se nenhuma, descarte-a."
+  ]
+ }
+]

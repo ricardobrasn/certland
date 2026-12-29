@@ -1,0 +1,896 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Uma operadora quer descobrir anéis de fraude: contas ligadas por telefones, endereços e cartões em comum, com até seis níveis de relação. Em SQL, as autojunções ficaram lentas demais. Qual banco é projetado para esse padrão de acesso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Neptune, com contas e atributos modelados como vértices e arestas",
+    "Um banco de grafos percorre relações de vários níveis sem repetir junções a cada salto."
+   ],
+   [
+    "Amazon Redshift, com a tabela de contas distribuída pela chave da conta",
+    "A distribuição acelera uma junção, mas seis autojunções seguidas continuam movendo muitos dados."
+   ],
+   [
+    "Amazon DynamoDB, com uma varredura paralela a cada nível de relação",
+    "Varrer a tabela por nível é caro, e a travessia teria de ser escrita na aplicação."
+   ],
+   [
+    "Amazon OpenSearch Service, com um documento para cada conta",
+    "É ótimo para busca de texto, mas não percorre relações encadeadas entre documentos."
+   ]
+  ],
+  "resolver": "Relações em vários saltos são a assinatura de um problema de grafo.",
+  "executar": [
+   "Crie: `aws neptune create-db-cluster --db-cluster-identifier fraude --engine neptune`.",
+   "Carregue vértices e arestas em CSV do S3 com o carregador em massa do Neptune.",
+   "Teste em openCypher: `MATCH (a:Conta {id:'ID'})-[*1..6]-(b:Conta) RETURN DISTINCT b LIMIT 50`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A central de suporte precisa procurar trechos de texto livre em bilhões de linhas de log, com relevância, filtros por campo e agregações quase em tempo real em painéis. Qual armazenamento atende melhor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon OpenSearch Service, com índices separados por período",
+    "O índice invertido dá busca textual com relevância, e índices por período facilitam a rotação dos logs."
+   ],
+   [
+    "Amazon RDS para MySQL, com filtros `LIKE` na coluna de mensagem",
+    "Um `LIKE` com curinga no início varre a tabela e não calcula relevância."
+   ],
+   [
+    "Amazon DynamoDB, com a mensagem de log como chave de ordenação",
+    "A chave de ordenação só permite igualdade, prefixo e intervalo, não busca dentro do texto."
+   ],
+   [
+    "Amazon S3 Glacier Flexible Retrieval, com restauração sob demanda",
+    "Os objetos precisam ser restaurados antes da leitura, o que impede o uso quase em tempo real."
+   ]
+  ],
+  "resolver": "Texto livre com relevância e agregação rápida pede um motor de busca com índice invertido.",
+  "executar": [
+   "Crie um domínio em Amazon OpenSearch Service > Domains.",
+   "Envie os logs pelo Data Firehose com rotação diária de índice.",
+   "Teste em Dev Tools: `GET logs-*/_search {\"query\":{\"match\":{\"mensagem\":\"timeout pagamento\"}}}`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "O data warehouse central no Redshift RA3 tem tabelas que outras quatro áreas precisam consultar, cada uma com seu próprio grupo Redshift Serverless e orçamento. Os dados devem ser os atuais, sem cópias e sem disputar computação. Qual recurso usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Compartilhamento de dados do Redshift",
+    "Os consumidores leem os dados vivos do produtor usando a própria computação, sem mover nem duplicar tabelas."
+   ],
+   [
+    "Restauração diária de snapshots em cada área",
+    "Cria quatro cópias, defasadas em até um dia."
+   ],
+   [
+    "`UNLOAD` para o S3 e `COPY` em cada área",
+    "É um pipeline de cópia que precisa ser mantido e entrega dados atrasados."
+   ],
+   [
+    "Filas de WLM no cluster central para cada área",
+    "As áreas usariam o mesmo cluster, dividindo computação e custo com o time central."
+   ]
+  ],
+  "resolver": "Dado vivo, sem cópia e com computação isolada por consumidor descreve o datashare.",
+  "executar": [
+   "No produtor: `CREATE DATASHARE vendas_ds; ALTER DATASHARE vendas_ds ADD SCHEMA vendas; ALTER DATASHARE vendas_ds ADD ALL TABLES IN SCHEMA vendas;`.",
+   "Autorize: `GRANT USAGE ON DATASHARE vendas_ds TO NAMESPACE 'NAMESPACE_CONSUMIDOR';`.",
+   "No consumidor: `CREATE DATABASE vendas FROM DATASHARE vendas_ds OF NAMESPACE 'NAMESPACE_PRODUTOR';`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um bucket recebe arquivos JSON de várias origens, em pastas por data, e ninguém documentou as colunas. A equipe quer consultar tudo no Athena logo e com o mínimo de trabalho manual. Qual é o primeiro passo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Executar um crawler do AWS Glue sobre os prefixos do bucket",
+    "O crawler infere formato, colunas e partições e grava as tabelas no Data Catalog, que o Athena já usa."
+   ],
+   [
+    "Escrever instruções `CREATE EXTERNAL TABLE` a partir de amostras",
+    "Funciona, mas exige descobrir cada esquema à mão, que é o trabalho a evitar."
+   ],
+   [
+    "Ativar o S3 Inventory para listar as colunas dos arquivos",
+    "O inventário lista objetos e seus metadados, e não o conteúdo deles."
+   ],
+   [
+    "Criar um registro no Glue Schema Registry para cada pasta",
+    "O Schema Registry guarda esquemas de fluxos informados pelos produtores; não descobre esquemas de arquivos."
+   ]
+  ],
+  "resolver": "Esquema desconhecido mais pouco esforço manual é o uso típico do crawler.",
+  "executar": [
+   "Crie: `aws glue create-crawler --name origens --role FUNCAO --database-name bruto --targets '{\"S3Targets\":[{\"Path\":\"s3://BUCKET/bruto/\"}]}'`.",
+   "Rode: `aws glue start-crawler --name origens`.",
+   "Confira com `aws glue get-tables --database-name bruto` e consulte no Athena."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Vários clusters EMR transitórios e o Athena precisam enxergar as mesmas tabelas Hive. Hoje cada cluster cria um metastore local, que se perde quando ele termina. Qual solução tem a menor carga operacional?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configurar o Hive e o Spark do EMR para usar o AWS Glue Data Catalog como metastore",
+    "O catálogo é gerenciado, persiste fora dos clusters e é o mesmo que o Athena consulta."
+   ],
+   [
+    "Manter ligado um cluster EMR exclusivo que hospede o metastore para os demais clusters",
+    "Persiste as definições, mas deixa um cluster permanente para pagar, corrigir e proteger."
+   ],
+   [
+    "Exportar o metastore local para o S3 ao fim do lote e importar no início do lote seguinte",
+    "Depende de scripts, falha com clusters simultâneos e não atende o Athena."
+   ],
+   [
+    "Hospedar o metastore em um banco RDS para MySQL compartilhado entre todos os clusters",
+    "É válido para o EMR, mas há um banco a administrar e o Athena não o lê diretamente."
+   ]
+  ],
+  "resolver": "Metastore persistente, comum ao EMR e ao Athena e sem servidor para cuidar: Glue Data Catalog.",
+  "executar": [
+   "No arquivo de configuração do EMR, em `hive-site` e `spark-hive-site`, defina `hive.metastore.client.factory.class` como `com.amazonaws.glue.catalog.metastore.AWSGlueDataCatalogHiveClientFactory`.",
+   "Crie o cluster com `aws emr create-cluster ... --configurations file://config.json`.",
+   "Rode `SHOW DATABASES;` no Hive e compare com o Athena."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um processo grava pastas novas no padrão `dt=2026-05-01/` em uma tabela Hive já existente. As consultas no Athena não mostram os dias recentes, embora os arquivos estejam no S3. Qual comando pontual sincroniza todas as partições que faltam?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`MSCK REPAIR TABLE eventos`",
+    "Ele percorre o local da tabela e adiciona ao catálogo as partições no estilo Hive que ainda não estão nele."
+   ],
+   [
+    "`ANALYZE TABLE eventos COMPUTE STATISTICS`",
+    "Calcula estatísticas em motores como o Hive e não registra partições."
+   ],
+   [
+    "`OPTIMIZE eventos REWRITE DATA USING BIN_PACK`",
+    "Compacta arquivos de tabelas Iceberg; não descobre partições."
+   ],
+   [
+    "`ALTER TABLE eventos SET LOCATION 's3://BUCKET/eventos/'`",
+    "Só redefine o caminho da tabela; as partições continuam ausentes do catálogo."
+   ]
+  ],
+  "resolver": "Os arquivos existem, mas o catálogo não sabe das partições. Como a pasta segue `chave=valor`, o reparo as encontra.",
+  "executar": [
+   "No Athena, rode `MSCK REPAIR TABLE eventos;`.",
+   "Confira com `SHOW PARTITIONS eventos;`.",
+   "Para cargas frequentes, troque o reparo por `ALTER TABLE ... ADD PARTITION` no fim do job ou por projeção de partições."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela no Athena tem partições por hora e dispositivo, já somando milhões. O planejamento das consultas demora por causa da busca de partições no catálogo, e os valores seguem um padrão previsível. O que elimina essa busca e a manutenção das partições?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Projeção de partições, definida nas propriedades da tabela",
+    "O Athena calcula valores e locais a partir da configuração, sem consultar nem atualizar partições no catálogo."
+   ],
+   [
+    "Crawler do Glue executado de hora em hora sobre o bucket",
+    "Mantém o catálogo em dia, mas aumenta ainda mais o número de partições a buscar."
+   ],
+   [
+    "Reparo com `MSCK REPAIR TABLE` antes de cada consulta",
+    "O reparo lista o prefixo inteiro no S3 e fica cada vez mais demorado."
+   ],
+   [
+    "Reuso de resultados do Athena no grupo de trabalho",
+    "Ajuda apenas em consultas idênticas repetidas; a primeira continua lenta."
+   ]
+  ],
+  "resolver": "Padrão previsível e muitas partições são as duas condições em que a projeção dispensa o catálogo.",
+  "executar": [
+   "Rode `ALTER TABLE eventos SET TBLPROPERTIES ('projection.enabled'='true','projection.dt.type'='date','projection.dt.range'='2025-01-01,NOW','projection.dt.format'='yyyy-MM-dd');`.",
+   "Configure do mesmo jeito cada coluna de partição e defina `storage.location.template`, se o caminho não for no estilo Hive.",
+   "Compare o tempo de planejamento nas estatísticas da consulta."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Os arquivos chegam em caminhos como `s3://lago/logs/2026/05/01/`, sem `chave=valor`. A tabela do Athena é particionada por `dt`, e `MSCK REPAIR TABLE` não encontra nada. Como registrar a partição de um dia no fim da carga?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Executar `ALTER TABLE logs ADD IF NOT EXISTS PARTITION` com o valor de `dt` e o `LOCATION` da pasta",
+    "Informar valor e caminho funciona com qualquer padrão de pasta e adiciona só o que chegou."
+   ],
+   [
+    "Executar `MSCK REPAIR TABLE logs` de novo, com o nome do banco de dados e do catálogo explícitos",
+    "O reparo só reconhece pastas no estilo Hive, qualquer que seja a forma de citar a tabela."
+   ],
+   [
+    "Executar `ALTER TABLE logs ADD COLUMNS` com `dt` e recarregar os arquivos do dia",
+    "Cria uma coluna de dados comum, e não uma partição ligada a um caminho."
+   ],
+   [
+    "Executar `REFRESH TABLE logs` para que o Athena releia a lista de pastas do bucket",
+    "Esse comando pertence ao Spark; o Athena depende das partições do catálogo."
+   ]
+  ],
+  "resolver": "Sem o padrão `chave=valor`, o caminho de cada partição precisa ser informado explicitamente.",
+  "executar": [
+   "Rode `ALTER TABLE logs ADD IF NOT EXISTS PARTITION (dt='2026-05-01') LOCATION 's3://lago/logs/2026/05/01/';`.",
+   "Automatize o comando no último passo da carga com `aws athena start-query-execution`.",
+   "Valide com `SELECT COUNT(*) FROM logs WHERE dt='2026-05-01';`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um job Spark do AWS Glue grava partições novas a cada hora. Logo depois, a equipe roda um crawler só para que o Athena veja os dados. Como registrar as partições no próprio job e dispensar o crawler?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar pelo catálogo com `enableUpdateCatalog` ativo e as `partitionKeys` definidas",
+    "O destino do Glue cria as partições no Data Catalog ao escrever, sem um passo extra."
+   ],
+   [
+    "Ativar os job bookmarks e gravar com `partitionBy` do Spark direto no S3",
+    "Os bookmarks controlam a entrada já lida; escrever só no S3 não atualiza o catálogo."
+   ],
+   [
+    "Aumentar o número de workers para que o crawler termine em menos tempo",
+    "O crawler não usa os workers do job e continuaria sendo necessário."
+   ],
+   [
+    "Criar um índice de partição na tabela para que as novas pastas sejam lidas",
+    "O índice acelera a busca de partições já registradas; não registra novas."
+   ]
+  ],
+  "resolver": "O job já conhece as partições que grava, então ele mesmo pode atualizar o catálogo.",
+  "executar": [
+   "No script, use `sink = glueContext.getSink(connection_type=\"s3\", path=\"s3://BUCKET/saida/\", enableUpdateCatalog=True, updateBehavior=\"UPDATE_IN_DATABASE\", partitionKeys=[\"dt\"])`.",
+   "Defina `sink.setFormat(\"glueparquet\")` e `sink.setCatalogInfo(catalogDatabase=\"BANCO\", catalogTableName=\"TABELA\")`.",
+   "Grave com `sink.writeFrame(dyf)` e confira `aws glue get-partitions --database-name BANCO --table-name TABELA`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um crawler do Glue lista um bucket com 80 milhões de objetos todo dia para achar os poucos milhares que mudaram, e a execução demora horas. A equipe quer que ele examine apenas o que mudou, inclusive exclusões. O que configurar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Notificações de criação e remoção do bucket enviadas a uma fila do SQS",
+    "A fila guarda a lista do que mudou, que serve de entrada para o crawler."
+   ],
+   [
+    "Política de novo rastreamento do crawler em modo de eventos do S3",
+    "Nesse modo, o crawler lê a fila e visita só os prefixos afetados, sem listar o bucket todo."
+   ],
+   [
+    "Amostragem de um único arquivo por pasta em todo o bucket",
+    "Lê menos conteúdo, mas ainda precisa listar os 80 milhões de objetos."
+   ],
+   [
+    "Divisão do crawler atual em dez, um por grupo de prefixos",
+    "Encurta cada execução, mas a soma do trabalho continua a mesma."
+   ],
+   [
+    "Classificador personalizado para o formato dos arquivos novos",
+    "Define como interpretar o conteúdo, e não quais objetos visitar."
+   ]
+  ],
+  "resolver": "Poucas mudanças em um bucket enorme pedem detecção por evento: alguém publica as mudanças, e o crawler as consome.",
+  "executar": [
+   "Crie a fila SQS e configure as notificações do bucket para `s3:ObjectCreated:*` e `s3:ObjectRemoved:*`.",
+   "No crawler, informe `EventQueueArn` no alvo S3 e `RecrawlPolicy` com `RecrawlBehavior=CRAWL_EVENT_MODE`.",
+   "Dê à função do crawler acesso de leitura e remoção de mensagens na fila."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um crawler criou 900 tabelas em vez de uma. As pastas do prefixo `vendas/` têm o mesmo formato e colunas quase iguais, com pequenas diferenças entre lojas. Como fazer o crawler gerar uma única tabela?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a opção de criar um único esquema para cada caminho do S3",
+    "Com `CombineCompatibleSchemas`, o crawler reúne esquemas compatíveis sob o caminho em uma tabela particionada."
+   ],
+   [
+    "Aumentar o limite de tabelas do banco de dados no Data Catalog",
+    "Só permitiria criar ainda mais tabelas separadas."
+   ],
+   [
+    "Mudar a política de exclusão do crawler para registrar em log",
+    "Trata de objetos apagados e não influencia o agrupamento."
+   ],
+   [
+    "Trocar o agendamento do crawler de diário para sob demanda",
+    "Muda quando ele roda, e não como agrupa as pastas."
+   ]
+  ],
+  "resolver": "O crawler separa tabelas quando os esquemas divergem; a política de agrupamento manda combiná-los.",
+  "executar": [
+   "Rode `aws glue update-crawler --name vendas --configuration '{\"Version\":1.0,\"Grouping\":{\"TableGroupingPolicy\":\"CombineCompatibleSchemas\"}}'`.",
+   "Apague as tabelas antigas e execute o crawler outra vez.",
+   "Confira se as lojas apareceram como partições."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um crawler classifica como `UNKNOWN` os logs de uma aplicação interna, em que cada linha segue um padrão próprio de texto. Os arquivos não podem mudar. O que fazer para o crawler criar as colunas corretas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar um classificador personalizado com um padrão grok",
+    "Os classificadores personalizados são avaliados antes dos nativos, e o grok descreve cada campo da linha."
+   ],
+   [
+    "Criar uma conexão JDBC apontando para o prefixo dos arquivos",
+    "Conexões JDBC servem a bancos de dados relacionais, e não a texto no S3."
+   ],
+   [
+    "Renomear os arquivos com a extensão `.csv` antes do crawler",
+    "A classificação analisa o conteúdo, e o conteúdo não é CSV; além disso, os arquivos não podem mudar."
+   ],
+   [
+    "Aumentar as DPUs do crawler para ele ler mais linhas",
+    "A leitura não é lenta; falta uma regra que descreva o formato."
+   ]
+  ],
+  "resolver": "`UNKNOWN` indica que nenhum classificador reconheceu o formato. A saída é ensinar o padrão ao Glue.",
+  "executar": [
+   "Crie: `aws glue create-classifier --grok-classifier '{\"Classification\":\"app-log\",\"Name\":\"log-app\",\"GrokPattern\":\"%{TIMESTAMP_ISO8601:data} %{LOGLEVEL:nivel} %{GREEDYDATA:mensagem}\"}'`.",
+   "Associe: `aws glue update-crawler --name logs --classifiers log-app`.",
+   "Execute o crawler e veja a classificação da tabela."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A equipe precisa catalogar tabelas de um RDS para PostgreSQL em sub-rede privada com um crawler do AWS Glue. O bucket do lago também é usado pelos jobs dessa conexão, e a VPC não tem saída para a internet. Quais itens são necessários? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma conexão JDBC do Glue com a VPC, a sub-rede e o grupo de segurança que alcança o banco",
+    "A conexão guarda endereço, credenciais e rede; é por ela que o crawler cria interfaces na VPC e chega ao banco."
+   ],
+   [
+    "Um endpoint de gateway do S3 associado à tabela de rotas dessa sub-rede",
+    "Sem internet nem NAT, o Glue dentro da VPC precisa desse endpoint para acessar o bucket."
+   ],
+   [
+    "Um endereço IP público no banco, liberado para os intervalos de IP do Glue",
+    "Expõe o banco à internet sem necessidade; a conexão usa a rede privada."
+   ],
+   [
+    "Um cluster EMR na mesma sub-rede para servir de ponte entre o Glue e o banco",
+    "O Glue acessa a VPC por conta própria com a conexão; não há papel para o EMR."
+   ],
+   [
+    "Uma réplica do banco em outra região para que o crawler não leia a principal",
+    "O crawler lê metadados, e a réplica não resolveria a conectividade."
+   ]
+  ],
+  "resolver": "Fonte JDBC privada exige uma conexão com dados de rede; sem internet, o caminho para o S3 precisa ser um endpoint.",
+  "executar": [
+   "Em AWS Glue > Data connections, crie a conexão JDBC com VPC, sub-rede e grupo de segurança.",
+   "Crie o endpoint: `aws ec2 create-vpc-endpoint --vpc-id VPC --service-name com.amazonaws.REGIAO.s3 --route-table-ids RTB`.",
+   "Use Test connection e depois adicione o alvo JDBC ao crawler, com o caminho `banco/esquema/%`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela Hive do Glue Data Catalog tem 600 mil partições por país, categoria e dia. As consultas do Athena filtram sempre por país e categoria com igualdade, mas perdem tempo carregando a lista completa de partições. O que fazer? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Criar um índice de partição com as chaves país e categoria, nessa ordem",
+    "O catálogo passa a buscar só o subconjunto de partições que atende ao filtro."
+   ],
+   [
+    "Definir `partition_filtering.enabled` como `true` nas propriedades da tabela",
+    "No Athena, o índice de partição só é aproveitado quando essa propriedade está ativa."
+   ],
+   [
+    "Criar um crawler por país, todos alimentando a mesma tabela do catálogo",
+    "Muda como as partições são descobertas, e não como são buscadas na consulta."
+   ],
+   [
+    "Criar uma cópia da tabela sem partições em outro banco do catálogo",
+    "Sem partições, o Athena teria de ler todos os arquivos."
+   ],
+   [
+    "Aplicar um classificador personalizado aos arquivos de cada categoria",
+    "Classificadores definem o formato dos arquivos e não afetam a busca de partições."
+   ]
+  ],
+  "resolver": "O gargalo está em buscar partições no catálogo. O índice resolve, e o Athena precisa da propriedade para usá-lo.",
+  "executar": [
+   "Rode `aws glue create-partition-index --database-name BANCO --table-name vendas --partition-index Keys=pais,categoria,IndexName=pais_cat`.",
+   "Espere `ACTIVE` em `aws glue get-partition-indexes --database-name BANCO --table-name vendas`.",
+   "No Athena: `ALTER TABLE vendas SET TBLPROPERTIES ('partition_filtering.enabled'='true');`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Analistas de negócio não entendem nomes técnicos como `tb_cli_v3` nem sabem a quem pedir acesso. A empresa já usa o Glue Data Catalog e vai adotar o Amazon SageMaker Catalog. Quais recursos dele tratam esses dois problemas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Glossário de negócio, com termos associados aos ativos publicados",
+    "Os termos dão significado aos nomes técnicos e permitem buscar pelo vocabulário da empresa."
+   ],
+   [
+    "Pedido de assinatura, avaliado pelo projeto que é dono do ativo",
+    "O analista solicita o acesso no próprio catálogo, e o pedido vai para quem responde pelo dado."
+   ],
+   [
+    "Projeção de partições, com intervalos definidos em cada tabela",
+    "É uma propriedade de tabelas no Athena para acelerar o planejamento, sem relação com o significado."
+   ],
+   [
+    "Classificador personalizado, com um padrão grok para cada tabela",
+    "É usado por crawlers do Glue para reconhecer formatos de arquivo."
+   ],
+   [
+    "Histórico de versões do esquema, com a comparação entre elas",
+    "Mostra mudanças técnicas nas colunas, sem explicar o dado nem dar acesso."
+   ]
+  ],
+  "resolver": "O catálogo técnico serve aos motores; o de negócio acrescenta vocabulário e fluxo de acesso para pessoas.",
+  "executar": [
+   "Abra o domínio no Amazon SageMaker Unified Studio e crie um glossário com termos como Cliente ativo.",
+   "Importe as tabelas do Glue para o inventário do projeto, associe os termos e publique os ativos.",
+   "Em outro projeto, busque pelo termo e use Subscribe para testar o pedido."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "No Amazon SageMaker Catalog, o time de vendas quer entregar duas tabelas do Glue e uma do Redshift como uma única oferta, que outros projetos encontrem e assinem com um só pedido. Qual recurso usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um produto de dados publicado no catálogo com os ativos agrupados",
+    "O produto de dados reúne ativos relacionados em uma unidade com descrição própria e assinatura única."
+   ],
+   [
+    "Um formulário de metadados obrigatório em cada um dos ativos",
+    "Padroniza as informações dos ativos, mas cada um continua separado."
+   ],
+   [
+    "Um glossário de negócio com um termo para cada ativo do time",
+    "Termos dão significado e ajudam a busca, mas não agrupam nem concedem assinatura."
+   ],
+   [
+    "Um projeto novo que tenha como membros todos os consumidores",
+    "Dá acesso amplo ao ambiente de trabalho e elimina o fluxo de pedido e aprovação."
+   ]
+  ],
+  "resolver": "Vários ativos com uma só assinatura é exatamente a ideia de produto de dados.",
+  "executar": [
+   "No projeto produtor, abra Project catalog > Assets e confirme que os ativos estão no inventário.",
+   "Crie o item em Data products, selecione os ativos e escreva a descrição.",
+   "Publique e, em outro projeto, use Subscribe para testar a aprovação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um engenheiro precisa que o Redshift Spectrum consulte tabelas já descritas pelo AWS Glue, sem recriar as definições no cluster. O que executar no Redshift?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`CREATE EXTERNAL SCHEMA` com `FROM DATA CATALOG` e uma função IAM",
+    "O esquema externo aponta para o banco do Glue, e todas as tabelas dele ficam visíveis."
+   ],
+   [
+    "`CREATE EXTERNAL TABLE` para cada tabela já existente no Glue",
+    "Repetiria à mão definições que já existem e que mudariam sem aviso."
+   ],
+   [
+    "`CREATE DATASHARE` tendo como produtor o banco do Glue",
+    "Um datashare compartilha objetos do Redshift, e não bancos do Glue."
+   ],
+   [
+    "`COPY` das tabelas usando o nome do banco do Glue como origem",
+    "O `COPY` carrega arquivos para dentro do cluster, em vez de consultar no lugar."
+   ]
+  ],
+  "resolver": "Reutilizar as definições do catálogo significa mapear o banco inteiro como esquema externo.",
+  "executar": [
+   "Associe ao cluster uma função com leitura no Glue e no S3.",
+   "Rode `CREATE EXTERNAL SCHEMA lago FROM DATA CATALOG DATABASE 'BANCO_GLUE' IAM_ROLE 'ARN_DA_FUNCAO';`.",
+   "Confira em `SELECT schemaname, tablename FROM svv_external_tables;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma consulta no Athena falha com `HIVE_PARTITION_SCHEMA_MISMATCH`: partições antigas têm uma coluna como `int`, e a tabela já a define como `bigint`. As colunas vêm de um crawler. Que ajuste evita que isso se repita?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configurar o crawler para atualizar todas as partições com os metadados da tabela",
+    "Com `InheritFromTable`, as partições herdam o esquema da tabela e deixam de divergir dela."
+   ],
+   [
+    "Configurar o crawler para apagar do catálogo as tabelas cujos objetos sumiram do bucket",
+    "Trata de dados removidos, e não de diferença de tipo entre partição e tabela."
+   ],
+   [
+    "Aumentar o tempo limite de consulta do grupo de trabalho usado pelos analistas",
+    "O erro é de esquema incompatível; mais tempo não muda o resultado."
+   ],
+   [
+    "Converter os nomes das colunas para minúsculas antes de executar o crawler",
+    "O conflito está no tipo da coluna, e não na grafia do nome."
+   ]
+  ],
+  "resolver": "Cada partição guarda uma cópia do esquema. A correção é fazê-las herdar o esquema da tabela.",
+  "executar": [
+   "Rode `aws glue update-crawler --name CRAWLER --configuration '{\"Version\":1.0,\"CrawlerOutput\":{\"Partitions\":{\"AddOrUpdateBehavior\":\"InheritFromTable\"}}}'`.",
+   "Execute o crawler para reescrever os metadados das partições.",
+   "Repita a consulta em uma partição antiga."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um engenheiro corrigiu manualmente tipos e comentários de uma tabela no Data Catalog. Na execução seguinte, o crawler desfez as correções. Ele quer continuar recebendo as colunas novas, sem alterar as existentes. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A opção do crawler de apenas adicionar colunas novas",
+    "Com `MergeNewColumns`, as colunas atuais ficam intactas e só as inéditas são incluídas."
+   ],
+   [
+    "A opção do crawler de ignorar a mudança no catálogo",
+    "Preserva as correções, mas também deixa de incluir as colunas novas."
+   ],
+   [
+    "A opção do crawler de rastrear só as pastas novas",
+    "Limita o que é lido, mas não define o que fazer com as colunas corrigidas."
+   ],
+   [
+    "A opção do crawler de marcar a tabela como obsoleta",
+    "Vale para dados apagados da origem; não protege a definição das colunas."
+   ]
+  ],
+  "resolver": "Há dois desejos: proteger o que existe e aceitar o que é novo. Só a mescla de colunas novas atende aos dois.",
+  "executar": [
+   "Rode `aws glue update-crawler --name CRAWLER --configuration '{\"Version\":1.0,\"CrawlerOutput\":{\"Tables\":{\"AddOrUpdateBehavior\":\"MergeNewColumns\"}}}'`.",
+   "Refaça a correção da tabela e execute o crawler.",
+   "Compare versões com `aws glue get-table-versions --database-name BANCO --table-name TABELA`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um crawler sobre `s3://lago/vendas/` cria tabelas com lixo porque lê também arquivos `.tmp` e a pasta `_erros/`. Os produtores não podem mudar os caminhos. Como evitar isso com menos esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir padrões de exclusão no alvo S3 do crawler",
+    "Padrões glob, como `**.tmp` e `_erros/**`, fazem o crawler pular esses objetos."
+   ],
+   [
+    "Criar um classificador CSV que aceite qualquer separador",
+    "Continuaria lendo os arquivos indevidos e ainda os interpretaria como dados."
+   ],
+   [
+    "Copiar os arquivos válidos para outro bucket todo dia",
+    "Resolve, mas cria um pipeline e dobra o armazenamento."
+   ],
+   [
+    "Apagar as tabelas erradas depois de cada execução",
+    "Trata o sintoma e exige uma limpeza a cada rodada."
+   ]
+  ],
+  "resolver": "O crawler já oferece exclusão por padrão no próprio alvo, sem mexer nos produtores.",
+  "executar": [
+   "Rode `aws glue update-crawler --name vendas --targets '{\"S3Targets\":[{\"Path\":\"s3://lago/vendas/\",\"Exclusions\":[\"**.tmp\",\"_erros/**\"]}]}'`.",
+   "Apague as tabelas indevidas e execute o crawler.",
+   "Confira nos logs do CloudWatch quais caminhos foram lidos."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Consultas do Athena com várias junções sobre tabelas do Glue escolhem uma ordem de junção ruim. As tabelas têm bom particionamento e estão em Parquet. Que ação no catálogo ajuda o otimizador baseado em custo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar estatísticas de coluna para as tabelas no Data Catalog",
+    "Valores distintos, nulos, mínimos e máximos permitem ao otimizador estimar custos e reordenar as junções."
+   ],
+   [
+    "Gerar uma nova versão do esquema das tabelas no Data Catalog",
+    "Versões registram mudanças de definição e não trazem informação sobre a distribuição dos dados."
+   ],
+   [
+    "Adicionar comentários em cada coluna usada nas junções",
+    "Comentários ajudam as pessoas, e não o plano de execução."
+   ],
+   [
+    "Registrar as mesmas tabelas em um segundo banco do catálogo",
+    "Duplicar a definição não acrescenta informação ao otimizador."
+   ]
+  ],
+  "resolver": "Um otimizador baseado em custo depende de estatísticas; sem elas, segue a ordem escrita na consulta.",
+  "executar": [
+   "No console do Glue, abra a tabela e use Column statistics > Generate statistics.",
+   "Ou rode `aws glue start-column-statistics-task-run --database-name BANCO --table-name TABELA --role FUNCAO`.",
+   "Compare o plano com `EXPLAIN` no Athena antes e depois."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um analista precisa juntar, em uma única consulta SQL do Athena, tabelas do lago no S3 com uma tabela do DynamoDB. Não deve haver exportação de dados. Como expor o DynamoDB ao Athena?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma fonte de dados com o conector do Athena para o DynamoDB",
+    "A consulta federada usa o conector para ler a tabela na hora e juntá-la aos dados do S3."
+   ],
+   [
+    "Criar um crawler do Glue para o DynamoDB e consultar a tabela gerada",
+    "O crawler descreve o esquema no catálogo, mas isso por si só não dá ao Athena um meio de ler o DynamoDB."
+   ],
+   [
+    "Exportar a tabela do DynamoDB para o S3 e criar uma tabela externa",
+    "Permite a junção, mas trabalha com uma cópia exportada, o que foi vetado."
+   ],
+   [
+    "Criar um esquema externo do Redshift que aponte para o DynamoDB",
+    "Esquemas externos do Redshift não atendem consultas do Athena nem leem o DynamoDB ao vivo."
+   ]
+  ],
+  "resolver": "Fonte fora do S3, consultada no Athena e sem cópia: conector de consulta federada.",
+  "executar": [
+   "No Athena, abra Data sources and catalogs > Create data source e escolha Amazon DynamoDB.",
+   "Informe o bucket de spill e conclua a criação do conector.",
+   "Consulte: `SELECT * FROM \"FONTE\".\"default\".\"TABELA\" d JOIN lago.clientes c ON c.id = d.id;`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Tabelas são apagadas do S3 pelas equipes, mas continuam no Glue Data Catalog e quebram consultas. A empresa quer que o crawler sinalize essas tabelas sem removê-las do catálogo, para revisão. Qual comportamento de exclusão escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Marcar a tabela como obsoleta no catálogo",
+    "`DEPRECATE_IN_DATABASE` mantém a definição e adiciona a marca, o que permite revisar antes de apagar."
+   ],
+   [
+    "Apagar tabelas e partições do catálogo",
+    "`DELETE_FROM_DATABASE` remove as definições, sem dar chance de revisão."
+   ],
+   [
+    "Ignorar a mudança e só registrar em log",
+    "`LOG` deixa a tabela sem nenhuma marca no catálogo; ninguém a encontraria por lá."
+   ],
+   [
+    "Recriar a tabela vazia no mesmo caminho",
+    "Não é uma opção do crawler e esconderia o fato de que os dados sumiram."
+   ]
+  ],
+  "resolver": "Sinalizar sem remover é o meio-termo entre apagar e apenas registrar no log.",
+  "executar": [
+   "Rode `aws glue update-crawler --name CRAWLER --schema-change-policy UpdateBehavior=UPDATE_IN_DATABASE,DeleteBehavior=DEPRECATE_IN_DATABASE`.",
+   "Execute o crawler depois de remover um prefixo de teste.",
+   "Procure a marca de obsoleta nos parâmetros da tabela com `aws glue get-table --database-name BANCO --name TABELA`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma migração trouxe para o S3 uma tabela Apache Iceberg completa, com pastas de dados e de metadados. O Athena precisa consultá-la com seu histórico, sem reescrever os arquivos. Quais caminhos a colocam no Glue Data Catalog? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Executar um crawler do Glue com alvo do tipo Iceberg no caminho da tabela",
+    "O crawler localiza os metadados mais recentes e cria no catálogo a tabela apontando para eles."
+   ],
+   [
+    "Chamar o procedimento `register_table` do Iceberg no Spark com o arquivo de metadados",
+    "Ele registra uma tabela existente no catálogo a partir do `metadata.json`, preservando os snapshots."
+   ],
+   [
+    "Executar `MSCK REPAIR TABLE` no caminho da pasta de metadados da tabela",
+    "O comando descobre partições Hive de uma tabela já catalogada; não registra tabelas Iceberg."
+   ],
+   [
+    "Executar um `CTAS` no Athena que leia os Parquet da pasta de dados",
+    "Reescreve os arquivos e perde o histórico; ler os Parquet direto ainda traz linhas já excluídas."
+   ],
+   [
+    "Criar uma tabela Hive externa em Parquet sobre a pasta de dados",
+    "Ignora os metadados do Iceberg e pode mostrar arquivos que já não fazem parte da tabela."
+   ]
+  ],
+  "resolver": "A verdade de uma tabela Iceberg está nos metadados. Os caminhos válidos registram esses metadados, sem tocar nos dados.",
+  "executar": [
+   "Crie um crawler com `IcebergTargets` informando o caminho da tabela.",
+   "Ou, no Spark: `CALL glue_catalog.system.register_table(table => 'BANCO.TABELA', metadata_file => 's3://BUCKET/TABELA/metadata/ARQUIVO.metadata.json');`.",
+   "No Athena, valide com `SELECT * FROM \"BANCO\".\"TABELA$snapshots\";`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um catálogo no Amazon SageMaker Catalog já tem 2.000 tabelas importadas do Glue, quase todas sem descrição. O curador quer um rascunho de nomes e descrições de negócio para revisar, em vez de escrever do zero. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As recomendações de metadados geradas por IA, revisadas antes de publicar",
+    "O recurso propõe nomes e descrições a partir do esquema, e o curador aceita, edita ou rejeita."
+   ],
+   [
+    "As regras de qualidade do Glue Data Quality, avaliadas em cada tabela",
+    "Medem se os dados cumprem regras, sem produzir descrições de negócio."
+   ],
+   [
+    "Os classificadores personalizados do crawler, aplicados às 2.000 tabelas",
+    "Reconhecem formatos de arquivo e não escrevem significado de negócio."
+   ],
+   [
+    "A importação das tabelas outra vez, com uma nova fonte de dados do Glue",
+    "Traria os mesmos metadados técnicos sem descrição."
+   ]
+  ],
+  "resolver": "O problema é de curadoria em escala, com revisão humana: rascunho automático mais aprovação.",
+  "executar": [
+   "No projeto do SageMaker Unified Studio, abra Project catalog > Assets e escolha um ativo.",
+   "Use Generate descriptions e revise as sugestões de nome e descrição.",
+   "Aceite ou edite e só então publique o ativo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma carga noturna coloca 2 bilhões de linhas em uma tabela de preparação do Redshift e depois usa `INSERT INTO ... SELECT` para levá-las à tabela final, de estrutura idêntica. A cópia demora e dobra o espaço usado. A tabela de preparação pode ficar vazia no fim. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`ALTER TABLE final APPEND FROM preparacao`",
+    "O comando move os blocos de dados entre as tabelas em vez de copiar as linhas, então termina rápido e não duplica espaço."
+   ],
+   [
+    "`CREATE TABLE final AS SELECT * FROM preparacao`",
+    "Copia todas as linhas e cria outra tabela, em vez de acrescentar à que existe."
+   ],
+   [
+    "`UNLOAD` da preparação seguido de `COPY` para a final",
+    "Escreve e lê os dados outra vez pelo S3, com mais tempo e mais passos."
+   ],
+   [
+    "`CREATE VIEW final AS SELECT * FROM preparacao`",
+    "A visão não grava nada na tabela final e perde os dados quando a preparação é esvaziada."
+   ]
+  ],
+  "resolver": "Estruturas idênticas e origem descartável são as condições para mover blocos em vez de copiar linhas.",
+  "executar": [
+   "Confira se colunas, chave de ordenação e estilo de distribuição são iguais nas duas tabelas.",
+   "Rode `ALTER TABLE final APPEND FROM preparacao;` fora de um bloco de transação.",
+   "Valide com `SELECT COUNT(*)` nas duas tabelas."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um cluster Redshift em `sa-east-1` precisa carregar arquivos CSV que um parceiro mantém em um bucket em `us-east-1`. A função IAM já tem acesso, mas o `COPY` falha dizendo que o bucket deve ser acessado por outro endpoint. Como corrigir com menos esforço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar `REGION 'us-east-1'` ao comando `COPY`",
+    "O `COPY` supõe que o bucket esteja na região do cluster; a opção informa a região correta da origem."
+   ],
+   [
+    "Adicionar `ACCEPTINVCHARS` ao comando `COPY`",
+    "Trata caracteres UTF-8 inválidos nos dados e não influencia o acesso ao bucket."
+   ],
+   [
+    "Recriar o cluster em `us-east-1`, perto do bucket",
+    "Resolveria, mas muda toda a plataforma para corrigir um parâmetro."
+   ],
+   [
+    "Tornar o bucket do parceiro público para leitura",
+    "Expõe os dados sem necessidade, e a permissão nem é a causa do erro."
+   ]
+  ],
+  "resolver": "A mensagem de endpoint indica diferença de região, e não falta de permissão.",
+  "executar": [
+   "Descubra a região: `aws s3api get-bucket-location --bucket BUCKET`.",
+   "Rode `COPY parceiros FROM 's3://BUCKET/dados/' IAM_ROLE 'ARN' CSV REGION 'us-east-1';`.",
+   "Para cargas grandes e frequentes, avalie a replicação do bucket e o custo de transferência entre regiões."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "A empresa vai mover do Redshift para o S3 os pedidos com mais de três anos. O Athena vai consultá-los sempre por ano e mês, e o custo por consulta deve ser baixo. Como descarregar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`UNLOAD` com `FORMAT AS PARQUET` e `PARTITION BY (ano, mes)`",
+    "Gera arquivos colunares em pastas no estilo Hive, então o Athena lê só as colunas e os meses pedidos."
+   ],
+   [
+    "`UNLOAD` com `CSV` e `PARALLEL OFF` para gerar o menor número de arquivos",
+    "CSV obriga a ler a linha inteira e não há separação por mês; o custo por consulta sobe."
+   ],
+   [
+    "`COPY` da tabela com destino a um prefixo do S3 para cada mês",
+    "O `COPY` só carrega dados para dentro do Redshift."
+   ],
+   [
+    "Snapshot manual do cluster, gravado em um bucket próprio para o Athena",
+    "Snapshots só são lidos pelo Redshift em uma restauração, e não pelo Athena."
+   ]
+  ],
+  "resolver": "Custo no Athena é volume lido: formato colunar reduz colunas e partição reduz meses.",
+  "executar": [
+   "Rode `UNLOAD ('SELECT *, EXTRACT(year FROM data) AS ano, EXTRACT(month FROM data) AS mes FROM pedidos WHERE data < ''2024-01-01''') TO 's3://BUCKET/pedidos/' IAM_ROLE 'ARN' FORMAT AS PARQUET PARTITION BY (ano, mes);`.",
+   "Catalogue o prefixo e compare as contagens com o Redshift.",
+   "Só depois apague as linhas antigas da tabela."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um parceiro só aceita um único arquivo CSV com cabeçalho, de cerca de 2 GB, gerado a partir de uma consulta no Redshift. O `UNLOAD` atual cria dezenas de arquivos. Qual opção muda isso?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`PARALLEL OFF`, com `HEADER` e `CSV`",
+    "A gravação passa a ser em série e gera um só arquivo enquanto o resultado couber no tamanho máximo por arquivo."
+   ],
+   [
+    "`MANIFEST`, com `HEADER` e `CSV`",
+    "O manifesto só lista os vários arquivos gerados."
+   ],
+   [
+    "`MAXFILESIZE 6 GB`, com `HEADER` e `CSV`",
+    "Define o tamanho máximo de cada arquivo, mas cada fatia continua gravando os seus."
+   ],
+   [
+    "`ALLOWOVERWRITE`, com `HEADER` e `CSV`",
+    "Permite substituir arquivos existentes, sem mudar a quantidade."
+   ]
+  ],
+  "resolver": "Os vários arquivos vêm da gravação paralela por fatia. Desligá-la gera a saída em série.",
+  "executar": [
+   "Rode `UNLOAD ('SELECT * FROM resumo') TO 's3://BUCKET/parceiro/resumo_' IAM_ROLE 'ARN' CSV HEADER PARALLEL OFF ALLOWOVERWRITE;`.",
+   "Liste o resultado: `aws s3 ls s3://BUCKET/parceiro/`.",
+   "Para volumes maiores, combine com o parceiro o envio em partes."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma equipe ajusta um índice HNSW no `pgvector` e quer entender o efeito de cada parâmetro antes de mexer na produção. Quais afirmações estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Aumentar `hnsw.ef_search` tende a elevar a revocação e a latência da consulta",
+    "A busca mantém mais candidatos ao percorrer o grafo, o que acha vizinhos melhores ao custo de tempo."
+   ],
+   [
+    "Aumentar `m` tende a elevar a revocação e o uso de memória do índice",
+    "Cada nó guarda mais ligações, o que melhora a navegação e deixa o índice maior."
+   ],
+   [
+    "Aumentar `ef_construction` altera a revocação sem afetar o tempo de construção",
+    "Um valor maior melhora o grafo, mas deixa a construção e as inserções mais lentas."
+   ],
+   [
+    "Alterar `hnsw.ef_search` exige recriar o índice para que tenha efeito",
+    "É um parâmetro de sessão ou transação, aplicado na consulta."
+   ],
+   [
+    "Alterar `m` tem efeito imediato em um índice que já está construído",
+    "O valor é fixado na criação; mudar as ligações exige reconstruir o índice."
+   ]
+  ],
+  "resolver": "Separe os parâmetros de construção (`m` e `ef_construction`) do parâmetro de consulta (`ef_search`). Todos trocam custo por revocação.",
+  "executar": [
+   "Teste na sessão: `SET hnsw.ef_search = 40;` e depois `SET hnsw.ef_search = 200;`.",
+   "Compare com a busca exata: `SET enable_indexscan = off;`.",
+   "Para mudar `m`, crie outro índice: `CREATE INDEX CONCURRENTLY ON docs USING hnsw (emb vector_cosine_ops) WITH (m = 32, ef_construction = 128);`."
+  ]
+ }
+]

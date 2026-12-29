@@ -1,0 +1,626 @@
+{
+"1": {
+"r": "B",
+"problema": ""
+},
+"2": {
+"r": "B",
+"problema": ""
+},
+"3": {
+"r": "A",
+"problema": ""
+},
+"4": {
+"r": "D",
+"problema": ""
+},
+"5": {
+"r": "BC",
+"problema": ""
+},
+"6": {
+"r": "B",
+"problema": ""
+},
+"7": {
+"r": "A",
+"problema": ""
+},
+"8": {
+"r": "A",
+"problema": ""
+},
+"9": {
+"r": "A",
+"problema": ""
+},
+"10": {
+"r": "C",
+"problema": ""
+},
+"11": {
+"r": "B",
+"problema": ""
+},
+"12": {
+"r": "B",
+"problema": ""
+},
+"13": {
+"r": "B",
+"problema": ""
+},
+"14": {
+"r": "A",
+"problema": ""
+},
+"15": {
+"r": "A",
+"problema": ""
+},
+"16": {
+"r": "D",
+"problema": ""
+},
+"17": {
+"r": "AC",
+"problema": ""
+},
+"18": {
+"r": "C",
+"problema": ""
+},
+"19": {
+"r": "BE",
+"problema": ""
+},
+"20": {
+"r": "B",
+"problema": ""
+},
+"21": {
+"r": "C",
+"problema": ""
+},
+"22": {
+"r": "C",
+"problema": ""
+},
+"23": {
+"r": "C",
+"problema": ""
+},
+"24": {
+"r": "B",
+"problema": ""
+},
+"25": {
+"r": "A",
+"problema": ""
+},
+"26": {
+"r": "B",
+"problema": ""
+},
+"27": {
+"r": "C",
+"problema": ""
+},
+"28": {
+"r": "A",
+"problema": ""
+},
+"29": {
+"r": "C",
+"problema": ""
+},
+"30": {
+"r": "A",
+"problema": ""
+},
+"31": {
+"r": "B",
+"problema": ""
+},
+"32": {
+"r": "C",
+"problema": ""
+},
+"33": {
+"r": "B",
+"problema": ""
+},
+"34": {
+"r": "D",
+"problema": ""
+},
+"35": {
+"r": "C",
+"problema": ""
+},
+"36": {
+"r": "B",
+"problema": ""
+},
+"37": {
+"r": "A",
+"problema": ""
+},
+"38": {
+"r": "AD",
+"problema": ""
+},
+"39": {
+"r": "A",
+"problema": ""
+},
+"40": {
+"r": "D",
+"problema": ""
+},
+"41": {
+"r": "A",
+"problema": ""
+},
+"42": {
+"r": "DE",
+"problema": ""
+},
+"43": {
+"r": "C",
+"problema": ""
+},
+"44": {
+"r": "C",
+"problema": ""
+},
+"45": {
+"r": "C",
+"problema": ""
+},
+"46": {
+"r": "A",
+"problema": ""
+},
+"47": {
+"r": "D",
+"problema": ""
+},
+"48": {
+"r": "D",
+"problema": ""
+},
+"49": {
+"r": "C",
+"problema": ""
+},
+"50": {
+"r": "B",
+"problema": ""
+},
+"51": {
+"r": "AC",
+"problema": ""
+},
+"52": {
+"r": "B",
+"problema": ""
+},
+"53": {
+"r": "A",
+"problema": ""
+},
+"54": {
+"r": "B",
+"problema": ""
+},
+"55": {
+"r": "D",
+"problema": ""
+},
+"56": {
+"r": "D",
+"problema": ""
+},
+"57": {
+"r": "A",
+"problema": ""
+},
+"58": {
+"r": "D",
+"problema": ""
+},
+"59": {
+"r": "B",
+"problema": ""
+},
+"60": {
+"r": "A",
+"problema": ""
+},
+"61": {
+"r": "BD",
+"problema": ""
+},
+"62": {
+"r": "B",
+"problema": ""
+},
+"63": {
+"r": "B",
+"problema": ""
+},
+"64": {
+"r": "B",
+"problema": ""
+},
+"65": {
+"r": "AD",
+"problema": ""
+},
+"66": {
+"r": "B",
+"problema": ""
+},
+"67": {
+"r": "A",
+"problema": ""
+},
+"68": {
+"r": "A",
+"problema": ""
+},
+"69": {
+"r": "B",
+"problema": ""
+},
+"70": {
+"r": "D",
+"problema": ""
+},
+"71": {
+"r": "A",
+"problema": ""
+},
+"72": {
+"r": "A",
+"problema": ""
+},
+"73": {
+"r": "D",
+"problema": ""
+},
+"74": {
+"r": "C",
+"problema": ""
+},
+"75": {
+"r": "D",
+"problema": ""
+},
+"76": {
+"r": "A",
+"problema": ""
+},
+"77": {
+"r": "CD",
+"problema": ""
+},
+"78": {
+"r": "A",
+"problema": ""
+},
+"79": {
+"r": "C",
+"problema": ""
+},
+"80": {
+"r": "A",
+"problema": ""
+},
+"81": {
+"r": "C",
+"problema": ""
+},
+"82": {
+"r": "B",
+"problema": ""
+},
+"83": {
+"r": "B",
+"problema": ""
+},
+"84": {
+"r": "A",
+"problema": ""
+},
+"85": {
+"r": "A",
+"problema": ""
+},
+"86": {
+"r": "D",
+"problema": ""
+},
+"87": {
+"r": "A",
+"problema": ""
+},
+"88": {
+"r": "B",
+"problema": ""
+},
+"89": {
+"r": "A",
+"problema": ""
+},
+"90": {
+"r": "D",
+"problema": ""
+},
+"91": {
+"r": "A",
+"problema": ""
+},
+"92": {
+"r": "C",
+"problema": ""
+},
+"93": {
+"r": "C",
+"problema": ""
+},
+"94": {
+"r": "B",
+"problema": ""
+},
+"95": {
+"r": "BD",
+"problema": ""
+},
+"96": {
+"r": "A",
+"problema": ""
+},
+"97": {
+"r": "D",
+"problema": ""
+},
+"98": {
+"r": "B",
+"problema": ""
+},
+"99": {
+"r": "A",
+"problema": ""
+},
+"100": {
+"r": "D",
+"problema": ""
+},
+"101": {
+"r": "C",
+"problema": ""
+},
+"102": {
+"r": "D",
+"problema": ""
+},
+"103": {
+"r": "AC",
+"problema": ""
+},
+"104": {
+"r": "A",
+"problema": ""
+},
+"105": {
+"r": "A",
+"problema": ""
+},
+"106": {
+"r": "D",
+"problema": ""
+},
+"107": {
+"r": "B",
+"problema": ""
+},
+"108": {
+"r": "C",
+"problema": ""
+},
+"109": {
+"r": "B",
+"problema": ""
+},
+"110": {
+"r": "AB",
+"problema": ""
+},
+"111": {
+"r": "C",
+"problema": ""
+},
+"112": {
+"r": "B",
+"problema": ""
+},
+"113": {
+"r": "B",
+"problema": ""
+},
+"114": {
+"r": "C",
+"problema": "Resposta correta, mas o nome está impreciso: a documentação diz 'Azure Catalyst (formerly Azure Migrate)', ou seja, o serviço foi renomeado. Trocar a opção C por 'Azure Catalyst (antigo Azure Migrate)'. Revisar também os parênteses artificiais das outras opções. Fonte: https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview"
+},
+"115": {
+"r": "D",
+"problema": "Nome desatualizado (menor): o Azure Migrate agora se chama Azure Catalyst. Usar 'Uma avaliação do Azure Catalyst (antigo Azure Migrate)'. Fonte: https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview"
+},
+"116": {
+"r": "AD",
+"problema": "Nome desatualizado (menor): o Azure Migrate agora se chama Azure Catalyst. Usar 'Azure Catalyst (antigo Azure Migrate)' no enunciado. Fonte: https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview"
+},
+"117": {
+"r": "B",
+"problema": ""
+},
+"118": {
+"r": "C",
+"problema": ""
+},
+"119": {
+"r": "B",
+"problema": ""
+},
+"120": {
+"r": "A",
+"problema": ""
+},
+"121": {
+"r": "A",
+"problema": ""
+},
+"122": {
+"r": "C",
+"problema": "Resposta segue única, mas o enunciado é genérico: a migração online (parada mínima) do DMS vale para Instância Gerenciada de SQL do Azure e SQL Server em VM; para o Banco de Dados SQL do Azure só há modo offline. Sugestão: trocar 'para o Azure' por 'para a Instância Gerenciada de SQL do Azure'. Fonte: https://learn.microsoft.com/en-us/azure/dms/dms-overview"
+},
+"123": {
+"r": "C",
+"problema": ""
+},
+"124": {
+"r": "AE",
+"problema": ""
+},
+"125": {
+"r": "B",
+"problema": ""
+},
+"126": {
+"r": "D",
+"problema": "Resposta segue única, mas a Microsoft informa que o Microsoft Entra Cloud Sync é o futuro da sincronização e substitui o Entra Connect. Sugestão: opção D como 'Microsoft Entra Connect ou Cloud Sync, para sincronizar as identidades' ou citar isso na explicação. Fonte: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-azure-ad-connect"
+},
+"127": {
+"r": "A",
+"problema": ""
+},
+"128": {
+"r": "C",
+"problema": ""
+},
+"129": {
+"r": "D",
+"problema": ""
+},
+"130": {
+"r": "A",
+"problema": ""
+},
+"131": {
+"r": "A",
+"problema": ""
+},
+"132": {
+"r": "BE",
+"problema": ""
+},
+"133": {
+"r": "C",
+"problema": ""
+},
+"134": {
+"r": "A",
+"problema": ""
+},
+"135": {
+"r": "D",
+"problema": ""
+},
+"136": {
+"r": "D",
+"problema": ""
+},
+"137": {
+"r": "AE",
+"problema": ""
+},
+"138": {
+"r": "C",
+"problema": ""
+},
+"139": {
+"r": "C",
+"problema": ""
+},
+"140": {
+"r": "C",
+"problema": ""
+},
+"141": {
+"r": "A",
+"problema": ""
+},
+"142": {
+"r": "B",
+"problema": ""
+},
+"143": {
+"r": "C",
+"problema": ""
+},
+"144": {
+"r": "C",
+"problema": ""
+},
+"145": {
+"r": "A",
+"problema": ""
+},
+"146": {
+"r": "C",
+"problema": ""
+},
+"147": {
+"r": "D",
+"problema": ""
+},
+"148": {
+"r": "AB",
+"problema": ""
+},
+"149": {
+"r": "D",
+"problema": ""
+},
+"150": {
+"r": "A",
+"problema": ""
+},
+"151": {
+"r": "D",
+"problema": ""
+},
+"152": {
+"r": "C",
+"problema": ""
+},
+"153": {
+"r": "BE",
+"problema": ""
+},
+"154": {
+"r": "C",
+"problema": ""
+},
+"155": {
+"r": "B",
+"problema": ""
+},
+"156": {
+"r": "AC",
+"problema": ""
+}
+}

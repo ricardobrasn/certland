@@ -1,0 +1,246 @@
+[
+{"dominio":3,"enunciado":"Um modelo ARM recebe a senha de administrador de uma VM como parâmetro `securestring`. A senha está em um Azure Key Vault e não pode aparecer no arquivo de parâmetros nem no pipeline. O que é necessário? Escolha duas.","nCorretas":2,"alternativas":[
+["Usar `reference` com o ID do cofre e o nome do segredo no arquivo de parâmetros","O Resource Manager busca o valor na implantação, e o arquivo guarda só a referência."],
+["Ativar no cofre a opção que permite ao Resource Manager ler segredos em implantações","É a propriedade `enabledForTemplateDeployment`, sem a qual a leitura falha."],
+["Trocar o tipo do parâmetro para `string` e marcar o cofre como público na internet","O tipo `string` expõe o valor no histórico, e abrir o cofre não ajuda."],
+["Gravar o segredo como saída do modelo, para que a VM possa lê-lo durante a criação","Saídas ficam visíveis no histórico da implantação e vazariam a senha."],
+["Colocar a senha codificada em Base64 no arquivo de parâmetros antes de implantar","Base64 não é criptografia; qualquer pessoa recupera a senha."]],
+"resolver":"Um lado faz a referência e o outro autoriza a leitura. Quem implanta também precisa da permissão `Microsoft.KeyVault/vaults/deploy/action`.",
+"executar":["Rode `az keyvault update -n <cofre> --enabled-for-template-deployment true`.","No arquivo de parâmetros, troque `value` por `reference` com `keyVault.id` e `secretName`.","Dê à identidade do pipeline a ação `vaults/deploy/action` no cofre.","Implante e confirme que o valor não aparece no histórico."]},
+
+{"dominio":3,"enunciado":"A segurança exige que o disco temporário e os caches de disco de uma VM também fiquem criptografados em repouso no host, sem agente dentro do sistema operacional. A VM existente nunca usou Azure Disk Encryption. O que fazer?","nCorretas":1,"alternativas":[
+["Desalocar a VM e ativar nela a criptografia no host (encryption at host)","Ela cobre disco temporário e caches no próprio host e exige a VM desalocada."],
+["Manter só a criptografia padrão dos discos gerenciados","Protege os dados no armazenamento, mas não o disco temporário nem os caches."],
+["Instalar a extensão do Azure Disk Encryption com a VM ligada","Usa BitLocker ou DM-Crypt dentro do sistema, o que o requisito proíbe."],
+["Associar aos discos um conjunto de criptografia com chave própria","Muda quem controla a chave dos discos gerenciados; o disco temporário fica de fora."]],
+"resolver":"Disco temporário, caches e nada no sistema convidado apontam para encryption at host.",
+"executar":["Registre o recurso com `az feature register --namespace Microsoft.Compute --name EncryptionAtHost`.","Desaloque com `az vm deallocate -g rg1 -n vm1`.","Rode `az vm update -g rg1 -n vm1 --set securityProfile.encryptionAtHost=true`.","Inicie a VM e confira em Disks a opção ativada."]},
+
+{"dominio":3,"enunciado":"Cinco VMs, com discos e interfaces de rede associados, precisam ser levadas de West Europe para Brazil South. A equipe quer uma ferramenta que identifique as dependências e permita testar a mudança antes de confirmá-la. O que usar?","nCorretas":1,"alternativas":[
+["Azure Resource Mover, com uma coleção de movimentação","Resolve dependências entre recursos e oferece etapas de preparar, testar e confirmar."],
+["Mover para outro grupo de recursos","A região do recurso não muda quando ele troca de grupo."],
+["Azure Migrate com appliance local","É voltado a descobrir e migrar servidores para o Azure, não entre regiões do Azure."],
+["Emparelhamento global de redes virtuais","Conecta redes de regiões diferentes; não transporta máquinas."]],
+"resolver":"Mudança de região com análise de dependências e teste prévio é o propósito do Resource Mover.",
+"executar":["No portal, abra Azure Resource Mover e escolha mover entre regiões.","Selecione as VMs e valide para listar as dependências faltantes.","Execute Prepare e Initiate move e teste as VMs no destino.","Use Commit move ou Discard e, por fim, limpe a origem."]},
+
+{"dominio":3,"enunciado":"Você precisa mudar uma VM avulsa em execução para um tamanho maior, mas ele não aparece entre os disponíveis. O tamanho é oferecido na região e há cota. Uma parada curta é aceitável. O que tentar primeiro?","nCorretas":1,"alternativas":[
+["Desalocar a VM, escolher o novo tamanho e iniciá-la outra vez","A VM deixa o cluster atual e pode ser alocada em outro que ofereça o tamanho."],
+["Reiniciar a VM pelo sistema operacional e tentar de novo","O reinício mantém a VM no mesmo cluster de hardware."],
+["Criar um instantâneo do disco e excluir os discos de dados","Os discos não são a causa, e excluí-los traria perda de dados."],
+["Pedir aumento de cota de vCPU da família para a assinatura","O enunciado já informa que há cota suficiente."]],
+"resolver":"Com a VM ligada, a lista mostra o que o cluster atual suporta. Desalocar amplia as opções.",
+"executar":["Liste as opções com `az vm list-vm-resize-options -g rg1 -n vm1 -o table`.","Desaloque com `az vm deallocate -g rg1 -n vm1`.","Rode `az vm resize -g rg1 -n vm1 --size <tamanho>`.","Inicie a VM e confira o IP público, que muda se for dinâmico."]},
+
+{"dominio":3,"enunciado":"Uma VM foi criada sem redundância de infraestrutura. Agora ela deve fazer parte de um conjunto de disponibilidade, na mesma região, preservando os dados dos discos. Qual é o caminho?","nCorretas":1,"alternativas":[
+["Excluir a VM mantendo os discos e recriá-la a partir deles dentro do conjunto","O conjunto só pode ser definido na criação, e os discos preservados levam os dados."],
+["Desalocar a VM e selecionar o conjunto de disponibilidade na página de propriedades dela","Desalocar não basta: a associação não pode ser alterada em uma VM existente."],
+["Mover a VM para o mesmo grupo de recursos em que o conjunto de disponibilidade foi criado","Compartilhar o grupo de recursos não coloca a VM no conjunto."],
+["Adicionar a VM ao pool de back-end de um balanceador associado ao conjunto","O balanceador distribui tráfego; não muda os domínios de falha da VM."]],
+"resolver":"A associação ao conjunto é decidida no nascimento da VM. O que se preserva é o disco, não a VM.",
+"executar":["Defina os discos e a interface de rede com a opção de exclusão Detach.","Faça um backup ou instantâneo dos discos.","Exclua a VM e crie o conjunto com `az vm availability-set create`.","Recrie com `az vm create --attach-os-disk <disco> --os-type Linux --availability-set <conjunto>`."]},
+
+{"dominio":3,"enunciado":"Clusters em Brazil South, East US e West Europe baixam as mesmas imagens. A empresa quer um único registro, com um só nome de login, e downloads servidos a partir de uma réplica próxima a cada cluster. O que configurar no Azure Container Registry?","nCorretas":1,"alternativas":[
+["Plano Premium com replicação geográfica para as três regiões","Um único registro atende às três regiões, e a replicação geográfica exige o Premium."],
+["Plano Standard com um webhook que copia as imagens entre as regiões","Exigiria vários registros e código próprio para manter as cópias."],
+["Plano Basic em cada região, com `az acr import` agendado todos os dias","Cria três registros, com nomes de login e gestão separados."],
+["Plano Standard com redundância de zona ativada para as três regiões","Zonas protegem dentro de uma região; não criam réplicas em outras."]],
+"resolver":"Um registro, um nome e várias regiões é replicação geográfica, recurso do plano Premium.",
+"executar":["Atualize com `az acr update -n <registro> --sku Premium`.","Rode `az acr replication create -r <registro> -l eastus` e repita para as demais regiões.","Confira com `az acr replication list -r <registro> -o table`.","Baixe uma imagem em cada cluster e compare os tempos."]},
+
+{"dominio":3,"enunciado":"Um contêiner no Azure Container Instances processa um lote e termina com código 0. Porém ele volta a executar em ciclo e gera cobrança contínua. Se o processo falhar, uma nova tentativa ainda é desejada. O que alterar?","nCorretas":1,"alternativas":[
+["Recriar o grupo com a política de reinício OnFailure","Só reinicia quando o processo falha; com sucesso, o contêiner para."],
+["Recriar o grupo com a política de reinício Always","É o padrão que causa o problema: reinicia mesmo depois do sucesso."],
+["Reduzir a CPU e a memória solicitadas pelo contêiner","Diminui o valor por segundo, mas o ciclo de execuções continua."],
+["Trocar o IP público do grupo por um endereço privado","A exposição de rede não influencia o reinício do contêiner."]],
+"resolver":"Tarefa que termina não combina com o padrão Always. Como a falha pede nova tentativa, a escolha é OnFailure.",
+"executar":["Exclua o grupo de contêineres atual.","Crie com `az container create --restart-policy OnFailure` e os demais parâmetros.","Espere o estado Terminated após o sucesso.","Leia a saída com `az container logs -g rg1 -n lote`."]},
+
+{"dominio":3,"enunciado":"Um serviço em contêiner consome mensagens de uma fila do Service Bus. Ele fica horas sem trabalho e depois recebe picos. A empresa quer que o número de réplicas siga o tamanho da fila e que não haja réplicas quando ela estiver vazia, sem administrar clusters. O que usar?","nCorretas":1,"alternativas":[
+["Azure Container Apps com regra de escala por fila e mínimo de zero réplicas","As regras baseadas em KEDA seguem a fila e permitem reduzir a zero."],
+["Azure Container Instances com um grupo de dez contêineres sempre em execução","A quantidade é fixa: sobra na ociosidade e pode faltar nos picos."],
+["Azure App Service para contêineres com autoscale pela CPU do plano Premium","O plano mantém ao menos uma instância e a CPU não reflete a fila."],
+["Conjunto de dimensionamento de VMs com Docker e escala por agendamento diário","Exige administrar VMs, e o horário não acompanha picos imprevisíveis."]],
+"resolver":"Escala por evento, redução a zero e nenhum cluster para cuidar são as marcas do Container Apps.",
+"executar":["Crie o ambiente e o aplicativo no Container Apps.","Em Scale, defina mínimo 0 e um máximo compatível com a carga.","Adicione uma regra personalizada do tipo `azure-servicebus`, com nome da fila e mensagens por réplica.","Envie mensagens e acompanhe a contagem de réplicas nas métricas."]},
+
+{"dominio":3,"enunciado":"Você vai associar o domínio raiz `empresa.com.br` a um aplicativo do App Service acessível pela internet. O DNS é gerenciado em um provedor externo que não oferece registros de alias. Quais registros criar? Escolha duas.","nCorretas":2,"alternativas":[
+["Um registro A do domínio raiz para o endereço IP do aplicativo","A raiz do domínio precisa de um endereço, e o App Service informa o IP."],
+["Um registro TXT `asuid` com o ID de verificação do domínio","O App Service usa esse valor para confirmar a posse do domínio raiz."],
+["Um registro CNAME da raiz para o nome `azurewebsites.net` do aplicativo","O protocolo DNS não permite CNAME na raiz da zona."],
+["Um registro TXT `asuid.www` com a impressão digital do certificado TLS","Esse nome valida o subdomínio www, e o valor não é a impressão digital."],
+["Um registro MX da raiz para o nome `azurewebsites.net` do aplicativo","MX direciona e-mail; não participa da validação nem do acesso ao site."]],
+"resolver":"São duas necessidades: apontar o nome e provar a posse. Na raiz, usa-se A, e não CNAME, mais o TXT `asuid`.",
+"executar":["No aplicativo, abra Custom domains > Add custom domain.","Copie o IP e o Custom Domain Verification ID.","Crie os registros A e TXT no provedor de DNS.","Volte ao portal, clique em Validate e associe um certificado."]},
+
+{"dominio":3,"enunciado":"Um aplicativo do App Service, acessado por clientes na internet, precisa consultar um SQL Server em uma VM que só tem IP privado em uma VNet na mesma região. O acesso dos clientes ao site não deve mudar. O que configurar?","nCorretas":1,"alternativas":[
+["Integração do aplicativo com a rede virtual, em uma sub-rede delegada","Permite que as chamadas de saída do aplicativo alcancem IPs privados da VNet."],
+["Ponto de extremidade privado para o aplicativo","Serve à entrada privada no site; não leva o aplicativo até a VM."],
+["Restrição de acesso com o intervalo da rede virtual","Filtra quem chega ao site e poderia bloquear os clientes da internet."],
+["Ponto de extremidade de serviço do SQL na sub-rede da VM","Vale para serviços PaaS como o Azure SQL, não para SQL Server em uma VM."]],
+"resolver":"Observe o sentido: o aplicativo é quem inicia a conexão. Saída é integração com a VNet; entrada privada é ponto de extremidade privado.",
+"executar":["Crie uma sub-rede vazia para a integração, delegada a `Microsoft.Web/serverFarms`.","No aplicativo, abra Networking > Virtual network integration e escolha a sub-rede.","Libere a porta 1433 no NSG da VM para essa sub-rede.","Teste no console do aplicativo com `tcpping <ip-privado>:1433`."]},
+
+{"dominio":3,"enunciado":"Um aplicativo do App Service usa os backups automáticos da plataforma. A auditoria agora exige guardar por tempo indeterminado uma cópia dos arquivos e da configuração do aplicativo em uma conta de armazenamento da empresa. O que fazer?","nCorretas":1,"alternativas":[
+["Configurar um backup personalizado, sem expiração, para um contêiner da empresa","Ele grava na conta escolhida e aceita retenção sem prazo de expiração."],
+["Aumentar a retenção do backup automático até o valor máximo permitido","A retenção automática é de 30 dias e não pode ser configurada."],
+["Criar um slot de implantação adicional e deixar uma cópia dele parada","O slot é um ambiente do mesmo aplicativo, e não um backup na conta da empresa."],
+["Adicionar o aplicativo a uma política do cofre dos Serviços de Recuperação","O cofre protege cargas como VMs; o App Service tem recurso próprio de backup."]],
+"resolver":"Retenção e destino sob controle da empresa excluem o backup automático, que tem prazo fixo e local gerenciado pela plataforma.",
+"executar":["Crie um contêiner privado na conta de armazenamento.","No aplicativo, abra Backups > Configure custom backups.","Escolha o contêiner, a agenda e a retenção 0, que significa indefinida.","Execute um backup e teste a restauração em um slot."]},
+
+{"dominio":4,"enunciado":"Duas VNets spoke estão emparelhadas com um hub, mas não entre si. As VMs dos spokes devem se comunicar passando por um appliance de rede no hub, que já encaminha pacotes. O que ainda precisa ser configurado? Escolha duas.","nCorretas":2,"alternativas":[
+["Rotas definidas pelo usuário nos spokes, com o appliance como próximo salto","Sem elas, os spokes não sabem que o outro spoke é alcançado pelo hub."],
+["Permissão de tráfego encaminhado nos emparelhamentos dos spokes com o hub","Sem ela, o spoke recusa pacotes que não se originaram na VNet do hub."],
+["Emparelhamento recriado como global, para que passe a ser transitivo entre os spokes","O emparelhamento nunca é transitivo, seja regional ou global."],
+["Pontos de extremidade de serviço nas sub-redes dos dois spokes","Eles dão acesso a serviços PaaS; não roteiam tráfego entre VNets."],
+["Links das duas VNets a uma zona DNS privada com registro automático","Resolve nomes entre as redes, mas não cria caminho para os pacotes."]],
+"resolver":"O emparelhamento não é transitivo. O caminho pelo hub exige rota de ida e volta e aceite do tráfego encaminhado.",
+"executar":["Crie uma tabela de rotas para cada spoke com o prefixo do outro spoke.","Defina o próximo salto Virtual appliance com o IP privado do appliance.","Ative Allow forwarded traffic nos emparelhamentos.","Verifique com `az network nic show-effective-route-table` e teste a conexão."]},
+
+{"dominio":4,"enunciado":"A VNet hub tem um gateway de VPN para a sede. A VNet spoke, emparelhada com o hub, precisa alcançar a sede sem ter um gateway próprio. Como configurar o emparelhamento?","nCorretas":1,"alternativas":[
+["Permitir trânsito de gateway no hub e usar o gateway remoto no spoke","O hub oferece o gateway e o spoke passa a utilizá-lo."],
+["Permitir trânsito de gateway no spoke e usar o gateway remoto no hub","Está invertido: quem tem o gateway é o hub."],
+["Permitir tráfego encaminhado nos dois lados e manter o resto no padrão","Aceita pacotes encaminhados, mas não anuncia as rotas do gateway ao spoke."],
+["Criar no spoke uma GatewaySubnet vazia e refazer o emparelhamento","Uma sub-rede sem gateway não dá conectividade, e o requisito dispensa outro gateway."]],
+"resolver":"Pense em quem oferece e quem consome: o hub permite o trânsito, e o spoke usa o gateway remoto.",
+"executar":["No emparelhamento do hub, ative a opção de trânsito de gateway.","No emparelhamento do spoke, ative o uso do gateway remoto.","Garanta que a sede tenha rota para o prefixo do spoke.","Confira as rotas efetivas de uma interface do spoke."]},
+
+{"dominio":4,"enunciado":"Uma sub-rede deve acomodar 28 VMs, cada uma com um IP privado, sem previsão de crescimento. Qual é o menor tamanho de sub-rede que atende?","nCorretas":1,"alternativas":[
+["/26","Tem 64 endereços, 59 utilizáveis depois das reservas do Azure."],
+["/27","Tem 32 endereços, mas restam 27 porque o Azure reserva 5."],
+["/28","Tem 16 endereços, com apenas 11 utilizáveis."],
+["/25","Atende com 123 utilizáveis, mas não é o menor tamanho possível."]],
+"resolver":"O Azure reserva cinco endereços em cada sub-rede. Some 28 e 5: são 33, que não cabem em 32.",
+"executar":["Some os IPs necessários aos 5 reservados.","Escolha a potência de 2 imediatamente superior: 64, ou seja, /26.","Crie com `az network vnet subnet create --address-prefixes 10.0.1.0/26` e os demais parâmetros.","Confira os endereços disponíveis na página Subnets."]},
+
+{"dominio":4,"enunciado":"Uma rota definida pelo usuário envia o tráfego de uma sub-rede para um appliance Linux em uma VM. A tabela efetiva mostra a rota correta, os NSGs permitem o tráfego e o sistema operacional está configurado para rotear. Mesmo assim, os pacotes não passam pela VM. O que falta?","nCorretas":1,"alternativas":[
+["Ativar o encaminhamento de IP na interface de rede da VM","Sem isso, o Azure descarta tráfego que não seja destinado ao IP da própria interface."],
+["Ativar a rede acelerada na interface de rede da VM","Reduz latência e uso de CPU; não autoriza tráfego de terceiros."],
+["Associar um endereço IP público Standard à VM do appliance","O encaminhamento usa o IP privado do próximo salto, sem IP público."],
+["Trocar o próximo salto da rota para o tipo Internet","O tráfego deixaria de passar pelo appliance, contra o objetivo."]],
+"resolver":"Rotear exige duas permissões: a do sistema operacional, já feita, e a da interface de rede no Azure.",
+"executar":["Abra a interface de rede do appliance em IP configurations.","Marque Enable IP forwarding e salve.","Ou rode `az network nic update -g rg1 -n nic-nva --ip-forwarding true`.","Capture pacotes no appliance para confirmar a passagem."]},
+
+{"dominio":4,"enunciado":"Uma VM com IP público Standard tem um NSG na sub-rede que permite TCP 443 da internet, com prioridade 300. A interface de rede tem outro NSG, só com as regras padrão. O que acontece com uma conexão HTTPS vinda da internet?","nCorretas":1,"alternativas":[
+["É bloqueada pelo NSG da interface, na regra padrão que nega o restante da entrada","Na entrada, os dois NSGs precisam permitir; o da interface nega por padrão."],
+["É permitida, pois a regra da sub-rede tem prioridade sobre a interface","Um NSG não prevalece sobre o outro; prioridades valem dentro de cada NSG."],
+["É permitida, pois as regras padrão aceitam a entrada vinda da internet","As regras padrão aceitam entrada da VNet e do balanceador, não da internet."],
+["É bloqueada na sub-rede, pois 300 é uma prioridade baixa demais","300 é avaliada antes das regras padrão, que começam em 65000."]],
+"resolver":"Na entrada, avalia-se primeiro o NSG da sub-rede e depois o da interface. Basta um negar para a conexão falhar.",
+"executar":["Abra a VM em Networking e consulte Effective security rules.","Crie no NSG da interface uma regra que permita TCP 443, ou retire esse NSG.","Verifique com o IP flow verify do Network Watcher.","Prefira manter NSGs só na sub-rede para simplificar a análise."]},
+
+{"dominio":4,"enunciado":"Em uma única sub-rede há VMs web e VMs de banco de dados, criadas e removidas com frequência. Só as VMs web podem acessar a porta 1433 dos bancos, e a regra não deve depender de endereços IP. O que usar no NSG?","nCorretas":1,"alternativas":[
+["Grupos de segurança de aplicativo como origem e destino","As interfaces entram nos grupos, e a regra usa os grupos em vez de IPs."],
+["Marcas de recurso nas VMs como origem e destino da regra","Regras de NSG não aceitam marcas de recursos do Azure."],
+["Marca de serviço VirtualNetwork como origem e destino","Abrange a VNet toda e não separa as VMs web das demais."],
+["Regras aumentadas com a lista de IPs de cada conjunto de VMs","Dependem de IPs e teriam de mudar a cada VM criada ou removida."]],
+"resolver":"Agrupar VMs por papel, sem usar IP, é a definição de grupo de segurança de aplicativo. Lembre-se de negar o restante, pois a regra padrão libera a VNet.",
+"executar":["Crie os grupos `asg-web` e `asg-db`.","Associe cada interface de rede ao grupo correspondente.","No NSG, permita 1433 de `asg-web` para `asg-db`.","Crie, com número de prioridade maior, uma regra que negue 1433 do restante da VNet."]},
+
+{"dominio":4,"enunciado":"VMs de uma VNet, que usam o DNS fornecido pelo Azure, devem acessar uma conta de blobs por um IP privado, mantendo na aplicação o nome `conta.blob.core.windows.net`. O que configurar? Escolha duas.","nCorretas":2,"alternativas":[
+["Um ponto de extremidade privado da conta, para o sub-recurso blob","Cria na sub-rede uma interface com IP privado ligada ao serviço de blobs."],
+["A zona DNS privada `privatelink.blob.core.windows.net` ligada à VNet","Faz o nome público da conta resolver para o IP privado dentro da VNet."],
+["Um ponto de extremidade de serviço Microsoft.Storage na sub-rede das VMs","Melhora a rota até o serviço, mas o acesso continua no IP público da conta."],
+["Uma zona DNS pública `blob.core.windows.net` hospedada na assinatura da empresa","O domínio pertence à Microsoft, e a zona não seria consultada pelas VMs."],
+["Um balanceador interno com a conta de armazenamento no pool de back-end","O pool aceita VMs e IPs da rede virtual, não uma conta de armazenamento."]],
+"resolver":"São duas peças: o IP privado, criado pelo ponto de extremidade, e a resolução do nome para ele, feita pela zona privatelink.",
+"executar":["Na conta, abra Networking > Private endpoint connections e crie o ponto de extremidade para blob.","Aceite a integração com a zona DNS privada.","Confira o link da zona com a VNet das VMs.","Em uma VM, rode `nslookup conta.blob.core.windows.net` e verifique o IP privado."]},
+
+{"dominio":4,"enunciado":"Uma conta de armazenamento deve aceitar conexões apenas de uma sub-rede específica do Azure, na mesma região. Não há requisito de IP privado nem acesso a partir da sede, e a solução não pode gerar custo adicional. O que fazer?","nCorretas":1,"alternativas":[
+["Ativar o ponto de extremidade de serviço na sub-rede e criar a regra de rede na conta","A conta passa a reconhecer a sub-rede, e o recurso não tem cobrança própria."],
+["Criar um ponto de extremidade privado na sub-rede e desativar o acesso público da conta","Funciona, mas é cobrado por hora e por volume processado."],
+["Incluir no firewall da conta o intervalo de IPs privados usado pela sub-rede das VMs","As regras de IP da conta só aceitam endereços públicos."],
+["Associar à sub-rede um NSG que permita saída somente para a marca de serviço Storage","Limita a saída da sub-rede, mas não impede outras origens de acessar a conta."]],
+"resolver":"Ponto de extremidade de serviço e privado atendem à restrição; o custo zero e a ausência de IP privado desempatam.",
+"executar":["Na sub-rede, ative o ponto de extremidade de serviço `Microsoft.Storage`.","Na conta, abra Networking e escolha redes selecionadas.","Adicione a VNet e a sub-rede às regras.","Teste a partir da sub-rede e de fora dela."]},
+
+{"dominio":4,"enunciado":"A zona `loja.com` está hospedada no DNS do Azure. O nome raiz `loja.com`, sem www, deve apontar para um perfil do Gerenciador de Tráfego com pontos de extremidade externos. Que registro criar na raiz da zona?","nCorretas":1,"alternativas":[
+["Um registro A do tipo alias que referencia o perfil","O alias é permitido na raiz e acompanha o recurso do Azure."],
+["Um registro CNAME para o nome `trafficmanager.net`","O protocolo DNS não aceita CNAME na raiz da zona."],
+["Um registro A comum com o IP atual de um dos servidores","Fixa um servidor e anula o roteamento e o failover do perfil."],
+["Um registro NS que delega a raiz ao Gerenciador de Tráfego","O Gerenciador de Tráfego não hospeda zonas DNS para receber delegação."]],
+"resolver":"A raiz não aceita CNAME, e um IP fixo perde o balanceamento. O registro de alias resolve os dois problemas.",
+"executar":["Na zona DNS, escolha adicionar um conjunto de registros.","Deixe o nome como `@`, o tipo A e marque Alias record set.","Selecione o perfil do Gerenciador de Tráfego.","Verifique com `nslookup loja.com`."]},
+
+{"dominio":4,"enunciado":"Um balanceador público Standard marca todas as VMs do pool como não íntegras. A aplicação responde localmente na porta da sonda, e o firewall do sistema permite a porta. O NSG tem uma regra para os clientes na 443 e, em seguida, uma regra que nega todo o restante. A sonda usa a porta 8080. Como resolver?","nCorretas":1,"alternativas":[
+["Permitir a marca AzureLoadBalancer na porta 8080 antes da regra de negação","A sonda parte da plataforma, e a negação personalizada anulou a regra padrão que a aceitava."],
+["Permitir o IP público do próprio balanceador na porta 8080 antes da regra de negação","A sonda IPv4 parte de 168.63.129.16, e não do IP de front-end."],
+["Aumentar o intervalo da sonda e o número de falhas toleradas até a VM ficar íntegra","As sondas continuariam bloqueadas pelo NSG, só que com verificações mais espaçadas."],
+["Ativar a persistência de sessão por IP do cliente na regra de balanceamento da porta 443","Controla qual VM atende cada cliente; não influencia as sondas."]],
+"resolver":"A aplicação está saudável, então o problema está no caminho da sonda. Uma negação ampla no NSG costuma derrubar a origem AzureLoadBalancer.",
+"executar":["Consulte a métrica Health Probe Status do balanceador.","No NSG, crie uma regra de entrada com origem AzureLoadBalancer e porta 8080.","Dê a ela prioridade numérica menor que a da regra de negação.","Aguarde algumas sondagens e confirme a volta das VMs."]},
+
+{"dominio":4,"enunciado":"VMs em uma sub-rede privada, sem IP público, precisam baixar atualizações da internet. Todas devem sair por um mesmo IP público fixo, sem aceitar conexões iniciadas de fora. Não é necessário inspecionar o tráfego, e o custo e a gestão devem ser mínimos. O que usar?","nCorretas":1,"alternativas":[
+["Um NAT Gateway com um IP público Standard, associado à sub-rede","Dá saída por IP fixo a toda a sub-rede e não aceita conexões iniciadas de fora."],
+["Um IP público Standard em cada VM, com NSG restritivo","Cada VM sairia por um IP diferente e ficaria com endereço exposto."],
+["Um Azure Firewall Premium com regras de aplicativo de saída","Também daria um IP fixo, mas com custo e gestão de uma inspeção desnecessária."],
+["Um Azure Bastion Standard implantado na mesma rede virtual","Oferece acesso administrativo às VMs, e não saída para a internet."]],
+"resolver":"Só saída, IP único e nenhuma inspeção: é o caso típico do NAT Gateway.",
+"executar":["Crie um IP público Standard estático.","Crie o NAT Gateway e associe o IP público.","Associe o NAT Gateway à sub-rede das VMs.","Em uma VM, consulte um serviço que mostre o IP de saída e compare."]},
+
+{"dominio":5,"enunciado":"Todo domingo, das 2h às 4h, há manutenção nas VMs de um grupo de recursos. Os alertas devem continuar sendo registrados, mas sem enviar e-mails nem SMS nesse intervalo. As regras de alerta cobrem também outros recursos. O que configurar?","nCorretas":1,"alternativas":[
+["Uma regra de processamento de alertas com agenda semanal, no escopo do grupo","Ela suprime os grupos de ações na janela, e o alerta continua sendo disparado."],
+["A desativação das regras de alerta por um script agendado antes da manutenção","Os alertas não seriam gerados, inclusive para os recursos fora da manutenção."],
+["Um grupo de ações sem destinatários associado a todas as regras de alerta","Silenciaria os avisos o tempo todo, e não só na janela de manutenção."],
+["Uma trava de somente leitura no grupo de recursos durante a manutenção","Bloquearia mudanças nas VMs e não teria efeito sobre as notificações."]],
+"resolver":"Registrar sem notificar, por horário e por escopo, é o caso de uso das regras de processamento de alertas.",
+"executar":["Abra Monitor > Alerts > Alert processing rules e crie uma regra.","Defina como escopo o grupo de recursos da manutenção.","Escolha Suppress notifications.","Configure a recorrência semanal, aos domingos, das 2h às 4h."]},
+
+{"dominio":5,"enunciado":"Uma VM não recebe conexões na porta 8443 a partir de um IP conhecido. Você quer saber rapidamente se um NSG está bloqueando o pacote e qual regra é a responsável. Qual ferramenta do Network Watcher usar?","nCorretas":1,"alternativas":[
+["IP flow verify","Informa se o pacote é permitido ou negado e o nome da regra aplicada."],
+["Next hop","Mostra o próximo salto da rota de um pacote; não avalia as regras do NSG."],
+["Topology","Desenha os recursos de rede e suas relações, sem testar pacotes."],
+["Packet capture","Grava o tráfego da VM para análise, mas não aponta a regra que bloqueia."]],
+"resolver":"A pergunta é qual regra decide o destino do pacote. Next hop responde sobre rotas; IP flow verify, sobre regras.",
+"executar":["Abra Network Watcher > IP flow verify.","Selecione a VM, a direção Inbound, o protocolo TCP e a porta local 8443.","Informe o IP e a porta remotos.","Leia o resultado e ajuste a regra indicada."]},
+
+{"dominio":5,"enunciado":"Usuários relatam lentidão ocasional entre VMs do Azure e um servidor na sede. Você precisa medir continuamente a latência e a perda de pacotes, guardar o histórico e receber alerta quando passar de um limite. O que configurar?","nCorretas":1,"alternativas":[
+["Connection Monitor no Network Watcher, com limites de teste","Executa testes periódicos, inclusive para redes locais, com histórico e alertas."],
+["Connection troubleshoot no Network Watcher","Faz uma verificação pontual, sem histórico contínuo."],
+["Logs de fluxo da rede virtual do Network Watcher","Registram os fluxos IP e volumes; não medem a latência de ida e volta."],
+["Azure Service Health com alertas de incidentes","Avisa sobre problemas da plataforma, não sobre o seu caminho de rede."]],
+"resolver":"A pista é o tempo: medir continuamente e guardar histórico. O diagnóstico pontual perderia uma falha ocasional.",
+"executar":["Instale a extensão do Network Watcher nas VMs de origem.","Em Network Watcher > Connection monitor, crie um monitor.","Defina a origem, o destino na sede, o protocolo, a frequência e os limites.","Crie o alerta e analise os gráficos de RTT e de falhas."]},
+
+{"dominio":5,"enunciado":"Em um workspace do Log Analytics, você executa: `Heartbeat | summarize Ultimo = max(TimeGenerated) by Computer | where Ultimo < ago(10m)`. O intervalo da consulta é de 24 horas. O que o resultado mostra?","nCorretas":1,"alternativas":[
+["Computadores que enviaram sinal nas últimas 24 horas, mas não nos últimos 10 minutos","O último sinal de cada um é anterior a 10 minutos atrás."],
+["Computadores que enviaram ao menos um sinal durante os últimos 10 minutos da consulta","Seria o resultado com o operador `>` no lugar de `<`."],
+["Todos os sinais recebidos nas últimas 24 horas, agrupados em intervalos de 10 minutos","Isso exigiria `bin(TimeGenerated, 10m)` no agrupamento."],
+["Computadores que nunca enviaram sinal ao workspace desde que o agente foi instalado","Quem não tem registros na tabela não aparece no resultado."]],
+"resolver":"Leia em etapas: pega o último sinal de cada máquina e mantém só os antigos. É a consulta clássica para achar VMs que pararam de responder.",
+"executar":["Abra Logs no workspace e execute a consulta.","Troque `10m` pelo atraso aceitável no seu ambiente.","Crie uma regra de alerta a partir da consulta, com limite maior que zero linhas.","Pare o agente em uma VM de teste e confirme o alerta."]},
+
+{"dominio":5,"enunciado":"A auditoria pede que as operações de criação e exclusão de recursos de uma assinatura possam ser consultadas com KQL por um ano. Hoje a equipe usa apenas o log de atividades no portal. O que fazer?","nCorretas":1,"alternativas":[
+["Exportar o log por configuração de diagnóstico para o Log Analytics, com retenção de um ano","O portal guarda só 90 dias; no workspace, a retenção é ajustável e há KQL."],
+["Aumentar para um ano a retenção do log de atividades nas propriedades da própria assinatura","A retenção de 90 dias da plataforma não pode ser alterada ali."],
+["Ativar o VM Insights em todas as máquinas virtuais da assinatura e guardar os dados por um ano","Coleta desempenho e dependências das VMs, não operações sobre recursos."],
+["Criar um alerta do log de atividades para cada operação e arquivar os e-mails por um ano","E-mails não permitem consulta com KQL e o controle fica frágil."]],
+"resolver":"O limite de 90 dias obriga a exportar, e a exigência de KQL define o destino: Log Analytics, e não uma conta de armazenamento.",
+"executar":["Abra Monitor > Activity log > Export Activity Logs.","Crie a configuração com a categoria Administrative e o workspace como destino.","Ajuste a retenção da tabela `AzureActivity` para 365 dias.","Teste com `AzureActivity | where OperationNameValue endswith 'DELETE'`."]},
+
+{"dominio":5,"enunciado":"Você está planejando quais cofres criar para o Azure Backup. Quais cargas devem ser protegidas em um cofre de Backup (Backup vault), e não em um cofre dos Serviços de Recuperação? Escolha duas.","nCorretas":2,"alternativas":[
+["Discos gerenciados do Azure","O backup de discos, baseado em instantâneos, é gerenciado no Backup vault."],
+["Blobs do Azure Storage","O backup de blobs é configurado por políticas do Backup vault."],
+["Máquinas virtuais do Azure","O backup da VM completa usa o cofre dos Serviços de Recuperação."],
+["SQL Server em execução em VMs do Azure","É uma carga protegida pelo cofre dos Serviços de Recuperação."],
+["Pastas de servidores locais com o agente MARS","O agente se registra em um cofre dos Serviços de Recuperação."]],
+"resolver":"O Backup vault atende às cargas mais novas, como discos, blobs e PostgreSQL. VMs, SQL em VM e agente MARS seguem no cofre dos Serviços de Recuperação.",
+"executar":["Liste as cargas e separe-as por tipo de cofre.","Crie o cofre com `az dataprotection backup-vault create` para discos e blobs.","Crie um cofre dos Serviços de Recuperação para VMs e SQL em VM.","Dê à identidade do Backup vault as funções exigidas nos discos e nas contas."]},
+
+{"dominio":5,"enunciado":"VMs de produção são replicadas para outra região com o Azure Site Recovery. A diretoria exige um ensaio semestral da recuperação, sem afetar a produção nem interromper a replicação. O que executar?","nCorretas":1,"alternativas":[
+["Um failover de teste em uma rede virtual isolada, seguido da limpeza do ambiente","Cria VMs a partir dos pontos de recuperação, com produção e replicação intactas."],
+["Um failover planejado para a região secundária, seguido de confirmação","Transfere de fato a carga e afeta a produção."],
+["Um failover não planejado com o ponto de recuperação mais recente disponível","É a ação para um desastre real, não para um ensaio sem impacto."],
+["A desativação da replicação e a criação manual das VMs na outra região","Interrompe a proteção, o que o requisito proíbe."]],
+"resolver":"Ensaio sem impacto é failover de teste. A rede isolada evita que as cópias conversem com a produção.",
+"executar":["Crie na região secundária uma VNet sem conexão com a produção.","No item replicado ou no plano de recuperação, escolha Test failover.","Selecione o ponto de recuperação e a VNet isolada e valide as aplicações.","Execute Cleanup test failover e registre o resultado."]},
+
+{"dominio":5,"enunciado":"Um usuário apagou uma pasta de 3 GB em uma VM Windows protegida pelo Azure Backup. A VM deve continuar em uso, e só essa pasta deve voltar ao estado de ontem, sem restaurar discos inteiros. O que fazer?","nCorretas":1,"alternativas":[
+["Usar a recuperação de arquivos com o ponto de ontem e copiar a pasta de volta para a VM","O script monta o ponto de recuperação como unidades, de onde se copia o necessário."],
+["Substituir os discos da VM atual pelos discos do ponto de recuperação de ontem","Desfaria todas as mudanças feitas desde ontem e exigiria parar a VM."],
+["Criar uma nova VM com o ponto de ontem e mudar os usuários para ela","Restaura a máquina inteira e perde o que foi gravado hoje na VM original."],
+["Executar um failover da VM para a região secundária e copiar a pasta de lá","Failover é do Site Recovery e trata de continuidade, não de arquivos apagados."]],
+"resolver":"Pouco volume, VM em uso e volta seletiva pedem restauração no nível de arquivo, e não de disco ou de VM.",
+"executar":["No item de backup da VM, escolha File Recovery.","Selecione o ponto de ontem e baixe o executável com a senha gerada.","Execute-o na VM para montar os volumes e copie a pasta.","Volte ao portal e use Unmount Disks."]}
+]

@@ -1,0 +1,802 @@
+{
+"1": {
+"r": "A",
+"problema": ""
+},
+"2": {
+"r": "A",
+"problema": ""
+},
+"3": {
+"r": "B",
+"problema": ""
+},
+"4": {
+"r": "B",
+"problema": ""
+},
+"5": {
+"r": "C",
+"problema": ""
+},
+"6": {
+"r": "D",
+"problema": ""
+},
+"7": {
+"r": "A",
+"problema": ""
+},
+"8": {
+"r": "D",
+"problema": ""
+},
+"9": {
+"r": "AB",
+"problema": ""
+},
+"10": {
+"r": "B",
+"problema": ""
+},
+"11": {
+"r": "C",
+"problema": ""
+},
+"12": {
+"r": "A",
+"problema": ""
+},
+"13": {
+"r": "C",
+"problema": ""
+},
+"14": {
+"r": "B",
+"problema": ""
+},
+"15": {
+"r": "A",
+"problema": ""
+},
+"16": {
+"r": "B",
+"problema": ""
+},
+"17": {
+"r": "A",
+"problema": ""
+},
+"18": {
+"r": "A",
+"problema": ""
+},
+"19": {
+"r": "C",
+"problema": ""
+},
+"20": {
+"r": "D",
+"problema": ""
+},
+"21": {
+"r": "A",
+"problema": "Ajuste menor: o filtro só com o ARN pode não casar quando o invasor chama GetSecretValue pelo nome do segredo, pois requestParameters.secretId traz o identificador enviado na chamada (inferência do comportamento; não achei exemplo com nome na documentação). Correção sugerida: 'com o ARN ou o nome do segredo falso' na opção A. A continua a única defensável. Ref.: https://docs.aws.amazon.com/secretsmanager/latest/userguide/monitoring_cloudwatch_deleted-secrets.html"
+},
+"22": {
+"r": "C",
+"problema": ""
+},
+"23": {
+"r": "B",
+"problema": ""
+},
+"24": {
+"r": "C",
+"problema": ""
+},
+"25": {
+"r": "D",
+"problema": ""
+},
+"26": {
+"r": "A",
+"problema": ""
+},
+"27": {
+"r": "BC",
+"problema": ""
+},
+"28": {
+"r": "A",
+"problema": ""
+},
+"29": {
+"r": "D",
+"problema": ""
+},
+"30": {
+"r": "A",
+"problema": "Enunciado impreciso: a centralização só copia eventos que chegam depois da criação da regra; o histórico dos grupos atuais não é centralizado. Correção: 'quer uma cópia dos novos eventos de todos os grupos, atuais e futuros'. A continua a melhor. Fonte: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_Centralization.html"
+},
+"31": {
+"r": "AD",
+"problema": ""
+},
+"32": {
+"r": "BD",
+"problema": ""
+},
+"33": {
+"r": "B",
+"problema": ""
+},
+"34": {
+"r": "D",
+"problema": ""
+},
+"35": {
+"r": "D",
+"problema": ""
+},
+"36": {
+"r": "C",
+"problema": ""
+},
+"37": {
+"r": "B",
+"problema": ""
+},
+"38": {
+"r": "C",
+"problema": ""
+},
+"39": {
+"r": "A",
+"problema": ""
+},
+"40": {
+"r": "C",
+"problema": ""
+},
+"41": {
+"r": "B",
+"problema": ""
+},
+"42": {
+"r": "D",
+"problema": ""
+},
+"43": {
+"r": "D",
+"problema": ""
+},
+"44": {
+"r": "BE",
+"problema": ""
+},
+"45": {
+"r": "A",
+"problema": ""
+},
+"46": {
+"r": "D",
+"problema": ""
+},
+"47": {
+"r": "A",
+"problema": ""
+},
+"48": {
+"r": "A",
+"problema": ""
+},
+"49": {
+"r": "A",
+"problema": ""
+},
+"50": {
+"r": "B",
+"problema": ""
+},
+"51": {
+"r": "A",
+"problema": ""
+},
+"52": {
+"r": "B",
+"problema": ""
+},
+"53": {
+"r": "A",
+"problema": ""
+},
+"54": {
+"r": "D",
+"problema": ""
+},
+"55": {
+"r": "D",
+"problema": ""
+},
+"56": {
+"r": "C",
+"problema": ""
+},
+"57": {
+"r": "AE",
+"problema": ""
+},
+"58": {
+"r": "A",
+"problema": ""
+},
+"59": {
+"r": "D",
+"problema": ""
+},
+"60": {
+"r": "A",
+"problema": ""
+},
+"61": {
+"r": "B",
+"problema": ""
+},
+"62": {
+"r": "B",
+"problema": ""
+},
+"63": {
+"r": "D",
+"problema": ""
+},
+"64": {
+"r": "B",
+"problema": ""
+},
+"65": {
+"r": "A",
+"problema": ""
+},
+"66": {
+"r": "C",
+"problema": ""
+},
+"67": {
+"r": "C",
+"problema": ""
+},
+"68": {
+"r": "C",
+"problema": ""
+},
+"69": {
+"r": "D",
+"problema": ""
+},
+"70": {
+"r": "BC",
+"problema": ""
+},
+"71": {
+"r": "A",
+"problema": ""
+},
+"72": {
+"r": "B",
+"problema": ""
+},
+"73": {
+"r": "D",
+"problema": ""
+},
+"74": {
+"r": "C",
+"problema": ""
+},
+"75": {
+"r": "B",
+"problema": ""
+},
+"76": {
+"r": "C",
+"problema": ""
+},
+"77": {
+"r": "D",
+"problema": ""
+},
+"78": {
+"r": "B",
+"problema": ""
+},
+"79": {
+"r": "A",
+"problema": ""
+},
+"80": {
+"r": "A",
+"problema": ""
+},
+"81": {
+"r": "BC",
+"problema": ""
+},
+"82": {
+"r": "A",
+"problema": ""
+},
+"83": {
+"r": "D",
+"problema": ""
+},
+"84": {
+"r": "BD",
+"problema": ""
+},
+"85": {
+"r": "A",
+"problema": ""
+},
+"86": {
+"r": "B",
+"problema": ""
+},
+"87": {
+"r": "C",
+"problema": ""
+},
+"88": {
+"r": "C",
+"problema": ""
+},
+"89": {
+"r": "D",
+"problema": ""
+},
+"90": {
+"r": "C",
+"problema": ""
+},
+"91": {
+"r": "A",
+"problema": ""
+},
+"92": {
+"r": "A",
+"problema": ""
+},
+"93": {
+"r": "B",
+"problema": ""
+},
+"94": {
+"r": "C",
+"problema": ""
+},
+"95": {
+"r": "A",
+"problema": ""
+},
+"96": {
+"r": "C",
+"problema": ""
+},
+"97": {
+"r": "C",
+"problema": ""
+},
+"98": {
+"r": "B",
+"problema": ""
+},
+"99": {
+"r": "C",
+"problema": ""
+},
+"100": {
+"r": "B",
+"problema": ""
+},
+"101": {
+"r": "A",
+"problema": ""
+},
+"102": {
+"r": "D",
+"problema": ""
+},
+"103": {
+"r": "B",
+"problema": ""
+},
+"104": {
+"r": "D",
+"problema": ""
+},
+"105": {
+"r": "C",
+"problema": ""
+},
+"106": {
+"r": "C",
+"problema": ""
+},
+"107": {
+"r": "AB",
+"problema": ""
+},
+"108": {
+"r": "A",
+"problema": ""
+},
+"109": {
+"r": "D",
+"problema": ""
+},
+"110": {
+"r": "C",
+"problema": ""
+},
+"111": {
+"r": "AB",
+"problema": ""
+},
+"112": {
+"r": "A",
+"problema": "Ajuste menor: 'Verify all data' não é aceito em tarefas do DataSync no modo Enhanced. Correção: dizer no enunciado que a tarefa usa o modo Basic. Gabarito A mantido. Fonte: https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html"
+},
+"113": {
+"r": "A",
+"problema": ""
+},
+"114": {
+"r": "A",
+"problema": ""
+},
+"115": {
+"r": "A",
+"problema": ""
+},
+"116": {
+"r": "B",
+"problema": ""
+},
+"117": {
+"r": "C",
+"problema": "Ajuste menor: hoje o S3 também troca SSE-S3 por SSE-KMS sem recopiar os dados (UpdateObjectEncryption, inclusive em lote pelo Batch Operations), o que torna a cópia um caminho não ideal. Correção: na opção C, usar 'que atualize a criptografia dos objetos para SSE-KMS a partir de um inventário', ou citar a alternativa na explicação. Gabarito C mantido. Fonte: https://docs.aws.amazon.com/AmazonS3/latest/userguide/update-sse-encryption.html"
+},
+"118": {
+"r": "D",
+"problema": ""
+},
+"119": {
+"r": "D",
+"problema": ""
+},
+"120": {
+"r": "C",
+"problema": ""
+},
+"121": {
+"r": "A",
+"problema": ""
+},
+"122": {
+"r": "C",
+"problema": ""
+},
+"123": {
+"r": "BC",
+"problema": ""
+},
+"124": {
+"r": "C",
+"problema": ""
+},
+"125": {
+"r": "B",
+"problema": ""
+},
+"126": {
+"r": "A",
+"problema": ""
+},
+"127": {
+"r": "BE",
+"problema": ""
+},
+"128": {
+"r": "C",
+"problema": ""
+},
+"129": {
+"r": "C",
+"problema": ""
+},
+"130": {
+"r": "B",
+"problema": ""
+},
+"131": {
+"r": "B",
+"problema": ""
+},
+"132": {
+"r": "D",
+"problema": ""
+},
+"133": {
+"r": "BD",
+"problema": ""
+},
+"134": {
+"r": "D",
+"problema": ""
+},
+"135": {
+"r": "AB",
+"problema": ""
+},
+"136": {
+"r": "C",
+"problema": ""
+},
+"137": {
+"r": "C",
+"problema": ""
+},
+"138": {
+"r": "C",
+"problema": ""
+},
+"139": {
+"r": "C",
+"problema": ""
+},
+"140": {
+"r": "B",
+"problema": ""
+},
+"141": {
+"r": "C",
+"problema": ""
+},
+"142": {
+"r": "AB",
+"problema": ""
+},
+"143": {
+"r": "A",
+"problema": ""
+},
+"144": {
+"r": "C",
+"problema": "Cenário incompleto: não é possível remover a última SCP de uma OU; toda raiz, OU e conta precisa ter ao menos uma SCP anexada. Só remover a FullAWSAccess da OU seria recusado. Correção: 'e, na OU acima, trocou a FullAWSAccess por uma SCP só com Deny'. Gabarito C mantido. Fonte: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_policies_detach.html"
+},
+"145": {
+"r": "B",
+"problema": ""
+},
+"146": {
+"r": "A",
+"problema": ""
+},
+"147": {
+"r": "B",
+"problema": ""
+},
+"148": {
+"r": "C",
+"problema": ""
+},
+"149": {
+"r": "C",
+"problema": ""
+},
+"150": {
+"r": "A",
+"problema": ""
+},
+"151": {
+"r": "C",
+"problema": ""
+},
+"152": {
+"r": "A",
+"problema": ""
+},
+"153": {
+"r": "C",
+"problema": ""
+},
+"154": {
+"r": "A",
+"problema": ""
+},
+"155": {
+"r": "A",
+"problema": ""
+},
+"156": {
+"r": "B",
+"problema": ""
+},
+"157": {
+"r": "D",
+"problema": ""
+},
+"158": {
+"r": "D",
+"problema": ""
+},
+"159": {
+"r": "B",
+"problema": ""
+},
+"160": {
+"r": "C",
+"problema": ""
+},
+"161": {
+"r": "AD",
+"problema": ""
+},
+"162": {
+"r": "A",
+"problema": ""
+},
+"163": {
+"r": "D",
+"problema": ""
+},
+"164": {
+"r": "A",
+"problema": ""
+},
+"165": {
+"r": "C",
+"problema": ""
+},
+"166": {
+"r": "A",
+"problema": ""
+},
+"167": {
+"r": "A",
+"problema": ""
+},
+"168": {
+"r": "B",
+"problema": ""
+},
+"169": {
+"r": "A",
+"problema": ""
+},
+"170": {
+"r": "A",
+"problema": ""
+},
+"171": {
+"r": "D",
+"problema": ""
+},
+"172": {
+"r": "B",
+"problema": ""
+},
+"173": {
+"r": "B",
+"problema": ""
+},
+"174": {
+"r": "CD",
+"problema": ""
+},
+"175": {
+"r": "D",
+"problema": ""
+},
+"176": {
+"r": "BD",
+"problema": ""
+},
+"177": {
+"r": "A",
+"problema": ""
+},
+"178": {
+"r": "A",
+"problema": ""
+},
+"179": {
+"r": "DE",
+"problema": ""
+},
+"180": {
+"r": "B",
+"problema": ""
+},
+"181": {
+"r": "C",
+"problema": ""
+},
+"182": {
+"r": "B",
+"problema": ""
+},
+"183": {
+"r": "D",
+"problema": ""
+},
+"184": {
+"r": "D",
+"problema": ""
+},
+"185": {
+"r": "B",
+"problema": ""
+},
+"186": {
+"r": "B",
+"problema": ""
+},
+"187": {
+"r": "D",
+"problema": ""
+},
+"188": {
+"r": "A",
+"problema": ""
+},
+"189": {
+"r": "D",
+"problema": ""
+},
+"190": {
+"r": "B",
+"problema": ""
+},
+"191": {
+"r": "C",
+"problema": "Quase duplicata da questão 10 (agregação entre Regiões do Security Hub CSPM, com findings e pontuações em uma só tela). Gabarito C correto; sugiro trocar o foco de uma delas."
+},
+"192": {
+"r": "D",
+"problema": "Quase duplicata da questão 12 (regra de automação do Security Hub CSPM para suprimir findings de um grupo de contas). Gabarito D correto; sugiro trocar o foco de uma delas."
+},
+"193": {
+"r": "A",
+"problema": ""
+},
+"194": {
+"r": "C",
+"problema": ""
+},
+"195": {
+"r": "D",
+"problema": ""
+},
+"196": {
+"r": "C",
+"problema": ""
+},
+"197": {
+"r": "D",
+"problema": ""
+},
+"198": {
+"r": "C",
+"problema": ""
+},
+"199": {
+"r": "C",
+"problema": ""
+},
+"200": {
+"r": "D",
+"problema": ""
+}
+}

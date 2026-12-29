@@ -1,0 +1,206 @@
+[
+{"dominio":1,"enunciado":"Uma empresa adquiriu outra cuja floresta do Active Directory não tem confiança nem conectividade de rede com a dela. Os usuários das duas devem ser sincronizados com o mesmo locatário, e a matriz já usa o Microsoft Entra Connect Sync. Qual solução tem menor esforço?","nCorretas":1,"alternativas":[
+["Instalar agentes do Microsoft Entra Cloud Sync na floresta adquirida","O Cloud Sync aceita florestas desconectadas e pode conviver com o Connect Sync se os objetos forem distintos."],
+["Instalar um segundo Microsoft Entra Connect Sync ativo na floresta adquirida","Dois servidores Connect Sync ativos no mesmo locatário não têm suporte."],
+["Adicionar a floresta adquirida ao Microsoft Entra Connect Sync da matriz","O servidor precisa alcançar todas as florestas, e não há conectividade."],
+["Criar uma relação de confiança e migrar os usuários para a floresta da matriz","Exige rede entre os ambientes e uma migração completa, com muito mais esforço."]],
+"resolver":"Não há rede entre as florestas. Um agente leve em cada ambiente, com orquestração na nuvem, dispensa essa conectividade.",
+"executar":["Em Entra ID > Entra Connect > Cloud sync, baixe o agente de provisionamento.","Instale-o em um servidor ingressado no domínio adquirido, com credenciais de administrador do domínio.","Crie uma configuração do AD para o Microsoft Entra ID.","Use Provision on demand com um usuário e depois ative a configuração."]},
+
+{"dominio":1,"enunciado":"Você avalia trocar o Microsoft Entra Connect Sync pelo Microsoft Entra Cloud Sync. Quais características do ambiente ainda exigem permanecer no Connect Sync? Escolha duas.","nCorretas":2,"alternativas":[
+["Atributos de um mesmo usuário reunidos de vários domínios","O Cloud Sync não mescla atributos de origens diferentes do Active Directory."],
+["Um grupo sincronizado com 120 mil membros","O Cloud Sync aceita grupos de até 50 mil membros, e o Connect Sync chega a 250 mil."],
+["Uso de sincronização de hash de senha","Os dois produtos oferecem esse recurso."],
+["Escopo definido por unidades organizacionais","A filtragem por OU existe nas duas soluções."],
+["Write-back de senha no autoatendimento","O write-back de senha é aceito nas duas soluções."]],
+"resolver":"Procure o que o Cloud Sync ainda não faz ou limita. Hash de senha, filtro por OU e write-back já têm paridade.",
+"executar":["Meça os grupos grandes: `(Get-ADGroup -Identity NOME_DO_GRUPO -Properties member).member.Count`.","Abra o Synchronization Rules Editor e liste as regras personalizadas.","Compare com a tabela do guia de decisão do Cloud Sync na documentação.","Registre os bloqueios antes de planejar a migração."]},
+
+{"dominio":1,"enunciado":"O Microsoft Entra Cloud Sync roda com um único agente de provisionamento. Uma manutenção nesse servidor interrompeu a sincronização. Como obter alta disponibilidade seguindo a recomendação da Microsoft?","nCorretas":1,"alternativas":[
+["Manter três agentes ativos em servidores diferentes","Vários agentes ficam ativos ao mesmo tempo, com failover automático sem mudar a configuração."],
+["Manter um segundo agente em modo de preparo (staging)","O modo de preparo é do Connect Sync; no Cloud Sync, todos os agentes ficam ativos."],
+["Manter o agente em um cluster de failover do Windows","O cluster é desnecessário, pois o próprio serviço distribui o trabalho entre agentes."],
+["Manter três configurações idênticas para o mesmo domínio","A disponibilidade vem dos agentes, e não da repetição de configurações."]],
+"resolver":"A falha foi de um agente único. No Cloud Sync, a redundância é obtida com mais agentes, sem servidor passivo.",
+"executar":["Baixe o agente em Entra ID > Entra Connect > Cloud sync > Agents.","Instale-o em mais dois servidores ingressados no domínio.","Verifique se os três aparecem como Active no portal.","Pare o serviço de um deles e confirme que a sincronização continua."]},
+
+{"dominio":1,"enunciado":"Após uma reorganização planejada, 1.200 contas de projetos encerrados foram excluídas do Active Directory. A exportação do Microsoft Entra Connect Sync parou com `stopped-deletion-threshold-exceeded`. As exclusões foram conferidas e estão corretas. O que fazer?","nCorretas":1,"alternativas":[
+["Desativar temporariamente a proteção contra exclusões, exportar e reativá-la em seguida","O limite padrão é de 500 exclusões; a pausa controlada libera esta exportação sem perder a proteção futura."],
+["Desativar em definitivo a proteção contra exclusões, para que o erro não volte a ocorrer","O próximo erro de escopo poderia apagar contas em massa sem nenhum freio."],
+["Executar um ciclo de sincronização inicial, para que as exclusões sejam recalculadas","As mesmas 1.200 exclusões seriam calculadas, e a exportação pararia de novo."],
+["Reinstalar o Microsoft Entra Connect com as configurações expressas e o mesmo banco","Não é uma falha da instalação, e o limite continuaria o mesmo."]],
+"resolver":"A proteção funcionou como previsto, e as exclusões são legítimas. Basta liberar esta exportação e restaurar o limite.",
+"executar":["No Synchronization Service Manager, revise Search Connector Space com escopo Pending Export e a opção Delete.","Execute `Disable-ADSyncExportDeletionThreshold -AADUserName UPN_DO_ADMIN`.","Rode o perfil Export no conector do Microsoft Entra ID.","Reative: `Enable-ADSyncExportDeletionThreshold -DeletionThreshold 500 -AADUserName UPN_DO_ADMIN`."]},
+
+{"dominio":1,"enunciado":"Uma configuração do Microsoft Entra Cloud Sync exibe Delete threshold exceeded e parou de sincronizar. A investigação mostrou que uma OU foi retirada do escopo por engano. O que fazer?","nCorretas":1,"alternativas":[
+["Devolver a OU ao escopo e reiniciar a sincronização, sem usar Allow deletes","Com o escopo corrigido, os objetos deixam de ser candidatos à exclusão."],
+["Usar Allow deletes e depois devolver a OU ao escopo da configuração","As contas seriam excluídas na nuvem antes da correção."],
+["Aumentar o limite de exclusões acidentais e aguardar o próximo ciclo","Com um limite maior, as exclusões indevidas seriam efetivadas."],
+["Reinstalar o agente de provisionamento em outro servidor do domínio","O agente está funcionando; o problema está no escopo configurado."]],
+"resolver":"O bloqueio evitou um acidente. A saída é corrigir a causa, e não autorizar as exclusões.",
+"executar":["Abra Entra ID > Entra Connect > Cloud sync e selecione a configuração.","Clique em Delete threshold exceeded e revise os objetos.","Em Scoping filters, inclua de novo a OU.","Reinicie a sincronização e confira os Provisioning logs."]},
+
+{"dominio":1,"enunciado":"Você precisa testar novas regras de sincronização em outro servidor Microsoft Entra Connect sem afetar o locatário, e ter um substituto se o servidor atual falhar. Como configurar o segundo servidor?","nCorretas":1,"alternativas":[
+["Em modo de preparo (staging), que importa e sincroniza, mas não exporta","Permite revisar as alterações pendentes e pode ser promovido a ativo."],
+["Em modo ativo, com um escopo de OUs diferente do primeiro servidor","Dois servidores ativos no mesmo locatário não têm suporte, mesmo com escopos separados."],
+["Em modo ativo, com o agendador desligado por `SyncCycleEnabled`","O servidor não calcularia as alterações, e uma execução manual exportaria dados ao locatário."],
+["Em modo de preparo (staging), que exporta apenas as senhas alteradas","Nesse modo, nem a sincronização de senhas nem o write-back funcionam."]],
+"resolver":"É preciso ver o resultado das regras sem gravá-lo na nuvem. Esse servidor calcula tudo e só exporta depois de promovido.",
+"executar":["Instale o Microsoft Entra Connect no segundo servidor e marque Enable staging mode.","Aplique as novas regras e rode `Start-ADSyncSyncCycle -PolicyType Initial`.","Exporte o que está pendente: `csexport \"NOME_DO_CONECTOR\" %temp%\\export.xml /f:x`.","Analise com `CSExportAnalyzer %temp%\\export.xml > %temp%\\export.csv`.","Para trocar, coloque antes o servidor ativo em modo de preparo."]},
+
+{"dominio":1,"enunciado":"Um administrador criou no Microsoft Entra Connect Sync uma regra que altera a origem do atributo `department`. Usuários que não sofreram mudanças no Active Directory continuam com o valor antigo na nuvem depois de vários ciclos. Qual comando aplicar?","nCorretas":1,"alternativas":[
+["`Start-ADSyncSyncCycle -PolicyType Initial`","Executa a importação e a sincronização completas, que reavaliam todos os objetos com a regra nova."],
+["`Start-ADSyncSyncCycle -PolicyType Delta`","Processa só o que mudou desde o último ciclo, o que não inclui esses usuários."],
+["`Set-ADSyncScheduler -SyncCycleEnabled $false`","Desliga o agendador e interrompe a sincronização."],
+["`Set-ADSyncScheduler -CustomizedSyncCycleInterval 01:00:00`","Muda a frequência dos ciclos, que continuariam sendo incrementais."]],
+"resolver":"Os objetos não mudaram; o que mudou foi a regra. Só um ciclo completo reprocessa objetos sem alteração.",
+"executar":["Verifique o agendador com `Get-ADSyncScheduler`.","Teste a regra em um usuário usando Preview no Synchronization Service Manager.","Execute `Start-ADSyncSyncCycle -PolicyType Initial`.","Confira o atributo com `Get-MgUser -UserId UPN -Property Department`."]},
+
+{"dominio":1,"enunciado":"Com a sincronização de hash de senha, usuários que só trabalham na nuvem seguem entrando com senhas já vencidas no Active Directory. A auditoria exige que eles também cumpram a política de expiração do Microsoft Entra. O que ativar?","nCorretas":1,"alternativas":[
+["O recurso `CloudPasswordPolicyForPasswordSyncedUsersEnabled`","Sem ele, cada sincronização marca a conta com `DisablePasswordExpiration`, e a senha nunca vence na nuvem."],
+["O recurso `BlockSoftMatchEnabled` da sincronização local","Impede a correspondência por endereço de e-mail e não trata de senhas."],
+["O write-back de senha no Microsoft Entra Connect","Leva ao Active Directory as senhas trocadas na nuvem, mas não faz a senha vencer lá."],
+["O limite de bloqueio inteligente do locatário","Protege contra tentativas repetidas e não tem relação com a validade da senha."]],
+"resolver":"Por padrão, contas com hash sincronizado têm a senha sem vencimento na nuvem. Um recurso específico da sincronização muda isso.",
+"executar":["Conecte-se: `Connect-MgGraph -Scopes \"OnPremDirectorySynchronization.ReadWrite.All\"`.","Leia o objeto: `$s = Get-MgDirectoryOnPremiseSynchronization`.","Defina `$s.Features.CloudPasswordPolicyForPasswordSyncedUsersEnabled = $true`.","Grave: `Update-MgDirectoryOnPremiseSynchronization -OnPremisesDirectorySynchronizationId $s.Id -Features $s.Features`.","Observe que cada usuário só é afetado depois da próxima troca de senha."]},
+
+{"dominio":1,"enunciado":"Um hospital exige que o horário de logon e o bloqueio de conta do Active Directory sejam aplicados no momento de cada entrada na nuvem. Ele não quer manter servidores de federação. Qual método de autenticação escolher?","nCorretas":1,"alternativas":[
+["Autenticação de passagem","Valida a senha no controlador de domínio a cada entrada, com as regras locais da conta."],
+["Sincronização de hash de senha","Valida na nuvem, sem aplicar horário de logon nem bloqueio local na hora."],
+["Federação com o AD FS","Aplicaria as regras locais, mas exige os servidores que o hospital não quer."],
+["Autenticação só na nuvem","Contas sem vínculo com o Active Directory não seguem as regras dele."]],
+"resolver":"São dois filtros: aplicar regras locais na hora da entrada e não ter federação. Só um método passa nos dois.",
+"executar":["No Microsoft Entra Connect, abra Change user sign-in.","Selecione Pass-through authentication e conclua o assistente.","Instale agentes adicionais em outros servidores.","Teste a entrada com um usuário fora do horário permitido."]},
+
+{"dominio":1,"enunciado":"A sincronização de hash de senha foi ativada, mas nenhuma senha chega ao Microsoft Entra ID. A conta do conector do AD DS foi criada manualmente. Quais permissões ela precisa ter no domínio? Escolha duas.","nCorretas":2,"alternativas":[
+["Replicating Directory Changes","Permite que a conta solicite alterações pelo protocolo de replicação do diretório."],
+["Replicating Directory Changes All","Completa a anterior e dá acesso aos dados secretos, como os hashes de senha."],
+["Reset Password nos objetos de usuário","É usada no write-back de senha, no sentido contrário."],
+["Write em `ms-DS-ConsistencyGuid`","Serve à âncora de origem e não permite ler hashes."],
+["Associação ao grupo Domain Admins","Funcionaria, mas é um privilégio excessivo e desnecessário."]],
+"resolver":"O agente lê os hashes como se fosse outro controlador de domínio. Por isso, as permissões necessárias são as de replicação.",
+"executar":["Descubra a conta do conector em Synchronization Service Manager > Connectors.","Importe o módulo `AdSyncConfig.psm1`, da pasta do Microsoft Entra Connect.","Execute `Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountName CONTA -ADConnectorAccountDomain DOMINIO`.","Rode a solução de problemas do assistente e escolha a opção de hash de senha."]},
+
+{"dominio":1,"enunciado":"Uma empresa sincroniza usuários só com o Microsoft Entra Cloud Sync e quer o ingresso híbrido dos computadores do domínio. O SCP da floresta já aponta para o locatário e os agentes estão atualizados, mas nenhum computador aparece no Microsoft Entra ID. O que falta?","nCorretas":1,"alternativas":[
+["Ativar a sincronização de dispositivos na configuração do Cloud Sync","O recurso vem desativado; sem ele, os objetos de computador não são enviados à nuvem."],
+["Substituir o Cloud Sync pelo Connect Sync, o único que envia computadores","O Cloud Sync também sincroniza dispositivos para o ingresso híbrido."],
+["Ativar o write-back de dispositivos na configuração do Cloud Sync","O write-back leva objetos da nuvem para o ambiente local, no sentido contrário, e não existe no Cloud Sync."],
+["Pedir a cada usuário que registre o computador em Acessar trabalho ou escola","Isso criaria um registro de dispositivo pessoal, e não o ingresso híbrido."]],
+"resolver":"O SCP e os agentes já estão corretos, então falta o objeto do computador na nuvem. No Cloud Sync, esse envio é uma opção à parte.",
+"executar":["Confirme que o agente é da versão 1.1.1107 ou posterior.","Abra Entra ID > Entra Connect > Cloud sync e selecione a configuração do AD para o Microsoft Entra ID.","Ative a sincronização de dispositivos e confira se a OU dos computadores está no escopo.","Provisione um computador sob demanda.","No computador, verifique com `dsregcmd /status`."]},
+
+{"dominio":1,"enunciado":"A autenticação de passagem roda em produção com um único agente, no próprio servidor do Microsoft Entra Connect. Quando ele reinicia, ninguém entra na nuvem. A sincronização de hash já está ativa, mas não assumiu as entradas. O que explica isso e como evitar?","nCorretas":1,"alternativas":[
+["Não há failover automático para o hash; instale agentes em outros servidores, somando ao menos três","A troca de método é manual, e a disponibilidade vem de vários agentes."],
+["O failover para o hash leva 24 horas; reduza esse prazo nas opções do Microsoft Entra Connect","Não existe esse prazo nem essa opção: a troca depende do administrador."],
+["O failover só funciona com o AD FS; instale um servidor de federação como método de reserva","A federação é outro método de entrada e não serve de reserva automática."],
+["O agente precisa de portas de entrada abertas; publique o servidor na internet com um proxy","O agente usa apenas conexões de saída, e a falha foi a reinicialização."]],
+"resolver":"O hash ativado é um plano de contingência, mas não assume sozinho. O ponto único de falha é o agente.",
+"executar":["Baixe o agente em Entra ID > Entra Connect > Connect Sync > Pass-through authentication.","Instale-o em mais dois servidores do domínio, perto dos controladores.","Confirme os três como Active.","Documente a troca manual para o hash de senha em caso de desastre."]},
+
+{"dominio":1,"enunciado":"O SSO contínuo (Seamless SSO) foi ativado no Microsoft Entra Connect para computadores do domínio sem ingresso híbrido. Os usuários ainda precisam digitar a senha no navegador. Quais ajustes de Política de Grupo são necessários? Escolha duas.","nCorretas":2,"alternativas":[
+["Incluir `https://autologon.microsoftazuread-sso.com` na zona da intranet","O navegador só envia tíquetes Kerberos a sites tratados como intranet."],
+["Permitir atualizações da barra de status por script na zona da intranet","É a segunda configuração exigida pela documentação para essa zona."],
+["Incluir `https://login.microsoftonline.com` na zona de sites restritos","Restringiria a página de entrada e poderia quebrar a autenticação."],
+["Habilitar a delegação Kerberos irrestrita na conta `AZUREADSSOACC`","A recomendação é manter a delegação desativada nessa conta."],
+["Distribuir um certificado de cliente emitido pela autoridade interna","O recurso usa Kerberos, e não certificados."]],
+"resolver":"O recurso depende de o navegador entregar um tíquete Kerberos ao endereço de logon automático. As duas políticas da zona da intranet permitem isso.",
+"executar":["Edite uma GPO e abra User Configuration > Policies > Administrative Templates > Windows Components > Internet Explorer > Internet Control Panel > Security Page.","Em Site to Zone Assignment List, inclua o endereço com valor 1.","Em Intranet Zone, ative Allow updates to status bar via script.","Rode `gpupdate /force` e teste em `https://myapps.microsoft.com/DOMINIO`.","Use `klist` para verificar o tíquete."]},
+
+{"dominio":1,"enunciado":"Uma auditoria identificou que a chave Kerberos da conta `AZUREADSSOACC` não é trocada há dois anos. Como renová-la seguindo a recomendação da Microsoft?","nCorretas":1,"alternativas":[
+["Executar `Update-AzureADSSOForest` uma vez por floresta, ao menos a cada 30 dias","O cmdlet troca a chave no Active Directory e no Microsoft Entra ID ao mesmo tempo."],
+["Executar `Update-AzureADSSOForest` duas vezes seguidas por floresta, a cada 30 dias","Repetir o comando interrompe o recurso até os tíquetes dos usuários vencerem."],
+["Executar `Reset-ComputerMachinePassword` no servidor do Microsoft Entra Connect","Troca a senha da conta do próprio servidor, e não a da conta do SSO."],
+["Excluir a conta `AZUREADSSOACC` e aguardar que a sincronização crie outra","A conta não é recriada pela sincronização, e o SSO deixaria de funcionar."]],
+"resolver":"A chave existe em dois lugares e deve mudar junto neles. O cuidado é não repetir o comando na mesma floresta.",
+"executar":["No servidor do Microsoft Entra Connect, abra a pasta `Microsoft Azure Active Directory Connect` e importe `AzureADSSO.psd1`.","Execute `New-AzureADSSOAuthenticationContext` e entre como Hybrid Identity Administrator.","Defina `$creds = Get-Credential` com um administrador do domínio.","Execute `Update-AzureADSSOForest -OnPremCredentials $creds`.","Agende a próxima troca."]},
+
+{"dominio":1,"enunciado":"Uma empresa com domínio federado no AD FS quer testar a sincronização de hash de senha com 150 usuários antes de migrar todos. O domínio deve continuar federado durante o teste. O que usar?","nCorretas":1,"alternativas":[
+["A distribuição em etapas (staged rollout), com um grupo de segurança","Os membros do grupo passam à autenticação na nuvem, e os demais seguem no AD FS."],
+["A conversão do domínio para gerenciado, com retorno após o teste","Afetaria todos os usuários do domínio de uma vez."],
+["O modo de preparo do Microsoft Entra Connect, em outro servidor","Testa regras de sincronização e não muda o método de entrada dos usuários."],
+["Uma política de Acesso Condicional, voltada aos 150 usuários","Aplica exigências à entrada, mas não escolhe onde a senha é validada."]],
+"resolver":"O teste precisa valer por usuário, e não por domínio. Só a distribuição em etapas separa os dois sem mexer na federação.",
+"executar":["Ative a sincronização de hash de senha e aguarde a carga inicial.","Abra Entra ID > Entra Connect > Connect Sync > Enable staged rollout for managed user sign-in.","Ligue Password Hash Sync e adicione o grupo.","Verifique nos logs de entrada que a autenticação ocorreu na nuvem."]},
+
+{"dominio":1,"enunciado":"Ao planejar os grupos para a distribuição em etapas (staged rollout) da autenticação na nuvem, quais condições devem ser respeitadas? Escolha duas.","nCorretas":2,"alternativas":[
+["Os grupos não podem ser dinâmicos","Grupos dinâmicos não são aceitos nesse recurso."],
+["Cada recurso aceita no máximo 10 grupos","O limite vale separadamente para hash de senha, passagem e SSO contínuo."],
+["Os grupos precisam ser atribuíveis a funções","Grupos de segurança comuns são suficientes."],
+["Os membros devem vir de grupos aninhados","Grupos aninhados não são aceitos; os usuários devem ser membros diretos."],
+["Cada grupo pode ter no máximo 200 usuários","O limite de 200 é só na inclusão inicial do grupo; depois, é possível adicionar mais."]],
+"resolver":"Separe o limite da primeira inclusão do limite permanente. As restrições que ficam são sobre o tipo e a quantidade de grupos.",
+"executar":["Crie um grupo de segurança com associação atribuída e até 200 usuários.","Adicione-o em Enable staged rollout for managed user sign-in.","Depois da inclusão, acrescente mais usuários diretamente ao grupo.","Acompanhe a mudança nos logs de auditoria."]},
+
+{"dominio":1,"enunciado":"O piloto terminou, e todos os usuários já entram com hash de senha pela distribuição em etapas. O AD FS não foi configurado pelo Microsoft Entra Connect. Qual passo conclui a troca do método de entrada do domínio?","nCorretas":1,"alternativas":[
+["Executar `Update-MgDomain -DomainId DOMINIO -AuthenticationType \"Managed\"`","Converte o domínio de federado para gerenciado, o que encerra a dependência do AD FS na entrada."],
+["Executar `Update-MgDomain -DomainId DOMINIO -IsDefault`","Só torna o domínio o padrão para novos usuários."],
+["Desligar os servidores AD FS e manter a distribuição em etapas ativa","O domínio seguiria federado, e a distribuição em etapas não é uma configuração permanente."],
+["Remover o domínio do locatário e adicioná-lo novamente sem federação","É desnecessário e afetaria todas as contas que usam o domínio."]],
+"resolver":"A distribuição em etapas é temporária. O domínio continua federado até ser convertido.",
+"executar":["Salve a configuração atual: `Get-MgDomainFederationConfiguration -DomainId DOMINIO | Format-List *`.","Reserve uma janela de manutenção, pois a conversão pode levar até 60 minutos.","Execute o `Update-MgDomain` com o tipo `Managed`.","Confirme com `Get-MgDomain -DomainId DOMINIO`.","Desative a distribuição em etapas."]},
+
+{"dominio":1,"enunciado":"Antes de desativar o AD FS, você precisa saber quais aplicativos de terceira parte confiável ainda recebem entradas e se podem ser levados para o Microsoft Entra ID, com ajuda na configuração. Qual recurso usar?","nCorretas":1,"alternativas":[
+["O assistente de migração de aplicativos do AD FS, em Usage & insights","Ele avalia os aplicativos com entradas recentes, indica se estão prontos e guia a configuração."],
+["O relatório de IP suspeito do AD FS, no Microsoft Entra Connect Health","Mostra endereços com muitas falhas de entrada, e não a prontidão de aplicativos."],
+["O cmdlet `Get-AdfsRelyingPartyTrust`, executado no servidor primário","Lista os aplicativos, mas sem dados de uso nem avaliação de compatibilidade."],
+["O painel de descoberta do Microsoft Defender for Cloud Apps","Descobre aplicativos de nuvem pelo tráfego de rede e não lê as regras do AD FS."]],
+"resolver":"São três necessidades: uso real, prontidão e apoio à configuração. Só o assistente reúne as três.",
+"executar":["Confirme que os agentes do Connect Health para AD FS estão instalados.","Abra Entra ID > Monitoring & health > Usage & insights > AD FS application migration.","Filtre por Ready to migrate.","Selecione Begin migration em um aplicativo e revise as declarações.","Verifique também aplicativos sem entradas nos últimos 30 dias, que não aparecem na lista."]},
+
+{"dominio":1,"enunciado":"Você vai monitorar com o Microsoft Entra Connect Health uma infraestrutura com AD FS, Proxy de Aplicativo Web e controladores de domínio. Só deve ser monitorada a parte de federação. Em quais servidores instalar o agente do AD FS? Escolha duas.","nCorretas":2,"alternativas":[
+["Nos servidores do farm do AD FS","O agente coleta alertas, desempenho e dados de uso diretamente nesses servidores."],
+["Nos servidores Proxy de Aplicativo Web","Também fazem parte da federação e precisam do agente para uma visão completa."],
+["Nos controladores de domínio","Usam o agente do AD DS, destinado a outro tipo de monitoramento."],
+["No servidor do Microsoft Entra Connect","O agente de sincronização já vem com ele e não monitora o AD FS."],
+["No servidor de banco de dados do farm","O Connect Health não exige agente no servidor SQL usado pelo AD FS."]],
+"resolver":"O agente precisa estar em cada servidor que se quer observar. A federação inclui os servidores internos e os da borda.",
+"executar":["Confirme a licença Microsoft Entra ID P1 ou P2.","Baixe o agente do AD FS em Entra ID > Entra Connect > Connect Health.","Instale-o em cada servidor e execute `Register-MicrosoftEntraConnectHealthAgent`.","Ative a auditoria do AD FS para obter os dados de uso.","Teste com `Test-MicrosoftEntraConnectHealthConnectivity -Role ADFS`."]},
+
+{"dominio":1,"enunciado":"A equipe de operações deve ver alertas e gráficos do Microsoft Entra Connect Health, sem mudar configurações e sem receber funções administrativas do Microsoft Entra. Como conceder o acesso?","nCorretas":1,"alternativas":[
+["Atribuir a função Reader no controle de acesso (IAM) do próprio Connect Health","O serviço usa o Azure RBAC, e essa função só permite visualizar."],
+["Atribuir a função Contributor no controle de acesso (IAM) do próprio Connect Health","Essa função também permite alterar configurações, como as notificações."],
+["Atribuir a função Hybrid Identity Administrator no escopo do diretório inteiro","É uma função administrativa do Microsoft Entra, e não dá acesso de gestão ao Connect Health."],
+["Atribuir a função Reports Reader no escopo de uma unidade administrativa","Dá acesso a relatórios de uso do Microsoft Entra, e não ao Connect Health."]],
+"resolver":"O Connect Health tem controle de acesso próprio, baseado no Azure RBAC. Dentro dele, escolha a função que só lê.",
+"executar":["Abra o Microsoft Entra Connect Health.","Selecione Role based access control (IAM) para todas as instâncias de serviço.","Escolha Add, a função Reader e o grupo da equipe.","Entre com um membro e confirme que as configurações não podem ser alteradas."]},
+
+{"dominio":1,"enunciado":"O AD FS não bloqueou nenhuma conta, mas há suspeita de um ataque que testa poucas senhas em muitos usuários a partir do mesmo endereço. Os agentes do Microsoft Entra Connect Health já estão instalados. Onde confirmar?","nCorretas":1,"alternativas":[
+["No relatório de IP suspeito (Risky IP) do AD FS","Ele aponta endereços que passam de um limite de falhas, somando vários usuários."],
+["No relatório dos 50 usuários com mais falhas de entrada","Organiza por usuário, e aqui cada um tem poucas falhas."],
+["No gráfico de latência dos perfis de sincronização","Mede o tempo das operações do Connect Sync, sem relação com entradas."],
+["No relatório de erros de sincronização de objetos","Mostra conflitos de atributos durante a exportação para a nuvem."]],
+"resolver":"As falhas estão espalhadas por muitos usuários e concentradas em um endereço. O agrupamento útil é por IP.",
+"executar":["Abra Microsoft Entra Connect Health > AD FS services e selecione o serviço.","Na seção de segurança, abra o relatório Risky IP.","Ajuste os limites e ative a notificação por e-mail.","Bloqueie o endereço no firewall e avalie o bloqueio de extranet do AD FS."]},
+
+{"dominio":1,"enunciado":"Um usuário sincronizado foi recriado no Active Directory, com o mesmo e-mail. A exportação falha com `AttributeValueMustBeUnique`, porque a conta na nuvem ainda guarda a âncora do objeto antigo. A âncora de origem usada é `ms-DS-ConsistencyGuid`. Como religar as duas contas sem perder a da nuvem?","nCorretas":1,"alternativas":[
+["Gravar no `ms-DS-ConsistencyGuid` do novo usuário o valor do ImmutableID da conta na nuvem","As âncoras ficam iguais, e a correspondência exata (hard match) religa os objetos."],
+["Gravar no `objectGUID` do novo usuário o valor do ImmutableID da conta na nuvem","O `objectGUID` é gerado pelo sistema e não pode ser escolhido."],
+["Remover o e-mail do novo usuário e deixar a sincronização criar outra conta na nuvem","Surgiria uma segunda conta, sem os dados e acessos da primeira."],
+["Excluir a conta na nuvem de forma permanente e sincronizar o novo usuário em seguida","Os dados e acessos ligados à conta original seriam perdidos."]],
+"resolver":"O conflito é de âncora: mesmo e-mail e identificador diferente. O valor que pode ser ajustado está no lado local.",
+"executar":["Leia o valor: `(Get-MgUser -UserId UPN -Property OnPremisesImmutableId).OnPremisesImmutableId`.","Converta: `$g = [Convert]::FromBase64String('VALOR')`.","Grave: `Set-ADUser -Identity LOGIN -Replace @{'ms-DS-ConsistencyGuid' = [byte[]]$g}`.","Execute `Start-ADSyncSyncCycle -PolicyType Delta` e confira o erro no Connect Health."]},
+
+{"dominio":1,"enunciado":"A migração terminou, e todas as contas híbridas já estão associadas. A segurança teme que alguém crie no Active Directory um usuário com o e-mail de uma conta só da nuvem e assuma o controle dela na sincronização. Qual configuração impede a associação por e-mail?","nCorretas":1,"alternativas":[
+["Ativar `BlockSoftMatchEnabled` nos recursos de sincronização do locatário","Bloqueia a correspondência por UPN ou e-mail principal com contas que só existem na nuvem."],
+["Ativar a proteção contra exclusões acidentais no Microsoft Entra Connect","Limita exclusões em massa e não impede a tomada de uma conta."],
+["Ativar o modo de preparo no servidor ativo do Microsoft Entra Connect","Pararia toda a exportação, inclusive as alterações legítimas."],
+["Ativar a exigência de MFA para todas as contas que só existem na nuvem","Dificulta a entrada, mas a sincronização ainda poderia assumir o objeto."]],
+"resolver":"Associar pelo e-mail é a chamada correspondência flexível (soft match). Sem novas migrações, o recomendado é deixá-la bloqueada.",
+"executar":["Conecte-se: `Connect-MgGraph -Scopes \"OnPremDirectorySynchronization.ReadWrite.All\"`.","Leia `$s = Get-MgDirectoryOnPremiseSynchronization` e defina `$s.Features.BlockSoftMatchEnabled = $true`.","Grave com `Update-MgDirectoryOnPremiseSynchronization -OnPremisesDirectorySynchronizationId $s.Id -Features $s.Features`.","Avalie também `BlockCloudObjectTakeoverThroughHardMatchEnabled`."]},
+
+{"dominio":1,"enunciado":"O domínio do Active Directory é `empresa.local`, e os usuários têm UPN como `ana@empresa.local`. No locatário, o domínio `empresa.com.br` já foi verificado. O que fazer antes da primeira sincronização para que Ana entre na nuvem como `ana@empresa.com.br`?","nCorretas":1,"alternativas":[
+["Adicionar o sufixo UPN `empresa.com.br` à floresta e atribuí-lo aos usuários","Com um sufixo roteável e verificado, o UPN local é usado na nuvem."],
+["Adicionar e verificar o domínio `empresa.local` no locatário do Microsoft Entra","Um domínio `.local` não existe no DNS público e não pode ser verificado."],
+["Renomear o domínio do Active Directory de `empresa.local` para `empresa.com.br`","É uma mudança arriscada e desnecessária, já que basta um sufixo alternativo."],
+["Definir `empresa.com.br` como domínio primário e sincronizar os usuários sem mudanças","Os usuários receberiam UPN com o domínio `onmicrosoft.com`, e não o desejado."]],
+"resolver":"O sufixo `.local` não é roteável. O Active Directory aceita sufixos UPN adicionais sem que o domínio mude de nome.",
+"executar":["Adicione o sufixo: `Get-ADForest | Set-ADForest -UPNSuffixes @{Add='empresa.com.br'}`.","Altere os usuários: `Set-ADUser -Identity ana -UserPrincipalName ana@empresa.com.br`.","Execute o IdFix para achar outros problemas nos atributos.","Sincronize um grupo piloto e confira o UPN na nuvem."]},
+
+{"dominio":1,"enunciado":"A empresa quer administrar no Microsoft Entra ID os membros de grupos de segurança e refletir esses grupos no Active Directory, onde aplicativos com Kerberos os consultam. Qual ferramenta faz esse provisionamento da nuvem para o ambiente local?","nCorretas":1,"alternativas":[
+["O Microsoft Entra Cloud Sync, com uma configuração do Microsoft Entra ID para o AD","É a solução que provisiona grupos de segurança da nuvem no Active Directory."],
+["O Microsoft Entra Connect Sync, com uma regra de saída personalizada para grupos","O provisionamento de grupos de segurança da nuvem no AD não é oferecido por ele."],
+["O Microsoft Entra Domain Services, com uma confiança para o domínio local","Cria um domínio gerenciado à parte e não grava grupos no Active Directory existente."],
+["O Microsoft Entra Connect Health, com o agente instalado nos controladores","Monitora a infraestrutura e não grava objetos em nenhum diretório."]],
+"resolver":"O sentido é da nuvem para o local. Entre as ferramentas híbridas, só o Cloud Sync provisiona grupos de segurança dessa forma.",
+"executar":["Instale o agente de provisionamento em um servidor do domínio.","Abra Entra ID > Entra Connect > Cloud sync > New configuration > Microsoft Entra ID to AD sync.","Selecione os grupos no escopo e o contêiner de destino.","Use Provision on demand e confira com `Get-ADGroup -Identity NOME_DO_GRUPO`."]}
+]

@@ -1,0 +1,302 @@
+{
+ "1": {
+  "r": "D",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "A",
+  "problema": ""
+ },
+ "6": {
+  "r": "D",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "A",
+  "problema": ""
+ },
+ "10": {
+  "r": "B",
+  "problema": ""
+ },
+ "11": {
+  "r": "B",
+  "problema": ""
+ },
+ "12": {
+  "r": "A",
+  "problema": ""
+ },
+ "13": {
+  "r": "AE",
+  "problema": ""
+ },
+ "14": {
+  "r": "A",
+  "problema": "Menor: a resposta A se sustenta, mas a documentação do Unified Studio não lista política de autorização para publicar ativos. As políticas de usuários e grupos são: criação de domain unit, criação de projeto, participação em projeto e assunção de propriedade de domain unit e de projeto. Correção: trocar 'criar projetos e publicar ativos' por 'criar projetos e participar deles'. Fonte: https://docs.aws.amazon.com/sagemaker-unified-studio/latest/adminguide/domain-units.html"
+ },
+ "15": {
+  "r": "C",
+  "problema": ""
+ },
+ "16": {
+  "r": "B",
+  "problema": ""
+ },
+ "17": {
+  "r": "C",
+  "problema": ""
+ },
+ "18": {
+  "r": "C",
+  "problema": ""
+ },
+ "19": {
+  "r": "D",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "BC",
+  "problema": ""
+ },
+ "22": {
+  "r": "AB",
+  "problema": ""
+ },
+ "23": {
+  "r": "A",
+  "problema": ""
+ },
+ "24": {
+  "r": "C",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "B",
+  "problema": ""
+ },
+ "27": {
+  "r": "B",
+  "problema": ""
+ },
+ "28": {
+  "r": "B",
+  "problema": ""
+ },
+ "29": {
+  "r": "D",
+  "problema": "Menor: D é a única que cobre tabelas futuras, mas a documentação trata USAGE no schema como permissão separada para acessar os objetos, e o enunciado não diz que a role já a tem. Correção: acrescentar 'A role já tem USAGE no schema'. Fonte: https://docs.aws.amazon.com/redshift/latest/dg/r_GRANT.html"
+ },
+ "30": {
+  "r": "D",
+  "problema": ""
+ },
+ "31": {
+  "r": "A",
+  "problema": ""
+ },
+ "32": {
+  "r": "A",
+  "problema": ""
+ },
+ "33": {
+  "r": "B",
+  "problema": ""
+ },
+ "34": {
+  "r": "D",
+  "problema": ""
+ },
+ "35": {
+  "r": "BD",
+  "problema": ""
+ },
+ "36": {
+  "r": "C",
+  "problema": ""
+ },
+ "37": {
+  "r": "B",
+  "problema": "Menor: B é a correta, mas a geração analisa no máximo 90 dias e três meses podem passar disso; além disso, eventos de dados (ex.: S3 GetObject) não entram na política gerada. Correção: trocar 'há três meses' por 'há dois meses' e citar a limitação na explicação. Fonte: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html"
+ },
+ "38": {
+  "r": "A",
+  "problema": ""
+ },
+ "39": {
+  "r": "B",
+  "problema": ""
+ },
+ "40": {
+  "r": "D",
+  "problema": ""
+ },
+ "41": {
+  "r": "A",
+  "problema": ""
+ },
+ "42": {
+  "r": "A",
+  "problema": ""
+ },
+ "43": {
+  "r": "A",
+  "problema": ""
+ },
+ "44": {
+  "r": "D",
+  "problema": ""
+ },
+ "45": {
+  "r": "B",
+  "problema": ""
+ },
+ "46": {
+  "r": "A",
+  "problema": ""
+ },
+ "47": {
+  "r": "AB",
+  "problema": ""
+ },
+ "48": {
+  "r": "D",
+  "problema": ""
+ },
+ "49": {
+  "r": "D",
+  "problema": ""
+ },
+ "50": {
+  "r": "C",
+  "problema": ""
+ },
+ "51": {
+  "r": "B",
+  "problema": ""
+ },
+ "52": {
+  "r": "B",
+  "problema": ""
+ },
+ "53": {
+  "r": "A",
+  "problema": ""
+ },
+ "54": {
+  "r": "BD",
+  "problema": ""
+ },
+ "55": {
+  "r": "C",
+  "problema": ""
+ },
+ "56": {
+  "r": "AD",
+  "problema": ""
+ },
+ "57": {
+  "r": "B",
+  "problema": ""
+ },
+ "58": {
+  "r": "BD",
+  "problema": ""
+ },
+ "59": {
+  "r": "B",
+  "problema": ""
+ },
+ "60": {
+  "r": "C",
+  "problema": ""
+ },
+ "61": {
+  "r": "C",
+  "problema": ""
+ },
+ "62": {
+  "r": "B",
+  "problema": "GRAVE: nenhuma alternativa correta como escrita. A B é a menos ruim, mas a AWS declara que o Firehose não oferece entrega de CloudWatch Logs ao destino OpenSearch Service, porque vários eventos vêm em um só registro; contornar isso exige Lambda, e o enunciado proíbe escrever código. Correção: trocar a B por 'Com filtros de assinatura do CloudWatch Logs para o OpenSearch Service, apontados ao domínio da conta central' (o console aceita domínio de outra conta e cria a função Lambda), ou trocar o destino por Amazon S3 ou Splunk. Fontes: https://docs.aws.amazon.com/firehose/latest/dev/writing-with-cloudwatch-logs.html e https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_OpenSearch_Stream.html"
+ },
+ "63": {
+  "r": "D",
+  "problema": ""
+ },
+ "64": {
+  "r": "A",
+  "problema": ""
+ },
+ "65": {
+  "r": "AE",
+  "problema": ""
+ },
+ "66": {
+  "r": "B",
+  "problema": ""
+ },
+ "67": {
+  "r": "C",
+  "problema": ""
+ },
+ "68": {
+  "r": "BC",
+  "problema": ""
+ },
+ "69": {
+  "r": "D",
+  "problema": ""
+ },
+ "70": {
+  "r": "C",
+  "problema": ""
+ },
+ "71": {
+  "r": "D",
+  "problema": ""
+ },
+ "72": {
+  "r": "B",
+  "problema": ""
+ },
+ "73": {
+  "r": "AC",
+  "problema": ""
+ },
+ "74": {
+  "r": "B",
+  "problema": ""
+ },
+ "75": {
+  "r": "D",
+  "problema": ""
+ }
+}

@@ -1,0 +1,855 @@
+[
+  {
+    "dominio": 5,
+    "enunciado": "Uma aplicação tenta cifrar relatórios de 20 MB chamando `kms:Encrypt` com uma chave simétrica e recebe erro de validação de tamanho. As chaves do KMS devem continuar protegendo os relatórios. Qual é o desenho correto?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Cifrar localmente com uma chave de dados de `GenerateDataKey` e guardá-la cifrada",
+        "É criptografia de envelope: o `Encrypt` aceita só 4 KB, e a chave de dados cuida do volume grande."
+      ],
+      [
+        "Dividir o relatório em blocos de 4 KB, chamar `Encrypt` para cada um e remontar a sequência na leitura",
+        "Geraria milhares de chamadas por arquivo, com custo, latência e risco de limitação."
+      ],
+      [
+        "Usar uma chave assimétrica RSA de 4096 bits no KMS, que aceita entradas maiores que a chave simétrica",
+        "RSA aceita entradas ainda menores que os 4 KB da chave simétrica."
+      ],
+      [
+        "Abrir um pedido no Service Quotas para aumentar o tamanho aceito pelo `Encrypt`",
+        "O limite de 4096 bytes é da API e não pode ser aumentado."
+      ]
+    ],
+    "resolver": "Arquivo grande com KMS significa criptografia de envelope: o KMS protege a chave de dados, e ela protege o arquivo.",
+    "executar": [
+      "Rode `aws kms generate-data-key --key-id ARN_DA_CHAVE --key-spec AES_256`.",
+      "Cifre o arquivo com o campo `Plaintext` e apague-o da memória em seguida.",
+      "Guarde o `CiphertextBlob` com o arquivo e recupere a chave depois com `aws kms decrypt`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa ativou o S3 Object Lock, com retenção padrão de cinco anos em modo de conformidade, em um bucket que já tinha 10 milhões de registros. Um teste mostrou que os registros antigos ainda podem ser apagados. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Aplicar a retenção às versões existentes com o S3 Batch Operations",
+        "A retenção padrão só alcança objetos gravados depois dela; os antigos precisam receber a retenção um a um ou em lote."
+      ],
+      [
+        "Desativar e ativar de novo o Object Lock para que ele reprocesse o bucket",
+        "O Object Lock não pode ser desativado e não reprocessa objetos existentes."
+      ],
+      [
+        "Trocar o modo padrão de conformidade para governança e aguardar um dia",
+        "A troca de modo também só valeria para objetos novos e enfraqueceria a proteção."
+      ],
+      [
+        "Mover os registros para um cofre do S3 Glacier com Vault Lock e retenção de cinco anos",
+        "Exigiria migrar tudo para um serviço de cofres fechado a clientes novos, sem necessidade."
+      ]
+    ],
+    "resolver": "A pista é que só os antigos ficaram de fora. Configuração padrão de bucket não é retroativa, e o Batch Operations tem operação própria de retenção.",
+    "executar": [
+      "Gere um manifesto com S3 Inventory, incluindo o ID de versão.",
+      "Crie um job em S3, Batch Operations, com a operação Object Lock retention, modo Compliance e a data final.",
+      "Confira uma amostra com `aws s3api get-object-retention --bucket NOME --key CHAVE --version-id VERSAO`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "O jurídico pediu a preservação de contratos específicos no S3 por causa de um processo sem data para terminar. O bucket já tem Object Lock com retenção de um ano. Como impedir a exclusão desses objetos enquanto o processo durar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Aplicar uma retenção legal (legal hold) às versões desses objetos",
+        "Ela não tem prazo e vale até ser removida, independentemente do período de retenção."
+      ],
+      [
+        "Aumentar a retenção padrão do bucket para dez anos",
+        "A retenção padrão só alcança objetos novos e atingiria arquivos sem relação com o processo."
+      ],
+      [
+        "Mudar esses objetos para a classe S3 Glacier Deep Archive com regra de ciclo de vida",
+        "A classe de armazenamento altera custo e tempo de acesso, não impede exclusão."
+      ],
+      [
+        "Ativar a replicação dos objetos para outro bucket",
+        "Uma cópia ajuda na recuperação, mas não protege as versões originais."
+      ]
+    ],
+    "resolver": "Prazo desconhecido e objetos específicos: legal hold. O período de retenção exige uma data final.",
+    "executar": [
+      "Rode `aws s3api put-object-legal-hold --bucket NOME --key CHAVE --version-id VERSAO --legal-hold Status=ON`.",
+      "Use S3 Batch Operations com um manifesto quando houver muitos objetos.",
+      "Ao fim do processo, repita com `Status=OFF`, permitido por `s3:PutObjectLegalHold`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um bucket usa Object Lock em modo de governança. Uma pessoa autorizada, com a permissão `s3:BypassGovernanceRetention`, tenta apagar uma versão ainda retida pela CLI e recebe acesso negado. O que faltou?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Enviar na requisição o cabeçalho de desvio da governança",
+        "Além da permissão, a requisição precisa declarar `x-amz-bypass-governance-retention:true`."
+      ],
+      [
+        "Entrar com o usuário raiz da conta, o único capaz de desviar a governança",
+        "Qualquer principal com a permissão e o cabeçalho consegue fazer isso no modo de governança."
+      ],
+      [
+        "Desativar antes o Object Lock do bucket nas propriedades do console",
+        "O Object Lock não pode ser desativado depois de ligado no bucket."
+      ],
+      [
+        "Suspender o versionamento do bucket e repetir o comando sem o ID da versão",
+        "Buckets com Object Lock não permitem suspender o versionamento."
+      ]
+    ],
+    "resolver": "Permissão sozinha não basta: a API exige intenção explícita na chamada, para evitar exclusão acidental por quem é autorizado.",
+    "executar": [
+      "Veja a retenção com `aws s3api get-object-retention --bucket NOME --key CHAVE --version-id VERSAO`.",
+      "Apague com `aws s3api delete-object --bucket NOME --key CHAVE --version-id VERSAO --bypass-governance-retention`.",
+      "Restrinja `s3:BypassGovernanceRetention` a uma role própria e monitore seu uso."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa quer impedir a implantação, em funções Lambda distribuídas em .zip, de qualquer pacote que não tenha sido assinado pelo pipeline aprovado. Os pacotes já são assinados com o AWS Signer. O que falta configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma configuração de assinatura de código na função, com ação `Enforce`",
+        "Ela lista os perfis de assinatura confiáveis e bloqueia a implantação quando a validação falha."
+      ],
+      [
+        "Uma configuração de assinatura de código na função, com ação `Warn`",
+        "Warn é o padrão: registra o aviso, mas deixa a implantação seguir."
+      ],
+      [
+        "Uma política baseada em recurso na função que só aceite invocações do papel do pipeline",
+        "Ela controla quem invoca a função, e não a origem do pacote implantado."
+      ],
+      [
+        "Uma verificação do hash SHA-256 do pacote dentro do código da função",
+        "O código não confiável já estaria implantado e poderia ignorar a própria verificação."
+      ]
+    ],
+    "resolver": "Assinar não basta, alguém precisa recusar o que não foi assinado. No Lambda, isso é a configuração de assinatura de código em modo Enforce.",
+    "executar": [
+      "Crie com `aws lambda create-code-signing-config --allowed-publishers SigningProfileVersionArns=ARN_DO_PERFIL --code-signing-policies UntrustedArtifactOnDeployment=Enforce`.",
+      "Associe com `aws lambda put-function-code-signing-config --function-name NOME --code-signing-config-arn ARN_DA_CONFIG`.",
+      "Tente implantar um .zip sem assinatura e confirme a recusa."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma plataforma de contêineres precisa que toda imagem enviada ao Amazon ECR receba uma assinatura criptográfica. As equipes usam pipelines diferentes e não querem instalar ferramentas de assinatura em cada um. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Assinatura gerenciada do ECR, com regra no registro e perfil do AWS Signer",
+        "O ECR assina a imagem no push, com regra central, sem ferramenta no cliente."
+      ],
+      [
+        "Tags imutáveis nos repositórios do ECR, com nomes baseados no hash do commit",
+        "Impedem sobrescrever a tag, mas não produzem assinatura da imagem."
+      ],
+      [
+        "Notation CLI com o plugin do AWS Signer em cada pipeline",
+        "Gera assinatura válida, porém exige instalar e manter a ferramenta em todos os pipelines."
+      ],
+      [
+        "Varredura aprimorada do ECR com o Amazon Inspector em cada push de imagem",
+        "A varredura procura vulnerabilidades e não atesta a origem nem a integridade."
+      ]
+    ],
+    "resolver": "Assinatura sem ferramenta no cliente e governada em um ponto: é a assinatura gerenciada, configurada no registro do ECR.",
+    "executar": [
+      "Crie um perfil com `aws signer put-signing-profile --profile-name NOME --platform-id Notation-OCI-SHA384-ECDSA`.",
+      "No console do ECR, abra as configurações do registro privado e crie a regra de Managed signing com esse perfil.",
+      "Dê à identidade que faz o push a permissão `signer:SignPayload` e valide a assinatura na admissão do cluster."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma equipe moveu logs antigos do CloudTrail para outro bucket e, meses depois, rodou `aws cloudtrail validate-logs`. O comando acusou arquivos ausentes, embora nada tenha sido adulterado. Qual é a explicação?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O comando só valida os arquivos no local em que o CloudTrail os entregou",
+        "Os arquivos de resumo citam bucket e chave originais; fora dali, é preciso validar com ferramenta própria."
+      ],
+      [
+        "Os arquivos de resumo perdem a validade após 90 dias da entrega dos logs",
+        "Não há esse vencimento; os resumos seguem úteis enquanto forem preservados."
+      ],
+      [
+        "O novo bucket precisa usar a mesma chave do KMS que o bucket de origem",
+        "A chave usada em repouso não altera o hash do conteúdo que o comando procura no local original."
+      ],
+      [
+        "A validação exige que a trilha seja de uma única Região",
+        "Trilhas de várias Regiões também aceitam a validação de arquivos."
+      ]
+    ],
+    "resolver": "Nada foi alterado, só o lugar mudou. O resumo assinado referencia o caminho original, e por isso a CLI considera os arquivos ausentes.",
+    "executar": [
+      "Rode a validação antes de arquivar e guarde a saída junto dos logs.",
+      "Prefira uma regra de ciclo de vida que mude a classe no mesmo bucket.",
+      "Se precisar mover, valide com os hashes dos resumos e as chaves de `aws cloudtrail list-public-keys`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa emite certificados de conclusão em PDF, e escolas sem conta AWS precisam verificar a autenticidade deles até sem internet. A chave de assinatura não pode sair do serviço de chaves. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Chave assimétrica do KMS para assinar, com a chave pública distribuída às escolas",
+        "A chave privada nunca sai do KMS, e qualquer um verifica localmente com a chave pública."
+      ],
+      [
+        "Chave HMAC do KMS para gerar um código, com a mesma chave distribuída às escolas",
+        "A chave HMAC é secreta, não sai do KMS e, se saísse, permitiria forjar documentos."
+      ],
+      [
+        "Chave simétrica do KMS para cifrar cada PDF, com permissão `kms:Decrypt` pública",
+        "Cifrar não comprova autoria, e as escolas precisariam chamar a AWS."
+      ],
+      [
+        "Hash SHA-256 publicado junto do PDF no site",
+        "Quem alterar o PDF também pode publicar outro hash; não há prova de autoria."
+      ]
+    ],
+    "resolver": "Verificação por terceiros, offline e com chave protegida é assinatura digital assimétrica.",
+    "executar": [
+      "Crie com `aws kms create-key --key-spec ECC_NIST_P256 --key-usage SIGN_VERIFY`.",
+      "Assine o resumo com `aws kms sign --key-id ARN --message fileb://resumo.bin --message-type DIGEST --signing-algorithm ECDSA_SHA_256`.",
+      "Exporte a parte pública com `aws kms get-public-key --key-id ARN` e verifique com OpenSSL."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um laboratório envia arquivos de sequenciamento ao S3 e precisa que o próprio S3 recuse o upload se o conteúdo chegar diferente do arquivo original, usando SHA-256 e permitindo conferir o valor depois. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Enviar o checksum SHA-256 calculado no cliente junto do upload",
+        "O S3 recalcula, rejeita se houver diferença e guarda o valor como metadado do objeto."
+      ],
+      [
+        "Comparar o ETag do objeto com o SHA-256 calculado no laboratório",
+        "O ETag não é um SHA-256 e varia em uploads multiparte e com SSE-KMS."
+      ],
+      [
+        "Ativar o versionamento e comparar o tamanho das versões após cada envio",
+        "Tamanho igual não garante conteúdo igual, e o S3 não recusaria o upload."
+      ],
+      [
+        "Gravar o SHA-256 em uma tag do objeto depois do upload",
+        "A tag seria só texto; o S3 não a compara com o conteúdo recebido."
+      ]
+    ],
+    "resolver": "A recusa tem de acontecer no envio. Os checksums adicionais do S3 são validados no servidor e ficam consultáveis.",
+    "executar": [
+      "Envie com `aws s3api put-object --bucket NOME --key CHAVE --body ARQUIVO --checksum-algorithm SHA256`.",
+      "Consulte com `aws s3api head-object --bucket NOME --key CHAVE --checksum-mode ENABLED`.",
+      "Para acervos já gravados, use a operação de cálculo de checksum do S3 Batch Operations."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um bucket versionado com Object Lock guarda registros por 5 anos em modo de conformidade. A empresa quer que as versões sejam apagadas sozinhas depois do prazo, para não pagar armazenamento eterno. O que é verdadeiro sobre a solução?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma regra de ciclo de vida resolve, pois só remove versões depois do fim da retenção",
+        "O ciclo de vida continua funcionando com Object Lock, mas nunca apaga versões ainda protegidas."
+      ],
+      [
+        "O Object Lock já apaga cada versão no dia em que a retenção termina",
+        "Ele apenas impede a exclusão durante o prazo; não apaga nada quando ele acaba."
+      ],
+      [
+        "Regras de ciclo de vida ficam desativadas em buckets com Object Lock, e só uma função Lambda resolve",
+        "As regras são aceitas nesses buckets, inclusive para transição de classe."
+      ],
+      [
+        "É preciso trocar o modo para governança antes do prazo final",
+        "O modo de conformidade não pode ser rebaixado durante a retenção, e isso nem é necessário."
+      ]
+    ],
+    "resolver": "Reter e descartar são funções distintas. Object Lock impede a exclusão antecipada; o ciclo de vida faz o descarte depois.",
+    "executar": [
+      "Crie a regra com expiração da versão atual e das não atuais acima de 1.825 dias.",
+      "Aplique com `aws s3api put-bucket-lifecycle-configuration --bucket NOME --lifecycle-configuration file://ciclo.json`.",
+      "Acompanhe a redução das versões não atuais no S3 Storage Lens."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um sistema de arquivos Amazon EFS guarda documentos que precisam ficar acessíveis por anos, mas quase nunca são lidos após 90 dias. A empresa quer reduzir o custo sem mudar a aplicação nem o ponto de montagem. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Políticas de ciclo de vida do EFS com transição para IA e Archive",
+        "Os arquivos mudam de classe conforme o último acesso e seguem visíveis no mesmo caminho."
+      ],
+      [
+        "Uma tarefa agendada do DataSync que mova arquivos antigos para o S3 Glacier Deep Archive",
+        "A aplicação deixaria de enxergar os arquivos no ponto de montagem."
+      ],
+      [
+        "Um plano do AWS Backup com transição para armazenamento frio após 90 dias",
+        "Isso muda a classe dos backups, sem reduzir o custo dos arquivos no EFS."
+      ],
+      [
+        "Modo de throughput provisionado no sistema de arquivos",
+        "Ele altera desempenho e cobrança de vazão, não a classe de armazenamento."
+      ]
+    ],
+    "resolver": "Mesmo caminho e nenhuma mudança na aplicação: o próprio EFS move os arquivos entre classes pelo ciclo de vida.",
+    "executar": [
+      "Rode `aws efs put-lifecycle-configuration --file-system-id FS_ID --lifecycle-policies TransitionToIA=AFTER_30_DAYS TransitionToArchive=AFTER_90_DAYS`.",
+      "Avalie `TransitionToPrimaryStorageClass=AFTER_1_ACCESS` se arquivos antigos voltarem a ser usados.",
+      "Confira o tamanho por classe na página do sistema de arquivos."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma equipe quer backups automáticos diários de um sistema Amazon FSx for Lustre, com retenção de 60 dias. Quais condições precisam ser atendidas? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "O sistema de arquivos deve ser do tipo persistente",
+        "O FSx não oferece backup para sistemas do tipo scratch, feitos para uso temporário."
+      ],
+      [
+        "O sistema não pode estar ligado a um repositório de dados no S3",
+        "Quando há bucket S3 vinculado, ele é o repositório principal, e o FSx não faz backups."
+      ],
+      [
+        "O sistema de arquivos deve ser do tipo scratch",
+        "Scratch é justamente o tipo sem suporte a backup."
+      ],
+      [
+        "A retenção automática deve ser de no máximo 35 dias",
+        "No FSx for Lustre a retenção automática vai de 0 a 90 dias."
+      ],
+      [
+        "O sistema deve estar montado como somente leitura na hora do backup",
+        "O backup é feito pelo serviço e não exige remontar o sistema."
+      ]
+    ],
+    "resolver": "Backups do FSx for Lustre só existem em sistemas persistentes sem vínculo com S3. A retenção padrão é 0, ou seja, desligada.",
+    "executar": [
+      "Verifique o tipo com `aws fsx describe-file-systems --file-system-ids FS_ID --query \"FileSystems[].LustreConfiguration.DeploymentType\"`.",
+      "Rode `aws fsx update-file-system --file-system-id FS_ID --lustre-configuration AutomaticBackupRetentionDays=60,DailyAutomaticBackupStartTime=03:00`.",
+      "Restaure um backup em um sistema novo para testar."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa quer criar snapshots diários dos volumes EBS com a tag `backup=sim`, copiá-los para uma conta isolada e apagá-los após 30 dias. Não quer usar scripts nem um serviço que cubra outros recursos além do EBS. Qual é a opção mais direta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Amazon Data Lifecycle Manager, com política de snapshots e outra de cópia entre contas",
+        "O DLM automatiza criação, compartilhamento, cópia entre contas e retenção de snapshots do EBS por tag."
+      ],
+      [
+        "Regra do EventBridge que chame `CreateSnapshot` e uma função Lambda de limpeza",
+        "Funciona, mas é um script próprio para manter, o que o enunciado quer evitar."
+      ],
+      [
+        "Recycle Bin com regra de retenção de 30 dias para snapshots com essa tag",
+        "A lixeira guarda snapshots já apagados e não cria nem copia snapshots."
+      ],
+      [
+        "EBS Snapshots Archive com período de 30 dias",
+        "O arquivamento muda a camada de um snapshot existente e tem mínimo de 90 dias."
+      ]
+    ],
+    "resolver": "Só EBS, por tag, com cópia entre contas e retenção: é o escopo exato do Data Lifecycle Manager.",
+    "executar": [
+      "Na conta de origem, crie em EC2, Lifecycle Manager, uma política de snapshots com a tag e o compartilhamento com a conta isolada.",
+      "Na conta isolada, crie uma cross-account copy event policy.",
+      "Use chave gerenciada pelo cliente e libere-a para a conta isolada, pois `aws/ebs` não pode ser compartilhada."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um cofre do AWS Backup foi bloqueado em modo de conformidade com `ChangeableForDays` igual a 7. No terceiro dia, a equipe nota que a retenção mínima foi definida como 700 dias, e não 70. O que pode ser feito?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Corrigir ou remover o bloqueio agora, pois o período de carência ainda está aberto",
+        "Até o fim da carência, quem tem permissão ainda muda o bloqueio; depois, ele é imutável."
+      ],
+      [
+        "Nada, pois o modo de conformidade é imutável desde o momento da criação",
+        "A imutabilidade só começa quando termina a carência definida por `ChangeableForDays`."
+      ],
+      [
+        "Pedir ao AWS Support que ajuste o valor depois que a carência acabar",
+        "Encerrada a carência, nem a AWS consegue alterar ou remover o bloqueio."
+      ],
+      [
+        "Entrar como usuário raiz da conta a qualquer momento e apagar o bloqueio",
+        "O usuário raiz também não contorna o bloqueio após a carência."
+      ]
+    ],
+    "resolver": "A pista é o tempo: dia 3 de 7. A carência existe para corrigir erros antes de o bloqueio virar definitivo.",
+    "executar": [
+      "Veja a data final em `LockDate` com `aws backup describe-backup-vault --backup-vault-name COFRE`.",
+      "Remova com `aws backup delete-backup-vault-lock-configuration --backup-vault-name COFRE`.",
+      "Recrie com `aws backup put-backup-vault-lock-configuration --backup-vault-name COFRE --min-retention-days 70 --changeable-for-days 7`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Alguns snapshots do EBS são prova regulatória e devem ficar impossíveis de apagar por 2 anos, para qualquer usuário. Os demais snapshots da conta seguem a rotina normal. Qual recurso aplicar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "EBS Snapshot Lock em modo de conformidade nesses snapshots",
+        "Passada a carência opcional, ninguém consegue desbloquear ou apagar o snapshot antes do prazo."
+      ],
+      [
+        "EBS Snapshot Lock em modo de governança nesses snapshots",
+        "Usuários com permissão de IAM ainda poderiam desbloquear e apagar."
+      ],
+      [
+        "Block Public Access para snapshots na Região",
+        "Impede compartilhamento público, sem relação com exclusão."
+      ],
+      [
+        "Política de IAM que negue `ec2:DeleteSnapshot` aos usuários da conta",
+        "Um administrador poderia alterar a política e então apagar os snapshots."
+      ]
+    ],
+    "resolver": "Snapshots individuais e bloqueio para qualquer usuário: Snapshot Lock no modo de conformidade.",
+    "executar": [
+      "Rode `aws ec2 lock-snapshot --snapshot-id SNAP_ID --lock-mode compliance --lock-duration 730 --cool-off-period 24`.",
+      "Revise durante a carência, enquanto o bloqueio ainda pode ser desfeito.",
+      "Acompanhe com `aws ec2 describe-locked-snapshots`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A replicação entre Regiões de um bucket funciona para objetos com SSE-S3, mas ignora os objetos com SSE-KMS. A chave de origem é gerenciada pelo cliente. Quais ajustes são necessários? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Ativar `SseKmsEncryptedObjects` na regra e indicar uma chave do KMS da Região de destino",
+        "Objetos com SSE-KMS só são replicados quando a regra opta por isso e informa a chave das réplicas."
+      ],
+      [
+        "Dar à role de replicação `kms:Decrypt` na chave de origem e `kms:Encrypt` na de destino",
+        "A replicação decifra com a chave de origem e cifra com a de destino em nome dessa role."
+      ],
+      [
+        "Tornar pública a política da chave de origem para o serviço S3 do destino",
+        "Não é preciso abrir a chave a todos; basta autorizar a role de replicação."
+      ],
+      [
+        "Trocar a criptografia do bucket de destino para SSE-C",
+        "A replicação de SSE-KMS usa chave do KMS no destino, não uma chave enviada por requisição."
+      ],
+      [
+        "Ativar o S3 Transfer Acceleration nos dois buckets",
+        "Ele acelera uploads pela borda e não afeta a replicação de objetos cifrados."
+      ]
+    ],
+    "resolver": "Faltam a adesão explícita na regra e as permissões de KMS nas duas pontas. Sem ambas, objetos SSE-KMS não são replicados.",
+    "executar": [
+      "Edite a regra em S3, Management, Replication rules, e marque Replicate objects encrypted with AWS KMS.",
+      "Inclua as permissões do KMS na role e nas políticas das duas chaves.",
+      "Use S3 Batch Replication para os objetos antigos e veja `ReplicationStatus` com `aws s3api head-object`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa move 80 TB de um NAS para o S3 Standard com uma tarefa do AWS DataSync no modo Basic. Ao final, ela precisa de garantia de que origem e destino estão totalmente iguais, inclusive arquivos que já existiam no destino. Qual opção de verificação escolher?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Verificar todos os dados",
+        "Ao fim da transferência, o DataSync examina origem e destino inteiros e confirma que estão sincronizados."
+      ],
+      [
+        "Verificar somente os dados transferidos",
+        "Ele confere apenas o que foi copiado nesta execução, sem olhar o que já estava no destino."
+      ],
+      [
+        "Não verificar os dados após a transferência",
+        "Resta só a checagem feita durante o trânsito, insuficiente para a garantia pedida."
+      ],
+      [
+        "Verificar os metadados pelo S3 Inventory do bucket de destino",
+        "O Inventory lista objetos do destino e não os compara com o NAS."
+      ]
+    ],
+    "resolver": "\"Inclusive arquivos que já existiam\" exige a comparação completa, `POINT_IN_TIME_CONSISTENT`. Ela não é aceita em tarefas no modo Enhanced nem em destinos Glacier Flexible Retrieval ou Deep Archive.",
+    "executar": [
+      "Crie a tarefa com `aws datasync create-task --source-location-arn ORIGEM --destination-location-arn DESTINO --task-mode BASIC --options VerifyMode=POINT_IN_TIME_CONSISTENT`.",
+      "Inicie com `aws datasync start-task-execution --task-arn ARN_DA_TAREFA`.",
+      "Ative relatórios da tarefa no S3 e guarde o resultado da verificação."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Para resistir a ransomware, uma empresa quer uma segunda cópia contínua de um bucket em outra conta, na qual nem o administrador da conta de origem controle as réplicas e elas não possam ser apagadas por 90 dias. O que combinar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Replicação para outra conta com troca de propriedade e Object Lock no destino",
+        "A conta de destino vira dona das réplicas, e o Object Lock impede exclusão durante o prazo."
+      ],
+      [
+        "Replicação para outra conta sem troca de propriedade e versionamento no destino",
+        "Sem a troca, a origem segue dona das réplicas, e versões podem ser apagadas por quem tem acesso."
+      ],
+      [
+        "Replicação para outro bucket da mesma conta, em Região distante, com Object Lock no destino",
+        "O administrador da conta de origem controlaria também o bucket de destino."
+      ],
+      [
+        "Cópia semanal por `aws s3 sync --delete` para outra conta com criptografia SSE-KMS",
+        "Não é contínua, e a opção de exclusão propagaria a remoção feita pelo invasor."
+      ]
+    ],
+    "resolver": "Há duas exigências: separar o domínio administrativo e tornar as réplicas imutáveis. A troca de propriedade cobre a primeira e o Object Lock a segunda.",
+    "executar": [
+      "No destino, crie o bucket com versionamento, Object Lock e retenção padrão de 90 dias.",
+      "Na regra, defina `AccessControlTranslation` com `Owner: Destination` e a conta de destino.",
+      "Mantenha desligada a replicação de marcadores de exclusão e teste com um objeto."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um script mal escrito apagou snapshots do EBS usados na recuperação de um sistema. A empresa quer poder recuperar snapshots apagados por engano nos últimos 14 dias, sem mudar os scripts. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Regra de retenção no Recycle Bin para snapshots",
+        "Snapshots apagados ficam retidos pelo prazo da regra e podem ser restaurados de imediato."
+      ],
+      [
+        "Proteção contra encerramento nas instâncias que usam os volumes",
+        "Ela impede encerrar a instância pela API, mas não a exclusão de snapshots."
+      ],
+      [
+        "Regra do AWS Config que marque como não conforme a falta de snapshots recentes",
+        "Ela alerta sobre a falta, mas não devolve o que foi apagado."
+      ],
+      [
+        "Cópia dos snapshots para a camada de arquivamento do EBS após a criação",
+        "Snapshots arquivados também podem ser apagados e levam horas para restaurar."
+      ]
+    ],
+    "resolver": "O pedido é desfazer uma exclusão, não impedi-la. É a função da lixeira de recursos do EBS.",
+    "executar": [
+      "Rode `aws rbin create-rule --resource-type EBS_SNAPSHOT --retention-period RetentionPeriodValue=14,RetentionPeriodUnit=DAYS`.",
+      "Apague um snapshot de teste e veja-o com `aws ec2 list-snapshots-in-recycle-bin`.",
+      "Restaure com `aws ec2 restore-snapshot-from-recycle-bin --snapshot-id SNAP_ID`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um cluster Amazon EKS na versão 1.33 guarda Secrets do Kubernetes no etcd. O auditor pergunta se há criptografia de envelope e exige que a empresa possa revogar o acesso à chave e auditar seu uso. Qual resposta está correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Já existe por padrão com chave da AWS; para atender ao auditor, associe uma chave gerenciada pelo cliente",
+        "Desde a versão 1.28 todos os dados da API são cifrados em envelope, e a chave própria dá controle e registro no CloudTrail."
+      ],
+      [
+        "Não existe por padrão; é preciso instalar um provedor de KMS nos nós do plano de controle",
+        "O plano de controle é gerenciado pela AWS e já usa o provedor KMS v2 nessas versões."
+      ],
+      [
+        "Já existe por padrão e usa a chave gerenciada `aws/eks`, cuja política o cliente edita",
+        "O padrão é uma chave de propriedade da AWS, que o cliente não vê nem edita."
+      ],
+      [
+        "Não existe; os Secrets são apenas codificados em base64",
+        "Base64 é só a forma de representação; o armazenamento no etcd é cifrado."
+      ]
+    ],
+    "resolver": "Dois pontos: o padrão atual já cifra, mas com chave de propriedade da AWS. Controle e auditoria pedem uma chave do cliente.",
+    "executar": [
+      "Veja a configuração com `aws eks describe-cluster --name CLUSTER --query cluster.encryptionConfig`.",
+      "Associe com `aws eks associate-encryption-config --cluster-name CLUSTER --encryption-config '[{\"resources\":[\"secrets\"],\"provider\":{\"keyArn\":\"ARN_DA_CHAVE\"}}]'`.",
+      "Acompanhe o uso da chave no CloudTrail."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um engenheiro associa uma chave gerenciada pelo cliente a um grupo do CloudWatch Logs e recebe erro dizendo que a chave não existe ou não pode ser usada. O engenheiro é administrador da chave e do Logs. O que corrigir?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A política da chave, autorizando o principal `logs.REGIAO.amazonaws.com`",
+        "O serviço CloudWatch Logs cifra e decifra em nome próprio e precisa de permissão na política da chave."
+      ],
+      [
+        "A política de IAM do engenheiro, incluindo `kms:*` em todas as chaves da conta",
+        "Ele já administra a chave; quem não tem permissão é o serviço."
+      ],
+      [
+        "O tipo da chave, trocando a simétrica por uma assimétrica RSA de 2048 bits",
+        "O CloudWatch Logs só aceita chaves simétricas."
+      ],
+      [
+        "O grupo de logs, que precisa ser recriado vazio para aceitar uma chave",
+        "A chave pode ser associada a grupos existentes e vale para os dados novos."
+      ]
+    ],
+    "resolver": "O administrador tem acesso, mas quem usa a chave é o serviço. Falta a declaração para o principal do Logs, de preferência limitada pelo contexto de criptografia.",
+    "executar": [
+      "Inclua na política da chave `kms:Encrypt*`, `kms:Decrypt*`, `kms:ReEncrypt*`, `kms:GenerateDataKey*` e `kms:Describe*` para `logs.REGIAO.amazonaws.com`.",
+      "Limite com `kms:EncryptionContext:aws:logs:arn` igual ao ARN do grupo.",
+      "Rode `aws logs associate-kms-key --log-group-name GRUPO --kms-key-id ARN_DA_CHAVE`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A criptografia padrão de um bucket passou de SSE-S3 para SSE-KMS. A auditoria nota que 300 milhões de objetos antigos continuam com SSE-S3 e pede que usem a nova chave, com o menor esforço de desenvolvimento. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um job do S3 Batch Operations que atualize a criptografia dos objetos para SSE-KMS",
+        "A criptografia padrão só vale para gravações novas; a operação `UpdateObjectEncryption` troca a chave em massa, sem copiar os dados."
+      ],
+      [
+        "Aguardar, pois o S3 recifra os objetos antigos em segundo plano após a mudança",
+        "O S3 não recifra objetos existentes quando a configuração padrão muda."
+      ],
+      [
+        "Uma regra de ciclo de vida que mova os objetos para outra classe com SSE-KMS",
+        "Regras de ciclo de vida mudam a classe, e não o tipo de criptografia."
+      ],
+      [
+        "Ativar a rotação da chave do KMS para forçar a recifragem dos objetos",
+        "A rotação não recifra dados e sequer envolve objetos em SSE-S3."
+      ]
+    ],
+    "resolver": "Criptografia padrão não é retroativa. Para centenas de milhões de objetos sem escrever código, use o S3 Batch Operations com a operação que atualiza a criptografia.",
+    "executar": [
+      "No S3, abra Batch Operations e crie um job com lista gerada a partir do bucket, filtrando os objetos em SSE-S3.",
+      "Escolha a operação Update object encryption e informe o ARN completo da chave do KMS, pois alias não é aceito.",
+      "Confira o relatório de conclusão e trate à parte versões não atuais e objetos com Object Lock."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A política interna exige trocar o material criptográfico das chaves simétricas gerenciadas pelo cliente a cada 90 dias, sem alterar ARNs, aliases nem recifrar dados. O material das chaves foi gerado pelo KMS. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar a rotação automática com período personalizado de 90 dias",
+        "O período pode ir de 90 a 2560 dias, e o ID da chave e os dados cifrados não mudam."
+      ],
+      [
+        "Criar uma chave nova a cada 90 dias e apontar o alias para ela",
+        "O ARN da chave mudaria, e a troca exigiria manter as chaves antigas."
+      ],
+      [
+        "Manter o padrão da rotação automática, que já troca o material a cada 90 dias",
+        "O período padrão é de 365 dias."
+      ],
+      [
+        "Usar chaves gerenciadas pela AWS, cujo período de rotação o cliente define",
+        "Essas chaves são rotacionadas pela AWS a cada ano, sem ajuste pelo cliente."
+      ]
+    ],
+    "resolver": "Sem mudar o ARN significa rotacionar a mesma chave. O período da rotação automática é configurável a partir de 90 dias.",
+    "executar": [
+      "Rode `aws kms enable-key-rotation --key-id ARN_DA_CHAVE --rotation-period-in-days 90`.",
+      "Confira com `aws kms get-key-rotation-status --key-id ARN_DA_CHAVE`.",
+      "Use uma regra do AWS Config para achar chaves sem rotação."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma chave simétrica do KMS usa material importado do HSM da empresa. A norma manda trocar esse material todo ano, mantendo o mesmo ID de chave e a leitura dos dados antigos. Qual procedimento usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Importar o novo material na mesma chave e iniciar a rotação sob demanda",
+        "Chaves simétricas de origem externa aceitam vários materiais, e a rotação sob demanda ativa o novo."
+      ],
+      [
+        "Ativar a rotação automática anual da chave no KMS",
+        "A rotação automática não é aceita em chaves com material importado."
+      ],
+      [
+        "Apagar o material atual e importar outro diferente no lugar dele",
+        "Dados cifrados com o material apagado ficariam ilegíveis até ele ser reimportado."
+      ],
+      [
+        "Criar uma chave nova e recifrar os dados",
+        "Funciona como rotação manual, mas muda o ID da chave e obriga a recifrar."
+      ]
+    ],
+    "resolver": "Material importado não tem rotação automática. O caminho atual é importar o novo material e chamar a rotação sob demanda, limitada a 25 por chave.",
+    "executar": [
+      "Obtenha os parâmetros com `aws kms get-parameters-for-import --key-id ID --wrapping-algorithm RSAES_OAEP_SHA_256 --wrapping-key-spec RSA_4096`.",
+      "Importe com `aws kms import-key-material`, incluindo `--import-type NEW_KEY_MATERIAL`.",
+      "Rode `aws kms rotate-key-on-demand --key-id ID` e confira em `aws kms list-key-rotations --key-id ID`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um banco MySQL recebe conexões de muitas funções Lambda com uma credencial do Secrets Manager. A cada rotação ocorre um pico curto de erros de autenticação. A aplicação exige alta disponibilidade. Qual mudança elimina o problema?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Estratégia de rotação de usuários alternados, com um segredo de superusuário",
+        "A rotação atualiza o usuário inativo, e a credencial anterior continua válida para quem ainda a usa."
+      ],
+      [
+        "Estratégia de rotação de usuário único, com intervalo maior entre as rotações",
+        "A senha do único usuário ainda muda em uso, então o pico só fica menos frequente."
+      ],
+      [
+        "Rotação manual fora do horário comercial, com a senha guardada em variável de ambiente",
+        "Mantém a troca abrupta e ainda expõe a senha na configuração da função."
+      ],
+      [
+        "Replicação do segredo para outra Região",
+        "Ela trata recuperação regional, não a janela de troca de senha no banco."
+      ]
+    ],
+    "resolver": "O erro vem do instante em que a única senha muda. Com dois usuários alternados sempre há uma credencial válida.",
+    "executar": [
+      "Crie um segredo com o superusuário que pode clonar e alterar usuários.",
+      "No segredo da aplicação, edite a rotação e escolha Alternating users, apontando o segredo do superusuário.",
+      "Rode `aws secretsmanager rotate-secret --secret-id SEGREDO` e observe os erros de conexão."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma equipe quer que a senha do usuário mestre de um banco Amazon RDS seja gerada, guardada e rotacionada sem escrever nem manter funções Lambda. Qual é a forma mais simples?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar no RDS o gerenciamento da senha mestre pelo Secrets Manager",
+        "O RDS cria o segredo e usa rotação gerenciada, sem função Lambda do cliente."
+      ],
+      [
+        "Guardar a senha em um parâmetro SecureString do Parameter Store com política de expiração",
+        "O Parameter Store avisa sobre expiração, mas não troca a senha no banco."
+      ],
+      [
+        "Criar um segredo e usar o modelo de função de rotação da AWS para o RDS",
+        "A função fica na conta do cliente, que precisa mantê-la."
+      ],
+      [
+        "Ativar a autenticação de banco de dados do IAM no usuário mestre",
+        "Ela troca senha por token em usuários do banco, sem gerar nem rotacionar a senha mestre."
+      ]
+    ],
+    "resolver": "\"Sem manter Lambda\" aponta para a rotação gerenciada, que o RDS oferece para a senha mestre.",
+    "executar": [
+      "Rode `aws rds modify-db-instance --db-instance-identifier BANCO --manage-master-user-password --apply-immediately`.",
+      "Leia o ARN em `MasterUserSecret` com `aws rds describe-db-instances --db-instance-identifier BANCO`.",
+      "Ajuste a aplicação para ler esse segredo e o intervalo de rotação, se preciso."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma aplicação ativa em São Paulo tem recuperação de desastre em Virgínia. O segredo do banco global precisa estar disponível nas duas Regiões e continuar igual após cada rotação, mesmo se a Região principal cair. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Replicar o segredo para a segunda Região no Secrets Manager",
+        "A réplica recebe automaticamente os valores rotacionados e pode ser promovida em um desastre."
+      ],
+      [
+        "Criar um segredo separado em cada Região, com rotação própria em cada uma",
+        "As rotações independentes gerariam senhas diferentes para o mesmo banco."
+      ],
+      [
+        "Ler o segredo de São Paulo a partir de Virgínia por um endpoint de interface",
+        "A leitura falharia justamente quando São Paulo estivesse fora."
+      ],
+      [
+        "Cifrar o segredo com uma chave multi-Região do KMS e réplica em Virgínia",
+        "A chave estaria nas duas Regiões, mas o segredo existiria em uma só."
+      ]
+    ],
+    "resolver": "Mesmo valor nas duas Regiões, atualizado após a rotação e independente da principal: replicação nativa do segredo.",
+    "executar": [
+      "Rode `aws secretsmanager replicate-secret-to-regions --secret-id SEGREDO --add-replica-regions Region=us-east-1,KmsKeyId=ARN_DA_CHAVE_LOCAL`.",
+      "Rotacione na Região principal e compare as versões.",
+      "No desastre, promova com `aws secretsmanager stop-replication-to-replica --secret-id SEGREDO --region us-east-1`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma role na conta B precisa ler um segredo da conta A. O segredo usa a chave gerenciada `aws/secretsmanager`. A role já tem permissão de IAM para ler o segredo. O que ainda é necessário na conta A? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Anexar ao segredo uma política de recurso que autorize a role da conta B",
+        "Acesso entre contas exige permissão também do lado do recurso."
+      ],
+      [
+        "Trocar a chave do segredo por uma gerenciada pelo cliente que autorize a role a decifrar",
+        "A política da chave gerenciada pela AWS não pode ser editada para outra conta."
+      ],
+      [
+        "Editar a política da chave `aws/secretsmanager` para incluir a conta B",
+        "Políticas de chaves gerenciadas pela AWS não são editáveis."
+      ],
+      [
+        "Compartilhar o segredo pelo AWS RAM",
+        "Segredos do Secrets Manager não são um tipo de recurso compartilhável pelo RAM."
+      ],
+      [
+        "Replicar o segredo para a conta B",
+        "A replicação do Secrets Manager é entre Regiões da mesma conta."
+      ]
+    ],
+    "resolver": "São duas portas: o segredo e a chave. A chave padrão impede o acesso entre contas porque sua política não pode ser alterada.",
+    "executar": [
+      "Rode `aws secretsmanager update-secret --secret-id SEGREDO --kms-key-id ARN_DA_CHAVE_PROPRIA`.",
+      "Aplique com `aws secretsmanager put-resource-policy --secret-id SEGREDO --resource-policy file://politica.json --block-public-policy`.",
+      "Na conta B, inclua `kms:Decrypt` e leia usando o ARN completo do segredo."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa guarda no Secrets Manager credenciais de API da Snowflake e da Salesforce e mantém uma função Lambda de rotação para cada fornecedor. Ela quer manter a rotação automática e aposentar essas funções. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Segredos externos gerenciados do Secrets Manager",
+        "Esse tipo de segredo rotaciona credenciais de parceiros integrados sem função Lambda do cliente."
+      ],
+      [
+        "Rotação gerenciada do Secrets Manager para bancos do Amazon RDS e Aurora",
+        "Ela atende a serviços da AWS, não a fornecedores externos de SaaS."
+      ],
+      [
+        "Parâmetros avançados do Parameter Store com notificação de expiração",
+        "Eles avisam no EventBridge que o valor venceu, mas não o trocam no fornecedor."
+      ],
+      [
+        "Provedores de credenciais OAuth no Amazon Cognito para cada fornecedor",
+        "O Cognito autentica usuários de aplicações e não rotaciona segredos de terceiros."
+      ]
+    ],
+    "resolver": "Fornecedores de SaaS mais fim das funções de rotação: é o caso dos managed external secrets, com lista de parceiros integrados.",
+    "executar": [
+      "Confira na documentação do Secrets Manager, em managed external secrets, se o parceiro e o tipo de credencial são aceitos.",
+      "No console, crie um segredo do tipo de parceiro e informe a role de rotação e os metadados pedidos.",
+      "Teste a rotação, atualize os consumidores e só então remova a função antiga."
+    ]
+  }
+]

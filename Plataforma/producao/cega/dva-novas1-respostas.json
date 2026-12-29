@@ -1,0 +1,126 @@
+{
+ "1": {
+  "r": "AD",
+  "problema": ""
+ },
+ "2": {
+  "r": "D",
+  "problema": ""
+ },
+ "3": {
+  "r": "C",
+  "problema": ""
+ },
+ "4": {
+  "r": "B",
+  "problema": ""
+ },
+ "5": {
+  "r": "AB",
+  "problema": ""
+ },
+ "6": {
+  "r": "C",
+  "problema": ""
+ },
+ "7": {
+  "r": "A",
+  "problema": ""
+ },
+ "8": {
+  "r": "C",
+  "problema": ""
+ },
+ "9": {
+  "r": "B",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "A",
+  "problema": "Defeito menor (o gabarito A segue único): ao ativar a varredura aprimorada, o Inspector só reconhece imagens enviadas recentemente (14 dias na doc do ECR; 7 dias na do Inspector). A imagem de quatro meses fica SCAN_ELIGIBILITY_EXPIRED até ser reenviada, então a configuração sozinha não cobre o caso citado. Correção sugerida: perguntar o que configurar para que as próximas imagens não repitam o problema, ou acrescentar na explicação que as imagens antigas precisam de novo push. Fontes: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced.html e https://docs.aws.amazon.com/inspector/latest/user/scanning-ecr.html"
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "B",
+  "problema": ""
+ },
+ "15": {
+  "r": "B",
+  "problema": ""
+ },
+ "16": {
+  "r": "A",
+  "problema": ""
+ },
+ "17": {
+  "r": "A",
+  "problema": ""
+ },
+ "18": {
+  "r": "A",
+  "problema": ""
+ },
+ "19": {
+  "r": "AC",
+  "problema": ""
+ },
+ "20": {
+  "r": "B",
+  "problema": ""
+ },
+ "21": {
+  "r": "C",
+  "problema": ""
+ },
+ "22": {
+  "r": "B",
+  "problema": ""
+ },
+ "23": {
+  "r": "B",
+  "problema": ""
+ },
+ "24": {
+  "r": "A",
+  "problema": ""
+ },
+ "25": {
+  "r": "B",
+  "problema": ""
+ },
+ "26": {
+  "r": "A",
+  "problema": ""
+ },
+ "27": {
+  "r": "A",
+  "problema": ""
+ },
+ "28": {
+  "r": "C",
+  "problema": ""
+ },
+ "29": {
+  "r": "BD",
+  "problema": ""
+ },
+ "30": {
+  "r": "C",
+  "problema": ""
+ },
+ "31": {
+  "r": "C",
+  "problema": "Ressalva menor (o gabarito C segue único): o CloudFront não comprime objetos que já estão no cache da borda; é preciso invalidá-los. Correção sugerida: citar a invalidação na alternativa C ou na explicação. Fonte: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ServingCompressedFiles.html"
+ }
+}

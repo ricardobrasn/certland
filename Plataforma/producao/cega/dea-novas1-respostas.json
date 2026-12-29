@@ -1,0 +1,946 @@
+{
+"1": {
+"r": "B",
+"problema": ""
+},
+"2": {
+"r": "A",
+"problema": ""
+},
+"3": {
+"r": "A",
+"problema": ""
+},
+"4": {
+"r": "A",
+"problema": ""
+},
+"5": {
+"r": "A",
+"problema": ""
+},
+"6": {
+"r": "C",
+"problema": ""
+},
+"7": {
+"r": "AC",
+"problema": ""
+},
+"8": {
+"r": "B",
+"problema": ""
+},
+"9": {
+"r": "C",
+"problema": ""
+},
+"10": {
+"r": "C",
+"problema": ""
+},
+"11": {
+"r": "B",
+"problema": ""
+},
+"12": {
+"r": "A",
+"problema": ""
+},
+"13": {
+"r": "A",
+"problema": ""
+},
+"14": {
+"r": "A",
+"problema": ""
+},
+"15": {
+"r": "D",
+"problema": ""
+},
+"16": {
+"r": "C",
+"problema": ""
+},
+"17": {
+"r": "D",
+"problema": ""
+},
+"18": {
+"r": "B",
+"problema": ""
+},
+"19": {
+"r": "A",
+"problema": ""
+},
+"20": {
+"r": "BC",
+"problema": ""
+},
+"21": {
+"r": "C",
+"problema": ""
+},
+"22": {
+"r": "B",
+"problema": ""
+},
+"23": {
+"r": "B",
+"problema": ""
+},
+"24": {
+"r": "B",
+"problema": ""
+},
+"25": {
+"r": "A",
+"problema": ""
+},
+"26": {
+"r": "C",
+"problema": ""
+},
+"27": {
+"r": "B",
+"problema": ""
+},
+"28": {
+"r": "D",
+"problema": ""
+},
+"29": {
+"r": "D",
+"problema": ""
+},
+"30": {
+"r": "B",
+"problema": ""
+},
+"31": {
+"r": "AB",
+"problema": ""
+},
+"32": {
+"r": "D",
+"problema": ""
+},
+"33": {
+"r": "A",
+"problema": ""
+},
+"34": {
+"r": "A",
+"problema": ""
+},
+"35": {
+"r": "C",
+"problema": ""
+},
+"36": {
+"r": "C",
+"problema": ""
+},
+"37": {
+"r": "AD",
+"problema": ""
+},
+"38": {
+"r": "B",
+"problema": ""
+},
+"39": {
+"r": "B",
+"problema": ""
+},
+"40": {
+"r": "C",
+"problema": ""
+},
+"41": {
+"r": "B",
+"problema": ""
+},
+"42": {
+"r": "A",
+"problema": ""
+},
+"43": {
+"r": "A",
+"problema": ""
+},
+"44": {
+"r": "B",
+"problema": ""
+},
+"45": {
+"r": "C",
+"problema": ""
+},
+"46": {
+"r": "D",
+"problema": ""
+},
+"47": {
+"r": "B",
+"problema": ""
+},
+"48": {
+"r": "C",
+"problema": ""
+},
+"49": {
+"r": "A",
+"problema": ""
+},
+"50": {
+"r": "A",
+"problema": ""
+},
+"51": {
+"r": "B",
+"problema": ""
+},
+"52": {
+"r": "AC",
+"problema": ""
+},
+"53": {
+"r": "B",
+"problema": ""
+},
+"54": {
+"r": "BD",
+"problema": ""
+},
+"55": {
+"r": "C",
+"problema": ""
+},
+"56": {
+"r": "B",
+"problema": ""
+},
+"57": {
+"r": "B",
+"problema": ""
+},
+"58": {
+"r": "B",
+"problema": ""
+},
+"59": {
+"r": "AC",
+"problema": ""
+},
+"60": {
+"r": "B",
+"problema": ""
+},
+"61": {
+"r": "C",
+"problema": ""
+},
+"62": {
+"r": "A",
+"problema": ""
+},
+"63": {
+"r": "B",
+"problema": ""
+},
+"64": {
+"r": "C",
+"problema": ""
+},
+"65": {
+"r": "A",
+"problema": ""
+},
+"66": {
+"r": "D",
+"problema": ""
+},
+"67": {
+"r": "C",
+"problema": ""
+},
+"68": {
+"r": "A",
+"problema": ""
+},
+"69": {
+"r": "BC",
+"problema": ""
+},
+"70": {
+"r": "C",
+"problema": ""
+},
+"71": {
+"r": "A",
+"problema": ""
+},
+"72": {
+"r": "D",
+"problema": ""
+},
+"73": {
+"r": "AD",
+"problema": ""
+},
+"74": {
+"r": "C",
+"problema": ""
+},
+"75": {
+"r": "B",
+"problema": ""
+},
+"76": {
+"r": "C",
+"problema": ""
+},
+"77": {
+"r": "D",
+"problema": ""
+},
+"78": {
+"r": "BD",
+"problema": ""
+},
+"79": {
+"r": "AB",
+"problema": ""
+},
+"80": {
+"r": "B",
+"problema": ""
+},
+"81": {
+"r": "A",
+"problema": ""
+},
+"82": {
+"r": "B",
+"problema": ""
+},
+"83": {
+"r": "D",
+"problema": ""
+},
+"84": {
+"r": "C",
+"problema": ""
+},
+"85": {
+"r": "A",
+"problema": ""
+},
+"86": {
+"r": "D",
+"problema": ""
+},
+"87": {
+"r": "C",
+"problema": ""
+},
+"88": {
+"r": "BD",
+"problema": ""
+},
+"89": {
+"r": "D",
+"problema": ""
+},
+"90": {
+"r": "B",
+"problema": ""
+},
+"91": {
+"r": "C",
+"problema": ""
+},
+"92": {
+"r": "BC",
+"problema": ""
+},
+"93": {
+"r": "B",
+"problema": ""
+},
+"94": {
+"r": "AC",
+"problema": ""
+},
+"95": {
+"r": "A",
+"problema": ""
+},
+"96": {
+"r": "B",
+"problema": ""
+},
+"97": {
+"r": "C",
+"problema": ""
+},
+"98": {
+"r": "C",
+"problema": ""
+},
+"99": {
+"r": "A",
+"problema": ""
+},
+"100": {
+"r": "A",
+"problema": ""
+},
+"101": {
+"r": "AD",
+"problema": ""
+},
+"102": {
+"r": "B",
+"problema": ""
+},
+"103": {
+"r": "A",
+"problema": ""
+},
+"104": {
+"r": "A",
+"problema": ""
+},
+"105": {
+"r": "A",
+"problema": ""
+},
+"106": {
+"r": "A",
+"problema": ""
+},
+"107": {
+"r": "A",
+"problema": ""
+},
+"108": {
+"r": "D",
+"problema": ""
+},
+"109": {
+"r": "B",
+"problema": ""
+},
+"110": {
+"r": "D",
+"problema": ""
+},
+"111": {
+"r": "B",
+"problema": ""
+},
+"112": {
+"r": "AE",
+"problema": ""
+},
+"113": {
+"r": "B",
+"problema": ""
+},
+"114": {
+"r": "CE",
+"problema": ""
+},
+"115": {
+"r": "C",
+"problema": ""
+},
+"116": {
+"r": "D",
+"problema": ""
+},
+"117": {
+"r": "B",
+"problema": ""
+},
+"118": {
+"r": "C",
+"problema": ""
+},
+"119": {
+"r": "BC",
+"problema": ""
+},
+"120": {
+"r": "B",
+"problema": ""
+},
+"121": {
+"r": "B",
+"problema": ""
+},
+"122": {
+"r": "B",
+"problema": ""
+},
+"123": {
+"r": "C",
+"problema": ""
+},
+"124": {
+"r": "C",
+"problema": "Quase duplicata da questão 180: mesma tabela de versões de pedidos com `atualizado_em` e mesma resposta (`ROW_NUMBER()` por pedido, filtrando 1). Sugestão: manter esta, que trata o empate, e trocar a 180."
+},
+"125": {
+"r": "C",
+"problema": ""
+},
+"126": {
+"r": "A",
+"problema": ""
+},
+"127": {
+"r": "A",
+"problema": ""
+},
+"128": {
+"r": "A",
+"problema": ""
+},
+"129": {
+"r": "A",
+"problema": ""
+},
+"130": {
+"r": "C",
+"problema": ""
+},
+"131": {
+"r": "A",
+"problema": ""
+},
+"132": {
+"r": "D",
+"problema": ""
+},
+"133": {
+"r": "DE",
+"problema": ""
+},
+"134": {
+"r": "BD",
+"problema": ""
+},
+"135": {
+"r": "A",
+"problema": ""
+},
+"136": {
+"r": "B",
+"problema": ""
+},
+"137": {
+"r": "A",
+"problema": ""
+},
+"138": {
+"r": "B",
+"problema": ""
+},
+"139": {
+"r": "A",
+"problema": ""
+},
+"140": {
+"r": "A",
+"problema": ""
+},
+"141": {
+"r": "AD",
+"problema": ""
+},
+"142": {
+"r": "B",
+"problema": ""
+},
+"143": {
+"r": "A",
+"problema": ""
+},
+"144": {
+"r": "A",
+"problema": ""
+},
+"145": {
+"r": "B",
+"problema": ""
+},
+"146": {
+"r": "B",
+"problema": ""
+},
+"147": {
+"r": "A",
+"problema": ""
+},
+"148": {
+"r": "AD",
+"problema": ""
+},
+"149": {
+"r": "D",
+"problema": ""
+},
+"150": {
+"r": "B",
+"problema": ""
+},
+"151": {
+"r": "D",
+"problema": ""
+},
+"152": {
+"r": "AB",
+"problema": ""
+},
+"153": {
+"r": "B",
+"problema": ""
+},
+"154": {
+"r": "B",
+"problema": ""
+},
+"155": {
+"r": "A",
+"problema": ""
+},
+"156": {
+"r": "A",
+"problema": ""
+},
+"157": {
+"r": "C",
+"problema": ""
+},
+"158": {
+"r": "CD",
+"problema": ""
+},
+"159": {
+"r": "A",
+"problema": ""
+},
+"160": {
+"r": "A",
+"problema": ""
+},
+"161": {
+"r": "C",
+"problema": ""
+},
+"162": {
+"r": "C",
+"problema": ""
+},
+"163": {
+"r": "B",
+"problema": ""
+},
+"164": {
+"r": "C",
+"problema": ""
+},
+"165": {
+"r": "B",
+"problema": ""
+},
+"166": {
+"r": "AC",
+"problema": ""
+},
+"167": {
+"r": "C",
+"problema": ""
+},
+"168": {
+"r": "A",
+"problema": ""
+},
+"169": {
+"r": "A",
+"problema": ""
+},
+"170": {
+"r": "AB",
+"problema": ""
+},
+"171": {
+"r": "B",
+"problema": ""
+},
+"172": {
+"r": "C",
+"problema": ""
+},
+"173": {
+"r": "B",
+"problema": ""
+},
+"174": {
+"r": "C",
+"problema": ""
+},
+"175": {
+"r": "A",
+"problema": ""
+},
+"176": {
+"r": "A",
+"problema": ""
+},
+"177": {
+"r": "D",
+"problema": ""
+},
+"178": {
+"r": "D",
+"problema": ""
+},
+"179": {
+"r": "A",
+"problema": "Imprecisão menor: contar os nulos do `TRY_CAST` também conta linhas em que `valor` já era nulo. Sugestão: dizer no enunciado que a coluna `valor` não tem nulos."
+},
+"180": {
+"r": "A",
+"problema": "Quase duplicata da questão 124: mesmo cenário e mesma resposta (`ROW_NUMBER()` por pedido, linha 1). Sugestão: substituir esta por outro tópico."
+},
+"181": {
+"r": "B",
+"problema": ""
+},
+"182": {
+"r": "C",
+"problema": ""
+},
+"183": {
+"r": "C",
+"problema": "Resposta correta, mas vale só para o PySpark engine version 3: grupos com Apache Spark 3.5 não usam o notebook do console do Athena, e sim o SageMaker Unified Studio ou Spark Connect. Sugestão: escrever na alternativa C `com o mecanismo PySpark engine version 3`. Fonte: https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark.html"
+},
+"184": {
+"r": "A",
+"problema": ""
+},
+"185": {
+"r": "A",
+"problema": ""
+},
+"186": {
+"r": "BC",
+"problema": ""
+},
+"187": {
+"r": "C",
+"problema": ""
+},
+"188": {
+"r": "D",
+"problema": ""
+},
+"189": {
+"r": "A",
+"problema": ""
+},
+"190": {
+"r": "A",
+"problema": ""
+},
+"191": {
+"r": "A",
+"problema": ""
+},
+"192": {
+"r": "BC",
+"problema": ""
+},
+"193": {
+"r": "D",
+"problema": ""
+},
+"194": {
+"r": "D",
+"problema": ""
+},
+"195": {
+"r": "D",
+"problema": ""
+},
+"196": {
+"r": "C",
+"problema": ""
+},
+"197": {
+"r": "B",
+"problema": ""
+},
+"198": {
+"r": "C",
+"problema": ""
+},
+"199": {
+"r": "B",
+"problema": ""
+},
+"200": {
+"r": "AB",
+"problema": ""
+},
+"201": {
+"r": "A",
+"problema": ""
+},
+"202": {
+"r": "B",
+"problema": ""
+},
+"203": {
+"r": "A",
+"problema": ""
+},
+"204": {
+"r": "B",
+"problema": ""
+},
+"205": {
+"r": "C",
+"problema": ""
+},
+"206": {
+"r": "A",
+"problema": ""
+},
+"207": {
+"r": "D",
+"problema": ""
+},
+"208": {
+"r": "B",
+"problema": ""
+},
+"209": {
+"r": "AE",
+"problema": ""
+},
+"210": {
+"r": "A",
+"problema": ""
+},
+"211": {
+"r": "B",
+"problema": ""
+},
+"212": {
+"r": "C",
+"problema": ""
+},
+"213": {
+"r": "AD",
+"problema": ""
+},
+"214": {
+"r": "C",
+"problema": ""
+},
+"215": {
+"r": "D",
+"problema": ""
+},
+"216": {
+"r": "B",
+"problema": ""
+},
+"217": {
+"r": "C",
+"problema": ""
+},
+"218": {
+"r": "AC",
+"problema": ""
+},
+"219": {
+"r": "D",
+"problema": ""
+},
+"220": {
+"r": "D",
+"problema": ""
+},
+"221": {
+"r": "D",
+"problema": ""
+},
+"222": {
+"r": "C",
+"problema": ""
+},
+"223": {
+"r": "D",
+"problema": ""
+},
+"224": {
+"r": "C",
+"problema": ""
+},
+"225": {
+"r": "D",
+"problema": ""
+},
+"226": {
+"r": "B",
+"problema": ""
+},
+"227": {
+"r": "C",
+"problema": ""
+},
+"228": {
+"r": "AE",
+"problema": ""
+},
+"229": {
+"r": "A",
+"problema": ""
+},
+"230": {
+"r": "B",
+"problema": ""
+},
+"231": {
+"r": "CD",
+"problema": ""
+},
+"232": {
+"r": "D",
+"problema": ""
+},
+"233": {
+"r": "A",
+"problema": ""
+},
+"234": {
+"r": "D",
+"problema": ""
+},
+"235": {
+"r": "C",
+"problema": ""
+},
+"236": {
+"r": "C",
+"problema": ""
+}
+}

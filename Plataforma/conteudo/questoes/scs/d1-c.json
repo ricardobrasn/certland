@@ -1,0 +1,690 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "VPC Flow Logs de dezenas de contas vão para o Amazon S3 em texto. As consultas do Athena por conta e por hora ficaram lentas e caras, pois leem quase tudo. A equipe quer melhorar isso já na origem, sem jobs de conversão. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recriar os flow logs em formato Parquet, com prefixos compatíveis com Hive e partição por hora",
+    "O Athena lê só as colunas e as partições usadas na consulta, e a entrega já sai nesse formato."
+   ],
+   [
+    "Recriar os flow logs com destino ao CloudWatch Logs e consultar pelo Logs Insights",
+    "Muda a ferramenta, com custo de ingestão maior para esse volume e a mesma leitura por período."
+   ],
+   [
+    "Manter os flow logs e ativar no bucket a classe S3 Intelligent-Tiering",
+    "Reduz o custo de armazenamento, e não o volume lido por consulta."
+   ],
+   [
+    "Manter os flow logs e aumentar o intervalo de agregação para dez minutos",
+    "Dez minutos já é o padrão, e o formato em texto continuaria sendo lido por inteiro."
+   ]
+  ],
+  "resolver": "O custo do Athena segue os dados lidos. Formato colunar e partições reduzem a leitura, e as opções de destino do próprio flow log fazem os dois.",
+  "executar": [
+   "Crie com `aws ec2 create-flow-logs --resource-type VPC --resource-ids VPC_ID --traffic-type ALL --log-destination-type s3 --log-destination BUCKET_ARN --destination-options FileFormat=parquet,HiveCompatiblePartitions=true,PerHourPartition=true`.",
+   "Crie a tabela particionada no Athena.",
+   "Compare o volume lido (Data scanned) antes e depois.",
+   "Exclua o flow log antigo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O log completo de uma web ACL gera terabytes por dia. Para investigações, o time só precisa das requisições bloqueadas ou contadas, e o cabeçalho `authorization` nunca pode ser gravado. Quais ajustes na configuração de log do AWS WAF atendem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Um filtro de log que mantenha as ações BLOCK e COUNT e descarte o restante",
+    "O WAF avalia o filtro antes da entrega, o que reduz o volume gravado."
+   ],
+   [
+    "A redação do cabeçalho `authorization` nos campos do log",
+    "O valor é substituído no registro antes de chegar ao destino."
+   ],
+   [
+    "A desativação da amostragem de requisições na web ACL",
+    "A amostragem é um recurso separado e não muda o log completo."
+   ],
+   [
+    "A criptografia do bucket de destino com uma chave do KMS",
+    "Protege o arquivo, mas o cabeçalho continuaria gravado nele."
+   ],
+   [
+    "Uma regra de ciclo de vida que apague os logs depois de um dia",
+    "O volume seria entregue e cobrado do mesmo jeito, e o histórico necessário se perderia."
+   ]
+  ],
+  "resolver": "Os dois pedidos são tratados antes da gravação: o filtro decide quais registros ficam, e a redação decide quais campos aparecem.",
+  "executar": [
+   "Edite com `aws wafv2 put-logging-configuration --logging-configuration file://log.json`, com `LoggingFilter` e `RedactedFields`.",
+   "Defina `DefaultBehavior` como `DROP` e um filtro `KEEP` para BLOCK e COUNT.",
+   "Confira um registro e veja o cabeçalho como `REDACTED` ou `xxx`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um Application Load Balancer exige certificado do cliente (mTLS em modo verify). Alguns parceiros não conseguem conectar, e os logs de acesso não mostram nada sobre eles. Onde ver o motivo da falha de cada tentativa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Nos logs de conexão do balanceador, no campo `tls_verify_status`",
+    "Eles registram cada conexão, com dados do certificado e o código de falha do handshake."
+   ],
+   [
+    "Nos logs de acesso do balanceador, no campo `ssl_protocol`, com todos os atributos ativados",
+    "Os logs de acesso registram requisições HTTP, que não chegam a existir quando o handshake falha."
+   ],
+   [
+    "Nos VPC Flow Logs do balanceador, no campo `action`",
+    "A conexão TCP é aceita; o erro ocorre depois, no TLS."
+   ],
+   [
+    "No CloudTrail, no evento de associação do trust store",
+    "Mostra a mudança de configuração, e não as conexões dos parceiros."
+   ]
+  ],
+  "resolver": "A falha acontece antes de qualquer requisição HTTP. O registro certo é o de conexões, e não o de acesso.",
+  "executar": [
+   "Ative com `aws elbv2 modify-load-balancer-attributes --load-balancer-arn ALB_ARN --attributes Key=connection_logs.s3.enabled,Value=true Key=connection_logs.s3.bucket,Value=BUCKET`.",
+   "Procure valores `Failed:` em `tls_verify_status`.",
+   "Compare emissor, validade e cadeia com o trust store."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma auditoria quer provar quando objetos de um bucket foram expirados ou movidos de classe por regras de ciclo de vida. A trilha com eventos de dados do bucket não mostra essas operações. Qual fonte de log usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os logs de acesso ao servidor do Amazon S3",
+    "Registram ações do ciclo de vida, como expirações e transições, que o CloudTrail não captura."
+   ],
+   [
+    "Os eventos de gerenciamento do CloudTrail",
+    "Registram quem mudou a regra de ciclo de vida, e não cada objeto afetado por ela."
+   ],
+   [
+    "Os eventos de dados do CloudTrail, com seletor avançado para `DeleteObject`",
+    "O seletor filtra chamadas de API, e o ciclo de vida não as faz."
+   ],
+   [
+    "O S3 Storage Lens com métricas avançadas",
+    "Mostra tendências agregadas, sem um registro por objeto."
+   ]
+  ],
+  "resolver": "A pista é que a ação foi feita pelo próprio S3, e não por uma chamada de API. Os logs de acesso ao servidor trazem essas operações com o prefixo `S3.`.",
+  "executar": [
+   "Ative com `aws s3api put-bucket-logging --bucket BUCKET --bucket-logging-status file://log.json`.",
+   "No Athena, filtre `operation` por `S3.EXPIRE.OBJECT` e `S3.TRANSITION%`.",
+   "Lembre que a entrega é feita em melhor esforço e pode atrasar."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O AWS Network Firewall bloqueia domínios fora de uma lista. O SOC precisa ver quais conexões foram barradas e por qual regra. A configuração atual envia somente os logs do tipo FLOW ao CloudWatch Logs. O que ajustar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar também os logs do tipo ALERT",
+    "Eles registram o tráfego que casa com regras stateful de alerta ou bloqueio, com a assinatura da regra."
+   ],
+   [
+    "Ativar também os logs do tipo TLS",
+    "Relatam eventos da inspeção TLS e dependem de uma configuração própria de decifragem."
+   ],
+   [
+    "Trocar o destino dos logs FLOW para o Amazon S3",
+    "Muda o lugar da gravação, e não o conteúdo do registro."
+   ],
+   [
+    "Ativar os VPC Flow Logs nas sub-redes do firewall, com o campo `action` no formato",
+    "O campo reflete security groups e network ACLs, e não as regras do firewall."
+   ]
+  ],
+  "resolver": "FLOW descreve as conexões; ALERT descreve as regras acionadas. A pergunta é sobre a regra.",
+  "executar": [
+   "Atualize com `aws network-firewall update-logging-configuration --firewall-name NOME --logging-configuration file://log.json`, incluindo um `LogDestinationConfigs` com `LogType` `ALERT`.",
+   "Confirme que as regras de bloqueio geram alerta.",
+   "No Logs Insights, agrupe por `event.alert.signature` e `event.tls.sni`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O SOC reúne logs do CloudTrail, do Windows e de DNS em um domínio do Amazon OpenSearch Service. Ele quer aplicar regras de detecção no padrão Sigma, relacionar achados de fontes diferentes e gerar alertas, sem comprar outra ferramenta. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O plugin Security Analytics do OpenSearch, com detectores por tipo de log",
+    "Traz regras Sigma prontas, aceita regras próprias, correlaciona achados e envia alertas."
+   ],
+   [
+    "O plugin Anomaly Detection do OpenSearch, com um detector para cada índice",
+    "Encontra desvios estatísticos em métricas, sem regras Sigma nem correlação de ameaças."
+   ],
+   [
+    "Os painéis do OpenSearch Dashboards, com um filtro salvo por ameaça",
+    "Dependem de alguém olhar a tela."
+   ],
+   [
+    "O controle de acesso refinado (fine-grained access control) do domínio",
+    "Define quem pode ver cada índice e não detecta ameaças."
+   ]
+  ],
+  "resolver": "Sigma, correlação e alertas são os três recursos do Security Analytics, já incluído no serviço.",
+  "executar": [
+   "Confirme que o domínio usa OpenSearch 2.5 ou mais recente.",
+   "Em OpenSearch Dashboards, abra Security Analytics, Detectors, Create detector.",
+   "Escolha o índice, o tipo de log e as regras.",
+   "Crie um canal de notificação e regras de correlação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A trilha da conta envia eventos a um grupo do CloudWatch Logs. Um analista quer, no Logs Insights, os dez IPs de origem com mais erros `AccessDenied` nas últimas 24 horas. Qual consulta usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`filter errorCode = \"AccessDenied\" | stats count(*) as total by sourceIPAddress | sort total desc | limit 10`",
+    "Filtra o erro, conta por IP, ordena e corta nos dez maiores."
+   ],
+   [
+    "`fields sourceIPAddress, errorCode | filter errorCode = \"AccessDenied\" | sort @timestamp desc | limit 10`",
+    "Mostra os dez eventos mais recentes, sem contar por IP."
+   ],
+   [
+    "`stats count(*) as total by sourceIPAddress | sort total desc | limit 10`",
+    "Conta todos os eventos por IP, e não só os erros."
+   ],
+   [
+    "`filter errorCode = \"AccessDenied\" | stats count_distinct(sourceIPAddress) as total | sort total desc | limit 10`",
+    "Devolve um único número: quantos IPs diferentes tiveram erro."
+   ]
+  ],
+  "resolver": "Um ranking pede quatro passos nesta ordem: filtrar, agrupar, ordenar e limitar.",
+  "executar": [
+   "No console, abra Logs Insights, escolha o grupo e o período de 24 horas.",
+   "Rode a consulta e salve-a.",
+   "Inclua `AccessDeniedException` e `Client.UnauthorizedOperation` se quiser cobrir outros serviços.",
+   "Acrescente `userIdentity.arn` ao agrupamento para ver a identidade."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Vários grupos do CloudWatch Logs recebem mensagens de aplicações em texto, cada uma com nomes de campo diferentes para o IP do cliente. O time quer padronizar os campos na ingestão, para que filtros de métrica e consultas usem um só nome, sem Lambda. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um transformador de logs, com processadores como `grok` e de renomeação de campos",
+    "Os eventos são convertidos na chegada, e consultas, filtros e assinaturas usam a versão transformada."
+   ],
+   [
+    "Uma consulta salva do Logs Insights com o comando `parse`",
+    "Extrai campos só no momento da consulta e não atende aos filtros de métrica."
+   ],
+   [
+    "Um índice de campos (field index) para o IP do cliente em cada um dos grupos de logs das aplicações",
+    "Acelera a busca por um campo existente, sem mudar nomes nem extrair valores do texto."
+   ],
+   [
+    "Um filtro de assinatura para um stream do Firehose com conversão para Parquet",
+    "Leva os dados para fora do CloudWatch Logs, sem padronizar os grupos."
+   ]
+  ],
+  "resolver": "Padronizar na ingestão e sem código é a função dos transformadores. O comando `parse` atua só na leitura.",
+  "executar": [
+   "No grupo de logs, abra a aba Transformer e crie um a partir de uma amostra.",
+   "Use `grok` para extrair e `renameKeys` para padronizar.",
+   "Teste com `aws logs test-transformer --transformer-config file://t.json --log-event-messages file://amostra.json`.",
+   "Crie o filtro de métrica com a opção de aplicar aos logs transformados."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda de resposta a alertas roda sem erro, segundo as métricas, mas não existe grupo de logs para ela no CloudWatch. O código usa `print`. A função de execução só tem permissões para o Amazon SNS. O que resolve?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conceder à função de execução `logs:CreateLogGroup`, `logs:CreateLogStream` e `logs:PutLogEvents`",
+    "Sem elas, o Lambda executa o código, mas não consegue gravar os logs."
+   ],
+   [
+    "Conceder ao serviço CloudWatch Logs permissão para invocar a função, com uma política de recurso",
+    "Isso serve a filtros de assinatura que acionam funções, o caminho inverso."
+   ],
+   [
+    "Ativar os eventos de dados do Lambda no CloudTrail",
+    "Registram as invocações, e não a saída do código."
+   ],
+   [
+    "Trocar `print` por uma biblioteca de logs estruturados",
+    "O Lambda já captura a saída padrão; o que falta é a permissão."
+   ]
+  ],
+  "resolver": "A função executa, mas não há nem grupo de logs. A causa está na função de execução, que não pode escrever no CloudWatch Logs.",
+  "executar": [
+   "Anexe com `aws iam attach-role-policy --role-name FUNCAO_IAM --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole`.",
+   "Invoque com `aws lambda invoke --function-name FUNCAO saida.json`.",
+   "Veja os logs com `aws logs tail /aws/lambda/FUNCAO --follow`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um engenheiro tenta ativar os logs de execução em um estágio de uma REST API do API Gateway em uma Região nova e recebe o erro de que o ARN da função do CloudWatch Logs precisa estar definido na conta. Em outra Região, tudo funciona. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir, nas configurações do API Gateway da Região nova, a função do IAM com permissão de escrita em logs",
+    "O campo `cloudWatchRoleArn` é uma configuração da conta em cada Região."
+   ],
+   [
+    "Definir, na função Lambda de integração, permissão para gravar os logs do API Gateway",
+    "Os logs do estágio são gravados pelo API Gateway, e não pela função integrada."
+   ],
+   [
+    "Criar antes, na Região nova, um grupo de logs com o nome da API",
+    "O grupo é criado pelo serviço, mas só depois de haver uma função autorizada."
+   ],
+   [
+    "Copiar para a Região nova a função do IAM usada na outra",
+    "Funções do IAM são globais; falta apenas apontá-la na configuração regional."
+   ]
+  ],
+  "resolver": "O erro cita a conta e só ocorre em uma Região. A função já existe no IAM, mas não foi informada naquela Região.",
+  "executar": [
+   "Use uma função que confie em `apigateway.amazonaws.com` e tenha `AmazonAPIGatewayPushToCloudWatchLogs`.",
+   "Defina com `aws apigateway update-account --region REGIAO --patch-operations op=replace,path=/cloudwatchRoleArn,value=ROLE_ARN`.",
+   "Ative os logs no estágio e chame a API."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A segurança precisa saber, para cada chamada a uma REST API do API Gateway, o IP do chamador, a identidade, o caminho e o código de resposta, em JSON com campos escolhidos. Corpos de requisição não podem ser gravados. O que ativar no estágio?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Logs de acesso, com um formato JSON baseado em variáveis `$context`",
+    "O formato lista só os campos desejados e gera uma linha por requisição."
+   ],
+   [
+    "Logs de execução no nível INFO, com rastreamento completo de dados",
+    "O rastreamento pode gravar corpos e gera muitas linhas por chamada."
+   ],
+   [
+    "Logs de execução no nível ERROR",
+    "Registram só falhas, sem um registro para cada chamada."
+   ],
+   [
+    "Métricas detalhadas do CloudWatch por método e recurso, com alarmes",
+    "Trazem contagens e latência, sem IP nem identidade."
+   ]
+  ],
+  "resolver": "Quem chamou, com campos sob controle, é o papel dos logs de acesso. Os de execução servem para depurar a API.",
+  "executar": [
+   "Crie o grupo de logs de destino.",
+   "No estágio, ative Custom access logging e informe o ARN do grupo.",
+   "Use campos como `$context.identity.sourceIp`, `$context.identity.userArn`, `$context.resourcePath` e `$context.status`.",
+   "Faça uma chamada e confira o registro."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O GuardDuty está ativo e saudável, mas nunca gerou findings baseados em DNS em uma VPC, nem em testes com o domínio de teste do próprio serviço. As instâncias usam servidores DNS próprios, que encaminham consultas para um provedor público. Qual é a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As consultas não passam pelo resolvedor da Amazon, única fonte de DNS do GuardDuty",
+    "O serviço analisa consultas feitas ao Route 53 VPC Resolver e não vê as de servidores próprios."
+   ],
+   [
+    "O registro de consultas do Route 53 Resolver não foi ativado na VPC",
+    "O GuardDuty usa um fluxo próprio e independente dessa configuração."
+   ],
+   [
+    "Os VPC Flow Logs não foram ativados nas sub-redes dos servidores DNS",
+    "O GuardDuty também recebe os dados de fluxo por um canal independente."
+   ],
+   [
+    "O Runtime Monitoring precisa estar ativo para qualquer finding de DNS",
+    "Ele acrescenta uma fonte, mas os findings de DNS básicos não dependem dele."
+   ]
+  ],
+  "resolver": "A pista são os servidores DNS próprios. Se a consulta não chega ao resolvedor da VPC, a fonte básica de DNS do GuardDuty fica vazia.",
+  "executar": [
+   "Consulte o domínio de teste direto no resolvedor: `dig @169.254.169.253 guarddutyc2activityb.com`.",
+   "Configure os servidores próprios para encaminhar ao resolvedor da VPC.",
+   "Ou ative o Runtime Monitoring, que observa DNS na própria instância.",
+   "Repita o teste e procure `Backdoor:EC2/C&CActivity.B!DNS`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma conta usa só o Security Hub CSPM, sem o novo Security Hub. O padrão FSBP foi ativado, mas dias depois a maioria dos controles aparece sem dados, e o controle Config.1 está reprovado. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o AWS Config com gravação dos tipos de recurso exigidos pelos controles",
+    "Boa parte dos controles usa regras do AWS Config e não avalia nada sem o gravador."
+   ],
+   [
+    "Ativar o Amazon Inspector e o GuardDuty, que fornecem os dados dos controles",
+    "São fontes de outros findings e não alimentam as verificações do padrão."
+   ],
+   [
+    "Criar uma trilha do CloudTrail com eventos de dados para todos os buckets da conta",
+    "Pode atender a um controle específico, mas não explica a falta geral de dados."
+   ],
+   [
+    "Desativar e ativar de novo o padrão FSBP",
+    "Recria os controles, que continuariam sem a fonte de avaliação."
+   ]
+  ],
+  "resolver": "A reprovação de Config.1 aponta direto a causa: falta gravação de recursos. Quando os dois serviços estão ativos, a AWS cria o gravador sozinha, o que não é o caso aqui.",
+  "executar": [
+   "Verifique com `aws configservice describe-configuration-recorder-status`.",
+   "Ative o gravador com a função vinculada ao serviço e os recursos globais em uma Região.",
+   "Aguarde a próxima avaliação e consulte os controles.",
+   "Aplique o mesmo às contas-membro com StackSets."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um administrador aplicou nas instâncias uma segunda configuração do CloudWatch agent, só com um arquivo de log adicional, usando `fetch-config`. Desde então, o log novo chega, mas os logs de segurança anteriores pararam. Qual é a causa e a correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A nova configuração substituiu a anterior; aplicar a segunda com `append-config`",
+    "`fetch-config` troca a configuração em uso, e `append-config` acrescenta outra à existente."
+   ],
+   [
+    "A função da instância perdeu permissões; anexar de novo `CloudWatchAgentServerPolicy`",
+    "O log novo chega, portanto a permissão de escrita continua válida."
+   ],
+   [
+    "O agente só aceita um arquivo por instância; instalar um segundo agente para os demais",
+    "Uma configuração aceita vários arquivos em `collect_list`."
+   ],
+   [
+    "O grupo de logs antigo atingiu a cota de streams; criar outro grupo",
+    "Não há relação entre a coleta interrompida e o número de streams."
+   ]
+  ],
+  "resolver": "O sintoma começou com o comando, e o arquivo novo funciona. O que mudou foi a configuração ativa do agente.",
+  "executar": [
+   "Reaplique a configuração original com `-a fetch-config`.",
+   "Acrescente a segunda com `sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a append-config -m ec2 -s -c ssm:PARAMETRO_2`.",
+   "Confira em `/opt/aws/amazon-cloudwatch-agent/logs/amazon-cloudwatch-agent.log` os arquivos monitorados."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um flow log de VPC com destino ao CloudWatch Logs foi criado há uma hora. O estado mostra `Access error`, e nenhum registro chegou. A VPC tem tráfego. Quais verificações na função do IAM usada pelo flow log podem revelar a causa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Se a política de confiança permite `sts:AssumeRole` a `vpc-flow-logs.amazonaws.com`",
+    "Sem essa confiança, o serviço não consegue assumir a função."
+   ],
+   [
+    "Se a política de permissões inclui criar streams e gravar eventos no CloudWatch Logs",
+    "O serviço precisa dessas ações para publicar os registros."
+   ],
+   [
+    "Se a política de permissões inclui `ec2:DescribeInstances` nas instâncias da VPC",
+    "A captura é feita pela infraestrutura da VPC e não depende de listar instâncias."
+   ],
+   [
+    "Se a função está associada às instâncias por um perfil de instância",
+    "Os flow logs não são gerados pelas instâncias."
+   ],
+   [
+    "Se a política de permissões inclui `s3:PutObject` no bucket de logs",
+    "O destino deste flow log é o CloudWatch Logs."
+   ]
+  ],
+  "resolver": "`Access error` indica problema de permissão na entrega. A função tem duas políticas a conferir: quem pode assumi-la e o que ela pode fazer.",
+  "executar": [
+   "Veja a mensagem com `aws ec2 describe-flow-logs --flow-log-ids FL_ID --query \"FlowLogs[].DeliverLogsErrorMessage\"`.",
+   "Confira a confiança com `aws iam get-role --role-name FUNCAO_IAM`.",
+   "Permita `logs:CreateLogStream`, `logs:PutLogEvents`, `logs:DescribeLogGroups` e `logs:DescribeLogStreams`.",
+   "Aguarde o próximo intervalo de agregação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Depois que alguém reescreveu a bucket policy do bucket central, a trilha da organização parou de entregar arquivos. O campo `LatestDeliveryError` mostra `AccessDenied`. A nova política permite a gravação ao CloudTrail apenas no prefixo da conta de gerenciamento. O que ajustar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Permitir `s3:PutObject` também no prefixo `AWSLogs/ID_DA_ORGANIZACAO/`",
+    "Os arquivos das contas-membro de uma trilha da organização são gravados sob o ID da organização."
+   ],
+   [
+    "Permitir `s3:PutObject` a cada uma das contas-membro da organização",
+    "Quem grava é o serviço CloudTrail, e não as contas."
+   ],
+   [
+    "Permitir `s3:GetObject` ao CloudTrail em todo o bucket central de logs",
+    "O serviço precisa verificar a ACL e gravar, e não ler objetos."
+   ],
+   [
+    "Recriar a trilha em cada conta-membro com o mesmo bucket",
+    "Desfaz a trilha central, e a política continuaria incompleta."
+   ]
+  ],
+  "resolver": "O erro é de acesso na entrega, e a política nova esqueceu o caminho usado pela trilha da organização.",
+  "executar": [
+   "Veja o erro com `aws cloudtrail get-trail-status --name TRILHA_ARN`.",
+   "Na política, permita `s3:GetBucketAcl` no bucket e `s3:PutObject` nos dois prefixos, com a condição `aws:SourceArn` igual ao ARN da trilha.",
+   "Verifique `LatestDeliveryTime` depois da correção.",
+   "Restrinja quem pode alterar a política do bucket."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma regra do EventBridge deveria avisar quando alguém chama `GetSecretValue` em um segredo crítico. A trilha registra eventos de gerenciamento de leitura e gravação, o evento aparece no CloudTrail e o padrão está certo, mas a regra não dispara. Regras para `DeleteSecret` funcionam. O que mudar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O estado da regra para `ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS`",
+    "No estado padrão, a regra não recebe eventos de gerenciamento somente leitura."
+   ],
+   [
+    "O barramento da regra, do padrão para um personalizado",
+    "Eventos de serviços da AWS chegam ao barramento padrão; mudar pioraria o problema."
+   ],
+   [
+    "A trilha, para registrar também eventos de dados do Secrets Manager",
+    "`GetSecretValue` é um evento de gerenciamento e já está sendo registrado."
+   ],
+   [
+    "A política do segredo, para permitir a leitura dele pelo serviço EventBridge",
+    "O EventBridge recebe o evento da chamada, sem ler o segredo."
+   ]
+  ],
+  "resolver": "O contraste é a pista: a escrita dispara, e a leitura não. Eventos somente leitura exigem um estado específico da regra.",
+  "executar": [
+   "Altere com `aws events put-rule --name REGRA --event-pattern file://padrao.json --state ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS`.",
+   "Restrinja o padrão ao ARN do segredo para evitar excesso de eventos.",
+   "Leia o segredo e confira a métrica `TriggeredRules`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um time tenta ativar o log padrão legado de uma distribuição do CloudFront em um bucket recém-criado e recebe erro sobre ACL. A norma da empresa proíbe ativar ACLs em buckets. Como obter os logs respeitando a norma?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o log padrão v2 do CloudFront, com entrega ao mesmo bucket",
+    "A versão 2 usa a entrega de logs do CloudWatch, autorizada por bucket policy, sem depender de ACL."
+   ],
+   [
+    "Usar o log padrão legado, com o Object Ownership em bucket owner preferred",
+    "Essa opção reativa as ACLs, o que a norma proíbe."
+   ],
+   [
+    "Usar os logs de acesso ao servidor do bucket de origem",
+    "Mostram só as buscas do CloudFront na origem, sem os visitantes atendidos pelo cache."
+   ],
+   [
+    "Usar o log padrão legado, com um bucket em outra Região e a mesma configuração",
+    "Buckets novos têm ACLs desativadas em qualquer Região."
+   ]
+  ],
+  "resolver": "O log legado depende de ACL, desativada por padrão em buckets novos. A versão 2 elimina essa dependência.",
+  "executar": [
+   "Na distribuição, abra Logging, Add e escolha Amazon S3.",
+   "Informe o bucket e, se quiser, os campos, o prefixo e o formato Parquet.",
+   "Verifique na bucket policy a permissão a `delivery.logs.amazonaws.com`.",
+   "Faça requisições e aguarde os arquivos."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O Runtime Monitoring do GuardDuty está ativo com agente automático. Instâncias do EC2 em uma VPC sem saída para a internet aparecem com cobertura Unhealthy, embora o agente esteja instalado e em execução. O que verificar primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Se existe na VPC o endpoint de interface `guardduty-data`, acessível na porta 443",
+    "O agente envia os eventos de execução por esse endpoint."
+   ],
+   [
+    "Se os VPC Flow Logs da VPC estão ativos e com destino ao S3",
+    "O agente não usa flow logs, e o GuardDuty tem fonte própria para eles."
+   ],
+   [
+    "Se a Malware Protection for EC2 também está ativa na conta",
+    "É um plano separado, sem relação com a saúde do agente."
+   ],
+   [
+    "Se o security group das instâncias aceita entrada do GuardDuty na porta 443",
+    "A conexão parte do agente; não há acesso de entrada do serviço."
+   ]
+  ],
+  "resolver": "O agente roda, mas não consegue falar com o serviço. Em uma VPC isolada, o caminho é o endpoint de interface do GuardDuty.",
+  "executar": [
+   "Veja o motivo com `aws guardduty list-coverage --detector-id DETECTOR_ID`.",
+   "Confirme o endpoint `com.amazonaws.REGIAO.guardduty-data`, com DNS privado ativo.",
+   "Libere a 443 no security group do endpoint para o CIDR da VPC.",
+   "Confira se os atributos de DNS da VPC estão ativos."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um filtro de assinatura envia logs de segurança do CloudWatch Logs a um Kinesis Data Streams provisionado, lido pelo SIEM. Em horários de pico faltam eventos no SIEM, e a métrica `DeliveryThrottling` sobe. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar a capacidade do stream, com mais shards ou modo sob demanda",
+    "O destino está recusando gravações, e o que não é entregue em 24 horas é descartado."
+   ],
+   [
+    "Aumentar a retenção do grupo de logs de origem",
+    "Guarda os eventos no CloudWatch por mais tempo, sem melhorar a entrega."
+   ],
+   [
+    "Aumentar a retenção do stream de 24 horas para 7 dias",
+    "Ajuda consumidores atrasados, mas não aceita mais gravações por segundo."
+   ],
+   [
+    "Criar no mesmo grupo de logs um segundo filtro de assinatura para o mesmo stream",
+    "Dobraria as gravações em um stream que já está no limite."
+   ]
+  ],
+  "resolver": "O gargalo está na escrita no destino, como indica a métrica. A solução é dar mais vazão ao stream.",
+  "executar": [
+   "Compare `WriteProvisionedThroughputExceeded` com o horário das falhas.",
+   "Mude com `aws kinesis update-stream-mode --stream-arn STREAM_ARN --stream-mode-details StreamMode=ON_DEMAND`.",
+   "Use a distribuição aleatória no filtro com `--distribution Random`.",
+   "Crie alarmes para `DeliveryThrottling` e `DeliveryErrors`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um job do Amazon Macie termina, mas os objetos de um bucket aparecem como não analisados, com erro de acesso negado. Eles usam SSE-KMS com uma chave gerenciada pelo cliente da mesma conta. Outros buckets, com SSE-S3, são analisados. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Permitir na política da chave que `AWSServiceRoleForAmazonMacie` use `kms:Decrypt`",
+    "O Macie lê os objetos com sua função vinculada ao serviço, que precisa poder usar a chave."
+   ],
+   [
+    "Permitir na política do IAM do analista que criou o job a ação `kms:Decrypt`",
+    "O job não usa as permissões de quem o criou para ler os objetos."
+   ],
+   [
+    "Anexar à função vinculada ao serviço do Macie uma política com `kms:Decrypt`",
+    "As permissões de funções vinculadas ao serviço não podem ser editadas."
+   ],
+   [
+    "Trocar a chave por uma com material importado",
+    "A origem do material não altera a autorização de uso."
+   ]
+  ],
+  "resolver": "A diferença entre os buckets é a chave gerenciada pelo cliente. Como a função do Macie não é editável, a permissão tem de estar na política da chave.",
+  "executar": [
+   "Adicione à política da chave uma instrução que permita `kms:Decrypt` ao ARN da função vinculada ao serviço.",
+   "Aplique com `aws kms put-key-policy --key-id CHAVE_ID --policy-name default --policy file://chave.json`.",
+   "Execute o job de novo e confira os resultados da descoberta."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um banco Aurora PostgreSQL guarda dados regulados. O auditor exige um registro quase em tempo real da atividade no banco, que os próprios DBAs não possam desligar nem alterar, para consumo por uma ferramenta externa. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Database Activity Streams, com controle de acesso ao stream separado dos DBAs",
+    "O fluxo cifrado vai para o Kinesis e é controlado pelo IAM, fora do alcance de quem administra o banco."
+   ],
+   [
+    "A extensão pgAudit, com exportação dos logs do PostgreSQL para o CloudWatch Logs",
+    "Registra comandos, mas um DBA com privilégio pode mudar o que é auditado."
+   ],
+   [
+    "Performance Insights, com retenção longa",
+    "Mostra consultas mais pesadas e esperas, sem trilha de auditoria."
+   ],
+   [
+    "Eventos de gerenciamento do CloudTrail para o Amazon RDS, entregues em um bucket de outra conta",
+    "Cobrem a API do serviço, e não os comandos SQL executados."
+   ]
+  ],
+  "resolver": "A exigência decisiva é a separação de funções: quem administra o banco não controla a auditoria. O Database Activity Streams foi feito para isso.",
+  "executar": [
+   "Inicie com `aws rds start-activity-stream --resource-arn CLUSTER_ARN --mode async --kms-key-id CHAVE_ID --apply-immediately`.",
+   "No IAM, negue aos DBAs `rds:StopActivityStream` e o acesso ao stream do Kinesis.",
+   "Conecte o consumidor ao stream criado automaticamente.",
+   "Escolha o modo síncrono se a precisão for mais importante que o desempenho."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um appliance de segurança ficou 20 dias sem conexão. Ao voltar, um script enviou os eventos guardados ao CloudWatch Logs com `PutLogEvents`, usando a data original. Os eventos mais recentes aparecem, mas os dos primeiros dias não. O grupo tem retenção de um ano. O que explica a falta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O CloudWatch Logs recusa eventos com data de mais de 14 dias",
+    "A chamada aceita os demais e informa os recusados em `rejectedLogEventsInfo`."
+   ],
+   [
+    "O CloudWatch Logs apagou os eventos antigos por causa da retenção do grupo",
+    "A retenção é de um ano, bem maior que o atraso dos eventos."
+   ],
+   [
+    "O script precisa de um token de sequência para cada dia enviado",
+    "Tokens de sequência deixaram de ser exigidos nessa chamada."
+   ],
+   [
+    "O script precisa criar um stream separado para cada dia",
+    "Um stream aceita eventos de dias diferentes, desde que os lotes sigam as regras de tempo."
+   ]
+  ],
+  "resolver": "O corte por idade é a pista: 20 dias de atraso ultrapassam o limite de 14 dias. A resposta da API avisa, mas o script não a verificou.",
+  "executar": [
+   "Verifique na resposta o campo `rejectedLogEventsInfo.tooOldLogEventEndIndex`.",
+   "Grave os eventos mais antigos no S3 e consulte-os com o Athena.",
+   "Crie um alarme para a ausência de eventos do appliance, para notar a falha cedo."
+  ]
+ }
+]

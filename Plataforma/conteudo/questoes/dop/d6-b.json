@@ -1,0 +1,828 @@
+[
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Um banco precisa que as chaves usadas na criptografia de objetos do S3 e de volumes do EBS sejam geradas e usadas em HSMs de locatário único controlados por ele. A integração nativa desses serviços com o KMS deve ser mantida. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um repositório de chaves personalizado do KMS apoiado em um cluster do CloudHSM",
+    "As chaves ficam no cluster do cliente e continuam utilizáveis pelos serviços integrados ao KMS."
+   ],
+   [
+    "Um cluster do CloudHSM com criptografia feita pela aplicação antes do envio",
+    "Atende ao controle dos HSMs, mas abandona a integração nativa do S3 e do EBS."
+   ],
+   [
+    "Chaves do KMS com material importado de um HSM próprio da empresa",
+    "O material fica nos HSMs do KMS, que são compartilhados entre clientes."
+   ],
+   [
+    "Chaves multirregionais do KMS com política que negue acesso à própria AWS",
+    "A política controla quem usa a chave, não em que HSM ela reside."
+   ]
+  ],
+  "resolver": "HSM de locatário único aponta para o CloudHSM; integração nativa aponta para o KMS. O repositório personalizado une os dois.",
+  "executar": [
+   "Crie um cluster do CloudHSM com ao menos dois HSMs em zonas diferentes e ative-o.",
+   "Em KMS > Custom key stores, crie e conecte o repositório ao cluster.",
+   "Crie uma chave simétrica com origem AWS CloudHSM e use-a em um bucket de teste."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "A conta A compartilha com a conta B uma AMI cujos snapshots usam uma chave KMS gerenciada pelo cliente. Na conta B, um grupo do Auto Scaling com o papel vinculado padrão encerra as instâncias logo após iniciá-las, por erro de chave. Quais ações resolvem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Permitir, na política da chave, que a conta B use a chave e crie concessões",
+    "A conta dona da chave precisa autorizar a outra conta, incluindo `kms:CreateGrant`."
+   ],
+   [
+    "Criar, a partir da conta B, uma concessão da chave para o papel vinculado do Auto Scaling",
+    "A política do papel vinculado não é editável, então a concessão é o meio de lhe dar uso da chave externa."
+   ],
+   [
+    "Editar a política do papel vinculado do Auto Scaling para incluir `kms:Decrypt`",
+    "As permissões de papéis vinculados a serviço são definidas pela AWS e não podem ser alteradas."
+   ],
+   [
+    "Tornar a AMI pública durante a implantação e voltar a privada em seguida",
+    "AMIs com snapshots criptografados não podem ser públicas, e isso não resolve a chave."
+   ],
+   [
+    "Ativar a rotação automática da chave para que a conta B receba uma cópia",
+    "A rotação troca o material dentro da mesma chave e não a copia para outra conta."
+   ]
+  ],
+  "resolver": "O compartilhamento da AMI funcionou; faltou a chave. São dois passos: a conta A confia na conta B, e a conta B delega ao papel vinculado por concessão.",
+  "executar": [
+   "Na conta A, adicione a conta B à política da chave com as ações de uso e `kms:CreateGrant`.",
+   "Na conta B, rode `aws kms create-grant --key-id <arn> --grantee-principal <arn do AWSServiceRoleForAutoScaling>` com as operações necessárias.",
+   "Inicie uma atividade de escala e confira o histórico do grupo."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma aplicação criptografa campos no cliente com o KMS antes de gravar em uma tabela global do DynamoDB. Na segunda Região, a leitura deve funcionar mesmo com a primeira fora do ar, sem recriptografar os itens. Como configurar as chaves?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar uma chave multirregional, com a primária em uma Região e uma réplica na outra",
+    "As chaves relacionadas têm o mesmo material e ID, e uma abre o que a outra criptografou."
+   ],
+   [
+    "Usar uma chave por Região com o mesmo alias e a mesma política de chave nas duas",
+    "O alias igual não iguala o material, e a segunda chave não abriria os dados da primeira."
+   ],
+   [
+    "Usar uma chave de Região única e chamar o endpoint do KMS da primeira Região",
+    "A leitura dependeria da Região que deve poder ficar fora do ar."
+   ],
+   [
+    "Usar a chave gerenciada pela AWS do DynamoDB, que é replicada junto com a tabela",
+    "Ela é regional, serve à criptografia em repouso do serviço e não pode ser usada pelo cliente."
+   ]
+  ],
+  "resolver": "O dado cifrado viaja entre Regiões, então a chave precisa ser interoperável. É o caso clássico de chave multirregional com criptografia no cliente.",
+  "executar": [
+   "Crie a chave em KMS > Create key > Advanced options > Multi-Region key.",
+   "Rode `aws kms replicate-key --key-id mrk-... --replica-region us-west-2`.",
+   "Criptografe em uma Região e descriptografe na outra com a chave local."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Um bucket que recebe milhões de objetos pequenos usa SSE-KMS com chave gerenciada pelo cliente. A conta do KMS disparou, e há erros de limite de requisições. A chave própria e sua auditoria devem ser mantidas. Qual mudança reduz as chamadas ao KMS?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a chave de bucket do S3 na criptografia padrão do bucket",
+    "O S3 usa uma chave intermediária por bucket e deixa de chamar o KMS a cada objeto."
+   ],
+   [
+    "Trocar a criptografia padrão do bucket para SSE-S3",
+    "Elimina as chamadas, mas abandona a chave gerenciada pelo cliente exigida."
+   ],
+   [
+    "Aplicar criptografia em duas camadas com DSSE-KMS no bucket",
+    "Acrescenta uma camada de criptografia e não foi feita para reduzir chamadas."
+   ],
+   [
+    "Dividir os objetos entre dez buckets que usem a mesma chave",
+    "O número de chamadas continua igual, pois cada objeto ainda gera a sua."
+   ]
+  ],
+  "resolver": "É preciso manter SSE-KMS e cortar chamadas: a S3 Bucket Key existe para isso. Ela vale para objetos novos.",
+  "executar": [
+   "Em S3 > bucket > Properties > Default encryption, marque Bucket Key como Enable.",
+   "Para objetos antigos, copie-os sobre si mesmos com o S3 Batch Operations.",
+   "Compare os eventos `GenerateDataKey` no CloudTrail antes e depois."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Instâncias em sub-redes privadas de 20 VPCs saem para a internet por uma VPC central ligada a um Transit Gateway. A saída HTTPS deve ser permitida só para uma lista de domínios, sem instalar agentes nem configurar proxy nas instâncias. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS Network Firewall na VPC central com regra de lista de domínios permitidos",
+    "Inspeciona o SNI das conexões TLS e bloqueia o que não está na lista, de forma transparente."
+   ],
+   [
+    "Grupos de segurança com regras de saída que citem os domínios permitidos",
+    "Grupos de segurança aceitam endereços, listas de prefixos e outros grupos, não nomes de domínio."
+   ],
+   [
+    "AWS WAF associado ao gateway NAT com regra de correspondência de domínio",
+    "O WAF protege recursos HTTP de entrada, como ALB e CloudFront, e não se associa a NAT."
+   ],
+   [
+    "ACLs de rede nas sub-redes do gateway NAT com os endereços resolvidos dos domínios",
+    "Os endereços mudam com frequência, e a lista ficaria incorreta."
+   ]
+  ],
+  "resolver": "Filtro de saída por nome de domínio, transparente e central, é função do Network Firewall com grupo de regras stateful.",
+  "executar": [
+   "Crie um grupo de regras stateful do tipo Domain list, com ação Allow e protocolo HTTPS.",
+   "Implante o firewall em sub-redes dedicadas da VPC central, uma por zona.",
+   "Ajuste as rotas do Transit Gateway e do NAT para passar pelos endpoints do firewall e ative o modo appliance no anexo."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Um teste de intrusão mostrou que uma instância sem acesso à internet conseguiu vazar dados codificando-os em consultas DNS feitas ao resolvedor da VPC. Como bloquear esse canal em todas as VPCs da organização?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar o Route 53 Resolver DNS Firewall, com as regras distribuídas pelo Firewall Manager",
+    "Filtra as consultas feitas ao resolvedor por domínio, e o Firewall Manager aplica isso à organização."
+   ],
+   [
+    "Remover a rota padrão das sub-redes e negar a porta 53 de saída nos grupos de segurança",
+    "O tráfego para o resolvedor da VPC não é filtrado por grupos de segurança."
+   ],
+   [
+    "Ativar os logs de consulta do resolvedor em todas as VPCs e revisá-los toda semana",
+    "Ajuda a investigar, mas não bloqueia as consultas."
+   ],
+   [
+    "Usar o AWS Shield Advanced, com proteção para as zonas hospedadas privadas da empresa",
+    "O Shield trata ataques de negação de serviço e não inspeciona consultas de saída."
+   ]
+  ],
+  "resolver": "O canal é o resolvedor da própria VPC, que escapa de grupos de segurança e de rotas. Quem filtra ali é o DNS Firewall.",
+  "executar": [
+   "Crie um grupo de regras com a lista gerenciada de ameaças e, se possível, uma lista de domínios permitidos.",
+   "No Firewall Manager, crie uma política do tipo Route 53 Resolver DNS Firewall para a organização.",
+   "De uma instância, rode `dig` para um domínio bloqueado e veja a resposta."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma sub-rede pública hospeda servidores web acessados por clientes na porta 443. Após uma nova ACL de rede, o acesso parou. Ela permite a entrada na 443 e a saída na 443, e os grupos de segurança não mudaram. Também é preciso barrar uma faixa de IPs maliciosos. Quais ajustes fazer? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Permitir na ACL a saída TCP para as portas 1024-65535",
+    "ACLs não guardam estado, e as respostas aos clientes saem para portas efêmeras."
+   ],
+   [
+    "Criar na ACL uma regra de negação da faixa com número menor que o da permissão",
+    "As regras são avaliadas em ordem crescente, e a primeira que corresponde é aplicada."
+   ],
+   [
+    "Criar no grupo de segurança uma regra de negação para a faixa maliciosa",
+    "Grupos de segurança só têm regras de permissão."
+   ],
+   [
+    "Permitir no grupo de segurança a saída para as portas efêmeras dos clientes",
+    "Grupos de segurança guardam estado, e a resposta já é liberada automaticamente."
+   ],
+   [
+    "Criar na ACL a negação da faixa com número maior que o da permissão da 443",
+    "A permissão seria avaliada antes, e a negação nunca teria efeito."
+   ]
+  ],
+  "resolver": "Duas propriedades das ACLs decidem: não guardam estado e avaliam as regras por ordem numérica.",
+  "executar": [
+   "Em VPC > Network ACLs, adicione a regra de saída para `1024-65535`.",
+   "Adicione na entrada a regra 50 com Deny para a faixa, antes da regra 100.",
+   "Confirme nos VPC Flow Logs registros `ACCEPT` dos clientes e `REJECT` da faixa."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma API pública atrás de um ALB sofre abuso: um mesmo valor do cabeçalho `x-api-key` é usado a partir de milhares de IPs, cada um com poucas requisições. É preciso limitar o volume por chave, sem mudar a aplicação. O que configurar no AWS WAF?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra baseada em taxa com o cabeçalho como chave de agregação",
+    "A contagem passa a ser feita por valor do cabeçalho, seja qual for o IP."
+   ],
+   [
+    "Uma regra baseada em taxa que agregue pelo IP de origem",
+    "Cada IP fica abaixo do limite, então nada seria bloqueado."
+   ],
+   [
+    "O grupo de regras gerenciado de reputação de IP da Amazon",
+    "Bloqueia endereços conhecidos como maliciosos e não conta o uso por chave."
+   ],
+   [
+    "Uma regra de correspondência geográfica para os países sem clientes",
+    "Os IPs podem estar em qualquer país, e o volume por chave continua livre."
+   ]
+  ],
+  "resolver": "O padrão que identifica o abuso é o cabeçalho, não o endereço. Regras de taxa aceitam chaves de agregação personalizadas.",
+  "executar": [
+   "No pacote de proteção (web ACL), adicione uma regra do tipo Rate-based.",
+   "Em Request aggregation, escolha Custom keys > Header `x-api-key`.",
+   "Comece com a ação Count, avalie as amostras e só então mude para Block."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Grupos de segurança com SSH aberto para `0.0.0.0/0` aparecem com frequência em 90 contas. A segurança quer detectar e corrigir isso de forma central, inclusive em contas e recursos novos, sem escrever código. Qual solução usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma política de auditoria de conteúdo de grupos de segurança do Firewall Manager, com remediação",
+    "Compara as regras com as permitidas e corrige as violações em toda a organização."
+   ],
+   [
+    "Uma política de grupos de segurança não utilizados do Firewall Manager, com remediação",
+    "Remove grupos ociosos ou redundantes, sem julgar o conteúdo das regras."
+   ],
+   [
+    "Uma verificação do Trusted Advisor para portas irrestritas, com relatório semanal por e-mail",
+    "Aponta o problema, mas não corrige e depende de ação em cada conta."
+   ],
+   [
+    "Uma SCP que negue `ec2:AuthorizeSecurityGroupIngress` em todas as contas-membro",
+    "Impediria qualquer regra de entrada nova, inclusive legítima, e não corrige as existentes."
+   ]
+  ],
+  "resolver": "Detectar e corrigir conteúdo de regras em toda a organização, sem código, é a política de auditoria de conteúdo do Firewall Manager.",
+  "executar": [
+   "Ative o AWS Config nas contas e defina o administrador do Firewall Manager.",
+   "Crie a política Security group > Auditing and enforcement of security group rules.",
+   "Rode primeiro só com identificação, revise as violações e depois ative Auto remediate."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Parceiros enviam arquivos a um bucket S3, e uma aplicação os processa em seguida. Nenhum arquivo pode ser lido pela aplicação antes de passar por verificação de malware. A equipe não quer manter servidores de antivírus. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "GuardDuty Malware Protection for S3 com marcação e política que exija a tag de objeto limpo",
+    "Os objetos novos são verificados e recebem a tag do resultado, e a política só libera a leitura dos limpos."
+   ],
+   [
+    "Amazon Macie com um job de descoberta contínuo e alertas no EventBridge",
+    "O Macie procura dados sensíveis, não malware."
+   ],
+   [
+    "Amazon Inspector com varredura de S3 e bloqueio de objetos com achado crítico",
+    "O Inspector avalia instâncias, imagens e funções, e não verifica objetos do S3."
+   ],
+   [
+    "S3 Object Lock com retenção de uma hora para dar tempo à verificação manual",
+    "O Object Lock impede apagar ou sobrescrever; a leitura continua liberada."
+   ]
+  ],
+  "resolver": "São dois requisitos: verificar sem servidores e impedir a leitura antes do resultado. A tag aplicada pelo GuardDuty permite o segundo.",
+  "executar": [
+   "Em GuardDuty > Malware Protection for S3, ative o bucket com a opção de marcar objetos.",
+   "Na política do bucket, exceto para o papel usado pelo GuardDuty, negue `s3:GetObject` quando `s3:ExistingObjectTag/GuardDutyMalwareScanStatus` for diferente de `NO_THREATS_FOUND`.",
+   "Envie o arquivo de teste EICAR e confirme o bloqueio."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Instâncias em sub-redes privadas acessam o S3 por um endpoint de gateway. A segurança teme que um processo comprometido copie dados para um bucket de uma conta externa usando credenciais dessa outra conta. Onde aplicar o controle?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Na política do endpoint, exigindo `aws:ResourceOrgID` igual ao ID da organização",
+    "Todo pedido que passa pelo endpoint é avaliado, sejam quais forem as credenciais."
+   ],
+   [
+    "Na política do papel das instâncias, permitindo só os buckets da empresa",
+    "O processo usaria credenciais da conta externa, e essa política não seria avaliada."
+   ],
+   [
+    "Em uma SCP na raiz que negue `s3:PutObject` em buckets fora da organização",
+    "A SCP só alcança identidades da organização, e a credencial usada é externa."
+   ],
+   [
+    "No grupo de segurança das instâncias, liberando só a lista de prefixos do S3",
+    "A lista cobre o S3 inteiro da Região, incluindo buckets de terceiros."
+   ]
+  ],
+  "resolver": "Com credenciais externas, controles sobre a sua identidade não valem. Resta controlar o caminho de rede: a política do endpoint.",
+  "executar": [
+   "Em VPC > Endpoints, edite a política do endpoint do S3.",
+   "Permita as ações só com `StringEquals` em `aws:ResourceOrgID`.",
+   "Abra exceções para buckets da própria AWS que as instâncias usem, como os de repositórios de pacotes."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.2",
+  "enunciado": "Uma empresa quer aplicar, em todas as contas da organização, um mesmo conjunto de 25 regras do AWS Config com as respectivas ações de remediação, tratado como uma unidade só e que contas-membro não possam alterar. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um pacote de conformidade da organização, implantado pelo administrador delegado",
+    "Reúne regras e remediações em um modelo e o implanta em todas as contas como item protegido."
+   ],
+   [
+    "Um agregador do AWS Config na conta de segurança, com autorização da organização",
+    "O agregador só reúne dados para consulta; não implanta regras."
+   ],
+   [
+    "Um conjunto de permissões do Identity Center que crie as regras no primeiro acesso",
+    "Conjuntos de permissões definem acesso de pessoas e não criam recursos."
+   ],
+   [
+    "Um documento do Systems Manager State Manager associado a todas as instâncias",
+    "Mantém o estado de instâncias gerenciadas, sem relação com regras do Config."
+   ]
+  ],
+  "resolver": "Regras mais remediações como uma unidade é a definição de pacote de conformidade, que tem versão para a organização inteira.",
+  "executar": [
+   "Ative o Config em todas as contas e registre o administrador delegado de `config-multiaccountsetup.amazonaws.com`.",
+   "Escreva o modelo YAML com as regras e `AWS::Config::RemediationConfiguration`.",
+   "Rode `aws configservice put-organization-conformance-pack` e acompanhe o status por conta."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "A equipe quer ser avisada quando o volume de chamadas de escrita à API, como `RunInstances` ou `DeleteSnapshot`, fugir do padrão normal da conta, sem definir limites manuais por API. Já existe uma trilha de eventos de gerenciamento. O que ativar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Eventos de Insights de taxa de chamadas de API na trilha existente",
+    "O CloudTrail aprende a linha de base e registra um evento quando a taxa se desvia dela."
+   ],
+   [
+    "Eventos de dados na trilha existente, com seletores para EC2 e EBS",
+    "Aumentam o detalhe registrado, mas não identificam desvios de padrão."
+   ],
+   [
+    "Filtros de métrica no CloudWatch Logs com um alarme estático por API",
+    "Exige criar e ajustar um limite para cada API, o que se quer evitar."
+   ],
+   [
+    "Validação de integridade dos arquivos de log, com alerta por SNS",
+    "Prova que os arquivos não foram alterados e não analisa volumes."
+   ]
+  ],
+  "resolver": "Desvio do padrão normal sem limites manuais descreve o CloudTrail Insights, que calcula a linha de base sozinho.",
+  "executar": [
+   "Rode `aws cloudtrail put-insight-selectors --trail-name org --insight-selectors '[{\"InsightType\":\"ApiCallRateInsight\"}]'`.",
+   "Aguarde o serviço formar a linha de base.",
+   "Crie uma regra no EventBridge para o tipo `AWS Insight via CloudTrail` com destino SNS."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Um auditor precisa saber quem apagou objetos no prefixo `contratos/` de um bucket com bilhões de leituras por mês. A trilha atual só tem eventos de gerenciamento. Como registrar isso com o menor custo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar seletores avançados de eventos de dados para `DeleteObject` no prefixo desejado",
+    "Só os eventos que atendem aos seletores são registrados e cobrados."
+   ],
+   [
+    "Ativar eventos de dados do S3 para todos os buckets e filtrar depois com o Athena",
+    "Registra e cobra bilhões de leituras que não interessam."
+   ],
+   [
+    "Ativar um segundo registro de eventos de gerenciamento só de escrita na mesma conta",
+    "Exclusão de objeto é evento de dados e não aparece entre os de gerenciamento."
+   ],
+   [
+    "Ativar o versionamento do bucket e comparar os marcadores de exclusão todo mês",
+    "Mostra que houve exclusão, mas não quem a fez."
+   ]
+  ],
+  "resolver": "Operações em objetos são eventos de dados, cobrados por volume. Os seletores avançados filtram por nome do evento e por ARN.",
+  "executar": [
+   "Em CloudTrail > Trails, edite Data events e escolha S3 com Custom log selector.",
+   "Defina `eventName` igual a `DeleteObject` e, para o prefixo, `resources.ARN` começando com `arn:aws:s3:::bucket/contratos/`.",
+   "Apague um objeto de teste e procure o evento nos arquivos da trilha."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Desenvolvedores consultam logs de aplicações no CloudWatch Logs, e números de cartão aparecem em texto claro. Os dados devem ser ocultados em todos os grupos de logs, atuais e futuros, mas a equipe antifraude precisa ver o valor original. Quais ações atendem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Criar uma política de proteção de dados no nível da conta com o identificador de cartão",
+    "A máscara vale para grupos existentes e novos, nos eventos recebidos a partir daí."
+   ],
+   [
+    "Conceder a permissão `logs:Unmask` apenas ao papel da equipe antifraude",
+    "Só quem tem essa permissão consegue exibir os dados sem máscara."
+   ],
+   [
+    "Criptografar os grupos de logs com uma chave KMS que só a equipe antifraude possa usar",
+    "Os desenvolvedores perderiam o acesso ao log inteiro, e não só ao cartão."
+   ],
+   [
+    "Ativar o Amazon Macie nos grupos de logs com um identificador de dados gerenciado",
+    "O Macie analisa buckets do S3 e não mascara eventos do CloudWatch Logs."
+   ],
+   [
+    "Criar um filtro de assinatura que apague os eventos com cartão por meio do Lambda",
+    "Não é possível apagar eventos individuais, e o filtro só entrega cópias."
+   ]
+  ],
+  "resolver": "Mascarar no próprio CloudWatch Logs é a política de proteção de dados; a exceção por equipe é a permissão `logs:Unmask`.",
+  "executar": [
+   "Em CloudWatch > Settings > Logs, crie a Account data protection policy com `CreditCardNumber`.",
+   "Dê `logs:Unmask` ao papel antifraude.",
+   "Grave um evento de teste e compare a consulta normal com o comando `unmask` do Logs Insights."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "A trilha da organização entrega eventos a um grupo do CloudWatch Logs na conta de segurança. A equipe quer um alerta em poucos minutos sempre que o usuário raiz de qualquer conta fizer uma ação. Qual solução reaproveita essa estrutura?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um filtro de métrica para `userIdentity.type` igual a `Root`, com alarme e SNS",
+    "Conta os eventos no grupo de logs já existente e dispara o alarme no primeiro."
+   ],
+   [
+    "Uma consulta agendada do Athena sobre o bucket da trilha, uma vez por dia",
+    "O alerta chegaria com até um dia de atraso."
+   ],
+   [
+    "Uma regra do AWS Config que verifique se o usuário raiz de cada conta tem MFA",
+    "Avalia a configuração do MFA, não o uso do usuário raiz."
+   ],
+   [
+    "Um relatório de credenciais do IAM gerado de hora em hora em cada conta",
+    "Mostra o último uso da senha, exige coleta por conta e não lista ações."
+   ]
+  ],
+  "resolver": "Os eventos de todas as contas já chegam a um só grupo de logs. Falta transformar o padrão em métrica e criar o alarme.",
+  "executar": [
+   "No grupo de logs, crie um Metric filter com `{ $.userIdentity.type = \"Root\" && $.userIdentity.invokedBy NOT EXISTS && $.eventType != \"AwsServiceEvent\" }`.",
+   "Crie um alarme para soma maior ou igual a 1 em 5 minutos.",
+   "Associe o tópico SNS da equipe e teste com um acesso de raiz."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Contêineres no ECS com Fargate podem estar executando mineradores de criptomoeda baixados em tempo de execução. A equipe quer detectar processos e conexões suspeitos dentro das tarefas, sem alterar as imagens. O que ativar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O GuardDuty Runtime Monitoring com gerenciamento automático do agente no Fargate",
+    "O GuardDuty adiciona o agente às tarefas novas e analisa processos, arquivos e rede."
+   ],
+   [
+    "A varredura aprimorada do ECR com o Amazon Inspector em todas as imagens",
+    "Encontra vulnerabilidades na imagem, mas o minerador só aparece durante a execução."
+   ],
+   [
+    "O Container Insights do CloudWatch com um alarme para uso elevado de CPU",
+    "Mostra consumo de recursos e não identifica processos nem ameaças."
+   ],
+   [
+    "Os VPC Flow Logs das sub-redes com uma consulta diária no Athena",
+    "Mostram conexões por endereço, sem visão dos processos nas tarefas."
+   ]
+  ],
+  "resolver": "Ver processos dentro da tarefa exige telemetria de execução. No Fargate, o agente é gerenciado pelo próprio GuardDuty.",
+  "executar": [
+   "Em GuardDuty > Runtime Monitoring, ative o recurso e Automated agent configuration para Fargate.",
+   "Garanta que o papel de execução das tarefas possa baixar a imagem do agente no ECR.",
+   "Force uma nova implantação dos serviços e confira a aba Runtime coverage."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "O GuardDuty apontou comportamento anômalo de um papel do IAM. Os analistas precisam entender, em um grafo visual e sem escrever consultas, que IPs, recursos e outros achados se relacionam com o papel nas últimas semanas. Qual serviço atende melhor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Detective, que correlaciona CloudTrail, VPC Flow Logs e achados do GuardDuty",
+    "Monta um grafo de comportamento com histórico e visualizações prontas para a investigação."
+   ],
+   [
+    "Amazon Athena, com tabelas sobre os arquivos do CloudTrail e dos VPC Flow Logs no S3",
+    "Responde às perguntas, mas exige escrever SQL e montar a correlação à mão."
+   ],
+   [
+    "AWS Security Hub CSPM, com insights personalizados agrupados pelo papel do IAM",
+    "Agrupa achados e conformidade, sem reconstruir a atividade do papel ao longo do tempo."
+   ],
+   [
+    "Amazon Inspector, com a pontuação de risco dos recursos usados pelo papel",
+    "Avalia vulnerabilidades de software e exposição de rede, não a atividade de identidades."
+   ]
+  ],
+  "resolver": "Detectar é com o GuardDuty; investigar a causa com histórico correlacionado e visual é com o Detective.",
+  "executar": [
+   "Ative o Detective na conta administradora delegada da organização.",
+   "No achado do GuardDuty, escolha Investigate with Detective.",
+   "No perfil do papel, ajuste o período e compare os locais e as APIs novas com a linha de base."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Uma empresa quer reunir logs de segurança da AWS e de um firewall de terceiros em um formato único, armazenados na própria conta dela, para que duas ferramentas de análise diferentes os consultem. Contas novas devem entrar automaticamente. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Security Lake com a origem personalizada e dois assinantes",
+    "Normaliza as origens no esquema OCSF em Parquet no S3 da empresa e controla o acesso dos assinantes."
+   ],
+   [
+    "Amazon CloudWatch Logs com assinaturas entre contas para uma conta central",
+    "Centraliza logs, mas a normalização em um esquema comum ficaria a cargo da empresa."
+   ],
+   [
+    "AWS Security Hub CSPM com integração do firewall e agregação entre Regiões",
+    "Trabalha com achados no formato ASFF, não com o volume de logs brutos."
+   ],
+   [
+    "Amazon GuardDuty com lista de ameaças própria e exportação de achados ao S3",
+    "Exporta apenas achados e não recebe logs do firewall de terceiros."
+   ]
+  ],
+  "resolver": "Formato comum, dados na própria conta e vários consumidores são a descrição do Security Lake: OCSF, S3 e assinantes.",
+  "executar": [
+   "Na conta administradora delegada, ative o Security Lake e escolha as origens e Regiões.",
+   "Registre o firewall em Custom sources, entregando dados em OCSF e Parquet.",
+   "Crie um assinante para cada ferramenta, com acesso a dados ou por consulta."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "O Amazon Inspector está ativo, mas 40 instâncias Linux com volumes EBS aparecem sem cobertura porque não podem ter o SSM Agent por contrato com o fornecedor. Como obter a varredura de vulnerabilidades de pacotes nelas?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mudar o modo de varredura do EC2 para híbrido nas configurações do Inspector",
+    "Instâncias não gerenciadas pelo SSM passam a ser avaliadas sem agente, por snapshots do EBS."
+   ],
+   [
+    "Ativar os VPC Flow Logs das sub-redes dessas instâncias como fonte do Inspector",
+    "Fluxos de rede não informam os pacotes instalados e não são fonte do Inspector."
+   ],
+   [
+    "Criar endpoints de VPC do Systems Manager nas sub-redes dessas instâncias",
+    "Resolve a conectividade de agentes existentes, mas aqui não há agente."
+   ],
+   [
+    "Agendar uma linha de base do Patch Manager para gerar o inventário de pacotes",
+    "O Patch Manager também depende do SSM Agent instalado na instância."
+   ]
+  ],
+  "resolver": "Sem agente possível, resta a varredura por snapshots, que faz parte do modo híbrido. O modo só com agente ignora essas instâncias.",
+  "executar": [
+   "Em Inspector > General settings > EC2 scanning settings, edite Scan mode.",
+   "Escolha Hybrid scanning e salve.",
+   "Aguarde o ciclo diário e confira a coluna de cobertura em Account management > Instances."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Imagens com vulnerabilidades críticas são achadas pelo Inspector só depois de publicadas no ECR, quando outras equipes já as baixaram. A equipe quer reprovar o build no Jenkins antes de enviar a imagem ao registro. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar a integração de CI/CD do Inspector para varrer a imagem durante o build",
+    "O plugin gera o inventário da imagem local, consulta o Inspector e reprova conforme o limite definido."
+   ],
+   [
+    "Configurar tags imutáveis no repositório do ECR usado pelo pipeline",
+    "Impede sobrescrever tags, mas a imagem vulnerável ainda seria publicada."
+   ],
+   [
+    "Criar uma regra no EventBridge que apague a imagem quando surgir um achado",
+    "Age depois da publicação, e a imagem já pode ter sido baixada."
+   ],
+   [
+    "Trocar a varredura contínua do ECR pela varredura somente no envio",
+    "A avaliação continua ocorrendo depois que a imagem chega ao registro."
+   ]
+  ],
+  "resolver": "A exigência é avaliar antes do envio ao ECR. A integração de CI/CD varre a imagem local, sem precisar do registro.",
+  "executar": [
+   "Instale no Jenkins o plugin Amazon Inspector Scan.",
+   "Dê ao papel do Jenkins a permissão `inspector-scan:ScanSbom`.",
+   "Adicione a etapa após o build da imagem e defina os limites de achados críticos e altos."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Alguém ativou manualmente uma propriedade opcional em um recurso criado pelo CloudFormation. A detecção de desvio da pilha retorna `IN_SYNC`, embora o tipo de recurso seja compatível. A propriedade não aparece no modelo. Como passar a detectar essa mudança?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Declarar a propriedade no modelo, mesmo que com o valor padrão",
+    "A detecção só compara propriedades definidas de forma explícita no modelo ou por parâmetros."
+   ],
+   [
+    "Executar a detecção no recurso, em vez de executá-la na pilha",
+    "A regra de comparação é a mesma nos dois casos."
+   ],
+   [
+    "Ativar a proteção contra encerramento e repetir a detecção de desvio",
+    "Ela impede apagar a pilha e não influencia a comparação."
+   ],
+   [
+    "Aplicar uma política de pilha que negue atualizações nesse recurso",
+    "Afeta atualizações feitas pela pilha, não mudanças externas nem a detecção."
+   ]
+  ],
+  "resolver": "Valores padrão não declarados ficam fora da comparação. Para vigiar uma propriedade, ela precisa estar no modelo.",
+  "executar": [
+   "Adicione a propriedade ao modelo com o valor esperado e atualize a pilha.",
+   "Mude o valor pelo console do serviço.",
+   "Rode `aws cloudformation detect-stack-drift` e veja o detalhe com `describe-stack-resource-drifts`."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "O Security Hub CSPM funciona em cinco Regiões, e os analistas trocam de Região várias vezes ao dia para ver achados e mudar seus status. Eles querem uma visão única em que a mudança de status também valha na Região original, sem custo extra do serviço. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir uma Região de origem e vincular as demais pela agregação entre Regiões",
+    "Achados e atualizações são replicados nos dois sentidos, sem cobrança pela replicação."
+   ],
+   [
+    "Exportar os achados de cada Região ao S3 e montar um painel no Amazon Quick Sight",
+    "Dá visão única só de leitura, e mudar status exigiria outra ferramenta."
+   ],
+   [
+    "Desativar o serviço em quatro Regiões e manter os padrões ativos em apenas uma",
+    "Os recursos das quatro Regiões deixariam de ser avaliados."
+   ],
+   [
+    "Convidar as contas de cada Região como membros de uma conta administradora única",
+    "A relação de administração reúne contas, não Regiões."
+   ]
+  ],
+  "resolver": "A replicação nos dois sentidos é a pista: a agregação entre Regiões sincroniza achados e atualizações com a Região de origem.",
+  "executar": [
+   "Na conta administradora, abra Security Hub CSPM > Settings > Regions.",
+   "Escolha a Região de origem e marque as vinculadas.",
+   "Mude o status de um achado na origem e confira a alteração na Região vinculada."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Uma chave de acesso de um usuário IAM foi publicada por engano em um repositório público do GitHub. A equipe quer que, em casos futuros, a chave seja desativada automaticamente assim que a AWS detectar a exposição. Qual gatilho usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O evento de credenciais expostas do AWS Health no EventBridge, com destino Lambda",
+    "O AWS Health publica um evento de risco com a chave afetada, e a função desativa essa chave."
+   ],
+   [
+    "A regra do AWS Config para rotação de chaves de acesso, com ação de remediação",
+    "Avalia a idade da chave e não sabe que ela foi exposta."
+   ],
+   [
+    "Um job do Amazon Macie que verifique repositórios públicos em busca de chaves",
+    "O Macie só analisa dados em buckets do S3."
+   ],
+   [
+    "Uma regra do IAM Access Analyzer para acesso externo, com aviso ao EventBridge",
+    "Analisa políticas de recursos compartilhados, não o vazamento de credenciais."
+   ]
+  ],
+  "resolver": "É a própria AWS que detecta a exposição e avisa pelo AWS Health. Basta reagir a esse evento.",
+  "executar": [
+   "Crie uma regra no EventBridge com origem `aws.health` e serviço `RISK`, e confira na documentação o código atual do evento.",
+   "Na função, chame `update-access-key` com status `Inactive` para a chave recebida.",
+   "Notifique a equipe e revise no CloudTrail o que a chave fez."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "O GuardDuty gerou o achado `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS` para uma instância EC2 com uma aplicação web vulnerável a SSRF. Quais ações contêm o incidente e dificultam a repetição do mesmo ataque? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Revogar as sessões do papel da instância emitidas até agora",
+    "O achado indica uso das credenciais fora da AWS, e revogar as torna inúteis."
+   ],
+   [
+    "Exigir IMDSv2 na instância e nos modelos de execução",
+    "O token obtido por `PUT` com cabeçalho barra a maioria dos ataques SSRF simples."
+   ],
+   [
+    "Trocar o par de chaves SSH configurado na instância",
+    "As credenciais vazadas são do papel do IAM, não do acesso por SSH."
+   ],
+   [
+    "Criar uma regra de supressão no GuardDuty para o achado",
+    "Esconde alertas futuros sem conter nada."
+   ],
+   [
+    "Ativar a proteção contra término na instância afetada",
+    "Evita apagá-la por engano e não invalida credenciais."
+   ]
+  ],
+  "resolver": "O nome do achado conta a história: credenciais do papel saíram da instância e foram usadas fora da AWS. Contenha a credencial e feche a via do vazamento.",
+  "executar": [
+   "No papel, use Revoke sessions > Revoke active sessions.",
+   "Rode `aws ec2 modify-instance-metadata-options --instance-id <id> --http-tokens required`.",
+   "Atualize o modelo de execução com `HttpTokens: required` e corrija a falha de SSRF."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Arquivos do CloudTrail em um bucket central devem ser mantidos por 7 anos. A norma exige que ninguém, nem o usuário raiz da conta, possa apagá-los ou encurtar a retenção antes do prazo. Qual configuração atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Object Lock no modo de conformidade com retenção padrão de 7 anos",
+    "Nesse modo nenhuma identidade, nem a raiz, pode apagar a versão ou reduzir o prazo."
+   ],
+   [
+    "Object Lock no modo de governança com retenção padrão de 7 anos",
+    "Identidades com `s3:BypassGovernanceRetention` podem contornar a retenção."
+   ],
+   [
+    "Versionamento com MFA Delete e regra de ciclo de vida de 7 anos",
+    "O usuário raiz com o MFA ainda conseguiria apagar as versões."
+   ],
+   [
+    "Política de bucket que negue `s3:DeleteObject` a todos os principais",
+    "Quem administra a política pode removê-la e apagar os arquivos."
+   ]
+  ],
+  "resolver": "A menção ao usuário raiz decide: só o modo de conformidade não tem exceção. Governança admite contorno por permissão.",
+  "executar": [
+   "Crie o bucket com Object Lock ativo, o que exige versionamento.",
+   "Defina a retenção padrão em Compliance, 7 anos, após testar com prazo curto em outro bucket.",
+   "Aponte a trilha para o bucket e tente apagar uma versão para confirmar a negação."
+  ]
+ },
+ {
+  "dominio": 6,
+  "tarefa": "6.3",
+  "enunciado": "Toda noite, uma instância com a tag `Funcao=scanner` varre portas da rede interna por ordem da segurança, e o GuardDuty gera o achado `Recon:EC2/Portscan`. Os analistas querem deixar de recebê-lo nesse caso, mas continuar alertados sobre varreduras de outras instâncias. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma regra de supressão para esse tipo de achado e a tag da instância",
+    "Achados novos que atendem aos dois critérios são arquivados, e os demais seguem ativos."
+   ],
+   [
+    "Desativar o GuardDuty na conta durante a janela em que a varredura ocorre",
+    "Toda a conta ficaria sem detecção de ameaças nesse período."
+   ],
+   [
+    "Criar uma regra de supressão que use somente o tipo de achado como critério",
+    "Esconderia também varreduras feitas por instâncias comprometidas."
+   ],
+   [
+    "Arquivar os achados da instância pela manhã, depois de conferir cada um deles",
+    "O achado volta a cada noite, e o trabalho manual continua."
+   ]
+  ],
+  "resolver": "O ruído tem duas características conhecidas: o tipo de achado e a origem. A regra de supressão deve combinar ambas para não criar um ponto cego.",
+  "executar": [
+   "Em GuardDuty > Findings, filtre por Finding type `Recon:EC2/Portscan` e pela tag `Funcao` com valor `scanner`.",
+   "Salve o filtro como regra de supressão.",
+   "Na noite seguinte, veja o achado entre os arquivados e confirme que não chegou ao EventBridge."
+  ]
+ }
+]

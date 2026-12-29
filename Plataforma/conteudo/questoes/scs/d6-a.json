@@ -1,0 +1,881 @@
+[
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa usa o AWS Organizations só para faturamento consolidado. Ao tentar criar a primeira SCP, o administrador não encontra a opção. O que ele precisa fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Habilitar todos os recursos na organização e depois o tipo de política SCP na raiz",
+        "Políticas só existem com todos os recursos ativos, e cada tipo precisa ser habilitado na raiz."
+      ],
+      [
+        "Migrar as contas para uma organização nova, criada já com o AWS Control Tower",
+        "A organização existente pode ser convertida; não é preciso recriar nada."
+      ],
+      [
+        "Conceder `organizations:CreatePolicy` ao administrador na conta de gerenciamento",
+        "A falta é do modo da organização, e não de permissão do usuário."
+      ],
+      [
+        "Mover as contas da raiz para uma OU, pois SCPs não são oferecidas para contas na raiz",
+        "SCPs podem ser anexadas à raiz, a OUs e a contas."
+      ]
+    ],
+    "resolver": "\"Só faturamento consolidado\" é um modo restrito, sem políticas. A conversão para todos os recursos exige aceite das contas convidadas.",
+    "executar": [
+      "Rode `aws organizations enable-all-features` na conta de gerenciamento e aprove nas contas convidadas.",
+      "Pegue o ID da raiz com `aws organizations list-roots`.",
+      "Rode `aws organizations enable-policy-type --root-id RAIZ --policy-type SERVICE_CONTROL_POLICY`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma organização anexou à raiz uma SCP que nega desativar o CloudTrail. Um administrador da conta de gerenciamento, onde também rodam cargas de produção, ainda conseguiu desativá-lo. Quais medidas corrigem a situação? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Mover as cargas de produção para contas-membro em OUs próprias",
+        "SCPs só limitam contas-membro, então as cargas precisam estar nelas para herdar os controles."
+      ],
+      [
+        "Reduzir ao mínimo os usuários e as permissões da conta de gerenciamento",
+        "Como nenhuma SCP a limita, a proteção depende de acesso muito restrito."
+      ],
+      [
+        "Anexar a mesma SCP diretamente à conta de gerenciamento",
+        "SCPs não têm efeito sobre usuários e roles dessa conta, onde quer que sejam anexadas."
+      ],
+      [
+        "Trocar a SCP por uma RCP com a mesma negação",
+        "RCPs também não afetam recursos da conta de gerenciamento e nem todos os serviços as aceitam."
+      ],
+      [
+        "Registrar a conta de gerenciamento como administradora delegada do CloudTrail",
+        "A delegação vai para contas-membro e não limita a conta de gerenciamento."
+      ]
+    ],
+    "resolver": "A conta de gerenciamento está fora do alcance de SCPs e RCPs. Por isso ela não deve ter cargas e precisa de acesso mínimo.",
+    "executar": [
+      "Crie OUs como Security, Infrastructure e Workloads e contas novas para as cargas.",
+      "Delegue serviços de segurança a uma conta-membro, em vez de operá-los na conta de gerenciamento.",
+      "Revise quem entra nessa conta e crie alarmes para o uso dela."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa quer impedir o uso de Regiões fora de `sa-east-1` e `us-east-1` em todas as contas-membro. Após aplicar uma SCP com Deny em `*` condicionada a `aws:RequestedRegion`, um serviço global atendido por outra Região parou. Como corrigir mantendo o controle?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Usar `NotAction` na SCP para isentar os serviços globais que a empresa usa",
+        "A negação continua valendo para os serviços regionais e deixa de atingir ações globais como as do IAM."
+      ],
+      [
+        "Trocar o Deny por um Allow com `aws:RequestedRegion` nas duas Regiões e manter a `FullAWSAccess`",
+        "Com `FullAWSAccess` anexada, o Allow condicional não restringe nada."
+      ],
+      [
+        "Acrescentar à lista todas as Regiões em que a AWS opera serviços globais",
+        "Isso liberaria também os serviços regionais nesses locais, anulando o controle."
+      ],
+      [
+        "Aplicar a SCP só às contas que não usam serviços globais",
+        "Praticamente toda conta usa IAM ou outro serviço global."
+      ]
+    ],
+    "resolver": "Serviços globais respondem por endpoints em Regiões específicas. O padrão recomendado é negar por Região com uma lista de isenção em `NotAction`.",
+    "executar": [
+      "Escreva o Deny com `NotAction` para `iam:*`, `organizations:*`, `route53:*`, `cloudfront:*`, `support:*` e o que mais a empresa usar.",
+      "Teste em uma OU de homologação de políticas antes da produção.",
+      "Procure `AccessDenied` por SCP no CloudTrail depois da mudança."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Para permitir somente S3 e DynamoDB em uma conta, um engenheiro anexou à conta uma SCP com Allow desses serviços. Na OU acima, ele trocou a `FullAWSAccess` por uma SCP que só contém um Deny para sair da organização. Agora nada funciona, nem o S3. Por quê?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Cada nível, da raiz à conta, precisa ter um Allow para a ação",
+        "Sem nenhum Allow na OU, a permissão não chega à conta, mesmo que a SCP dela libere o S3."
+      ],
+      [
+        "SCPs com Allow não são aceitas em contas, apenas na raiz e em OUs",
+        "SCPs com Allow podem ser anexadas em qualquer nível, inclusive na conta."
+      ],
+      [
+        "A SCP da conta concede acesso, mas a troca da `FullAWSAccess` apagou as políticas do IAM",
+        "Alterar SCPs não apaga políticas de identidade, e SCPs não concedem acesso."
+      ],
+      [
+        "O S3 e o DynamoDB exigem também uma RCP com Allow anexada à conta",
+        "A `RCPFullAWSAccess` já é anexada automaticamente e não foi alterada."
+      ]
+    ],
+    "resolver": "SCP é interseção: a ação precisa estar permitida em todos os níveis do caminho. Uma OU só com Deny, sem nenhum Allow, bloqueia tudo abaixo dela.",
+    "executar": [
+      "Rode `aws organizations list-policies-for-target --target-id OU_ID --filter SERVICE_CONTROL_POLICY`.",
+      "Reanexe com `aws organizations attach-policy --policy-id p-FullAWSAccess --target-id OU_ID`.",
+      "Troque a `FullAWSAccess` apenas na conta pela lista de serviços permitidos."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Várias contas têm buckets S3 e filas SQS com políticas que, por engano, liberam principais externos. A empresa quer barrar de forma central o acesso de identidades de fora da organização, sem bloquear serviços da AWS. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "RCP que negue principais com outro `aws:PrincipalOrgID`, exceto serviços da AWS",
+        "A RCP limita recursos das contas-membro, seja quem for o principal; `aws:PrincipalIsAWSService` preserva os serviços."
+      ],
+      [
+        "Uma SCP que negue o acesso quando `aws:PrincipalOrgID` não for o da organização, anexada à raiz",
+        "A SCP só limita identidades das contas-membro e não alcança principais externos."
+      ],
+      [
+        "Uma política declarativa do EC2 que bloqueie o acesso público em toda a organização",
+        "Ela cobre atributos do EC2, como snapshots e AMIs, e não buckets ou filas."
+      ],
+      [
+        "Uma regra do IAM Access Analyzer por conta com arquivamento automático",
+        "O Access Analyzer aponta o acesso externo, mas não o bloqueia."
+      ]
+    ],
+    "resolver": "O principal é externo e o que se controla é o recurso: esse é o papel da RCP. A SCP olha para as identidades internas.",
+    "executar": [
+      "Habilite com `aws organizations enable-policy-type --root-id RAIZ --policy-type RESOURCE_CONTROL_POLICY`.",
+      "Escreva o Deny com `StringNotEqualsIfExists` em `aws:PrincipalOrgID` e `BoolIfExists` em `aws:PrincipalIsAWSService` igual a `false`.",
+      "Anexe primeiro a uma OU de teste e trate parceiros legítimos como exceção."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa quer garantir que nenhum snapshot do EBS seja compartilhado publicamente em nenhuma conta, mesmo que a AWS lance novas APIs no futuro, e exibir uma mensagem própria a quem tentar. Qual tipo de política usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Política declarativa do EC2 com o atributo de bloqueio de snapshots públicos",
+        "A configuração é imposta no plano de controle do serviço, independe da API usada e aceita mensagem de erro personalizada."
+      ],
+      [
+        "SCP que negue `ec2:ModifySnapshotAttribute` em todas as contas da organização",
+        "Ela precisa listar APIs e teria de ser revista se surgissem outras; além disso, impediria compartilhamentos legítimos."
+      ],
+      [
+        "RCP que negue acesso de principais externos a snapshots do EBS",
+        "A RCP não é o mecanismo para o estado de configuração do EC2 nem traz a mensagem personalizada."
+      ],
+      [
+        "Regra gerenciada do AWS Config com remediação automática",
+        "Ela age depois do compartilhamento, sem impedi-lo."
+      ]
+    ],
+    "resolver": "\"Mesmo com novas APIs\" e \"mensagem própria\" descrevem políticas declarativas: declara-se o estado, e o serviço o mantém.",
+    "executar": [
+      "Gere antes o relatório de status com `aws ec2 start-declarative-policies-report --s3-bucket BUCKET --target-id RAIZ_OU_OU`.",
+      "Crie a política com `snapshot_block_public_access` em `block_all_sharing` e o campo `exception_message`.",
+      "Anexe a uma OU de teste e tente tornar um snapshot público."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa vai aplicar uma política declarativa do EC2 em 200 contas e receia derrubar cargas que dependem da configuração atual. Qual deve ser o primeiro passo?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Gerar o relatório de status das contas para os atributos da política",
+        "Ele mostra o valor atual de cada atributo por conta e Região, revelando onde haverá mudança."
+      ],
+      [
+        "Anexar a política à raiz e observar os erros no CloudTrail por uma semana",
+        "Seria testar em produção; a política passa a valer assim que é anexada."
+      ],
+      [
+        "Rodar o simulador de políticas do IAM com as roles de cada conta",
+        "O simulador avalia permissões e não o estado de atributos de serviço."
+      ],
+      [
+        "Criar uma SCP equivalente em modo de auditoria para comparar os efeitos",
+        "SCPs não têm modo de auditoria."
+      ]
+    ],
+    "resolver": "O receio é não conhecer o estado atual. As políticas declarativas trazem um relatório de status justamente para isso.",
+    "executar": [
+      "Rode `aws ec2 start-declarative-policies-report --s3-bucket BUCKET --target-id OU_ID`.",
+      "Baixe o CSV do bucket e veja as contas fora do valor desejado.",
+      "Ajuste essas cargas, anexe a política a uma OU piloto e avance por etapas."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O departamento jurídico proíbe que serviços de IA da AWS guardem ou usem conteúdo da empresa para melhorar os serviços, em todas as contas atuais e futuras. Nenhuma OU pode abrir exceção. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Política de recusa de IA na raiz, com `default` em `optOut` e sem exceção para filhas",
+        "A herança cobre contas atuais e futuras, e o operador `@@none` impede exceções abaixo."
+      ],
+      [
+        "SCP na raiz que negue as ações de todos os serviços de IA da AWS",
+        "Isso impediria usar os serviços, e não só o uso do conteúdo para melhoria."
+      ],
+      [
+        "Política de recusa de serviços de IA com `default` em `optOut`, anexada a cada conta existente",
+        "Contas futuras ficariam sem a política até alguém anexá-la."
+      ],
+      [
+        "Endpoints de VPC com política restritiva para cada serviço de IA",
+        "Eles controlam o caminho de rede e não o uso do conteúdo pela AWS."
+      ]
+    ],
+    "resolver": "Existe um tipo de política próprio para isso. Raiz mais `default` dá abrangência; os operadores de controle fecham exceções.",
+    "executar": [
+      "Habilite com `aws organizations enable-policy-type --root-id RAIZ --policy-type AISERVICES_OPT_OUT_POLICY`.",
+      "Crie a política com `@@operators_allowed_for_child_policies` igual a `[\"@@none\"]`.",
+      "Confira em uma conta com `aws organizations describe-effective-policy --policy-type AISERVICES_OPT_OUT_POLICY`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A segurança quer que todas as contas de produção tenham o mesmo plano de backup diário, sem que administradores dessas contas possam alterá-lo. Qual é a forma com menor esforço?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma política de backup do Organizations na OU de produção",
+        "Ela cria em cada conta um plano do AWS Backup que as contas-membro veem, mas não alteram."
+      ],
+      [
+        "Um StackSet que crie um plano do AWS Backup em cada conta da OU",
+        "O administrador local poderia mudar o plano criado pela pilha."
+      ],
+      [
+        "Uma SCP que negue iniciar cargas sem um plano do AWS Backup associado",
+        "Não há como a SCP verificar isso, e ela não cria backup algum."
+      ],
+      [
+        "Um cofre central com bloqueio em modo de conformidade na conta de segurança",
+        "O bloqueio protege pontos de recuperação existentes, sem criar planos nas contas."
+      ]
+    ],
+    "resolver": "Plano igual, central e imutável para as contas: política de backup herdada pela OU.",
+    "executar": [
+      "Habilite o acesso confiável do AWS Backup e o tipo `BACKUP_POLICY` na organização.",
+      "Crie a política com regras, Regiões, cofre e seleção por tag e anexe à OU.",
+      "Garanta que o cofre e a role citados existam em cada conta, por exemplo com um StackSet."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa quer que o Block Public Access do S3 fique ativo em todas as contas, atuais e novas, sem escrever automação e sem que as contas possam desligá-lo. Qual recurso do AWS Organizations é o mais direto?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma política do S3 anexada à raiz",
+        "Ela impõe as quatro configurações do Block Public Access em conjunto e é herdada por contas novas."
+      ],
+      [
+        "Uma tag policy que marque buckets privados",
+        "Tag policies padronizam tags e não configuram acesso."
+      ],
+      [
+        "Uma política declarativa do EC2 com bloqueio de imagens públicas",
+        "Ela trata de AMIs, não de buckets."
+      ],
+      [
+        "Uma SCP que negue `s3:PutBucketPolicy` em todas as contas da organização",
+        "Impediria políticas legítimas e não ativaria a proteção nas contas em que ela está desligada."
+      ]
+    ],
+    "resolver": "O pedido é impor um estado de configuração do S3, com herança. Há um tipo de política do Organizations feito para isso.",
+    "executar": [
+      "No Organizations, abra Policies e habilite S3 policies.",
+      "Crie a política ativando o Block Public Access e anexe primeiro a uma OU de teste.",
+      "Verifique em uma conta com `aws s3control get-public-access-block --account-id CONTA`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma organização com 80 contas quer adotar o AWS Control Tower sem recriar nada. Depois de configurar a landing zone, como colocar sob governança uma OU inteira que já existe?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Registrar a OU no Control Tower, após tratar contas que já usam o AWS Config",
+        "O registro aplica as linhas de base e inscreve as contas; gravadores já existentes exigem preparo."
+      ],
+      [
+        "Criar uma OU nova pelo Account Factory e recriar nela, uma a uma, as contas da OU antiga",
+        "Contas existentes podem ser inscritas, sem recriação."
+      ],
+      [
+        "Mover as contas para a OU Security, que é governada por padrão",
+        "A OU Security é reservada às contas centrais, não às cargas."
+      ],
+      [
+        "Anexar à OU as SCPs que o Control Tower criou em outra OU",
+        "Copiar SCPs não inscreve contas nem aplica as linhas de base."
+      ]
+    ],
+    "resolver": "Governança do Control Tower se estende registrando a OU. O obstáculo mais comum é um gravador do AWS Config já existente.",
+    "executar": [
+      "Liste os gravadores com `aws configservice describe-configuration-recorders` em cada conta e Região governada.",
+      "No console do Control Tower, abra Organization, escolha a OU e use Register organizational unit.",
+      "Acompanhe a pré-verificação e corrija as contas apontadas."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O painel do AWS Control Tower mostra desvio (drift) em uma OU: alguém editou no Organizations uma SCP gerenciada por ele. Qual é a ação correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Reparar pelo próprio Control Tower, registrando a OU novamente",
+        "O Control Tower volta a aplicar a configuração esperada e elimina o desvio."
+      ],
+      [
+        "Editar a SCP à mão no Organizations até o texto parecer igual ao original",
+        "Alterar por fora recursos gerenciados é o que causa o desvio, e o ajuste manual é sujeito a erro."
+      ],
+      [
+        "Desativar a detecção de desvio nas configurações da landing zone",
+        "O problema continuaria, e a OU ficaria sem a proteção prevista."
+      ],
+      [
+        "Remover a OU do Organizations e criá-la de novo com outro nome",
+        "É destrutivo e desnecessário para reaplicar um controle."
+      ]
+    ],
+    "resolver": "Recursos gerenciados pelo Control Tower devem ser alterados e reparados por ele. A edição manual do Organizations é a origem do desvio.",
+    "executar": [
+      "Veja a notificação de desvio no painel ou no tópico do SNS da conta de auditoria.",
+      "No console, escolha a OU e Re-register OU. A API `reset-enabled-control` não serve para controles implementados com SCP.",
+      "Descubra no CloudTrail quem chamou `UpdatePolicy` e restrinja essa permissão."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa ativou no AWS Control Tower um controle proativo que exige criptografia em volumes. Um desenvolvedor criou pelo console do EC2 um volume sem criptografia, e nada o impediu. Por quê?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Controles proativos só avaliam recursos provisionados pelo CloudFormation",
+        "Eles são hooks do CloudFormation, então ações diretas no console ou na API escapam."
+      ],
+      [
+        "Controles proativos avaliam o recurso só 24 horas depois da criação",
+        "Eles atuam antes da criação, dentro da operação da pilha."
+      ],
+      [
+        "Controles proativos só valem para a conta de auditoria e a de logs",
+        "Eles valem para as contas das OUs em que foram ativados."
+      ],
+      [
+        "Controles proativos precisam de um agente do Systems Manager na instância",
+        "Não há agente; a avaliação ocorre no provisionamento."
+      ]
+    ],
+    "resolver": "A pista é \"pelo console\". Para cobrir esse caminho, combine com um controle preventivo ou detectivo.",
+    "executar": [
+      "No Control Tower, abra Control catalog e filtre pelo comportamento Proactive.",
+      "Some um controle preventivo ou ative a criptografia de EBS por padrão.",
+      "Teste com uma pilha e depois com `aws ec2 create-volume` direto."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa usa Terraform e AWS Control Tower. Ela quer pedir contas novas por pull request, com inscrição na landing zone e personalizações de segurança em Terraform aplicadas automaticamente. O que adotar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Account Factory for Terraform (AFT)",
+        "Ele cria e inscreve contas a partir de repositórios Git e aplica personalizações em Terraform."
+      ],
+      [
+        "Customizations for AWS Control Tower (CfCT)",
+        "Ele aplica modelos do CloudFormation e políticas, não um fluxo de contas em Terraform."
+      ],
+      [
+        "Service Catalog AppRegistry com metadados de cada conta nova",
+        "AppRegistry agrupa aplicações e está em manutenção; não provisiona contas."
+      ],
+      [
+        "Módulo Terraform que chame `CreateAccount` do Organizations",
+        "Cria a conta, mas a inscrição e o fluxo de personalização teriam de ser construídos pela empresa."
+      ]
+    ],
+    "resolver": "Pull request, Terraform e Control Tower: a combinação é o AFT, mantido pela AWS.",
+    "executar": [
+      "Crie uma conta dedicada de gerenciamento do AFT.",
+      "Implante o módulo `aws-ia/control_tower_account_factory/aws` a partir da conta de gerenciamento.",
+      "Preencha o repositório `aft-account-request` e abra um pull request com uma conta de teste."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa já tem organização, trilhas e contas próprias bem estabelecidas. Ela quer só ativar os controles gerenciados do AWS Control Tower em suas OUs, sem adotar a estrutura completa de contas e logs dele. O que é possível?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Usar a landing zone 4.0 na experiência dedicada a controles, sem as integrações opcionais",
+        "Essa versão tornou opcionais integrações como CloudTrail e Config e permite adotar só os controles."
+      ],
+      [
+        "Usar apenas o Control Catalog, que aplica controles sem haver landing zone",
+        "O catálogo descreve controles; ativá-los exige o Control Tower."
+      ],
+      [
+        "Nada, pois o Control Tower sempre exige criar contas de auditoria e de logs",
+        "Isso deixou de ser obrigatório na landing zone 4.0."
+      ],
+      [
+        "Criar outra organização só para o Control Tower e convidar as contas dela",
+        "Uma conta pertence a uma única organização, e a migração não é necessária."
+      ]
+    ],
+    "resolver": "\"Só os controles\" é o cenário da experiência dedicada, introduzida com a landing zone 4.0 em novembro de 2025.",
+    "executar": [
+      "Leia o guia de migração da landing zone 4.0 na documentação do Control Tower.",
+      "No console, escolha a configuração de controles dedicados e desmarque as integrações que a empresa já resolve.",
+      "Ative um controle com `aws controltower enable-control --control-identifier ARN_DO_CONTROLE --target-identifier ARN_DA_OU`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "O GuardDuty é administrado hoje pela conta de gerenciamento da organização. A auditoria pede que a equipe de segurança o administre sem acesso a essa conta e que contas novas já entrem com o serviço ligado. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Registrar a conta de segurança como administradora delegada e ativar a habilitação automática",
+        "A conta delegada gerencia os membros, e a opção automática cobre contas que entrarem depois."
+      ],
+      [
+        "Criar na conta de gerenciamento uma role que a equipe de segurança assuma para usar o GuardDuty",
+        "A equipe continuaria entrando na conta que a auditoria quer isolar."
+      ],
+      [
+        "Convidar cada conta a partir da conta de segurança pelo método de convite do GuardDuty",
+        "Funciona, mas conta por conta, e não inclui contas novas automaticamente."
+      ],
+      [
+        "Enviar os findings de cada conta para um bucket central da equipe de segurança",
+        "Centraliza leitura, sem dar administração nem ligar o serviço em contas novas."
+      ]
+    ],
+    "resolver": "Tirar o trabalho da conta de gerenciamento é o objetivo do administrador delegado. A habilitação automática resolve as contas novas.",
+    "executar": [
+      "Na conta de gerenciamento, rode `aws guardduty enable-organization-admin-account --admin-account-id CONTA_SEGURANCA` em cada Região.",
+      "Na conta delegada, rode `aws guardduty update-organization-configuration --detector-id ID --auto-enable-organization-members ALL`.",
+      "Confira com `aws guardduty list-members --detector-id ID`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A equipe central quer aplicar um conjunto de padrões e controles do Security Hub CSPM às OUs de produção e outro às de teste, em várias Regiões, com contas novas herdando a configuração da OU. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Configuração central do Security Hub CSPM, com uma política por grupo de OUs",
+        "O administrador delegado cria políticas de configuração na Região de origem, herdadas pelas contas da OU."
+      ],
+      [
+        "Configuração local com ativação automática dos padrões definidos por padrão",
+        "Ela ativa o mesmo conjunto em contas novas, sem distinguir OUs."
+      ],
+      [
+        "Regras de automação do Security Hub CSPM separadas por ID de conta",
+        "Elas alteram campos de findings e não ativam padrões nem controles."
+      ],
+      [
+        "Um pacote de conformidade do AWS Config para cada OU",
+        "Implanta regras do Config, mas não gerencia padrões do Security Hub CSPM."
+      ]
+    ],
+    "resolver": "Configurações diferentes por OU, com herança e várias Regiões: é a configuração central com políticas.",
+    "executar": [
+      "Defina o administrador delegado e a Região de origem em Security Hub CSPM, Settings, Configuration.",
+      "Crie uma política para produção e outra para teste e associe às OUs.",
+      "Verifique com `aws securityhub list-configuration-policy-associations`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "A equipe de segurança precisa criar e anexar SCPs às OUs de carga, mas não pode ter acesso à conta de gerenciamento do Organizations. Qual é a solução com menor privilégio?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Política de delegação do Organizations em favor da conta de segurança, para SCPs",
+        "A política baseada em recurso delega ações e tipos de política específicos a uma conta-membro."
+      ],
+      [
+        "Uma role com `OrganizationsFullAccess` na conta de gerenciamento, assumida pela equipe",
+        "Dá acesso à conta proibida e muito além de gerir SCPs."
+      ],
+      [
+        "O registro da conta de segurança como administradora delegada do AWS Config",
+        "Isso delega o Config, sem dar poder sobre políticas da organização."
+      ],
+      [
+        "Uma RCP anexada à raiz que permita à conta de segurança alterar SCPs",
+        "RCPs só limitam permissões e não as concedem."
+      ]
+    ],
+    "resolver": "Delegar a gestão de políticas, e não um serviço de segurança, é feito com a política de recurso do próprio Organizations.",
+    "executar": [
+      "Na conta de gerenciamento, abra Organizations, Settings, Delegated administrator for AWS Organizations.",
+      "Ou rode `aws organizations put-resource-policy --content file://delegacao.json`, limitando por `organizations:PolicyType`.",
+      "Na conta de segurança, teste `aws organizations list-policies --filter SERVICE_CONTROL_POLICY`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma auditoria achou senhas e chaves de acesso do usuário raiz em 120 contas-membro. A empresa quer eliminá-las, impedir a recuperação por e-mail e ainda poder executar tarefas raras de raiz. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Centralizar o acesso raiz no IAM e excluir as credenciais dos membros",
+        "Sem credenciais não há login nem recuperação, e as tarefas privilegiadas passam a ser sessões curtas centrais."
+      ],
+      [
+        "Ativar MFA no usuário raiz das 120 contas e guardar os dispositivos em um cofre",
+        "As credenciais continuariam existindo e exigindo gestão em cada conta."
+      ],
+      [
+        "Anexar uma SCP que negue todas as ações ao usuário raiz das contas-membro",
+        "Impede o uso, mas mantém senhas e chaves e bloqueia também as tarefas legítimas de raiz."
+      ],
+      [
+        "Trocar o e-mail raiz de todas as contas para uma caixa única",
+        "Concentra a recuperação, sem remover senhas nem chaves."
+      ]
+    ],
+    "resolver": "Eliminar, impedir recuperação e manter as tarefas raras: só a centralização do acesso raiz cumpre os três.",
+    "executar": [
+      "Rode `aws iam enable-organizations-root-credentials-management` e `aws iam enable-organizations-root-sessions`.",
+      "Delegue a administração a uma conta de segurança, se desejar.",
+      "Em IAM, Root access management, escolha as contas e exclua as credenciais raiz."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma bucket policy com Deny para todos deixou um bucket inacessível, inclusive para administradores da conta-membro, que não tem credenciais raiz. O acesso raiz centralizado está ativo. Como recuperar o bucket?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Abrir uma sessão com `sts:AssumeRoot` usando a política de tarefa `S3UnlockBucketPolicy`",
+        "A sessão curta, aberta da conta de gerenciamento ou delegada, permite apagar a bucket policy errada."
+      ],
+      [
+        "Apagar a política com a role `OrganizationAccountAccessRole` da conta-membro",
+        "Essa role é um principal da conta e também é barrada pelo Deny."
+      ],
+      [
+        "Reativar a senha raiz pela recuperação por e-mail da conta-membro",
+        "Contas sem credenciais raiz não podem recuperar a senha sem nova autorização central."
+      ],
+      [
+        "Anexar uma SCP com Allow para `s3:DeleteBucketPolicy` à conta-membro",
+        "SCPs não concedem acesso nem vencem um Deny da bucket policy."
+      ]
+    ],
+    "resolver": "Só a raiz escapa de um Deny para todos na bucket policy. Com o acesso centralizado, isso é uma tarefa privilegiada, sem login raiz.",
+    "executar": [
+      "Rode `aws sts assume-root --target-principal CONTA --task-policy-arn arn=arn:aws:iam::aws:policy/root-task/S3UnlockBucketPolicy --duration-seconds 900`.",
+      "Exporte as credenciais e rode `aws s3api delete-bucket-policy --bucket NOME`.",
+      "Aplique a política corrigida com uma role comum e revise o evento no CloudTrail."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Quais práticas são adequadas para o usuário raiz da conta de gerenciamento da organização? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Registrar mais de um dispositivo de MFA resistente a phishing, guardados em locais distintos",
+        "A conta aceita vários dispositivos, o que evita perda de acesso com a falha de um deles."
+      ],
+      [
+        "Alertar a cada uso, com regra do EventBridge para o login raiz registrado no CloudTrail",
+        "O uso deve ser raríssimo, então cada login merece verificação."
+      ],
+      [
+        "Criar uma chave de acesso raiz e guardá-la no Secrets Manager para emergências",
+        "Não se devem criar chaves de acesso para o usuário raiz."
+      ],
+      [
+        "Bloquear o usuário raiz dessa conta com uma SCP anexada à raiz da organização",
+        "SCPs não têm efeito sobre a conta de gerenciamento."
+      ],
+      [
+        "Excluir a senha raiz dessa conta pelo acesso raiz centralizado do IAM",
+        "O recurso remove credenciais de contas-membro, não da conta de gerenciamento."
+      ]
+    ],
+    "resolver": "A raiz da conta de gerenciamento não pode ser limitada por SCP nem removida. Resta protegê-la com MFA forte e redundante e vigiar o uso.",
+    "executar": [
+      "Entre como raiz, abra Security credentials e registre duas chaves FIDO2.",
+      "Crie em `us-east-1` uma regra do EventBridge para `AWS Console Sign In via CloudTrail` com `userIdentity.type` igual a `Root`.",
+      "Documente o procedimento de emergência e teste-o periodicamente."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma empresa ainda não pode remover as credenciais raiz de algumas contas-membro. Enquanto isso, quer impedir qualquer ação feita com o usuário raiz dessas contas. Qual controle aplicar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "SCP com Deny quando `aws:PrincipalArn` corresponder a `arn:aws:iam::*:root`",
+        "SCPs limitam também o usuário raiz das contas-membro, e a condição o identifica."
+      ],
+      [
+        "Limite de permissões (permissions boundary) aplicado ao usuário raiz",
+        "Limites se aplicam a usuários e roles do IAM, não ao usuário raiz."
+      ],
+      [
+        "Política do IAM com Deny anexada ao usuário raiz de cada conta",
+        "Não é possível anexar políticas do IAM ao usuário raiz."
+      ],
+      [
+        "RCP com Deny para todas as ações quando o principal for a raiz",
+        "RCPs só cobrem recursos de alguns serviços, então a raiz ainda agiria nos demais."
+      ]
+    ],
+    "resolver": "Entre os controles, só a SCP alcança o usuário raiz de contas-membro em todos os serviços.",
+    "executar": [
+      "Escreva o Deny em `*` com `StringLike` em `aws:PrincipalArn`.",
+      "Anexe à OU dessas contas, fora da conta de gerenciamento.",
+      "Remova a SCP antes de precisar de uma tarefa exclusiva da raiz ou adote o acesso centralizado."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um administrador de uma conta-membro removeu a conta da organização para escapar dos controles. Como impedir que isso aconteça em outras contas?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "SCP que negue `organizations:LeaveOrganization` nas contas-membro",
+        "A ação parte da própria conta-membro, onde a SCP limita até administradores e a raiz."
+      ],
+      [
+        "Regra do AWS Config que marque como não conforme a conta fora da organização",
+        "A regra detectaria tarde, e a conta já estaria sem os controles centrais."
+      ],
+      [
+        "Política declarativa que fixe a conta à OU atual da organização",
+        "Políticas declarativas configuram atributos de serviços e não a filiação da conta."
+      ],
+      [
+        "Remoção da permissão `organizations:RemoveAccountFromOrganization` na conta de gerenciamento",
+        "Essa ação é da conta de gerenciamento; a saída pela conta-membro usa outra API."
+      ]
+    ],
+    "resolver": "Quem saiu foi a própria conta, pela API `LeaveOrganization`. O controle preventivo sobre contas-membro é a SCP.",
+    "executar": [
+      "Crie a política com Deny para `organizations:LeaveOrganization` em `*`.",
+      "Anexe à raiz com `aws organizations attach-policy --policy-id ID --target-id RAIZ`.",
+      "Teste em uma conta descartável com `aws organizations leave-organization`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma equipe de plataforma altera SCPs com frequência, e duas mudanças recentes pararam a produção. Como reduzir o risco mantendo a estrutura de OUs?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Homologar cada SCP em uma OU de testes e promovê-la por etapas",
+        "O efeito é observado em contas de teste antes de chegar às OUs de produção."
+      ],
+      [
+        "Anexar cada SCP nova à raiz por poucos minutos e removê-la se houver reclamações",
+        "A raiz atinge todas as contas de uma vez, o maior impacto possível."
+      ],
+      [
+        "Trocar as SCPs por políticas do IAM em cada conta, que podem ser simuladas",
+        "Perde-se o controle central, e administradores locais poderiam alterá-las."
+      ],
+      [
+        "Testar as SCPs anexando-as à conta de gerenciamento",
+        "SCPs não têm efeito nessa conta, então o teste não mostraria nada."
+      ]
+    ],
+    "resolver": "SCPs valem na hora em que são anexadas. Uma OU própria para homologar políticas limita o impacto e permite medir o efeito.",
+    "executar": [
+      "Crie a OU, por exemplo Policy Staging, com contas parecidas com as de produção.",
+      "Use os dados de último acesso a serviços do IAM no nível da organização para prever bloqueios.",
+      "Versione as políticas em Git e promova por pipeline: homologação, uma conta, OU inteira."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um auditor pede, todos os dias, evidência de que os recursos marcados como críticos estão em um plano do AWS Backup e têm ponto de recuperação recente e cifrado. A empresa já usa o AWS Backup e quer relatórios prontos no Amazon S3, sem escrever código. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS Backup Audit Manager, com um framework de controles e um plano de relatórios",
+        "O framework avalia esses controles prontos, e o plano de relatórios grava o resultado no S3 a cada 24 horas."
+      ],
+      [
+        "AWS Backup Vault Lock em modo de conformidade nos cofres que guardam as cópias",
+        "Protege os pontos de recuperação contra exclusão, mas não avalia cobertura nem gera relatórios."
+      ],
+      [
+        "Um plano de testes de restauração do AWS Backup com execução diária",
+        "Comprova que as cópias podem ser restauradas, mas não quais recursos estão fora dos planos."
+      ],
+      [
+        "Uma política de backup do AWS Organizations anexada à OU desses recursos",
+        "Distribui planos de backup às contas, sem produzir a evidência de conformidade pedida."
+      ]
+    ],
+    "resolver": "Evidência recorrente sobre cobertura, frequência e criptografia de backups é a função do AWS Backup Audit Manager. Ele tem controles prontos e depende do AWS Config para acompanhar os recursos.",
+    "executar": [
+      "Ative o rastreamento de recursos no AWS Config, exigido antes do primeiro framework.",
+      "Em AWS Backup, Audit Manager, Frameworks, crie um framework com os controles de inclusão em plano, último ponto de recuperação e criptografia, com escopo pela tag.",
+      "Em Reports, crie um plano de relatórios de conformidade com destino ao bucket.",
+      "Confira o estado com `aws backup describe-framework --framework-name NOME`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um StackSet gerenciado pelo serviço, com alvo na raiz da organização, implantou a linha de base em todas as contas, menos na de gerenciamento. O que explica isso e como resolver?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Esse modelo não implanta na conta de gerenciamento; crie nela uma pilha comum",
+        "StackSets gerenciados pelo serviço excluem a conta de gerenciamento, mesmo com alvo na raiz."
+      ],
+      [
+        "Falta a role `AWSCloudFormationStackSetExecutionRole`; crie-a e repita a operação",
+        "Essa role é do modelo autogerenciado; no gerenciado pelo serviço a AWS cuida das roles."
+      ],
+      [
+        "Uma SCP da raiz bloqueou a implantação; crie uma exceção para o CloudFormation",
+        "SCPs não afetam a conta de gerenciamento."
+      ],
+      [
+        "A conta de gerenciamento só recebe a pilha no ciclo seguinte de implantação automática; aguarde",
+        "A implantação automática reage a contas que entram em OUs e nunca inclui essa conta."
+      ]
+    ],
+    "resolver": "É uma limitação documentada do modelo gerenciado pelo serviço. Uma pilha separada com o mesmo modelo cobre a exceção.",
+    "executar": [
+      "Liste com `aws cloudformation list-stack-instances --stack-set-name NOME` e confirme a ausência.",
+      "Na conta de gerenciamento, rode `aws cloudformation deploy --stack-name NOME --template-file base.yaml --capabilities CAPABILITY_NAMED_IAM`.",
+      "Inclua essa pilha no mesmo pipeline para manter as versões iguais."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um time quer reprovar no pipeline, antes de qualquer implantação, modelos do CloudFormation que criem buckets sem criptografia com KMS. As regras devem ser escritas como código, em uma linguagem declarativa. Qual ferramenta usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS CloudFormation Guard",
+        "Ele avalia modelos JSON ou YAML contra regras de política escritas em sua linguagem declarativa."
+      ],
+      [
+        "cfn-lint",
+        "Ele valida sintaxe, propriedades e boas práticas do modelo, mas não é a linguagem de políticas da empresa."
+      ],
+      [
+        "Detecção de desvio do CloudFormation",
+        "Ela compara recursos já implantados com o modelo, depois da implantação."
+      ],
+      [
+        "Conjunto de alterações (change set)",
+        "Mostra o que vai mudar, sem julgar se atende à política."
+      ]
+    ],
+    "resolver": "Política como código sobre o modelo, antes de implantar: esse é o Guard. O cfn-lint responde se o modelo é válido, não se é permitido.",
+    "executar": [
+      "Escreva a regra `AWS::S3::Bucket { Properties.BucketEncryption exists }` e detalhe o algoritmo `aws:kms`.",
+      "Rode `cfn-guard validate --data modelo.yaml --rules regras.guard`.",
+      "Faça o pipeline falhar quando o código de saída for diferente de zero."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "As regras do CloudFormation Guard rodam no pipeline, mas alguns times criam pilhas direto na conta e escapam delas. Outros usam o provedor AWSCC do Terraform, baseado na Cloud Control API. Como impor as mesmas regras nos dois casos?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um Guard Hook ativado nas contas, com modo de falha `FAIL`",
+        "O hook avalia recursos antes do provisionamento pelo CloudFormation e pela Cloud Control API e barra os não conformes."
+      ],
+      [
+        "Um Guard Hook ativado nas contas, com modo de falha `WARN`",
+        "Ele só emite aviso, e o recurso não conforme é criado."
+      ],
+      [
+        "Uma cópia das regras no repositório de cada time, executada antes do commit",
+        "Depende da adesão dos times, que já contornam o pipeline."
+      ],
+      [
+        "Uma política de pilha com Deny para `Update:*` em todas as pilhas",
+        "Ela protege recursos contra atualização e não avalia a criação."
+      ]
+    ],
+    "resolver": "A imposição tem de sair do pipeline e ir para o momento do provisionamento. O Guard Hook reaproveita as regras e alcança também a Cloud Control API.",
+    "executar": [
+      "Guarde as regras em um bucket S3 lido pela role do hook.",
+      "Em CloudFormation, Hooks, escolha Create a hook with Guard, com os alvos Resources e Cloud Control API.",
+      "Comece em WARN para medir impacto, mude para FAIL e distribua com StackSets."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Um modelo do CloudFormation recebe a senha de um banco por um parâmetro com `NoEcho`. A segurança quer que a senha não passe pelo modelo, pelo pipeline nem pelo histórico de quem implanta. Qual é a melhor mudança?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Usar no modelo uma referência dinâmica ao Secrets Manager",
+        "O CloudFormation resolve o valor na implantação, e o modelo guarda só a referência `{{resolve:secretsmanager:...}}`."
+      ],
+      [
+        "Guardar a senha em `Mappings`, com o modelo em um bucket cifrado",
+        "A senha continuaria escrita no modelo, legível a quem o abrir."
+      ],
+      [
+        "Manter o `NoEcho` e cifrar o arquivo de parâmetros no repositório",
+        "O valor ainda circularia pelo pipeline, onde precisa ser decifrado."
+      ],
+      [
+        "Passar a senha por uma variável de ambiente mascarada do pipeline",
+        "Só o log é mascarado; o pipeline segue conhecendo a senha."
+      ]
+    ],
+    "resolver": "`NoEcho` só oculta a exibição do parâmetro. A referência dinâmica elimina o trânsito do valor.",
+    "executar": [
+      "Crie o segredo com `AWS::SecretsManager::Secret` e `GenerateSecretString`.",
+      "Use `MasterUserPassword: '{{resolve:secretsmanager:NOME:SecretString:password}}'`.",
+      "Evite expor o valor em `Outputs` ou `Metadata`."
+    ]
+  },
+  {
+    "dominio": 6,
+    "enunciado": "Uma atualização de linha de base por StackSet alterou 150 contas de uma vez e quebrou o acesso de todas. A equipe quer que as próximas atualizações avancem aos poucos e parem sozinhas nos primeiros erros. O que ajustar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "As opções da operação: poucas contas simultâneas e tolerância a falhas baixa",
+        "`MaxConcurrentCount` limita quantas contas mudam por vez, e `FailureToleranceCount` interrompe a operação na Região."
+      ],
+      [
+        "O modelo de permissões: trocar o gerenciado pelo serviço pelo autogerenciado",
+        "Ele muda quem cria as roles, e não o ritmo nem a parada da implantação."
+      ],
+      [
+        "A implantação automática: desativá-la antes de cada atualização e reativá-la depois",
+        "Ela trata de contas que entram ou saem de OUs, não do ritmo de uma atualização."
+      ],
+      [
+        "A ordem das Regiões: colocar a principal por último na lista",
+        "Ajuda a limitar o impacto regional, mas todas as contas de uma Região ainda mudariam juntas."
+      ]
+    ],
+    "resolver": "Ritmo e parada automática são preferências da operação do StackSet. Valores baixos fazem o erro aparecer em poucas contas.",
+    "executar": [
+      "Teste antes com um StackSet apontado para uma OU de homologação.",
+      "Rode `aws cloudformation update-stack-set --stack-set-name NOME --template-body file://base.yaml --deployment-targets OrganizationalUnitIds=OU_ID --regions sa-east-1 --operation-preferences FailureToleranceCount=0,MaxConcurrentCount=1`.",
+      "Acompanhe com `aws cloudformation list-stack-set-operation-results --stack-set-name NOME --operation-id ID`."
+    ]
+  }
+]

@@ -1,0 +1,590 @@
+[
+ {
+  "dominio": 7,
+  "enunciado": "Em um projeto preso ao Terraform 1.0, sem suporte a blocos `moved`, o recurso `aws_instance.worker` foi renomeado para `helper` no código. Como evitar a recriação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform state mv aws_instance.worker aws_instance.helper`",
+    "O comando muda o endereço no estado e mantém o mesmo objeto."
+   ],
+   [
+    "`terraform state mv aws_instance.helper aws_instance.worker`",
+    "Os argumentos são origem e destino, nessa ordem; aqui estão trocados."
+   ],
+   [
+    "`terraform state replace-provider worker helper`",
+    "Esse comando troca o provedor dos recursos, não o nome deles."
+   ],
+   [
+    "`terraform apply -replace=aws_instance.worker`",
+    "A opção força justamente a recriação que se quer evitar."
+   ]
+  ],
+  "resolver": "Os blocos `moved` surgiram na versão 1.1. Antes deles, a renomeação era feita direto no estado, com `state mv`.",
+  "executar": [
+   "Combine com a equipe uma pausa nos planos e applies.",
+   "Rode `terraform state mv -dry-run ORIGEM DESTINO` e depois sem a opção.",
+   "Rode `terraform plan` e confirme que não há mudanças."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Em uma equipe grande, por que a documentação alerta para combinar com os colegas antes de usar `terraform state mv` em um estado compartilhado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Entre o comando e a mudança no código, um plano alheio pode recriar o objeto",
+    "O estado muda na hora, mas o código dos colegas ainda tem o endereço antigo."
+   ],
+   [
+    "Durante o comando, a infraestrutura fica fora do ar para todos os usuários",
+    "O comando só altera o estado e não afeta os objetos em execução."
+   ],
+   [
+    "Depois do comando, os colegas precisam reinstalar todos os provedores",
+    "Mudar endereços no estado não afeta os plugins instalados."
+   ],
+   [
+    "Sem a presença de todos, o comando não consegue adquirir o bloqueio",
+    "O bloqueio depende só de não haver outra operação em curso."
+   ]
+  ],
+  "resolver": "O comando não passa por plano nem por pull request. Estado e código ficam desalinhados até que todos recebam a alteração.",
+  "executar": [
+   "Avise a equipe e pause o pipeline.",
+   "Rode o `state mv` e integre a mudança do código logo em seguida.",
+   "Prefira um bloco `moved`, que leva as duas coisas juntas."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um analista quer uma cópia do estado que está no backend remoto, para examinar com `jq`, sem alterar nada. Qual comando usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform state pull > copia.json`",
+    "O comando baixa o estado e o escreve na saída padrão."
+   ],
+   [
+    "`terraform state push > copia.json`",
+    "O `push` faz o contrário: envia um arquivo e sobrescreve o remoto."
+   ],
+   [
+    "`terraform init -migrate-state=copia.json`",
+    "A opção migra o estado entre backends e não recebe um arquivo."
+   ],
+   [
+    "`terraform get > copia.json`",
+    "O `get` baixa módulos e não lida com o estado."
+   ]
+  ],
+  "resolver": "Pull lê, push escreve. Para análise e para backup antes de operações delicadas, use sempre o primeiro.",
+  "executar": [
+   "Rode `terraform state pull > copia.json`.",
+   "Liste os tipos: `jq -r '.resources[].type' copia.json | sort | uniq -c`.",
+   "Apague a cópia ao terminar, pois ela pode ter segredos."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Uma empresa passou a usar uma versão própria do provedor AWS, publicada em `registry.acme.corp/acme/aws`. Como fazer os recursos do estado apontarem para ela?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`terraform state replace-provider hashicorp/aws registry.acme.corp/acme/aws`",
+    "O comando troca, no estado, o provedor de origem pelo de destino."
+   ],
+   [
+    "`terraform state mv hashicorp/aws registry.acme.corp/acme/aws`",
+    "O `state mv` trabalha com endereços de recursos e módulos."
+   ],
+   [
+    "`terraform providers lock registry.acme.corp/acme/aws`",
+    "Isso registra hashes no arquivo de lock e não altera o estado."
+   ],
+   [
+    "`terraform init -upgrade registry.acme.corp/acme/aws`",
+    "O init atualiza versões, mas não muda a origem registrada no estado."
+   ]
+  ],
+  "resolver": "O estado guarda de que provedor veio cada recurso. Para mudar a origem de um provedor em uso, existe um subcomando próprio.",
+  "executar": [
+   "Mude `source` em `required_providers`.",
+   "Rode `terraform state replace-provider ORIGEM DESTINO` e confirme.",
+   "Rode `terraform init` e `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Quais afirmações sobre os backups criados pelos subcomandos de `terraform state` estão corretas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Os subcomandos que alteram o estado sempre gravam um backup",
+    "É possível escolher o caminho do arquivo, mas não desligar o backup."
+   ],
+   [
+    "O backup fica no disco local, mesmo com estado remoto",
+    "O arquivo é gravado na máquina que executou o comando."
+   ],
+   [
+    "O `terraform state list` também grava um backup",
+    "Comandos de leitura não mudam nada e não geram backup."
+   ],
+   [
+    "A opção `-no-backup` impede a gravação do arquivo",
+    "Não existe essa opção nos comandos de estado."
+   ],
+   [
+    "O backup é apagado sozinho depois do próximo apply",
+    "O arquivo permanece até que alguém o apague."
+   ]
+  ],
+  "resolver": "Mexer no estado é delicado, então o Terraform garante a volta. Se não quiser guardar o arquivo, apague-o depois.",
+  "executar": [
+   "Rode um `terraform state mv` em um projeto de teste.",
+   "Procure na pasta o arquivo com final `.backup`.",
+   "Compare os campos `serial` dos dois arquivos."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um projeto passou do backend local para um remoto. O que muda no uso de comandos como `terraform state list` e `terraform state show`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O uso é o mesmo, com a possível demora da rede",
+    "As leituras e gravações passam a ir pela rede até o backend."
+   ],
+   [
+    "É preciso rodar `terraform state pull` antes de cada comando",
+    "Os comandos leem o backend remoto diretamente."
+   ],
+   [
+    "É preciso informar o endereço do backend com a opção `-state`",
+    "Essa opção é legada e só vale para o backend local."
+   ],
+   [
+    "Os comandos deixam de funcionar e dão lugar a `terraform show`",
+    "Todos os subcomandos de estado continuam disponíveis."
+   ]
+  ],
+  "resolver": "Os subcomandos abstraem o lugar do estado. A diferença prática é só a latência da rede.",
+  "executar": [
+   "Rode `terraform state list` com o backend remoto.",
+   "Compare o tempo com o do backend local.",
+   "Em scripts, faça um único `terraform state pull` e trabalhe na cópia."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Alguém mudou o tipo de uma instância pelo console há cinco minutos. O comando `terraform state show aws_instance.web` ainda mostra o tipo antigo. Por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O comando só lê o estado gravado, sem consultar a nuvem",
+    "O valor só muda no estado quando uma atualização é aplicada."
+   ],
+   [
+    "O comando mostra o que está escrito no código `.tf`",
+    "Ele lê o estado; o código pode até ter um terceiro valor."
+   ],
+   [
+    "O comando guarda a resposta da nuvem em cache por uma hora",
+    "Não há cache com prazo; a nuvem nem é consultada."
+   ],
+   [
+    "O comando exige a opção `-refresh` para buscar o valor novo",
+    "O `state show` não tem essa opção."
+   ]
+  ],
+  "resolver": "Os subcomandos de inspeção mostram a última fotografia gravada. Para comparar com o objeto real, é preciso um plano.",
+  "executar": [
+   "Rode `terraform plan -refresh-only` para ver a diferença.",
+   "Se quiser gravá-la no estado, rode `terraform apply -refresh-only`.",
+   "Repita `terraform state show aws_instance.web`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um provisionador falhou durante a criação de uma máquina, e o recurso ficou marcado como `tainted`. A máquina foi corrigida à mão e está boa. Como impedir que o próximo apply a recrie?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rodar `terraform untaint` com o endereço do recurso",
+    "O comando retira a marca do estado, e a máquina atual é mantida."
+   ],
+   [
+    "Rodar `terraform taint` com o endereço do recurso",
+    "Isso colocaria a marca, que é o que provoca a recriação."
+   ],
+   [
+    "Rodar `terraform apply -replace` com o endereço do recurso",
+    "A opção pede a recriação do recurso no próximo apply."
+   ],
+   [
+    "Rodar `terraform state rm` com o endereço do recurso",
+    "O Terraform esqueceria a máquina e planejaria criar outra."
+   ]
+  ],
+  "resolver": "A marca `tainted` fica no estado e diz ao Terraform para substituir o objeto. Se ele está bom, basta remover a marca.",
+  "executar": [
+   "Rode `terraform plan` e leia `is tainted, so must be replaced`.",
+   "Rode `terraform untaint ENDERECO`.",
+   "Rode `terraform plan` outra vez e confirme que a substituição sumiu."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Para corrigir um endereço no estado, um colega sugere abrir o `terraform.tfstate` em um editor e alterar o JSON. Por que os subcomandos de `terraform state` são preferíveis?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Eles bloqueiam o estado, criam backup e mantêm o formato válido",
+    "A edição manual não tem nenhuma dessas proteções e pode corromper o arquivo."
+   ],
+   [
+    "Eles aplicam a mudança também nos objetos reais da nuvem",
+    "Os subcomandos mexem só no estado, sem alterar a infraestrutura."
+   ],
+   [
+    "Eles atualizam o código `.tf` para combinar com o novo endereço",
+    "O código precisa ser ajustado por você."
+   ],
+   [
+    "Eles exigem a aprovação de um segundo usuário antes de gravar",
+    "Não há aprovação por outra pessoa nesses comandos."
+   ]
+  ],
+  "resolver": "O estado é um JSON, mas o formato é interno do Terraform. A CLI oferece operações seguras para o que costuma ser necessário.",
+  "executar": [
+   "Para renomear, use `terraform state mv` ou um bloco `moved`.",
+   "Para esquecer um objeto, use `terraform state rm` ou um bloco `removed`.",
+   "Confirme com `terraform plan`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "O comando `terraform state show aws_instance.app` falha, embora o recurso exista. Na lista do estado aparecem `aws_instance.app[0]` e `aws_instance.app[1]`. O que corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Informar a instância, como em `'aws_instance.app[0]'`",
+    "O comando aceita uma única instância, e o recurso usa `count`."
+   ],
+   [
+    "Informar o ID da nuvem no lugar do endereço do recurso",
+    "O comando trabalha com endereços do Terraform."
+   ],
+   [
+    "Informar a opção `-all`, para mostrar as duas instâncias",
+    "O `state show` não tem essa opção."
+   ],
+   [
+    "Informar o módulo, como em `module.aws_instance.app`",
+    "Os endereços listados mostram que o recurso está na raiz."
+   ]
+  ],
+  "resolver": "Com `count`, cada cópia tem o próprio endereço com índice. As aspas simples evitam que o shell interprete os colchetes.",
+  "executar": [
+   "Rode `terraform state list aws_instance.app`.",
+   "Rode `terraform state show 'aws_instance.app[0]'`.",
+   "Para ver tudo de uma vez, use `terraform show`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um `terraform apply` falha com uma mensagem genérica. O suporte pediu o log mais detalhado possível. O que configurar antes de repetir o comando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A variável de ambiente `TF_LOG=TRACE`",
+    "`TRACE` é o nível mais detalhado do Terraform."
+   ],
+   [
+    "A variável de ambiente `TF_LOG=ERROR`",
+    "`ERROR` é o nível menos detalhado e esconderia o contexto."
+   ],
+   [
+    "A opção `-verbose` no `terraform apply`",
+    "O apply não tem essa opção; os logs são controlados por variáveis."
+   ],
+   [
+    "O argumento `log_level` no bloco `terraform`",
+    "Não existe esse argumento na configuração."
+   ]
+  ],
+  "resolver": "Os logs são ligados por variável de ambiente. Do mais ao menos detalhado: `TRACE`, `DEBUG`, `INFO`, `WARN` e `ERROR`.",
+  "executar": [
+   "No Bash, rode `export TF_LOG=TRACE`.",
+   "Repita o `terraform apply`.",
+   "Ao terminar, rode `unset TF_LOG`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um engenheiro definiu só `TF_LOG_PATH=./terraform.log` e rodou um plano. O arquivo não recebeu nenhum log. Por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Falta ativar os logs, por exemplo com `TF_LOG=DEBUG`",
+    "O caminho só diz onde gravar; quem liga o registro é a variável de nível."
+   ],
+   [
+    "Falta criar o arquivo antes de executar o comando",
+    "O Terraform cria o arquivo quando há logs para gravar."
+   ],
+   [
+    "Falta usar um caminho absoluto no valor da variável",
+    "Caminhos relativos são aceitos."
+   ],
+   [
+    "Falta rodar o apply, pois o plano não gera logs",
+    "Qualquer comando do Terraform pode gerar logs."
+   ]
+  ],
+  "resolver": "São duas decisões separadas: se registra e onde registra. `TF_LOG_PATH` sozinha cuida só da segunda.",
+  "executar": [
+   "Rode `export TF_LOG=DEBUG`.",
+   "Rode `export TF_LOG_PATH=./terraform.log`.",
+   "Rode `terraform plan` e abra o arquivo."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Há suspeita de que o defeito está no plugin do provedor, e os logs do núcleo do Terraform só atrapalham. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`TF_LOG_PROVIDER=TRACE`",
+    "A variável ativa os logs só dos plugins de provedores."
+   ],
+   [
+    "`TF_LOG_CORE=TRACE`",
+    "Essa ativa justamente os logs do núcleo, que se quer evitar."
+   ],
+   [
+    "`TF_LOG=TRACE`",
+    "Essa ativa os dois conjuntos de logs, misturados."
+   ],
+   [
+    "`TF_PLUGIN_LOG=TRACE`",
+    "Essa variável não existe no Terraform."
+   ]
+  ],
+  "resolver": "O Terraform separa os logs do núcleo e os dos provedores. Escolha a variável do lado que está sob suspeita.",
+  "executar": [
+   "Garanta que `TF_LOG` não está definida.",
+   "Rode `export TF_LOG_PROVIDER=TRACE`.",
+   "Repita o comando e procure o nome do provedor no log."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um plano demora muito ao montar o grafo e ao ler o estado, antes de qualquer chamada ao provedor. Que variável mostra os logs só dessa parte?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`TF_LOG_CORE`",
+    "Ela registra só as atividades do próprio Terraform, como estado e grafo."
+   ],
+   [
+    "`TF_LOG_PROVIDER`",
+    "Ela registra as atividades dos plugins, que nem começaram ainda."
+   ],
+   [
+    "`TF_LOG_GRAPH`",
+    "Não existe uma variável de log específica para o grafo."
+   ],
+   [
+    "`TF_LOG_PATH`",
+    "Ela define o arquivo de destino, e não a origem dos logs."
+   ]
+  ],
+  "resolver": "Grafo e estado são trabalho do núcleo (core). Os provedores só entram nas chamadas às APIs.",
+  "executar": [
+   "Rode `export TF_LOG_CORE=DEBUG`.",
+   "Rode `terraform plan` e observe os horários das linhas.",
+   "Veja o tamanho do estado com `terraform state pull | wc -c`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Quando `TF_LOG` está definida e `TF_LOG_PATH` não, para onde vão os logs detalhados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Para a saída de erro padrão (stderr)",
+    "Assim eles não se misturam com o que o comando escreve na saída padrão."
+   ],
+   [
+    "Para o arquivo `terraform.log`, na pasta atual",
+    "Não há um arquivo padrão; ele só existe se você definir o caminho."
+   ],
+   [
+    "Para a pasta `.terraform/logs`",
+    "O Terraform não mantém uma pasta de logs ali."
+   ],
+   [
+    "Para o backend, ao lado do arquivo de estado",
+    "Logs não são enviados ao backend."
+   ]
+  ],
+  "resolver": "O destino padrão é o stderr. Isso permite, por exemplo, redirecionar só os logs com `2>` no shell.",
+  "executar": [
+   "Rode `TF_LOG=INFO terraform plan 2> logs.txt`.",
+   "Abra `logs.txt`.",
+   "Compare com o uso de `TF_LOG_PATH`."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Resolvido o problema, os comandos continuam despejando centenas de linhas de log no terminal. A variável foi definida com `export TF_LOG=DEBUG`. Como desligar os logs nessa sessão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`unset TF_LOG`",
+    "Sem a variável, o Terraform volta à saída normal."
+   ],
+   [
+    "`terraform init -no-log`",
+    "O init não tem opção para controlar logs."
+   ],
+   [
+    "`export TF_LOG=INFO`",
+    "Isso reduz os detalhes, mas ainda mantém os logs ligados."
+   ],
+   [
+    "`rm -rf .terraform`",
+    "A pasta não guarda o nível de log e teria de ser recriada."
+   ]
+  ],
+  "resolver": "O registro é controlado só pelo ambiente. Basta remover a variável ou deixá-la vazia; fechar o terminal também resolve.",
+  "executar": [
+   "Rode `unset TF_LOG` no Bash.",
+   "No PowerShell, use `Remove-Item Env:TF_LOG`.",
+   "Verifique se a variável não está no perfil do shell ou no pipeline."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "No PowerShell do Windows, como ativar os logs em nível `DEBUG` só para a sessão atual do terminal?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`$env:TF_LOG = \"DEBUG\"`",
+    "É a forma do PowerShell de definir uma variável de ambiente na sessão."
+   ],
+   [
+    "`export TF_LOG=DEBUG`",
+    "Essa é a sintaxe do Bash e não funciona no PowerShell."
+   ],
+   [
+    "`$TF_LOG = \"DEBUG\"`",
+    "Isso cria uma variável do PowerShell, que o Terraform não enxerga."
+   ],
+   [
+    "`terraform -log=DEBUG`",
+    "O Terraform não tem uma opção global com esse nome."
+   ]
+  ],
+  "resolver": "O Terraform lê variáveis de ambiente, então a sintaxe depende do shell. No PowerShell, elas ficam em `$env:`.",
+  "executar": [
+   "Rode `$env:TF_LOG = \"DEBUG\"`.",
+   "Rode `$env:TF_LOG_PATH = \"terraform.log\"`.",
+   "Rode `terraform plan` e abra o arquivo."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um time quer processar os logs com uma ferramenta própria e definiu `TF_LOG=JSON`. Qual ressalva a documentação faz?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O formato não é estável e pode mudar sem aviso",
+    "A codificação em JSON não é uma interface com garantia de compatibilidade."
+   ],
+   [
+    "O formato só registra mensagens do nível `ERROR`",
+    "Com esse valor, os logs saem no nível `TRACE`, o mais detalhado."
+   ],
+   [
+    "O formato só funciona com o HCP Terraform",
+    "A variável vale para a CLI em qualquer ambiente."
+   ],
+   [
+    "O formato exige que `TF_LOG_PATH` seja definida",
+    "Sem um caminho, os logs vão para a saída de erro."
+   ]
+  ],
+  "resolver": "O JSON de `TF_LOG` serve a ferramentas com suporte, não a integrações duradouras. Para dados estáveis, use `terraform show -json`.",
+  "executar": [
+   "Rode `TF_LOG=JSON terraform plan 2> logs.json`.",
+   "Veja algumas linhas com `head logs.json | jq .`.",
+   "Para automação, prefira as saídas `-json` documentadas dos comandos."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Você vai abrir um relato de defeito no repositório de um provedor. Quais itens ajudam mais os mantenedores a investigar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "As versões mostradas por `terraform version`",
+    "A saída traz a versão do Terraform e a dos provedores instalados."
+   ],
+   [
+    "Um log no nível `TRACE`, revisado para tirar segredos",
+    "É o nível recomendado, mas pode conter dados sensíveis das chamadas às APIs."
+   ],
+   [
+    "O arquivo `terraform.tfstate` completo de produção",
+    "O estado pode ter senhas e não deve ser publicado."
+   ],
+   [
+    "Um log no nível `ERROR`, por ser o mais resumido",
+    "O nível traz pouco contexto para encontrar a causa."
+   ],
+   [
+    "A pasta `.terraform` compactada, com os plugins",
+    "Os plugins podem ser baixados por qualquer um, e a pasta pode expor o backend."
+   ]
+  ],
+  "resolver": "Um bom relato permite reproduzir e rastrear: versões exatas e log detalhado. Antes de publicar, retire o que for confidencial.",
+  "executar": [
+   "Rode `terraform version`.",
+   "Repita a falha com `TF_LOG=TRACE` e `TF_LOG_PATH=trace.log`.",
+   "Procure tokens e senhas em `trace.log` antes de compartilhar."
+  ]
+ },
+ {
+  "dominio": 7,
+  "enunciado": "Um engenheiro repete o mesmo plano três vezes com `TF_LOG=DEBUG` e `TF_LOG_PATH=tf.log`. O que ele encontra em `tf.log`?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Os logs das três execuções, um depois do outro",
+    "O Terraform acrescenta ao fim do arquivo, sem apagar o que já havia."
+   ],
+   [
+    "Os logs só da última execução, pois o arquivo é refeito",
+    "O arquivo não é limpo entre um comando e outro."
+   ],
+   [
+    "Os logs só da primeira, pois o arquivo fica protegido",
+    "As execuções seguintes também gravam nele."
+   ],
+   [
+    "Os logs das três, em arquivos numerados `tf.log.1` a `.3`",
+    "O Terraform não faz rotação nem numera arquivos de log."
+   ]
+  ],
+  "resolver": "A gravação é por acréscimo. Para analisar uma falha específica, comece com um arquivo vazio.",
+  "executar": [
+   "Apague o arquivo antigo com `rm tf.log`.",
+   "Rode o comando que falha uma única vez.",
+   "Procure as últimas ocorrências de `[ERROR]` no arquivo."
+  ]
+ }
+]

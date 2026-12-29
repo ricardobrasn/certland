@@ -1,0 +1,797 @@
+[
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Um banco expõe uma API a 40 parceiros por meio de um Application Load Balancer. A norma exige que cada parceiro apresente um certificado de cliente emitido pela autoridade certificadora do banco e que certificados revogados sejam recusados antes de chegar à aplicação. Como implementar com menos código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o TLS mútuo no ouvinte em modo de verificação, com repositório de confiança e lista de revogação",
+    "O balanceador valida o certificado e recusa os revogados na negociação do TLS."
+   ],
+   [
+    "Ativar o TLS mútuo no ouvinte em modo de repasse e validar a cadeia de certificados em cada microsserviço",
+    "No repasse, o balanceador não verifica nada, e a validação vira código da aplicação."
+   ],
+   [
+    "Usar um certificado público do ACM no ouvinte e exigir TLS 1.3 na política de segurança do balanceador",
+    "Autentica apenas o servidor e reforça a cifra; o parceiro não é identificado por certificado."
+   ],
+   [
+    "Associar ao balanceador uma regra do AWS WAF que libere somente os endereços IP dos 40 parceiros",
+    "Controla a origem da rede, sem verificar certificado nem revogação."
+   ]
+  ],
+  "resolver": "Certificado de cliente é TLS mútuo. Entre os dois modos do ALB, só o de verificação faz a checagem antes da aplicação.",
+  "executar": [
+   "Envie ao S3 o pacote PEM da autoridade certificadora e a lista de revogação.",
+   "Crie o repositório de confiança em EC2, Trust Stores.",
+   "No ouvinte HTTPS, ative a autenticação mútua com Verify with trust store.",
+   "Use o cabeçalho `X-Amzn-Mtls-Clientcert-Subject` para identificar o parceiro na aplicação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Um regulador determina que as chaves que protegem certos dados no S3 e no EBS sejam mantidas e usadas em um gerenciador de chaves fora da AWS, sob controle exclusivo da empresa. A empresa aceita assumir o risco de disponibilidade e latência dessa escolha. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um repositório de chaves externo do AWS KMS, com proxy ligado ao gerenciador da empresa",
+    "As operações usam a chave externa, e a empresa pode cortar o acesso da AWS a ela."
+   ],
+   [
+    "Chaves do AWS KMS com material importado e uma cópia guardada no cofre da empresa",
+    "O material importado passa a residir e a ser usado dentro do KMS."
+   ],
+   [
+    "Um repositório de chaves personalizado do KMS apoiado em um cluster do AWS CloudHSM",
+    "Os HSMs são dedicados ao cliente, mas ficam dentro da AWS."
+   ],
+   [
+    "Criptografia SSE-C no S3, com a chave enviada pela aplicação em cada requisição",
+    "A chave é usada dentro da AWS a cada chamada, e o EBS não oferece essa opção."
+   ]
+  ],
+  "resolver": "A palavra decisiva é fora: a chave não pode ser guardada nem usada na AWS. Isso elimina importação de material e CloudHSM e deixa o repositório de chaves externo.",
+  "executar": [
+   "Implante o proxy compatível com a especificação da AWS em alta disponibilidade.",
+   "Escolha a conexão por serviço de endpoint de VPC ou por endpoint público.",
+   "Crie e conecte o repositório em KMS, External key stores.",
+   "Crie alarmes de latência e de erros do proxy e documente o efeito de uma desconexão."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.2",
+  "enunciado": "Analistas leem objetos de um bucket S3 criptografado com uma chave do KMS gerenciada pelo cliente. A segurança quer que eles possam descriptografar somente por meio do S3, sem chamar a API `Decrypt` diretamente com essa chave. Como restringir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Condicionar a permissão da chave a `kms:ViaService` com o endpoint regional do S3",
+    "A chave só aceita o pedido quando ele vem do S3 em nome do analista."
+   ],
+   [
+    "Condicionar a permissão da chave a `aws:SourceVpce` com o endpoint de VPC do KMS",
+    "Limita a origem da rede, mas ainda permite chamar `Decrypt` diretamente por ela."
+   ],
+   [
+    "Condicionar a permissão da chave a `kms:GrantIsForAWSResource` com valor verdadeiro",
+    "Essa condição se aplica à criação de concessões, não ao uso de `Decrypt`."
+   ],
+   [
+    "Condicionar a permissão da chave a `aws:MultiFactorAuthPresent` com valor verdadeiro",
+    "Exige MFA, mas o analista autenticado continua podendo chamar o KMS diretamente."
+   ]
+  ],
+  "resolver": "O requisito trata do serviço que intermedeia o uso da chave. A condição criada para isso é `kms:ViaService`.",
+  "executar": [
+   "Abra a política da chave no console do KMS.",
+   "Na permissão `kms:Decrypt` dos analistas, adicione `kms:ViaService` igual a `s3.sa-east-1.amazonaws.com`.",
+   "Teste a leitura do objeto pelo S3, que deve funcionar.",
+   "Teste `aws kms decrypt` com o mesmo papel, que deve ser negado."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma organização tem 180 contas-membro, e cada usuário raiz tem senha própria guardada em planilha. A segurança quer eliminar essas credenciais e ainda conseguir remover uma política de bucket S3 que bloqueie todos os usuários de uma conta. Quais ações atendem? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar o gerenciamento central de credenciais raiz e excluir as das contas-membro",
+    "Remove senha, chaves e MFA do raiz, e as contas novas já nascem sem essas credenciais."
+   ],
+   [
+    "Ativar as ações raiz privilegiadas e usar sessões curtas de `sts:AssumeRoot`",
+    "Permite tarefas pontuais, como excluir a política de bucket, sem login do usuário raiz."
+   ],
+   [
+    "Ativar MFA por hardware em cada usuário raiz e guardar os 180 dispositivos em um cofre",
+    "Protege melhor o acesso, mas mantém as credenciais que a empresa quer eliminar."
+   ],
+   [
+    "Criar uma SCP que negue todas as ações ao usuário raiz e manter as senhas atuais",
+    "As senhas continuam existindo, e a SCP não corrige a política do bucket."
+   ],
+   [
+    "Encerrar o usuário raiz das contas-membro por meio de um chamado no AWS Support",
+    "O usuário raiz não pode ser encerrado; o que se remove são as credenciais dele."
+   ]
+  ],
+  "resolver": "São dois requisitos e dois recursos do acesso raiz centralizado: um elimina as credenciais, e o outro executa as poucas tarefas que dependeriam do raiz.",
+  "executar": [
+   "Em IAM, Root access management, ative os dois recursos.",
+   "Delegue a administração a uma conta de segurança.",
+   "Exclua as credenciais raiz conta a conta ou por automação.",
+   "Simule o desbloqueio com `aws sts assume-root` e a política `S3UnlockBucketPolicy`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma empresa quer que todas as contas exijam IMDSv2 nas novas instâncias e bloqueiem a entrada da internet nas VPCs. A configuração deve permanecer válida mesmo quando a AWS lançar novas APIs, e os administradores locais devem receber uma mensagem explicando o bloqueio. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Políticas declarativas do EC2 no AWS Organizations, com mensagem de erro personalizada",
+    "Fixam a configuração desejada no serviço, independentemente da API usada para alterá-la."
+   ],
+   [
+    "SCPs que negam cada chamada de API capaz de lançar instâncias com IMDSv1 ou abrir uma VPC",
+    "Dependem de listar as APIs, e as novas precisariam ser incluídas a cada lançamento."
+   ],
+   [
+    "Regras do AWS Config com remediação automática em todas as contas e Regiões da organização",
+    "Corrigem após a mudança, o que deixa um período de exposição."
+   ],
+   [
+    "Um StackSet que aplica as configurações às contas atuais e detecta desvios toda semana",
+    "Os administradores locais podem alterar os valores entre uma verificação e outra."
+   ]
+  ],
+  "resolver": "Compare controlar a ação com controlar o estado. SCPs limitam chamadas; políticas declarativas mantêm a configuração do serviço, inclusive diante de APIs futuras.",
+  "executar": [
+   "Ative o tipo de política declarativa do EC2 no Organizations.",
+   "Gere o relatório de status das contas para conhecer a situação atual.",
+   "Defina `instance_metadata_defaults` e `vpc_block_public_access`, com `exception_message`.",
+   "Anexe a uma OU de testes antes de aplicar à raiz."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "O time de segurança descobriu que 25 contas criadas no último ano estavam sem o Amazon GuardDuty. A empresa quer cobertura em todas as contas atuais e futuras, com achados em um só lugar e sem que as contas possam desativar o serviço. Qual é a solução com menos operação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Designar um administrador delegado do GuardDuty e ativar a inclusão automática para todas as contas",
+    "O administrador gerencia a organização inteira, e as contas-membro não desativam o serviço."
+   ],
+   [
+    "Enviar um convite do GuardDuty a cada conta e pedir que o administrador local aceite e mantenha ativo",
+    "Depende de ação manual, e uma conta convidada pode se desassociar."
+   ],
+   [
+    "Criar uma função Lambda diária que assume um papel em cada conta e ativa o GuardDuty que faltar",
+    "Funciona com atraso e cria código próprio para algo que o serviço já oferece."
+   ],
+   [
+    "Ativar o GuardDuty na conta de gerenciamento, que passa a analisar os logs de todas as demais",
+    "A ativação em uma conta não cobre automaticamente as outras."
+   ]
+  ],
+  "resolver": "Contas futuras e pouco trabalho apontam para a integração com o Organizations: administrador delegado e ativação automática. O mesmo desenho vale para outros serviços de segurança.",
+  "executar": [
+   "Na conta de gerenciamento, designe a conta de segurança como administradora delegada em cada Região.",
+   "Em GuardDuty, Accounts, ative a inclusão automática para todas as contas.",
+   "Ative os planos de proteção necessários, como S3 e EKS.",
+   "Configure a Região de agregação no Security Hub ou o envio dos achados ao EventBridge."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.3",
+  "enunciado": "Uma auditoria encontrou servidores de produção na conta de gerenciamento da organização. A empresa anexou à raiz uma SCP que nega o uso de Regiões não aprovadas, mas esses servidores continuam sendo criados em qualquer Região. Qual é a correção adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Migrar as cargas para contas-membro e reservar a conta de gerenciamento à administração",
+    "SCPs não afetam a conta de gerenciamento, por isso cargas não devem ficar nela."
+   ],
+   [
+    "Anexar a mesma SCP diretamente à conta de gerenciamento, além da raiz da organização",
+    "A SCP não tem efeito sobre a conta de gerenciamento, onde quer que seja anexada."
+   ],
+   [
+    "Trocar a SCP por uma RCP com a mesma condição de Região e anexá-la à raiz da organização",
+    "RCPs também não afetam recursos da conta de gerenciamento e não controlam lançamentos do EC2."
+   ],
+   [
+    "Mover a conta de gerenciamento para uma OU própria com uma SCP mais restritiva que a da raiz",
+    "Mudar de OU não altera a isenção da conta de gerenciamento."
+   ]
+  ],
+  "resolver": "A pista é a política correta que não surte efeito em uma única conta. A conta de gerenciamento é isenta de SCPs, e a boa prática é não ter cargas nela.",
+  "executar": [
+   "Inventarie os recursos da conta de gerenciamento com o Resource Explorer.",
+   "Crie contas-membro na OU de produção e replique a infraestrutura por IaC.",
+   "Migre as instâncias por AMI compartilhada ou com o AWS Transform MGN.",
+   "Reduza os acessos à conta de gerenciamento e delegue a administração dos serviços."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Durante uma investigação, o jurídico precisa demonstrar que os arquivos de log do CloudTrail entregues ao S3 não foram alterados, excluídos ou forjados depois da entrega. Qual recurso fornece essa prova?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A validação de integridade dos arquivos de log do CloudTrail, com arquivos de resumo assinados",
+    "Os resumos encadeados e assinados permitem detectar alteração ou remoção de arquivos."
+   ],
+   [
+    "O versionamento do bucket S3 de destino, com o histórico de todas as versões dos arquivos",
+    "Guarda versões, mas não prova criptograficamente que o conteúdo é o original."
+   ],
+   [
+    "A criptografia SSE-KMS dos arquivos de log, com uma chave gerenciada pela equipe de segurança",
+    "Protege a confidencialidade; quem tem acesso à chave ainda pode substituir um arquivo."
+   ],
+   [
+    "O CloudTrail Insights, com alertas para volumes anormais de chamadas de gravação na conta",
+    "Detecta comportamento incomum das APIs, sem verificar a integridade dos arquivos."
+   ]
+  ],
+  "resolver": "Provar que não houve alteração é integridade, não confidencialidade nem retenção. No CloudTrail, isso corresponde aos arquivos de resumo com hash e assinatura digital.",
+  "executar": [
+   "Ative a opção com `aws cloudtrail update-trail --name <trilha> --enable-log-file-validation`.",
+   "Valide o período com `aws cloudtrail validate-logs --trail-arn <arn> --start-time <data>`.",
+   "Guarde os registros em uma conta separada, com Object Lock.",
+   "Anexe o resultado da validação ao processo de investigação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Um órgão público europeu exige que dados, metadados, faturamento e operação da nuvem fiquem na União Europeia, em infraestrutura independente das demais Regiões da AWS. A equipe já usa `eu-central-1` com contas e papéis do IAM existentes. O que a arquitetura deve prever?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar a AWS European Sovereign Cloud, com contas novas e identidades próprias dessa partição",
+    "É uma partição separada, com IAM e faturamento próprios, operada dentro da União Europeia."
+   ],
+   [
+    "Permanecer em `eu-central-1` e anexar uma SCP que negue todas as Regiões fora da União Europeia",
+    "Limita onde os recursos ficam, mas a Região faz parte da infraestrutura comercial comum."
+   ],
+   [
+    "Usar a AWS European Sovereign Cloud e reaproveitar os papéis do IAM com confiança entre as contas",
+    "Papéis do IAM não podem ser assumidos entre partições diferentes."
+   ],
+   [
+    "Permanecer em `eu-central-1` e criptografar os dados com chaves mantidas em um HSM na Europa",
+    "Controla as chaves, sem mudar o local de operação, de metadados e de faturamento."
+   ]
+  ],
+  "resolver": "Residência de dados se resolve com a escolha da Região. Já a independência operacional, com metadados e faturamento na União Europeia, pede a nuvem soberana, e a consequência de projeto é a partição separada.",
+  "executar": [
+   "Verifique se os serviços necessários estão disponíveis na Região `eusc-de-east-1`.",
+   "Crie a conta e a organização próprias da nova partição.",
+   "Troque nos modelos de IaC o prefixo `arn:aws` pelo pseudoparâmetro `AWS::Partition`.",
+   "Planeje federação, pipelines e transferência de dados específicos para essa partição."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.4",
+  "enunciado": "Antes de construir um sistema de prontuários na AWS, a empresa precisa demonstrar ao auditor que identificou ameaças e definiu mitigações ainda no projeto. O sistema terá API, filas e banco de dados. Qual abordagem atende?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Modelar as ameaças sobre o diagrama de fluxo de dados, com STRIDE, e registrar a mitigação de cada uma",
+    "Analisa cada fronteira de confiança no projeto e gera a evidência de riscos e controles."
+   ],
+   [
+    "Executar o Amazon Inspector no ambiente de homologação e corrigir as vulnerabilidades mais críticas",
+    "Encontra falhas conhecidas em componentes já implantados, não ameaças de projeto."
+   ],
+   [
+    "Contratar um teste de invasão na semana anterior à entrada em produção e anexar o relatório",
+    "Ocorre tarde demais para orientar o projeto e avalia só o que foi construído."
+   ],
+   [
+    "Ativar os padrões do Security Hub CSPM na conta e apresentar ao auditor a pontuação obtida",
+    "Avalia a configuração de recursos existentes, sem analisar o fluxo dos dados."
+   ]
+  ],
+  "resolver": "A exigência é de atividade na fase de projeto, com ligação entre ameaça e mitigação. Isso define a modelagem de ameaças; as demais opções dependem de algo já implantado.",
+  "executar": [
+   "Desenhe o fluxo de dados e marque as fronteiras de confiança.",
+   "Para cada elemento, percorra as seis categorias do STRIDE.",
+   "Registre ameaça, risco, controle e responsável em um documento versionado.",
+   "Revise o modelo a cada mudança relevante da arquitetura."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Um agente de IA resume páginas da web e pode chamar ferramentas internas, como o envio de e-mails. Em um teste, uma página com instruções ocultas fez o agente enviar dados a um endereço externo. Quais medidas reduzem esse risco? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Avaliar o conteúdo externo com `ApplyGuardrail` e o filtro de ataques de prompt antes de enviá-lo ao modelo",
+    "Trata a página como entrada não confiável e detecta instruções injetadas antes de o modelo recebê-las."
+   ],
+   [
+    "Limitar cada ferramenta ao mínimo necessário e validar os destinatários em código, fora do modelo",
+    "Mesmo que o modelo seja enganado, a ação perigosa é barrada por uma regra determinística."
+   ],
+   [
+    "Confiar no filtro aplicado à pergunta do usuário, que já analisa também os resultados das ferramentas",
+    "O filtro de ataques de prompt não avalia os resultados de ferramentas enviados nas mensagens."
+   ],
+   [
+    "Reduzir a temperatura do modelo para zero, de modo que ele siga sempre as instruções do sistema",
+    "A temperatura reduz a variação das respostas; ela não impede a obediência a instruções injetadas."
+   ],
+   [
+    "Acrescentar ao prompt de sistema um aviso pedindo que o modelo ignore instruções contidas nas páginas",
+    "Ajuda pouco e pode ser contornado; não é um controle que garanta o bloqueio."
+   ]
+  ],
+  "resolver": "Trata-se de injeção indireta de prompt. A defesa combina o exame do conteúdo não confiável na entrada com a limitação do que o agente consegue fazer na saída.",
+  "executar": [
+   "Crie um guardrail com o filtro `PROMPT_ATTACK` em força alta.",
+   "Chame `ApplyGuardrail` com origem `INPUT` para cada página obtida.",
+   "Restrinja a ferramenta de e-mail a uma lista de domínios autorizados no código dela.",
+   "Inclua páginas maliciosas nos testes automáticos do agente."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "Uma empresa nos Estados Unidos tem um assistente, em inglês, que explica as regras de elegibilidade a benefícios. As regras combinam tempo de casa, cargo e estado. A auditoria quer verificar, com base lógica e explicação da regra aplicada, se cada resposta respeita a política. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As verificações de raciocínio automatizado do Bedrock Guardrails, com a política convertida em regras",
+    "Validam a resposta com lógica formal e indicam a regra que a sustenta ou a contradiz."
+   ],
+   [
+    "A verificação de fundamentação contextual do Bedrock Guardrails, com a política enviada como referência",
+    "Dá uma pontuação de apoio no texto; não prova logicamente a combinação de condições."
+   ],
+   [
+    "Os temas negados do Bedrock Guardrails, com cada situação de não elegibilidade descrita como tema",
+    "Bloqueiam assuntos inteiros; não verificam se a resposta sobre o assunto está correta."
+   ],
+   [
+    "Uma segunda chamada ao mesmo modelo, pedindo que ele confirme se a própria resposta está correta",
+    "É uma opinião probabilística do modelo, sem garantia nem prova auditável."
+   ]
+  ],
+  "resolver": "Regras com condições combinadas e explicação auditável pedem lógica formal. A fundamentação contextual mede apoio no texto. O raciocínio automatizado aponta problemas, e cabe à aplicação decidir o que fazer.",
+  "executar": [
+   "Envie o documento da política e revise as regras e variáveis extraídas.",
+   "Crie testes com perguntas e respostas válidas e inválidas.",
+   "Publique uma versão da política e associe-a ao guardrail.",
+   "Na aplicação, corrija ou retenha a resposta quando o resultado for inválido, pois a verificação só detecta."
+  ]
+ },
+ {
+  "dominio": 2,
+  "tarefa": "2.5",
+  "enunciado": "A segurança criou um guardrail do Amazon Bedrock para todas as aplicações de uma conta, mas uma equipe chamou `InvokeModel` sem informá-lo. Como garantir que nenhuma aplicação invoque modelos sem esse guardrail, sem alterar cada código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Negar nas políticas do IAM a invocação quando `bedrock:GuardrailIdentifier` for diferente do aprovado",
+    "A chamada sem o guardrail correto é recusada pelo IAM, seja qual for a aplicação."
+   ],
+   [
+    "Criar um alarme sobre as métricas de invocação do Amazon Bedrock e avisar a equipe responsável",
+    "Informa depois do fato; a chamada sem proteção já foi atendida."
+   ],
+   [
+    "Definir o guardrail como padrão na documentação interna e incluí-lo na biblioteca usada pelas equipes",
+    "Depende da adesão de cada equipe e pode ser contornado por uma chamada direta."
+   ],
+   [
+    "Ativar o registro de invocações dos modelos e revisar toda semana as chamadas feitas sem o guardrail",
+    "Gera evidência para auditoria, mas não impede a invocação."
+   ]
+  ],
+  "resolver": "Garantir pede um controle preventivo aplicado no ponto de autorização. O IAM oferece uma chave de condição própria para exigir o guardrail na chamada.",
+  "executar": [
+   "Escreva uma negação para `bedrock:InvokeModel` e `bedrock:InvokeModelWithResponseStream` com `StringNotEquals` sobre `bedrock:GuardrailIdentifier`.",
+   "Informe o ARN do guardrail com a versão publicada.",
+   "Conceda `bedrock:ApplyGuardrail` aos papéis das aplicações.",
+   "Teste uma chamada sem o parâmetro e confirme o erro de acesso negado."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.1",
+  "enunciado": "Um fluxo do Step Functions Standard processa 30 milhões de eventos de telemetria por dia. Cada execução tem seis etapas, dura dois segundos e pode ser repetida sem efeito colateral. A cobrança por transição de estado domina a fatura. Qual mudança reduz mais o custo sem reescrever a lógica?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recriar a máquina de estados como fluxo Express, com invocação assíncrona",
+    "É cobrado por execução, duração e memória, o que favorece alto volume e curta duração."
+   ],
+   [
+    "Manter o fluxo Standard e aumentar a memória das funções Lambda chamadas nas etapas",
+    "Pode acelerar as funções, mas a cobrança por transição de estado permanece igual."
+   ],
+   [
+    "Manter o fluxo Standard e dividir as seis etapas em três fluxos aninhados menores",
+    "Aumenta o número de transições e de execuções cobradas."
+   ],
+   [
+    "Trocar o fluxo por um cluster do Amazon MWAA com um DAG para cada evento recebido",
+    "Mantém um ambiente sempre ligado e não foi feito para milhões de execuções curtas."
+   ]
+  ],
+  "resolver": "Alto volume, dois segundos de duração e operação idempotente são os requisitos do Express. O tipo não pode ser alterado depois da criação, por isso é preciso recriar a máquina.",
+  "executar": [
+   "Confirme que não há espera por token nem execuções acima de cinco minutos.",
+   "Crie a nova máquina com `--type EXPRESS` e a mesma definição.",
+   "Ative o registro no CloudWatch Logs, pois o histórico não fica no serviço.",
+   "Desvie uma parte dos eventos, compare o custo e conclua a troca."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.1",
+  "enunciado": "Uma empresa gasta um valor estável por hora com RDS for Oracle, Aurora PostgreSQL e DynamoDB. No próximo ano vai migrar parte do Oracle para o Aurora e trocar gerações de instância. Ela quer desconto por compromisso sem se prender a um mecanismo. O que contratar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Database Savings Plans para a base estável de gasto com bancos",
+    "O desconto acompanha mudanças entre serviços, mecanismos, famílias e Regiões elegíveis."
+   ],
+   [
+    "Compute Savings Plans para a base estável de gasto com bancos",
+    "Cobrem EC2, Fargate e Lambda; não se aplicam a RDS, Aurora ou DynamoDB."
+   ],
+   [
+    "Instâncias reservadas do RDS for Oracle por três anos, com pagamento antecipado",
+    "Ficam presas ao mecanismo que a empresa vai deixar de usar em parte."
+   ],
+   [
+    "Capacidade reservada do DynamoDB em valor equivalente ao gasto com os três bancos",
+    "Vale só para a capacidade provisionada do DynamoDB, não para os outros bancos."
+   ]
+  ],
+  "resolver": "O compromisso precisa sobreviver à troca de mecanismo e de serviço. Só o plano voltado a bancos de dados cobre essa mudança.",
+  "executar": [
+   "Confirme que as gerações de instância usadas são elegíveis ao plano.",
+   "Consulte a recomendação em Savings Plans no console de faturamento.",
+   "Comprometa um valor por hora abaixo do mínimo observado.",
+   "Acompanhe cobertura e utilização durante a migração."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.1",
+  "enunciado": "Um sistema de liquidação precisa ter garantida a capacidade de 60 instâncias `m7i.4xlarge` em uma zona específica, o ano inteiro, pois já sofreu erros de capacidade insuficiente. A empresa também quer pagar menos do que o preço sob demanda. O que combinar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma reserva de capacidade sob demanda para as 60 instâncias nessa zona",
+    "Garante a capacidade na zona escolhida, embora por si só não dê desconto."
+   ],
+   [
+    "Um Savings Plan que cubra o gasto por hora dessas 60 instâncias",
+    "Aplica o desconto ao uso das instâncias, inclusive às que ocupam a reserva."
+   ],
+   [
+    "Um aumento da cota de vCPUs da conta para comportar as 60 máquinas",
+    "A cota é só o limite permitido: não reserva capacidade nem dá desconto."
+   ],
+   [
+    "Uma frota Spot diversificada com limite de preço igual ao sob demanda",
+    "Pode ser interrompida e não garante capacidade em nenhuma zona."
+   ],
+   [
+    "Um grupo de Auto Scaling com mínimo de 60 instâncias nessa única zona",
+    "Tenta manter o número, mas falha se a zona não tiver capacidade."
+   ]
+  ],
+  "resolver": "Capacidade e desconto são problemas distintos. A reserva sob demanda resolve o primeiro, o Savings Plan resolve o segundo, e os dois funcionam juntos.",
+  "executar": [
+   "Crie a reserva em EC2, Capacity Reservations, com o tipo, a zona e a quantidade.",
+   "Aponte o modelo de lançamento para a reserva.",
+   "Contrate o Savings Plan conforme a recomendação do Cost Explorer.",
+   "Crie um alarme para a parte não utilizada da reserva, que é cobrada mesmo ociosa."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.2",
+  "enunciado": "Uma empresa tem 60 VPCs na mesma Região ligadas por um Transit Gateway. Cada uma mantém dez endpoints de interface em três zonas para os mesmos serviços da AWS, com tráfego muito baixo. A cobrança por hora dos endpoints cresce a cada VPC nova. Qual desenho reduz o custo sem voltar a usar a internet?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Centralizar os endpoints em uma VPC compartilhada e resolver os nomes deles nas demais VPCs",
+    "Paga um único conjunto de endpoints; o processamento no Transit Gateway pesa pouco com tráfego baixo."
+   ],
+   [
+    "Trocar todos os endpoints de interface por endpoints de gateway gratuitos em cada uma das 60 VPCs",
+    "Endpoints de gateway existem somente para o S3 e o DynamoDB."
+   ],
+   [
+    "Remover os endpoints e enviar as chamadas às APIs por um NAT gateway criado em cada VPC",
+    "Troca uma cobrança por outra e deixa de usar o caminho privado até os serviços."
+   ],
+   [
+    "Manter os endpoints nas 60 VPCs e reduzir cada um deles de três zonas para uma única zona",
+    "Economiza parte do valor, mas perde resiliência e continua crescendo a cada VPC."
+   ]
+  ],
+  "resolver": "Multiplique 60 VPCs por dez endpoints e três zonas: o custo é fixo por hora, não por volume. Com pouco tráfego e um Transit Gateway já existente, centralizar compensa.",
+  "executar": [
+   "Crie os endpoints na VPC de serviços compartilhados, com o DNS privado desativado.",
+   "Crie as zonas hospedadas privadas dos serviços com registros de alias para os endpoints.",
+   "Associe as zonas às demais VPCs, por exemplo com perfis do Route 53.",
+   "Valide a resolução e o acesso em uma VPC antes de excluir os endpoints antigos."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.2",
+  "enunciado": "Um cluster do Amazon MSK em três zonas atende consumidores distribuídos nas mesmas zonas. A fatura mostra um alto custo de transferência entre zonas, porque os consumidores leem sempre da partição líder. Como reduzir esse custo sem perder a tolerância à falha de uma zona?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar a leitura na réplica mais próxima, com `client.rack` igual ao ID da zona do consumidor",
+    "Cada consumidor lê da réplica da própria zona e evita a transferência entre zonas."
+   ],
+   [
+    "Mover todos os consumidores para uma única zona, junto do maior número de partições líderes",
+    "Dois terços das líderes ficam em outras zonas, e a aplicação perde a tolerância à falha."
+   ],
+   [
+    "Reduzir o fator de replicação dos tópicos de três para um, com menos cópias entre os brokers",
+    "A replicação entre brokers do MSK não gera essa cobrança, e os dados perderiam a proteção."
+   ],
+   [
+    "Ativar o armazenamento em camadas nos tópicos para reduzir o volume mantido nos brokers",
+    "Reduz o custo de armazenamento de dados antigos, não a transferência entre zonas."
+   ]
+  ],
+  "resolver": "O custo vem de consumidores que cruzam zonas para ler da líder. O Kafka permite ler da réplica local quando broker e cliente informam a localização.",
+  "executar": [
+   "Defina `replica.selector.class` como `org.apache.kafka.common.replica.RackAwareReplicaSelector` na configuração do MSK.",
+   "Descubra o ID da zona de cada consumidor pelo serviço de metadados.",
+   "Configure `client.rack` com esse ID.",
+   "Compare a transferência entre zonas no Cost Explorer antes e depois."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.2",
+  "enunciado": "Uma empresa de software distribui instaladores a clientes anônimos do mundo inteiro, direto de um bucket S3 público. São 400 TB por mês, sempre dos mesmos poucos arquivos. A maior parte da fatura é transferência para a internet. Qual mudança reduz o custo e fecha o bucket ao público?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Distribuir pelo CloudFront, com controle de acesso de origem e o bucket privado",
+    "A transferência do S3 ao CloudFront não é cobrada, e o cache atende à maioria dos downloads."
+   ],
+   [
+    "Ativar o S3 Transfer Acceleration e divulgar o endpoint acelerado aos clientes",
+    "Acelera a transferência, mas acrescenta cobrança por GB e mantém o acesso ao bucket."
+   ],
+   [
+    "Ativar a opção de pagamento pelo solicitante no bucket para repassar a transferência",
+    "Exige solicitantes autenticados na AWS, o que impede os clientes anônimos."
+   ],
+   [
+    "Replicar o bucket em cinco Regiões e usar um ponto de acesso multi-Região do S3",
+    "Aproxima os dados, mas soma armazenamento, replicação e roteamento à transferência."
+   ]
+  ],
+  "resolver": "Poucos arquivos com muitos downloads formam o cenário ideal para cache. Além disso, o CloudFront permite deixar a origem privada.",
+  "executar": [
+   "Crie a distribuição com o bucket como origem e controle de acesso de origem.",
+   "Aplique a política de bucket sugerida e ative o bloqueio de acesso público.",
+   "Use nomes de arquivo versionados e um TTL longo.",
+   "Avalie os descontos por compromisso do CloudFront diante do volume mensal."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.3",
+  "enunciado": "Uma empresa tem uma conta de plataforma com Transit Gateway, firewalls e ferramentas de segurança usados por oito unidades de negócio. O financeiro quer ver, no console de faturamento, cada unidade com seu gasto direto somado a uma parcela desse custo comum, proporcional ao que ela gasta. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma categoria de custo por unidade, com regra de divisão proporcional do custo da plataforma",
+    "O Cost Categories agrupa as contas e redistribui o custo compartilhado entre elas."
+   ],
+   [
+    "Uma tag de alocação com o nome da unidade aplicada ao Transit Gateway e aos firewalls",
+    "Um recurso compartilhado receberia uma única unidade, sem divisão entre as oito."
+   ],
+   [
+    "Um orçamento do AWS Budgets por unidade, com alerta para o gasto da conta de plataforma",
+    "Acompanha limites e avisa, mas não redistribui custos."
+   ],
+   [
+    "Uma organização separada por unidade, com uma cópia própria da rede e da segurança",
+    "Torna o custo direto, mas multiplica a infraestrutura e perde a gestão central."
+   ]
+  ],
+  "resolver": "Ratear custo comum é a função das regras de divisão do Cost Categories, que aceitam os métodos proporcional, fixo e igual.",
+  "executar": [
+   "Em Billing, Cost Categories, crie a categoria `UnidadeNegocio` com regras por conta.",
+   "Crie o valor `Plataforma` para a conta compartilhada.",
+   "Adicione a regra de divisão com origem `Plataforma` e método proporcional.",
+   "Consulte os valores antes e depois do rateio na página de detalhes da categoria; eles não aparecem no Cost Explorer."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.3",
+  "enunciado": "Contas de experimentação têm teto mensal de US$ 500, e algumas o ultrapassaram muito antes que alguém lesse o e-mail de alerta. A empresa quer impedir automaticamente a criação de novos recursos quando a conta atingir o teto, sem escrever código. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma ação do AWS Budgets que aplique uma SCP restritiva à conta ao atingir o limite",
+    "A ação roda sozinha no limite definido e bloqueia novos recursos sem código próprio."
+   ],
+   [
+    "Um monitor do Cost Anomaly Detection para cada conta, com alerta imediato por SNS",
+    "Avisa sobre gastos incomuns, mas não bloqueia nada nem conhece o teto de US$ 500."
+   ],
+   [
+    "Uma SCP permanente que negue qualquer tipo de instância acima do tamanho médio",
+    "Limita o tamanho dos recursos, não o gasto acumulado no mês."
+   ],
+   [
+    "Um relatório diário do Cost and Usage Report enviado por e-mail aos donos das contas",
+    "Repete o problema atual, pois depende de alguém ler e agir."
+   ]
+  ],
+  "resolver": "A diferença está entre avisar e agir. As ações do AWS Budgets aplicam uma política ou param instâncias quando o limite é atingido.",
+  "executar": [
+   "Na conta de gerenciamento, crie um orçamento filtrado pela conta de experimentação.",
+   "Crie o papel que o AWS Budgets usará para executar a ação.",
+   "Adicione a ação de aplicar a SCP em 100% do valor real, com execução automática.",
+   "Lembre que os dados de custo têm atraso e use um limite de segurança, como 90%."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.4",
+  "enunciado": "Uma aplicação envia 20 TB por mês de logs de depuração ao CloudWatch Logs. Eles são consultados com o Logs Insights poucas vezes, só em investigações, e não têm filtros de métrica nem assinaturas. A cobrança por ingestão é a maior parte do custo. Qual mudança reduz esse valor e mantém as consultas no mesmo serviço?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Enviar os logs a um novo grupo da classe Essentials, a antiga Infrequent Access",
+    "A ingestão custa menos, e o Logs Insights continua disponível para consultas pontuais."
+   ],
+   [
+    "Alterar a classe do grupo de logs atual para Essentials, sem mudar a aplicação",
+    "A classe de um grupo de logs não pode ser alterada depois da criação."
+   ],
+   [
+    "Reduzir a retenção do grupo atual de noventa para sete dias e manter a classe Standard",
+    "Reduz o armazenamento, mas a ingestão, que é o maior custo, continua igual."
+   ],
+   [
+    "Criar uma assinatura que copie os logs para o S3 e mantê-los também no grupo atual",
+    "A ingestão continua sendo cobrada, e ainda há o custo da entrega e do S3."
+   ]
+  ],
+  "resolver": "Identifique o componente dominante: ingestão. Só a classe do grupo muda esse preço, e a pegadinha é que ela é definida na criação.",
+  "executar": [
+   "Confirme que o grupo não usa filtros de métrica, assinaturas nem Live Tail.",
+   "Crie o novo grupo com `aws logs create-log-group --log-group-class INFREQUENT_ACCESS`.",
+   "Aponte a aplicação ou o agente para o novo grupo e defina a retenção.",
+   "Exclua o grupo antigo quando a retenção necessária terminar."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.4",
+  "enunciado": "Uma empresa mantém 45 bancos Aurora PostgreSQL de desenvolvimento em instâncias provisionadas. Eles são usados algumas horas por dia, em horários imprevisíveis, e um atraso de cerca de 15 segundos na primeira conexão é aceitável. Qual opção gera a maior economia sem trabalho recorrente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aurora Serverless v2 com capacidade mínima de 0 ACU e pausa automática por inatividade",
+    "A computação deixa de ser cobrada na pausa e volta sozinha na próxima conexão."
+   ],
+   [
+    "Aurora Serverless v2 com capacidade mínima de 0,5 ACU e um RDS Proxy em cada cluster",
+    "Nunca chega a zero, e o proxy mantém conexões abertas, além de ter custo próprio."
+   ],
+   [
+    "Instâncias reservadas de um ano para os 45 bancos, sem pagamento antecipado",
+    "Dá desconto sobre um uso contínuo que não existe na maior parte do dia."
+   ],
+   [
+    "Um agendamento que para os clusters às 19h e os liga às 8h em todos os dias úteis",
+    "Não acompanha horários imprevisíveis e mantém os bancos ligados ociosos durante o dia."
+   ]
+  ],
+  "resolver": "Uso intermitente, horário imprevisível e tolerância ao atraso na retomada são as condições da pausa automática. Note que o RDS Proxy impede a pausa.",
+  "executar": [
+   "Confirme que a versão do mecanismo aceita 0 ACU.",
+   "Adicione uma instância `db.serverless` e promova-a a gravadora.",
+   "Configure `MinCapacity=0` e `SecondsUntilAutoPause` no cluster.",
+   "Aumente o tempo limite de conexão dos clientes e verifique `ServerlessDatabaseCapacity`."
+  ]
+ },
+ {
+  "dominio": 3,
+  "tarefa": "3.4",
+  "enunciado": "Uma empresa tem 500 volumes EBS gp2 de 1 TB com uso moderado de IOPS. Ela também guarda por cinco anos, por exigência legal, o último snapshot de cada volume já excluído; eles quase nunca são restaurados e admitem até três dias de espera. Quais mudanças reduzem o custo? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Converter os volumes para gp3, ajustando a vazão dos que precisarem",
+    "O gp3 custa menos por GB e separa desempenho de tamanho; a troca é feita com o volume em uso."
+   ],
+   [
+    "Mover os snapshots de retenção legal para a camada EBS Snapshots Archive",
+    "A camada custa menos para snapshots raramente usados, com restauração em até 72 horas."
+   ],
+   [
+    "Converter os volumes para io2 com o mesmo número de IOPS atual",
+    "O io2 é voltado a cargas críticas e custa mais do que o gp2 e o gp3."
+   ],
+   [
+    "Copiar os snapshots de retenção legal para uma segunda Região",
+    "Aumenta a proteção, mas soma armazenamento e transferência ao custo."
+   ],
+   [
+    "Ativar a restauração rápida nos snapshots de retenção legal",
+    "Cobra por hora para acelerar restaurações que quase nunca ocorrem."
+   ]
+  ],
+  "resolver": "São dois itens separados: volumes ativos e snapshots parados. Para o primeiro, gp3; para o segundo, a camada de arquivamento, já que a espera de até três dias é aceita.",
+  "executar": [
+   "Verifique a vazão usada: um gp2 de 1 TB chega a 250 MB/s, e o gp3 parte de 125 MB/s.",
+   "Altere com `aws ec2 modify-volume --volume-type gp3`, informando `--throughput` quando necessário.",
+   "Arquive com `aws ec2 modify-snapshot-tier --storage-tier archive`.",
+   "Respeite o mínimo de 90 dias na camada e lembre que o arquivamento guarda um snapshot completo, menos vantajoso para séries incrementais."
+  ]
+ },
+ {
+  "dominio": 4,
+  "tarefa": "4.1",
+  "enunciado": "Na avaliação de um portfólio, duas aplicações chamam a atenção. A primeira não tem acessos há 14 meses, e o dono confirmou que os dados já foram arquivados. A segunda depende de um equipamento físico no data center, será substituída em um ano e não traz ganho na nuvem agora. Quais estratégias indicar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Desativar a primeira aplicação e retirá-la do escopo da migração",
+    "Sem uso e com os dados arquivados, migrar seria pagar por algo desnecessário."
+   ],
+   [
+    "Manter a segunda no data center e reavaliá-la na época da substituição",
+    "A dependência física e a troca próxima tornam a migração imediata um desperdício."
+   ],
+   [
+    "Fazer o rehost da primeira em instâncias menores para reduzir o custo",
+    "Gera esforço e custo contínuo para uma aplicação que ninguém usa."
+   ],
+   [
+    "Refatorar a segunda em microsserviços antes de qualquer outra decisão",
+    "É a estratégia mais cara, aplicada a um sistema que será substituído em um ano."
+   ],
+   [
+    "Trocar a primeira por um produto SaaS com as mesmas funcionalidades",
+    "Contrata um substituto para uma função que deixou de ser necessária."
+   ]
+  ],
+  "resolver": "Nem toda aplicação precisa migrar. Sem uso indica desativar; dependência física com substituição próxima indica manter por enquanto.",
+  "executar": [
+   "Registre a evidência de falta de uso e a aprovação do dono.",
+   "Desligue a primeira por um período de observação antes de excluir.",
+   "Documente a dependência, o prazo e a data de reavaliação da segunda.",
+   "Recalcule o caso de negócio e as ondas sem as duas aplicações."
+  ]
+ }
+]

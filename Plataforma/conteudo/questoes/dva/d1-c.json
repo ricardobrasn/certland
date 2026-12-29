@@ -1,0 +1,905 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Um assistente interno deve responder com base em manuais PDF guardados no S3, que mudam toda semana, e citar a fonte de cada resposta. A equipe não quer treinar modelos nem programar a busca. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma base do Amazon Bedrock Knowledge Bases ligada ao bucket dos manuais",
+    "Ela faz ingestão, busca e recuperação dos trechos com as fontes; basta sincronizar quando os arquivos mudam."
+   ],
+   [
+    "Um ajuste fino (fine-tuning) de um modelo do Bedrock com os textos dos manuais",
+    "Exige repetir o treinamento a cada mudança e não fornece citações."
+   ],
+   [
+    "Um prompt de sistema com o texto completo de todos os manuais em cada chamada",
+    "Eleva custo e latência, pode exceder o contexto e obriga a manter o texto no código."
+   ],
+   [
+    "Um tópico do Amazon SNS que envie os manuais novos ao modelo do Bedrock",
+    "O SNS distribui mensagens; não indexa documentos nem recupera trechos."
+   ]
+  ],
+  "resolver": "Conteúdo que muda, citações e pouco código indicam geração aumentada por recuperação (RAG) gerenciada.",
+  "executar": [
+   "No console do Bedrock, crie uma base de conhecimento com o bucket S3 como fonte.",
+   "Inicie a sincronização da fonte de dados.",
+   "Teste a recuperação com `aws bedrock-agent-runtime retrieve --knowledge-base-id ID_DA_BASE --retrieval-query text='PERGUNTA'`.",
+   "Agende uma nova sincronização quando os manuais mudarem."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um chatbot no Amazon Bedrock não pode discutir aconselhamento jurídico e deve mascarar dados pessoais nas respostas. As regras precisam valer para modelos diferentes, sem depender do texto do prompt. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um guardrail com tópico negado e filtro de informações sensíveis, informado em cada chamada",
+    "As regras são avaliadas na entrada e na saída, separadas do prompt e válidas para vários modelos."
+   ],
+   [
+    "Um prompt de sistema detalhado que proíba o tema jurídico e peça para omitir os dados pessoais",
+    "Depende de o modelo obedecer e pode ser contornado por injeção de prompt."
+   ],
+   [
+    "Uma política do IAM que negue `bedrock:InvokeModel` quando o texto tratar de temas jurídicos",
+    "O IAM controla quem chama a API e não analisa o assunto da conversa."
+   ],
+   [
+    "Uma regra do AWS WAF que bloqueie palavras jurídicas nas requisições",
+    "Bloqueia termos exatos na entrada e não mascara dados na resposta."
+   ]
+  ],
+  "resolver": "Regras de conteúdo independentes do prompt e do modelo são a finalidade do Amazon Bedrock Guardrails.",
+  "executar": [
+   "No console do Bedrock, abra Guardrails e crie um com Denied topics e Sensitive information filters.",
+   "Publique uma versão.",
+   "Na chamada `converse`, informe `guardrailConfig={'guardrailIdentifier': 'ID', 'guardrailVersion': '1'}`.",
+   "Verifique se `stopReason` retorna `guardrail_intervened` nos testes."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma equipe tem várias funções Lambda e uma API descrita em OpenAPI. Agentes de IA feitos em diferentes frameworks precisam usá-las como ferramentas via Model Context Protocol (MCP), sem reescrever os serviços. Qual componente do Amazon Bedrock AgentCore usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AgentCore Gateway",
+    "Converte APIs e funções Lambda em ferramentas compatíveis com MCP em um único endpoint."
+   ],
+   [
+    "AgentCore Memory",
+    "Guarda contexto de curto e longo prazo das conversas, sem expor serviços como ferramentas."
+   ],
+   [
+    "AgentCore Browser",
+    "Oferece um navegador gerenciado para o agente interagir com sites."
+   ],
+   [
+    "AgentCore Observability",
+    "Mostra rastros e métricas dos agentes, sem criar ferramentas."
+   ]
+  ],
+  "resolver": "Transformar serviços existentes em ferramentas MCP é o papel do Gateway.",
+  "executar": [
+   "No console do AgentCore, crie um gateway com autenticação de entrada.",
+   "Adicione um destino do tipo Lambda e outro do tipo OpenAPI.",
+   "Conecte um cliente MCP ao endpoint do gateway e liste as ferramentas.",
+   "Chame uma ferramenta e confira os logs da função."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um agente de atendimento, já executado no Amazon Bedrock AgentCore Runtime, esquece as preferências do cliente quando ele volta dias depois em outra sessão. A equipe quer que elas persistam sem criar um banco próprio. O que integrar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AgentCore Memory, com memória de longo prazo por cliente",
+    "Extrai e guarda informações que continuam disponíveis entre sessões diferentes."
+   ],
+   [
+    "AgentCore Code Interpreter, com um arquivo de preferências",
+    "É um ambiente isolado para executar código, e não um armazenamento durável por cliente."
+   ],
+   [
+    "AgentCore Identity, com as preferências no token do cliente",
+    "Cuida de identidade e credenciais do agente, e não do contexto da conversa."
+   ],
+   [
+    "AgentCore Runtime, com sessões sem limite de duração",
+    "As sessões são isoladas e têm duração limitada; a nova sessão começaria vazia."
+   ]
+  ],
+  "resolver": "Lembrar entre sessões é memória de longo prazo, oferecida de forma gerenciada pelo AgentCore Memory.",
+  "executar": [
+   "Crie um recurso de memória com uma estratégia de preferências do usuário.",
+   "No agente, grave cada interação como evento com o ID do cliente e da sessão.",
+   "Ao iniciar uma sessão, recupere as memórias do cliente.",
+   "Teste com duas sessões distintas do mesmo cliente."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação recebe formulários em PDF digitalizados com várias páginas e precisa extrair pares de campo e valor e também tabelas, preservando a relação entre eles. Qual serviço chamar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Textract, com `StartDocumentAnalysis` para formulários e tabelas",
+    "Reconhece a estrutura do documento e processa PDFs de várias páginas de forma assíncrona."
+   ],
+   [
+    "Amazon Textract, com `DetectDocumentText` em cada documento",
+    "Devolve só linhas e palavras, sem relacionar campos, valores e células."
+   ],
+   [
+    "Amazon Rekognition, com `DetectText` em cada página convertida",
+    "Lê texto em fotos, mas não entende formulários nem tabelas."
+   ],
+   [
+    "Amazon Comprehend, com `DetectEntities` sobre o arquivo PDF digitalizado",
+    "Analisa texto já extraído e identifica entidades, sem a estrutura do formulário."
+   ]
+  ],
+  "resolver": "Pares de campo e valor e tabelas exigem análise de documento; várias páginas levam à operação assíncrona.",
+  "executar": [
+   "Execute `aws textract start-document-analysis --document-location file://local.json --feature-types FORMS TABLES`.",
+   "Aguarde a conclusão, de preferência com uma notificação do SNS.",
+   "Busque o resultado com `aws textract get-document-analysis --job-id ID_DO_TRABALHO`.",
+   "Siga `NextToken` até a última página de resultados."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda precisa consultar um banco Amazon RDS em sub-redes privadas, sem acesso público. O que é necessário para a função alcançar o banco? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Informar sub-redes e grupo de segurança da VPC na configuração da função",
+    "O Lambda cria interfaces de rede nessas sub-redes para alcançar recursos privados."
+   ],
+   [
+    "Dar à role de execução permissão para gerenciar interfaces de rede",
+    "Sem ações como `ec2:CreateNetworkInterface`, a função não pode ser ligada à VPC."
+   ],
+   [
+    "Associar um endereço IP elástico à função em uma sub-rede pública",
+    "Funções não recebem IP público, e o banco está em rede privada."
+   ],
+   [
+    "Criar um gateway NAT e apontar para ele a rota da função",
+    "O NAT serve para saída à internet, e não para acesso dentro da VPC."
+   ],
+   [
+    "Ativar a opção de acesso público do banco de dados",
+    "Contraria o requisito de manter o banco sem exposição."
+   ]
+  ],
+  "resolver": "Para acessar recursos privados, a função precisa ser ligada à VPC, e a role deve poder criar as interfaces de rede.",
+  "executar": [
+   "Anexe à role a política `AWSLambdaVPCAccessExecutionRole`.",
+   "Execute `aws lambda update-function-configuration --function-name NOME --vpc-config SubnetIds=SUBREDE_A,SUBREDE_B,SecurityGroupIds=GRUPO`.",
+   "No grupo de segurança do banco, libere a porta a partir do grupo da função.",
+   "Teste a conexão com uma invocação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Depois de ser ligada a uma VPC para acessar um banco privado, uma função Lambda deixou de conseguir chamar a API pública de um parceiro na internet. O acesso ao banco funciona. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Colocar a função em sub-redes privadas com rota para um gateway NAT em sub-rede pública",
+    "As interfaces da função não têm IP público, então a saída precisa passar pelo NAT."
+   ],
+   [
+    "Colocar a função em sub-redes públicas com rota direta para um internet gateway",
+    "Mesmo em sub-rede pública, a função não recebe endereço público e não sai para a internet."
+   ],
+   [
+    "Criar um endpoint de gateway na VPC apontando para o domínio da API do parceiro",
+    "Endpoints de gateway atendem apenas S3 e DynamoDB."
+   ],
+   [
+    "Liberar todas as portas de entrada no grupo de segurança da função",
+    "A conexão é iniciada pela função, e a saída já é liberada por padrão."
+   ]
+  ],
+  "resolver": "Ao entrar na VPC, a função passa a depender das rotas dela. Internet a partir de sub-rede privada exige NAT.",
+  "executar": [
+   "Crie o gateway NAT em uma sub-rede pública.",
+   "Na tabela de rotas das sub-redes da função, aponte `0.0.0.0/0` para o NAT.",
+   "Confirme as sub-redes com `aws lambda get-function-configuration --function-name NOME --query VpcConfig`.",
+   "Invoque a função e chame a API."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda em sub-redes privadas, sem NAT, recebe tempo esgotado ao acessar o DynamoDB. A política da empresa proíbe saída para a internet, e o custo deve ser o menor possível. O que criar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um endpoint de gateway para o DynamoDB, associado às tabelas de rotas das sub-redes",
+    "O tráfego segue pela rede da AWS e esse tipo de endpoint não tem cobrança adicional."
+   ],
+   [
+    "Um gateway NAT em sub-rede pública, com rota padrão nas sub-redes da função",
+    "Abre saída para a internet, o que é proibido, e tem custo por hora e por volume."
+   ],
+   [
+    "Um proxy em uma instância EC2 que repasse as chamadas ao DynamoDB",
+    "Acrescenta custo, operação e um ponto de falha."
+   ],
+   [
+    "Uma permissão `dynamodb:*` mais ampla na role de execução da função",
+    "Falta de permissão gera `AccessDeniedException`, e não tempo esgotado."
+   ]
+  ],
+  "resolver": "Tempo esgotado indica falta de caminho de rede. Para o DynamoDB, o endpoint de gateway resolve sem internet e sem custo extra.",
+  "executar": [
+   "Execute `aws ec2 create-vpc-endpoint --vpc-id ID_DA_VPC --service-name com.amazonaws.REGIAO.dynamodb --route-table-ids ID_DA_TABELA`.",
+   "Verifique a nova rota para a lista de prefixos do DynamoDB.",
+   "Se quiser, restrinja o acesso com uma política de endpoint.",
+   "Invoque a função novamente."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em picos, centenas de execuções simultâneas de uma função Lambda abrem conexões em um banco Aurora MySQL, que recusa novas conexões por excesso. A equipe quer manter a concorrência e alterar pouco o código. O que adicionar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um RDS Proxy entre a função e o banco",
+    "O proxy mantém um conjunto de conexões e as reutiliza entre muitas execuções."
+   ],
+   [
+    "Uma réplica de leitura do Aurora para a função",
+    "Aumenta a capacidade de leitura, mas cada execução continua abrindo a própria conexão."
+   ],
+   [
+    "Uma concorrência reservada baixa na função",
+    "Protege o banco, mas reduz a concorrência que a equipe quer manter."
+   ],
+   [
+    "Um tempo limite maior na função e no cliente do banco",
+    "As conexões ficariam abertas por mais tempo, piorando o esgotamento."
+   ]
+  ],
+  "resolver": "Muitas execuções curtas e conexões esgotadas formam o caso típico do RDS Proxy, com mudança apenas no endereço de conexão.",
+  "executar": [
+   "Guarde as credenciais do banco no Secrets Manager.",
+   "Crie o proxy no console do RDS, nas mesmas sub-redes do banco.",
+   "Troque o endereço usado pela função pelo endpoint do proxy.",
+   "Acompanhe `DatabaseConnections` e `ClientConnections` no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Funções Lambda leem opções de funcionalidades (feature flags) que mudam várias vezes por dia. A mudança deve ser validada, liberada aos poucos e revertida se um alarme disparar, sem reimplantar as funções. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "AWS AppConfig, com a extensão do Lambda para manter a configuração em cache",
+    "Oferece validadores, implantação gradual e reversão por alarme, e a extensão faz o cache local."
+   ],
+   [
+    "Variáveis de ambiente da função, alteradas pelo console a cada mudança de opção",
+    "Alteram a configuração da função de uma vez, sem validação nem liberação gradual."
+   ],
+   [
+    "Um arquivo JSON empacotado em uma camada compartilhada por todas as funções",
+    "Cada mudança exige nova versão da camada e atualização das funções."
+   ],
+   [
+    "Um parâmetro do Systems Manager Parameter Store lido no início da função",
+    "Evita a reimplantação, mas não tem liberação gradual nem reversão automática."
+   ]
+  ],
+  "resolver": "Validação, liberação gradual e reversão por alarme são recursos próprios do AWS AppConfig.",
+  "executar": [
+   "Crie a aplicação, o ambiente e o perfil do tipo feature flag no AppConfig.",
+   "Associe um alarme do CloudWatch ao ambiente.",
+   "Adicione a camada da extensão do AppConfig à função.",
+   "No código, leia `http://localhost:2772/applications/APP/environments/AMBIENTE/configurations/PERFIL`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda com tempo limite de 60 segundos consome uma fila SQS padrão, sem janela de lote. O tempo limite de visibilidade da fila também é de 60 segundos. Quando a função sofre limitação, mensagens reaparecem antes de o Lambda concluir as novas tentativas. Qual ajuste segue a recomendação da AWS?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Elevar a visibilidade da fila para pelo menos 360 segundos",
+    "A recomendação é de ao menos seis vezes o tempo limite da função, o que dá margem às tentativas."
+   ],
+   [
+    "Elevar o tempo limite da função para pelo menos 360 segundos",
+    "A função passaria do prazo de visibilidade, e as mensagens reapareceriam durante o processamento."
+   ],
+   [
+    "Reduzir a visibilidade da fila para no máximo 30 segundos",
+    "As mensagens voltariam ainda mais cedo e aumentariam as duplicações."
+   ],
+   [
+    "Elevar o período de retenção da fila para o máximo de 14 dias",
+    "Define por quanto tempo a mensagem fica guardada, e não quando ela reaparece."
+   ]
+  ],
+  "resolver": "O prazo de visibilidade precisa cobrir a execução e também as tentativas feitas sob limitação. Com 60 segundos de tempo limite, seis vezes dá 360.",
+  "executar": [
+   "Veja o tempo limite: `aws lambda get-function-configuration --function-name NOME --query Timeout`.",
+   "Ajuste a fila: `aws sqs set-queue-attributes --queue-url URL_DA_FILA --attributes VisibilityTimeout=360`.",
+   "Se usar janela de lote, some esse valor ao prazo.",
+   "Mantenha o processamento idempotente."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda chama um sistema legado que suporta no máximo 20 requisições simultâneas. Cada execução faz uma chamada por vez. Como garantir que esse limite nunca seja ultrapassado, sem custo adicional?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configurar concorrência reservada igual a 20 na função",
+    "Ela reserva e também limita: a função nunca passa de 20 execuções simultâneas."
+   ],
+   [
+    "Configurar concorrência provisionada igual a 20 na função",
+    "Prepara 20 ambientes, mas a função pode passar disso com ambientes sob demanda, e há custo."
+   ],
+   [
+    "Configurar o tempo limite da função em 20 segundos",
+    "Restringe a duração de cada execução, e não quantas ocorrem ao mesmo tempo."
+   ],
+   [
+    "Configurar o tamanho do lote da origem de eventos em 20",
+    "Define quantos registros vão em cada invocação, e não o número de invocações."
+   ]
+  ],
+  "resolver": "Teto rígido de execuções simultâneas, sem custo, é concorrência reservada. A provisionada trata partida a frio.",
+  "executar": [
+   "Execute `aws lambda put-function-concurrency --function-name NOME --reserved-concurrent-executions 20`.",
+   "Acompanhe `ConcurrentExecutions` e `Throttles`.",
+   "Trate a limitação em quem invoca, com fila ou novas tentativas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Várias funções Lambda em uma VPC precisam ler e alterar, ao mesmo tempo, os mesmos 40 GB de arquivos. Os dados devem persistir entre invocações, e a biblioteca usada só trabalha com caminhos e operações de um sistema de arquivos POSIX. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um sistema de arquivos do Amazon EFS, montado nas funções por um ponto de acesso",
+    "Oferece armazenamento compartilhado, persistente e com semântica de arquivos em `/mnt`."
+   ],
+   [
+    "O armazenamento efêmero das funções, configurado com o tamanho máximo permitido",
+    "O `/tmp` vai até 10 GB, é isolado por ambiente e não é persistente."
+   ],
+   [
+    "Uma camada do Lambda com os arquivos, associada a todas as funções envolvidas",
+    "Camadas são somente leitura e contam no limite de 250 MB descompactados."
+   ],
+   [
+    "Um volume do Amazon EBS com Multi-Attach, anexado às interfaces de rede da função",
+    "Volumes do EBS são anexados a instâncias EC2, e não a funções Lambda."
+   ]
+  ],
+  "resolver": "Compartilhado, gravável, persistente e POSIX descrevem um sistema de arquivos em rede. O Lambda monta o EFS a partir da VPC.",
+  "executar": [
+   "Crie o sistema de arquivos com destinos de montagem nas zonas usadas pela função e um ponto de acesso.",
+   "Libere a porta 2049 entre os grupos de segurança e dê à role `elasticfilesystem:ClientMount` e `elasticfilesystem:ClientWrite`.",
+   "Execute `aws lambda update-function-configuration --function-name NOME --file-system-configs Arn=ARN_DO_PONTO_DE_ACESSO,LocalMountPath=/mnt/dados`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda em Java com Spring demora 6 segundos na partida a frio. A equipe quer reduzir muito esse tempo, sem custo adicional e sem reescrever a aplicação. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ativar o SnapStart e invocar uma versão publicada da função",
+    "O Lambda restaura um snapshot já inicializado, e no Java gerenciado não há cobrança extra."
+   ],
+   [
+    "Ativar o SnapStart e invocar a versão `$LATEST` da função",
+    "O SnapStart só atua em versões publicadas ou em aliases que apontem para elas."
+   ],
+   [
+    "Ativar a concorrência provisionada na versão publicada da função",
+    "Elimina a partida a frio, mas gera cobrança pelos ambientes mantidos prontos."
+   ],
+   [
+    "Reduzir a memória da função para que o ambiente seja criado mais depressa",
+    "Menos memória significa menos CPU, e a inicialização fica mais lenta."
+   ]
+  ],
+  "resolver": "Java com inicialização pesada, sem custo extra e sem reescrita descreve o Lambda SnapStart, usado em versões publicadas.",
+  "executar": [
+   "Execute `aws lambda update-function-configuration --function-name NOME --snap-start ApplyOn=PublishedVersions`.",
+   "Publique: `aws lambda publish-version --function-name NOME`.",
+   "Aponte o alias para a nova versão.",
+   "Procure `Restore Duration` nos logs."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Após ativar o SnapStart, uma função passou a gerar o mesmo identificador de transação em execuções diferentes. O identificador é criado fora do handler, na inicialização. Como corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar o identificador dentro do handler, depois da restauração",
+    "Tudo que é criado na inicialização entra no snapshot e se repete em cada ambiente restaurado."
+   ],
+   [
+    "Gerar o identificador em uma camada do Lambda, antes do handler",
+    "O código da camada chamado na inicialização também fica congelado no snapshot."
+   ],
+   [
+    "Gravar o identificador em uma variável de ambiente da função",
+    "O valor seria fixo e igual para todas as execuções."
+   ],
+   [
+    "Publicar uma nova versão da função a cada hora para renovar o snapshot",
+    "Entre as publicações, o valor continuaria sendo repetido."
+   ]
+  ],
+  "resolver": "Um único snapshot dá origem a vários ambientes. Dados únicos precisam ser gerados após a restauração.",
+  "executar": [
+   "Mova a geração do identificador para dentro do handler.",
+   "Para recursos que devem ser refeitos ao restaurar, use os hooks de runtime, como `afterRestore` em Java.",
+   "Publique uma versão, invoque várias vezes em paralelo e compare os valores."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quinze funções Lambda em Python usam a mesma biblioteca interna, copiada em cada pacote. Atualizá-la exige refazer 15 pacotes. Qual é a forma recomendada de compartilhar a biblioteca?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Publicar uma camada com a biblioteca na pasta `python/` e referenciá-la nas funções",
+    "O conteúdo é extraído em `/opt`, e `/opt/python` já faz parte do caminho de importação."
+   ],
+   [
+    "Publicar uma camada com a biblioteca na raiz do arquivo zip e referenciá-la nas funções",
+    "Fora da pasta esperada pelo runtime, a biblioteca não é encontrada na importação."
+   ],
+   [
+    "Copiar a biblioteca para `/tmp` em uma função e lê-la a partir das demais",
+    "O `/tmp` pertence a cada ambiente de execução e não é compartilhado entre funções."
+   ],
+   [
+    "Guardar a biblioteca em uma variável de ambiente comum às funções",
+    "As variáveis somam no máximo 4 KB e não servem para distribuir código."
+   ]
+  ],
+  "resolver": "Código compartilhado entre funções vai em camadas, com a estrutura de pastas que o runtime espera.",
+  "executar": [
+   "Monte a pasta: `pip install -t python/ NOME_DA_BIBLIOTECA` e compacte `python/` em `camada.zip`.",
+   "Publique: `aws lambda publish-layer-version --layer-name comum --zip-file fileb://camada.zip --compatible-runtimes python3.13`.",
+   "Associe: `aws lambda update-function-configuration --function-name NOME --layers ARN_DA_VERSAO_DA_CAMADA`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda de inferência precisa de bibliotecas que somam 3 GB descompactadas. O deploy por arquivo zip falha pelo tamanho. A equipe quer continuar no Lambda. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Empacotar a função como imagem de contêiner no Amazon ECR",
+    "Imagens podem ter até 10 GB, bem acima dos 250 MB do formato zip."
+   ],
+   [
+    "Dividir as bibliotecas entre cinco camadas anexadas à função",
+    "O limite de 250 MB descompactados inclui o código e todas as camadas."
+   ],
+   [
+    "Enviar o arquivo zip pelo Amazon S3 em vez do envio direto",
+    "Contorna o limite de envio, mas não o de tamanho descompactado."
+   ],
+   [
+    "Aumentar o armazenamento efêmero da função para 10 GB",
+    "Amplia o `/tmp`, sem mudar o limite do pacote de implantação."
+   ]
+  ],
+  "resolver": "O zip, com camadas, para em 250 MB. Acima disso, a alternativa dentro do Lambda é a imagem de contêiner.",
+  "executar": [
+   "Crie um Dockerfile a partir de `public.ecr.aws/lambda/python:3.13`.",
+   "Construa a imagem e envie ao ECR com `docker build` e `docker push`.",
+   "Crie a função: `aws lambda create-function --function-name NOME --package-type Image --code ImageUri=URI_DA_IMAGEM --role ARN_DA_ROLE`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda baixa um arquivo de 3 GB do S3 para extrair dados e falha com `No space left on device`. O arquivo não precisa ser mantido depois. Qual é a solução mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar o armazenamento efêmero da função para 4 GB",
+    "O `/tmp` tem 512 MB por padrão e pode chegar a 10 GB por configuração."
+   ],
+   [
+    "Montar um sistema de arquivos do Amazon EFS na função",
+    "Funciona, mas exige VPC, ponto de montagem e limpeza para um dado temporário."
+   ],
+   [
+    "Aumentar a memória da função para 4 GB",
+    "A memória não muda o tamanho do disco temporário."
+   ],
+   [
+    "Montar um volume do Amazon EBS no ambiente da função",
+    "O Lambda não permite anexar volumes do EBS."
+   ]
+  ],
+  "resolver": "O espaço padrão em `/tmp` acabou e o dado é temporário: basta ajustar o armazenamento efêmero.",
+  "executar": [
+   "Execute `aws lambda update-function-configuration --function-name NOME --ephemeral-storage Size=4096`.",
+   "Grave o arquivo em `/tmp` e apague-o no fim, pois o ambiente pode ser reutilizado.",
+   "Confira com `aws lambda get-function-configuration --function-name NOME --query EphemeralStorage`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda muito acionada cria o cliente do SDK e abre a conexão com o banco dentro do handler. Cada invocação perde 300 ms nisso, mesmo em ambientes já aquecidos. Quais mudanças reduzem a latência? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Mover a criação dos clientes para fora do handler",
+    "O código de inicialização roda uma vez por ambiente, e os objetos são reaproveitados."
+   ],
+   [
+    "Reutilizar a conexão já aberta e refazê-la só quando estiver inválida",
+    "A conexão sobrevive entre invocações do mesmo ambiente, mas pode expirar."
+   ],
+   [
+    "Fechar a conexão com o banco ao final de cada invocação",
+    "Obriga a próxima invocação a abrir outra conexão, mantendo o atraso."
+   ],
+   [
+    "Aumentar a concorrência reservada da função",
+    "Garante capacidade para mais execuções, sem reduzir o trabalho de cada uma."
+   ],
+   [
+    "Guardar o cliente do SDK serializado no diretório `/tmp`",
+    "Clientes e conexões são objetos em memória e não podem ser restaurados de um arquivo."
+   ]
+  ],
+  "resolver": "O ambiente de execução é reutilizado. Aproveite isso para inicializar uma vez e manter as conexões.",
+  "executar": [
+   "Declare o cliente no escopo do módulo, antes de `def handler`.",
+   "No handler, teste a conexão e reconecte se necessário.",
+   "Compare a métrica `Duration` antes e depois.",
+   "Não guarde dados de um usuário em variáveis globais."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda processa listas de tamanho variável e às vezes é encerrada por tempo esgotado no meio, sem registrar onde parou. Como fazê-la salvar o progresso e encerrar de forma controlada antes do limite?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Consultar o tempo restante pelo objeto `context` a cada item",
+    "`get_remaining_time_in_millis()` permite parar com folga e gravar o ponto de retomada."
+   ],
+   [
+    "Capturar a exceção de tempo esgotado no fim do handler",
+    "O Lambda encerra o ambiente; nenhuma exceção é entregue ao código."
+   ],
+   [
+    "Ler a variável de ambiente `AWS_LAMBDA_FUNCTION_TIMEOUT` a cada item",
+    "Essa variável não existe entre as definidas pelo runtime do Lambda."
+   ],
+   [
+    "Configurar uma fila de mensagens mortas na função",
+    "Guarda o evento que falhou, mas não informa até onde a lista foi processada."
+   ]
+  ],
+  "resolver": "O encerramento por tempo não avisa o código. É a função que precisa verificar o tempo restante pelo contexto.",
+  "executar": [
+   "No laço, teste `if context.get_remaining_time_in_millis() < 10000`.",
+   "Grave o último item concluído no DynamoDB ou devolva o restante a uma fila.",
+   "Force um tempo limite curto e confirme que a retomada funciona."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função invocada de forma assíncrona deve registrar em uma fila os eventos que falharem em todas as tentativas, com o erro retornado, e avisar um barramento do EventBridge quando tiver sucesso. Como fazer isso sem mudar o código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Configurar destinos do Lambda, um em caso de falha e outro em caso de sucesso",
+    "O registro enviado inclui o evento, a resposta e o erro, e cada condição tem o próprio destino."
+   ],
+   [
+    "Configurar uma fila de mensagens mortas na função e outra para os sucessos",
+    "A fila de mensagens mortas só cobre falhas e guarda o evento sem os detalhes da resposta."
+   ],
+   [
+    "Configurar uma fila de mensagens mortas no EventBridge para a função",
+    "Cobre falhas de entrega de uma regra, e não o resultado da execução."
+   ],
+   [
+    "Configurar um filtro de assinatura nos logs da função para os dois casos",
+    "Depende do formato do log e exige um consumidor que interprete cada linha."
+   ]
+  ],
+  "resolver": "Sucesso e falha, com detalhes da resposta e sem código: destinos da invocação assíncrona.",
+  "executar": [
+   "Execute `aws lambda put-function-event-invoke-config --function-name NOME --destination-config file://destinos.json`, com `OnSuccess` e `OnFailure`.",
+   "Dê à role `sqs:SendMessage` e `events:PutEvents`.",
+   "Invoque com `--invocation-type Event` um caso bom e um ruim e confira os registros."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função assíncrona envia códigos de verificação válidos por 5 minutos. Durante uma limitação, eventos com mais de uma hora foram processados e geraram mensagens inúteis. O que configurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reduzir a idade máxima do evento assíncrono para 300 segundos",
+    "O Lambda descarta da fila interna os eventos mais antigos que o limite, que por padrão é de 6 horas."
+   ],
+   [
+    "Reduzir para zero o número máximo de tentativas na configuração assíncrona",
+    "Vale para erros da função; eventos limitados continuariam na fila até expirar."
+   ],
+   [
+    "Reduzir o tempo limite de execução da função para 300 segundos",
+    "Controla a duração de uma execução, e não o tempo de espera do evento."
+   ],
+   [
+    "Reduzir a memória da função para que os eventos expirem antes",
+    "A memória não tem relação com o prazo de validade do evento."
+   ]
+  ],
+  "resolver": "O problema é a idade do evento na fila interna. O controle correto é `MaximumEventAgeInSeconds`.",
+  "executar": [
+   "Execute `aws lambda put-function-event-invoke-config --function-name NOME --maximum-event-age-in-seconds 300`.",
+   "Adicione um destino de falha se quiser registrar os descartes.",
+   "Acompanhe `AsyncEventAge` e `AsyncEventsDropped` no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda processa mensagens de uma fila SQS. A equipe configurou uma fila de mensagens mortas na função, mas ela continua vazia, embora mensagens falhem repetidamente. Qual é o motivo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A fila de mensagens mortas deve ser configurada na fila SQS de origem",
+    "O mapeamento invoca a função de forma síncrona, e a DLQ da função só vale para invocações assíncronas."
+   ],
+   [
+    "A fila de mensagens mortas da função precisa ser do tipo FIFO para receber as falhas",
+    "O Lambda só aceita filas padrão para esse fim."
+   ],
+   [
+    "A role da função não tem permissão para apagar mensagens da fila de origem",
+    "Sem essa permissão, o mapeamento de origem nem poderia ser criado."
+   ],
+   [
+    "A função precisa retornar a mensagem com erro para que o Lambda a encaminhe",
+    "Um valor de retorno comum é tratado como sucesso, e a mensagem é apagada."
+   ]
+  ],
+  "resolver": "Quem controla as novas tentativas é a fila de origem. Portanto, a política de redrive fica nela.",
+  "executar": [
+   "Crie a política de redrive na origem com `aws sqs set-queue-attributes --queue-url URL_DA_FILA --attributes file://redrive.json`.",
+   "Use `maxReceiveCount` de pelo menos 5, para tolerar limitações.",
+   "Defina a visibilidade da fila em pelo menos 6 vezes o tempo limite da função.",
+   "Force uma falha e confira a DLQ."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função recebe lotes de 10 mensagens do SQS. Quando uma falha, todas voltam à fila, e 9 são processadas de novo. Como fazer só a mensagem com erro ser repetida? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ativar `ReportBatchItemFailures` no mapeamento da origem de eventos",
+    "Sem essa opção, o Lambda ignora a lista de falhas retornada pela função."
+   ],
+   [
+    "Retornar em `batchItemFailures` os IDs das mensagens que falharam",
+    "Só as mensagens listadas voltam a ficar visíveis; as demais são apagadas."
+   ],
+   [
+    "Lançar uma exceção contendo o ID da mensagem que falhou",
+    "Qualquer exceção faz o lote inteiro ser considerado com falha."
+   ],
+   [
+    "Retornar o código HTTP 207 com o resultado de cada mensagem",
+    "O mapeamento não interpreta códigos HTTP; o lote seria dado como concluído."
+   ],
+   [
+    "Ativar `BisectBatchOnFunctionError` no mapeamento da origem de eventos",
+    "A divisão do lote só existe para streams, como Kinesis e DynamoDB."
+   ]
+  ],
+  "resolver": "A resposta parcial precisa das duas partes: a opção no mapeamento e o formato correto no retorno da função.",
+  "executar": [
+   "Execute `aws lambda update-event-source-mapping --uuid UUID --function-response-types ReportBatchItemFailures`.",
+   "No código, capture o erro por mensagem e devolva `{'batchItemFailures': [{'itemIdentifier': ID}]}`.",
+   "Avalie o Batch Processor do Powertools for AWS Lambda.",
+   "Teste com uma mensagem ruim no lote e acompanhe `NumberOfMessagesDeleted`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda atende uma API e também consome uma fila SQS. Quando a fila acumula, ela usa toda a concorrência da função e a API sofre limitação. Como limitar apenas o consumo da fila?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir a concorrência máxima no mapeamento da origem de eventos do SQS",
+    "O limite vale só para aquela origem, deixando o restante da concorrência para a API."
+   ],
+   [
+    "Definir uma concorrência reservada menor para a função",
+    "O limite vale para a função inteira, então a API continuaria disputando com a fila."
+   ],
+   [
+    "Definir um tempo limite de visibilidade maior na fila SQS",
+    "Muda quando as mensagens reaparecem, e não quantas são processadas ao mesmo tempo."
+   ],
+   [
+    "Definir uma concorrência provisionada para a versão `$LATEST` da função Lambda",
+    "Não é permitida em `$LATEST` e não isola a origem da fila."
+   ]
+  ],
+  "resolver": "O limite deve ser por origem, e não por função. Isso é a concorrência máxima do mapeamento do SQS.",
+  "executar": [
+   "Execute `aws lambda update-event-source-mapping --uuid UUID --scaling-config MaximumConcurrency=10`.",
+   "Mantenha a concorrência reservada da função maior ou igual à soma das concorrências máximas.",
+   "Acompanhe `Throttles` e `ApproximateAgeOfOldestMessage`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda consome uma fila SQS padrão com mensagens pequenas e constantes. Quase toda invocação recebe uma ou duas mensagens, e o custo por requisição está alto. Um atraso de até 1 minuto é aceitável. O que ajustar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar o tamanho do lote e definir uma janela de lote de 60 segundos",
+    "O Lambda espera juntar mais mensagens, ou o fim da janela, e faz menos invocações."
+   ],
+   [
+    "Aumentar o tempo limite de visibilidade da fila de origem para 60 segundos",
+    "Só define por quanto tempo uma mensagem recebida fica oculta."
+   ],
+   [
+    "Aumentar o atraso de entrega da fila para 60 segundos",
+    "Desloca tudo no tempo, e as mensagens seguem chegando aos poucos."
+   ],
+   [
+    "Aumentar a memória da função para processar cada mensagem mais rápido",
+    "Reduz a duração, mas mantém o número de invocações."
+   ]
+  ],
+  "resolver": "Poucas mensagens por invocação e tolerância a atraso: a janela de lote é o que permite acumular.",
+  "executar": [
+   "Execute `aws lambda update-event-source-mapping --uuid UUID --batch-size 100 --maximum-batching-window-in-seconds 60`.",
+   "Confirme que o tempo limite da função comporta o lote maior.",
+   "Ajuste a visibilidade da fila: 6 vezes o tempo limite mais a janela.",
+   "Compare a métrica `Invocations`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela do DynamoDB tem streams ativados e uma função Lambda ligada a eles. A função só deve agir quando itens são excluídos, o que representa 1% dos eventos, e a equipe quer pagar só por essas invocações. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar ao mapeamento um critério de filtro com `eventName` igual a `REMOVE`",
+    "O Lambda avalia o filtro antes de invocar, então os demais eventos não geram custo."
+   ],
+   [
+    "Verificar no início da função se `eventName` é `REMOVE` e encerrar nos outros casos",
+    "A lógica funciona, mas todas as invocações continuam sendo cobradas."
+   ],
+   [
+    "Alterar o tipo de visualização do stream para `KEYS_ONLY`",
+    "Reduz os dados de cada registro, mas inclusões e alterações continuam chegando."
+   ],
+   [
+    "Criar uma condição na role para aceitar somente exclusões",
+    "Políticas do IAM não filtram registros pelo tipo de evento."
+   ]
+  ],
+  "resolver": "A pista é pagar só pelo que interessa: o filtro precisa ocorrer antes da invocação, no mapeamento da origem.",
+  "executar": [
+   "Crie `filtro.json` com o padrão `{\"eventName\": [\"REMOVE\"]}` em `Filters`.",
+   "Execute `aws lambda update-event-source-mapping --uuid UUID --filter-criteria file://filtro.json`.",
+   "Inclua, altere e exclua um item, e confirme uma única invocação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um registro corrompido em um stream do DynamoDB faz a função Lambda falhar repetidamente e bloqueia o shard por horas. A equipe quer isolar o registro ruim, seguir adiante e saber qual lote falhou. O que configurar no mapeamento? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Divisão do lote em caso de erro e um limite de tentativas",
+    "A divisão isola o registro ruim, e o limite faz o Lambda desistir dele e avançar."
+   ],
+   [
+    "Um destino em caso de falha para os registros descartados",
+    "A fila ou o tópico recebe os metadados do lote para investigação."
+   ],
+   [
+    "Uma política de redrive com `maxReceiveCount` no stream",
+    "Redrive é um recurso de filas SQS, e não de streams."
+   ],
+   [
+    "Um número maior de lotes simultâneos por shard",
+    "Aumenta o paralelismo, mas as novas tentativas do registro ruim continuam."
+   ],
+   [
+    "Uma posição inicial `TRIM_HORIZON` no mapeamento existente",
+    "Só define de onde a leitura começa; o registro corrompido seria lido de novo."
+   ]
+  ],
+  "resolver": "Em streams, um erro bloqueia o shard até o registro expirar. Limite as tentativas, divida o lote e guarde o que for descartado.",
+  "executar": [
+   "Execute `aws lambda update-event-source-mapping --uuid UUID --bisect-batch-on-function-error --maximum-retry-attempts 3 --destination-config file://destino.json`.",
+   "Dê à role permissão de envio ao destino.",
+   "Use os números de sequência do registro de falha para ler o item no stream antes de 24 horas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda lê um stream do Kinesis e não acompanha o volume: `IteratorAge` só cresce. O processamento é lento por registro e precisa manter a ordem por chave de partição. A equipe não quer aumentar o número de shards. O que ajustar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Aumentar o `ParallelizationFactor` do mapeamento da origem",
+    "Processa até 10 lotes simultâneos por shard e mantém a ordem dentro de cada chave de partição."
+   ],
+   [
+    "Aumentar a concorrência reservada da função além do número de shards",
+    "Sem mudar o fator, o Lambda usa uma execução por shard, e a sobra fica parada."
+   ],
+   [
+    "Aumentar o período de retenção do stream para 7 dias",
+    "Evita perder registros atrasados, mas não acelera o consumo."
+   ],
+   [
+    "Aumentar a concorrência máxima em `ScalingConfig` no mapeamento",
+    "Essa configuração é específica das origens do SQS."
+   ]
+  ],
+  "resolver": "O paralelismo padrão é de um lote por shard. O fator de paralelização aumenta isso sem novos shards e preserva a ordem por chave.",
+  "executar": [
+   "Execute `aws lambda update-event-source-mapping --uuid UUID --parallelization-factor 5`.",
+   "Garanta concorrência disponível de shards vezes o fator.",
+   "Acompanhe `IteratorAge` até cair."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função acionada pelo DynamoDB Streams precisa calcular a diferença entre o valor antigo e o novo de um item alterado, mas o evento traz apenas o valor novo. O que mudar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar no stream o tipo de visualização `NEW_AND_OLD_IMAGES`",
+    "Cada registro passa a trazer o item antes e depois da modificação."
+   ],
+   [
+    "Usar no stream o tipo de visualização `OLD_IMAGE`",
+    "Traria só o valor anterior, deixando de fora o novo."
+   ],
+   [
+    "Ler o item na tabela com `ConsistentRead` dentro da função",
+    "A tabela já contém o valor novo; o antigo não existe mais ali."
+   ],
+   [
+    "Ler o item na tabela com `ReturnValues` dentro da função",
+    "Esse parâmetro pertence às gravações, e não a uma leitura feita depois."
+   ]
+  ],
+  "resolver": "A imagem antiga só está disponível no stream se o tipo de visualização a incluir.",
+  "executar": [
+   "O tipo não pode ser alterado em um stream ativo: desative-o com `aws dynamodb update-table --table-name TABELA --stream-specification StreamEnabled=false`.",
+   "Reative com `aws dynamodb update-table --table-name TABELA --stream-specification StreamEnabled=true,StreamViewType=NEW_AND_OLD_IMAGES`.",
+   "Crie um novo mapeamento, porque o ARN do stream muda.",
+   "No código, compare `OldImage` e `NewImage`."
+  ]
+ }
+]

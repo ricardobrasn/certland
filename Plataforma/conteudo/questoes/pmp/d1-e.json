@@ -1,0 +1,851 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Ao aplicar o modelo de saliência, a gerente do projeto nota que uma associação de moradores tem reivindicação legítima e prazo urgente, mas nenhum poder formal de decisão. Como tratar esse grupo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Classificá-lo como dependente e buscar quem defenda sua causa",
+    "Legitimidade e urgência sem poder caracterizam a parte dependente, que precisa do apoio de alguém com poder para ser ouvida."
+   ],
+   [
+    "Classificá-lo como definitivo e dar a ele prioridade sobre todos os demais",
+    "A parte definitiva reúne poder, legitimidade e urgência, e aqui falta o poder."
+   ],
+   [
+    "Classificá-lo como adormecido e só monitorar",
+    "A parte adormecida tem apenas poder, justamente o atributo ausente neste caso."
+   ],
+   [
+    "Classificá-lo como perigoso e limitar o contato a comunicados formais",
+    "A parte perigosa tem poder e urgência sem legitimidade, o oposto do cenário."
+   ]
+  ],
+  "resolver": "O modelo de saliência combina poder, legitimidade e urgência. Falta apenas o poder, então o grupo depende de um aliado influente.",
+  "executar": [
+   "Liste as partes interessadas e marque para cada uma: poder, legitimidade e urgência.",
+   "Separe as que têm legitimidade e urgência, mas não poder.",
+   "Indique para cada uma um patrocinador ou gestor que leve o tema às decisões."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um gerente quer classificar as partes interessadas pela direção de influência. Em qual grupo ficam os fornecedores, os órgãos públicos e os usuários finais?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Para fora",
+    "Essa direção reúne partes externas à equipe, como fornecedores, governo, público e usuários."
+   ],
+   [
+    "Para cima",
+    "Refere-se à alta direção, ao patrocinador e ao comitê diretivo."
+   ],
+   [
+    "Para baixo",
+    "Refere-se à equipe e aos especialistas que contribuem com conhecimento no projeto."
+   ],
+   [
+    "Para os lados",
+    "Refere-se aos pares do gerente, como outros gerentes que disputam os mesmos recursos."
+   ]
+  ],
+  "resolver": "A classificação usa a posição em relação ao gerente do projeto. Quem está fora da organização ou da equipe recebe influência para fora.",
+  "executar": [
+   "Desenhe quatro quadrantes: para cima, para baixo, para fora e para os lados.",
+   "Distribua neles as partes do seu projeto.",
+   "Anote a principal expectativa de cada quadrante."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A equipe já usa a matriz de poder e interesse, mas ela coloca no mesmo quadrante um diretor entusiasta e outro que se opõe ao projeto. O gerente quer separar esses casos em um único modelo. O que deve usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um cubo de partes interessadas com a atitude como terceira dimensão",
+    "O cubo junta dimensões como poder, interesse e atitude, e assim distingue apoiadores de opositores."
+   ],
+   [
+    "Uma matriz RACI com os dois diretores como responsáveis pela aprovação",
+    "A RACI distribui papéis em atividades e não revela a atitude de cada pessoa."
+   ],
+   [
+    "Uma estrutura analítica do projeto aberta por diretoria",
+    "A estrutura analítica decompõe o trabalho, não as partes interessadas."
+   ],
+   [
+    "Um diagrama de afinidades das reuniões",
+    "O diagrama agrupa ideias por tema e não posiciona pessoas em relação ao projeto."
+   ]
+  ],
+  "resolver": "Falta uma dimensão ao modelo atual: a atitude. O cubo de partes interessadas acrescenta esse eixo sem abandonar os anteriores.",
+  "executar": [
+   "Copie a matriz de poder e interesse atual.",
+   "Acrescente a cada nome uma nota de atitude, de opositor a apoiador.",
+   "Defina abordagens distintas para quem está no mesmo quadrante com atitudes opostas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "No meio do projeto, uma reestruturação transfere o orçamento da área de Logística para uma diretora que, até então, era só informada sobre o andamento. O que o gerente deve fazer primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rever a categoria da diretora e levantar o que ela espera do projeto",
+    "O poder dela mudou, então a classificação antiga e as expectativas supostas deixaram de valer."
+   ],
+   [
+    "Manter a categoria até a próxima revisão de fase, prevista para daqui a três meses",
+    "Esperar deixa sem alinhamento alguém que já controla o orçamento."
+   ],
+   [
+    "Convocá-la para todas as reuniões diárias da equipe",
+    "A participação diária não corresponde ao papel dela nem esclarece suas expectativas."
+   ],
+   [
+    "Pedir ao patrocinador que a oriente a seguir os acordos da gestão anterior",
+    "Impor acordos antigos sem ouvi-la aumenta a chance de resistência."
+   ]
+  ],
+  "resolver": "A categorização é dinâmica. Mudou o poder, muda a categoria, e o passo seguinte é entender as expectativas da pessoa.",
+  "executar": [
+   "Atualize o registro das partes interessadas com o novo papel.",
+   "Agende uma conversa individual de 30 minutos.",
+   "Registre as expectativas e compare com os objetivos do projeto."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um projeto de prontuário eletrônico afeta 1.400 profissionais em 12 hospitais. Não há tempo para entrevistar todos, e as expectativas variam conforme a função. Qual abordagem é a mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Agrupar as pessoas por função e necessidade e ouvir representantes de cada grupo",
+    "A segmentação mantém a diversidade de expectativas com esforço viável."
+   ],
+   [
+    "Ouvir somente os diretores dos 12 hospitais, que respondem pelos funcionários",
+    "Os diretores não conhecem em detalhe as necessidades de cada função."
+   ],
+   [
+    "Enviar o termo de abertura a todos e considerar o silêncio como concordância",
+    "Falta de resposta não revela expectativas nem confirma acordo."
+   ],
+   [
+    "Entrevistar os primeiros 50 que se oferecerem",
+    "Voluntários podem vir de uma única função e distorcer o resultado."
+   ]
+  ],
+  "resolver": "A restrição é a escala, e a variação ocorre por função. Categorizar e escolher representantes cobre a variação sem ouvir todos.",
+  "executar": [
+   "Liste as funções afetadas e o impacto em cada uma.",
+   "Escolha de dois a três representantes por grupo, de unidades diferentes.",
+   "Valide com cada grupo um resumo das expectativas coletadas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O patrocinador diz que espera um sistema \"rápido e moderno\". A equipe começa a discutir tecnologias. O que o gerente do projeto deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Perguntar ao patrocinador que resultados observáveis mostrariam isso",
+    "Transformar o adjetivo em critério verificável evita que cada um imagine algo diferente."
+   ],
+   [
+    "Adotar as tecnologias mais recentes disponíveis no mercado para garantir a modernidade",
+    "Parte de uma suposição sobre o que o patrocinador entende por moderno."
+   ],
+   [
+    "Registrar a frase como requisito e seguir",
+    "Um requisito vago não pode ser verificado e gera disputa na aceitação."
+   ],
+   [
+    "Pedir que a equipe vote no significado mais provável dos termos",
+    "A equipe estaria adivinhando a expectativa de outra pessoa."
+   ]
+  ],
+  "resolver": "Expectativa vaga se resolve com quem a formulou. Perguntas abertas levam a critérios mensuráveis, como tempo de resposta ou número de cliques.",
+  "executar": [
+   "Anote os adjetivos usados pelo patrocinador.",
+   "Pergunte: \"Como você perceberia que isso foi atingido?\"",
+   "Escreva um critério mensurável para cada adjetivo e confirme com ele."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O diretor Comercial espera lançar em março com o catálogo reduzido. A diretora de Operações espera lançar com o catálogo completo, mesmo que atrase. Ambos aprovaram o projeto. Qual é a melhor ação do gerente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reunir os dois e avaliar as opções à luz dos objetivos do projeto",
+    "Uma conversa facilitada com critério comum permite que os dois construam a mesma expectativa."
+   ],
+   [
+    "Seguir a posição do diretor Comercial, já que ele trouxe a demanda original",
+    "Escolher um lado sem discussão deixa a outra expectativa sem tratamento."
+   ],
+   [
+    "Planejar os dois lançamentos e decidir mais tarde",
+    "Adiar a escolha consome esforço em duplicidade e mantém o desalinhamento."
+   ],
+   [
+    "Negociar em separado com cada um e informar o resultado final por e-mail",
+    "Conversas isoladas impedem que um entenda as razões do outro."
+   ]
+  ],
+  "resolver": "Há expectativas incompatíveis entre pessoas de mesmo nível. O gerente facilita a discussão com base nos objetivos aprovados, antes de recorrer ao patrocinador.",
+  "executar": [
+   "Prepare uma página com as opções, custos, prazos e efeitos sobre os objetivos.",
+   "Conduza a reunião começando pelo que os dois têm em comum.",
+   "Registre a decisão e as razões e envie a ambos para confirmação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Nas oficinas de alinhamento, dois gerentes seniores falam quase o tempo todo e os demais apenas concordam. O gerente do projeto quer obter e priorizar as expectativas de todos. Qual técnica usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Técnica de grupo nominal",
+    "Cada pessoa escreve suas ideias em silêncio, depois todas são apresentadas e votadas, o que reduz o domínio de poucos."
+   ],
+   [
+    "Brainstorming aberto",
+    "A fala livre tende a manter o domínio dos dois gerentes seniores."
+   ],
+   [
+    "Análise de reserva",
+    "A técnica verifica reservas de contingência e nada tem a ver com participação."
+   ],
+   [
+    "Decisão autocrática",
+    "Uma só pessoa decide pelo grupo, o que agrava o problema."
+   ]
+  ],
+  "resolver": "A pista é a participação desigual. A geração silenciosa e a votação da técnica de grupo nominal dão o mesmo peso a cada pessoa.",
+  "executar": [
+   "Formule uma única pergunta e dê cinco minutos de escrita individual.",
+   "Peça uma ideia por pessoa, em rodadas, sem debate.",
+   "Esclareça as ideias e faça a votação por pontos."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um contrato tem data regulatória fixa e orçamento fechado. O cliente acredita que todas as 60 funções da lista também estão garantidas. O projeto usa abordagem híbrida. O que alinhar com ele antes de iniciar as iterações?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que o escopo será a variável de ajuste, com as funções obrigatórias primeiro",
+    "Com prazo e custo fixos, deixar claro o que é flexível evita uma promessa impossível."
+   ],
+   [
+    "Que a data poderá mudar se a velocidade da equipe ficar abaixo da prevista",
+    "A data é regulatória e não pode ser tratada como flexível."
+   ],
+   [
+    "Que a equipe fará horas extras até concluir as 60 funções",
+    "Assume um compromisso insustentável em vez de alinhar a expectativa."
+   ],
+   [
+    "Que a lista só será discutida novamente no encerramento",
+    "Deixa a divergência crescer até o momento em que não há mais como corrigi-la."
+   ]
+  ],
+  "resolver": "Prazo e orçamento são restrições rígidas. O alinhamento honesto é mostrar que o escopo absorve a variação e combinar a ordem de prioridade.",
+  "executar": [
+   "Desenhe três controles, prazo, custo e escopo, e marque quais são fixos.",
+   "Separe com o cliente as funções exigidas pela norma.",
+   "Registre por escrito que as demais entram por ordem de valor."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Nas revisões, o cliente recusa itens que o time considera prontos, alegando falta de manual e de testes com dados reais. O que evita a repetição desse desencontro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Revisar em conjunto a definição de pronto",
+    "Uma definição compartilhada faz time e cliente usarem a mesma régua."
+   ],
+   [
+    "Aumentar a duração das iterações para sobrar tempo",
+    "Mais tempo não resolve o entendimento diferente do que é estar pronto."
+   ],
+   [
+    "Pedir ao cliente que registre cada recusa como defeito",
+    "Trata a consequência e mantém a expectativa divergente."
+   ],
+   [
+    "Apresentar na revisão somente os itens que o cliente provavelmente aceitará",
+    "Esconde o trabalho e adia a conversa necessária."
+   ]
+  ],
+  "resolver": "As recusas têm a mesma causa: critérios de conclusão diferentes. A definição de pronto é o acordo que resolve isso.",
+  "executar": [
+   "Liste os motivos das últimas recusas.",
+   "Atualize a definição de pronto com o cliente e o time presentes.",
+   "Deixe-a visível no quadro e use-a antes de cada revisão."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O patrocinador de um projeto ágil nunca atuou nesse modelo. Ele cobra um cronograma detalhado de 18 meses e se irrita quando o backlog muda. Qual ação ataca a causa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Oferecer a ele mentoria com um executivo que já patrocinou projetos ágeis",
+    "A falta de experiência gera a expectativa errada, e um par experiente ajuda a compreender o papel."
+   ],
+   [
+    "Entregar o cronograma de 18 meses e atualizá-lo em segredo a cada iteração",
+    "Alimenta uma expectativa falsa e fere a transparência."
+   ],
+   [
+    "Congelar o backlog para que ele não veja mais mudanças",
+    "Elimina a adaptação, que é o motivo de usar a abordagem ágil."
+   ],
+   [
+    "Solicitar outro patrocinador",
+    "É uma medida extrema antes de qualquer tentativa de apoio."
+   ]
+  ],
+  "resolver": "A pista é a inexperiência no modelo, não a má vontade. Mentoria é a forma prevista de alinhar expectativas quando falta vivência.",
+  "executar": [
+   "Converse com o patrocinador sobre as dúvidas dele.",
+   "Convide um executivo com essa vivência para dois ou três encontros.",
+   "Combine que visão de prazo ele receberá, como um roteiro de entregas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma analista quer se tornar gerente de projetos em dois anos e pede apoio para a carreira. O gerente do projeto precisa indicar o formato adequado. Qual é?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mentoria com um profissional mais experiente, com encontros regulares",
+    "A mentoria é uma relação de prazo mais longo, voltada ao desenvolvimento e à carreira."
+   ],
+   [
+    "Treinamento de dois dias sobre a ferramenta de cronograma da empresa",
+    "O treinamento ensina uma habilidade específica e não acompanha uma trajetória."
+   ],
+   [
+    "Avaliação de desempenho antecipada",
+    "A avaliação mede resultados passados e não oferece orientação contínua."
+   ],
+   [
+    "Supervisão direta e diária do trabalho que ela já executa",
+    "O controle das tarefas atuais não a prepara para outro papel."
+   ]
+  ],
+  "resolver": "O objetivo é de carreira e de longo prazo. Isso aponta para mentoria, e não para treinamento pontual nem supervisão.",
+  "executar": [
+   "Pergunte à profissional que competências ela quer desenvolver.",
+   "Aproxime-a de um mentor que não seja seu chefe direto.",
+   "Reserve no plano da equipe tempo para os encontros."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um gerente vai organizar um programa de mentoria entre líderes de projeto e profissionais novos. Quais práticas aumentam a chance de sucesso? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Combinar no início objetivos e duração para cada dupla",
+    "Sem objetivo e prazo, os encontros perdem foco e se esvaziam."
+   ],
+   [
+    "Formar as duplas conforme as necessidades do mentorado e a experiência do mentor",
+    "A compatibilidade entre necessidade e vivência é o que torna a relação útil."
+   ],
+   [
+    "Usar as conversas como base para a avaliação anual do mentorado",
+    "O receio de ser avaliado impede que ele fale de dificuldades."
+   ],
+   [
+    "Exigir que o mentor resolva as tarefas mais difíceis do mentorado",
+    "O mentorado deixa de aprender quando outro faz o trabalho."
+   ],
+   [
+    "Formar as duplas por sorteio para garantir a imparcialidade",
+    "O sorteio ignora o que o mentorado precisa aprender."
+   ]
+  ],
+  "resolver": "Mentoria depende de propósito claro, boa combinação e confiança. As demais opções destroem a confiança ou o aprendizado.",
+  "executar": [
+   "Peça a cada mentorado até três objetivos.",
+   "Cruze os objetivos com a experiência dos mentores disponíveis.",
+   "Marque uma revisão da dupla depois de três encontros."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um diretor com 30 anos de casa desconfia dos painéis digitais do projeto e pede relatórios em papel. Uma analista recém-formada domina a ferramenta. Como aproveitar a situação?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Propor mentoria reversa, em que a analista apoia o diretor no uso dos painéis",
+    "Na mentoria reversa, a pessoa menos experiente na carreira ensina o que domina, com ganho para ambos."
+   ],
+   [
+    "Pedir que a analista imprima e entregue os painéis todas as semanas",
+    "Mantém o desconforto do diretor e desperdiça a oportunidade de aprendizado."
+   ],
+   [
+    "Retirar os painéis e voltar ao papel para todos",
+    "Prejudica as demais partes por causa da dificuldade de uma pessoa."
+   ],
+   [
+    "Matricular o diretor em um curso obrigatório de 40 horas sobre análise de dados",
+    "É desproporcional para quem só precisa consultar um painel."
+   ]
+  ],
+  "resolver": "O conhecimento está em quem tem menos tempo de carreira. A mentoria reversa usa isso e aproxima o diretor do projeto.",
+  "executar": [
+   "Verifique em particular se o diretor aceita a proposta.",
+   "Agende três sessões de 20 minutos com dados reais do projeto.",
+   "Pergunte depois quais indicadores ele passou a consultar sozinho."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O gerente funcional de uma fábrica resiste a ceder pessoas para o projeto porque teme perder produtividade, como viu em outra implantação. Outra unidade concluiu a mesma implantação com bons resultados. Qual ação aproveita uma oportunidade de mentoria?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Colocá-lo em contato com o gerente da outra unidade para trocar experiências",
+    "Um par que viveu a mesma situação responde aos receios com credibilidade."
+   ],
+   [
+    "Enviar a ele o relatório final da outra unidade com os principais trechos marcados",
+    "O documento informa, mas não cria a relação de apoio nem responde às dúvidas dele."
+   ],
+   [
+    "Pedir ao patrocinador que determine a cessão das pessoas",
+    "A ordem pode liberar pessoas, mas o receio continua sem tratamento."
+   ],
+   [
+    "Contratar temporários para substituir os que forem cedidos",
+    "Gera custo antes de saber se o receio se confirma."
+   ]
+  ],
+  "resolver": "O enunciado pede mentoria, e existe um par com vivência positiva. A troca direta alinha a expectativa melhor que documento ou ordem.",
+  "executar": [
+   "Obtenha a concordância dos dois gerentes.",
+   "Sugira uma pauta: perdas temidas, medidas usadas, resultado obtido.",
+   "Converse com o gerente depois e ajuste o plano de cessão."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Clientes e equipe concordam com a lista de funções de um aplicativo, mas cada um imagina uma primeira versão diferente. Qual atividade ajuda mais a alinhar o que entra em cada versão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mapear as histórias ao longo da jornada do usuário e traçar cortes por versão",
+    "O mapa mostra a jornada inteira e permite combinar visualmente o que cada versão cobre."
+   ],
+   [
+    "Calcular o caminho crítico de todas as funções listadas",
+    "O caminho crítico trata de duração e dependências, não do conteúdo de cada versão."
+   ],
+   [
+    "Estimar todas as histórias em pontos e somar o total",
+    "A estimativa mostra o tamanho, mas não o que faz sentido lançar junto."
+   ],
+   [
+    "Pedir a cada cliente uma lista por e-mail",
+    "Listas separadas reproduzem as visões divergentes."
+   ]
+  ],
+  "resolver": "Todos concordam com a lista, mas não com os recortes. O mapa de histórias torna o recorte visível e discutível em grupo.",
+  "executar": [
+   "Coloque as etapas da jornada do usuário em uma linha horizontal.",
+   "Posicione as histórias abaixo de cada etapa, por importância.",
+   "Trace com o grupo a linha da primeira versão e confira se a jornada se completa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em um projeto preditivo, os usuários aprovaram a especificação de uma tela por escrito, mas perguntas nos corredores mostram que poucos a entenderam. Como confirmar a expectativa com baixo custo antes do desenvolvimento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Mostrar um protótipo simples e observar as reações dos usuários",
+    "O protótipo torna a ideia concreta e revela diferenças enquanto a mudança custa pouco."
+   ],
+   [
+    "Pedir uma segunda assinatura na especificação, agora com firma reconhecida",
+    "A formalidade não melhora o entendimento."
+   ],
+   [
+    "Desenvolver a tela e corrigir nos testes de aceitação",
+    "Descobre o problema quando a correção já é cara."
+   ],
+   [
+    "Ampliar a especificação com mais detalhes técnicos e diagramas",
+    "Mais texto técnico tende a afastar ainda mais os usuários."
+   ]
+  ],
+  "resolver": "Aprovação escrita não é o mesmo que compreensão. Um protótipo barato transforma o abstrato em algo que o usuário consegue avaliar.",
+  "executar": [
+   "Esboce a tela em papel ou ferramenta de prototipagem.",
+   "Peça que três usuários executem uma tarefa sem ajuda.",
+   "Anote as surpresas e leve os ajustes à especificação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Dois meses após uma reunião de alinhamento, um gestor afirma que nunca concordou em deixar a integração contábil para a fase 2. Ninguém encontra registro. O que teria prevenido a disputa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um registro de decisões, confirmado pelos participantes após a reunião",
+    "O registro confirmado preserva o que foi decidido, por quem e por qual motivo."
+   ],
+   [
+    "A gravação integral de todas as reuniões, guardada pelo gerente",
+    "Horas de gravação sem confirmação não destacam a decisão nem garantem o acordo."
+   ],
+   [
+    "Uma cláusula de multa para quem mudar de opinião",
+    "Punição não esclarece o que foi acordado e desgasta a relação."
+   ],
+   [
+    "Reuniões mais longas",
+    "A duração não produz evidência do acordo."
+   ]
+  ],
+  "resolver": "A falha está na ausência de evidência confirmada. Um registro curto de decisões, validado logo depois, fecha o alinhamento.",
+  "executar": [
+   "Crie um registro com data, decisão, motivo e participantes.",
+   "Envie o resumo no mesmo dia e peça correções em 48 horas.",
+   "Consulte o registro no início das próximas reuniões."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O gerente de Marketing ainda conta com a personalização das páginas neste ano. O comitê já decidiu adiá-la para o próximo ano, mas ninguém o avisou. O que o gerente do projeto deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Explicar a ele a decisão, os motivos e quando o tema voltará à pauta",
+    "Uma negativa clara e justificada permite que ele replaneje e preserva a confiança."
+   ],
+   [
+    "Dizer que o pedido segue em análise, para evitar um desgaste imediato com a área",
+    "Esconde uma decisão tomada e prolonga a falsa expectativa."
+   ],
+   [
+    "Pedir ao time que desenvolva uma versão reduzida sem informar o comitê",
+    "Contraria a decisão do comitê de forma oculta."
+   ],
+   [
+    "Aguardar que ele leia a ata do comitê",
+    "A informação pode não chegar, e o desalinhamento já é conhecido."
+   ]
+  ],
+  "resolver": "Alinhar nem sempre é atender. Quando a expectativa não será cumprida, o gerente informa cedo, explica o motivo e mostra o próximo passo.",
+  "executar": [
+   "Converse com ele pessoalmente antes de enviar qualquer registro.",
+   "Pergunte que planos dependiam da personalização.",
+   "Combine alternativas para este ano e a data de reavaliação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O gerente do projeto precisa conduzir uma discussão sobre expectativas de prazo, mas é o autor da proposta mais criticada e os participantes o veem como parte do problema. O que é mais indicado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Convidar um facilitador neutro e participar como os demais",
+    "A neutralidade de quem conduz permite que o grupo discuta sem suspeita de manobra."
+   ],
+   [
+    "Conduzir a reunião e omitir que a proposta é sua",
+    "A omissão agrava a desconfiança quando for percebida."
+   ],
+   [
+    "Cancelar a discussão e enviar a proposta para votação eletrônica",
+    "A votação registra posições, mas não alinha as expectativas."
+   ],
+   [
+    "Conduzir a reunião e defender a proposta com mais dados",
+    "Defender e facilitar ao mesmo tempo confirma a percepção de parcialidade."
+   ]
+  ],
+  "resolver": "Quem facilita precisa ser visto como neutro. Havendo interesse direto no resultado, o correto é passar a condução a outra pessoa.",
+  "executar": [
+   "Escolha alguém aceito por todos os lados.",
+   "Combine com o facilitador o objetivo e as regras da conversa.",
+   "Apresente sua proposta no mesmo tempo dado às outras."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Ao revisar expectativas com um cliente, o gerente descobre duas suposições não ditas: que o treinamento dos usuários está incluído e que haverá suporte noturno. Nada disso consta no termo de abertura. Quais ações são adequadas? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Esclarecer com o cliente o que o termo de abertura cobre hoje",
+    "Mostrar o limite atual corrige a suposição antes que ela vire cobrança."
+   ],
+   [
+    "Avaliar com ele a necessidade real e tratar a inclusão pelo processo de mudança",
+    "Se a necessidade for legítima, ela entra com impacto analisado e aprovado."
+   ],
+   [
+    "Incluir os dois serviços sem custo para preservar o relacionamento",
+    "Assume trabalho sem análise de impacto nem aprovação."
+   ],
+   [
+    "Aguardar que o cliente cobre os serviços",
+    "Prolonga o desalinhamento que já é conhecido."
+   ],
+   [
+    "Informar que suposições do cliente não são assunto do projeto",
+    "Expectativas não ditas são justamente o que o gerente deve trazer à tona."
+   ]
+  ],
+  "resolver": "O gerente primeiro torna claro o limite acordado e depois dá um caminho formal à necessidade. Ceder ou calar são os dois erros opostos.",
+  "executar": [
+   "Pergunte ao cliente o que ele espera receber além das entregas listadas.",
+   "Anote cada suposição no registro de premissas.",
+   "Marque cada uma como confirmada, descartada ou enviada ao controle de mudanças."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um aplicativo bancário agradou pela animação de abertura, mas gerou muitas reclamações porque o saldo às vezes não aparece. Segundo o modelo de Kano, o que explica o resultado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Faltou um requisito básico, e atributos atrativos não compensam isso",
+    "Requisitos básicos são dados como certos, e sua ausência causa forte insatisfação."
+   ],
+   [
+    "Faltou um requisito atrativo, que os clientes sempre pedem de forma explícita",
+    "Atributos atrativos costumam ser inesperados, e ver o saldo é o mínimo esperado."
+   ],
+   [
+    "A animação é um requisito básico mal executado",
+    "A animação surpreende, mas sua falta não seria sentida."
+   ],
+   [
+    "O saldo é um atributo indiferente para a maioria dos clientes do banco",
+    "As muitas reclamações mostram que ele importa."
+   ]
+  ],
+  "resolver": "Kano separa o que é óbvio para o cliente do que o encanta. Consultar o saldo é básico, então a falha pesa mais que o encanto.",
+  "executar": [
+   "Liste as funções da sua entrega.",
+   "Pergunte a clientes como se sentem com e sem cada uma.",
+   "Garanta as básicas antes de investir nas atrativas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma pesquisa com 200 clientes sobre recomendar o serviço teve 90 notas 9 ou 10, 60 notas 7 ou 8 e 50 notas de 0 a 6. Qual é o Net Promoter Score?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "20",
+    "Promotores são 45% e detratores 25%, e a diferença é 20."
+   ],
+   [
+    "45",
+    "Esse é o percentual de promotores sem descontar os detratores."
+   ],
+   [
+    "50",
+    "Esse valor soma promotores e neutros e subtrai os detratores."
+   ],
+   [
+    "75",
+    "Esse valor soma promotores e neutros, mas neutros não entram no cálculo."
+   ]
+  ],
+  "resolver": "NPS é o percentual de promotores menos o de detratores: 90/200 = 45% e 50/200 = 25%. Os neutros contam só no total.",
+  "executar": [
+   "Separe as respostas em 9 a 10, 7 a 8 e 0 a 6.",
+   "Calcule os percentuais sobre o total de respostas.",
+   "Subtraia detratores de promotores e leia os comentários dos detratores."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "As entregas passam em todos os critérios de aceitação, mas a satisfação do cliente cai pelo segundo mês. O que o gerente do projeto deve fazer primeiro?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conversar com o cliente para entender o que não está sendo atendido",
+    "A queda indica uma expectativa que os critérios atuais não captam."
+   ],
+   [
+    "Mostrar ao cliente as evidências de que todos os critérios foram cumpridos",
+    "Provar conformidade não responde ao motivo da insatisfação."
+   ],
+   [
+    "Incluir funções extras na próxima entrega para melhorar a percepção",
+    "Acrescenta trabalho não solicitado sem saber a causa."
+   ],
+   [
+    "Aguardar um terceiro mês",
+    "A tendência já se repetiu, e a demora desgasta a relação."
+   ]
+  ],
+  "resolver": "Conformidade e satisfação são coisas diferentes. Antes de agir, é preciso descobrir a causa com quem está insatisfeito.",
+  "executar": [
+   "Marque uma conversa com o cliente sem pauta comercial.",
+   "Pergunte o que ele esperava e não encontrou.",
+   "Compare as respostas com os critérios de aceitação e proponha ajustes."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um novo portal será mantido pela equipe interna de suporte depois da entrega. O plano só descreve as expectativas do cliente que paga o contrato. O que está faltando?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As expectativas do suporte como cliente interno",
+    "Quem recebe e mantém o produto também é cliente e tem necessidades próprias."
+   ],
+   [
+    "Uma segunda assinatura do cliente externo no plano do projeto",
+    "A lacuna não é de formalização com o cliente externo."
+   ],
+   [
+    "As metas de venda da área comercial para o próximo ano",
+    "As metas de venda não definem o que é preciso para manter o portal."
+   ],
+   [
+    "Um contrato de suporte com outra empresa",
+    "O enunciado já define que a equipe interna fará a manutenção."
+   ]
+  ],
+  "resolver": "Cliente não é só quem paga. A equipe que herda o produto é cliente interna, e suas expectativas afetam o sucesso da entrega.",
+  "executar": [
+   "Identifique quem usará, manterá e auditará o produto.",
+   "Pergunte ao suporte o que precisa para assumir o portal.",
+   "Inclua essas necessidades nos critérios de aceitação."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O representante do cliente faltou às três últimas revisões de iteração, e o time seguiu com base em suposições. O que o gerente deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tratar com o cliente o motivo das faltas e ajustar o formato ou indicar um substituto",
+    "Sem retorno frequente não há como manter o resultado alinhado à expectativa."
+   ],
+   [
+    "Continuar as revisões e enviar a gravação ao cliente, com prazo de resposta livre",
+    "A gravação sem compromisso de resposta mantém o time sem retorno."
+   ],
+   [
+    "Suspender o desenvolvimento até que ele volte a comparecer",
+    "A parada total é desproporcional antes de conversar sobre a causa."
+   ],
+   [
+    "Deixar que o time represente o cliente nas revisões",
+    "O time estaria validando as próprias suposições."
+   ]
+  ],
+  "resolver": "A revisão é o principal ponto de checagem das expectativas em projetos ágeis. A ação certa recupera a participação, removendo o obstáculo.",
+  "executar": [
+   "Pergunte ao representante o que impede a presença.",
+   "Ofereça alternativas: horário menor, participação remota, substituto com poder de decisão.",
+   "Valide com ele as suposições já adotadas pelo time."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Na reunião inicial, o cliente externo cita uma integração prometida pelo vendedor que não aparece no contrato nem no escopo. Qual é a resposta mais adequada do gerente?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reconhecer o ponto, apurar com a área de vendas e voltar com uma posição em data marcada",
+    "Evita promessa ou negativa sem base e mantém a confiança com um prazo claro."
+   ],
+   [
+    "Confirmar a integração, pois a palavra do vendedor obriga o projeto a entregá-la",
+    "Compromete a equipe sem análise de contrato, custo e prazo."
+   ],
+   [
+    "Dizer que só vale o contrato e passar ao próximo assunto",
+    "Encerra a conversa e deixa a frustração sem tratamento."
+   ],
+   [
+    "Pedir ao cliente que resolva com o vendedor",
+    "Transfere ao cliente um desencontro interno da empresa."
+   ]
+  ],
+  "resolver": "Existe uma expectativa real sem respaldo formal. O gerente não confirma nem nega: apura e responde em prazo definido.",
+  "executar": [
+   "Anote exatamente o que o cliente entendeu que receberia.",
+   "Revise contrato, proposta e mensagens com a área de vendas.",
+   "Apresente ao cliente as opções na data combinada."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um desenvolvedor quer incluir, por conta própria, um recurso que o cliente não pediu, \"para surpreendê-lo\". Qual é a orientação correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não incluir e levar a ideia ao cliente para avaliação",
+    "O cliente decide se há valor, e o projeto evita custo e risco não acordados."
+   ],
+   [
+    "Incluir, se o recurso não atrasar a data de entrega já combinada",
+    "Mesmo sem atraso, há custo de teste, manutenção e risco não aprovado."
+   ],
+   [
+    "Incluir e revelar só depois do aceite final",
+    "Além de não acordado, o recurso seria escondido do cliente."
+   ],
+   [
+    "Não incluir e proibir que a equipe sugira melhorias ao produto",
+    "Bloquear ideias prejudica o produto, e o problema é apenas a falta de acordo."
+   ]
+  ],
+  "resolver": "Trata-se de acrescentar trabalho não solicitado. A ideia pode ser boa, mas quem confirma o valor é o cliente.",
+  "executar": [
+   "Crie um lugar para registrar ideias da equipe.",
+   "Apresente as melhores ao cliente nas revisões.",
+   "Só desenvolva o que for priorizado e aprovado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O backlog restante de um produto soma 120 pontos. Nas últimas iterações, o time concluiu entre 20 e 30 pontos por iteração. O cliente quer saber quando estará pronto. O que responder?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Entre 4 e 6 iterações, com revisão da previsão a cada ciclo",
+    "120/30 = 4 e 120/20 = 6, e a faixa comunica a incerteza com honestidade."
+   ],
+   [
+    "Exatamente 4 iterações",
+    "Usa só o melhor ritmo e cria uma expectativa frágil."
+   ],
+   [
+    "Exatamente 5 iterações, que é a média garantida pelo histórico do time",
+    "A média é uma referência, não uma garantia, e esconde a variação."
+   ],
+   [
+    "Não há como prever datas em projetos ágeis",
+    "O ritmo observado permite uma previsão em faixa."
+   ]
+  ],
+  "resolver": "Divida o backlog pelo ritmo maior e pelo menor. A faixa, atualizada a cada iteração, mantém a expectativa do cliente realista.",
+  "executar": [
+   "Anote os pontos concluídos nas últimas iterações.",
+   "Calcule o prazo com o menor e com o maior ritmo.",
+   "Mostre a faixa ao cliente e atualize-a em cada revisão."
+  ]
+ }
+]

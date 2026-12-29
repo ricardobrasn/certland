@@ -1,0 +1,441 @@
+[
+ {
+  "dominio": 2,
+  "enunciado": "Um aplicativo no DynamoDB lista os pedidos de um cliente por status e do mais recente ao mais antigo, como os `ENVIADO` de maio. A tabela tem `id_cliente` como chave de partição. Que chave de ordenação resolve isso em uma única consulta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um valor composto `STATUS#DATA`, consultado com `begins_with`",
+    "O prefixo filtra status e mês direto na chave, e a ordem decrescente traz os mais recentes primeiro."
+   ],
+   [
+    "Um identificador aleatório `UUID`, com filtro por status e data",
+    "O filtro só é aplicado depois da leitura, então paga-se por todos os pedidos do cliente e a ordem se perde."
+   ],
+   [
+    "A `DATA` do pedido, com filtro por status em cada consulta",
+    "Ordena bem, mas lê e cobra os pedidos de todos os status antes de filtrar."
+   ],
+   [
+    "O `STATUS` do pedido, com a data em um atributo comum",
+    "Dois pedidos do cliente com o mesmo status teriam a mesma chave, e um sobrescreveria o outro."
+   ]
+  ],
+  "resolver": "No DynamoDB a eficiência vem da condição de chave. Uma chave composta em hierarquia resolve filtro e ordem de uma vez.",
+  "executar": [
+   "Grave `sk` como `ENVIADO#2026-05-17T10:22:00Z#ID_PEDIDO`.",
+   "Consulte: `aws dynamodb query --table-name pedidos --key-condition-expression 'id_cliente = :c AND begins_with(sk, :p)' --expression-attribute-values '{\":c\":{\"S\":\"C1\"},\":p\":{\"S\":\"ENVIADO#2026-05\"}}' --no-scan-index-forward`.",
+   "Lembre que mudar o status exige apagar e recriar o item na mesma transação."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela do DynamoDB para uma votação ao vivo usa `id_candidato` como chave de partição. Um candidato recebe quase todos os votos, e as gravações nele são limitadas, embora sobre capacidade na tabela. Como redesenhar a chave?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acrescentar um sufixo calculado à chave de partição e somar as partes na leitura",
+    "A fragmentação de gravações espalha um valor muito quente por várias partições físicas."
+   ],
+   [
+    "Acrescentar uma chave de ordenação com o horário e manter a mesma chave de partição",
+    "Todos os votos do candidato continuam sob a mesma chave de partição e com o mesmo limite."
+   ],
+   [
+    "Trocar para capacidade sob demanda e manter a mesma chave de partição",
+    "O limite de gravação por partição vale também no modo sob demanda."
+   ],
+   [
+    "Criar um índice secundário global com o horário e manter a mesma chave na tabela",
+    "O índice acrescenta gravações e não alivia a partição quente da tabela."
+   ]
+  ],
+  "resolver": "Sobra capacidade na tabela, mas falta em uma chave: é partição quente, resolvida com mais valores distintos de chave.",
+  "executar": [
+   "Grave com a chave `CANDIDATO#n`, em que `n` é um número de 0 a 49.",
+   "Na leitura, consulte as 50 chaves em paralelo e some os resultados.",
+   "Ative o CloudWatch Contributor Insights da tabela para confirmar que o calor se espalhou."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela do DynamoDB em produção tem `id_pedido` como chave de partição. Surgiu a necessidade de buscar pedidos por `email_cliente`, com poucos segundos de defasagem aceitos. O que criar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um índice secundário global com `email_cliente` como chave de partição",
+    "Pode ser criado em tabela existente, aceita outra chave de partição e é atualizado com consistência eventual."
+   ],
+   [
+    "Um índice secundário local com `email_cliente` como chave de ordenação",
+    "Só pode ser criado junto com a tabela e mantém a mesma chave de partição, `id_pedido`."
+   ],
+   [
+    "Um filtro por `email_cliente` em uma operação de `Scan` paralela",
+    "Lê e cobra a tabela inteira em cada busca."
+   ],
+   [
+    "Uma réplica por tabela global que tenha `email_cliente` como chave",
+    "As réplicas de tabela global têm sempre o mesmo esquema de chaves da original."
+   ]
+  ],
+  "resolver": "Outra chave de partição em tabela já existente só é possível com índice global.",
+  "executar": [
+   "Rode `aws dynamodb update-table --table-name pedidos --attribute-definitions AttributeName=email_cliente,AttributeType=S --global-secondary-index-updates file://gsi.json`.",
+   "Espere o índice ficar `ACTIVE` em `aws dynamodb describe-table --table-name pedidos`.",
+   "Consulte com `aws dynamodb query --index-name NOME_DO_INDICE`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela do DynamoDB tem 500 milhões de pedidos, dos quais uns 2 mil estão pendentes de revisão. Um painel lista só esses, a cada minuto. Como fazer isso com o menor custo de leitura e de índice?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um índice global esparso sobre um atributo que só existe nos pedidos pendentes",
+    "Só entram no índice os itens que têm o atributo da chave; ele fica com 2 mil itens e é barato de ler."
+   ],
+   [
+    "Um índice global sobre o atributo de status, presente em todos os pedidos",
+    "Indexa os 500 milhões de itens e concentra o índice em poucos valores de status."
+   ],
+   [
+    "Uma operação de `Scan` com filtro de status e leitura paralela por segmentos",
+    "Cobra a leitura de toda a tabela a cada minuto, por mais segmentos que use."
+   ],
+   [
+    "Uma exportação da tabela para o S3 a cada minuto, consultada pelo Athena",
+    "A exportação leva mais que um minuto e custa pelo tamanho da tabela."
+   ]
+  ],
+  "resolver": "Poucos itens de interesse entre muitos: use a regra de que o item sem o atributo de chave não entra no índice.",
+  "executar": [
+   "Grave `revisao_pendente` só nos pedidos pendentes e remova o atributo ao concluir, com `REMOVE revisao_pendente`.",
+   "Crie o índice global com esse atributo como chave de partição.",
+   "Compare `ItemCount` do índice e da tabela em `aws dynamodb describe-table`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um sistema grava no DynamoDB fichas com um laudo em PDF de até 5 MB, e a gravação falha pelo tamanho do item. A leitura da ficha deve continuar rápida, e o laudo é aberto só de vez em quando. Como modelar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Guardar o laudo no S3 e manter na ficha apenas a chave do objeto",
+    "O item fica pequeno, abaixo do limite de 400 KB, e o laudo só é buscado quando alguém o abre."
+   ],
+   [
+    "Dividir o laudo em vários itens de 400 KB com a mesma chave de partição",
+    "Contorna o limite, mas gasta muita capacidade e obriga a remontar o arquivo na aplicação."
+   ],
+   [
+    "Pedir aumento da cota de tamanho do item da tabela ao AWS Support",
+    "O limite de 400 KB por item é fixo e não pode ser aumentado."
+   ],
+   [
+    "Mover o laudo para um índice secundário local da mesma tabela",
+    "Índices copiam atributos do item da tabela, que continuaria acima do limite."
+   ]
+  ],
+  "resolver": "Objeto grande e pouco lido pertence ao S3; o DynamoDB guarda a referência e os dados de consulta.",
+  "executar": [
+   "Envie o PDF: `aws s3 cp laudo.pdf s3://BUCKET/laudos/ID.pdf`.",
+   "Grave a ficha com o atributo `laudo_s3` igual a `laudos/ID.pdf`.",
+   "Entregue o arquivo ao usuário com uma URL pré-assinada: `aws s3 presign s3://BUCKET/laudos/ID.pdf`."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela do DynamoDB com itens de 8 KB e muitas gravações tem um índice global usado só para mostrar nome e preço. O índice projeta todos os atributos e responde por metade da conta. O que mudar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Recriar o índice projetando apenas nome e preço, com `INCLUDE`",
+    "O índice guarda e regrava só o necessário, o que reduz armazenamento e unidades de gravação."
+   ],
+   [
+    "Recriar o índice projetando só as chaves, com `KEYS_ONLY`",
+    "Diminui o índice, mas cada resultado exigiria outra leitura na tabela para obter nome e preço."
+   ],
+   [
+    "Aumentar a capacidade de gravação do índice para reduzir a limitação",
+    "O problema é custo, e isso aumentaria a conta."
+   ],
+   [
+    "Adicionar um segundo índice com nome e preço e manter o atual",
+    "Passaria a pagar por dois índices em cada gravação."
+   ]
+  ],
+  "resolver": "Projetar exatamente o que a consulta devolve equilibra custo de gravação e leituras extras.",
+  "executar": [
+   "Crie o índice novo com `\"Projection\":{\"ProjectionType\":\"INCLUDE\",\"NonKeyAttributes\":[\"nome\",\"preco\"]}`.",
+   "Aponte a aplicação para ele quando estiver `ACTIVE`.",
+   "Apague o antigo com `aws dynamodb update-table`; a projeção de um índice não pode ser alterada depois de criada."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela Hive no S3 tem milhões de arquivos JSON de 50 KB. As consultas do Athena usam poucas colunas, demoram e custam caro. Quais mudanças de armazenamento trazem mais ganho? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Converter os dados para Parquet com compressão Snappy",
+    "O formato colunar permite ler só as colunas usadas e pular blocos pelas estatísticas."
+   ],
+   [
+    "Juntar os arquivos em outros maiores, de 128 MB ou mais",
+    "Menos arquivos significam menos listagens e aberturas no S3 por consulta."
+   ],
+   [
+    "Compactar cada um dos arquivos JSON atuais com GZIP",
+    "Reduz os bytes lidos, mas mantém milhões de arquivos e a leitura da linha inteira."
+   ],
+   [
+    "Transferir os arquivos atuais para o S3 Standard-IA",
+    "Muda o preço do armazenamento, cobra por leitura e não acelera nada."
+   ],
+   [
+    "Criar uma partição própria para cada arquivo de origem",
+    "Aumenta a quantidade de partições e o tempo de planejamento."
+   ]
+  ],
+  "resolver": "Há dois problemas independentes: formato por linha e excesso de arquivos pequenos. Cada resposta trata um.",
+  "executar": [
+   "No Athena: `CREATE TABLE eventos_pq WITH (format='PARQUET', write_compression='SNAPPY', external_location='s3://BUCKET/eventos_pq/') AS SELECT * FROM eventos_json;`.",
+   "Veja o tamanho dos arquivos com `aws s3 ls s3://BUCKET/eventos_pq/ --summarize --human-readable`.",
+   "Compare os dados lidos nas duas consultas."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela de 200 GB por ano no data lake foi particionada por ano, mês, dia, hora e `id_cliente`. Cada partição ficou com arquivos de poucos KB. Quase todas as consultas filtram por dia. Qual é o melhor esquema de partição?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Particionar só por dia e ordenar os dados por `id_cliente` dentro dos arquivos",
+    "Cada dia fica com cerca de meio GB em poucos arquivos, e a ordenação ajuda a pular blocos por cliente."
+   ],
+   [
+    "Particionar só por `id_cliente` e ordenar os dados por dia dentro dos arquivos",
+    "O filtro mais comum, por dia, teria de abrir as partições de todos os clientes."
+   ],
+   [
+    "Manter as cinco colunas de partição e criar mais índices no catálogo",
+    "Acelera a busca de partições, mas os arquivos minúsculos continuam."
+   ],
+   [
+    "Remover todas as partições e deixar os arquivos em um só prefixo",
+    "Resolve a fragmentação, porém cada consulta de um dia leria o ano inteiro."
+   ]
+  ],
+  "resolver": "Particione pela coluna mais filtrada e só até o ponto em que cada partição tenha arquivos de bom tamanho.",
+  "executar": [
+   "Calcule o volume por partição: 200 GB em 365 dias dão cerca de 550 MB por dia.",
+   "Regrave com um job Spark: `df.repartition(\"dt\").sortWithinPartitions(\"id_cliente\").write.partitionBy(\"dt\").parquet(\"s3://BUCKET/novo/\")`.",
+   "Compare planejamento e dados lidos no Athena."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela Apache Iceberg particionada por mês cresceu dez vezes, e agora seria melhor particionar por dia. São centenas de TB, e a empresa não quer regravar o histórico nem mudar as consultas, que filtram por `data_evento`. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Alterar a especificação de partição da tabela para o dia de `data_evento`",
+    "O Iceberg evolui a partição só para dados novos e, com partição oculta, as consultas continuam iguais."
+   ],
+   [
+    "Criar uma nova tabela por dia e copiar todo o histórico com um `CTAS`",
+    "Regrava centenas de TB, que é exatamente o que se quer evitar."
+   ],
+   [
+    "Adicionar uma coluna `dia` e pedir que as consultas também a filtrem",
+    "É o modelo do Hive: obriga a mudar as consultas e não atende ao pedido."
+   ],
+   [
+    "Renomear as pastas do mês no S3 para que fiquem separadas por dia",
+    "Os metadados do Iceberg apontam para cada arquivo; mover pastas quebra a tabela."
+   ]
+  ],
+  "resolver": "Evolução de partição e partição oculta são recursos do Iceberg feitos para essa mudança de volume.",
+  "executar": [
+   "No Spark com as extensões do Iceberg: `ALTER TABLE lago.eventos REPLACE PARTITION FIELD months(data_evento) WITH days(data_evento);`.",
+   "Grave dados novos e veja `SELECT * FROM lago.eventos.partitions;`.",
+   "Confirme que um filtro em `data_evento` ainda descarta arquivos nas duas especificações."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma tabela Hive em Parquet teve a coluna `vlr` renomeada para `valor` no catálogo, e os dados antigos passaram a vir nulos no Athena. A equipe terá outras mudanças assim. Que formato de tabela evita o problema e por quê?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Apache Iceberg, porque identifica cada coluna por um ID interno e não pelo nome",
+    "Renomear só altera os metadados, e os arquivos antigos continuam ligados à mesma coluna."
+   ],
+   [
+    "Tabela Hive em CSV, porque a leitura por nome aceita qualquer cabeçalho novo",
+    "O CSV no Athena é lido por posição, e reordenar ou remover colunas criaria outros erros."
+   ],
+   [
+    "Tabela Hive em Avro, porque o formato por linha ignora os nomes das colunas",
+    "O Avro também resolve campos por nome e, sem um alias no esquema, o campo renomeado não casa."
+   ],
+   [
+    "Tabela Hive em Parquet com GZIP, porque a compressão guarda os nomes antigos",
+    "A compressão não tem relação com a resolução de nomes de colunas."
+   ]
+  ],
+  "resolver": "O Athena lê Parquet pelo nome por padrão, então o nome novo não existe nos arquivos antigos. O Iceberg usa identificadores.",
+  "executar": [
+   "Crie a versão Iceberg: `CREATE TABLE lago.vendas_ice WITH (table_type='ICEBERG', location='s3://BUCKET/vendas_ice/', is_external=false) AS SELECT * FROM lago.vendas;`.",
+   "Renomeie: `ALTER TABLE lago.vendas_ice CHANGE COLUMN vlr valor double;`.",
+   "Consulte linhas antigas e confirme que os valores aparecem."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma empresa vai trocar um data warehouse Teradata local pelo Amazon Redshift. Precisa converter esquemas, scripts BTEQ e SQL e extrair dezenas de TB direto do Teradata para o S3 em paralelo. Qual ferramenta cobre as duas partes?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O AWS Schema Conversion Tool, com seus agentes de extração de dados",
+    "O SCT aceita Teradata como origem para o Redshift, converte o BTEQ, e os agentes extraem os dados em paralelo."
+   ],
+   [
+    "O DMS Schema Conversion, com uma tarefa de carga completa do AWS DMS",
+    "O Teradata não está entre as origens do DMS Schema Conversion nem do AWS DMS."
+   ],
+   [
+    "O AWS Glue Data Catalog, com crawlers JDBC para copiar o esquema",
+    "Crawlers registram metadados e não convertem SQL nem scripts BTEQ."
+   ],
+   [
+    "O AWS DataSync, com um agente instalado na rede do data warehouse",
+    "O DataSync copia arquivos e objetos, e não tabelas de um banco Teradata."
+   ]
+  ],
+  "resolver": "Origem de data warehouse que o DMS não atende é o espaço do SCT com agentes de extração.",
+  "executar": [
+   "Instale o AWS SCT e os drivers JDBC do Teradata e do Redshift.",
+   "Crie um projeto, conecte as duas pontas e gere o relatório de avaliação.",
+   "Registre os agentes de extração e crie as tarefas de migração, com o S3 como área intermediária."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um indicador saiu errado, e a equipe quer ver, em um grafo, por quais tabelas e jobs ele passou desde a origem, até o nível de coluna, junto com os ativos do catálogo de negócio. Os jobs do Glue e do Spark já emitem eventos OpenLineage. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A linhagem de dados do Amazon SageMaker Catalog",
+    "É compatível com OpenLineage, liga os eventos aos ativos catalogados e mostra as transformações em um grafo."
+   ],
+   [
+    "O histórico de versões de tabela do Glue Data Catalog",
+    "Mostra como o esquema mudou ao longo do tempo, sem ligar tabelas a jobs."
+   ],
+   [
+    "O histórico de eventos do AWS CloudTrail",
+    "Registra quem chamou cada API, e não como uma coluna deriva de outra."
+   ],
+   [
+    "O grafo de um AWS Glue Workflow",
+    "Mostra a ordem de execução de jobs e crawlers, sem dados de coluna nem ativos de negócio."
+   ]
+  ],
+  "resolver": "Origem e transformações por coluna, com OpenLineage e catálogo de negócio, definem linhagem no SageMaker Catalog.",
+  "executar": [
+   "No domínio do SageMaker Unified Studio, ative a captura de linhagem na fonte de dados.",
+   "Para outros sistemas, envie eventos com `aws datazone post-lineage-event --domain-identifier DOMINIO --event fileb://evento.json`.",
+   "Abra o ativo e a aba Lineage para navegar até a origem."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Um órgão regulador pergunta qual conjunto de dados, job de treinamento e artefato geraram o modelo que está hoje em um endpoint do SageMaker AI. Os treinos rodam em SageMaker Pipelines. Que recurso responde com menos trabalho extra?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O SageMaker ML Lineage Tracking",
+    "Registra automaticamente artefatos, ações e contextos do fluxo e permite consultar do endpoint até os dados."
+   ],
+   [
+    "O AWS Glue Schema Registry",
+    "Guarda versões de esquemas de fluxos de dados, sem relação com modelos."
+   ],
+   [
+    "O AWS Glue Data Quality",
+    "Avalia regras sobre os dados e não liga dados a modelos ou endpoints."
+   ],
+   [
+    "O Amazon S3 Inventory",
+    "Lista objetos do bucket, mas não diz qual deles foi usado em cada treino."
+   ]
+  ],
+  "resolver": "A pergunta vai do endpoint ao dado de treino: é linhagem de aprendizado de máquina, e não do catálogo de dados.",
+  "executar": [
+   "Ache o artefato: `aws sagemaker list-artifacts --source-uri URI_DO_MODELO`.",
+   "Percorra as ligações: `aws sagemaker query-lineage --start-arns ARN_DO_ARTEFATO --direction Ascendants --include-edges`.",
+   "Guarde o resultado com a documentação do modelo."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma base de conhecimento usa vetores gerados por um modelo de embeddings antigo. A equipe passou a gerar o vetor das perguntas com um modelo novo, de mesma dimensão, e os resultados ficaram sem sentido, embora não haja erro. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gerar de novo os vetores de todos os documentos com o modelo novo",
+    "Cada modelo cria seu próprio espaço vetorial; documentos e perguntas só são comparáveis no mesmo espaço."
+   ],
+   [
+    "Trocar a métrica de distância do índice de cosseno para euclidiana",
+    "Nenhuma métrica torna comparáveis vetores vindos de modelos diferentes."
+   ],
+   [
+    "Aumentar o número de resultados devolvidos em cada pergunta",
+    "Traria mais resultados igualmente sem relação com a pergunta."
+   ],
+   [
+    "Normalizar os vetores das perguntas para o comprimento um",
+    "Ajusta a escala, mas não alinha os significados das dimensões."
+   ]
+  ],
+  "resolver": "Dimensão igual evita o erro técnico, e não o erro de significado: indexação e consulta devem usar o mesmo modelo.",
+  "executar": [
+   "Crie um índice novo e gere os vetores dos documentos com o modelo novo.",
+   "Gere um vetor de teste: `aws bedrock-runtime invoke-model --model-id amazon.titan-embed-text-v2:0 --body '{\"inputText\":\"TEXTO\"}' --cli-binary-format raw-in-base64-out saida.json`.",
+   "Compare as respostas de um conjunto fixo de perguntas e só então troque o índice em uso."
+  ]
+ },
+ {
+  "dominio": 2,
+  "enunciado": "Uma base de conhecimento do Amazon Bedrock indexa manuais longos, com capítulos e seções. Trechos pequenos acham o ponto exato, mas as respostas ficam sem o contexto da seção. Qual estratégia de divisão equilibra precisão na busca e contexto na resposta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Divisão hierárquica, com trechos filhos para a busca e trechos pais para o contexto",
+    "A busca compara os trechos pequenos e devolve ao modelo o trecho maior que os contém."
+   ],
+   [
+    "Divisão de tamanho fixo, com trechos mínimos e nenhuma sobreposição entre eles",
+    "Localiza bem, mas agrava a perda de contexto entre um trecho e outro."
+   ],
+   [
+    "Sem divisão, com um único vetor para representar cada manual completo",
+    "Um vetor para o manual inteiro dilui os assuntos e perde a precisão da busca."
+   ],
+   [
+    "Divisão de tamanho fixo, com trechos do tamanho de um capítulo inteiro",
+    "Dá contexto, mas mistura vários temas no vetor e piora a localização."
+   ]
+  ],
+  "resolver": "São dois objetivos em tensão, e o arranjo pai e filho usa um tamanho para buscar e outro para responder.",
+  "executar": [
+   "Em Amazon Bedrock > Knowledge Bases, adicione a fonte de dados e escolha Hierarchical chunking.",
+   "Defina, por exemplo, 1.500 tokens para o pai, 300 para o filho e 60 de sobreposição.",
+   "Sincronize e compare os trechos em Test knowledge base; a estratégia não muda depois que a fonte é criada."
+  ]
+ }
+]

@@ -1,0 +1,863 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Um projeto simplificou o pedido de reembolso, e a expectativa central dos clientes é concluí-lo sem dificuldade. O gerente quer acompanhar exatamente isso, logo após cada pedido. Que medida é a mais adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pontuação de esforço do cliente",
+    "Ela pergunta quão fácil foi concluir a tarefa, que é a expectativa a acompanhar."
+   ],
+   [
+    "Net Promoter Score",
+    "Mede a disposição de recomendar a empresa, influenciada por muito mais que o reembolso."
+   ],
+   [
+    "Quantidade de pedidos de reembolso recebidos por mês",
+    "Mede a demanda e não informa se o processo foi fácil."
+   ],
+   [
+    "Índice de desempenho de prazos",
+    "Compara trabalho agregado e planejado no projeto, sem relação com a experiência do cliente."
+   ]
+  ],
+  "resolver": "A medida deve corresponder à expectativa. Se o cliente quer facilidade, pergunte sobre o esforço, logo depois da tarefa.",
+  "executar": [
+   "Faça uma única pergunta ao fim do pedido, como \"foi fácil pedir seu reembolso?\".",
+   "Use sempre a mesma escala e acompanhe a evolução.",
+   "Fale com clientes que deram notas ruins para achar a etapa difícil."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um sistema de agendamento foi entregue conforme o contrato, mas o cliente externo esperava reduzir as faltas às consultas, o que não ocorreu. Ainda há duas entregas previstas. Qual é o melhor passo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Rever com o cliente o resultado esperado e reordenar as próximas entregas",
+    "Coloca o resultado desejado no centro enquanto ainda há como ajustar o trabalho."
+   ],
+   [
+    "Seguir o contrato à risca nas duas entregas e encerrar no prazo",
+    "Cumpre o combinado, mas mantém a distância do resultado que o cliente busca."
+   ],
+   [
+    "Explicar que as faltas dependem dos pacientes, e não do sistema",
+    "Afasta o problema sem examinar o que o projeto ainda pode fazer."
+   ],
+   [
+    "Desenvolver lembretes automáticos por conta própria",
+    "Pode ser útil, mas foi decidido sem o cliente e sem priorização."
+   ]
+  ],
+  "resolver": "Entregar a saída não garante o resultado. Com entregas restantes, o gerente alinha o que falta ao resultado que o cliente espera.",
+  "executar": [
+   "Meça a taxa de faltas antes e depois da entrega.",
+   "Investigue com o cliente as causas principais.",
+   "Proponha uma nova ordem para as próximas entregas e formalize-a."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um concorrente lança uma função que o cliente do projeto passa a considerar indispensável. O projeto é ágil e está na metade. Como o gerente deve lidar com a nova expectativa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar com o cliente o valor da função e o que perderia prioridade",
+    "A conversa trata a nova expectativa mostrando a troca que ela exige."
+   ],
+   [
+    "Acrescentar a função mantendo todos os demais itens e a mesma data",
+    "Cria uma promessa que a capacidade do time não sustenta."
+   ],
+   [
+    "Recusar o pedido, pois o escopo foi combinado no início",
+    "Em um projeto ágil, reagir ao mercado é parte do modelo."
+   ],
+   [
+    "Copiar a função do concorrente já na iteração em andamento",
+    "Interrompe o trabalho em curso e pula a avaliação de valor."
+   ]
+  ],
+  "resolver": "Expectativas mudam com o mercado. Em ágil, a mudança é bem-vinda, mas com troca explícita, porque a capacidade é limitada.",
+  "executar": [
+   "Peça ao cliente que descreva o problema que a função resolve.",
+   "Compare-a com os itens do topo do backlog.",
+   "Mostre o efeito da troca no roteiro de entregas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O plano prevê uma única pesquisa de satisfação do cliente, depois do encerramento. Qual é a principal fraqueza dessa escolha?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O resultado chega tarde demais para corrigir o rumo do projeto",
+    "Só a medição durante a execução permite responder ao que o cliente sente."
+   ],
+   [
+    "O cliente fica impedido de comparar o projeto com outros fornecedores",
+    "A comparação com terceiros não é a finalidade do acompanhamento."
+   ],
+   [
+    "Pesquisas não podem ser usadas em projetos preditivos",
+    "Elas servem a qualquer abordagem."
+   ],
+   [
+    "A pesquisa final sempre gera notas mais altas do que as notas reais",
+    "Não há regra que garanta esse efeito."
+   ]
+  ],
+  "resolver": "Monitorar serve para agir. Uma medida apenas no fim registra a insatisfação, mas não ajuda este projeto.",
+  "executar": [
+   "Escolha dois ou três momentos de medição, como marcos ou revisões.",
+   "Use poucas perguntas, sempre as mesmas.",
+   "Reserve tempo para discutir e responder a cada resultado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma pesquisa enviada a 500 usuários recebeu 20 respostas, todas positivas. O patrocinador quer anunciar que os usuários estão satisfeitos. O que o gerente deve recomendar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ouvir outros usuários antes de concluir, com entrevistas e dados de uso",
+    "Com 4% de respostas, quem respondeu pode não representar os demais."
+   ],
+   [
+    "Anunciar o resultado, já que todas as respostas recebidas foram positivas",
+    "A unanimidade de poucos não mostra o que pensam os 480 restantes."
+   ],
+   [
+    "Considerar insatisfeitos todos os que não responderam",
+    "O silêncio também não prova insatisfação."
+   ],
+   [
+    "Repetir a mesma pesquisa todos os dias até alcançar 500 respostas",
+    "A insistência cansa os usuários e não corrige a causa da baixa adesão."
+   ]
+  ],
+  "resolver": "O alerta é a taxa de resposta de 4%. Antes de concluir, combine outras fontes para reduzir o viés de quem não respondeu.",
+  "executar": [
+   "Calcule a taxa de resposta por grupo de usuários.",
+   "Entreviste alguns dos que não responderam.",
+   "Compare as opiniões com dados de uso e chamados de suporte."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A Controladoria, cliente interna, exige uma dupla conferência em cada pedido. O cliente externo exige resposta em segundos. As duas necessidades são legítimas. O que o gerente deve buscar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma solução que preserve o controle nos casos de maior risco e agilize os demais",
+    "Investigar a necessidade por trás de cada posição permite atender ao essencial das duas."
+   ],
+   [
+    "O atendimento total ao cliente externo, pois é ele quem paga pelo produto",
+    "Ignorar o controle interno pode expor a organização a perdas."
+   ],
+   [
+    "O atendimento total à Controladoria, pois normas internas nunca mudam",
+    "Descarta sem análise a expectativa do cliente externo."
+   ],
+   [
+    "Uma votação entre as duas partes",
+    "Com um voto de cada lado, o método não produz decisão nem entendimento."
+   ]
+  ],
+  "resolver": "As posições se opõem, mas os interesses, controle e rapidez, podem coexistir. Regras baseadas em risco são um exemplo de alinhamento.",
+  "executar": [
+   "Pergunte a cada parte que problema a exigência evita.",
+   "Levante o volume e o valor dos pedidos.",
+   "Teste com as duas partes um limite para a dupla conferência."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Depois da primeira entrega, as queixas de usuários crescem semana após semana e chegam por e-mail, telefone e chat. O gerente quer decidir onde agir primeiro. O que deve fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Reunir as queixas, agrupá-las por causa e atacar as mais frequentes e graves",
+    "A análise conjunta revela padrões e direciona o esforço ao que mais afeta os usuários."
+   ],
+   [
+    "Responder às queixas na ordem de chegada, uma a uma, até que o volume diminua",
+    "Trata casos isolados e deixa a causa comum intacta."
+   ],
+   [
+    "Atender primeiro quem reclama de forma mais enfática",
+    "A ênfase da reclamação não mede o impacto."
+   ],
+   [
+    "Fechar dois canais para reduzir o número de queixas",
+    "Esconde o sinal de insatisfação em vez de tratá-lo."
+   ]
+  ],
+  "resolver": "Há tendência de alta e dados espalhados. Consolidar e classificar mostra as poucas causas que geram a maioria das queixas.",
+  "executar": [
+   "Junte as queixas dos três canais em uma planilha.",
+   "Classifique por causa e monte um gráfico de Pareto.",
+   "Informe aos usuários o que será corrigido primeiro."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Usuários responderam a duas pesquisas do projeto e dizem que \"nunca muda nada\". A participação despencou. Na verdade, várias sugestões foram implantadas. O que faltou?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Informar aos usuários o que foi feito com as respostas deles",
+    "Fechar o ciclo mostra que participar vale a pena e sustenta novas respostas."
+   ],
+   [
+    "Oferecer prêmios em dinheiro a cada usuário que respondesse",
+    "O incentivo pode elevar respostas, mas não corrige a percepção de inércia."
+   ],
+   [
+    "Tornar as pesquisas mais longas e detalhadas",
+    "Pesquisas longas tendem a reduzir ainda mais a participação."
+   ],
+   [
+    "Implantar todas as sugestões recebidas",
+    "Nem toda sugestão é viável, e o que falta é explicar o destino de cada uma."
+   ]
+  ],
+  "resolver": "As melhorias existem, mas ninguém soube. A lacuna está em devolver o resultado a quem contribuiu.",
+  "executar": [
+   "Resuma em uma página: o que ouvimos, o que mudou, o que não mudará e por quê.",
+   "Envie a todos os convidados da pesquisa.",
+   "Repita o resumo a cada nova rodada."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O cliente ouviu que receberá um produto mínimo viável em seis semanas e já planeja desligar o sistema antigo nessa data. O que o gerente precisa esclarecer com urgência?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que essa versão serve para aprender com o uso e ainda não substitui o sistema antigo",
+    "O cliente tomou o produto mínimo por produto completo, e o desligamento traria risco à operação."
+   ],
+   [
+    "Que essa versão terá todas as funções, porém com desempenho inferior ao desejado",
+    "O produto mínimo tem só o necessário para validar hipóteses e gerar valor inicial."
+   ],
+   [
+    "Que essa versão é um protótipo sem funcionamento real",
+    "O produto mínimo é utilizável, ao contrário de uma simples maquete."
+   ],
+   [
+    "Que o prazo passará para seis meses",
+    "Nada no cenário indica mudança de prazo."
+   ]
+  ],
+  "resolver": "A pista é o plano de desligar o sistema antigo. A expectativa de completude precisa ser corrigida antes que vire uma decisão operacional.",
+  "executar": [
+   "Mostre ao cliente a lista do que entra e do que fica fora.",
+   "Combine as condições para desligar o sistema antigo.",
+   "Registre a data em que essas condições serão verificadas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A nota média de satisfação de um aplicativo é 8, e o comitê está tranquilo. Ao separar os dados, o gerente vê nota 9 entre jovens e 4 entre idosos, público essencial para o projeto. Qual conclusão é correta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A média esconde um grupo essencial insatisfeito, que exige ação específica",
+    "A segmentação revela uma expectativa não atendida que o número geral encobre."
+   ],
+   [
+    "A média é alta, então a diferença entre os grupos pode ser desprezada",
+    "O grupo insatisfeito é essencial ao objetivo do projeto."
+   ],
+   [
+    "As notas dos idosos devem sair do cálculo por serem atípicas",
+    "Elas representam um público real, não um erro de medição."
+   ],
+   [
+    "O aplicativo deve ser refeito por completo para todos os públicos",
+    "É desproporcional, pois os jovens estão satisfeitos."
+   ]
+  ],
+  "resolver": "Médias misturam grupos com expectativas diferentes. Como o público idoso é essencial, a nota 4 merece resposta própria.",
+  "executar": [
+   "Separe os resultados por perfil de usuário.",
+   "Observe três a cinco idosos usando o aplicativo.",
+   "Leve ao comitê a nota por grupo, e não só a média."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um projeto entregará um classificador de documentos com inteligência artificial. O cliente espera 100% de acerto. Quais ações alinham melhor essa expectativa? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Combinar com o cliente níveis mínimos de acerto, medidos em documentos dele",
+    "Um limite acordado e testável substitui a ideia de perfeição por um critério real."
+   ],
+   [
+    "Definir em quais casos uma pessoa revisará o resultado",
+    "A revisão humana trata os erros previsíveis e dá segurança ao uso."
+   ],
+   [
+    "Prometer os 100% depois que o modelo for treinado com mais dados",
+    "Mais dados podem ajudar, mas não garantem acerto total."
+   ],
+   [
+    "Omitir a taxa de erro até a entrega final do classificador",
+    "A omissão mantém a expectativa irreal e quebra a confiança."
+   ],
+   [
+    "Afirmar que resultados de inteligência artificial não podem ser medidos",
+    "O acerto pode ser medido em uma amostra com respostas conhecidas."
+   ]
+  ],
+  "resolver": "Modelos desse tipo erram em alguma medida. Alinhar significa acordar o limite aceitável e o tratamento das exceções.",
+  "executar": [
+   "Separe uma amostra de documentos já classificados por pessoas.",
+   "Meça o acerto e discuta o custo de cada tipo de erro.",
+   "Defina o limite de confiança que envia o caso à revisão."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A área que usará um novo sistema espera que chamados críticos sejam resolvidos em uma hora. A equipe de suporte trabalha com um dia. A entrega será no próximo mês. O que o gerente deve facilitar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um acordo de nível de serviço entre as duas áreas, com prazos por gravidade",
+    "O acordo torna a expectativa explícita e viável antes de o serviço começar."
+   ],
+   [
+    "A adoção do prazo de uma hora, já que a área usuária é a cliente interna do sistema",
+    "Impõe um prazo sem verificar a capacidade do suporte."
+   ],
+   [
+    "A manutenção do prazo de um dia e um aviso à área após a entrega",
+    "Leva o desencontro para dentro da operação."
+   ],
+   [
+    "A transferência dos chamados para a equipe do projeto",
+    "A equipe é temporária e não deve assumir o suporte permanente."
+   ]
+  ],
+  "resolver": "Duas áreas internas têm expectativas diferentes para o mesmo serviço. Um acordo negociado antes da entrega define o que cada lado pode esperar.",
+  "executar": [
+   "Defina com as áreas o que é um chamado crítico.",
+   "Compare o prazo desejado com a capacidade do suporte.",
+   "Formalize prazos, horários e forma de medição."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma técnica sabe ajustar uma máquina \"pelo som\" e tem dificuldade para explicar como faz. Que tipo de conhecimento é esse, e qual a melhor forma de transferi-lo?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Tácito, por meio de prática acompanhada ao lado dela",
+    "O conhecimento tácito vem da experiência e passa melhor por observação e convivência."
+   ],
+   [
+    "Explícito, por meio de um manual completo escrito por ela",
+    "Se fosse explícito, ela conseguiria descrevê-lo facilmente."
+   ],
+   [
+    "Tácito, por meio de um formulário com campos padronizados",
+    "O tipo está certo, mas o formulário não captura a percepção que ela usa."
+   ],
+   [
+    "Explícito, por meio de uma busca no repositório de documentos do projeto",
+    "O que ela sabe não está escrito em lugar algum."
+   ]
+  ],
+  "resolver": "A dificuldade de explicar é o sinal do conhecimento tácito. Ele se transfere pela interação, com observação e prática.",
+  "executar": [
+   "Escolha uma ou duas pessoas para acompanhar a técnica.",
+   "Faça com que elas ajustem a máquina sob orientação.",
+   "Grave os sons e os comentários como apoio, não como substituto."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A única especialista em um sistema legado se aposentará em três semanas. O projeto depende dela por mais cinco meses. Qual ação deve ter prioridade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Colocar duas pessoas para trabalhar com ela nas tarefas críticas e registrar o que aprendem",
+    "Combina prática e registro e concentra o pouco tempo no que é crítico."
+   ],
+   [
+    "Pedir que ela use as três semanas para escrever tudo o que sabe sobre o sistema",
+    "Escrever tudo é inviável no prazo e deixa de fora o saber prático."
+   ],
+   [
+    "Marcar uma palestra de despedida de duas horas para toda a equipe",
+    "Uma exposição única não prepara ninguém para executar o trabalho."
+   ],
+   [
+    "Contratar um especialista após a saída dela",
+    "O substituto chegaria sem poder aprender com quem sai."
+   ]
+  ],
+  "resolver": "Há pouco tempo e alta dependência. Focar o que é crítico e transferir na prática, com registro, é o que mais reduz o risco.",
+  "executar": [
+   "Liste com ela as cinco tarefas que só ela executa.",
+   "Escale as duas pessoas para fazê-las, com ela orientando.",
+   "Verifique toda semana quais já são feitas sem ajuda."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O gerente quer identificar que conhecimento é crítico para o projeto, em vez de tentar registrar tudo. Quais critérios deve usar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O impacto no projeto se o conhecimento se perder",
+    "Quanto maior o prejuízo da perda, mais crítico é o conhecimento."
+   ],
+   [
+    "A quantidade de pessoas que dominam o assunto",
+    "Conhecimento concentrado em uma ou duas pessoas representa maior risco."
+   ],
+   [
+    "O volume de documentos já existentes sobre o assunto",
+    "Muitos documentos não indicam que o tema seja importante."
+   ],
+   [
+    "O cargo da pessoa que detém o conhecimento",
+    "Um conhecimento crítico pode estar com alguém de qualquer nível."
+   ],
+   [
+    "A facilidade de registrar o assunto em um texto curto",
+    "A facilidade de registro não mede a importância para o projeto."
+   ]
+  ],
+  "resolver": "Criticidade combina consequência da perda e escassez. Os outros critérios tratam de forma ou de hierarquia.",
+  "executar": [
+   "Monte uma tabela com temas nas linhas e pessoas nas colunas.",
+   "Marque quem domina cada tema e dê nota ao impacto da perda.",
+   "Comece pelos temas de alto impacto com uma só pessoa."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em um projeto de três anos, a equipe tenta reunir as lições só no encerramento. Ninguém se lembra dos detalhes do primeiro ano, e muitos já saíram. Qual mudança resolveria isso nos próximos projetos?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Coletar o conhecimento ao longo do trabalho, em marcos e revisões",
+    "O registro próximo dos fatos preserva detalhes e ouve quem ainda está na equipe."
+   ],
+   [
+    "Alongar a reunião de encerramento para dois dias inteiros",
+    "Mais tempo não recupera o que foi esquecido nem traz de volta quem saiu."
+   ],
+   [
+    "Exigir que cada pessoa escreva um relatório ao deixar a empresa",
+    "Chega tarde e depende de quem está de saída."
+   ],
+   [
+    "Contratar uma consultoria para reconstruir o histórico",
+    "É caro e ainda depende de memórias perdidas."
+   ]
+  ],
+  "resolver": "A causa é o intervalo entre viver e registrar. Coletar durante o projeto elimina o esquecimento e o efeito da rotatividade.",
+  "executar": [
+   "Inclua dez minutos de lições no fim de cada marco.",
+   "Registre contexto, ação, resultado e recomendação.",
+   "Releia as lições anteriores antes de iniciar a etapa seguinte."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Analistas de dados de seis projetos resolvem os mesmos problemas sem saber uns dos outros. O gerente quer uma troca contínua, voluntária e que dure além do seu projeto. O que propor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma comunidade de prática de análise de dados",
+    "Ela reúne de forma contínua pessoas com interesse comum em aprender e compartilhar."
+   ],
+   [
+    "Uma força-tarefa com prazo de trinta dias",
+    "A força-tarefa resolve um problema pontual e se desfaz."
+   ],
+   [
+    "Um comitê de controle de mudanças",
+    "O comitê decide sobre mudanças, não promove aprendizado entre pares."
+   ],
+   [
+    "Um relatório trimestral escrito por um dos analistas para os demais",
+    "A comunicação de mão única não gera troca contínua."
+   ]
+  ],
+  "resolver": "As palavras decisivas são contínua, voluntária e entre projetos. Isso descreve uma comunidade de prática.",
+  "executar": [
+   "Convide os analistas para um encontro de 45 minutos.",
+   "Peça que cada um traga um problema e uma solução.",
+   "Combine frequência, canal e um responsável rotativo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma consultoria contratada configura a plataforma do projeto e sairá ao fim do contrato. A equipe interna assumirá a administração. Como garantir que o conhecimento fique na empresa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Prever a transferência no contrato, com critérios de aceite",
+    "Tratar a transferência como entrega verificável obriga e organiza a passagem do conhecimento."
+   ],
+   [
+    "Confiar que a consultoria tirará dúvidas por telefone depois do encerramento do contrato",
+    "Sem obrigação contratual, não há garantia de resposta."
+   ],
+   [
+    "Renovar o contrato enquanto a plataforma existir",
+    "Mantém a dependência em vez de transferir o conhecimento."
+   ],
+   [
+    "Solicitar as senhas de administração no último dia",
+    "O acesso não ensina a equipe a administrar a plataforma."
+   ]
+  ],
+  "resolver": "O conhecimento está com quem tem data para sair. Incluir a transferência como entrega contratada, com aceite, evita depender de boa vontade.",
+  "executar": [
+   "Liste as tarefas que a equipe interna terá de executar.",
+   "Inclua no contrato sessões práticas, materiais e critério de aceite.",
+   "Programe as sessões para antes do pagamento final."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "A equipe de operações assistiu a cinco apresentações e recebeu os manuais de um novo centro de controle. Como o gerente confirma que o conhecimento foi de fato transferido?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pedindo que a operação execute as rotinas sozinha, sob observação",
+    "Só a execução sem ajuda demonstra que as pessoas sabem fazer o trabalho."
+   ],
+   [
+    "Conferindo a lista de presença das cinco apresentações",
+    "A presença não comprova o aprendizado."
+   ],
+   [
+    "Verificando se todos os manuais foram entregues e assinados",
+    "O recebimento do documento não indica que foi compreendido."
+   ],
+   [
+    "Perguntando à equipe do projeto se as apresentações foram claras",
+    "Quem ensinou não é a melhor fonte para avaliar o que foi aprendido."
+   ]
+  ],
+  "resolver": "A pergunta é sobre confirmação, não sobre divulgação. A prova está no desempenho de quem recebeu o conhecimento.",
+  "executar": [
+   "Escolha as rotinas mais críticas, incluindo uma falha simulada.",
+   "Observe a operação executá-las sem intervir.",
+   "Registre as dúvidas e reforce só o que faltou."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O repositório do projeto tem 3.000 documentos, muitos duplicados ou antigos. As pessoas preferem perguntar aos colegas a procurar nele. Qual ação torna o conhecimento utilizável?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Definir responsáveis por tema, categorias comuns e revisão periódica",
+    "A curadoria mantém o conteúdo atual e fácil de encontrar."
+   ],
+   [
+    "Proibir perguntas entre colegas para estimular o uso do repositório",
+    "Corta a troca de conhecimento tácito e não melhora o conteúdo."
+   ],
+   [
+    "Migrar os 3.000 documentos, como estão, para uma ferramenta mais moderna",
+    "A desordem apenas mudaria de lugar."
+   ],
+   [
+    "Pedir a todos que publiquem mais",
+    "O problema é a qualidade e a organização, não a falta de volume."
+   ]
+  ],
+  "resolver": "Há conteúdo demais e confiança de menos. Responsáveis, classificação e revisão atacam a causa do abandono.",
+  "executar": [
+   "Escolha os 50 documentos mais consultados e atualize-os.",
+   "Arquive duplicados e versões antigas.",
+   "Defina para cada tema um responsável e a data da próxima revisão."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um gerente quer separar o que serve para gerir informações do que serve para conectar pessoas e transferir conhecimento tácito. Quais itens pertencem ao segundo grupo? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Acompanhamento do trabalho de um colega",
+    "Observar o trabalho no local transmite o que não está escrito."
+   ],
+   [
+    "Oficinas com contação de histórias",
+    "As histórias trazem contexto e julgamento que documentos costumam perder."
+   ],
+   [
+    "Sistema de informações do projeto",
+    "Ele armazena e distribui informações, ou seja, conhecimento explícito."
+   ],
+   [
+    "Pesquisa em publicações na internet",
+    "É busca de conteúdo já registrado, sem interação entre pessoas."
+   ],
+   [
+    "Registro de lições aprendidas",
+    "É um documento e, sozinho, guarda apenas conhecimento explícito."
+   ]
+  ],
+  "resolver": "O conhecimento tácito circula na interação entre pessoas. Sistemas, buscas e registros lidam com o que já foi codificado.",
+  "executar": [
+   "Liste as práticas atuais do projeto em duas colunas: informações e pessoas.",
+   "Veja se uma delas está quase vazia.",
+   "Acrescente uma prática à coluna mais fraca."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em uma equipe de vendas técnicas, o bônus vai para quem mais resolve casos sozinho. Os melhores profissionais evitam compartilhar o que sabem com o projeto. Qual é a causa provável e a ação adequada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O incentivo premia reter; propor reconhecimento por compartilhar",
+    "Enquanto dividir o que sabe reduzir o bônus, a pessoa tenderá a guardar o conhecimento."
+   ],
+   [
+    "Falta ferramenta; contratar uma plataforma de gestão do conhecimento mais completa",
+    "Uma ferramenta nova não altera o interesse em reter."
+   ],
+   [
+    "Falta disciplina; aplicar advertência a quem não compartilhar",
+    "A punição ignora que o próprio sistema premia o comportamento."
+   ],
+   [
+    "Falta capacidade; treinar os melhores profissionais em redação de documentos técnicos",
+    "Eles sabem o que fazem, mas não têm motivo para compartilhar."
+   ]
+  ],
+  "resolver": "O comportamento segue a recompensa. O gerente deve atuar com a liderança para alinhar o incentivo ao compartilhamento.",
+  "executar": [
+   "Descreva ao gestor o efeito do bônus no projeto.",
+   "Proponha um indicador de apoio a colegas.",
+   "Reconheça publicamente quem ensina outros."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Em um time ágil, só uma pessoa sabe alterar o módulo de pagamentos, e as histórias ficam paradas quando ela falta. Que prática distribui esse conhecimento durante o próprio trabalho?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Trabalho em pares nas histórias desse módulo, com rodízio",
+    "A dupla aprende fazendo, e o rodízio espalha o conhecimento pelo time."
+   ],
+   [
+    "Reserva de todas as histórias de pagamento para essa pessoa",
+    "Aprofunda a dependência que causa a parada."
+   ],
+   [
+    "Redução do número de histórias de pagamento no backlog do produto",
+    "Evita o sintoma à custa do valor para o cliente."
+   ],
+   [
+    "Reuniões diárias mais longas para que ela explique o módulo aos demais",
+    "A reunião diária serve para coordenar o dia, e ouvir explicações não substitui a prática."
+   ]
+  ],
+  "resolver": "O enunciado pede transferência no próprio trabalho. O trabalho em pares com rodízio reduz a dependência sem interromper as entregas.",
+  "executar": [
+   "Escolha uma história simples de pagamentos para a primeira dupla.",
+   "Deixe o teclado com quem está aprendendo.",
+   "Troque a dupla a cada iteração e acompanhe quantas pessoas já alteram o módulo."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Quatro pessoas entrarão no projeto no próximo mês. As últimas contratadas levaram dez semanas para produzir, porque buscavam informações por conta própria. O que o gerente deve preparar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um roteiro de integração com um colega de referência para cada uma",
+    "Combina conteúdo selecionado com alguém a quem perguntar, o que encurta o aprendizado."
+   ],
+   [
+    "O acesso ao repositório completo do projeto, com todos os documentos desde o início",
+    "Repete a situação em que cada um busca sozinho o que importa."
+   ],
+   [
+    "Uma reunião de boas-vindas com o patrocinador",
+    "Acolhe, mas não transmite o conhecimento necessário para o trabalho."
+   ],
+   [
+    "Tarefas críticas já no primeiro dia, para acelerar o aprendizado",
+    "Expõe o projeto a erros antes que a pessoa conheça o contexto."
+   ]
+  ],
+  "resolver": "A demora vem da busca solitária. Um percurso organizado e uma pessoa de apoio transferem conhecimento explícito e tácito.",
+  "executar": [
+   "Pergunte às últimas contratadas o que fez mais falta.",
+   "Monte um roteiro das duas primeiras semanas com leituras curtas e tarefas simples.",
+   "Escolha os colegas de referência e reserve tempo na agenda deles."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um simulado de migração acabou há uma hora, e a migração real será em dez dias. O gerente quer que a equipe aprenda com o que viveu enquanto está fresco. Qual é a melhor opção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma conversa breve comparando o esperado com o ocorrido, e por quê",
+    "A revisão pós-ação feita logo em seguida gera ajustes a tempo da migração real."
+   ],
+   [
+    "Uma auditoria externa, com relatório em 30 dias",
+    "O resultado chegaria depois da migração real."
+   ],
+   [
+    "Um formulário individual para ser analisado no encerramento do projeto",
+    "Adia o uso do aprendizado e elimina a troca entre as pessoas."
+   ],
+   [
+    "Uma apresentação do gerente sobre os erros que ele observou no simulado",
+    "Traz um único ponto de vista e deixa de ouvir quem executou."
+   ]
+  ],
+  "resolver": "Proximidade do evento e uso imediato são as pistas. A revisão pós-ação é rápida, coletiva e voltada ao próximo passo.",
+  "executar": [
+   "Pergunte: o que esperávamos, o que aconteceu, por quê, o que faremos diferente.",
+   "Limite a conversa a 30 minutos.",
+   "Leve cada ajuste ao roteiro da migração, com responsável."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O aprendizado de um projeto com um cliente do setor de defesa ajudaria outras equipes da empresa. O material contém dados cobertos por acordo de confidencialidade. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Retirar o conteúdo protegido e validar o material antes de divulgar",
+    "Preserva o aprendizado útil e respeita a obrigação assumida com o cliente."
+   ],
+   [
+    "Divulgar o material completo, pois ele circulará só dentro da empresa",
+    "O acordo pode limitar o acesso também entre equipes internas."
+   ],
+   [
+    "Descartar o material para eliminar qualquer risco",
+    "Perde um conhecimento que pode ser compartilhado sem os dados protegidos."
+   ],
+   [
+    "Divulgar o material completo com um aviso de confidencial na capa",
+    "O aviso não autoriza o acesso de quem não deveria ver os dados."
+   ]
+  ],
+  "resolver": "Os dois interesses são válidos. Generalizar a lição, sem os dados protegidos e com a validação devida, atende a ambos.",
+  "executar": [
+   "Releia o acordo e marque o que é protegido.",
+   "Reescreva as lições sem nomes, números e locais.",
+   "Peça a validação do jurídico ou do responsável pelo contrato."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Equipes no Brasil e na Índia quase não têm horário em comum, e o conhecimento de cada lado não chega ao outro. Quais práticas favorecem a transferência nessa situação? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Gravar demonstrações curtas do trabalho, com espaço para perguntas",
+    "O outro lado aprende e pergunta em seu próprio horário."
+   ],
+   [
+    "Promover estadias curtas de membros de uma equipe na outra",
+    "A convivência transmite o modo de fazer e cria laços que mantêm a troca depois."
+   ],
+   [
+    "Exigir que a equipe da Índia trabalhe sempre no horário do Brasil",
+    "Sobrecarrega um lado e prejudica a disposição necessária para a troca."
+   ],
+   [
+    "Concentrar todo o conhecimento crítico em uma das equipes",
+    "Aumenta a dependência em vez de promover a transferência."
+   ],
+   [
+    "Trocar somente as atas formais ao final de cada mês",
+    "É um canal lento e pobre para transmitir o modo de fazer."
+   ]
+  ],
+  "resolver": "Com pouca sobreposição de horário, a troca depende de bom material assíncrono e de períodos de convivência direta.",
+  "executar": [
+   "Defina os temas que cada lado precisa aprender com o outro.",
+   "Publique vídeos de até dez minutos, com perguntas e respostas por escrito.",
+   "Planeje uma estadia com objetivos de aprendizado e um relato na volta."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um ano após a escolha de um banco de dados, a equipe discute trocá-lo. Quem decidiu já saiu, e ninguém sabe por que as alternativas foram descartadas. Que registro teria evitado essa perda?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma nota da decisão com contexto, alternativas e motivos",
+    "Guardar o porquê permite reavaliar a escolha sem recomeçar do zero."
+   ],
+   [
+    "Uma ata com a lista dos presentes e o nome do banco de dados escolhido",
+    "Mostra o que foi decidido, mas não as razões."
+   ],
+   [
+    "O manual técnico do banco de dados",
+    "Descreve o produto, não a decisão do projeto."
+   ],
+   [
+    "O cronograma com a data em que a escolha foi aprovada pela equipe",
+    "A data não explica o raciocínio seguido."
+   ]
+  ],
+  "resolver": "O que se perdeu foi o motivo. Registros curtos de decisão conservam o contexto depois que as pessoas saem.",
+  "executar": [
+   "Crie um modelo de uma página: contexto, opções, decisão, consequências.",
+   "Escreva a nota na semana da decisão.",
+   "Guarde-a junto ao material técnico e cite-a quando a decisão for revista."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O gerente usa um assistente de inteligência artificial para condensar 200 lições de projetos anteriores. O resumo será usado pela equipe amanhã. Quais cuidados são necessários? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Pedir a pessoas que viveram os projetos que confiram o resumo",
+    "O assistente pode omitir contexto ou afirmar algo que não estava nas lições."
+   ],
+   [
+    "Usar apenas uma ferramenta autorizada para os dados da empresa",
+    "As lições podem conter informações que não devem ir para serviços externos."
+   ],
+   [
+    "Apagar as 200 lições originais depois de gerar o resumo",
+    "Sem as fontes não há como verificar ou aprofundar o conteúdo."
+   ],
+   [
+    "Distribuir o resumo sem dizer como ele foi produzido",
+    "A equipe precisa saber a origem para avaliar o conteúdo com critério."
+   ],
+   [
+    "Aceitar o resumo como está, pois o texto está bem escrito",
+    "Um texto fluente não garante exatidão."
+   ]
+  ],
+  "resolver": "A ferramenta acelera, mas a responsabilidade é humana. Os cuidados centrais são validar o conteúdo e proteger os dados.",
+  "executar": [
+   "Confirme quais ferramentas a política da empresa autoriza.",
+   "Peça que o resumo indique a lição de origem de cada ponto.",
+   "Faça a conferência com dois especialistas antes de distribuir."
+  ]
+ }
+]

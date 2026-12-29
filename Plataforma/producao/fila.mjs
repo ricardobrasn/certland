@@ -1,0 +1,7 @@
+// Agrupa domínios em trabalhos de ~100 a 160 questões. Situação real medida nos arquivos. uso: fila.mjs [ids...]
+import {readFileSync as R,readdirSync as D,existsSync as X} from "node:fs";const M=import.meta.dirname,L=JSON.parse(R(M+"/lotes.json"));
+const ORD="dva aif dp900 sc900 az305 ccna netplus tfa cissp soa scs pl300 sc300 sc200 az700 cdl pca kcna kcsa cysaplus isc2cc psm1 itil pmp dea mla aib aip dp700 dp600 ai103 ai200 ab650 sc500 gail adp pde pcdoe pcse pcne pcd pmle va dbdea cof cloudplus linuxplus aplus1 encor ccsp cisa cism ocifound ociarch".split(" ");
+const conta=(id,d)=>{const p="conteudo/questoes/"+id;if(!X(p))return 0;let n=0;for(const f of D(p).filter(f=>f.startsWith("d"+d+"-")))try{n+=JSON.parse(R(p+"/"+f,"utf8")).length}catch{n+=0}return n};
+const J=[];for(const id of ORD){let at=null;for(const l of L.filter(x=>x.id===id)){const falta=l.n;if(falta>170){const k=Math.ceil(falta/140),t=Math.ceil(falta/k);for(let i=0;i<k;i++)J.push({id,p:[{d:l.d,n:Math.min(t,falta-i*t),parte:`${i+1}/${k}`}],t:Math.min(t,falta-i*t)});continue}
+ if(at&&at.t+falta<=150){at.p.push({d:l.d,n:falta});at.t+=falta}else J.push(at={id,p:[{d:l.d,n:falta}],t:falta})}}
+const q=process.argv.slice(2);if(q.length){for(const id of q){const l=L.filter(x=>x.id===id);console.log(id,l[0].cod,l.map(x=>`d${x.d} ${conta(id,x.d)}/${x.n}`).join(" "))}}else{console.log("trabalhos",J.length,"provas",new Set(J.map(j=>j.id)).size);J.forEach((j,i)=>console.log(i,j.id,j.p.map(x=>`d${x.d}${x.parte?"("+x.parte+")":""}:${x.n}`).join(" ")))}

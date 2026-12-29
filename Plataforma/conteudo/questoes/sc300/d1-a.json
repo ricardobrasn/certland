@@ -1,0 +1,203 @@
+[
+{"dominio":1,"enunciado":"Uma analista precisa definir a política de nomenclatura e a política de expiração dos grupos do Microsoft 365, além de criar e excluir grupos em todo o locatário. Ela não pode redefinir senhas nem alterar usuários. Qual função interna do Microsoft Entra atende com o menor privilégio?","nCorretas":1,"alternativas":[
+["Groups Administrator (Administrador de Grupos)","Gerencia os grupos e suas configurações, como nomenclatura e expiração, sem poderes sobre senhas de usuários."],
+["User Administrator (Administrador de Usuários)","Também gerencia grupos, mas inclui criar usuários e redefinir senhas, o que o cenário proíbe."],
+["Directory Writers (Gravadores de Diretório)","É uma função destinada a aplicativos e não é indicada para uso por pessoas."],
+["License Administrator (Administrador de Licenças)","Atribui e remove licenças, mas não define políticas de nomenclatura ou expiração."]],
+"resolver":"As tarefas são todas sobre grupos, e há uma proibição explícita de mexer em usuários. Isso elimina a função mais ampla e deixa a específica de grupos.",
+"executar":["No centro de administração do Microsoft Entra, abra Entra ID > Roles & admins.","Pesquise Groups Administrator e leia as permissões em Description.","Selecione Add assignments e escolha a analista.","Entre com a conta dela e confirme que a redefinição de senha não está disponível."]},
+
+{"dominio":1,"enunciado":"Um técnico com a função Helpdesk Administrator no escopo do locatário recebe erro ao redefinir a senha de Paula. Ela não tem nenhuma função atribuída diretamente, mas é membro de um grupo criado com `isAssignableToRole` igual a `true`. Quem pode redefinir a senha dela com o menor privilégio?","nCorretas":1,"alternativas":[
+["Um usuário com a função Privileged Authentication Administrator","Credenciais de membros e proprietários de grupos atribuíveis a funções só podem ser alteradas a partir dessa função, para evitar elevação de privilégio."],
+["Um usuário com a função Password Administrator","Redefine senhas de não administradores, mas a proteção dos grupos atribuíveis a funções também o bloqueia."],
+["O proprietário do grupo atribuível a funções","Ele pode gerenciar a associação do grupo, mas não as credenciais dos membros."],
+["O próprio técnico, se receber também a função Groups Administrator","Essa função não dá poder sobre credenciais nem sobre grupos atribuíveis a funções."]],
+"resolver":"A pista é `isAssignableToRole`. O Microsoft Entra protege os membros desse tipo de grupo como se fossem administradores privilegiados.",
+"executar":["Abra Entra ID > Users > Paula > Groups e identifique o grupo.","Confira nas propriedades do grupo a opção Microsoft Entra roles can be assigned to the group.","Execute `Get-MgGroup -GroupId ID_DO_GRUPO -Property DisplayName,IsAssignableToRole | Select-Object DisplayName,IsAssignableToRole`.","Peça a redefinição a quem tem Privileged Authentication Administrator."]},
+
+{"dominio":1,"enunciado":"A equipe de suporte já usa um grupo de segurança com 30 membros. O gestor quer atribuir a função Helpdesk Administrator a esse grupo, mas ele não aparece na lista ao criar a atribuição. A licença é Microsoft Entra ID P1. O que fazer?","nCorretas":1,"alternativas":[
+["Criar outro grupo com a opção de receber funções ativada e adicionar os membros a ele","A propriedade `isAssignableToRole` só pode ser definida na criação e é imutável; o grupo antigo não pode ser convertido."],
+["Editar as propriedades do grupo atual e ativar a opção de receber funções do Microsoft Entra","A opção não pode ser alterada depois que o grupo foi criado."],
+["Converter o grupo atual em grupo do Microsoft 365 e repetir a atribuição da função","O tipo do grupo não resolve: o que falta é a propriedade definida na criação."],
+["Adquirir licenças Microsoft Entra ID P2 para os 30 membros do grupo existente","Atribuir funções a grupos exige P1; o P2 só seria necessário para usar o Privileged Identity Management."]],
+"resolver":"O grupo não aparece porque não foi criado como atribuível a funções. Como a propriedade é imutável, não há como corrigir o grupo existente.",
+"executar":["Entre com pelo menos a função Privileged Role Administrator.","Abra Entra ID > Groups > New group.","Defina Microsoft Entra roles can be assigned to the group como Yes.","Adicione os membros e atribua Helpdesk Administrator em Roles & admins."]},
+
+{"dominio":1,"enunciado":"Você está projetando grupos atribuíveis a funções (role-assignable groups) para delegar funções do Microsoft Entra. Quais afirmações são verdadeiras para esses grupos? Escolha duas.","nCorretas":2,"alternativas":[
+["A associação precisa ser do tipo atribuída, e não dinâmica","Regras dinâmicas poderiam adicionar uma conta indesejada a uma função, por isso são proibidas."],
+["Outro grupo não pode ser adicionado como membro","O aninhamento não é aceito em grupos atribuíveis a funções."],
+["Qualquer Groups Administrator pode alterar os membros","Por padrão, só Privileged Role Administrator, funções acima e os proprietários gerenciam a associação."],
+["A propriedade pode ser removida depois que as funções forem retiradas","A propriedade `isAssignableToRole` é imutável durante toda a vida do grupo."],
+["Só existem no formato de grupo de segurança, nunca do Microsoft 365","Tanto grupos de segurança quanto do Microsoft 365 podem ser criados como atribuíveis a funções."]],
+"resolver":"As restrições desse tipo de grupo existem para impedir elevação de privilégio indireta. Associação automática e aninhamento abririam esse caminho.",
+"executar":["Crie um grupo de teste em Entra ID > Groups > New group com a opção de funções ativada.","Observe que o campo Membership type fica restrito a Assigned.","Tente adicionar outro grupo como membro e veja o erro.","Exclua o grupo de teste ao final."]},
+
+{"dominio":1,"enunciado":"Rui recebeu a função User Administrator em três formas: com escopo na unidade administrativa Recife, com escopo na unidade administrativa Natal e, por meio de um grupo atribuível a funções, com escopo no diretório. Quais usuários comuns ele consegue gerenciar?","nCorretas":1,"alternativas":[
+["Os usuários comuns de todo o locatário","As atribuições se somam, e a que tem escopo de diretório já alcança todos os usuários não protegidos."],
+["Somente os usuários que estão nas duas unidades administrativas","As atribuições são cumulativas; não há interseção entre escopos."],
+["Somente os usuários de Recife e os de Natal","Esse seria o resultado sem a atribuição herdada do grupo no escopo do diretório."],
+["Nenhum, pois a atribuição direta conflita com a do grupo","Não há conflito: atribuições de função apenas concedem permissões."]],
+"resolver":"Permissões efetivas são a união de todas as atribuições, diretas e por grupo. O escopo mais amplo prevalece na prática.",
+"executar":["Abra Entra ID > Users > Rui > Assigned roles.","Verifique as colunas de escopo e se a atribuição é direta ou por grupo.","Remova a atribuição do grupo se a intenção for limitar Rui às duas unidades.","Teste a edição de um usuário de fora das unidades."]},
+
+{"dominio":1,"enunciado":"Uma auditora quer obter, por script e em uma única consulta, todas as funções do Microsoft Entra que valem para um usuário, incluindo as recebidas por meio de grupos. Qual recurso do Microsoft Graph usar?","nCorretas":1,"alternativas":[
+["`transitiveRoleAssignments`, filtrando por `principalId`","A consulta transitiva devolve as atribuições diretas e as herdadas de grupos atribuíveis a funções."],
+["`roleAssignments`, filtrando por `principalId`","Retorna só as atribuições feitas diretamente ao usuário informado."],
+["`roleDefinitions`, filtrando por `isBuiltIn`","Lista as definições das funções, e não quem as recebeu."],
+["`directoryObjects`, filtrando por `displayName`","Trata de objetos do diretório e não traz atribuições de funções."]],
+"resolver":"A exigência decisiva é incluir as funções herdadas de grupos. No Graph, isso é uma consulta transitiva.",
+"executar":["Conecte-se: `Connect-MgGraph -Scopes \"RoleManagement.Read.Directory\"`.","No Graph Explorer, consulte `https://graph.microsoft.com/beta/roleManagement/directory/transitiveRoleAssignments?$count=true&$filter=principalId eq 'ID_DO_USUARIO'`.","Inclua o cabeçalho `ConsistencyLevel: eventual`.","Compare com o resultado de `roleAssignments` para o mesmo usuário."]},
+
+{"dominio":1,"enunciado":"Uma empresa quer que uma equipe leia propriedades de grupos e altere somente a descrição deles, sem excluir grupos nem mudar membros. Nenhuma função interna é tão restrita. O administrador pretende clonar a Groups Administrator e remover permissões. Qual abordagem funciona?","nCorretas":1,"alternativas":[
+["Criar uma função personalizada do zero e escolher só as permissões necessárias","Funções internas não podem ser clonadas; a clonagem aceita apenas outra função personalizada como base."],
+["Clonar a função interna Groups Administrator e desmarcar as permissões excedentes","O portal só permite clonar permissões de funções personalizadas existentes."],
+["Editar a definição da Groups Administrator e retirar dela as ações de exclusão","As definições de funções internas são fixas e não podem ser modificadas."],
+["Criar uma função personalizada do Azure com ações `Microsoft.Authorization` sobre grupos","Funções do Azure RBAC e do Microsoft Entra são sistemas distintos, com permissões que não se misturam."]],
+"resolver":"Dois limites decidem: funções internas não são editáveis nem clonáveis. Resta compor a função personalizada a partir das permissões exatas.",
+"executar":["Confirme que o locatário tem licença Microsoft Entra ID P1 ou P2.","Abra Entra ID > Roles & admins > New custom role.","Em Baseline permissions, selecione Start from scratch.","Adicione as permissões de leitura e de atualização básica de grupos.","Atribua a função e teste com um usuário piloto."]},
+
+{"dominio":1,"enunciado":"Uma varejista tem 12 filiais e um único locatário. O técnico de cada filial deve redefinir senhas apenas dos funcionários da própria filial. Criar outros locatários está fora de questão. O que recomendar?","nCorretas":1,"alternativas":[
+["Uma unidade administrativa por filial, com a função Helpdesk Administrator atribuída naquele escopo","A unidade administrativa limita a função aos usuários que ela contém."],
+["Um grupo de segurança por filial, com cada técnico definido como proprietário do grupo da sua filial","Ser proprietário permite gerenciar o grupo, mas não redefinir a senha dos membros."],
+["Uma função personalizada por filial, com o nome da filial, atribuída no escopo do diretório","O nome não limita nada: no escopo do diretório a função alcança todos os usuários."],
+["Uma política de Acesso Condicional por filial, que libere o portal só para os técnicos locais","O Acesso Condicional controla a entrada nos aplicativos, e não quais usuários um administrador gerencia."]],
+"resolver":"O requisito é delegar a mesma função com alcance diferente por filial. Limitar o escopo administrativo é a finalidade das unidades administrativas.",
+"executar":["Abra Entra ID > Roles & admins > Admin units e selecione Add.","Adicione os usuários da filial como membros.","Em Roles and administrators da unidade, atribua Helpdesk Administrator ao técnico.","Entre como o técnico e tente redefinir a senha de um usuário de outra filial."]},
+
+{"dominio":1,"enunciado":"Um administrador adicionou o grupo Vendas-Sul a uma unidade administrativa e deu a Lia a função User Administrator nesse escopo. Lia consegue renomear o grupo, mas não consegue editar o cargo dos integrantes. Como permitir isso mantendo o escopo limitado?","nCorretas":1,"alternativas":[
+["Adicionar os usuários do grupo como membros diretos da unidade administrativa","Incluir o grupo traz só o objeto grupo para o escopo; os integrantes precisam ser membros da unidade."],
+["Tornar Lia proprietária do grupo Vendas-Sul além da função que já possui","A propriedade permite gerenciar o grupo, mas não os atributos de seus integrantes."],
+["Atribuir a Lia a função User Administrator no escopo do diretório inteiro","Resolveria a edição, mas daria poder sobre todos os usuários, contra o requisito."],
+["Converter o Vendas-Sul em grupo do Microsoft 365 e mantê-lo na unidade","O tipo do grupo não muda a regra: os integrantes continuam fora do escopo."]],
+"resolver":"Lia gerencia o grupo, mas não as pessoas dentro dele. Unidades administrativas não expandem a associação dos grupos.",
+"executar":["Abra a unidade administrativa em Entra ID > Roles & admins > Admin units.","Em Users, selecione Add member e inclua os integrantes, ou use a operação em massa por CSV.","Peça a Lia que edite o campo Job title de um integrante.","Avalie uma regra dinâmica de usuários para manter a lista atualizada."]},
+
+{"dominio":1,"enunciado":"Uma universidade com licenças Microsoft Entra ID Free criará unidades administrativas com associação atribuída manualmente. Serão 5 administradores com funções no escopo dessas unidades e 8.000 alunos como membros. Qual é o mínimo de licenças Microsoft Entra ID P1 a adquirir?","nCorretas":1,"alternativas":[
+["5","O P1 é exigido para cada administrador com função no escopo da unidade; os membros podem ficar no Free."],
+["8.005","Os membros só precisariam de P1 se a associação fosse feita por regras dinâmicas."],
+["1","Uma licença por locatário não atende: a conta é por administrador da unidade."],
+["Nenhuma","Criar a unidade é possível no Free, mas atribuir funções nesse escopo requer P1 para o administrador."]],
+"resolver":"A associação é manual, então o licenciamento recai apenas sobre quem administra. Com regras dinâmicas, a resposta mudaria.",
+"executar":["Liste os administradores com função no escopo das unidades.","Confira o licenciamento em Entra ID > Overview e em Billing > Licenses do centro de administração do Microsoft 365.","Atribua o P1 aos 5 administradores.","Reavalie a conta se decidir usar associação dinâmica."]},
+
+{"dominio":1,"enunciado":"Você precisa de unidades administrativas cuja associação se atualize sozinha a partir dos atributos dos objetos. Qual configuração é possível?","nCorretas":1,"alternativas":[
+["Uma unidade com regra para usuários e outra unidade com regra para dispositivos","Cada unidade dinâmica aceita um único tipo de objeto, que pode ser usuário ou dispositivo."],
+["Uma única unidade com uma regra que combine atributos de usuários e de dispositivos","Uma unidade dinâmica não pode conter mais de um tipo de objeto."],
+["Uma unidade com regra que inclua grupos cujo nome comece com o prefixo da região","Grupos não podem ser adicionados a unidades administrativas por regra."],
+["Uma unidade dinâmica principal que contenha outras unidades dinâmicas aninhadas","Unidades administrativas não podem ser aninhadas."]],
+"resolver":"Só há regras para usuários ou para dispositivos, e nunca misturadas. Grupos e aninhamento ficam de fora.",
+"executar":["Crie a unidade em Entra ID > Roles & admins > Admin units.","Em Properties, troque Membership type para Dynamic User ou Dynamic Device.","Selecione Add dynamic query e escreva, por exemplo, `(user.department -eq \"Letras\")`.","Salve e acompanhe a lista de membros até o processamento terminar."]},
+
+{"dominio":1,"enunciado":"As contas da diretoria devem ficar protegidas de qualquer administrador com função no escopo do locatário, inclusive de quem redefine senhas. Somente uma equipe de três pessoas poderá alterá-las. As funções atuais dos demais administradores não podem ser removidas. O que implementar?","nCorretas":1,"alternativas":[
+["Uma unidade administrativa de gerenciamento restrito, com a equipe atribuída nesse escopo","Ela bloqueia alterações por administradores do locatário e libera só quem tem função no escopo da própria unidade."],
+["Uma unidade administrativa comum, com a equipe atribuída nesse escopo","A unidade comum delega poderes, mas não retira os de quem tem escopo no locatário."],
+["Um grupo atribuível a funções com a diretoria como membro e sem nenhuma função","Limita algumas redefinições, mas administradores do locatário com privilégio suficiente ainda alteram as contas."],
+["Uma política de Acesso Condicional que exija MFA resistente a phishing da diretoria","Protege a entrada dessas pessoas, mas não impede que administradores alterem os objetos."]],
+"resolver":"A frase-chave é bloquear administradores do locatário sem tirar suas funções. Só o gerenciamento restrito inverte essa lógica.",
+"executar":["Abra Entra ID > Roles & admins > Admin units > Add.","Defina Restricted management administrative unit como Yes durante a criação.","Adicione as contas da diretoria e seus dispositivos.","Atribua as funções necessárias à equipe no escopo da unidade.","Tente alterar uma conta com um administrador do locatário e confirme a mensagem de bloqueio."]},
+
+{"dominio":1,"enunciado":"Uma unidade administrativa comum já contém 200 contas sensíveis. A segurança pede que ela passe a ser de gerenciamento restrito. O que o administrador deve fazer?","nCorretas":1,"alternativas":[
+["Criar uma nova unidade com a opção de restrição e adicionar as contas a ela","A restrição só pode ser escolhida na criação da unidade e não muda depois."],
+["Ativar a opção de restrição nas propriedades da unidade que já existe","A opção fica bloqueada depois que a unidade é criada."],
+["Adicionar a unidade atual como membro de outra que seja de gerenciamento restrito","Unidades administrativas não podem ser aninhadas."],
+["Remover todas as funções atribuídas no escopo da unidade para que ela fique restrita","Isso só retira os delegados; administradores do locatário continuam podendo alterar as contas."]],
+"resolver":"A configuração é imutável. Por isso, o caminho é recriar a unidade, e não editar a atual.",
+"executar":["Exporte os membros da unidade atual com a opção de download em massa.","Crie a nova unidade com Restricted management administrative unit em Yes.","Importe os membros por CSV.","Refaça as atribuições de função no novo escopo e exclua a unidade antiga."]},
+
+{"dominio":1,"enunciado":"Um aplicativo de RH atualiza cargos com a permissão de aplicativo `User.ReadWrite.All` do Microsoft Graph. Depois que os gerentes foram movidos para uma unidade administrativa de gerenciamento restrito, as atualizações dessas contas passaram a falhar. Como corrigir com o menor privilégio?","nCorretas":1,"alternativas":[
+["Atribuir uma função do Microsoft Entra ao aplicativo no escopo dessa unidade administrativa","Permissões do Graph, sozinhas, não dão acesso a objetos restritos; é preciso uma função no escopo da unidade."],
+["Conceder também a permissão `Directory.ReadWrite.All` e renovar o consentimento de administrador","Mais permissões do Graph não ultrapassam o bloqueio da unidade restrita."],
+["Atribuir a função Global Administrator ao aplicativo no escopo do diretório inteiro","Nem a função mais alta, no escopo do locatário, altera objetos restritos, e o privilégio seria excessivo."],
+["Tornar o aplicativo proprietário dos objetos de usuário dos gerentes na unidade","Usuários não têm proprietário no diretório, e isso não removeria a restrição."]],
+"resolver":"O que mudou foi a entrada das contas na unidade restrita. O bloqueio vale também para aplicativos e só cede a funções atribuídas naquele escopo.",
+"executar":["Abra a unidade restrita e selecione Roles and administrators.","Escolha User Administrator e adicione a entidade de serviço do aplicativo.","Confirme o escopo da atribuição.","Execute de novo a atualização e verifique os logs de auditoria."]},
+
+{"dominio":1,"enunciado":"Uma empresa vai adicionar `litware.com.br` ao locatário e provar a posse do domínio sem alterar o recebimento de e-mails. Qual é a combinação correta de registro no DNS público e função de menor privilégio?","nCorretas":1,"alternativas":[
+["Registro TXT de verificação e função Domain Name Administrator","O TXT serve só para provar a posse, e essa função é a mínima para gerenciar domínios."],
+["Registro CNAME `autodiscover` e função Exchange Administrator","O autodiscover configura clientes de e-mail e não prova a posse do domínio ao Microsoft Entra."],
+["Registro A na raiz do domínio e função Global Reader","Um registro A não é usado na verificação, e essa função só lê informações."],
+["Registro SRV `_ldap` e função Hybrid Identity Administrator","Esse registro localiza controladores de domínio internos e não participa da verificação."]],
+"resolver":"A verificação aceita TXT ou MX com o valor informado pelo portal. O TXT não interfere no fluxo de mensagens.",
+"executar":["Abra Entra ID > Domain names > Add custom domain.","Copie o valor do registro TXT exibido.","Crie o registro no provedor de DNS com TTL de 3600 segundos.","Confirme com `Resolve-DnsName -Name litware.com.br -Type TXT` e selecione Verify."]},
+
+{"dominio":1,"enunciado":"Após verificar `fabrikam.com`, o administrador o definiu como domínio primário. No dia seguinte, os 300 usuários existentes ainda entravam com `@fabrikam.onmicrosoft.com`. Qual é a explicação e a ação correta?","nCorretas":1,"alternativas":[
+["O domínio primário só é sugerido a novos usuários; é preciso alterar o UPN das contas existentes","Trocar o domínio primário não renomeia ninguém, então a mudança deve ser feita conta a conta ou por script."],
+["A troca do domínio primário leva até 72 horas; basta aguardar a atualização de todas as contas","Não há renomeação automática, por mais tempo que se espere."],
+["O domínio inicial tem prioridade; é preciso excluí-lo para que os nomes sejam trocados","O domínio inicial `onmicrosoft.com` não pode ser excluído."],
+["O domínio precisa ser federado antes de ser primário; basta convertê-lo com o AD FS","Ocorre o contrário: um domínio federado não pode ser escolhido como primário."]],
+"resolver":"Domínio primário é apenas o padrão para contas novas. As contas já criadas mantêm o nome até alguém alterá-lo.",
+"executar":["Exporte os usuários: `Get-MgUser -All -Property Id,UserPrincipalName`.","Avise os usuários sobre o novo nome de entrada.","Altere cada conta: `Update-MgUser -UserId ID_DO_USUARIO -UserPrincipalName NOVO_UPN`.","Teste a entrada com uma conta piloto antes de aplicar a todas."]},
+
+{"dominio":1,"enunciado":"O domínio raiz `contoso.com` é federado. A empresa quer que o subdomínio `lab.contoso.com` use autenticação gerenciada, sem mudar a raiz. O que é necessário?","nCorretas":1,"alternativas":[
+["Promover o subdomínio a domínio raiz pelo Microsoft Graph e depois definir sua autenticação","Subdomínios herdam o tipo da raiz; só depois de promovidos aceitam configuração própria."],
+["Adicionar o subdomínio pelo portal e escolher a autenticação gerenciada durante a verificação","O portal não permite essa escolha e falha quando a raiz é federada e o subdomínio é gerenciado."],
+["Converter o domínio raiz para gerenciado e manter somente os demais subdomínios federados","Isso mudaria a raiz, o que o cenário proíbe."],
+["Criar outra floresta do Active Directory chamada `lab.contoso.com` e sincronizá-la","A floresta não altera o tipo de autenticação herdado pelo domínio no locatário."]],
+"resolver":"A herança do tipo de autenticação é o obstáculo. Promover o subdomínio quebra essa herança sem tocar na raiz.",
+"executar":["Adicione o subdomínio com `New-MgDomain` informando `Id` e `AuthenticationType`.","Promova-o com `POST https://graph.microsoft.com/v1.0/domains/lab.contoso.com/promote`.","Altere o tipo: `Update-MgDomain -DomainId lab.contoso.com -AuthenticationType \"Managed\"`.","Confira com `Get-MgDomain -DomainId lab.contoso.com`."]},
+
+{"dominio":1,"enunciado":"Uma empresa vendeu uma marca e precisa remover o domínio personalizado do locatário. A exclusão falha porque há cerca de 400 usuários e alguns aplicativos com referências a ele, nenhuma delas gerenciada pelo Exchange. Qual opção exige menos trabalho?","nCorretas":1,"alternativas":[
+["Usar ForceDelete, que troca as referências pelo domínio inicial `onmicrosoft.com`","A operação renomeia usuários, grupos e URIs de aplicativos; no portal, exige menos de 1.000 referências."],
+["Remover o registro TXT do DNS e aguardar que o domínio seja excluído sozinho","Depois de verificado, o domínio permanece no locatário mesmo sem o registro."],
+["Excluir os 400 usuários, remover o domínio e restaurar as contas em seguida","É trabalhoso e arriscado, e os aplicativos continuariam com referências."],
+["Definir outro domínio como primário, o que libera a exclusão do antigo","A troca do primário não remove as referências que impedem a exclusão."]],
+"resolver":"O bloqueio vem das referências ao domínio. Como são menos de 1.000 e nenhuma é do Exchange, a exclusão forçada resolve tudo de uma vez.",
+"executar":["Planeje a comunicação: contas afetadas podem ser desativadas e terão novo UPN.","Abra Entra ID > Domain names e selecione o domínio.","Escolha Delete e confirme a opção de exclusão forçada.","Reative as contas e valide os aplicativos renomeados."]},
+
+{"dominio":1,"enunciado":"Ao tentar adicionar `tailspin.com`, o administrador descobre que o domínio já está em um diretório não gerenciado, criado quando funcionários se inscreveram por conta própria em um serviço de análise. A empresa já tem um locatário gerenciado e quer trazer o domínio para ele, com os usuários ainda acessando o serviço. O que fazer?","nCorretas":1,"alternativas":[
+["Uma tomada de controle externa, validando o domínio por DNS a partir do locatário gerenciado","Ela move o domínio para o locatário existente e mapeia os usuários aos recursos nos serviços compatíveis."],
+["Uma tomada de controle interna, tornando-se administrador global do diretório não gerenciado","Nesse caso o domínio e os usuários continuam no diretório não gerenciado."],
+["Uma federação direta por SAML entre o locatário gerenciado e o diretório não gerenciado","A federação não transfere o domínio, e entre locatários do Microsoft Entra ela não é indicada."],
+["Uma sincronização entre locatários com origem no diretório que não é gerenciado","Isso criaria usuários B2B, mas o domínio continuaria preso ao outro diretório."]],
+"resolver":"O destino é um locatário gerenciado que já existe. Trazer o domínio para ele é o que distingue a tomada externa da interna.",
+"executar":["Confirme que o serviço usado aceita tomada de controle externa.","Adicione o domínio ao locatário gerenciado e copie o TXT.","Publique o registro no DNS.","Conclua a verificação por PowerShell ou Graph com a opção de tomada forçada, conforme a documentação.","Valide o acesso de um usuário ao serviço."]},
+
+{"dominio":1,"enunciado":"Uma multinacional já personalizou a página de entrada padrão em inglês. Agora quer que usuários com o navegador em português vejam textos e logotipo próprios, sem afetar os demais. O que configurar?","nCorretas":1,"alternativas":[
+["Uma personalização por idioma do navegador na identidade visual da empresa","Ela sobrepõe a experiência padrão apenas para o idioma escolhido."],
+["Um segundo locatário só para os usuários do Brasil, com identidade visual própria","Separar o locatário é desproporcional e complicaria acessos e licenças."],
+["Um termo de uso em português vinculado a uma política de Acesso Condicional","Termos de uso exibem um documento de aceite e não mudam logotipo nem textos da página."],
+["Uma alteração do país do locatário para Brasil nas propriedades do diretório","O país é definido na criação do locatário e não controla o idioma da página."]],
+"resolver":"A condição é o idioma do navegador. A identidade visual do Microsoft Entra tem exatamente essa camada sobre a experiência padrão.",
+"executar":["Entre com a função Organizational Branding Administrator.","Abra Entra ID > Custom Branding.","Selecione Add browser language e escolha Portuguese (Brazil).","Preencha textos e imagens e abra a página de entrada com o navegador em português."]},
+
+{"dominio":1,"enunciado":"Um locatário criado em 2026 tem licenças Microsoft Entra ID P1. O marketing pede logotipo e imagem de fundo na página de entrada. A segurança exige que a pessoa responsável só possa alterar essa identidade visual. O que atribuir?","nCorretas":1,"alternativas":[
+["A função Organizational Branding Administrator","É a função mínima para gerenciar a identidade visual, e o P1 já habilita o recurso."],
+["A função Global Administrator por tempo limitado","Mesmo temporária, concede muito mais do que a edição da página."],
+["A função Application Administrator","Gerencia aplicativos e não a identidade visual da página de entrada."],
+["A função User Administrator, com escopo em uma unidade administrativa","Gerencia usuários e grupos; a página de entrada é uma configuração do locatário."]],
+"resolver":"O recurso já está licenciado, então a questão é só de privilégio mínimo. Existe uma função dedicada à identidade visual.",
+"executar":["Abra Entra ID > Roles & admins e procure Organizational Branding Administrator.","Atribua a função à pessoa do marketing.","Peça que ela envie a imagem de fundo (até 300 KB) e o logotipo em Custom Branding.","Verifique a página de entrada em uma janela privativa."]},
+
+{"dominio":1,"enunciado":"Convidados que aceitam convites veem a mensagem de que a organização não forneceu links para seus termos. Além disso, a opção que permite a usuários externos saírem sozinhos da organização aparece indisponível. Qual ação resolve os dois problemas?","nCorretas":1,"alternativas":[
+["Preencher o contato e a declaração de privacidade nas propriedades do locatário","Essas informações aparecem ao convidado e são pré-requisito para a configuração de saída de usuários externos."],
+["Criar uma política de termos de uso e exigi-la dos convidados no Acesso Condicional","O aceite apareceria à parte, mas o aviso e a opção de saída continuariam iguais."],
+["Alterar o acesso dos convidados para o mesmo nível de permissão dos membros","O nível de acesso ao diretório não tem relação com as informações de privacidade."],
+["Ativar o resgate automático de convites nas configurações de acesso entre locatários","Só suprime o consentimento com locatários específicos e não habilita a opção de saída."]],
+"resolver":"Os dois sintomas têm a mesma causa: faltam as informações de privacidade do locatário.",
+"executar":["Abra Entra ID > Overview > Properties.","Preencha Global privacy contact e Privacy statement URL e salve.","Vá a External Identities > External collaboration settings.","Defina External user leave settings conforme a política da empresa."]},
+
+{"dominio":1,"enunciado":"O diretor de TI ativou a restrição de acesso ao centro de administração do Microsoft Entra para não administradores e afirma que assim ninguém mais lê os dados do diretório. Como você deve avaliar essa afirmação?","nCorretas":1,"alternativas":[
+["Incorreta: a opção só dificulta a navegação casual, e os dados seguem acessíveis por PowerShell e pelo Microsoft Graph","A documentação deixa claro que a opção não é uma medida de segurança, pois não retira permissões de leitura."],
+["Correta: a opção remove dos membros a permissão de leitura do diretório em todas as interfaces","Ela não altera as permissões padrão dos usuários membros."],
+["Correta, desde que os usuários também percam o direito de registrar aplicativos no locatário","Registrar aplicativos é outra configuração e não interfere na leitura do diretório."],
+["Incorreta: a opção só vale para convidados, e os membros continuam entrando no centro de administração","A opção atinge não administradores em geral, incluindo membros."]],
+"resolver":"Bloquear páginas do portal é diferente de retirar permissões. As demais interfaces continuam respondendo às mesmas consultas.",
+"executar":["Abra Entra ID > Users > User settings.","Localize a opção Restrict access to Microsoft Entra admin center.","Entre com um usuário comum e veja a página bloqueada.","Com a mesma conta, tente `Get-MgUser -Top 5` e compare o resultado."]},
+
+{"dominio":1,"enunciado":"Só os membros do grupo Aprovados-M365 devem poder criar grupos do Microsoft 365. Todos os demais usuários comuns devem ser impedidos em Teams, Outlook e SharePoint. Quais valores definir nas configurações `Group.Unified`? Escolha duas.","nCorretas":2,"alternativas":[
+["`EnableGroupCreation` como `false`","Desativa a criação de grupos do Microsoft 365 para os usuários em geral."],
+["`GroupCreationAllowedGroupId` com o ID do grupo Aprovados-M365","Indica o grupo que continua autorizado quando a criação geral está desativada."],
+["`AllowToAddGuests` como `false`","Impede a adição de convidados aos grupos, sem afetar quem cria grupos."],
+["`UsageGuidelinesUrl` com o endereço da política interna","Só exibe um link com orientações de uso."],
+["`AllowGuestsToBeGroupOwner` como `true`","Permite que convidados sejam proprietários, o que não tem relação com a criação."]],
+"resolver":"É uma regra geral de bloqueio com uma exceção. Uma configuração desativa para todos, e a outra aponta o grupo autorizado.",
+"executar":["Conecte-se: `Connect-MgGraph -Scopes \"Directory.ReadWrite.All\",\"Group.Read.All\"`.","Localize o modelo com `Get-MgBetaDirectorySettingTemplate`.","Crie ou atualize o objeto de configurações com os dois valores.","Confira com `(Get-MgBetaDirectorySetting).Values`.","Teste com um usuário fora do grupo, no Teams."]},
+
+{"dominio":1,"enunciado":"A empresa definiu expiração de 180 dias para todos os grupos do Microsoft 365. O dono de uma equipe usada diariamente no Teams está preocupado em perder o grupo por esquecer a renovação. O que vai acontecer?","nCorretas":1,"alternativas":[
+["O grupo será renovado automaticamente por causa da atividade dos usuários","Uso em Teams, Outlook, SharePoint e outros serviços renova o grupo quando a expiração se aproxima."],
+["O grupo será excluído no 180º dia, a menos que o dono confirme por e-mail","O aviso por e-mail só ocorre quando não houve renovação automática por atividade."],
+["O grupo ficará somente leitura até que um administrador faça a renovação","A política de expiração não coloca grupos em modo somente leitura."],
+["O grupo será convertido em grupo de segurança para preservar os acessos","Não existe essa conversão; grupos não renovados são excluídos."]],
+"resolver":"O grupo é usado todos os dias. A renovação por atividade cobre esse caso, e o aviso ao dono fica para grupos parados.",
+"executar":["Abra Entra ID > Groups > Expiration.","Confira a duração em dias e a quem a política se aplica.","Informe um contato para grupos sem proprietário.","Lembre que um grupo excluído pode ser restaurado em até 30 dias em Deleted groups."]}
+]

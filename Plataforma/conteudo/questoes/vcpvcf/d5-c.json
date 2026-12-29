@@ -1,0 +1,760 @@
+[
+  {
+    "dominio": 5,
+    "enunciado": "Em uma fleet nova, o administrador tem um arquivo de licença VCF importado no VCF Operations. A que objeto ele atribui a licença para que os hosts ESX e o NSX também fiquem licenciados?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ao vCenter",
+        "Certa: na versão 9, a licença é atribuída ao vCenter, e os componentes conectados a ele são licenciados automaticamente."
+      ],
+      [
+        "A cada host ESX",
+        "Errada: a atribuição por host era do modelo de chaves; na versão 9, os hosts herdam a licença."
+      ],
+      [
+        "Ao SDDC Manager",
+        "Errada: ele não recebe licenças no modelo da versão 9."
+      ],
+      [
+        "Ao NSX Manager",
+        "Errada: o NSX fica licenciado pela ligação com o vCenter."
+      ]
+    ],
+    "resolver": "O VCF 9 trocou as chaves por arquivo de licença, e a unidade de atribuição passou a ser o vCenter.",
+    "executar": [
+      "No VCF Operations, abra `License Management > Licenses`",
+      "Selecione a aba `Version 9+`",
+      "Escolha a licença primária e atribua-a ao vCenter desejado"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma base militar roda o VCF 9.0 sem conexão com a internet. Como o administrador deve manter as licenças válidas ao longo do tempo?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Trocar o arquivo de uso pelo de licença ao menos a cada 180 dias",
+        "Certa: no modo desconectado, o arquivo de uso é enviado e o de licença é importado manualmente, no máximo a cada 180 dias."
+      ],
+      [
+        "Digitar novas chaves de 25 caracteres nos hosts a cada renovação",
+        "Errada: componentes da versão 9 não usam chaves de licença."
+      ],
+      [
+        "Reinstalar o VCF Operations a cada 90 dias para renovar a avaliação",
+        "Errada: isso não licencia o ambiente e contraria a finalidade da avaliação."
+      ],
+      [
+        "Gerar um código de ativação e digitá-lo no vCenter uma vez por ano",
+        "Errada: o código de ativação é do modo conectado e é usado no VCF Operations."
+      ]
+    ],
+    "resolver": "Sem internet, o registro é em modo desconectado, com troca manual de arquivos dentro de seis meses.",
+    "executar": [
+      "Em `License Management > Registration`, clique em `Generate Usage File`",
+      "Leve o arquivo a um computador conectado e envie-o no VCF Business Services console",
+      "Baixe o novo arquivo de licença",
+      "No VCF Operations, clique em `Import License File`"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um ambiente VCF tem 2 hosts ESX, cada um com 2 CPUs de 8 núcleos. Quantos núcleos de licença VCF são consumidos?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "64",
+        "Certa: cada CPU conta no mínimo 16 núcleos, e são 4 CPUs: 4 x 16 = 64."
+      ],
+      [
+        "16",
+        "Errada: esse valor contaria uma única CPU do ambiente."
+      ],
+      [
+        "32",
+        "Errada: é a soma dos núcleos físicos e ignora o mínimo por CPU."
+      ],
+      [
+        "128",
+        "Errada: seria preciso que cada CPU contasse 32 núcleos."
+      ]
+    ],
+    "resolver": "Aplique o mínimo de 16 núcleos por CPU antes de somar: quatro CPUs de 8 núcleos contam como quatro de 16.",
+    "executar": [
+      "Conte as CPUs físicas de cada host",
+      "Substitua valores menores que 16 por 16",
+      "Multiplique e compare com a capacidade em `License Management > Licenses`"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um vCenter 9.0 licenciado já consome toda a capacidade da licença atribuída. Um host ESX 9.0 instalado há 20 dias é acrescentado a ele. O que acontece?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O host entra em modo de avaliação",
+        "Certa: ele é aceito e precisa ser licenciado antes do fim dos 90 dias contados da instalação."
+      ],
+      [
+        "O host é recusado até a compra de mais capacidade",
+        "Errada: o host ainda está no período de avaliação e por isso pode entrar."
+      ],
+      [
+        "Todos os hosts do vCenter são desconectados",
+        "Errada: só o host sem licença seria desconectado, e só após o fim da avaliação."
+      ],
+      [
+        "O host toma a capacidade do host mais antigo",
+        "Errada: a licença não é retirada de um host para atender a outro."
+      ]
+    ],
+    "resolver": "A avaliação conta desde a instalação do ESX. Restam 70 dias para ampliar a capacidade.",
+    "executar": [
+      "Compare capacidade e uso em `License Management > Licenses`",
+      "Aumente a capacidade alocada no VCF Business Services console",
+      "Clique em `Update Licenses` no VCF Operations e confirme o host licenciado"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A empresa comprou capacidade extra de vSAN em TiB, mas a atribuição dessa licença a um vCenter recém-integrado não é possível. Qual condição provavelmente falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma licença primária atribuída ao vCenter",
+        "Certa: licenças adicionais só podem ser atribuídas depois da licença primária de VCF ou vSphere Foundation."
+      ],
+      [
+        "Uma licença própria para o witness do vSAN",
+        "Errada: o witness não exige licença nem assinatura separada."
+      ],
+      [
+        "Um cluster vSAN ESA já criado",
+        "Errada: a licença de vSAN não é exclusiva da arquitetura ESA."
+      ],
+      [
+        "Uma segunda instância do VCF Operations",
+        "Errada: um só VCF Operations administra licenças primárias e adicionais."
+      ]
+    ],
+    "resolver": "Add-on vem sempre depois da primária. O vCenter recém-integrado ainda está sem ela.",
+    "executar": [
+      "Atribua a licença primária ao vCenter em `License Management > Licenses`",
+      "Depois atribua a licença de vSAN em TiB",
+      "Confira o consumo dos clusters vSAN"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A segurança quer que os certificados dos componentes de gestão da fleet, como VCF Automation e VCF Operations, sejam assinados por uma CA configurada na console. Qual CA pode ser configurada para esses componentes?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Microsoft Certificate Authority",
+        "Certa: os componentes de gestão aceitam somente a CA da Microsoft como CA configurada."
+      ],
+      [
+        "OpenSSL no SDDC Manager",
+        "Errada: essa opção vale só para componentes de instância, como vCenter e NSX."
+      ],
+      [
+        "VMCA do vCenter do workload domain",
+        "Errada: a VMCA não é oferecida como CA configurável para componentes de gestão."
+      ],
+      [
+        "Qualquer CA pública com suporte a ACME",
+        "Errada: a configuração de CA no VCF 9.0 oferece Microsoft CA e OpenSSL."
+      ]
+    ],
+    "resolver": "Separe os escopos: componentes de gestão usam Microsoft CA; componentes de instância usam Microsoft CA ou OpenSSL.",
+    "executar": [
+      "Prepare o modelo de certificado na CA da Microsoft",
+      "Abra `Fleet Management > Certificates > VCF Management`",
+      "Clique em `Configure CA` e informe a URL terminada em `certsrv`",
+      "Use uma conta de serviço com privilégio mínimo"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "O time ativou a renovação automática de certificados TLS em uma VCF Instance. Quanto tempo antes do vencimento a renovação ocorre?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "60 dias",
+        "Certa: a renovação automática acontece 60 dias antes do vencimento."
+      ],
+      [
+        "7 dias",
+        "Errada: a margem documentada é maior."
+      ],
+      [
+        "30 dias",
+        "Errada: 30 dias é o intervalo padrão de rotação de várias contas de serviço, não de certificados."
+      ],
+      [
+        "90 dias",
+        "Errada: 90 dias é o prazo de avaliação de licença e de expiração de várias senhas."
+      ]
+    ],
+    "resolver": "Não misture os prazos: renovação de certificado em 60 dias; rotação de conta de serviço em 30; avaliação em 90.",
+    "executar": [
+      "Abra `Fleet Management > Certificates > VCF Instances`",
+      "Escolha a instância ou o domínio",
+      "Ligue `Activate Auto-renewal` e confirme",
+      "Repita em `VCF Management`, pois a configuração é separada"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A política da empresa proíbe cadastrar a CA corporativa no VCF Operations, mas exige que o certificado do NSX Manager seja assinado por ela. Qual sequência atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Gerar o CSR, enviá-lo à CA, importar o certificado em PEM e substituir",
+        "Certa: esse é o fluxo para CA externa, sem configurar a CA na console."
+      ],
+      [
+        "Ativar a renovação automática e aguardar a troca",
+        "Errada: a renovação mantém o emissor atual e não usa uma CA que não foi configurada."
+      ],
+      [
+        "Gerar o CSR e escolher `Replace With Configured CA Certificate`",
+        "Errada: essa ação exige uma CA configurada, o que a política proíbe."
+      ],
+      [
+        "Exportar a chave privada da CA e copiá-la para o SDDC Manager",
+        "Errada: isso exporia a CA inteira e não é um procedimento suportado."
+      ]
+    ],
+    "resolver": "Sem CA configurada, sobra o caminho manual: CSR, assinatura externa, importação e substituição.",
+    "executar": [
+      "Em `Fleet Management > Certificates`, selecione o componente e clique em `Generate CSR`",
+      "Baixe o CSR e peça a assinatura à CA",
+      "Use `Import Certificate` com certificado e cadeia em PEM",
+      "Clique em `Replace With Imported Certificate`"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um operador trocou a senha de root do vCenter direto no appliance. Agora o VCF acusa falha de credencial nessa conta. Qual ação no VCF Operations corrige a situação?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Remediate Password",
+        "Certa: a remediação grava no VCF a senha que já foi mudada no componente."
+      ],
+      [
+        "Update Password",
+        "Errada: a atualização muda a senha nos dois lados e parte de uma credencial armazenada válida."
+      ],
+      [
+        "Sync Inventory",
+        "Errada: essa ação reconcilia inventário de clusters e hosts, não credenciais."
+      ],
+      [
+        "Reset SSO",
+        "Errada: essa ação apaga a configuração de login único e não corrige a conta root."
+      ]
+    ],
+    "resolver": "A senha mudou só no servidor. Falta informar o lado cliente, e é isso que a remediação faz.",
+    "executar": [
+      "Abra `Fleet Management > Passwords > VCF Instances`",
+      "Selecione o domínio e a conta root do vCenter",
+      "Clique em `Remediate Password`",
+      "Informe a senha que foi definida no appliance"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma auditoria pede que as senhas do NSX sejam trocadas periodicamente por valores aleatórios, sem intervenção. No VCF 9.0, onde isso é agendado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Na rotação de senhas do SDDC Manager",
+        "Certa: a rotação com senha gerada automaticamente é feita e agendada pelo SDDC Manager."
+      ],
+      [
+        "Na ação de atualização do VCF Operations",
+        "Errada: ela troca uma senha por vez, com valor digitado pelo administrador."
+      ],
+      [
+        "Na política de senha do vCenter Single Sign-On",
+        "Errada: essa política define regras para contas do SSO, não troca senhas do NSX."
+      ],
+      [
+        "No provedor de identidade ligado ao VCF Identity Broker",
+        "Errada: o provedor cuida de contas corporativas, não das contas locais do NSX."
+      ]
+    ],
+    "resolver": "No 9.0, `Update` e `Remediate` ficam no VCF Operations; `Rotate` fica no SDDC Manager.",
+    "executar": [
+      "Entre em `https://FQDN_DO_SDDC_MANAGER` como administrador",
+      "Abra `Security > Password management`",
+      "Selecione as contas do NSX",
+      "Defina um dos intervalos de rotação oferecidos"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma analista deve apenas trocar senhas de componentes pelo VCF Operations. O administrador cria para ela uma função personalizada com o mínimo necessário. Quais duas permissões a função precisa ter? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "`Fleet Management : Passwords : Manage`",
+        "Certa: a permissão de administrar senhas é exigida para atualizar ou remediar contas."
+      ],
+      [
+        "`Fleet Management : Passwords : View`",
+        "Certa: a permissão de visualização também é exigida pelo procedimento."
+      ],
+      [
+        "`Manage Licenses`",
+        "Errada: ela permite atribuir licenças a vCenters, sem relação com senhas."
+      ],
+      [
+        "`vCenter Linking : Manage`",
+        "Errada: ela permite criar e alterar grupos de vCenters vinculados."
+      ],
+      [
+        "Função Administrator com escopo em todos os objetos",
+        "Errada: funcionaria, mas concede muito além do mínimo pedido."
+      ]
+    ],
+    "resolver": "O pedido é de privilégio mínimo: só as duas permissões de senhas dentro de Fleet Management.",
+    "executar": [
+      "No VCF Operations, abra `Administration > Control Panel > Access Control`",
+      "Na aba `Roles`, crie a função com as duas permissões de senhas",
+      "Associe a função e o escopo ao grupo da analista",
+      "Teste a troca de uma senha em `Fleet Management > Passwords`"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "As senhas foram geradas automaticamente na implantação e o administrador precisa consultar a senha atual de uma conta do NSX de um workload domain. Quais duas formas são válidas? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Executar `lookup_passwords` por SSH no SDDC Manager",
+        "Certa: o comando lista as credenciais administradas daquela instância, após autenticação com função ADMIN."
+      ],
+      [
+        "Chamar `GET /v1/credentials` na API do SDDC Manager",
+        "Certa: a API devolve as mesmas informações."
+      ],
+      [
+        "Abrir o arquivo `/etc/shadow` do NSX Manager",
+        "Errada: o arquivo guarda hashes, dos quais não se obtém a senha."
+      ],
+      [
+        "Exportar o arquivo de uso em License Management",
+        "Errada: esse arquivo contém consumo de licenças, não credenciais."
+      ],
+      [
+        "Consultar os eventos do host ESX no vSphere Client",
+        "Errada: eventos não registram senhas."
+      ]
+    ],
+    "resolver": "As credenciais administradas ficam no cofre do SDDC Manager, acessível por comando ou API.",
+    "executar": [
+      "Conecte por SSH ao SDDC Manager com o usuário `vcf`",
+      "Digite `lookup_passwords` e escolha o tipo de entidade",
+      "Informe uma conta com função ADMIN",
+      "Não salve a saída em local sem criptografia"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa já tem o management domain do VCF 9.0 e um vCenter 8.0 U3 avulso com cargas em produção. Ela quer trazê-lo para a instância sem recriar as VMs. Qual ferramenta usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "VCF Operations, com `Import a vCenter`",
+        "Certa: a importação transforma o vCenter existente em workload domain da instância."
+      ],
+      [
+        "VCF Installer, com a opção de convergência",
+        "Errada: a convergência pelo instalador cria o management domain, que já existe."
+      ],
+      [
+        "VCF Operations HCX, com migração em massa para um domínio vazio",
+        "Errada: funcionaria, mas exige outro ambiente e migração, sem trazer o próprio vCenter."
+      ],
+      [
+        "VCF Download Tool, com o comando de envio de binários",
+        "Errada: a ferramenta trata de binários e não altera o inventário."
+      ]
+    ],
+    "resolver": "Lembre a divisão: convergir com o VCF Installer forma o management domain; importar com o VCF Operations forma workload domains.",
+    "executar": [
+      "Em `Inventory > Detailed View`, escolha a VCF Instance",
+      "Clique em `Add Workload Domain > Import a vCenter`",
+      "Informe o vCenter e confirme as impressões digitais dos certificados",
+      "Rode as verificações prévias e corrija as falhas"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um vCenter com quatro clusters será importado como workload domain. O gerente quer trazer agora só dois clusters e deixar os outros para depois. O que responder?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Não é possível: todos os clusters do vCenter são importados juntos",
+        "Certa: a importação parcial de clusters não é suportada."
+      ],
+      [
+        "É possível, marcando os clusters na etapa de seleção",
+        "Errada: o assistente não oferece seleção de clusters."
+      ],
+      [
+        "É possível, se os clusters tiverem network pools distintos",
+        "Errada: network pools não mudam o escopo da importação."
+      ],
+      [
+        "Não é possível: cada importação aceita um vCenter com um só cluster",
+        "Errada: vCenters com vários clusters são aceitos."
+      ]
+    ],
+    "resolver": "A unidade da importação é o vCenter inteiro. Para deixar clusters de fora, eles teriam de estar em outro vCenter.",
+    "executar": [
+      "Liste os clusters do vCenter e valide cada um contra a tabela de configurações suportadas",
+      "Corrija clusters com DRS manual ou com baselines",
+      "Mova para outro vCenter o que não deve entrar"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Quais duas características de um ambiente vSphere impedem a importação do vCenter como workload domain até serem corrigidas? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Clusters com DRS em modo manual",
+        "Certa: a importação exige DRS totalmente automatizado."
+      ],
+      [
+        "vCenter em Enhanced Linked Mode",
+        "Certa: vCenters com ELM não são suportados e o vínculo tem de ser desfeito."
+      ],
+      [
+        "Distributed switches com LACP ativado",
+        "Errada: VDS com LACP consta como configuração suportada na importação."
+      ],
+      [
+        "Ausência de NSX Manager no ambiente",
+        "Errada: sem NSX, um novo é implantado ou um existente é associado durante a importação."
+      ],
+      [
+        "VM do vCenter hospedada no cluster padrão do management domain",
+        "Errada: esse local é suportado para a VM do vCenter."
+      ]
+    ],
+    "resolver": "Compare com a tabela de suporte: DRS manual e ELM estão na coluna de não suportados.",
+    "executar": [
+      "Em cada cluster, abra `Configure > vSphere DRS` e selecione o modo totalmente automatizado",
+      "Verifique se há outros vCenters ligados por ELM e desfaça o vínculo",
+      "Confirme SSH ativo no vCenter e hosts com FQDN",
+      "Repita as verificações prévias"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um vCenter sem NSX foi importado como workload domain, e um NSX Manager novo foi implantado no processo. A equipe teme que VMs antigas percam comunicação. O que ocorre com o Distributed Firewall?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ele é ativado nos port groups distribuídos, com regras padrão que permitem o tráfego",
+        "Certa: a importação ativa o NSX nos DVPGs, e as regras padrão liberam o tráfego de camadas 2 e 3."
+      ],
+      [
+        "Ele é ativado com uma regra final que nega tudo o que não foi liberado antes",
+        "Errada: as regras padrão permitem o tráfego, não o bloqueiam."
+      ],
+      [
+        "Ele permanece inativo até que as VMs sejam movidas para segmentos overlay",
+        "Errada: a ativação vale para os port groups distribuídos já existentes."
+      ],
+      [
+        "Ele é ativado só para VMs com VMware Tools atualizado",
+        "Errada: a ativação ocorre nos port groups e não depende do VMware Tools."
+      ]
+    ],
+    "resolver": "O firewall entra em cena, mas aberto por padrão. A equipe pode depois criar regras ou desativar o NSX nos DVPGs.",
+    "executar": [
+      "No NSX Manager do domínio, abra `Security > Distributed Firewall`",
+      "Confira as regras padrão de camada 2 e camada 3",
+      "Crie regras específicas antes de restringir a padrão",
+      "Se necessário, desative o NSX nos DVPGs"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A fleet está na versão 9.0.0 e será levada à 9.0.2. Qual componente deve ser atualizado primeiro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "VCF Operations fleet management",
+        "Certa: os componentes de fleet vêm antes, começando por esse appliance e seguindo para o VCF Operations."
+      ],
+      [
+        "SDDC Manager do management domain",
+        "Errada: ele é o primeiro entre os componentes de núcleo, mas estes vêm depois dos de gestão."
+      ],
+      [
+        "vCenter do management domain",
+        "Errada: ele vem depois do SDDC Manager e do NSX."
+      ],
+      [
+        "Hosts ESX dos workload domains",
+        "Errada: os hosts ficam no fim da sequência, e os workload domains depois do management domain."
+      ]
+    ],
+    "resolver": "Primeiro a camada de fleet (fleet management e VCF Operations), depois o núcleo de cada instância.",
+    "executar": [
+      "Baixe os binários em `Fleet Management > Lifecycle > Binary Management`",
+      "Atualize o appliance de fleet management",
+      "Atualize o VCF Operations e os demais componentes de gestão",
+      "Siga para o SDDC Manager de cada instância"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Ao aplicar uma versão de manutenção do VCF 9.0 aos componentes de núcleo do management domain, qual ordem deve ser seguida?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "SDDC Manager, NSX, vCenter, ESX e vSAN",
+        "Certa: essa é a ordem documentada, repetida depois em cada workload domain."
+      ],
+      [
+        "ESX, vSAN, vCenter, NSX e SDDC Manager",
+        "Errada: a sequência está invertida; o host vem perto do fim."
+      ],
+      [
+        "vCenter, SDDC Manager, ESX, NSX e vSAN",
+        "Errada: o SDDC Manager deve ser o primeiro, e o NSX vem antes do vCenter."
+      ],
+      [
+        "NSX, SDDC Manager, vCenter, vSAN e ESX",
+        "Errada: o SDDC Manager precede o NSX, e o vSAN vem depois do ESX."
+      ]
+    ],
+    "resolver": "Quem coordena vai primeiro (SDDC Manager); depois rede, vCenter, hosts e, por último, vSAN.",
+    "executar": [
+      "No VCF Operations, abra `Fleet Management > Lifecycle`, escolha a VCF Instance e depois o domínio",
+      "Na aba `Updates`, rode `Precheck`",
+      "Aplique as atualizações na sequência apresentada",
+      "Só então repita nos workload domains"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um cluster de workload domain 5.x ainda usa baselines do vSphere Lifecycle Manager. O que é necessário para que seus hosts cheguem ao ESX 9.0 no VCF?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Converter o cluster para imagens do vSphere Lifecycle Manager",
+        "Certa: a transição de baselines para imagens é uma etapa anterior ao upgrade do ESX."
+      ],
+      [
+        "Criar uma baseline de upgrade com a ISO do ESX 9.0",
+        "Errada: a atualização para o ESX 9.0 no VCF não segue por baselines."
+      ],
+      [
+        "Remover os hosts e comissioná-los em um domínio novo",
+        "Errada: seria trabalho desnecessário, já que a conversão é feita no próprio cluster."
+      ],
+      [
+        "Ativar vSphere Configuration Profiles e apagar as baselines",
+        "Errada: os perfis padronizam a configuração e não substituem a imagem de software."
+      ]
+    ],
+    "resolver": "O VCF 9 usa imagens. A etapa fica entre o upgrade do vCenter e o do ESX.",
+    "executar": [
+      "Atualize antes o NSX e o vCenter do domínio",
+      "No cluster, abra a aba `Updates` e configure a imagem",
+      "Verifique a conformidade dos hosts",
+      "Prossiga com o upgrade do ESX"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um alerta de segurança afeta só o vCenter. A Broadcom publica uma correção urgente numerada 9.0.1.0100. Que tipo de versão é essa e como aplicá-la?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Patch, aplicável só ao componente afetado",
+        "Certa: patches trazem correções urgentes e permitem escolher quais componentes atualizar."
+      ],
+      [
+        "Minor, que exige atualizar toda a pilha em conjunto",
+        "Errada: versões minor têm numeração como 9.1.0.0 e são sincronizadas entre todos os componentes."
+      ],
+      [
+        "Maintenance, que traz uma nova lista de materiais completa",
+        "Errada: versões de manutenção têm numeração como 9.0.2.0."
+      ],
+      [
+        "Major, que pode remover funções da plataforma",
+        "Errada: versões major têm numeração como 9.0.0.0 ou 10.0.0.0."
+      ]
+    ],
+    "resolver": "O último grupo da numeração diferente de zero indica patch. Ele não exige atualizar o que não foi afetado.",
+    "executar": [
+      "Baixe o patch no depósito configurado",
+      "Em `Fleet Management > Lifecycle`, escolha o domínio e abra `Updates`",
+      "Rode `Precheck` e clique em `Plan Patching`",
+      "Selecione só o vCenter e valide a seleção"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um administrador tenta usar `Plan Patching` em um domínio, mas já existe nele um plano de upgrade criado por um colega. O que fazer para aplicar o patch agora?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Cancelar o plano de upgrade e criar o plano de patch",
+        "Certa: o planejador de patch não pode ser usado enquanto houver um plano de upgrade."
+      ],
+      [
+        "Criar o plano de patch em paralelo e agendar os dois",
+        "Errada: os dois planos não coexistem no mesmo domínio."
+      ],
+      [
+        "Apagar os binários de upgrade do SDDC Manager",
+        "Errada: remover binários não elimina o plano existente."
+      ],
+      [
+        "Aplicar o patch pelo VCF Installer",
+        "Errada: o instalador trata da implantação inicial, não de correções em domínios existentes."
+      ]
+    ],
+    "resolver": "Um domínio tem um plano por vez. Combine com o colega e cancele o upgrade antes.",
+    "executar": [
+      "Abra o domínio em `Fleet Management > Lifecycle` e a aba `Updates`",
+      "Cancele o plano de upgrade existente",
+      "Clique em `Plan Patching`, escolha componentes e versões",
+      "Recrie o plano de upgrade depois"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma instância VCF 4.5 precisa chegar ao VCF 9.0. Qual é o caminho suportado?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Upgrade de todos os domínios para a 5.0 ou superior e depois para a 9.0",
+        "Certa: abaixo da 5.0, todos os domínios passam antes por uma versão 5.x."
+      ],
+      [
+        "Upgrade direto para a 9.0, em modo skip-level",
+        "Errada: o salto direto só é aceito a partir da versão 5.0."
+      ],
+      [
+        "Upgrade só do management domain para a 9.0, mantendo o resto em 4.5",
+        "Errada: todos os domínios têm de estar em 5.0 ou superior antes."
+      ],
+      [
+        "Importação do vCenter do management domain como workload domain de si mesmo",
+        "Errada: a importação não serve para atualizar uma instância."
+      ]
+    ],
+    "resolver": "O ponto de partida mínimo para o 9.0 é o 5.0, em todos os domínios. Só então vale o skip-level.",
+    "executar": [
+      "Consulte a VMware Interoperability Matrix",
+      "Atualize management e workload domains para 5.x",
+      "Prepare os componentes de gestão do VCF 9",
+      "Atualize o management domain e, depois, os workload domains"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um host foi acrescentado a um cluster direto no vCenter. Desde então, um fluxo do VCF para esse workload domain está bloqueado por diferença de inventário. Qual ação resolve?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Usar `Sync Inventory` no domínio, pelo VCF Operations",
+        "Certa: a ação atualiza o SDDC Manager com as mudanças feitas fora dele no vCenter ou no NSX."
+      ],
+      [
+        "Usar `Import a vCenter` de novo para o mesmo domínio",
+        "Errada: o vCenter já pertence à instância; importá-lo de novo não é o procedimento."
+      ],
+      [
+        "Remover o workload domain e recriá-lo",
+        "Errada: seria destrutivo e desnecessário para uma diferença de inventário."
+      ],
+      [
+        "Remediar a senha de root do vCenter",
+        "Errada: a falha é de inventário, não de credencial."
+      ]
+    ],
+    "resolver": "Mudança feita por fora gera desvio entre SDDC Manager e vCenter; a sincronização os reconcilia.",
+    "executar": [
+      "Em `Inventory > Detailed View`, selecione o domínio",
+      "Clique em `Actions > Sync Inventory`",
+      "Revise as informações e confirme",
+      "Repita a operação em cada domínio afetado"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "A operação quer ver os inventários de seis vCenters 9.0 da fleet em um único vSphere Client, sem Enhanced Linked Mode. Qual recurso do VCF Operations atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "vCenter Linking",
+        "Certa: ele reúne de 2 a 15 vCenters 9.0 ou posteriores em um grupo, com provedor de identidade comum."
+      ],
+      [
+        "Tag Management",
+        "Errada: ele distribui tags e categorias entre vCenters, sem unir os inventários no vSphere Client."
+      ],
+      [
+        "VCF Operations HCX",
+        "Errada: ele migra cargas entre ambientes e não une a visão do vSphere Client."
+      ],
+      [
+        "Sync Inventory",
+        "Errada: ele reconcilia o SDDC Manager com o vCenter de um domínio."
+      ]
+    ],
+    "resolver": "Visão única no vSphere Client sem ELM é a finalidade do vCenter Linking, o substituto recomendado no VCF 9.",
+    "executar": [
+      "Confirme versão 9.0, DNS direto e reverso e provedor de identidade comum",
+      "Abra `Infrastructure Operations > Configurations`",
+      "Em `Logical Groupings`, clique em `vCenter Linking`",
+      "Crie o grupo e selecione os vCenters compatíveis"
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "O administrador precisa preparar o backup dos componentes de fleet, como o VCF Automation e o VCF Identity Broker. O que ele configura no VCF Operations antes de definir a agenda?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um servidor SFTP, com frase secreta de criptografia",
+        "Certa: o destino dos backups de fleet é um servidor SFTP, e a frase secreta é necessária na restauração."
+      ],
+      [
+        "Um datastore vSAN remoto para receber os snapshots dos appliances",
+        "Errada: snapshots no mesmo ambiente não são o destino de backup previsto."
+      ],
+      [
+        "Um bucket de objetos na conta da Broadcom",
+        "Errada: não há esse destino na configuração de backup do VCF Operations."
+      ],
+      [
+        "Um segundo SDDC Manager como réplica do primeiro",
+        "Errada: cada instância tem um SDDC Manager, e ele não replica componentes de fleet."
+      ]
+    ],
+    "resolver": "Os componentes de fleet são copiados para um SFTP externo. Sem a frase secreta, não há restauração.",
+    "executar": [
+      "Abra `Fleet Management > Lifecycle > VCF Management`",
+      "Na aba `Settings`, escolha `SFTP Settings`",
+      "Informe host, porta 22, conta, diretório e frase secreta",
+      "Clique em `Fetch Fingerprint` e salve",
+      "Guarde a frase secreta em um cofre"
+    ]
+  }
+]

@@ -1,0 +1,677 @@
+[
+  {
+    "dominio": 4,
+    "enunciado": "Um painel web usa user pool e identity pool do Amazon Cognito. Usuários do grupo `analistas` devem receber credenciais de leitura no Amazon Athena, e os do grupo `admins`, credenciais de escrita no Amazon S3. A equipe não quer lógica de mapeamento no aplicativo. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Associar uma função do IAM a cada grupo do user pool e, no identity pool, escolher a função pelo token",
+        "O token traz a função preferida do grupo, e o identity pool a assume sem código adicional."
+      ],
+      [
+        "Associar uma política do IAM a cada grupo do user pool e, no identity pool, manter só a função padrão",
+        "Grupos do user pool aceitam uma função do IAM, e não políticas anexadas; todos receberiam a função padrão."
+      ],
+      [
+        "Criar um grupo do IAM com o mesmo nome de cada grupo do user pool e anexar as políticas a ele",
+        "Grupos do IAM não têm relação com grupos do Cognito."
+      ],
+      [
+        "Definir um escopo OAuth por grupo e fazer o Athena e o S3 validarem o access token do usuário",
+        "Esses serviços exigem credenciais da AWS e não interpretam escopos do Cognito."
+      ]
+    ],
+    "resolver": "É RBAC no Cognito: grupo leva a função, e a função leva a credenciais. A escolha pelo token evita regras no aplicativo.",
+    "executar": [
+      "Crie o grupo com `aws cognito-idp create-group --user-pool-id POOL --group-name analistas --role-arn ARN`.",
+      "No identity pool, edite o provedor e escolha Choose role with preferred_role claim in tokens.",
+      "Se a pessoa estiver em vários grupos, defina a precedência de cada um.",
+      "Confira `cognito:preferred_role` no ID token."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um cluster do Amazon EKS usa Pod Identity. Vinte namespaces precisam ler segredos do AWS Secrets Manager, cada um apenas os seus. A equipe quer uma única função do IAM para todos. Os segredos já têm a tag `namespace`. Como escrever a condição da política?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "`secretsmanager:ResourceTag/namespace` igual a `${aws:PrincipalTag/kubernetes-namespace}`",
+        "O Pod Identity inclui o namespace como tag de sessão, que é comparada com a tag do segredo."
+      ],
+      [
+        "`secretsmanager:ResourceTag/namespace` igual a `${aws:RequestTag/kubernetes-namespace}`",
+        "A leitura de um segredo não envia tags na requisição."
+      ],
+      [
+        "`secretsmanager:ResourceTag/namespace` igual a `${aws:PrincipalTag/namespace}`, com a tag criada na associação",
+        "O Pod Identity não aceita tags de sessão personalizadas, e a chave que ele envia tem outro nome."
+      ],
+      [
+        "`secretsmanager:ResourceTag/namespace` igual a `${aws:userid}`",
+        "Essa variável traz o ID da função e o nome da sessão, e não o namespace."
+      ]
+    ],
+    "resolver": "O Pod Identity acrescenta tags predefinidas, entre elas `kubernetes-namespace`. Com ABAC, uma função atende todos os namespaces.",
+    "executar": [
+      "Confirme que as tags de sessão não foram desativadas na associação do Pod Identity.",
+      "Anexe à função uma política com `secretsmanager:GetSecretValue` e a condição acima.",
+      "De um pod, rode `aws secretsmanager get-secret-value --secret-id SEGREDO` para um segredo próprio e um alheio.",
+      "Impeça as equipes de alterar a tag `namespace` dos segredos."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Desenvolvedores precisam criar funções do IAM para suas aplicações, sem poder criar uma função mais poderosa do que o permitido pela segurança. Já existe a política gerenciada `LimiteDev`, pensada como teto. Quais controles aplicar aos desenvolvedores? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Permitir `iam:CreateRole` só quando `iam:PermissionsBoundary` for o ARN de `LimiteDev`",
+        "Toda função criada nasce com o teto anexado."
+      ],
+      [
+        "Negar que eles removam o limite das funções ou editem a política `LimiteDev`",
+        "Sem essa proteção, bastaria apagar o limite ou ampliar a política depois da criação."
+      ],
+      [
+        "Anexar `LimiteDev` como política de permissões em cada função criada",
+        "Uma política de permissões concede acesso e se soma às outras; não limita nada."
+      ],
+      [
+        "Exigir que os nomes das funções criadas comecem com `dev-`",
+        "Organiza os nomes, mas não restringe as permissões anexadas."
+      ],
+      [
+        "Permitir `iam:CreateRole` só com sessões autenticadas por MFA",
+        "Confirma quem criou a função, e não o que ela pode fazer."
+      ]
+    ],
+    "resolver": "A delegação segura tem duas partes: obrigar o limite na criação e impedir que ele seja retirado ou alterado.",
+    "executar": [
+      "Na política dos desenvolvedores, permita `iam:CreateRole`, `iam:AttachRolePolicy` e `iam:PutRolePolicy` com a condição `iam:PermissionsBoundary`.",
+      "Negue `iam:DeleteRolePermissionsBoundary`, além de `iam:CreatePolicyVersion` e `iam:SetDefaultPolicyVersion` em `LimiteDev`.",
+      "Teste com `aws iam create-role --role-name teste --assume-role-policy-document file://c.json --permissions-boundary ARN_LIMITE`.",
+      "Repita sem o parâmetro e confirme a negação."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "O usuário do IAM `ana` tem um limite de permissões que só permite ações do Amazon EC2. Na mesma conta, a política de um bucket do Amazon S3 permite `s3:GetObject` diretamente ao ARN de `ana`. Não há negação explícita em nenhum lugar. O que acontece quando ela lê um objeto?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A leitura é permitida",
+        "Na mesma conta, a permissão dada ao ARN do usuário por política de recurso não é barrada pela negação implícita do limite."
+      ],
+      [
+        "A leitura é negada, porque o limite de permissões não inclui o S3",
+        "O limite restringe o que as políticas de identidade concedem, e não essa concessão direta do recurso."
+      ],
+      [
+        "A leitura é negada, porque falta `s3:GetObject` na política de identidade",
+        "Na mesma conta, basta a permissão do lado do recurso."
+      ],
+      [
+        "A leitura é permitida só se a sessão tiver sido iniciada com MFA",
+        "Nenhuma das políticas descritas exige MFA."
+      ]
+    ],
+    "resolver": "O limite de permissões não é uma barreira absoluta. Para garantir o bloqueio, é preciso uma negação explícita, no limite ou na política do bucket.",
+    "executar": [
+      "Reproduza com `aws s3api get-object --bucket BUCKET --key CHAVE saida.dat` usando as chaves de `ana`.",
+      "Acrescente um `Deny` para `s3:*` ao limite e teste de novo.",
+      "Revise políticas de recurso que citam usuários diretamente."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma função tem política de identidade que permite `ec2:*`, `s3:*` e `iam:*`. O limite de permissões dela permite `ec2:*`, `s3:*` e `sqs:*`. A sessão foi aberta com uma política de sessão que permite `s3:*` e `sqs:*`. Sem políticas de recurso nem SCPs, o que essa sessão pode usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Somente o S3",
+        "É o único serviço permitido ao mesmo tempo pela identidade, pelo limite e pela sessão."
+      ],
+      [
+        "S3 e SQS",
+        "O SQS está no limite e na sessão, mas a política de identidade não o concede."
+      ],
+      [
+        "S3 e EC2",
+        "O EC2 passa pela identidade e pelo limite, mas a política de sessão o deixa de fora."
+      ],
+      [
+        "S3, EC2 e SQS",
+        "Essa seria a soma dos limites; limite e política de sessão só restringem."
+      ]
+    ],
+    "resolver": "A permissão efetiva é a interseção. Só a política de identidade concede; as outras duas funcionam como filtros.",
+    "executar": [
+      "Monte um quadro com os serviços nas linhas e os três tipos de política nas colunas.",
+      "Reproduza com `aws sts assume-role --role-arn ARN --role-session-name t --policy file://sessao.json`.",
+      "Com as credenciais, teste uma chamada de leitura em cada serviço."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um SaaS processa arquivos de centenas de clientes em um bucket do Amazon S3, um prefixo por cliente. O processador usa uma função com acesso ao bucket todo. A segurança exige que cada tarefa enxergue só o prefixo do cliente atendido, sem criar uma função por cliente. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Assumir a função a cada tarefa, passando uma política de sessão restrita ao prefixo do cliente",
+        "A sessão fica com a interseção entre a função e a política informada na chamada."
+      ],
+      [
+        "Assumir a função a cada tarefa, passando o ID do cliente como nome da sessão",
+        "O nome ajuda na auditoria, mas não reduz as permissões."
+      ],
+      [
+        "Anexar um limite de permissões à função e atualizá-lo antes de cada tarefa, com o prefixo do cliente",
+        "O limite vale para todas as sessões da função, o que quebraria as tarefas simultâneas."
+      ],
+      [
+        "Incluir na política do bucket uma negação para cada prefixo de cliente que não esteja em processamento",
+        "Exigiria reescrever a política o tempo todo e também afetaria tarefas em paralelo."
+      ]
+    ],
+    "resolver": "A restrição muda a cada tarefa, então deve viajar com a sessão. A política de sessão nunca amplia, só reduz.",
+    "executar": [
+      "Gere a política com `s3:GetObject` e `s3:PutObject` em `arn:aws:s3:::BUCKET/CLIENTE/*`.",
+      "Chame `aws sts assume-role --role-arn ARN --role-session-name CLIENTE --policy file://sessao.json --duration-seconds 900`.",
+      "Com essas credenciais, tente ler outro prefixo e confirme a negação."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma política permite `ec2:CreateTags` com a condição `ForAllValues:StringEquals` em `aws:TagKeys` para as chaves `custo` e `projeto`. Um teste mostrou que a permissão também vale quando a requisição não traz nenhuma chave de tag. Como corrigir mantendo a lista de chaves aceitas?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Acrescentar a condição `Null` com `aws:TagKeys` igual a `false`",
+        "Ela exige que a chave esteja presente, fechando o caso em que o conjunto vazio satisfaz `ForAllValues`."
+      ],
+      [
+        "Trocar `ForAllValues` por `ForAnyValue`",
+        "Passaria a bastar uma chave válida, deixando entrar outras fora da lista."
+      ],
+      [
+        "Trocar `StringEquals` por `StringEqualsIgnoreCase`",
+        "Muda a comparação de maiúsculas, e não o tratamento do conjunto vazio."
+      ],
+      [
+        "Acrescentar `aws:TagKeys` à lista de recursos da instrução",
+        "Chaves de condição não fazem parte do elemento `Resource`."
+      ]
+    ],
+    "resolver": "`ForAllValues` é verdadeiro quando a chave não existe na requisição. Em instruções `Allow`, combine-o com um teste de presença.",
+    "executar": [
+      "Inclua `\"Null\": {\"aws:TagKeys\": \"false\"}` no mesmo bloco `Condition`.",
+      "Valide com `aws accessanalyzer validate-policy --policy-type IDENTITY_POLICY --policy-document file://politica.json`.",
+      "Procure outras instruções `Allow` com `ForAllValues` na conta."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma política nega ações do Amazon EC2 quando `aws:MultiFactorAuthPresent` é `false`, usando o operador `Bool`. Usuários do IAM que chamam a AWS CLI diretamente com chaves de acesso de longo prazo continuam agindo sem MFA. Qual é a correção?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Trocar o operador `Bool` por `BoolIfExists`",
+        "Chamadas com chaves de longo prazo não trazem essa chave de contexto, e `IfExists` faz a negação valer também nesse caso."
+      ],
+      [
+        "Trocar o valor da condição de `false` para `true`",
+        "Inverteria a regra e passaria a negar justamente quem usou MFA."
+      ],
+      [
+        "Trocar a chave por `aws:MultiFactorAuthAge` maior que zero",
+        "Essa chave também não existe em chamadas sem MFA, e a condição negaria quem usou MFA."
+      ],
+      [
+        "Trocar o efeito `Deny` por `Allow`, mantendo a mesma condição",
+        "Passaria a conceder acesso exatamente às sessões sem MFA."
+      ]
+    ],
+    "resolver": "Chave ausente não é igual a `false`. Com `Bool`, a condição não casa e a negação é ignorada; com `BoolIfExists`, ausência conta como atendida.",
+    "executar": [
+      "Edite a instrução para `\"BoolIfExists\": {\"aws:MultiFactorAuthPresent\": \"false\"}`.",
+      "Teste com a chave de longo prazo e confirme a negação.",
+      "Obtenha uma sessão com `aws sts get-session-token --serial-number ARN_MFA --token-code CODIGO` e teste de novo."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um analista recebeu esta política: `s3:ListBucket` e `s3:GetObject` permitidos em `arn:aws:s3:::relatorios/*`. Ele baixa objetos cujo nome conhece, mas `aws s3 ls s3://relatorios` retorna `AccessDenied`. O que corrigir, com o menor privilégio?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Permitir `s3:ListBucket` em `arn:aws:s3:::relatorios`",
+        "A listagem é uma ação no bucket, cujo ARN não tem `/*`."
+      ],
+      [
+        "Permitir `s3:ListBucketVersions` em `arn:aws:s3:::relatorios`",
+        "Autoriza listar versões de objetos, operação diferente da usada por `aws s3 ls`."
+      ],
+      [
+        "Permitir `s3:ListAllMyBuckets` em `*`",
+        "Mostra os buckets da conta, e não os objetos deste bucket."
+      ],
+      [
+        "Permitir `s3:List*` em `arn:aws:s3:::*`",
+        "Resolveria, mas liberaria a listagem de todos os buckets."
+      ]
+    ],
+    "resolver": "Cada ação do S3 atua no bucket ou no objeto. `ListBucket` com ARN de objeto nunca casa com a requisição.",
+    "executar": [
+      "Consulte a coluna Resource types do Amazon S3 na Service Authorization Reference.",
+      "Separe a política em duas instruções: `ListBucket` no bucket e `GetObject` em `/*`.",
+      "Valide com `aws accessanalyzer validate-policy` e repita o `aws s3 ls`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Analistas devem consultar dados do Amazon S3 somente por meio do Amazon Athena. Baixar os mesmos objetos direto pela CLI, com as mesmas credenciais, deve falhar. Qual condição usar na permissão de `s3:GetObject` dos analistas?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "`aws:CalledVia` contendo `athena.amazonaws.com`",
+        "A chave lista os serviços que fizeram a chamada em nome do principal, então só vale por meio do Athena."
+      ],
+      [
+        "`aws:SourceArn` igual ao ARN do workgroup do Athena",
+        "Essa chave é usada quando o principal é um serviço, e aqui o Athena age com a identidade do analista."
+      ],
+      [
+        "`aws:PrincipalServiceName` igual a `athena.amazonaws.com`",
+        "Identifica chamadas feitas por um principal de serviço, e não as feitas em nome do usuário."
+      ],
+      [
+        "`aws:UserAgent` contendo o nome do Athena",
+        "O agente de usuário é informado pelo cliente e pode ser forjado."
+      ]
+    ],
+    "resolver": "O Athena usa as credenciais do analista para ler o S3. A chave que revela esse encadeamento é `aws:CalledVia`.",
+    "executar": [
+      "Use `\"ForAnyValue:StringEquals\": {\"aws:CalledVia\": [\"athena.amazonaws.com\"]}` na instrução.",
+      "Rode uma consulta no Athena e confirme que funciona.",
+      "Rode `aws s3 cp s3://BUCKET/OBJETO .` e confirme a negação."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "O simulador de políticas do IAM informa que uma função pode chamar `s3:GetObject`, mas a mesma chamada, feita de uma instância em sub-rede privada, retorna acesso negado. Quais controles podem explicar a diferença por não serem reproduzidos fielmente na simulação? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Uma política de controle de recursos (RCP) da organização",
+        "O simulador não oferece suporte a RCPs."
+      ],
+      [
+        "A política do endpoint de VPC por onde a chamada passa",
+        "A documentação cita políticas de endpoint entre os casos em que o resultado pode divergir."
+      ],
+      [
+        "O limite de permissões anexado à função",
+        "O simulador avalia limites de permissões."
+      ],
+      [
+        "Uma política gerenciada pelo cliente anexada à função",
+        "Políticas de identidade são justamente o centro da simulação."
+      ],
+      [
+        "Uma negação explícita na política em linha da função",
+        "Também é uma política de identidade, incluída na avaliação."
+      ]
+    ],
+    "resolver": "O simulador não faz a chamada real. Procure o que está fora da identidade: a organização, pelo lado do recurso, e o caminho de rede.",
+    "executar": [
+      "Leia a mensagem de erro real: ela costuma citar o tipo de política que negou.",
+      "Veja a política do endpoint com `aws ec2 describe-vpc-endpoints --vpc-endpoint-ids ID`.",
+      "Peça ao time de Organizations as RCPs que se aplicam à conta do bucket.",
+      "Repita a simulação com `aws iam simulate-principal-policy --policy-source-arn ARN --action-names s3:GetObject --resource-arns ARN_OBJ`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Ao iniciar uma instância do Amazon EC2 pela CLI, um operador recebe `You are not authorized to perform this operation` seguido de um texto longo e ilegível. O administrador quer saber exatamente qual ação, recurso e condição causaram a negação. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Decodificar a mensagem com `aws sts decode-authorization-message`",
+        "O texto é uma mensagem de autorização codificada; decodificada, traz a ação, o recurso e o contexto avaliado."
+      ],
+      [
+        "Decifrar a mensagem com `aws kms decrypt`, usando a chave padrão do EBS",
+        "A mensagem não é um texto cifrado por uma chave do KMS do cliente."
+      ],
+      [
+        "Decodificar a mensagem em Base64 no terminal do operador",
+        "O conteúdo não fica legível com uma decodificação simples."
+      ],
+      [
+        "Consultar a mensagem no IAM Access Analyzer, em descobertas de acesso externo",
+        "O Access Analyzer analisa políticas e não registra tentativas negadas."
+      ]
+    ],
+    "resolver": "O EC2 codifica os detalhes para não expô-los a quem foi negado. Quem tem `sts:DecodeAuthorizationMessage` consegue lê-los.",
+    "executar": [
+      "Dê ao administrador a permissão `sts:DecodeAuthorizationMessage`.",
+      "Rode `aws sts decode-authorization-message --encoded-message TEXTO --query DecodedMessage --output text`.",
+      "No JSON, veja `explicitDeny`, `matchedStatements` e `context`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma função recebe este erro: `is not authorized to perform: codedeploy:ListDeployments because no permissions boundary allows the codedeploy:ListDeployments action`. A política anexada à função permite `codedeploy:*`. Qual ação resolve?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Incluir a ação na política usada como limite de permissões",
+        "A mensagem indica negação implícita: o limite existe e não permite a ação."
+      ],
+      [
+        "Remover da política usada como limite a instrução `Deny` da ação",
+        "Um `Deny` geraria a frase \"with an explicit deny in a permissions boundary\"."
+      ],
+      [
+        "Incluir a ação em uma segunda política de identidade da função",
+        "A identidade já permite; somar permissões não ultrapassa o limite."
+      ],
+      [
+        "Incluir a ação na SCP aplicada à conta da função",
+        "A mensagem citaria a política de controle de serviço se a causa fosse ela."
+      ]
+    ],
+    "resolver": "Leia o final da mensagem. \"Because no ... allows\" é falta de permissão, e o tipo citado diz onde ela falta.",
+    "executar": [
+      "Veja o limite com `aws iam get-role --role-name FUNCAO --query Role.PermissionsBoundary`.",
+      "Leia a política com `aws iam get-policy-version --policy-arn ARN --version-id VERSAO`.",
+      "Avalie com o dono do limite se a ação cabe no teto antes de incluí-la."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma organização que usa três regiões quer ser avisada quando filas, segredos, chaves do KMS ou funções do IAM forem compartilhados com alguém de fora dela. Compartilhamentos entre contas da própria organização não devem gerar descobertas. O que configurar no IAM Access Analyzer? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Um analisador de acesso externo com a organização como zona de confiança",
+        "O que ocorre dentro da organização é tido como confiável, e só o acesso de fora vira descoberta."
+      ],
+      [
+        "O analisador criado em cada uma das três regiões em uso",
+        "A análise de acesso externo cobre apenas os recursos da região em que foi criada."
+      ],
+      [
+        "Um analisador de acesso externo por conta, com a conta como zona de confiança",
+        "Cada compartilhamento entre contas da organização geraria uma descoberta."
+      ],
+      [
+        "Um analisador de acesso não utilizado com janela de 90 dias",
+        "Mostra permissões sem uso, e não recursos expostos a terceiros."
+      ],
+      [
+        "Um só analisador na região us-east-1, que cobre as demais",
+        "As filas, os segredos e as chaves das outras regiões ficariam sem análise."
+      ]
+    ],
+    "resolver": "São duas escolhas: o que é confiável (a zona de confiança) e onde o analisador enxerga (a região).",
+    "executar": [
+      "Registre um administrador delegado para o Access Analyzer na organização.",
+      "Em cada região, rode `aws accessanalyzer create-analyzer --analyzer-name externo --type ORGANIZATION --region REGIAO`.",
+      "Arquive com regras as descobertas de parceiros aprovados.",
+      "Envie as descobertas ao EventBridge para alertar o time."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um banco precisa responder ao auditor: quais usuários e funções das 80 contas da organização conseguem ler um bucket específico do Amazon S3, somando políticas de identidade, do bucket, SCPs e RCPs. O que usar com o menor esforço?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um analisador de acesso interno do IAM Access Analyzer para esse bucket",
+        "Ele avalia em conjunto as políticas e aponta quais principais da organização alcançam o recurso escolhido."
+      ],
+      [
+        "Um analisador de acesso externo do IAM Access Analyzer na organização",
+        "Ele só aponta principais fora da zona de confiança, e a pergunta é sobre os de dentro."
+      ],
+      [
+        "Eventos de dados do AWS CloudTrail do bucket nos últimos 90 dias",
+        "Mostram quem leu, e não quem poderia ler."
+      ],
+      [
+        "O simulador de políticas do IAM, executado para cada função das 80 contas",
+        "Exigiria milhares de simulações e não oferece suporte a RCPs."
+      ]
+    ],
+    "resolver": "A pergunta é \"quem dentro da organização pode acessar este recurso crítico\". Essa é a definição do analisador de acesso interno.",
+    "executar": [
+      "Em IAM > Access Analyzer, crie um analisador do tipo Internal access com a organização como escopo.",
+      "Informe o ARN do bucket entre os recursos monitorados.",
+      "Revise as descobertas, arquive o acesso previsto e corrija o restante.",
+      "Lembre que a cobrança é por recurso monitorado."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma empresa quer encontrar de forma contínua, em todas as contas, funções sem uso, chaves de acesso esquecidas e permissões concedidas que ninguém exerce, para reduzir privilégios. Qual recurso atende sem desenvolver scripts?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Analisador de acesso não utilizado do IAM Access Analyzer",
+        "Acompanha usuários e funções e gera descobertas de funções, chaves, senhas e permissões sem uso."
+      ],
+      [
+        "Relatório de credenciais do IAM, exportado por conta",
+        "Mostra idade e uso de senhas e chaves de usuários, mas não funções nem permissões ociosas."
+      ],
+      [
+        "Verificações personalizadas de política do IAM Access Analyzer",
+        "Avaliam o texto de uma política antes da implantação, sem olhar o uso."
+      ],
+      [
+        "Analisador de acesso externo do IAM Access Analyzer",
+        "Trata de recursos compartilhados para fora da zona de confiança."
+      ]
+    ],
+    "resolver": "A palavra-chave é \"uso\". Entre os analisadores, só o de acesso não utilizado cruza o que foi concedido com o que foi exercido.",
+    "executar": [
+      "Crie com `aws accessanalyzer create-analyzer --analyzer-name ociosos --type ORGANIZATION_UNUSED_ACCESS --configuration unusedAccess={unusedAccessAge=90}`.",
+      "Uma região basta, pois as descobertas não mudam por região.",
+      "Para permissões sem uso, abra a descoberta e veja a recomendação de política.",
+      "Remova primeiro as chaves e funções ociosas."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Uma função com `AdministratorAccess` executa um pipeline. A equipe gerou uma política a partir de 90 dias de CloudTrail com o IAM Access Analyzer. O pipeline passa funções a serviços e lê objetos do Amazon S3. Quais permissões precisarão ser acrescentadas à mão antes de trocar a política? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "`iam:PassRole`",
+        "Não é rastreada pelo CloudTrail e nunca aparece na política gerada."
+      ],
+      [
+        "`s3:GetObject`",
+        "É um evento de dados, que a geração de políticas não identifica no nível de ação."
+      ],
+      [
+        "`ec2:RunInstances`",
+        "É evento de gerenciamento do EC2, com suporte no nível de ação."
+      ],
+      [
+        "`iam:CreateRole`",
+        "É evento de gerenciamento registrado no CloudTrail."
+      ],
+      [
+        "`sts:AssumeRole`",
+        "A chamada feita pela função é registrada no CloudTrail."
+      ]
+    ],
+    "resolver": "A política gerada reflete só o que o CloudTrail mostra em eventos de gerenciamento. Passagem de função e acesso a objetos ficam de fora.",
+    "executar": [
+      "Na função, abra Permissions > Generate policy based on CloudTrail events.",
+      "Troque os marcadores de recurso por ARNs reais.",
+      "Acrescente `iam:PassRole` com `iam:PassedToService` e `s3:GetObject` no bucket usado.",
+      "Teste em homologação antes de remover `AdministratorAccess`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um pipeline de infraestrutura deve reprovar automaticamente mudanças em políticas do IAM que ampliem o acesso em relação à versão em produção ou que concedam ações críticas como `iam:CreateAccessKey`. Quais verificações do IAM Access Analyzer incluir? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "`check-no-new-access`",
+        "Compara a política nova com a existente e reprova se houver acesso adicional."
+      ],
+      [
+        "`check-access-not-granted`",
+        "Reprova a política que concede alguma das ações informadas."
+      ],
+      [
+        "`check-no-public-access`",
+        "Verifica se uma política de recurso permite acesso público, e não ações críticas em políticas de identidade."
+      ],
+      [
+        "`validate-policy`",
+        "Confere gramática e boas práticas, sem comparar versões nem usar uma lista própria de ações."
+      ],
+      [
+        "`start-policy-generation`",
+        "Gera uma política a partir do CloudTrail; não avalia uma mudança."
+      ]
+    ],
+    "resolver": "São duas exigências, cada uma com a sua verificação: \"mais que antes\" e \"nunca estas ações\".",
+    "executar": [
+      "Rode `aws accessanalyzer check-no-new-access --new-policy-document file://nova.json --existing-policy-document file://atual.json --policy-type IDENTITY_POLICY`.",
+      "Rode `aws accessanalyzer check-access-not-granted --policy-document file://nova.json --access actions=iam:CreateAccessKey --policy-type IDENTITY_POLICY`.",
+      "Faça o pipeline falhar quando `result` for `FAIL`."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Antes de aplicar uma nova política a uma chave do AWS KMS, o time quer saber quais acessos externos ela abriria, sem alterar a chave em uso. A checagem deve ser feita por API. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma prévia de acesso do IAM Access Analyzer, com a política proposta",
+        "Mostra as descobertas que a configuração geraria, sem aplicá-la ao recurso."
+      ],
+      [
+        "Uma nova varredura do recurso no IAM Access Analyzer",
+        "Reavalia a política que já está aplicada, e não a proposta."
+      ],
+      [
+        "O último acesso por serviço, no IAM, das funções que usam a chave",
+        "Mostra o passado das funções, sem relação com a nova política."
+      ],
+      [
+        "A aplicação da política por alguns minutos, seguida da leitura das descobertas",
+        "Exporia a chave durante o teste, que é o que se quer evitar."
+      ]
+    ],
+    "resolver": "\"Antes de aplicar\" e \"acessos externos\" descrevem a prévia de acesso, que usa o analisador externo já existente.",
+    "executar": [
+      "Crie a prévia com `aws accessanalyzer create-access-preview --analyzer-arn ARN --configurations file://config.json`.",
+      "Liste com `aws accessanalyzer list-access-preview-findings --access-preview-id ID --analyzer-arn ARN`.",
+      "Avalie as descobertas com situação `NEW` antes de publicar a política."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um estagiário tem uma política gerenciada pelo cliente que, além de leituras, inclui algumas ações do IAM com `Resource: *`. Quais dessas ações, sozinhas, permitem que ele se torne administrador? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "`iam:CreatePolicyVersion`",
+        "Ele pode criar uma versão padrão com acesso total da política que já está anexada a ele."
+      ],
+      [
+        "`iam:AttachUserPolicy`",
+        "Ele pode anexar `AdministratorAccess` ao próprio usuário."
+      ],
+      [
+        "`iam:GetAccountAuthorizationDetails`",
+        "Expõe a configuração do IAM para leitura, mas não altera permissões."
+      ],
+      [
+        "`iam:SimulatePrincipalPolicy`",
+        "Só simula decisões, sem conceder acesso."
+      ],
+      [
+        "`iam:CreateRole`",
+        "Cria uma função sem permissões; para usá-la com poder, precisaria também anexar uma política."
+      ]
+    ],
+    "resolver": "Procure ações que mudam as permissões de quem as executa. As de leitura e simulação ajudam a planejar o ataque, mas não elevam o privilégio.",
+    "executar": [
+      "Verifique o risco com `aws accessanalyzer check-access-not-granted --policy-document file://p.json --access actions=iam:CreatePolicyVersion,iam:AttachUserPolicy --policy-type IDENTITY_POLICY`.",
+      "Restrinja as ações a caminhos ou ARNs específicos, com limite de permissões.",
+      "Procure no CloudTrail eventos `CreatePolicyVersion` e `AttachUserPolicy` recentes."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Em uma revisão, um engenheiro encontrou uma função antiga cuja confiança aceita o provedor OIDC do GitHub Actions verificando apenas `aud`. Ao alterar apenas o `Sid` dessa política de confiança e salvar, recebeu `MalformedPolicyDocument`. O que explica o risco e o erro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Qualquer repositório do GitHub poderia assumir a função, e o IAM passou a exigir uma condição que identifique a origem",
+        "O emissor é compartilhado por todos os clientes do GitHub; hoje o IAM pede `sub` ou `job_workflow_ref` ao gravar a confiança."
+      ],
+      [
+        "Qualquer usuário da mesma conta AWS poderia assumir a função, e o IAM passou a exigir MFA em confianças com OIDC",
+        "Só tokens do GitHub são aceitos nessa confiança, e o IAM não exige MFA em federação OIDC."
+      ],
+      [
+        "Os tokens do GitHub seriam aceitos depois de expirados, e o IAM passou a exigir uma condição de data na confiança",
+        "O STS já valida a expiração do token, e não há exigência de condição de data."
+      ],
+      [
+        "O público `aud` ficou obsoleto no GitHub, e o IAM passou a exigir a impressão digital do certificado na confiança",
+        "`aud` continua válido e recomendado, e a impressão digital não faz parte da política de confiança."
+      ]
+    ],
+    "resolver": "Funções antigas continuam funcionando com a confiança larga, por isso o risco persiste em silêncio. A exigência só aparece ao criar ou alterar a política.",
+    "executar": [
+      "Liste as funções com `aws iam list-roles` e filtre as que citam `token.actions.githubusercontent.com`.",
+      "Inclua `token.actions.githubusercontent.com:sub` com a organização, o repositório e a branch.",
+      "Revise no CloudTrail os `AssumeRoleWithWebIdentity` já feitos com a função."
+    ]
+  },
+  {
+    "dominio": 4,
+    "enunciado": "Um aplicativo móvel acessa uma tabela do Amazon DynamoDB direto com credenciais temporárias. A chave de partição é o ID do usuário. Cada pessoa deve ler só os próprios itens e nunca ver o atributo `score_interno`. Quais condições do IAM impõem isso? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "`dynamodb:LeadingKeys` igual ao ID do usuário federado",
+        "Restringe as chaves de partição que a requisição pode acessar."
+      ],
+      [
+        "`dynamodb:Attributes` com a lista de atributos permitidos",
+        "Limita as colunas; combine com `dynamodb:Select` para exigir atributos específicos."
+      ],
+      [
+        "`dynamodb:ResourceTag` igual ao ID do usuário federado",
+        "As tags ficam na tabela, e não em cada item."
+      ],
+      [
+        "`dynamodb:ReturnConsumedCapacity` igual a `NONE`",
+        "Controla o retorno de métricas de consumo, e não os dados."
+      ],
+      [
+        "`dynamodb:FullTableScan` igual a `false`",
+        "Ajuda a evitar varreduras completas em PartiQL, mas não separa usuários nem oculta atributos."
+      ]
+    ],
+    "resolver": "São dois recortes: linhas, pela chave de partição, e colunas, pelos atributos. O IAM tem uma chave de condição para cada um.",
+    "executar": [
+      "Use `ForAllValues:StringEquals` com `dynamodb:LeadingKeys` igual a `${cognito-identity.amazonaws.com:sub}`.",
+      "Liste os atributos em `dynamodb:Attributes` e exija `dynamodb:Select` igual a `SPECIFIC_ATTRIBUTES`.",
+      "Permita `GetItem` e `Query`, sem `Scan`.",
+      "Tente consultar a chave de outro usuário e confirme a negação."
+    ]
+  }
+]

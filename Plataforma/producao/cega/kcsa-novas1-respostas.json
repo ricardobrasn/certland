@@ -1,0 +1,58 @@
+{
+ "1": {
+  "r": "A",
+  "problema": ""
+ },
+ "2": {
+  "r": "C",
+  "problema": ""
+ },
+ "3": {
+  "r": "B",
+  "problema": "Imprecisão factual: no kubeadm, o kubeconfig do kube-proxy (ConfigMap kube-proxy) não contém credencial; ele só aponta para tokenFile /var/run/secrets/kubernetes.io/serviceaccount/token. Ler apenas o arquivo não dá acesso. Correção sugerida: \"Em um nó, um atacante obteve o token da ServiceAccount usada pelo kube-proxy. Com as permissões padrão do kubeadm, o que ele consegue?\" A resposta B continua correta (system:node-proxier). Fontes: https://github.com/kubernetes/kubernetes/blob/master/cmd/kubeadm/app/phases/addons/proxy/manifests.go e https://github.com/kubernetes/kubernetes/blob/master/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/policy.go"
+ },
+ "4": {
+  "r": "D",
+  "problema": ""
+ },
+ "5": {
+  "r": "C",
+  "problema": ""
+ },
+ "6": {
+  "r": "B",
+  "problema": ""
+ },
+ "7": {
+  "r": "BE",
+  "problema": ""
+ },
+ "8": {
+  "r": "B",
+  "problema": ""
+ },
+ "9": {
+  "r": "D",
+  "problema": ""
+ },
+ "10": {
+  "r": "A",
+  "problema": ""
+ },
+ "11": {
+  "r": "C",
+  "problema": ""
+ },
+ "12": {
+  "r": "D",
+  "problema": ""
+ },
+ "13": {
+  "r": "B",
+  "problema": ""
+ },
+ "14": {
+  "r": "A",
+  "problema": ""
+ }
+}

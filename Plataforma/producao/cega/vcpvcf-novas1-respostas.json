@@ -1,0 +1,502 @@
+{
+"1": {
+"r": "B",
+"problema": ""
+},
+"2": {
+"r": "B",
+"problema": ""
+},
+"3": {
+"r": "B",
+"problema": ""
+},
+"4": {
+"r": "DE",
+"problema": ""
+},
+"5": {
+"r": "A",
+"problema": ""
+},
+"6": {
+"r": "C",
+"problema": ""
+},
+"7": {
+"r": "C",
+"problema": ""
+},
+"8": {
+"r": "BE",
+"problema": ""
+},
+"9": {
+"r": "B",
+"problema": ""
+},
+"10": {
+"r": "C",
+"problema": ""
+},
+"11": {
+"r": "B",
+"problema": ""
+},
+"12": {
+"r": "C",
+"problema": ""
+},
+"13": {
+"r": "AB",
+"problema": ""
+},
+"14": {
+"r": "A",
+"problema": "Leve: 32 GB está certo para o ESX 9.0, mas um KB da Broadcom (374490) cita 8 GB como piso e só bloqueia upgrade abaixo disso; 'reaproveitar discos pequenos' torna B discutível. Sugestão: dizer 'em uma instalação nova, segundo os requisitos de hardware do ESX 9.0'. Fonte: https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/esx-installation-and-setup/installing-and-setting-up-esxi/esxi-requirements/esxi-hardware-requirements.html"
+},
+"15": {
+"r": "A",
+"problema": ""
+},
+"16": {
+"r": "B",
+"problema": ""
+},
+"17": {
+"r": "A",
+"problema": ""
+},
+"18": {
+"r": "C",
+"problema": ""
+},
+"19": {
+"r": "C",
+"problema": ""
+},
+"20": {
+"r": "AB",
+"problema": ""
+},
+"21": {
+"r": "C",
+"problema": ""
+},
+"22": {
+"r": "A",
+"problema": ""
+},
+"23": {
+"r": "A",
+"problema": ""
+},
+"24": {
+"r": "D",
+"problema": ""
+},
+"25": {
+"r": "B",
+"problema": ""
+},
+"26": {
+"r": "A",
+"problema": ""
+},
+"27": {
+"r": "B",
+"problema": ""
+},
+"28": {
+"r": "B",
+"problema": ""
+},
+"29": {
+"r": "B",
+"problema": ""
+},
+"30": {
+"r": "C",
+"problema": ""
+},
+"31": {
+"r": "A",
+"problema": ""
+},
+"32": {
+"r": "BC",
+"problema": ""
+},
+"33": {
+"r": "A",
+"problema": ""
+},
+"34": {
+"r": "A",
+"problema": ""
+},
+"35": {
+"r": "B",
+"problema": ""
+},
+"36": {
+"r": "C",
+"problema": ""
+},
+"37": {
+"r": "B",
+"problema": ""
+},
+"38": {
+"r": "A",
+"problema": ""
+},
+"39": {
+"r": "A",
+"problema": ""
+},
+"40": {
+"r": "C",
+"problema": ""
+},
+"41": {
+"r": "A",
+"problema": ""
+},
+"42": {
+"r": "A",
+"problema": ""
+},
+"43": {
+"r": "A",
+"problema": ""
+},
+"44": {
+"r": "B",
+"problema": ""
+},
+"45": {
+"r": "A",
+"problema": ""
+},
+"46": {
+"r": "B",
+"problema": ""
+},
+"47": {
+"r": "BC",
+"problema": ""
+},
+"48": {
+"r": "D",
+"problema": ""
+},
+"49": {
+"r": "C",
+"problema": ""
+},
+"50": {
+"r": "B",
+"problema": "Falta dado no enunciado: o limite do witness é 200 ms RTT só até 10 hosts por site; com 11 ou mais é 100 ms, e 120 ms não seria suportado. Sugestão: acrescentar 'com quatro hosts em cada site'. Fonte: https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/vsan-deployment-administration-and-monitoring/vsan-planning-and-deployment/working-with-virtual-san-stretched-cluster/introduction-to-stretched-clusters.html"
+},
+"51": {
+"r": "C",
+"problema": ""
+},
+"52": {
+"r": "D",
+"problema": ""
+},
+"53": {
+"r": "A",
+"problema": ""
+},
+"54": {
+"r": "C",
+"problema": ""
+},
+"55": {
+"r": "B",
+"problema": ""
+},
+"56": {
+"r": "B",
+"problema": ""
+},
+"57": {
+"r": "B",
+"problema": ""
+},
+"58": {
+"r": "C",
+"problema": ""
+},
+"59": {
+"r": "B",
+"problema": ""
+},
+"60": {
+"r": "C",
+"problema": ""
+},
+"61": {
+"r": "B",
+"problema": ""
+},
+"62": {
+"r": "A",
+"problema": ""
+},
+"63": {
+"r": "A",
+"problema": "Correta no 9.0. No 9.1 muda: passa a haver suporte misto a datastores remotos OSA e ESA. Sugestão: citar 'vSAN 9.0' no enunciado. Fonte: https://blogs.vmware.com/cloud-foundation/2026/05/12/vsan-storage-clusters-in-vcf-9-1/"
+},
+"64": {
+"r": "BC",
+"problema": ""
+},
+"65": {
+"r": "C",
+"problema": ""
+},
+"66": {
+"r": "A",
+"problema": ""
+},
+"67": {
+"r": "B",
+"problema": ""
+},
+"68": {
+"r": "C",
+"problema": ""
+},
+"69": {
+"r": "D",
+"problema": "Leve: 1.600 é o mínimo que funciona, mas os guias de desenho do VCF 9.0 dizem 1.700 como mínimo recomendado. Manter D e explicar isso no comentário. Fonte: https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/design/design-library/external-services-design/datacenter-network-requirements/physical-datacenter-design-9-x.html"
+},
+"70": {
+"r": "D",
+"problema": ""
+},
+"71": {
+"r": "C",
+"problema": ""
+},
+"72": {
+"r": "C",
+"problema": ""
+},
+"73": {
+"r": "D",
+"problema": ""
+},
+"74": {
+"r": "A",
+"problema": ""
+},
+"75": {
+"r": "A",
+"problema": ""
+},
+"76": {
+"r": "B",
+"problema": ""
+},
+"77": {
+"r": "A",
+"problema": ""
+},
+"78": {
+"r": "AE",
+"problema": ""
+},
+"79": {
+"r": "A",
+"problema": ""
+},
+"80": {
+"r": "B",
+"problema": ""
+},
+"81": {
+"r": "A",
+"problema": ""
+},
+"82": {
+"r": "B",
+"problema": ""
+},
+"83": {
+"r": "B",
+"problema": ""
+},
+"84": {
+"r": "A",
+"problema": ""
+},
+"85": {
+"r": "C",
+"problema": ""
+},
+"86": {
+"r": "A",
+"problema": ""
+},
+"87": {
+"r": "C",
+"problema": ""
+},
+"88": {
+"r": "BD",
+"problema": ""
+},
+"89": {
+"r": "A",
+"problema": ""
+},
+"90": {
+"r": "B",
+"problema": ""
+},
+"91": {
+"r": "B",
+"problema": ""
+},
+"92": {
+"r": "D",
+"problema": ""
+},
+"93": {
+"r": "C",
+"problema": ""
+},
+"94": {
+"r": "C",
+"problema": ""
+},
+"95": {
+"r": "D",
+"problema": ""
+},
+"96": {
+"r": "AC",
+"problema": ""
+},
+"97": {
+"r": "D",
+"problema": ""
+},
+"98": {
+"r": "A",
+"problema": ""
+},
+"99": {
+"r": "C",
+"problema": ""
+},
+"100": {
+"r": "A",
+"problema": ""
+},
+"101": {
+"r": "AC",
+"problema": "Correta no 9.0. No 9.1 uma zona pode ter vários clusters vSphere, e C deixa de valer. Sugestão: citar 'VCF 9.0' no enunciado. Fonte: https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/design/vmware-cloud-foundation-concepts/vsphere-supervisor-deployment-types.html"
+},
+"102": {
+"r": "A",
+"problema": ""
+},
+"103": {
+"r": "D",
+"problema": ""
+},
+"104": {
+"r": "BC",
+"problema": "Resposta BC confirmada para o fluxo com conexão centralizada no 9.0. No 9.1 a conexão distribuída com cluster VNA também atende. Sugestão: citar 'VCF 9.0' no enunciado. Fonte: https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/vsphere-supervisor-installation-and-configuration/supervisor-networking-with-virtual-private-clouds/nsx-vpc-workflow-for-supervisor/requirements-for-supervisor-deployment-with-nsx-vpc.html"
+},
+"105": {
+"r": "C",
+"problema": "A documentação 9.0 diz que vSphere Pods só existem com NSX, mas a 9.1 aceita NSX e VDS, e a página do Supervisor simplificado 9.0 diz que incluir um balanceador (Avi ou Foundation) libera vSphere Pods; B e D ficam defensáveis (e conflita com a questão 102). Sugestão: citar 'no VCF 9.0' ou trocar a questão. Fontes: https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/vsphere-supervisor-installation-and-configuration/vsphere-supervisor-concepts/vsphere-iaas-control-plane-concepts/what-is-vsphere-with-tanzu.html ; https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/vsphere-supervisor-installation-and-configuration/vsphere-supervisor-concepts/vsphere-iaas-control-plane-concepts/what-is-vsphere-with-tanzu.html"
+},
+"106": {
+"r": "D",
+"problema": ""
+},
+"107": {
+"r": "C",
+"problema": ""
+},
+"108": {
+"r": "C",
+"problema": ""
+},
+"109": {
+"r": "A",
+"problema": ""
+},
+"110": {
+"r": "B",
+"problema": ""
+},
+"111": {
+"r": "B",
+"problema": ""
+},
+"112": {
+"r": "D",
+"problema": ""
+},
+"113": {
+"r": "C",
+"problema": ""
+},
+"114": {
+"r": "C",
+"problema": ""
+},
+"115": {
+"r": "A",
+"problema": ""
+},
+"116": {
+"r": "B",
+"problema": ""
+},
+"117": {
+"r": "AB",
+"problema": ""
+},
+"118": {
+"r": "B",
+"problema": ""
+},
+"119": {
+"r": "B",
+"problema": ""
+},
+"120": {
+"r": "B",
+"problema": ""
+},
+"121": {
+"r": "AE",
+"problema": ""
+},
+"122": {
+"r": "C",
+"problema": "Correta no 9.0. No 9.1 o NSX Manager do management domain pode ser compartilhado, e D também valeria; o enunciado já cita 9.0. Fonte: https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/building-your-private-cloud-infrastructure/working-with-workload-domains/deploy-a-vi-workload-domain-using-the-sddc-manager-ui.html"
+},
+"123": {
+"r": "AB",
+"problema": ""
+},
+"124": {
+"r": "BC",
+"problema": ""
+},
+"125": {
+"r": "B",
+"problema": ""
+}
+}

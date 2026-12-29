@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Certland: imagem para WhatsApp</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #fff; background: #1c2050; position: relative; }
+  .ceu { position: absolute; inset: 0; background: radial-gradient(900px 620px at 50% 1010px, #4a3f9c 0%, #2a2c6e 45%, #1c2050 100%); }
+  svg.cena { position: absolute; left: 0; top: 0; }
+  .topo { position: absolute; left: 72px; top: 60px; display: flex; align-items: center; gap: 20px; }
+  .topo svg { width: 92px; height: 92px; }
+  .topo b { font-size: 46px; font-weight: 800; letter-spacing: -.02em; display: block; line-height: 1; }
+  .topo span { font-size: 23px; color: #c9cdf5; letter-spacing: .01em; }
+  h1 { position: absolute; left: 72px; top: 200px; width: 960px; font-size: 90px; line-height: 1.04; white-space: nowrap; font-weight: 800; letter-spacing: -.035em; }
+  h1 em { font-style: normal; color: #ffc933; }
+  .sub { position: absolute; left: 72px; top: 418px; width: 920px; font-size: 34px; text-wrap: balance; line-height: 1.3; color: #e4e6ff; }
+  .sub b { color: #fff; }
+  .marcas { position: absolute; left: 72px; top: 578px; display: flex; flex-wrap: wrap; gap: 12px; width: 940px; }
+  .marcas span { font-size: 25px; font-weight: 600; padding: 9px 20px; border-radius: 999px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.22); }
+  .pe { position: absolute; left: 0; right: 0; bottom: 0; height: 236px; background: #14173d; padding: 34px 72px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  .presente { font-size: 32px; line-height: 1.22; }
+  .presente b { display: block; font-size: 46px; font-weight: 800; color: #ffc933; white-space: nowrap; letter-spacing: -.02em; }
+  .presente small { display: block; font-size: 24px; color: #c9cdf5; margin-top: 6px; }
+  .botao { flex: none; background: #ffc933; color: #1c2050; font-size: 36px; font-weight: 800; padding: 26px 34px; border-radius: 22px; letter-spacing: -.01em; box-shadow: 0 10px 0 #e08e10; }
+</style>
+</head>
+<body>
+<div class="ceu"></div>
+<svg class="cena" id="cena" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<div class="topo">
+  <svg viewBox="0 0 64 64"><path fill="#e5486d" d="M19 44 11 62.5l9.5-2.5 6 4L34 47z"/><path fill="#b8325a" d="M45 44l8 18.5-9.5-2.5-6 4L30 47z"/><g id="selo"></g><clipPath id="m"><circle cx="32" cy="27" r="20.5"/></clipPath><circle cx="32" cy="27" r="20.5" fill="#1c2050"/><g clip-path="url(#m)"><circle cx="32" cy="67" r="31.5" fill="#2fae6d"/><path fill="#fff" d="M20.5 26.5l5 2.5-5 2.5-5-2.5z"/><path fill="#8fd3f5" d="M15.5 29l5 2.5v9l-5-2.5z"/><path fill="#4a8fd6" d="M25.5 29l-5 2.5v9l5-2.5z"/><path fill="#fff3c4" d="M43.5 22.5l5 2.5-5 2.5-5-2.5z"/><path fill="#ffc933" d="M38.5 25l5 2.5v13l-5-2.5z"/><path fill="#e08e10" d="M48.5 25l-5 2.5v13l5-2.5z"/><path fill="#fff" d="M32 13.5l7 3.5-7 3.5-7-3.5z"/><path fill="#f58fb0" d="M25 17l7 3.5v23l-7-3.5z"/><path fill="#9a63cf" d="M39 17l-7 3.5v23l7-3.5z"/></g></svg>
+  <div><b>Certland</b><span>mundo das certificações</span></div>
+</div>
+
+<h1>Estude para a prova.<br><em>Erga a sua cidade.</em></h1>
+<p class="sub"><b>Simulados no formato da prova oficial</b>, cursos e laboratórios para 30 certificações. Cada acerto vira um prédio.</p>
+<div class="marcas"><span>AWS</span><span>Azure</span><span>Google Cloud</span><span>CompTIA</span><span>Cisco</span><span>ISC2</span></div>
+
+<div class="pe">
+  <div class="presente"><b>40 créditos de presente</b>ao criar a sua conta<small>Sem mensalidade. Créditos que não expiram.</small></div>
+  <div class="botao">certland.com.br</div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg", cena = document.getElementById("cena");
+const el = (pai, t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); pai.appendChild(e); return e; };
+const pts = (l) => l.map((p) => p.join(",")).join(" ");
+
+// selo dentado do logo
+{ const g = document.getElementById("selo"), l = []; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, r = i % 2 ? 26.7 : 24.3; l.push([(32 + Math.sin(a) * r).toFixed(2), (27 - Math.cos(a) * r).toFixed(2)]); } el(g, "polygon", { points: pts(l), fill: "#ffc933" }); }
+
+// estrelas
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 70; i++) el(cena, "circle", { cx: rnd() * 1080, cy: rnd() * 1000, r: 1 + rnd() * 2.2, fill: "#fff", opacity: .15 + rnd() * .5 });
+
+// nuvens e a ilha
+const nuvem = (x, y, k, o) => { const g = el(cena, "g", { fill: "#fff", opacity: o }); [[0, 0, 60], [55, -22, 48], [105, 4, 52], [-52, 10, 40], [30, 22, 56]].forEach(([dx, dy, r]) => el(g, "ellipse", { cx: x + dx * k, cy: y + dy * k, rx: r * k, ry: r * k * .62 })); };
+nuvem(120, 760, 1.1, .1); nuvem(930, 700, .9, .1);
+nuvem(190, 1085, 2.1, .95); nuvem(540, 1110, 2.6, .95); nuvem(880, 1085, 2.1, .95);
+el(cena, "ellipse", { cx: 540, cy: 1012, rx: 470, ry: 118, fill: "#1f8f57" });
+el(cena, "ellipse", { cx: 540, cy: 996, rx: 470, ry: 118, fill: "#2fae6d" });
+el(cena, "ellipse", { cx: 540, cy: 990, rx: 250, ry: 58, fill: "#3cc47d" });
+
+// prédio isométrico: (cx, by) é o canto da frente no chão
+function predio(cx, by, a, h, [topo, esq, dir], marco) {
+  const g = el(cena, "g", {});
+  el(g, "ellipse", { cx, cy: by - a / 2 + 6, rx: a * 1.25, ry: a * .62, fill: "#14532f", opacity: .35 });
+  el(g, "polygon", { points: pts([[cx - a, by - a / 2], [cx, by], [cx, by - h], [cx - a, by - a / 2 - h]]), fill: esq });
+  el(g, "polygon", { points: pts([[cx + a, by - a / 2], [cx, by], [cx, by - h], [cx + a, by - a / 2 - h]]), fill: dir });
+  el(g, "polygon", { points: pts([[cx, by - h], [cx + a, by - a / 2 - h], [cx, by - a - h], [cx - a, by - a / 2 - h]]), fill: topo });
+  const col = Math.max(2, Math.round(a / 17)), lin = Math.floor((h - 20) / 30);
+  for (let r = 0; r < lin; r++) for (let c = 0; c < col; c++) {
+    const u0 = (c + .22) / col, u1 = (c + .78) / col, v0 = 18 + r * 30, v1 = v0 + 16, on = rnd() > .3;
+    const E = (u, v) => [cx - a + u * a, by - a / 2 + u * a / 2 - v], D = (u, v) => [cx + a - u * a, by - a / 2 + u * a / 2 - v];
+    el(g, "polygon", { points: pts([E(u0, v0), E(u1, v0), E(u1, v1), E(u0, v1)]), fill: on ? "#fff6cf" : "#ffffff", opacity: on ? .95 : .28 });
+    el(g, "polygon", { points: pts([D(u0, v0), D(u1, v0), D(u1, v1), D(u0, v1)]), fill: "#fff", opacity: rnd() > .5 ? .5 : .2 });
+  }
+  if (marco) {
+    const ty = by - a / 2 - h;
+    el(g, "ellipse", { cx, cy: ty - 44, rx: a * 1.15, ry: a * .42, fill: "none", stroke: "#ffc933", "stroke-width": 9 });
+    el(g, "ellipse", { cx, cy: ty - 44, rx: a * 1.15, ry: a * .42, fill: "none", stroke: "#fff3c4", "stroke-width": 3 });
+    el(g, "rect", { x: cx - 3, y: ty - 30, width: 6, height: 30, fill: "#fff" });
+  }
+}
+const ROSA = ["#ffffff", "#f58fb0", "#9a63cf"], AZUL = ["#ffffff", "#8fd3f5", "#4a8fd6"], OURO = ["#fff3c4", "#ffc933", "#e08e10"], VERDE = ["#eafff3", "#7be0a8", "#2a9d63"], LILAS = ["#f3eaff", "#c7a6f0", "#7a4fc0"], CORAL = ["#fff0f3", "#ff8fa8", "#e5486d"];
+[ // de trás para a frente
+  [400, 935, 44, 150, AZUL], [540, 925, 50, 215, LILAS], [690, 938, 44, 170, CORAL],
+  [250, 975, 46, 120, OURO], [840, 978, 46, 135, VERDE],
+  [330, 1010, 52, 205, ROSA], [760, 1012, 52, 190, AZUL],
+  [540, 1035, 70, 285, ROSA, true],
+  [150, 1030, 40, 80, VERDE], [935, 1032, 40, 90, OURO],
+  [420, 1062, 46, 120, OURO], [660, 1064, 46, 105, VERDE],
+].forEach((p) => predio(...p));
+</script>
+</body>
+</html>

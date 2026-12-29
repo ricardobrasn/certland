@@ -1,0 +1,793 @@
+[
+ {
+  "dominio": 4,
+  "enunciado": "Como os sete princípios orientadores do ITIL devem ser usados em conjunto?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Todos devem ser considerados, dando peso maior aos mais relevantes no caso",
+    "Os princípios interagem e se reforçam; a importância de cada um varia conforme a situação."
+   ],
+   [
+    "Todos devem ser aplicados com o mesmo peso, na ordem em que são apresentados",
+    "Não há ordem obrigatória nem peso igual em qualquer situação."
+   ],
+   [
+    "Apenas um deve ser escolhido por iniciativa, para evitar orientações em conflito",
+    "Eles se complementam; usar só um empobrece a decisão."
+   ],
+   [
+    "Apenas os que a equipe já domina devem ser usados até que haja treinamento formal",
+    "Familiaridade não é critério de relevância."
+   ]
+  ],
+  "resolver": "Evite os extremos \"só um\" e \"todos iguais\". O uso correto considera o conjunto e pondera a relevância.",
+  "executar": [
+   "Escolha uma decisão a tomar nesta semana.",
+   "Dê nota de zero a três à relevância de cada princípio.",
+   "Discuta com a equipe os de maior nota."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma equipe mede a situação de um serviço, aproveita o que funciona e então faz pequenas melhorias mensais, revendo o rumo com os usuários. Quais princípios estão sendo combinados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Comece de onde você está e progrida iterativamente com feedback",
+    "Primeiro se avalia o estado atual; depois se evolui em etapas com retorno."
+   ],
+   [
+    "Otimize e automatize e pense e trabalhe holisticamente",
+    "Não há automação nem análise de interações entre partes do sistema."
+   ],
+   [
+    "Mantenha simples e prático e otimize e automatize",
+    "O caso não descreve redução de complexidade nem automação."
+   ],
+   [
+    "Foco no valor e pense e trabalhe holisticamente",
+    "Podem estar implícitos, mas as ações descritas são avaliar o atual e iterar."
+   ]
+  ],
+  "resolver": "Associe cada trecho a um princípio: \"aproveita o que funciona\" e \"pequenas melhorias mensais\" com retorno.",
+  "executar": [
+   "Escreva a situação atual de um serviço em três linhas.",
+   "Defina uma melhoria de no máximo um mês.",
+   "Agende a conversa com os usuários ao final."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como o princípio \"colabore e promova visibilidade\" ajuda a aplicar o \"mantenha simples e prático\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Ao tornar o trabalho visível, revela etapas desnecessárias que podem ser removidas",
+    "Com o fluxo à vista de todos, a complexidade sem valor aparece e pode ser eliminada."
+   ],
+   [
+    "Ao reunir mais pessoas, garante que nenhuma etapa existente seja questionada",
+    "Visibilidade serve justamente para questionar o que não gera valor."
+   ],
+   [
+    "Ao multiplicar relatórios, assegura que cada exceção tenha seu próprio procedimento",
+    "Isso aumenta a complexidade."
+   ],
+   [
+    "Ao exigir consenso, impede que alguém proponha uma simplificação",
+    "Colaboração não exige consenso nem bloqueia propostas."
+   ]
+  ],
+  "resolver": "Pergunte o que a transparência permite enxergar: excesso, repetição e espera.",
+  "executar": [
+   "Desenhe o fluxo com quem o executa.",
+   "Peça a cada um que marque a etapa menos útil.",
+   "Discuta a mais votada."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Por que o \"foco no valor\" depende de \"pensar e trabalhar holisticamente\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Porque o valor resulta do trabalho de ponta a ponta, e não de uma parte isolada",
+    "Só com a visão completa se percebe como cada elemento contribui para o valor."
+   ],
+   [
+    "Porque o valor só pode ser calculado depois que todos os custos forem automatizados",
+    "Automação não é condição para entender valor."
+   ],
+   [
+    "Porque o valor é igual para todas as partes interessadas em qualquer contexto",
+    "O valor é subjetivo e varia entre partes interessadas."
+   ],
+   [
+    "Porque o valor é definido em cada departamento e depois somado pela direção",
+    "Somar visões departamentais não equivale à visão integrada."
+   ]
+  ],
+  "resolver": "Consumidores percebem o resultado completo. Uma parte excelente não compensa um todo que falha.",
+  "executar": [
+   "Siga um pedido do início ao fim.",
+   "Anote cada área envolvida.",
+   "Pergunte ao consumidor em que ponto a experiência piorou."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa automatizou o envio de avisos a clientes. A automação funciona, mas ninguém verificou se os clientes queriam os avisos, e as reclamações subiram. Qual princípio deveria ter guiado o \"otimize e automatize\"?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Foco no valor",
+    "Sem saber se há valor para o cliente, otimizar e automatizar pode apenas ampliar o incômodo."
+   ],
+   [
+    "Comece de onde você está",
+    "O caso não descreve descarte do que existia."
+   ],
+   [
+    "Mantenha simples e prático",
+    "O envio funciona sem indício de complexidade."
+   ],
+   [
+    "Progrida iterativamente com feedback",
+    "Ajudaria a detectar o erro, mas o que faltou na origem foi perguntar sobre valor."
+   ]
+  ],
+  "resolver": "A pista é \"ninguém verificou se os clientes queriam\". A dúvida sobre valor vem antes da eficiência.",
+  "executar": [
+   "Pergunte a dez clientes quais avisos são úteis.",
+   "Desligue os que ninguém deseja.",
+   "Compare as reclamações antes e depois."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma seguradora criou seus próprios princípios corporativos. Como isso se relaciona aos princípios orientadores do ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Pode adotar os do ITIL, adaptá-los ou usar os próprios, desde que os comunique",
+    "O ITIL é adaptável, e o corpo diretivo pode definir princípios próprios e divulgá-los."
+   ],
+   [
+    "Deve descartar os próprios, porque o ITIL exige os sete na redação original",
+    "Não existe essa exigência."
+   ],
+   [
+    "Deve usar os próprios só na área de negócios e os do ITIL só na tecnologia",
+    "Conjuntos separados reforçariam silos."
+   ],
+   [
+    "Deve submeter os próprios à aprovação da PeopleCert antes de utilizá-los",
+    "Não há processo de aprovação desse tipo."
+   ]
+  ],
+  "resolver": "O ITIL oferece orientação, não norma obrigatória. Importa ter princípios claros e conhecidos por todos.",
+  "executar": [
+   "Coloque os princípios da empresa ao lado dos sete do ITIL.",
+   "Marque semelhanças e lacunas.",
+   "Proponha ajustes ao responsável."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais combinações entre princípios orientadores fazem sentido segundo o ITIL? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Simplificar um processo antes de automatizá-lo",
+    "\"Mantenha simples e prático\" prepara o terreno para \"otimize e automatize\"."
+   ],
+   [
+    "Dar visibilidade ao progresso para obter feedback melhor",
+    "A transparência alimenta as iterações com retorno mais útil."
+   ],
+   [
+    "Automatizar logo para evitar a colaboração entre equipes",
+    "A automação não substitui a colaboração."
+   ],
+   [
+    "Trabalhar em iterações para dispensar a visão do todo",
+    "As iterações devem ser feitas sem perder o conjunto."
+   ],
+   [
+    "Focar no valor para justificar a falta de transparência",
+    "Valor e transparência se reforçam, não se excluem."
+   ]
+  ],
+  "resolver": "Princípios se reforçam. Toda alternativa que usa um para anular outro está errada.",
+  "executar": [
+   "Escolha dois princípios ao acaso.",
+   "Descreva um caso real em que um ajudou o outro.",
+   "Repita com outro par."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em relação a que tipo de iniciativa os princípios orientadores do ITIL podem ser aplicados?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A qualquer iniciativa ou relação com partes interessadas",
+    "Eles são universais e valem para diferentes trabalhos, decisões e relacionamentos."
+   ],
+   [
+    "A iniciativas de melhoria de serviços de TI que já estejam em produção",
+    "Restringe os princípios a um único tipo de trabalho."
+   ],
+   [
+    "A projetos conduzidos com métodos ágeis e entregas curtas",
+    "Eles independem do método de trabalho."
+   ],
+   [
+    "A decisões estratégicas tomadas pelo corpo diretivo",
+    "Valem em todos os níveis, inclusive na rotina operacional."
+   ]
+  ],
+  "resolver": "Universalidade é a marca dos princípios. Restrições de método, nível ou fase estão erradas.",
+  "executar": [
+   "Pegue uma tarefa que não seja de TI, como contratar alguém.",
+   "Veja quais princípios ajudam.",
+   "Anote o que faria diferente."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como o ITIL define governança?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O sistema pelo qual uma organização é dirigida e controlada",
+    "É a definição: governança trata de direção e controle da organização."
+   ],
+   [
+    "O conjunto de recursos usado para realizar um trabalho",
+    "Essa é a ideia de prática de gestão."
+   ],
+   [
+    "O registro das decisões tomadas pelos gerentes de serviço",
+    "Registrar decisões pode ajudar, mas não define governança."
+   ],
+   [
+    "O processo de aprovação de mudanças nos ambientes de produção",
+    "Isso se refere à autorização de mudanças, tema de uma prática específica."
+   ]
+  ],
+  "resolver": "As palavras-chave são \"dirigida\" e \"controlada\", aplicadas à organização como um todo.",
+  "executar": [
+   "Descubra quem dirige e controla sua organização.",
+   "Localize as políticas que essa instância aprovou.",
+   "Verifique se sua equipe as conhece."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quem é responsável, no mais alto nível, pelo desempenho e pela conformidade de uma organização?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O corpo diretivo, como um conselho de administração",
+    "É a pessoa ou o grupo que presta contas no nível mais alto pelo desempenho e pela conformidade."
+   ],
+   [
+    "A auditoria externa contratada pela organização",
+    "Ela verifica e informa, mas não responde pelo desempenho."
+   ],
+   [
+    "O gerente de nível de serviço de cada produto",
+    "Atua em acordos específicos, não na organização inteira."
+   ],
+   [
+    "A equipe de gestão de riscos corporativos",
+    "Apoia as decisões, mas a prestação de contas final é do corpo diretivo."
+   ]
+  ],
+  "resolver": "\"Mais alto nível\" e \"prestação de contas\" apontam para o corpo diretivo (governing body).",
+  "executar": [
+   "Procure no site da empresa quem compõe a instância máxima.",
+   "Leia as atribuições publicadas.",
+   "Identifique como a tecnologia chega à pauta dela."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais são as quatro atividades da governança da tecnologia digital descritas no ITIL (Versão 5)?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Engajar, avaliar, direcionar e monitorar",
+    "A versão 5 inclui o engajamento das partes interessadas ao lado de avaliar, direcionar e monitorar."
+   ],
+   [
+    "Planejar, executar, verificar e agir corretivamente",
+    "É o ciclo PDCA, usado em melhoria."
+   ],
+   [
+    "Descobrir, desenhar, construir e operar",
+    "São atividades da cadeia de valor."
+   ],
+   [
+    "Identificar, analisar, tratar e aceitar",
+    "Lembram etapas de gestão de riscos."
+   ]
+  ],
+  "resolver": "Além das três atividades conhecidas de versões anteriores, a versão 5 destaca engajar as partes interessadas.",
+  "executar": [
+   "Memorize a sequência engajar, avaliar, direcionar, monitorar.",
+   "Escreva um exemplo real de cada uma.",
+   "Veja qual quase não acontece na sua organização."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Um conselho aprova uma política de uso de dados e define que os investimentos em nuvem terão prioridade neste ano. Qual atividade de governança está sendo realizada?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Direcionar",
+    "Estabelecer políticas e prioridades de investimento é dar direção à organização."
+   ],
+   [
+    "Avaliar",
+    "Avaliar seria examinar estratégia, portfólios e relacionamentos antes de decidir."
+   ],
+   [
+    "Monitorar",
+    "Monitorar seria acompanhar se o desempenho segue a direção definida."
+   ],
+   [
+    "Engajar",
+    "Engajar seria identificar partes interessadas e entender suas expectativas."
+   ]
+  ],
+  "resolver": "Aprovar política e priorizar investimento são atos de definição de rumo.",
+  "executar": [
+   "Reúna as políticas vigentes sobre tecnologia.",
+   "Verifique data e responsável de cada uma.",
+   "Confirme se as prioridades de investimento combinam com elas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Todo trimestre, o corpo diretivo confere se o desempenho dos serviços e das práticas está de acordo com as políticas definidas. Que atividade é essa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Monitorar",
+    "Verificar o desempenho em relação às políticas e à direção é monitorar."
+   ],
+   [
+    "Direcionar",
+    "Direcionar é estabelecer políticas e rumos, algo que já foi feito."
+   ],
+   [
+    "Engajar",
+    "Não se trata de levantar expectativas ou firmar compromissos com partes interessadas."
+   ],
+   [
+    "Melhorar",
+    "Melhoria pode ser consequência, mas não é uma das atividades de governança."
+   ]
+  ],
+  "resolver": "As políticas já existem; o conselho checa se são seguidas e se o desempenho corresponde.",
+  "executar": [
+   "Escolha uma política e um indicador que mostre seu cumprimento.",
+   "Apresente o resultado à instância diretiva.",
+   "Registre a decisão tomada."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Diante de um novo concorrente e de mudanças nas expectativas dos clientes, o corpo diretivo reexamina a estratégia, os portfólios e as relações com terceiros. Qual atividade de governança é essa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Avaliar",
+    "A avaliação é feita regularmente, conforme evoluem as necessidades e as circunstâncias externas."
+   ],
+   [
+    "Direcionar",
+    "A direção virá depois, com base no que a avaliação mostrar."
+   ],
+   [
+    "Monitorar",
+    "Monitorar compara desempenho com a direção vigente; aqui a própria estratégia é revista."
+   ],
+   [
+    "Auditar",
+    "Auditoria verifica conformidade e não faz parte das quatro atividades."
+   ]
+  ],
+  "resolver": "\"Reexamina estratégia, portfólios e relações\" descreve a análise que antecede uma nova direção.",
+  "executar": [
+   "Liste mudanças externas do último semestre.",
+   "Pergunte se a estratégia as considera.",
+   "Leve as lacunas à próxima reunião diretiva."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Antes de ampliar o uso de dados de clientes, o corpo diretivo identifica as partes interessadas, alinha com elas os resultados esperados e assume compromissos sobre o que fará se houver violação. Qual atividade de governança está em andamento?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Engajar",
+    "Engajar envolve compreender as partes interessadas e firmar compromissos claros, inclusive sobre descumprimentos."
+   ],
+   [
+    "Avaliar",
+    "Avaliar é examinar estratégia, portfólios e relacionamentos da organização."
+   ],
+   [
+    "Monitorar",
+    "Ainda não há desempenho a acompanhar."
+   ],
+   [
+    "Direcionar",
+    "Não houve ainda definição de política ou atribuição de responsabilidades internas."
+   ]
+  ],
+  "resolver": "Identificar partes, alinhar resultados e assumir compromissos forma o núcleo do engajamento.",
+  "executar": [
+   "Liste quem é afetado pelo uso dos dados.",
+   "Escreva o compromisso assumido com cada grupo.",
+   "Defina a ação em caso de quebra do compromisso."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Qual é a principal diferença entre governança e gestão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Governança define direção e supervisiona; gestão executa dentro dessa direção",
+    "O corpo diretivo direciona e acompanha, e os gestores conduzem o trabalho nesses limites."
+   ],
+   [
+    "Governança cuida de tecnologia; gestão cuida de pessoas e de orçamento",
+    "Ambas podem envolver tecnologia, pessoas e orçamento."
+   ],
+   [
+    "Governança atua no curto prazo; gestão atua no longo prazo",
+    "A governança costuma olhar mais longe, não o contrário."
+   ],
+   [
+    "Governança é opcional; gestão é obrigatória",
+    "Toda organização é dirigida de algum modo por um corpo diretivo."
+   ]
+  ],
+  "resolver": "Separe quem aponta o rumo e verifica de quem realiza. Os dois lados precisam estar alinhados.",
+  "executar": [
+   "Escreva duas colunas: decide o rumo e executa.",
+   "Distribua decisões recentes entre elas.",
+   "Discuta as que ficaram no lugar errado."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Por que se diz que a governança tem natureza habilitadora?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Porque dá direção e limites claros, com os quais as equipes podem agir com confiança",
+    "Com rumo, políticas e responsabilidades conhecidos, as equipes decidem melhor e com autonomia."
+   ],
+   [
+    "Porque concede às equipes permissão para ignorar as políticas quando houver urgência",
+    "Governança habilitadora não significa descumprir políticas."
+   ],
+   [
+    "Porque concentra as decisões operacionais no conselho, o que poupa trabalho às equipes",
+    "Centralizar a operação atrasa e não habilita ninguém."
+   ],
+   [
+    "Porque substitui as práticas de gestão nas organizações que têm pouca maturidade",
+    "Governança e práticas são componentes distintos e complementares."
+   ]
+  ],
+  "resolver": "Habilitar é criar condições para agir bem. Limites claros permitem autonomia responsável.",
+  "executar": [
+   "Pergunte à equipe quais decisões ela evita por não saber se pode.",
+   "Leve a lista à liderança.",
+   "Transforme as respostas em limites escritos."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O corpo diretivo delegou a governança dos produtos digitais a um comitê de uma unidade de negócio. O que deve ser mantido, segundo o ITIL?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A supervisão do corpo diretivo, para garantir alinhamento aos objetivos da organização",
+    "Delegar não elimina a necessidade de visibilidade e alinhamento no nível mais alto."
+   ],
+   [
+    "A aprovação do corpo diretivo para cada mudança feita nos produtos digitais da unidade",
+    "Isso anularia a delegação e sobrecarregaria o conselho."
+   ],
+   [
+    "A independência total do comitê, para que a unidade defina os próprios objetivos sem interferência",
+    "Sem supervisão, a unidade pode se afastar dos objetivos gerais."
+   ],
+   [
+    "A responsabilidade exclusiva do comitê perante os órgãos reguladores",
+    "O corpo diretivo continua respondendo pela conformidade da organização."
+   ]
+  ],
+  "resolver": "Delega-se a atividade, não a prestação de contas. Os extremos são controle total e abandono.",
+  "executar": [
+   "Defina o que o comitê decide sozinho.",
+   "Combine quais informações sobem ao conselho e com que frequência.",
+   "Reveja o acordo a cada ano."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "No Sistema de Valor do ITIL, como a governança se relaciona com a melhoria contínua?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "A governança também é melhorada e deve ter visibilidade dos resultados das melhorias",
+    "A melhoria vale para todos os componentes, e o corpo diretivo acompanha os resultados e o valor medido."
+   ],
+   [
+    "A governança aprova as melhorias, mas não é objeto de melhoria, pois define as regras",
+    "Nenhum componente está isento de melhoria."
+   ],
+   [
+    "A melhoria contínua é executada pela governança, e as equipes apenas recebem os resultados",
+    "A melhoria acontece em todos os níveis."
+   ],
+   [
+    "A governança e a melhoria contínua são independentes, para evitar conflito de interesses",
+    "Elas se conectam dentro do mesmo sistema."
+   ]
+  ],
+  "resolver": "Há relação nos dois sentidos: a governança acompanha melhorias e também evolui.",
+  "executar": [
+   "Inclua as melhorias em curso na pauta diretiva.",
+   "Mostre valor obtido, não só tarefas concluídas.",
+   "Pergunte o que melhorar na própria reunião."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "O que o termo governança da tecnologia digital abrange?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O sistema, baseado em pessoas, que governa o uso atual e futuro da tecnologia digital",
+    "Envolve direção, supervisão e prestação de contas sobre como a tecnologia é e será usada."
+   ],
+   [
+    "O software que bloqueia automaticamente o uso indevido de equipamentos da organização",
+    "Ferramentas podem apoiar, mas a governança é um sistema de pessoas."
+   ],
+   [
+    "O departamento que administra servidores, redes e licenças da organização",
+    "Isso é operação e gestão de ativos."
+   ],
+   [
+    "O conjunto de leis que regulamenta a oferta de serviços digitais no país",
+    "Leis influenciam a governança, porém são externas à organização."
+   ]
+  ],
+  "resolver": "Observe dois pontos da definição: é humano e olha para o presente e o futuro.",
+  "executar": [
+   "Liste tecnologias em uso e em estudo.",
+   "Verifique quem responde por cada decisão.",
+   "Aponte as que não têm responsável definido."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Em uma organização, a direção é centralizada, mas as equipes têm liberdade para decidir como executar. Em outra, unidades com autoridade própria seguem estruturas formais comuns. O que os casos mostram sobre governança?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Existem padrões diferentes de governança, e a escolha depende do contexto",
+    "Autoridade e forma de controle variam conforme cultura, setor, complexidade e outros fatores."
+   ],
+   [
+    "A primeira tem governança, e a segunda não tem, por distribuir a autoridade",
+    "Autoridade distribuída também é uma forma de governança."
+   ],
+   [
+    "A segunda está errada, pois a governança precisa ser sempre centralizada",
+    "Não há padrão único correto."
+   ],
+   [
+    "Ambas estão incompletas, pois governança exige controle direto da execução",
+    "Controle direto da execução não é requisito."
+   ]
+  ],
+  "resolver": "Os cenários descrevem arranjos distintos e válidos. O ITIL não aponta um padrão superior aos demais.",
+  "executar": [
+   "Descreva como sua organização distribui autoridade.",
+   "Diga se o controle é formal ou baseado em cultura.",
+   "Avalie se isso combina com o setor em que atua."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Quais situações são responsabilidade da governança, e não da gestão do dia a dia? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Definir a política de uso aceitável de dados na organização",
+    "Estabelecer políticas é parte de direcionar."
+   ],
+   [
+    "Prestar contas pela conformidade com regulações externas",
+    "A responsabilidade final pela conformidade é do corpo diretivo."
+   ],
+   [
+    "Atender uma solicitação de acesso a um sistema",
+    "É trabalho operacional de atendimento."
+   ],
+   [
+    "Escalar a equipe de plantão para o feriado",
+    "É decisão de gestão operacional."
+   ],
+   [
+    "Atualizar a versão de um servidor de aplicação",
+    "É atividade técnica executada por equipes."
+   ]
+  ],
+  "resolver": "Procure política e prestação de contas. Tarefas de execução pertencem à gestão e às equipes.",
+  "executar": [
+   "Liste dez decisões da última semana.",
+   "Marque as que definem política ou prestação de contas.",
+   "Confirme se foram tomadas pela instância certa."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "As equipes de produto criaram metas próprias, bem executadas, mas que contrariam a estratégia aprovada pelo conselho. O que a governança deve assegurar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Que atividades e práticas sigam a direção definida pelo corpo diretivo",
+    "O alinhamento entre execução e direção é uma das finalidades da governança."
+   ],
+   [
+    "Que as equipes deixem de definir metas e recebam tarefas prontas",
+    "Metas próprias são possíveis quando alinhadas à direção."
+   ],
+   [
+    "Que a estratégia seja alterada para refletir as metas das equipes",
+    "A estratégia pode evoluir, mas não por simples desalinhamento."
+   ],
+   [
+    "Que cada equipe tenha um membro do conselho entre seus integrantes",
+    "O alinhamento não depende dessa presença."
+   ]
+  ],
+  "resolver": "Boa execução em direção errada continua sendo problema. Falta alinhar equipes e corpo diretivo.",
+  "executar": [
+   "Coloque as metas da equipe ao lado dos objetivos estratégicos.",
+   "Ligue cada meta a um objetivo.",
+   "Reveja as que ficarem soltas."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Como o ITIL (Versão 5) define cadeia de valor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "O conjunto completo de atividades que viabiliza valor pela oferta de um produto ou serviço",
+    "Na versão 5, essas atividades são as oito do ciclo de vida de produtos e serviços."
+   ],
+   [
+    "A série de etapas que uma organização percorre para atender a um pedido específico",
+    "Um percurso específico é um fluxo de valor, não a cadeia de valor inteira."
+   ],
+   [
+    "O grupo de fornecedores que participam da entrega de um produto físico",
+    "Isso se aproxima de cadeia de suprimentos."
+   ],
+   [
+    "A soma dos lucros que cada departamento gera ao vender um serviço",
+    "O conceito trata de atividades, não de lucro por departamento."
+   ]
+  ],
+  "resolver": "\"Conjunto completo de atividades\" é a pista. Um caminho particular por essas atividades é outro conceito.",
+  "executar": [
+   "Liste as atividades que sua organização realiza, do reconhecimento da necessidade ao suporte.",
+   "Marque as feitas por terceiros.",
+   "Veja se alguma está sem dono."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Na versão 5 do ITIL, quais atividades formam a cadeia de valor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "As oito atividades do ciclo de vida de produtos e serviços",
+    "Descobrir, desenhar, adquirir, construir, fazer a transição, operar, entregar e suportar compõem a cadeia."
+   ],
+   [
+    "As seis atividades da versão 4, de planejar a entregar e suportar",
+    "Esse era o modelo da versão 4, substituído na versão 5."
+   ],
+   [
+    "As atividades de governança, que cabem ao corpo diretivo",
+    "São do componente governança."
+   ],
+   [
+    "Os sete passos de melhoria, da visão à relevância das melhorias",
+    "São do modelo de melhoria contínua."
+   ]
+  ],
+  "resolver": "Cuidado com o conteúdo da versão 4: a cadeia de seis atividades deu lugar às oito do ciclo de vida.",
+  "executar": [
+   "Escreva as oito atividades.",
+   "Ao lado, anote um exemplo de trabalho do seu serviço em cada uma.",
+   "Compare com as seis da versão 4, se você já as conhecia."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "Uma empresa revende e dá suporte a um software criado por outra organização. Ela precisa executar todas as atividades da cadeia de valor?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Não, ela pode realizar apenas parte das atividades, e parceiros realizam as demais",
+    "A distribuição das atividades varia com o propósito, o modelo operacional e a forma de contratação."
+   ],
+   [
+    "Não, porque revendedores não possuem cadeia de valor nem precisam gerenciar atividades",
+    "Toda organização que oferece produtos ou serviços realiza atividades que viabilizam valor."
+   ],
+   [
+    "Sim, porque o ITIL só reconhece organizações que executam as oito atividades",
+    "O ITIL admite organizações que executam somente algumas."
+   ],
+   [
+    "Sim, mas pode terceirizar no máximo metade das atividades previstas",
+    "Não existe esse limite."
+   ]
+  ],
+  "resolver": "O produto passa por todas as atividades, mas elas podem ser divididas entre organizações.",
+  "executar": [
+   "Desenhe as oito atividades para um software contratado.",
+   "Pinte de cores diferentes as suas e as do fornecedor.",
+   "Confira se o contrato reflete essa divisão."
+  ]
+ },
+ {
+  "dominio": 4,
+  "enunciado": "No ITIL, qual é a relação entre cadeia de valor e práticas de gestão?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Cada atividade da cadeia é apoiada por várias práticas",
+    "As práticas fornecem recursos e capacidades às atividades, e uma prática pode apoiar várias delas."
+   ],
+   [
+    "Cada atividade da cadeia corresponde a uma única prática",
+    "São oito atividades e 34 práticas, sem correspondência exclusiva."
+   ],
+   [
+    "Cada prática pertence a apenas uma atividade da cadeia",
+    "Práticas como gestão do conhecimento apoiam todas as atividades."
+   ],
+   [
+    "Cada prática substitui uma atividade quando atinge maturidade",
+    "Práticas viabilizam atividades, não as substituem."
+   ]
+  ],
+  "resolver": "A relação é de muitos para muitos. Alternativas com \"única\" ou \"apenas uma\" não se sustentam.",
+  "executar": [
+   "Monte uma tabela com as oito atividades nas colunas.",
+   "Marque onde atuam três práticas que você usa.",
+   "Observe quais aparecem em mais colunas."
+  ]
+ }
+]

@@ -1,0 +1,884 @@
+[
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa de saúde teme que tráfego HTTPS capturado hoje seja decifrado no futuro por computadores quânticos. O portal fica atrás de um Application Load Balancer, e clientes antigos que só falam TLS 1.2 ainda precisam se conectar. O que o engenheiro deve configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Uma política de segurança do listener com PQ no nome, que aceite TLS 1.3 e TLS 1.2",
+        "As políticas PQ oferecem troca de chaves híbrida pós-quântica em TLS 1.3 e as variantes 1-2 mantêm os clientes de TLS 1.2 com troca clássica."
+      ],
+      [
+        "Um certificado do ACM com chave RSA de 4096 bits no listener, mantendo a política atual",
+        "O tamanho da chave do certificado protege a autenticação, não a troca de chaves contra ataque quântico futuro."
+      ],
+      [
+        "Uma política que aceite apenas TLS 1.3, sem qualquer grupo de troca de chaves pós-quântico",
+        "Ela derruba os clientes de TLS 1.2 e continua sem proteção pós-quântica."
+      ],
+      [
+        "Um listener TCP no ALB para repassar o TLS intacto",
+        "O ALB só aceita listeners HTTP e HTTPS; repasse de TCP é recurso do Network Load Balancer."
+      ]
+    ],
+    "resolver": "O risco descrito é capturar agora e decifrar depois, que se resolve na troca de chaves. A política PQ do ELB trata disso sem excluir quem usa TLS 1.2.",
+    "executar": [
+      "Liste as políticas com `aws elbv2 describe-ssl-policies --query \"SslPolicies[?contains(Name,'PQ')].Name\"`.",
+      "Aplique com `aws elbv2 modify-listener --listener-arn ARN_DO_LISTENER --ssl-policy ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`.",
+      "Confira nos logs de acesso do ALB os campos de cifra e protocolo usados pelos clientes."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma auditoria encontrou leituras via HTTP simples em um bucket S3 que guarda laudos. É preciso impedir qualquer requisição sem TLS, vinda de qualquer identidade, inclusive administradores da conta. Qual controle atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Bucket policy com `Deny` para `s3:*` quando `aws:SecureTransport` for `false`",
+        "O Deny explícito com essa chave vale para todos os principais e rejeita toda requisição feita sem TLS."
+      ],
+      [
+        "Bucket policy com `Allow` para `s3:*` quando `aws:SecureTransport` for `true`",
+        "Um Allow condicional não bloqueia quem já tem permissão por política de identidade na mesma conta."
+      ],
+      [
+        "Criptografia padrão do bucket com SSE-KMS e chave gerenciada pelo cliente",
+        "Isso protege os dados em repouso e não exige HTTPS na conexão."
+      ],
+      [
+        "Bloqueio de acesso público do S3 ativado no nível da conta e do bucket",
+        "Ele barra acesso público, mas identidades autorizadas continuariam podendo usar HTTP."
+      ]
+    ],
+    "resolver": "A exigência é negar, e para todos. Só um Deny explícito vence permissões já concedidas; `aws:SecureTransport` é a chave que diz se houve TLS.",
+    "executar": [
+      "Escreva a política com `Effect: Deny`, `Principal: \"*\"` e os ARNs do bucket e de `bucket/*`.",
+      "Aplique com `aws s3api put-bucket-policy --bucket NOME_DO_BUCKET --policy file://politica.json`.",
+      "Teste com `aws s3 ls s3://NOME_DO_BUCKET --endpoint-url http://s3.REGIAO.amazonaws.com` e espere AccessDenied."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um banco exige que o TLS dos aplicativos móveis seja encerrado somente dentro dos contêineres, sem que nenhum componente intermediário tenha acesso ao texto claro ou à chave privada. O tráfego precisa ser distribuído entre várias tarefas. Qual solução usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Network Load Balancer com listener TCP na porta 443",
+        "O listener TCP encaminha os bytes cifrados sem decifrar, e o TLS termina apenas nas tarefas."
+      ],
+      [
+        "Network Load Balancer com listener TLS na porta 443 e grupo de destino TLS",
+        "O listener TLS encerra a sessão no balanceador e recifra depois, portanto há texto claro no intermediário."
+      ],
+      [
+        "Application Load Balancer com listener HTTPS e grupo de destino HTTPS",
+        "O ALB decifra a requisição para rotear na camada 7 antes de abrir outra conexão com o destino."
+      ],
+      [
+        "Amazon CloudFront com política de origem somente HTTPS e certificado do ACM",
+        "O CloudFront encerra o TLS do cliente na borda e precisa do certificado com a chave."
+      ]
+    ],
+    "resolver": "\"Nenhum intermediário com texto claro\" pede repasse do TLS. Listener TCP no NLB repassa; listener TLS, HTTPS ou CloudFront encerram a sessão.",
+    "executar": [
+      "Crie o grupo de destino com `aws elbv2 create-target-group --name tg-tls --protocol TCP --port 443 --vpc-id VPC_ID --target-type ip`.",
+      "Crie o listener com `aws elbv2 create-listener --load-balancer-arn ARN_DO_NLB --protocol TCP --port 443 --default-actions Type=forward,TargetGroupArn=ARN_DO_TG`.",
+      "Valide com `openssl s_client -connect NOME_DO_NLB:443` e veja que o certificado é o do contêiner."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um banco RDS for PostgreSQL 14 aceita conexões com e sem SSL. A equipe precisa que conexões em texto claro sejam recusadas pelo próprio banco. Qual é a forma correta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Definir `rds.force_ssl` como 1 em um grupo de parâmetros personalizado do banco",
+        "Com esse parâmetro em 1, o RDS for PostgreSQL recusa conexões que não usem SSL."
+      ],
+      [
+        "Ativar a criptografia de armazenamento com uma chave gerenciada pelo cliente no KMS",
+        "A criptografia de armazenamento cuida dos dados em repouso, não das conexões."
+      ],
+      [
+        "Trocar a autoridade certificadora da instância para `rds-ca-rsa2048-g1`",
+        "Trocar a CA muda o certificado apresentado, sem obrigar clientes a usar SSL."
+      ],
+      [
+        "Permitir só a porta 5432 no grupo de segurança da instância",
+        "A mesma porta serve conexões com e sem SSL, então o filtro não distingue os casos."
+      ]
+    ],
+    "resolver": "Quem precisa recusar é o mecanismo do banco. No PostgreSQL do RDS isso é o `rds.force_ssl`, que até a versão 14 vem desligado.",
+    "executar": [
+      "Crie um grupo de parâmetros da família `postgres14` e associe à instância.",
+      "Rode `aws rds modify-db-parameter-group --db-parameter-group-name NOME_DO_GRUPO --parameters \"ParameterName=rds.force_ssl,ParameterValue=1,ApplyMethod=immediate\"`.",
+      "Reinicie se a instância acabou de receber o grupo e teste com `sslmode=disable`, que deve falhar."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma distribuição do CloudFront tem um Application Load Balancer como origem personalizada. A política interna exige TLS do navegador até a borda e também da borda até o ALB, com redirecionamento de quem digitar HTTP. Quais configurações são necessárias? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Política de protocolo do visualizador `Redirect HTTP to HTTPS` no comportamento de cache",
+        "Ela redireciona quem chega por HTTP e garante TLS entre o navegador e a borda."
+      ],
+      [
+        "Política de protocolo da origem `HTTPS only`, com certificado válido no listener do ALB",
+        "Ela obriga o CloudFront a abrir conexão TLS com a origem, fechando o segundo trecho."
+      ],
+      [
+        "Política de protocolo da origem `Match viewer`, com o listener HTTP 80 do ALB mantido ativo",
+        "Ela só repete o protocolo do visualizador e não garante por si TLS até a origem."
+      ],
+      [
+        "Origin Access Control associado à origem do ALB",
+        "O OAC assina requisições para origens como S3 e Lambda, não para um ALB, e não define TLS."
+      ],
+      [
+        "Criptografia em nível de campo para os formulários enviados",
+        "Ela cifra campos específicos de POST e não obriga TLS em nenhum dos dois trechos."
+      ]
+    ],
+    "resolver": "São dois trechos independentes: visualizador-borda e borda-origem. Cada um tem sua própria política de protocolo.",
+    "executar": [
+      "No console do CloudFront, abra a distribuição, guia Behaviors, e ajuste Viewer protocol policy.",
+      "Na guia Origins, edite o ALB e escolha HTTPS only com TLSv1.2 como protocolo mínimo.",
+      "Confira com `curl -I http://DOMINIO` e espere o código 301 para https."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Instâncias em sub-redes privadas acessam o S3 por um endpoint de gateway. A equipe teme que um invasor, usando credenciais de outra conta AWS, copie dados para um bucket dele através desse endpoint. Qual ajuste impede isso com menor manutenção?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Política do endpoint que só permita recursos com `aws:ResourceOrgID` igual ao da organização",
+        "A política do endpoint avalia todo tráfego que passa por ele, qualquer que seja a credencial, e bloqueia buckets de fora."
+      ],
+      [
+        "SCP na raiz da organização que negue `s3:PutObject` quando o bucket for externo",
+        "A SCP não alcança credenciais de contas que não pertencem à organização."
+      ],
+      [
+        "Bucket policy em cada bucket da empresa exigindo `aws:SourceVpce` do endpoint",
+        "Isso protege os buckets da empresa, mas não impede a gravação em um bucket do invasor."
+      ],
+      [
+        "Tabela de rotas sem a lista de prefixos do S3",
+        "Isso corta também o acesso legítimo ao S3 pelo endpoint."
+      ]
+    ],
+    "resolver": "A credencial é de outra conta, então políticas da organização não valem para ela. O ponto de controle é o caminho de rede: a política do endpoint filtrando a organização dona do recurso.",
+    "executar": [
+      "Descubra o ID com `aws organizations describe-organization --query Organization.Id`.",
+      "Aplique com `aws ec2 modify-vpc-endpoint --vpc-endpoint-id VPCE_ID --policy-document file://endpoint.json`.",
+      "Inclua exceções para buckets da própria AWS de que as instâncias dependam, como repositórios de pacotes."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um bucket com folhas de pagamento só pode ser lido por aplicações dentro de uma VPC. Mesmo credenciais válidas usadas pela internet devem ser recusadas. A VPC já tem um endpoint para o S3. O que falta?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Bucket policy que negue o acesso aos objetos quando `aws:SourceVpce` não for o ID do endpoint",
+        "A condição amarra a leitura ao caminho privado, e o Deny vence qualquer permissão de identidade."
+      ],
+      [
+        "Bucket policy que negue o acesso quando `aws:SourceIp` não for a faixa privada da VPC",
+        "Requisições pelo endpoint não são avaliadas pelo IP privado nessa chave; o uso correto é `aws:SourceVpce` ou `aws:VpcSourceIp`."
+      ],
+      [
+        "Grupo de segurança associado ao bucket que só libere as sub-redes da aplicação",
+        "Buckets do S3 não têm grupo de segurança."
+      ],
+      [
+        "Política do endpoint que permita somente esse bucket",
+        "Ela limita o que sai pelo endpoint, mas não impede acesso ao bucket pela internet."
+      ]
+    ],
+    "resolver": "Quem precisa rejeitar o acesso vindo da internet é o próprio bucket. A chave que identifica o endpoint usado é `aws:SourceVpce`.",
+    "executar": [
+      "Pegue o ID com `aws ec2 describe-vpc-endpoints --query \"VpcEndpoints[].VpcEndpointId\"`.",
+      "Monte o Deny com `StringNotEquals` em `aws:SourceVpce`, com exceção para a role de administração do bucket.",
+      "Teste a leitura de dentro da VPC e depois de fora com a mesma credencial."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um fornecedor de análise de crédito vai oferecer uma API interna a 40 clientes, cada um em sua conta AWS, vários com faixas de IP sobrepostas. O tráfego não pode passar pela internet, e o fornecedor não pode enxergar a rede dos clientes. Qual abordagem atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Serviço de endpoint do AWS PrivateLink sobre um Network Load Balancer",
+        "Cada cliente cria um endpoint de interface na própria VPC; o acesso é unidirecional e não depende de roteamento entre faixas."
+      ],
+      [
+        "Emparelhamento de VPC entre o fornecedor e cada cliente, com rotas restritas",
+        "O emparelhamento não aceita CIDRs sobrepostos e abre roteamento entre as redes."
+      ],
+      [
+        "Transit Gateway compartilhado com todos os clientes pelo AWS RAM e tabelas de rotas separadas",
+        "Continuaria havendo conflito de rotas entre faixas sobrepostas e conexão de rede em nível de VPC."
+      ],
+      [
+        "API pública com WAF e lista de IPs dos clientes",
+        "O tráfego usaria endereços públicos, contrariando o requisito de acesso privado."
+      ]
+    ],
+    "resolver": "CIDRs sobrepostos mais exposição de um só serviço apontam para PrivateLink: publica-se a aplicação, não a rede.",
+    "executar": [
+      "Crie o serviço com `aws ec2 create-vpc-endpoint-service-configuration --network-load-balancer-arns ARN_DO_NLB --acceptance-required`.",
+      "Autorize clientes com `aws ec2 modify-vpc-endpoint-service-permissions --service-id VPCE_SVC_ID --add-allowed-principals arn:aws:iam::CONTA:root`.",
+      "Aceite cada conexão em VPC, Endpoint services, guia Endpoint connections."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Terceirizados precisam abrir uma aplicação web interna. A empresa quer dispensar a VPN e decidir cada acesso conforme o grupo do usuário no provedor de identidade e a postura do dispositivo informada pelo CrowdStrike. Qual serviço usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS Verified Access com provedores de confiança de identidade e de dispositivo",
+        "Ele avalia cada requisição contra políticas que usam dados de usuário e de dispositivo, sem exigir VPN."
+      ],
+      [
+        "AWS Client VPN com autenticação SAML e regras de autorização por grupo",
+        "Continua sendo uma VPN, e as regras de autorização não avaliam a postura do dispositivo a cada requisição."
+      ],
+      [
+        "Application Load Balancer público com autenticação OIDC no listener",
+        "O ALB autentica o usuário, mas não consome sinais de postura do dispositivo."
+      ],
+      [
+        "AWS PrivateLink com endpoint de interface por terceirizado",
+        "PrivateLink conecta VPCs a serviços e não avalia usuário nem dispositivo."
+      ]
+    ],
+    "resolver": "Sem VPN, avaliação por requisição e sinal de dispositivo: essas três pistas juntas descrevem o Verified Access.",
+    "executar": [
+      "Crie a instância e os provedores de confiança em VPC, Verified Access trust providers.",
+      "Crie um grupo com política Cedar, por exemplo exigindo o grupo do IdP e a avaliação do CrowdStrike.",
+      "Publique a aplicação com um endpoint do Verified Access e ative os logs de acesso."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Engenheiros remotos usam uma ferramenta legada que fala UDP com dezenas de servidores em uma VPC. A empresa quer acesso cifrado a partir dos notebooks, login pelo provedor SAML corporativo e limite de sub-redes por grupo, sem administrar servidores de VPN. O que implementar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Client VPN com autenticação federada e regras de autorização por grupo",
+        "É um serviço gerenciado de VPN em nível de rede, atende UDP e restringe CIDRs por grupo do IdP."
+      ],
+      [
+        "AWS Site-to-Site VPN com um gateway virtual privado na VPC e túneis por engenheiro",
+        "Site-to-Site liga redes a partir de um dispositivo de gateway, não notebooks individuais com SAML."
+      ],
+      [
+        "Instâncias EC2 com OpenVPN em Auto Scaling, integradas ao IdP por plugin",
+        "Atende ao túnel, mas exige administrar servidores, o que o enunciado proíbe."
+      ],
+      [
+        "Endpoint do EC2 Instance Connect para cada sub-rede de servidores da ferramenta",
+        "Ele serve para conexões de administração como SSH e RDP, não para tráfego UDP de aplicação."
+      ]
+    ],
+    "resolver": "Usuários individuais, protocolo UDP e vários servidores pedem túnel de rede por cliente. Client VPN faz isso com SAML e sem servidores próprios.",
+    "executar": [
+      "Importe ou emita no ACM o certificado de servidor exigido pelo endpoint.",
+      "Crie o endpoint em VPC, Client VPN endpoints, com Federated authentication apontando para o provedor SAML do IAM.",
+      "Libere por grupo com `aws ec2 authorize-client-vpn-ingress --client-vpn-endpoint-id CVPN_ID --target-network-cidr CIDR --access-group-id GRUPO`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Servidores no datacenter, ligados à AWS por Direct Connect com interface virtual privada, precisam gravar no S3 sem usar endereços públicos. Já existe um endpoint de gateway do S3 na VPC, mas o datacenter não consegue usá-lo. Qual é a correção?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criar um endpoint de interface do S3 e usar seus nomes DNS no datacenter",
+        "O endpoint de interface tem IPs privados na VPC, alcançáveis pelo Direct Connect."
+      ],
+      [
+        "Adicionar a lista de prefixos do S3 à rota anunciada pelo datacenter",
+        "Endpoints de gateway só atendem tráfego originado na própria VPC, com qualquer rota anunciada."
+      ],
+      [
+        "Criar uma interface virtual pública no mesmo Direct Connect e anunciar os prefixos do S3",
+        "Funciona, mas usa os endereços públicos do S3, o que o enunciado não permite."
+      ],
+      [
+        "Ativar DNS privado no endpoint de gateway já existente",
+        "O DNS não muda o fato de o endpoint de gateway não ser acessível de fora da VPC."
+      ]
+    ],
+    "resolver": "Endpoint de gateway é uma rota da VPC e não se estende ao local. Para acesso privado híbrido ao S3, use endpoint de interface.",
+    "executar": [
+      "Crie com `aws ec2 create-vpc-endpoint --vpc-id VPC_ID --vpc-endpoint-type Interface --service-name com.amazonaws.REGIAO.s3 --subnet-ids SUBNETS --security-group-ids SG_ID`.",
+      "Libere a porta 443 do CIDR do datacenter no grupo de segurança.",
+      "Teste com `aws s3 ls --endpoint-url https://bucket.VPCE_DNS`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma seguradora tem uma conexão dedicada Direct Connect de 100 Gbps e precisa cifrar todo o tráfego entre seu roteador e o ponto de presença da AWS, perto da velocidade nominal do link e sem túneis IPsec. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "MACsec na conexão dedicada, com o par CKN/CAK associado ao link",
+        "O MACsec cifra na camada 2 em velocidade próxima à do link nas conexões dedicadas compatíveis."
+      ],
+      [
+        "Site-to-Site VPN sobre uma interface virtual pública do link",
+        "É IPsec, proibido no enunciado, e cada túnel tem banda muito menor que 100 Gbps."
+      ],
+      [
+        "Nada, porque o Direct Connect já cifra por padrão os dados em trânsito",
+        "O Direct Connect não cifra o tráfego por padrão."
+      ],
+      [
+        "Certificados do ACM instalados nas interfaces virtuais privadas da conexão",
+        "Interfaces virtuais não usam certificados do ACM nem encerram TLS."
+      ]
+    ],
+    "resolver": "Alta taxa e proibição de IPsec eliminam a VPN. MACsec é a criptografia nativa de camada 2 para conexões dedicadas.",
+    "executar": [
+      "Confirme que o local e a porta aceitam MACsec com `aws directconnect describe-locations`.",
+      "Associe a chave com `aws directconnect associate-mac-sec-key --connection-id DXCON_ID --ckn CKN --cak CAK`.",
+      "Mude o modo para `must_encrypt` com `aws directconnect update-connection --connection-id DXCON_ID --encryption-mode must_encrypt`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um treinamento distribuído no SageMaker AI usa vários contêineres em uma VPC, com dados e modelos já cifrados por KMS no S3 e nos volumes. O auditor exige proteger também o que os nós trocam entre si durante o treino. O que habilitar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "A criptografia de tráfego entre contêineres no job de treinamento",
+        "Ela cifra a comunicação entre os nós do algoritmo distribuído, ainda que possa alongar o treino."
+      ],
+      [
+        "O isolamento de rede do contêiner no job de treinamento",
+        "Ele corta chamadas de saída do contêiner, mas não cifra a comunicação entre os nós."
+      ],
+      [
+        "Uma chave do KMS para o volume de cada instância de treinamento",
+        "A chave de volume protege dados em repouso, item que já está atendido."
+      ],
+      [
+        "Um endpoint de interface para a API do SageMaker AI dentro da VPC",
+        "Ele torna privadas as chamadas à API e não altera o tráfego entre os nós."
+      ]
+    ],
+    "resolver": "O que falta é o trânsito nó a nó. O próprio job tem uma opção para isso, `EnableInterContainerTrafficEncryption`.",
+    "executar": [
+      "Inclua `--enable-inter-container-traffic-encryption` no `aws sagemaker create-training-job`, com os demais parâmetros obrigatórios.",
+      "Libere no grupo de segurança o tráfego entre os membros, com UDP 500 e protocolo ESP 50.",
+      "Compare o tempo de treino antes e depois, pois a opção pode aumentar a duração."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma equipe de dados cria clusters Amazon EMR sob demanda. A norma exige TLS no tráfego interno do Hadoop e do Spark, configurado igual em todos os clusters. Qual é a forma indicada?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Security configuration do EMR com TLS e certificados PEM, usada por todos os clusters",
+        "A configuração é um recurso reutilizável que liga a criptografia em trânsito das aplicações do cluster."
+      ],
+      [
+        "Ação de bootstrap que instale certificados em cada nó e edite os arquivos do Hadoop e do Spark",
+        "Funcionaria com muito esforço e risco de divergência; o EMR já oferece uma configuração própria."
+      ],
+      [
+        "Grupos de segurança gerenciados do EMR que liberem apenas a porta 443 entre os nós",
+        "Filtrar portas não cifra dados e ainda quebraria a comunicação interna do cluster."
+      ],
+      [
+        "Criptografia LUKS nos discos locais dos nós",
+        "LUKS protege os discos, ou seja, dados em repouso."
+      ]
+    ],
+    "resolver": "Mesma configuração em clusters repetidos e TLS interno: a security configuration do EMR reúne criptografia em trânsito e em repouso.",
+    "executar": [
+      "Suba o arquivo zip com os PEM para um bucket S3 restrito.",
+      "Crie com `aws emr create-security-configuration --name cfg-tls --security-configuration file://seguranca.json`.",
+      "Passe `--security-configuration cfg-tls` ao `aws emr create-cluster`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um sistema de pagamentos roda em instâncias EC2 na mesma VPC e usa um protocolo binário proprietário que não aceita TLS. É preciso cifrar o tráfego entre as instâncias sem mudar o código nem perder desempenho. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Usar tipos de instância Nitro que cifram o tráfego entre si automaticamente",
+        "Tipos compatíveis cifram em hardware, com AEAD de 256 bits, sem impacto de desempenho e sem mudança na aplicação."
+      ],
+      [
+        "Colocar um Network Load Balancer interno com listener TLS entre as instâncias",
+        "A aplicação precisaria falar TLS com o balanceador, o que o protocolo não permite."
+      ],
+      [
+        "Ativar a criptografia de EBS por padrão na Região e recriar as instâncias da aplicação",
+        "Isso cifra volumes e o tráfego entre instância e volume, não entre instâncias."
+      ],
+      [
+        "Agrupar as instâncias em um cluster placement group",
+        "O grupo reduz latência e não acrescenta criptografia à comunicação."
+      ]
+    ],
+    "resolver": "Sem TLS e sem mudar código, a criptografia tem de estar abaixo da aplicação. O Nitro faz isso em tipos compatíveis, na mesma VPC ou em VPCs emparelhadas da Região.",
+    "executar": [
+      "Liste os tipos com `aws ec2 describe-instance-types --filters Name=network-info.encryption-in-transit-supported,Values=true --query \"InstanceTypes[].InstanceType\"`.",
+      "Troque o tipo das instâncias na próxima janela de manutenção.",
+      "Verifique que o tráfego não passa por balanceador ou outro dispositivo virtual, que quebra essa proteção."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa quer provar que nenhum tráfego em texto claro circula em uma VPC que já está em produção e, depois, impedir a criação de recursos que não cifrem em trânsito. Quais passos fazem parte do uso correto do VPC Encryption Controls? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Ativar primeiro o modo de monitoramento e analisar o campo `encryption-status` nos VPC Flow Logs",
+        "VPCs existentes só podem começar em monitoramento, que mostra os fluxos não cifrados."
+      ],
+      [
+        "Criar exclusões para recursos aceitos, como o internet gateway, ao passar para o modo de imposição",
+        "Esses recursos levam tráfego para fora da rede da AWS e precisam de exclusão explícita e auditável."
+      ],
+      [
+        "Ativar direto o modo de imposição, que corrige sozinho os recursos incompatíveis já existentes",
+        "VPCs existentes não podem ir direto à imposição, e os recursos precisam ser ajustados pela equipe."
+      ],
+      [
+        "Instalar o agente do CloudWatch nas instâncias para inspecionar os pacotes da VPC",
+        "O recurso não depende de agente nas instâncias."
+      ],
+      [
+        "Recriar a VPC inteira, porque o recurso só vale para VPCs novas",
+        "VPCs existentes são aceitas, desde que comecem em monitoramento."
+      ]
+    ],
+    "resolver": "\"Já está em produção\" é a pista: monitora, corrige ou exclui, e só então impõe. A imposição direta existe apenas para VPCs novas.",
+    "executar": [
+      "No console da VPC, selecione a VPC e crie um VPC encryption control em modo Monitor.",
+      "Crie flow logs em formato personalizado com o campo `encryption-status`.",
+      "Rode `aws ec2 get-vpc-resources-blocking-encryption-enforcement --vpc-id VPC_ID` e trate cada item antes de mudar para Enforce."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Várias equipes montam o mesmo sistema de arquivos Amazon EFS. Algumas montam sem TLS. O administrador quer que o próprio EFS rejeite essas montagens, sem depender da configuração de cada cliente. O que fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Aplicar uma política ao sistema de arquivos que negue acesso com `aws:SecureTransport` igual a `false`",
+        "A política de recurso do EFS avalia cada cliente e recusa conexões sem TLS."
+      ],
+      [
+        "Distribuir por Systems Manager um arquivo `fstab` com a opção `tls` do assistente de montagem",
+        "Ajuda os clientes gerenciados, mas o EFS seguiria aceitando montagens sem TLS."
+      ],
+      [
+        "Ativar a criptografia em repouso do sistema de arquivos com chave do KMS",
+        "Ela não influencia o transporte e só pode ser escolhida na criação."
+      ],
+      [
+        "Trocar os destinos de montagem para a porta 443 no grupo de segurança",
+        "O EFS usa NFS na porta 2049, com ou sem TLS."
+      ]
+    ],
+    "resolver": "A imposição tem de estar no servidor. No EFS, isso é a política do sistema de arquivos com a condição `aws:SecureTransport`.",
+    "executar": [
+      "No console do EFS, abra o sistema de arquivos, guia File system policy, e marque Enforce in-transit encryption for all clients.",
+      "Ou use `aws efs put-file-system-policy --file-system-id FS_ID --policy file://efs.json`.",
+      "Monte com `mount -t efs -o tls FS_ID:/ /mnt/efs` e teste também sem `tls`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um cluster ElastiCache for Redis OSS 7 em produção foi criado sem criptografia em trânsito. A equipe precisa passar a exigir TLS sem indisponibilidade, enquanto as aplicações são migradas aos poucos. Qual sequência adotar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar TLS em modo `preferred`, migrar os clientes e depois mudar para `required`",
+        "O modo preferred aceita conexões com e sem TLS, permitindo a migração gradual antes da exigência."
+      ],
+      [
+        "Ativar TLS em modo `required` e reiniciar os clientes em seguida",
+        "Os clientes ainda não migrados perderiam a conexão assim que o TLS fosse exigido."
+      ],
+      [
+        "Ativar a criptografia em repouso no cluster e depois associar um certificado do ACM aos nós",
+        "Criptografia em repouso não trata a rede, e o ElastiCache não recebe certificado do ACM do cliente."
+      ],
+      [
+        "Colocar um Application Load Balancer com HTTPS na frente do cluster durante a migração",
+        "O ALB trabalha com HTTP e não entende o protocolo do Redis."
+      ]
+    ],
+    "resolver": "A pista é migração sem parada. O modo de transição `preferred` existe exatamente para conviver com clientes antigos.",
+    "executar": [
+      "Rode `aws elasticache modify-replication-group --replication-group-id RG_ID --transit-encryption-enabled --transit-encryption-mode preferred --apply-immediately`.",
+      "Atualize os clientes para conectar com TLS.",
+      "Repita o comando com `--transit-encryption-mode required` ao terminar."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um domínio do Amazon OpenSearch Service guarda registros de clientes. O requisito é cifrar tanto a comunicação dos clientes com o domínio quanto a comunicação entre os nós. Quais opções devem ser ativadas? Escolha duas.",
+    "nCorretas": 2,
+    "alternativas": [
+      [
+        "Criptografia de nó a nó",
+        "Ela cifra com TLS o tráfego entre os nós do domínio."
+      ],
+      [
+        "Exigência de HTTPS para todo o tráfego ao domínio",
+        "Ela faz o endpoint recusar requisições HTTP em texto claro."
+      ],
+      [
+        "Criptografia em repouso com uma chave do AWS KMS",
+        "Ela protege índices e snapshots gravados, não a comunicação."
+      ],
+      [
+        "Controle de acesso refinado com um usuário mestre interno",
+        "Ele trata autorização em índices e campos, e não cifra tráfego por si."
+      ],
+      [
+        "Implantação do domínio dentro de uma VPC em três zonas de disponibilidade",
+        "A VPC limita quem alcança o domínio, sem cifrar o que circula."
+      ]
+    ],
+    "resolver": "São dois trechos: cliente-domínio e nó-nó. Cada um tem uma opção própria nas configurações do domínio.",
+    "executar": [
+      "Rode `aws opensearch update-domain-config --domain-name NOME --node-to-node-encryption-options Enabled=true`.",
+      "Rode `aws opensearch update-domain-config --domain-name NOME --domain-endpoint-options EnforceHTTPS=true,TLSSecurityPolicy=Policy-Min-TLS-1-2-PFS-2023-10`.",
+      "Confirme com `aws opensearch describe-domain --domain-name NOME`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Parceiros de Open Finance chamam uma REST API regional no API Gateway. A API deve aceitar somente clientes que apresentem um certificado emitido pela CA do consórcio, e ninguém pode contornar essa verificação. O que configurar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "mTLS no domínio personalizado, com truststore no S3, e desativação do endpoint padrão `execute-api`",
+        "O truststore valida os certificados dos clientes, e sem o endpoint padrão não há caminho que evite o mTLS."
+      ],
+      [
+        "mTLS no domínio personalizado, com truststore no S3, mantendo o endpoint padrão para diagnóstico",
+        "O endpoint padrão continuaria aceitando chamadas sem certificado de cliente."
+      ],
+      [
+        "Certificado de cliente gerado pelo API Gateway e associado ao estágio",
+        "Esse certificado serve para o back-end autenticar o API Gateway, não para validar parceiros."
+      ],
+      [
+        "Chave de API por parceiro e plano de uso",
+        "Chaves de API identificam e limitam consumo, mas não provam posse de um certificado."
+      ]
+    ],
+    "resolver": "São duas exigências: validar o certificado e fechar o desvio. O mTLS vive no domínio personalizado, então o endpoint padrão precisa ser desligado.",
+    "executar": [
+      "Envie a cadeia da CA em PEM para um bucket com versionamento.",
+      "Crie o domínio com `--mutual-tls-authentication TruststoreUri=s3://BUCKET/truststore.pem`.",
+      "Rode `aws apigateway update-rest-api --rest-api-id API_ID --patch-operations op=replace,path=/disableExecuteApiEndpoint,value=true` e implante de novo o estágio."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um formulário web recebe número de cartão. O tráfego já usa HTTPS do CloudFront até a origem, mas vários microsserviços intermediários leem o corpo da requisição. Só o serviço de pagamento deve conseguir ler o cartão. Qual recurso resolve com pouca mudança?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Criptografia em nível de campo do CloudFront com chave pública",
+        "A borda cifra só o campo indicado, e apenas quem tem a chave privada, o serviço de pagamento, consegue ler."
+      ],
+      [
+        "Política de cabeçalhos de resposta do CloudFront com HSTS para todo o domínio da loja",
+        "HSTS obriga o navegador a usar HTTPS, mas os microsserviços ainda veriam o cartão."
+      ],
+      [
+        "SSE-KMS nos bancos usados pelos microsserviços",
+        "Protege o dado gravado, não o conteúdo que trafega pelos serviços."
+      ],
+      [
+        "Regra do AWS WAF que bloqueie números de cartão no corpo das requisições",
+        "A regra barraria o próprio pagamento, em vez de proteger o campo."
+      ]
+    ],
+    "resolver": "HTTPS protege o canal, não o dado depois de decifrado. A pista é um único campo legível por um único serviço.",
+    "executar": [
+      "Gere um par RSA de 2048 bits e cadastre a chave pública em CloudFront, Key management, Public keys.",
+      "Crie o perfil e a configuração de field-level encryption com o nome do campo do formulário.",
+      "Associe ao comportamento de cache que aceita POST e guarde a chave privada só para o serviço de pagamento."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Depois de criar um endpoint de interface para o Secrets Manager, a equipe percebe nos logs que as aplicações ainda usam o endereço público do serviço pelo NAT gateway. O código usa o SDK padrão e não pode mudar. Qual é a causa provável?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "O DNS privado do endpoint está desativado",
+        "Sem DNS privado, o nome padrão do serviço continua resolvendo para IPs públicos e o SDK segue pelo NAT."
+      ],
+      [
+        "Falta uma rota para o endpoint na tabela de rotas das sub-redes privadas",
+        "Endpoints de interface têm IP na sub-rede e não precisam de rota, ao contrário dos endpoints de gateway."
+      ],
+      [
+        "A política do endpoint não libera a ação `secretsmanager:GetSecretValue`",
+        "Nesse caso haveria acesso negado pelo endpoint, e não tráfego pelo endereço público."
+      ],
+      [
+        "O segredo foi cifrado com a chave gerenciada `aws/secretsmanager`",
+        "A chave usada não influencia a resolução de nomes nem o caminho de rede."
+      ]
+    ],
+    "resolver": "O SDK usa o nome público padrão. Só com DNS privado ativo esse nome aponta para os IPs do endpoint, sem mudar código.",
+    "executar": [
+      "Confirme que a VPC tem `enableDnsSupport` e `enableDnsHostnames` ativos.",
+      "Rode `aws ec2 modify-vpc-endpoint --vpc-endpoint-id VPCE_ID --private-dns-enabled`.",
+      "Na instância, rode `nslookup secretsmanager.REGIAO.amazonaws.com` e espere IPs privados."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma aplicação de tesouraria precisa gerar e usar chaves por PKCS#11 em um módulo de hardware exclusivo da empresa, no qual nem a AWS tenha acesso às chaves. Qual serviço usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS CloudHSM, com usuários criptográficos administrados pela empresa",
+        "Oferece HSMs de locatário único, acesso por PKCS#11 e controle exclusivo do cliente sobre usuários e chaves."
+      ],
+      [
+        "AWS KMS com chave gerenciada pelo cliente e política restritiva",
+        "O KMS usa HSMs multilocatário e não expõe interface PKCS#11."
+      ],
+      [
+        "AWS KMS com material de chave importado do ambiente da empresa",
+        "O material ainda passa a residir no KMS multilocatário, sem PKCS#11."
+      ],
+      [
+        "AWS Secrets Manager com as chaves guardadas como segredos cifrados",
+        "Guarda valores secretos, mas não executa operações criptográficas em hardware dedicado."
+      ]
+    ],
+    "resolver": "PKCS#11, hardware exclusivo e nenhum acesso da AWS são as três marcas do CloudHSM.",
+    "executar": [
+      "Crie o cluster com `aws cloudhsmv2 create-cluster --hsm-type hsm2m.medium --mode FIPS --subnet-ids SUBNET_A SUBNET_B`.",
+      "Inicialize e ative o cluster e crie o crypto user com a CloudHSM CLI.",
+      "Instale a biblioteca PKCS#11 do Client SDK 5 no servidor da aplicação."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma norma exige que as chaves que cifram buckets S3 e volumes EBS fiquem em HSMs de locatário único controlados pela empresa, dentro da AWS. As equipes querem continuar usando SSE-KMS e a criptografia nativa do EBS. O que atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Um CloudHSM key store no KMS, ligado a um cluster com HSMs ativos em duas zonas",
+        "As chaves do KMS são criadas no cluster CloudHSM da empresa e continuam integradas a S3 e EBS."
+      ],
+      [
+        "Chaves criadas no CloudHSM e usadas pelas equipes com criptografia do lado do cliente antes do upload",
+        "Isso abandona o SSE-KMS e não serve para a criptografia nativa do EBS."
+      ],
+      [
+        "Um external key store no KMS com proxy no datacenter da empresa",
+        "As chaves ficariam fora da AWS, enquanto a norma aceita e pede HSM dentro da AWS."
+      ],
+      [
+        "Chaves multi-Região do KMS com política restrita à empresa",
+        "Elas ficam no HSM multilocatário do KMS e nem podem ser criadas em custom key store."
+      ]
+    ],
+    "resolver": "Integração nativa com S3 e EBS exige KMS; locatário único exige CloudHSM. O custom key store une os dois.",
+    "executar": [
+      "Garanta ao menos dois HSMs ativos em zonas diferentes e crie o usuário `kmsuser` no cluster.",
+      "Crie com `aws kms create-custom-key-store`, informando nome, ID do cluster, certificado âncora e senha do `kmsuser`.",
+      "Conecte com `aws kms connect-custom-key-store --custom-key-store-id CKS_ID` e crie a chave com `--origin AWS_CLOUDHSM`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um laboratório envia resultados genéticos ao S3 e exige que nenhum serviço da AWS receba os dados em texto claro. A equipe quer uma biblioteca pronta, que use chaves do KMS e grave o contexto de criptografia junto do arquivo. O que usar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "AWS Encryption SDK na aplicação, antes do envio",
+        "A cifragem ocorre no cliente, com criptografia de envelope e chaves de dados protegidas pelo KMS."
+      ],
+      [
+        "SSE-KMS com chave gerenciada pelo cliente e política de menor privilégio no bucket",
+        "Em SSE o S3 recebe o objeto em texto claro e o cifra ao gravar."
+      ],
+      [
+        "DSSE-KMS com a mesma chave gerenciada pelo cliente",
+        "São duas camadas do lado do servidor, então o S3 ainda recebe o texto claro."
+      ],
+      [
+        "TLS 1.3 com política de bucket que recuse HTTP e versões antigas do protocolo",
+        "O TLS protege o canal, mas termina no serviço, que vê o conteúdo."
+      ]
+    ],
+    "resolver": "Se o serviço não pode ver o dado, a cifragem é do lado do cliente. O AWS Encryption SDK já traz envelope, contexto e formato de mensagem.",
+    "executar": [
+      "Instale a CLI com `pip install aws-encryption-sdk-cli`.",
+      "Cifre com `aws-encryption-cli --encrypt --input laudo.csv --wrapping-keys key=ARN_DA_CHAVE --encryption-context projeto=genoma --metadata-output meta.json --output laudo.enc`.",
+      "Só então envie com `aws s3 cp laudo.enc s3://NOME_DO_BUCKET/`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Um bucket recebe milhões de objetos pequenos por hora com SSE-KMS e uma chave gerenciada pelo cliente. A conta do KMS disparou. A empresa quer reduzir o custo mantendo a mesma chave. O que fazer e qual efeito considerar?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar S3 Bucket Key, ajustando políticas que usem o ARN do objeto como contexto de criptografia",
+        "A chave de bucket reduz chamadas ao KMS, e o contexto passa a ser o ARN do bucket."
+      ],
+      [
+        "Trocar para SSE-S3, ajustando as políticas de chave que hoje autorizam os leitores do bucket",
+        "Isso elimina o custo do KMS, mas abandona a chave gerenciada pelo cliente."
+      ],
+      [
+        "Ativar a rotação automática da chave, ajustando os aliases usados pelas aplicações",
+        "A rotação não reduz requisições ao KMS e não exige mexer em aliases."
+      ],
+      [
+        "Trocar para DSSE-KMS, ajustando o cliente S3",
+        "A camada dupla aumenta o custo em vez de reduzir."
+      ]
+    ],
+    "resolver": "O custo vem de chamadas por objeto. S3 Bucket Key usa uma chave em nível de bucket por tempo limitado e muda o contexto de criptografia.",
+    "executar": [
+      "Rode `aws s3api put-bucket-encryption` com `BucketKeyEnabled: true` e o mesmo `KMSMasterKeyID`.",
+      "Procure `kms:EncryptionContext:aws:s3:arn` nas políticas de chave e de IAM e ajuste para o ARN do bucket.",
+      "Atualize objetos antigos com a operação `UpdateObjectEncryption` se quiser que também usem a chave de bucket."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma agência precisa guardar no S3 arquivos com duas camadas independentes de criptografia do lado do servidor, sem alterar a aplicação que envia os arquivos além da configuração. Qual opção atende?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "DSSE-KMS como criptografia padrão do bucket",
+        "Ela aplica duas camadas de criptografia do lado do servidor a cada objeto."
+      ],
+      [
+        "SSE-KMS com duas chaves listadas na criptografia padrão do bucket",
+        "A configuração aceita uma única chave, e o SSE-KMS aplica uma camada."
+      ],
+      [
+        "SSE-KMS combinado com o S3 Bucket Key",
+        "O Bucket Key reduz chamadas ao KMS e não acrescenta camada de criptografia."
+      ],
+      [
+        "SSE-S3 na origem e replicação para um bucket com SSE-KMS",
+        "Cada cópia continuaria com uma só camada de criptografia."
+      ]
+    ],
+    "resolver": "\"Duas camadas do lado do servidor\" é a definição de DSSE-KMS. As demais aplicam uma camada por objeto.",
+    "executar": [
+      "No S3, abra o bucket, guia Properties, Default encryption, e escolha DSSE-KMS.",
+      "Ou envie com `aws s3 cp ARQUIVO s3://NOME_DO_BUCKET/ --sse aws:kms:dsse --sse-kms-key-id ARN_DA_CHAVE`.",
+      "Confirme com `aws s3api head-object --bucket NOME_DO_BUCKET --key ARQUIVO`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma aplicação antiga que envia objetos com SSE-C foi apontada para um bucket recém-criado e passou a receber 403 AccessDenied. As permissões de IAM são amplas, e não há Deny na bucket policy. O que explica o erro?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Buckets novos bloqueiam SSE-C por padrão até que ele seja liberado na configuração de criptografia",
+        "Desde abril de 2026, novas gravações com SSE-C são recusadas com 403 salvo liberação explícita no bucket."
+      ],
+      [
+        "O bucket novo exige que a chave do cliente seja antes importada para o AWS KMS",
+        "No SSE-C a chave vai em cada requisição e não passa pelo KMS."
+      ],
+      [
+        "A criptografia padrão SSE-S3 do bucket entra em conflito com a chave enviada pelo cliente",
+        "A criptografia padrão só vale quando a requisição não indica outra; ela não gera 403."
+      ],
+      [
+        "O SSE-C foi removido do Amazon S3 para todas as contas",
+        "Ele ainda existe e pode ser reativado por bucket quando a carga exige."
+      ]
+    ],
+    "resolver": "A mudança é bucket novo com cliente SSE-C. O S3 passou a bloquear SSE-C por padrão; a saída preferida é migrar para SSE-KMS.",
+    "executar": [
+      "Verifique com `aws s3api get-bucket-encryption --bucket NOME_DO_BUCKET`.",
+      "Avalie migrar a aplicação para SSE-KMS, que dispensa enviar a chave a cada chamada.",
+      "Se o SSE-C for mesmo necessário, use `put-bucket-encryption` com `BlockedEncryptionTypes` definido como `NONE`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma empresa quer que todo volume EBS novo seja cifrado, sem que as equipes precisem marcar nada, em uma conta que opera em três Regiões. O que o administrador deve fazer?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Ativar a criptografia de EBS por padrão em cada uma das três Regiões",
+        "A configuração é por Região e cifra volumes e cópias de snapshot novos sem ação das equipes."
+      ],
+      [
+        "Ativar a criptografia de EBS por padrão na Região principal da conta",
+        "A opção não se propaga, e as outras duas Regiões seguiriam sem cifrar por padrão."
+      ],
+      [
+        "Criar uma regra do AWS Config que aponte volumes sem criptografia nas três Regiões",
+        "A regra detecta depois do fato e não cifra os volumes na criação."
+      ],
+      [
+        "Criar uma chave multi-Região do KMS com réplicas nas três Regiões",
+        "Ter a chave disponível não faz o EBS usar criptografia por padrão."
+      ]
+    ],
+    "resolver": "Prevenção sem ação do usuário pede criptografia por padrão. A pegadinha é o escopo regional da configuração.",
+    "executar": [
+      "Rode `aws ec2 enable-ebs-encryption-by-default --region REGIAO` em cada Região.",
+      "Defina a chave com `aws ec2 modify-ebs-default-kms-key-id --kms-key-id ARN_DA_CHAVE --region REGIAO`.",
+      "Confirme com `aws ec2 get-ebs-encryption-by-default --region REGIAO`."
+    ]
+  },
+  {
+    "dominio": 5,
+    "enunciado": "Uma instância RDS for MySQL de produção foi criada sem criptografia em repouso. A auditoria exige cifrá-la com uma chave gerenciada pelo cliente. Qual procedimento funciona?",
+    "nCorretas": 1,
+    "alternativas": [
+      [
+        "Copiar um snapshot com criptografia ativada e restaurar uma nova instância a partir da cópia",
+        "A criptografia não pode ser ligada em instância existente; a cópia do snapshot aceita uma chave do KMS."
+      ],
+      [
+        "Modificar a instância, marcar a criptografia e aplicar as mudanças na próxima janela de manutenção",
+        "O RDS não permite ativar a criptografia de armazenamento por modificação."
+      ],
+      [
+        "Criar uma réplica de leitura cifrada na mesma Região e promovê-la a principal",
+        "Uma réplica de instância não cifrada não pode ser criada cifrada."
+      ],
+      [
+        "Ativar `require_secure_transport` no grupo de parâmetros",
+        "Esse parâmetro exige TLS nas conexões e não cifra o armazenamento."
+      ]
+    ],
+    "resolver": "A criptografia do RDS é decidida na criação. O caminho para cifrar depois é snapshot, cópia cifrada e restauração.",
+    "executar": [
+      "Crie o snapshot e rode `aws rds copy-db-snapshot --source-db-snapshot-identifier ORIGEM --target-db-snapshot-identifier COPIA_CIFRADA --kms-key-id ARN_DA_CHAVE`.",
+      "Restaure com `aws rds restore-db-instance-from-db-snapshot --db-instance-identifier NOVA --db-snapshot-identifier COPIA_CIFRADA`.",
+      "Planeje a parada ou a replicação para trocar o endpoint e remova a instância e os snapshots antigos."
+    ]
+  }
+]

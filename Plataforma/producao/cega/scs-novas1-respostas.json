@@ -1,0 +1,54 @@
+{
+ "1": {
+  "r": "B",
+  "problema": ""
+ },
+ "2": {
+  "r": "B",
+  "problema": ""
+ },
+ "3": {
+  "r": "D",
+  "problema": ""
+ },
+ "4": {
+  "r": "A",
+  "problema": ""
+ },
+ "5": {
+  "r": "B",
+  "problema": "Ressalva menor, gabarito único. A documentação só diz que é preciso obter credenciais novas após a revogação; não garante que as instâncias se recuperem 'por instantes' sozinhas (não confirmado em doc oficial). Sugestão: trocar por 'aceita-se que elas falhem até obterem credenciais novas'. https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html"
+ },
+ "6": {
+  "r": "D",
+  "problema": ""
+ },
+ "7": {
+  "r": "D",
+  "problema": ""
+ },
+ "8": {
+  "r": "A",
+  "problema": ""
+ },
+ "9": {
+  "r": "C",
+  "problema": ""
+ },
+ "10": {
+  "r": "D",
+  "problema": ""
+ },
+ "11": {
+  "r": "D",
+  "problema": ""
+ },
+ "12": {
+  "r": "B",
+  "problema": ""
+ },
+ "13": {
+  "r": "A",
+  "problema": ""
+ }
+}

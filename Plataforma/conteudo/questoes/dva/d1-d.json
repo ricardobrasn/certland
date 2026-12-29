@@ -1,0 +1,907 @@
+[
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda foi implantada com o código em `src/pedidos.py`, cujo ponto de entrada é a função `processar`. O arquivo zip mantém a pasta `src`. A invocação falha com `Runtime.ImportModuleError`. O handler está como `processar.pedidos`. Qual valor usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`src.pedidos.processar`",
+    "O formato é o caminho do módulo seguido do nome da função, separado por ponto."
+   ],
+   [
+    "`src.processar.pedidos`",
+    "Inverte arquivo e função: o runtime procuraria um arquivo `processar.py`."
+   ],
+   [
+    "`pedidos.processar`",
+    "O arquivo não está na raiz do zip, então o módulo não seria encontrado."
+   ],
+   [
+    "`src/pedidos.py`",
+    "Aponta para o arquivo, mas não informa qual função executar."
+   ]
+  ],
+  "resolver": "O erro de importação mostra que o runtime não achou o módulo. O handler segue o padrão pasta, arquivo e função, conforme a estrutura do zip.",
+  "executar": [
+   "Execute `aws lambda update-function-configuration --function-name NOME --handler src.pedidos.processar`.",
+   "Liste o conteúdo do pacote com `unzip -l funcao.zip`.",
+   "Teste com `aws lambda invoke --function-name NOME saida.json`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma ferramenta de monitoramento de terceiros precisa coletar telemetria de várias funções Lambda, em Node.js e Java, e enviar os dados mesmo depois que o handler responde. O código das funções não deve mudar. Como integrá-la?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar a ferramenta como extensão externa, distribuída em uma camada",
+    "Ela roda como processo separado no ambiente e pode concluir o envio após a resposta."
+   ],
+   [
+    "Adicionar a ferramenta como biblioteca importada no início de cada handler",
+    "Exige mudar o código e uma versão para cada linguagem."
+   ],
+   [
+    "Adicionar a ferramenta como destino de sucesso da invocação assíncrona",
+    "Só cobre invocações assíncronas e não coleta telemetria do ambiente."
+   ],
+   [
+    "Adicionar a ferramenta como variável de ambiente com o endereço do coletor",
+    "A variável, sozinha, não executa nada nem envia dados."
+   ]
+  ],
+  "resolver": "Várias linguagens, sem alteração de código e com trabalho após a resposta: extensão externa do Lambda.",
+  "executar": [
+   "Anexe a camada: `aws lambda update-function-configuration --function-name NOME --layers ARN_DA_CAMADA`.",
+   "Configure a chave da ferramenta pelo Secrets Manager ou por variável de ambiente.",
+   "Lembre que a extensão compartilha memória, CPU e tempo limite com a função.",
+   "Verifique `PostRuntimeExtensionsDuration` no CloudWatch."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um fluxo de aprovação escrito em Python tem etapas com novas tentativas e pode esperar dias por uma resposta humana. A equipe quer manter toda a lógica em código comum dentro do Lambda, sem outro serviço de orquestração e sem pagar pela espera. O que usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma função durável do Lambda, com etapas e esperas do SDK de execução durável",
+    "Os pontos de verificação guardam o progresso, e a espera suspende a função sem cobrança de computação."
+   ],
+   [
+    "Uma função comum do Lambda, com o tempo limite no máximo e uma pausa no código",
+    "Dias de espera passam muito do tempo limite, e a pausa seria cobrada."
+   ],
+   [
+    "Um fluxo Standard do Step Functions, com uma função para cada etapa do processo",
+    "Atende à espera, mas é um serviço à parte, com a lógica fora do código."
+   ],
+   [
+    "Uma função que chama a si mesma a cada minuto até a aprovação",
+    "Gera cobrança contínua, risco de laço e controle de estado manual."
+   ]
+  ],
+  "resolver": "Espera de dias, novas tentativas e lógica em código dentro do próprio Lambda apontam para as funções duráveis.",
+  "executar": [
+   "Crie a função já com a execução durável ativada; confira os runtimes aceitos na documentação.",
+   "Envolva o handler com o SDK de execução durável da linguagem.",
+   "Coloque chamadas externas em etapas (steps) e a aprovação em um callback.",
+   "Mantenha o código determinístico fora das etapas, pois ele é repetido no replay."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda precisa ser invocada quando objetos chegam a um bucket S3 da mesma conta. A role de execução tem todas as permissões de S3, mas a criação da notificação falha porque o S3 não consegue validar o destino. O que falta?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma permissão na política baseada em recurso da função para `s3.amazonaws.com`",
+    "Quem invoca é o S3, e essa autorização fica na própria função, e não na role de execução."
+   ],
+   [
+    "Uma permissão `lambda:InvokeFunction` na role de execução da função",
+    "A role define o que a função pode fazer, e não quem pode invocá-la."
+   ],
+   [
+    "Uma permissão `s3:GetObject` para o serviço Lambda na política do bucket",
+    "Trata da leitura do objeto, etapa posterior à invocação."
+   ],
+   [
+    "Um mapeamento de origem de eventos entre o bucket e a função",
+    "Mapeamentos servem a filas e streams; o S3 invoca a função diretamente."
+   ]
+  ],
+  "resolver": "No modelo de envio direto, o serviço de origem precisa de autorização na política de recurso da função.",
+  "executar": [
+   "Execute `aws lambda add-permission --function-name NOME --statement-id s3 --action lambda:InvokeFunction --principal s3.amazonaws.com --source-arn arn:aws:s3:::BUCKET --source-account ID_DA_CONTA`.",
+   "Crie a notificação no bucket.",
+   "Confira com `aws lambda get-policy --function-name NOME`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma função Lambda em Node.js gera relatórios de 40 MB e falha por exceder o tamanho máximo da resposta síncrona. O cliente deve receber os dados pelo mesmo HTTP, à medida que são gerados, por uma URL de função. O que é necessário? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Escrever o handler com `awslambda.streamifyResponse()`",
+    "Permite gravar a resposta em partes, sem montar os 40 MB na memória."
+   ],
+   [
+    "Configurar a URL da função com o modo `RESPONSE_STREAM`",
+    "No modo padrão, `BUFFERED`, a resposta inteira é acumulada e limitada a 6 MB."
+   ],
+   [
+    "Aumentar a memória da função para 10.240 MB",
+    "A memória não altera o limite da resposta síncrona."
+   ],
+   [
+    "Compactar a resposta e codificá-la em base64",
+    "O base64 aumenta o tamanho, e não há garantia de ficar abaixo do limite."
+   ],
+   [
+    "Invocar a função com o tipo `Event` pela URL da função",
+    "A invocação assíncrona não devolve o resultado ao cliente."
+   ]
+  ],
+  "resolver": "Passar do limite de 6 MB no mesmo HTTP exige resposta em fluxo, tanto no código quanto na configuração da URL.",
+  "executar": [
+   "Execute `aws lambda update-function-url-config --function-name NOME --invoke-mode RESPONSE_STREAM`.",
+   "No handler, use `responseStream.write()` e `responseStream.end()`.",
+   "Teste com `curl --no-buffer URL_DA_FUNCAO`.",
+   "Confira a disponibilidade do recurso na Região."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Logs de auditoria no S3 são consultados com frequência por 60 dias. Depois, quase nunca são lidos, e uma restauração de até 48 horas é aceitável. Devem ser apagados após 7 anos. Qual configuração tem o menor custo de armazenamento sem código?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Uma regra de ciclo de vida que move para S3 Glacier Deep Archive aos 60 dias e expira aos 2555",
+    "É a classe de menor custo, e o prazo de restauração em lote de até 48 horas é aceito."
+   ],
+   [
+    "Uma regra de ciclo de vida que move para S3 Glacier Instant Retrieval aos 60 dias e expira aos 2555",
+    "Oferece acesso em milissegundos, desnecessário aqui, com custo de armazenamento maior."
+   ],
+   [
+    "Uma regra de ciclo de vida que move para S3 Standard-IA aos 60 dias e expira aos 2555",
+    "Custa bem mais que as classes de arquivamento em 7 anos."
+   ],
+   [
+    "Uma função agendada que copia os logs para outro bucket e apaga os antigos",
+    "Exige código e não reduz por si só o custo da classe usada."
+   ]
+  ],
+  "resolver": "Leitura rara, restauração em até 48 horas e retenção longa indicam o Deep Archive, com transição e expiração por ciclo de vida.",
+  "executar": [
+   "Escreva `ciclo.json` com `Transitions` em 60 dias para `DEEP_ARCHIVE` e `Expiration` em 2555 dias.",
+   "Execute `aws s3api put-bucket-lifecycle-configuration --bucket BUCKET --lifecycle-configuration file://ciclo.json`.",
+   "Para ler depois, use `aws s3api restore-object --bucket BUCKET --key CHAVE --restore-request Days=5,GlacierJobParameters={Tier=Bulk}`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um bucket S3 com versionamento não tem regras de ciclo de vida. Todo dia a aplicação sobrescreve alguns objetos e apaga outros, e o custo não para de crescer. É preciso apagar o conteúdo antigo e, em seguida, os marcadores que sobrarem, sem afetar as versões atuais. O que configurar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Uma ação `NoncurrentVersionExpiration` com o prazo desejado",
+    "Apaga de forma permanente as versões não atuais, que continuam sendo cobradas."
+   ],
+   [
+    "Uma ação `Expiration` com `ExpiredObjectDeleteMarker` ativado",
+    "Remove o marcador de exclusão que ficou sem nenhuma versão associada."
+   ],
+   [
+    "Uma ação `Expiration` com `Days` igual a 7 para todo o bucket",
+    "Atinge as versões atuais, que devem ser preservadas."
+   ],
+   [
+    "Uma ação `NoncurrentVersionTransition` para S3 Standard-IA",
+    "Muda a classe das versões antigas, mas não as apaga."
+   ],
+   [
+    "Uma ação `AbortIncompleteMultipartUpload` com prazo de um dia",
+    "Trata envios em partes não concluídos, e não versões ou marcadores."
+   ]
+  ],
+  "resolver": "Em bucket versionado, sobrescrever cria versões não atuais, e apagar cria marcadores. Uma ação elimina as versões antigas; a outra, os marcadores que ficam órfãos.",
+  "executar": [
+   "Inclua `NoncurrentVersionExpiration` com `NoncurrentDays` e, se quiser, `NewerNoncurrentVersions`.",
+   "Inclua `Expiration` com `ExpiredObjectDeleteMarker` igual a `true`, sem informar `Days` na mesma ação.",
+   "Confira as versões com `aws s3api list-object-versions --bucket BUCKET --prefix PREFIXO`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "O CloudWatch mostra que um bucket ocupa muito mais do que a soma dos objetos listados. O bucket não tem versionamento, e uma aplicação envia arquivos grandes que às vezes são interrompidos. Como evitar esse custo de forma automática?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Criar uma regra de ciclo de vida com `AbortIncompleteMultipartUpload`",
+    "As partes de envios não concluídos não aparecem na listagem, mas são cobradas até serem removidas."
+   ],
+   [
+    "Criar uma regra de ciclo de vida com `Expiration` para todos os objetos",
+    "Apagaria objetos válidos e não remove envios em partes incompletos."
+   ],
+   [
+    "Ativar o S3 Intelligent-Tiering em todo o bucket",
+    "Move objetos entre camadas de acesso, sem tratar partes órfãs."
+   ],
+   [
+    "Ativar o versionamento e expirar as versões não atuais",
+    "Partes incompletas não são versões de objetos."
+   ]
+  ],
+  "resolver": "Espaço cobrado e invisível na listagem, com envios interrompidos, revela partes de multipart nunca concluídas.",
+  "executar": [
+   "Liste as pendências: `aws s3api list-multipart-uploads --bucket BUCKET`.",
+   "Crie a regra com `DaysAfterInitiation` igual a 7: `aws s3api put-bucket-lifecycle-configuration --bucket BUCKET --lifecycle-configuration file://ciclo.json`.",
+   "Acompanhe o total de bytes de uploads incompletos no S3 Storage Lens."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação grava sessões no DynamoDB com o atributo `expiraEm` e ativou o TTL nele. Semanas depois, nenhum item foi apagado. O valor gravado é a string `2027-01-15T10:00:00Z`. Qual é a correção?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Gravar o atributo como Number, em segundos desde a época Unix",
+    "O TTL ignora itens cujo atributo não seja numérico nesse formato."
+   ],
+   [
+    "Gravar o atributo como Number, em milissegundos desde a época Unix",
+    "O valor seria lido como uma data muitos milhares de anos à frente."
+   ],
+   [
+    "Gravar o atributo como String, no fuso horário da Região da tabela",
+    "Strings continuam sendo ignoradas, seja qual for o fuso."
+   ],
+   [
+    "Definir o atributo como chave de classificação da tabela",
+    "O TTL não exige que o atributo faça parte da chave."
+   ]
+  ],
+  "resolver": "O formato é a causa: o TTL só considera Number com época Unix em segundos.",
+  "executar": [
+   "Em Python, grave `int(time.time()) + 3600`.",
+   "Ative: `aws dynamodb update-time-to-live --table-name TABELA --time-to-live-specification Enabled=true,AttributeName=expiraEm`.",
+   "Confira com `aws dynamodb describe-time-to-live --table-name TABELA`.",
+   "Corrija os itens já gravados com um script."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela do DynamoDB usa TTL para expirar cupons. Clientes ainda conseguem usar cupons vencidos havia poucas horas, porque os itens continuam aparecendo nas consultas. Como corrigir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Comparar a expiração com a hora atual na leitura e desconsiderar os vencidos",
+    "A exclusão por TTL pode levar dias, então a aplicação precisa tratar o vencimento."
+   ],
+   [
+    "Desativar e reativar o TTL da tabela para forçar a exclusão imediata",
+    "A mudança pode levar uma hora para valer e não dá prazo garantido de exclusão."
+   ],
+   [
+    "Usar leitura fortemente consistente em todas as consultas de cupons",
+    "O item ainda existe de fato, então a leitura consistente também o devolve."
+   ],
+   [
+    "Aumentar a capacidade de gravação para acelerar a exclusão por TTL",
+    "As exclusões por TTL ocorrem em segundo plano e não usam essa capacidade."
+   ]
+  ],
+  "resolver": "O TTL serve para limpeza, e não como controle exato de validade. A regra de negócio deve conferir o vencimento.",
+  "executar": [
+   "Adicione `--filter-expression 'expiraEm > :agora'` às consultas.",
+   "Ao resgatar o cupom, use uma condição: `--condition-expression 'expiraEm > :agora'`.",
+   "Teste com um cupom vencido que ainda não foi apagado."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Arquivos em um bucket S3, todos com mais de 1 MB, têm padrão de acesso desconhecido e que muda sem aviso. A equipe quer reduzir custo, sem taxa de recuperação e sem perder o acesso em milissegundos. O que escolher?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "S3 Intelligent-Tiering, sem ativar as camadas de arquivamento opcionais",
+    "Move cada objeto conforme o uso, sem taxa de recuperação e com acesso imediato nas camadas automáticas."
+   ],
+   [
+    "S3 Standard-IA, com uma regra de ciclo de vida aos 30 dias para todos os objetos",
+    "Cobra pela recuperação, o que pesa se os objetos voltarem a ser muito lidos."
+   ],
+   [
+    "S3 Glacier Flexible Retrieval, com restauração expressa quando houver acesso",
+    "Exige restaurar antes de ler, sem acesso em milissegundos."
+   ],
+   [
+    "S3 One Zone-IA, com replicação para outro bucket na mesma Região",
+    "Também cobra pela recuperação, e a cópia dobra o armazenamento."
+   ]
+  ],
+  "resolver": "Padrão desconhecido e variável, sem taxa de recuperação: é o cenário do Intelligent-Tiering.",
+  "executar": [
+   "Grave novos objetos com `aws s3 cp ARQUIVO s3://BUCKET/CHAVE --storage-class INTELLIGENT_TIERING`.",
+   "Para os existentes, crie uma transição por ciclo de vida.",
+   "Acompanhe a distribuição por camada no S3 Storage Lens."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um jogo precisa mostrar em tempo real os 100 melhores entre 5 milhões de jogadores, com atualizações constantes e resposta abaixo de 1 ms. O placar pode ser reconstruído a partir de outra base. Qual armazenamento usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Conjuntos ordenados do Amazon ElastiCache com Valkey",
+    "A estrutura mantém a ordem por pontuação a cada atualização, em memória."
+   ],
+   [
+    "Conjuntos de dados do Amazon ElastiCache com Memcached",
+    "O Memcached guarda só pares simples de chave e valor, sem ordenação."
+   ],
+   [
+    "Uma tabela do Amazon DynamoDB lida com `Scan` e ordenada na aplicação",
+    "Lê milhões de itens a cada consulta, com alto custo e latência."
+   ],
+   [
+    "Uma tabela do Amazon RDS com índice na coluna de pontuação",
+    "Funciona, mas dificilmente fica abaixo de 1 ms com atualização constante."
+   ]
+  ],
+  "resolver": "Classificação em tempo real, abaixo de 1 ms e com dado reconstruível é o uso típico de conjuntos ordenados em memória.",
+  "executar": [
+   "Atualize a pontuação: `ZADD placar 1500 jogador:42`.",
+   "Leia os 100 primeiros: `ZREVRANGE placar 0 99 WITHSCORES`.",
+   "Consulte a posição de um jogador: `ZREVRANK placar jogador:42`.",
+   "Reconstrua o conjunto a partir da base principal, se necessário."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um sistema financeiro precisa de junções complexas entre dezenas de tabelas, relatórios ad hoc em SQL, integridade referencial e transações entre várias entidades. O volume varia muito ao longo do dia. Qual opção exige menos gestão de capacidade?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Amazon Aurora com capacidade Serverless v2",
+    "É relacional e ajusta a capacidade de forma automática conforme a carga."
+   ],
+   [
+    "Amazon DynamoDB no modo de capacidade sob demanda",
+    "Escala sem gestão, mas não faz junções nem mantém integridade referencial."
+   ],
+   [
+    "Amazon Athena com os dados guardados no S3",
+    "Serve para análise de arquivos, e não para transações do sistema."
+   ],
+   [
+    "Amazon RDS com uma instância dimensionada para o pico de uso",
+    "É relacional, mas a capacidade fixa desperdiça recursos e exige ajustes manuais."
+   ]
+  ],
+  "resolver": "Junções, integridade referencial e SQL ad hoc pedem banco relacional; carga variável com pouca gestão pede Aurora Serverless v2.",
+  "executar": [
+   "Crie o cluster: `aws rds create-db-cluster --db-cluster-identifier NOME --engine aurora-postgresql --serverless-v2-scaling-configuration MinCapacity=0.5,MaxCapacity=16 --master-username USUARIO --manage-master-user-password`.",
+   "Adicione a instância: `aws rds create-db-instance --db-instance-identifier NOME-1 --db-cluster-identifier NOME --engine aurora-postgresql --db-instance-class db.serverless`.",
+   "Acompanhe `ServerlessDatabaseCapacity`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação guarda documentos de 2 MB com metadados pesquisáveis por cliente e data. Ao gravar tudo em um item do DynamoDB, ocorre erro de tamanho. Qual é o desenho recomendado?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Guardar o documento no S3 e, no DynamoDB, os metadados e a chave do objeto",
+    "Cada serviço cuida do que faz melhor, e o item fica bem abaixo de 400 KB."
+   ],
+   [
+    "Guardar o documento no DynamoDB dividido em partes de 400 KB por atributo",
+    "O limite de 400 KB vale para o item inteiro, com todos os atributos somados."
+   ],
+   [
+    "Guardar o documento no DynamoDB no tipo Binary, com o TTL ativado",
+    "O tipo Binary tem o mesmo limite do item, e o TTL não ajuda."
+   ],
+   [
+    "Guardar o documento e os metadados em tags do objeto no S3",
+    "As tags são poucas e curtas, e o S3 não oferece consulta por cliente e data nelas."
+   ]
+  ],
+  "resolver": "Conteúdo maior que 400 KB não cabe em um item. O padrão é o objeto no S3 e um ponteiro no DynamoDB.",
+  "executar": [
+   "Grave primeiro o objeto no S3 e depois o item com `clienteId`, `data` e `chaveS3`.",
+   "Busque com `Query` por cliente e intervalo de datas.",
+   "Entregue o arquivo por URL pré-assinada.",
+   "Trate falhas parciais com uma rotina que limpe objetos sem item."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma loja mantém o catálogo no DynamoDB e precisa oferecer busca por texto livre, com tolerância a erros de digitação e ordenação por relevância. O DynamoDB deve continuar como fonte principal, com pouco código de integração. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Sincronizar a tabela com o Amazon OpenSearch Service por integração zero-ETL",
+    "O OpenSearch faz a busca textual, e a integração replica as mudanças sem código próprio."
+   ],
+   [
+    "Criar um índice secundário global com a descrição do produto como chave",
+    "Índices buscam por igualdade ou prefixo, sem relevância nem tolerância a erros."
+   ],
+   [
+    "Usar `Scan` com a função `contains` na expressão de filtro da descrição",
+    "Lê a tabela inteira e só acha o trecho exato."
+   ],
+   [
+    "Colocar um cluster do DynamoDB Accelerator na frente da tabela",
+    "Acelera leituras já existentes, sem criar busca textual."
+   ]
+  ],
+  "resolver": "Texto livre, erro de digitação e relevância são recursos de um mecanismo de busca, alimentado a partir da tabela.",
+  "executar": [
+   "Ative a recuperação pontual (PITR) e os streams na tabela.",
+   "Crie o pipeline do OpenSearch Ingestion com o DynamoDB como origem.",
+   "Consulte o índice com `fuzziness` igual a `AUTO`.",
+   "Altere um produto e confirme a atualização no índice."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma aplicação lê repetidamente os mesmos itens populares de uma tabela do DynamoDB e precisa de latência em microssegundos. Leituras eventualmente consistentes são aceitas, e a equipe quer mudar o mínimo de código. O que adicionar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um cluster do DynamoDB Accelerator (DAX)",
+    "É compatível com a API do DynamoDB, então basicamente se troca o cliente."
+   ],
+   [
+    "Um cluster do Amazon ElastiCache com lógica cache-aside",
+    "Também é rápido, mas exige programar leitura, gravação e invalidação."
+   ],
+   [
+    "Uma tabela global do DynamoDB com réplica em outra Região",
+    "Aproxima dados de usuários distantes, com latência em milissegundos."
+   ],
+   [
+    "Uma capacidade de leitura provisionada maior na tabela",
+    "Evita limitação, sem levar a latência a microssegundos."
+   ]
+  ],
+  "resolver": "Microssegundos, leituras repetidas do DynamoDB e pouca mudança de código formam a descrição do DAX.",
+  "executar": [
+   "Crie um grupo de sub-redes e uma role que permita acesso à tabela.",
+   "Execute `aws dax create-cluster --cluster-name NOME --node-type dax.r5.large --replication-factor 3 --iam-role-arn ARN_DA_ROLE --subnet-group GRUPO`.",
+   "Troque o cliente do DynamoDB pelo cliente do DAX.",
+   "Acompanhe `ItemCacheHits` e `ItemCacheMisses`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um cache no ElastiCache usa carregamento sob demanda (lazy loading), sem expiração. Após mudanças de preço no banco, usuários veem valores antigos por dias. A equipe quer dados atuais logo após cada gravação e um limite para dados esquecidos. O que adotar? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Atualizar o cache a cada gravação no banco (write-through)",
+    "O preço novo passa a estar no cache assim que é gravado."
+   ],
+   [
+    "Definir um TTL para as chaves gravadas no cache",
+    "Limita por quanto tempo um valor desatualizado pode sobreviver."
+   ],
+   [
+    "Aumentar o número de réplicas de leitura do cache",
+    "As réplicas copiam o mesmo valor desatualizado."
+   ],
+   [
+    "Mudar a política de remoção para `noeviction`",
+    "Impede a remoção por falta de memória e mantém os valores antigos por mais tempo."
+   ],
+   [
+    "Pré-carregar todo o catálogo ao iniciar a aplicação",
+    "Acerta só no início; as mudanças seguintes continuariam fora do cache."
+   ]
+  ],
+  "resolver": "Atualidade após a gravação pede write-through; o prazo máximo para sobras pede TTL. As duas técnicas se complementam.",
+  "executar": [
+   "Na rotina de gravação, atualize o banco e depois execute `SET produto:42 VALOR EX 3600`.",
+   "Mantenha o carregamento sob demanda para chaves ausentes.",
+   "Varie um pouco o TTL para evitar expirações simultâneas."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um painel executa as mesmas consultas SQL pesadas em um Amazon RDS for PostgreSQL centenas de vezes por minuto. Os resultados podem ter até 5 minutos de atraso. Como aliviar o banco com a resposta mais rápida?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Guardar os resultados no Amazon ElastiCache com TTL de 5 minutos",
+    "A maior parte das leituras sai da memória, e a consulta roda no máximo a cada 5 minutos."
+   ],
+   [
+    "Guardar os resultados no DynamoDB Accelerator com TTL de 5 minutos",
+    "O DAX só funciona na frente de tabelas do DynamoDB."
+   ],
+   [
+    "Criar uma réplica de leitura do banco e apontar o painel para ela",
+    "Alivia a instância principal, mas cada consulta pesada continua sendo executada."
+   ],
+   [
+    "Converter o banco para uma implantação Multi-AZ com uma instância em espera",
+    "A instância em espera atende a failover e não recebe leituras."
+   ]
+  ],
+  "resolver": "Consultas repetidas com atraso tolerado são ideais para cache. O DAX não serve para bancos relacionais.",
+  "executar": [
+   "Use como chave um hash do texto da consulta com os parâmetros.",
+   "Grave com `SET CHAVE RESULTADO EX 300`.",
+   "Na falta da chave, consulte o banco e atualize o cache.",
+   "Acompanhe `CacheHitRate` no ElastiCache e a CPU do RDS."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela do DynamoDB guarda 200 milhões de pedidos, e só 0,5% deles está pendente de revisão. Um painel precisa listar apenas os pendentes, com o menor custo de leitura e de armazenamento do índice. Qual desenho usar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um índice global cuja chave seja um atributo presente só nos pedidos pendentes",
+    "Itens sem o atributo não entram no índice, que fica esparso, pequeno e barato."
+   ],
+   [
+    "Um índice global com o atributo `status`, preenchido em todos os pedidos da tabela",
+    "O índice conteria os 200 milhões de itens e ocuparia muito mais espaço."
+   ],
+   [
+    "Um `Scan` paralelo na tabela com um filtro que retorne só os pedidos pendentes",
+    "O filtro age depois da leitura, e a tabela inteira seria cobrada."
+   ],
+   [
+    "Um índice local com o atributo `status` como chave de classificação dos pedidos",
+    "Exige informar a chave de partição, então não lista os pendentes de toda a tabela."
+   ]
+  ],
+  "resolver": "Um item só aparece no índice se tiver os atributos da chave dele. Gravar um atributo apenas nos pendentes cria um índice esparso.",
+  "executar": [
+   "Grave `revisaoPendente` só nos pedidos que aguardam revisão.",
+   "Crie o índice com `aws dynamodb update-table --table-name TABELA --attribute-definitions file://atributos.json --global-secondary-index-updates file://indice.json`.",
+   "Ao concluir a revisão, remova o atributo com `REMOVE revisaoPendente`.",
+   "Confira que o item saiu do índice."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela do DynamoDB registra votos ao vivo com o ID do candidato como chave de partição. São 3 candidatos, e as gravações são limitadas mesmo com capacidade de sobra na tabela. É preciso ter o total por candidato. Qual desenho resolve?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Acrescentar um sufixo aleatório à chave do candidato e somar as partes na leitura",
+    "As gravações se espalham por várias partições, e o total é a soma dos fragmentos."
+   ],
+   [
+    "Acrescentar um índice secundário global com o ID do candidato como chave de partição",
+    "O índice teria a mesma concentração e também limitaria a gravação na tabela."
+   ],
+   [
+    "Acrescentar uma chave de classificação com a data e a hora de cada voto",
+    "Itens da mesma partição continuariam recebendo todo o tráfego de cada candidato."
+   ],
+   [
+    "Mudar a tabela para o modo sob demanda, mantendo a chave atual",
+    "O limite por partição continua existindo nesse modo."
+   ]
+  ],
+  "resolver": "Poucos valores de chave concentram as gravações em poucas partições. A fragmentação de escrita distribui a carga.",
+  "executar": [
+   "Grave com a chave `candidato#N`, com N sorteado de 0 a 19.",
+   "Some com 20 consultas em paralelo, uma por sufixo.",
+   "Ative o Contributor Insights: `aws dynamodb update-contributor-insights --table-name TABELA --contributor-insights-action ENABLE`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Depois de atualizar o saldo no DynamoDB, a aplicação lê de imediato e às vezes vê o valor antigo. A leitura usa um índice secundário global. Quais mudanças, juntas, garantem que a leitura reflita a gravação? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Ler o item diretamente na tabela pela chave primária",
+    "Índices secundários globais são atualizados de forma assíncrona e podem estar atrasados."
+   ],
+   [
+    "Informar `ConsistentRead` como verdadeiro na leitura",
+    "Sem isso, mesmo a leitura na tabela é eventualmente consistente por padrão."
+   ],
+   [
+    "Informar `ConsistentRead` como verdadeiro na consulta ao índice",
+    "Índices globais não aceitam leitura forte, e a chamada retorna erro."
+   ],
+   [
+    "Projetar todos os atributos da tabela no índice global",
+    "Evita consultas extras à tabela, sem mudar a consistência."
+   ],
+   [
+    "Aumentar a capacidade de leitura do índice global",
+    "Evita limitação na leitura, e não o atraso de replicação."
+   ]
+  ],
+  "resolver": "Leitura forte existe na tabela e em índices locais, mas nunca em índices globais. É preciso trocar a origem e pedir a consistência.",
+  "executar": [
+   "Execute `aws dynamodb get-item --table-name TABELA --key file://chave.json --consistent-read`.",
+   "Considere o custo: a leitura forte usa o dobro da eventual.",
+   "Se só precisar do valor recém-gravado, use `ReturnValues=UPDATED_NEW` no próprio `UpdateItem`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela de pedidos do DynamoDB tem `clienteId` como chave de partição e `dataPedido` como chave de classificação. Para listar os pedidos de um cliente em janeiro, o código usa `Scan` com filtro e está lento e caro. Qual é a melhor alternativa?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`Query` com `clienteId` e `BETWEEN` em `dataPedido`",
+    "Lê só os itens daquele cliente e do intervalo, usando a chave primária."
+   ],
+   [
+    "`Scan` paralelo com vários segmentos e o mesmo filtro",
+    "Termina antes, mas continua lendo e cobrando a tabela inteira."
+   ],
+   [
+    "`Query` com `clienteId` e filtro por mês feito na aplicação",
+    "Lê todos os pedidos do cliente, inclusive os de outros meses."
+   ],
+   [
+    "`BatchGetItem` com todas as datas possíveis de janeiro",
+    "Exige a chave completa e exata, e as datas dos pedidos não são conhecidas."
+   ]
+  ],
+  "resolver": "As duas condições fazem parte da chave primária, então podem ir na expressão de chave de um `Query`.",
+  "executar": [
+   "Execute `aws dynamodb query --table-name TABELA --key-condition-expression 'clienteId = :c AND dataPedido BETWEEN :i AND :f' --expression-attribute-values file://valores.json --return-consumed-capacity TOTAL`.",
+   "Compare `ConsumedCapacity` com o do `Scan`.",
+   "Siga `LastEvaluatedKey` se houver mais de 1 MB."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela do DynamoDB em produção tem `pedidoId` como chave primária. Surgiu a necessidade de listar pedidos por `status`, ordenados por data, sem recriar a tabela nem indisponibilidade. O que fazer?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Adicionar um índice secundário global com `status` e a data como chaves",
+    "Índices globais podem ser criados em tabelas existentes, com outra chave de partição."
+   ],
+   [
+    "Adicionar um índice secundário local com `status` e a data como chaves",
+    "Índices locais só são criados com a tabela e exigem a mesma chave de partição."
+   ],
+   [
+    "Ativar o DynamoDB Streams e listar os pedidos a partir dos registros",
+    "O stream guarda mudanças por 24 horas e não serve para consultas."
+   ],
+   [
+    "Alterar a chave primária da tabela para `status` com a data",
+    "A chave primária não pode ser alterada depois da criação."
+   ]
+  ],
+  "resolver": "Nova chave de partição em tabela existente só é possível com índice secundário global.",
+  "executar": [
+   "Execute `aws dynamodb update-table --table-name TABELA --attribute-definitions file://atributos.json --global-secondary-index-updates file://indice.json`.",
+   "Aguarde `IndexStatus` igual a `ACTIVE` em `describe-table`.",
+   "Consulte com `--index-name NOME_DO_INDICE`.",
+   "Se poucos valores de status concentrarem o tráfego, fragmente a chave."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Ao projetar uma nova tabela do DynamoDB com `contaId` e `data` como chaves, a equipe precisa também consultar as transações de uma conta ordenadas por `valor`, com leitura fortemente consistente. Cada conta terá menos de 1 GB. O que definir?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um índice secundário local com `valor` como chave de classificação",
+    "Mantém a chave de partição, aceita leitura forte e deve ser criado junto com a tabela."
+   ],
+   [
+    "Um índice secundário global com `contaId` e `valor` como chaves",
+    "Atende à ordenação, mas só oferece leitura eventualmente consistente."
+   ],
+   [
+    "Uma tabela adicional com `valor` como chave de partição",
+    "Não permite consultar as transações de uma conta em ordem de valor."
+   ],
+   [
+    "Uma expressão de filtro por `valor` nas consultas da tabela",
+    "Filtros descartam itens, mas não mudam a ordem do resultado."
+   ]
+  ],
+  "resolver": "Mesma chave de partição, outra ordenação e leitura forte: só o índice local atende, e o limite de 10 GB por partição é respeitado.",
+  "executar": [
+   "Crie a tabela com `aws dynamodb create-table --cli-input-json file://tabela.json`, incluindo `LocalSecondaryIndexes`.",
+   "Consulte com `--index-name NOME_DO_INDICE --consistent-read`.",
+   "Lembre que o índice local não pode ser adicionado nem removido depois."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma tabela do DynamoDB com capacidade provisionada deve atender a 20 leituras fortemente consistentes por segundo de itens de 10 KB. Quantas unidades de capacidade de leitura (RCU) são necessárias?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "60 RCU",
+    "10 KB são arredondados para 12 KB, ou 3 blocos de 4 KB; 3 vezes 20 dá 60."
+   ],
+   [
+    "30 RCU",
+    "Seria o valor para leituras eventualmente consistentes, que custam metade."
+   ],
+   [
+    "50 RCU",
+    "Usa 10 dividido por 4 sem arredondar para o próximo bloco inteiro."
+   ],
+   [
+    "200 RCU",
+    "Usa blocos de 1 KB, que é a unidade de gravação."
+   ]
+  ],
+  "resolver": "Para leitura forte, cada bloco de até 4 KB custa 1 RCU, arredondando por item: teto de 10/4 é 3, e 3 vezes 20 é 60.",
+  "executar": [
+   "Meça o consumo real com `aws dynamodb get-item --table-name TABELA --key file://chave.json --consistent-read --return-consumed-capacity TOTAL`.",
+   "Confirme 3 unidades por leitura.",
+   "Ajuste com `aws dynamodb update-table --table-name TABELA --provisioned-throughput ReadCapacityUnits=60,WriteCapacityUnits=N`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma consulta ao DynamoDB retorna 5 itens, mas consome capacidade equivalente a 800. Ela usa uma `FilterExpression` sobre um atributo que não é chave. O que explica o consumo e como reduzi-lo? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "O filtro é aplicado depois da leitura, então tudo que foi lido é cobrado",
+    "O filtro só reduz o que volta pela rede, e não a capacidade consumida."
+   ],
+   [
+    "Um índice cuja chave inclua o atributo reduz os itens lidos",
+    "Com o atributo na chave, a condição seleciona antes de ler."
+   ],
+   [
+    "Uma `ProjectionExpression` com menos atributos reduz a capacidade consumida",
+    "O consumo é calculado pelo tamanho total do item, e não pelos atributos pedidos."
+   ],
+   [
+    "Um valor de `Limit` igual a 5 devolve os mesmos cinco itens com menos leitura",
+    "`Limit` conta itens avaliados antes do filtro, e poderia não devolver nenhum."
+   ],
+   [
+    "O filtro cria uma cópia temporária dos itens, cobrada como gravação",
+    "Consultas não geram gravações nem cópias cobradas."
+   ]
+  ],
+  "resolver": "Filtro não é condição de chave. Para gastar menos, o atributo precisa participar da chave da tabela ou de um índice.",
+  "executar": [
+   "Compare `Count` e `ScannedCount` na resposta da consulta.",
+   "Crie um índice secundário global com o atributo filtrado na chave.",
+   "Refaça a consulta com `--return-consumed-capacity INDEXES` e compare."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Dois operadores editam o mesmo cadastro no DynamoDB, e a última gravação apaga a mudança do outro. Conflitos são raros, e a equipe quer detectá-los sem bloquear o item. O que implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Um atributo de versão conferido por condição e incrementado a cada gravação",
+    "Se outra pessoa gravou antes, a versão não bate e a atualização é recusada."
+   ],
+   [
+    "Uma leitura fortemente consistente imediatamente antes de cada gravação",
+    "Outra gravação ainda pode ocorrer entre a leitura e a escrita."
+   ],
+   [
+    "Um item de trava criado antes da edição e apagado ao terminar",
+    "É bloqueio pessimista, que impede a edição e pode ficar preso em falhas."
+   ],
+   [
+    "Uma chamada `PutItem` com o cadastro completo em vez de `UpdateItem`",
+    "Substitui o item inteiro e piora a perda de mudanças."
+   ]
+  ],
+  "resolver": "Conflito raro e sem bloqueio é o caso do controle otimista, feito com número de versão e gravação condicional.",
+  "executar": [
+   "Leia o item e guarde `versao`.",
+   "Grave com `--update-expression 'SET nome = :n, versao = versao + :um' --condition-expression 'versao = :lida'`.",
+   "Em `ConditionalCheckFailedException`, releia o item e peça que o usuário confirme a mudança."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Ao fechar uma compra, a aplicação deve criar o pedido e baixar o estoque em duas tabelas do DynamoDB na mesma Região. Se o estoque for insuficiente, nada pode ser gravado. Como implementar?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "`TransactWriteItems` com um `Put` e um `Update` condicionado ao estoque",
+    "As operações são aplicadas todas ou nenhuma, e a condição cancela o conjunto."
+   ],
+   [
+    "`BatchWriteItem` com o pedido e a baixa de estoque no mesmo lote",
+    "O lote não é atômico e não aceita condições nem atualizações."
+   ],
+   [
+    "`PutItem` do pedido seguido de `UpdateItem` condicional do estoque",
+    "Se a segunda chamada falhar, o pedido já terá sido gravado."
+   ],
+   [
+    "`ExecuteStatement` com uma instrução PartiQL para cada tabela",
+    "Cada instrução é independente, sem atomicidade entre elas."
+   ]
+  ],
+  "resolver": "Tudo ou nada entre tabelas, com condição, exige transação. Lotes agrupam chamadas, mas não garantem atomicidade.",
+  "executar": [
+   "Monte `transacao.json` com `Put` em pedidos e `Update` em estoque, com a condição `quantidade >= :q`.",
+   "Execute `aws dynamodb transact-write-items --transact-items file://transacao.json --client-request-token TOKEN`.",
+   "Trate `TransactionCanceledException` e leia `CancellationReasons`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Uma carga usa `BatchWriteItem` para gravar 100 mil itens no DynamoDB. Não há exceções, mas faltam itens ao final. O que o código deve fazer? Escolha duas.",
+  "nCorretas": 2,
+  "alternativas": [
+   [
+    "Reenviar os itens devolvidos em `UnprocessedItems`",
+    "Itens recusados por limitação voltam na resposta, sem gerar exceção."
+   ],
+   [
+    "Aplicar espera exponencial entre os reenvios",
+    "Repetir de imediato tende a encontrar a mesma limitação."
+   ],
+   [
+    "Aumentar o lote para 100 itens por chamada",
+    "Cada chamada aceita no máximo 25 operações de gravação."
+   ],
+   [
+    "Ativar a leitura fortemente consistente na tabela",
+    "Os itens não foram gravados; mudar a leitura não os recupera."
+   ],
+   [
+    "Reenviar o lote inteiro quando a chamada retornar 200",
+    "O código 200 indica processamento, e repetir tudo desperdiça capacidade."
+   ]
+  ],
+  "resolver": "O lote pode ter sucesso parcial. O que não foi gravado volta na resposta e deve ser repetido com espera crescente.",
+  "executar": [
+   "Repita enquanto `resposta['UnprocessedItems']` não estiver vazio, aumentando a espera.",
+   "Em Python, use `with tabela.batch_writer() as lote`, que já faz os reenvios.",
+   "Compare o total com `aws dynamodb scan --table-name TABELA --select COUNT`."
+  ]
+ },
+ {
+  "dominio": 1,
+  "enunciado": "Um contador de visualizações é atualizado por centenas de processos. O código lê o valor no DynamoDB, soma 1 e grava, e o total final fica menor que o real. Pequenas repetições em caso de falha são aceitáveis. Qual é a correção mais simples?",
+  "nCorretas": 1,
+  "alternativas": [
+   [
+    "Usar `UpdateItem` com a expressão `ADD visualizacoes :um`",
+    "O incremento ocorre no servidor de forma atômica, sem leitura prévia."
+   ],
+   [
+    "Usar `GetItem` com leitura fortemente consistente antes de gravar",
+    "Dois processos ainda podem ler o mesmo valor e gravar o mesmo resultado."
+   ],
+   [
+    "Usar `PutItem` com a condição `attribute_not_exists` no contador",
+    "A condição só permitiria a primeira gravação do item."
+   ],
+   [
+    "Usar `BatchWriteItem` para agrupar as gravações dos processos",
+    "O lote substitui itens inteiros e não faz incrementos."
+   ]
+  ],
+  "resolver": "Ler, somar e gravar gera condição de corrida. O contador atômico faz a soma em uma única operação no DynamoDB.",
+  "executar": [
+   "Execute `aws dynamodb update-item --table-name TABELA --key file://chave.json --update-expression 'ADD visualizacoes :um' --expression-attribute-values file://um.json`.",
+   "Dispare chamadas em paralelo e confira o total.",
+   "Se a contagem precisar ser exata mesmo com repetições, use uma gravação condicional idempotente."
+  ]
+ }
+]

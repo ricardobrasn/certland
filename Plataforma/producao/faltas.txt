@@ -1,0 +1,38 @@
+netplus d1: faltam IDS, fibra multimodo, conector SC, AH
+netplus d3: falta DoH como tema
+cissp d4: faltam InfiniBand sobre Ethernet, Compute Express Link, domínio virtual, salas de reunião dedicadas
+cissp d1/d3: faltam investigação regulatória, gamificação, confiar mas verificar, sistemas baseados em servidor, SaaS/IaaS
+soa d1-a.json segunda questão: conferir parâmetros do documento AmazonCloudWatch-ManageAgent
+az305: a partir de 31/01/2027 trocar 'Blueprints em desativacao' por 'servico desativado'
+sc300: em 01/02/2027 a Microsoft retira SMS: revisar d2-a.json
+cdl: guia novo (PDF 12/08/2026) nao tem Customer Care/sustentabilidade no d6; ok
+kcna d1: conferir etcd, kubeadm, tempos de no, coleta de imagens, postStart
+CORRETOR sc300: d3-d4 Q17 (AADSTS700213 x 70021), Q193/177 sobrepoem
+CORRETOR az700: d1-d2 Q140,Q141 (Extended Network fora do feed do WAC 2410), Q145 (SSTP sem ativacao desde 31/08/2026, para em 31/03/2027), Q11 (usar 25 instancias), Q124 (peer /32 defensavel)
+CORRETOR scs: d2-d3-d4 Q12 (ALB logs x SSE-KMS), Q23 (nome Guidance for Automated Forensics Orchestrator), Q47, Q214
+CORRETOR kcna: d1 Q59 (field-manager distintos), Q130 (evento atual sem chave/valor do taint), Q41 (Ele ambiguo)
+CORRETOR kcna: d3-d4 Q65 (repete Q49)
+CORRETOR cdl: d1-d2-d6 Q131 (Transfer Appliance 300 TB max: usar 200 TB), Q49/Q71 App Engine opcional
+CORRETOR pca: d6 Q40 (Gemini Cloud Assist investigations exige Premium Support desde 10/04/2026, Preview), Q10 (Observability Analytics)
+CORRETOR sc200 d2-d3: Q229,Q239 (segunda alternativa defensavel apos mudanca do data lake 23/09/2026), Q204, Q202/203/205-207 e 208-209,212,219,221-228,236-237 (experiencia antiga: situar em locatario ja existente ou trocar), Q183 (prev() cruza pares: usar partição/serialize), Q88 x30, Q45 x26
+CORRETOR pca: d4-d5 Q46 (orcamento com limite de gasto GA 30/10/2026 pausa uso), Q105 (prevent_destroy nao protege ao renomear), Q47 (Spot nao descartado), Q93 e Q87 a confirmar; geral: ace e cdl tambem podem dizer que orcamento so avisa
+CORRETOR pca: d1 Q61 (GDC connected: cliente compra e mantem o hardware; reescrever), Q6 (Cloud Tasks limita por segundo)
+CORRETOR kcsa: d3-d6 Q39 (B e C iguais)
+CORRETOR kcsa: d4-d5 Q54 (falta permissao de criar pods; 'namespace dele' ambiguo), Q78 (tipo dockerconfigjson), Q79 (desde 1.35 kubelet confere credenciais), Q45 (externalIPs obsoleto desde 1.36)
+CORRETOR cysaplus: d4 Q10 x Q5, Q32 x Q13 repetidas; conferir Q6 (ASV reprova CVSS>=4.0) e Q40 (ANPD 3 dias uteis)
+CORRETOR cysaplus: d2 Q57 (dez habilidades x oito tecnicas no Caldera), Q41 (consulta DNS do Collaborator vem do resolvedor), Q69 (scanner de rede nao alcanca estacao sem rede)
+CORRETOR cysaplus: d1 Q55 (urlscan abre a URL: D fere a condicao), Q34 (sessoes ativas via NetSessionEnum, nao LDAP), Q9 (FIM em ntds.dit inviavel: alertar acesso/copia)
+CORRETOR isc2cc: d1-d2 Q152 (apenas o que mudou), Q61 (nome atual da ANPD), falta IA: trocar ~8 das mais fracas/parecidas (pares 60/113, 87/88) por envenenamento de modelo, privacidade de dados de treino, rastreabilidade, devido cuidado; d2 phishing com IA, backup de configuracoes/datasets de IA, desvio de modelo, KRI de IA; conferir IA tambem em d3,d4,d5
+CORRETOR psm1: padronizar termos: 'Definition of Done (Definição de Pronto)' na 1a mencao e 'Increment (Incremento)'; os nomes em ingles aparecem na prova oficial, aplicada em ingles; d1 (2a metade) usa ingles, d2 portugues
+pmp d2 1a metade: tarefas 1-5; 2a: 6-10
+CORRETOR psm1: d1 repetidas 195=87/79, 230=72, 231=129, 199=33, 76=69, 80/67, 141/125, 193/14
+CORRETOR pmp: d1 100=52, 137=64; fracas 109/149, 115/122, 87/157, 74/90; Q92 conferir
+CORRETOR itil: lote d2-d3-d5-d6-d7: Q27=Q5, Q36=Q17, Q25 fatores de escolha de fornecedor so confirmados no ITIL 4. lote d1: 30,31,35 (acrescentar "confiabilidade"),37,40,42,46,47,48 redacao sem fonte v5, suavizar "segundo o livro"; 93 tirar "e as ofertas ligadas a eles"
+CORRETOR dea: d4 Q62 SEM CORRETA (Firehose nao entrega CloudWatch Logs ao OpenSearch; usar filtro de assinatura do CloudWatch Logs para o dominio central); Q14, Q29 (USAGE no schema), Q37 (90 dias, sem eventos de dados) redacao
+CORRETOR psm1 (lote d2-d3): 25=16/76, 67=54, 159=132; Q35 "sete membros" nao esta no enunciado; Q56 "ela" sem referente
+CORRETOR pmp: d2 Q112 dizer "liquido dos tres riscos", 199=24, 191=57; d3 44=5, 132=6 (118 proxima)
+CORRETOR itil d4: 66/70 engajar e 139/147/148/157 passos 6-7 so em site nao oficial (157 mais exposta), 132-134 so ITIL 4; 80-D entrega 66; 157-C entrega 139; repetidas 12/113, 82/129, 97/98, 57/159, 140/155, 50/62
+CORRETOR aib: d1 37=33, 63=56; "IA ou regras" d2-b x d1-c
+CORRETOR dea: d2 Q72 SERIO dizer que OPTIMIZE ja rodou; Q78 "instancias do RDS"
+CORRETOR mla: d1 Q78 (telefone do Glue PII so EUA/Canada), Q28 explicacao (S3 Vectors ja tem busca hibrida), Q109 "e retreinar", Q42 ordem do filtro is_deleted, Q25 backoff nao aumenta vazao sustentada
+CORRETOR aib: d3-54=d4-44, d2-43=d4-98, d2-29=d2-84; conferir explicacoes: d3-42/45/46 (Anexo III desde 2/12/2027), d2-82 (so SNS em minutos; e-mail e resumo diario); fonte: d3-78, d3-44, d3-47, d3-48/49, d3-39 a 41, d2-19, d2-83, d3-84
