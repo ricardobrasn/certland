@@ -8,6 +8,8 @@
 
 O painel fica em Perfil > Administração: conferir certificações, denúncias, créditos, bloqueios e códigos de senha.
 
+**Configuração:** `.env.example` lista todos os campos. Em uma instalação nova, copie para `privado\config.env` e preencha.
+
 **Ativar compras (Stripe):** abra `privado\config.env` e preencha:
 
 1. `STRIPE_SECRET_KEY`: painel do Stripe > Desenvolvedores > Chaves de API. Comece com a de teste (`sk_test_...`).
